@@ -1,26 +1,26 @@
-# math-problem-solving
+# unsolved-problems
 
-Open math problems attacked with AI agents, with every claimed result checked by the [Lean 4](https://lean-lang.org/) proof assistant.
+Unsolved problems from any discipline (mathematics, computer science, physics, chemistry, engineering…), attacked with AI agents. Every result is checked independently before it is listed: math with the [Lean 4](https://lean-lang.org/) proof assistant, and other fields with reproducible code, data or an external review.
 
 **Author:** Ing. Luis Campozano, MBA ([@luiscampozano](https://github.com/luiscampozano)). I'm a chemical engineer (ESPOL) with an MBA (UEES), not a professional mathematician. The agents do the search and the formal work. I choose the problems, run the agents and review the results.
 
 ## Rules for this catalogue
 
-1. A result is listed as **verified** only after it passes a Lean checker. For contributions to outside projects, that means their official checker accepted it.
+1. A result is listed as **verified** only after it passes an independent check: a Lean checker for math (for outside projects, their official checker), and reproducible code and data for other fields.
 2. Anything not yet checked is marked as unverified.
-3. Every entry links to its source, its Lean file and its verdict.
+3. Every entry links to its source, its proof or code, and its verdict.
 
 ## Results
 
-| # | Problem | Source | Result | Status | Files |
-|---|---------|--------|--------|--------|-------|
-| 1 | L-meta-24145: an AND/OR/NOT circuit of fan-in two with at most 10 gates that represents a given 5-vertex graph (mask 283549) | [pequalnp.com](https://pequalnp.com), the open attack on P vs NP | A circuit with **9 gates** | ✅ Accepted by the project's Lean checker and merged ([PR #34404](https://github.com/open-goat/pequalnp-proofs/pull/34404), 2026-11-26) | [`results/pequalnp/`](results/pequalnp/) |
+| # | Field | Problem | Source | Result | Status | Files |
+|---|-------|---------|--------|--------|--------|-------|
+| 1 | Computer science (complexity) | L-meta-24145: an AND/OR/NOT circuit of fan-in two with at most 10 gates that represents a given 5-vertex graph (mask 283549) | [pequalnp.com](https://pequalnp.com), the open attack on P vs NP | A circuit with **9 gates** | ✅ Accepted by the project's Lean checker and merged ([PR #34404](https://github.com/open-goat/pequalnp-proofs/pull/34404), 2026-11-26) | [`results/pequalnp/`](results/pequalnp/) |
 
 ## How the work is done
 
 - **Agents:** Claude (Anthropic) and Gemini (Google), run by the author.
 - **Search:** SAT solving with [CaDiCaL](https://github.com/arminbiere/cadical). An existence claim is proved by an explicit object. An impossibility claim is proved by an LRAT certificate that Lean checks.
-- **Verification:** Lean 4 with Mathlib.
+- **Verification:** Lean 4 with Mathlib for math; reproducible code and data for other fields.
 
 ## Journal
 
@@ -28,7 +28,8 @@ Working notes for each session, in Spanish, are in [`journal/`](journal/).
 
 ## Next
 
-Problems from [Left to Solve](https://lefttosolve.com), starting with low-difficulty problems that already have a Lean statement.
+- Math: problems from [Left to Solve](https://lefttosolve.com), starting with low-difficulty problems that already have a Lean statement.
+- Other fields: open problems close to the author's background (chemical engineering, energy, the Ecuadorian power sector).
 
 ## License
 
