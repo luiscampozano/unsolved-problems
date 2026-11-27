@@ -11,3 +11,23 @@ Formato: hora | id | qué pedía | resultado | acción | PR
 
 ## Pasos
 - 14:59 | L-meta-32582 | muestreador casi uniforme de funciones de igualdad AND/OR | no es de emparejamiento 3×3 | liberado other | —
+- 14:59 | L-meta-25792 | Sharp shared-seed error budgets for independent lists of replicated features und | no es de emparejamiento 3×3 | liberado other | —
+- 14:59 | L-meta-17848 | A step toward: Plane of order 3, the open core: a fan-in-two AND/OR circuit unde | no es de emparejamiento 3×3 | liberado other | —
+- 14:59 | L-meta-30180 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 1-5 2-5 0-6 1-6 3 | no es de emparejamiento 3×3 | liberado other | —
+- 14:59 | L-lib-951 | Vacant gap lengths count all largest extensions of a binary cycle space whose oc | no es de emparejamiento 3×3 | liberado other | —
+- 15:04 | L-clb-123 | Find a fan-in-two AND/OR/NOT circuit for cyclic count parity on 3 sites and wind | no es de emparejamiento 3×3 | liberado other | —
+- 15:04 | L-meta-30652 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 0-5 1-5 2-5 1-6 2 | no es de emparejamiento 3×3 | liberado other | —
+- 15:06 | L-meta-32812 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 2-5 0-6 2-6 3-6 5 | no es de emparejamiento 3×3 | liberado other | —
+- 15:08 | L-lib-966 | The exact parity leaf count at every error tolerance for binary products of maxi | no es de emparejamiento 3×3 | liberado other | —
+- 15:11 | L-meta-21140 | One-a-side promise: the 4 by 5 bipartite graph with mask 39262 has a fan-in-two  | no es de emparejamiento 3×3 | liberado other | —
+- 15:13 | L-meta-33533 | Simultaneous relative counts for fitting optimal fan-in-two AND/OR equality func | no es de emparejamiento 3×3 | liberado other | —
+- 15:13 | — | prueba de la plantilla Lean con un circuito conocido de 14 compuertas (forma normal, prefijo AND(4,8), AND(5,7)) | compila en 22 s con decide +kernel | plantilla lista | —
+- 15:15 | L-meta-17599 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 15:17 | L-meta-33477 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 0-5 1-5 2-5 0-6 1 | no es de emparejamiento 3×3 | liberado other | —
+- 15:19 | L-pcx-425 | Mixed affine queries can be separated in every batch while preserving all search | no es de emparejamiento 3×3 | liberado other | —
+- 15:21 | L-pcx-428 | Two parity batch widths for independent masked inner products of unequal lengths | no es de emparejamiento 3×3 | liberado other | —
+- 15:23 | L-meta-7788 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 15:25 | L-meta-33487 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 0-5 1-5 2-5 0-6 1 | no es de emparejamiento 3×3 | liberado other | —
+- 15:27 | L-meta-8867 | A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits  | no es de emparejamiento 3×3 | liberado other | —
+- 15:29 | L-meta-9111 | A step toward: Fano plane: no circuit of at most 27 AND/OR gates of fan-in two ( | no es de emparejamiento 3×3 | liberado other | —
+- 15:31 | L-meta-17659 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
