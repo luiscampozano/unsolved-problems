@@ -17,3 +17,30 @@ hora | id | qué pedía | resultado | acción | PR
 16:03 | L-pcx-227 | ∀ n width-two resolution binary cycle (paramétrico) | paramétrico (∀ n) | liberado (other) | -
 16:03 | L-meta-25886 | ∀ n b q matching squared error (paramétrico) | paramétrico (∀ n b q) | liberado (other) | -
 16:06 | L-meta-1208 | circuito 8 vértices (n8-059) <= 10 compuertas Monotone2 | compilado (10 compuertas) | PR abierto | [#39476](https://github.com/open-goat/pequalnp-proofs/pull/39476)
+16:07 | L-meta-25598 | ∀ p r linear query disjoint products (paramétrico) | paramétrico (∀ p r) | liberado (other) | -
+16:07 | L-lib-601 | ∀ n four-coordinate coverage (paramétrico) | paramétrico (∀ n) | liberado (other) | -
+16:07 | L-meta-3378 | ∀ q plano proyectivo >= Nq/100 compuertas (paramétrico) | paramétrico (∀ q) | liberado (other) | -
+16:08 | L-meta-17695 | TopForm G11 11-vertex <22 gates (paso 2/3) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:08 | L-meta-17537 | TopForm G11 11-vertex <=21 gates (paso 2/2) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:08 | L-meta-17777 | plano proyectivo 21x21 Monotone2 >= 21 ANDs | 21x21 / fuera de alcance | liberado (other) | -
+16:09 | L-meta-18613 | plano orden 3 (13x13) >= 63 compuertas | 13x13 / 63 compuertas (fuera de alcance) | liberado (other) | -
+16:09 | L-pcx-310 | ∀ n width test resolution parity substitution (paramétrico) | paramétrico (∀ n) | liberado (other) | -
+16:09 | L-meta-18757 | plano proyectivo 21x21 <= 124 compuertas (paso 2/2) | 21x21 / fuera de alcance | liberado (other) | -
+16:10 | L-meta-17595 | TopForm G11 11-vertex <=21 gates (paso 2/2) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:10 | L-meta-17848 | plano orden 3 (13x13) >= 64 compuertas | 13x13 / 64 compuertas (fuera de alcance) | liberado (other) | -
+16:10 | L-meta-17311 | AndCountCircuit 42 plano proyectivo 21x21 | 21x21 / fuera de alcance | liberado (other) | -
+16:11 | L-meta-18514 | Fano plane <= 27 compuertas | 27 compuertas (fuera de alcance) | liberado (other) | -
+16:11 | L-meta-25581 | ∀ p q boundary XOR scan (paramétrico) | paramétrico (∀ p q n) | liberado (other) | -
+16:11 | L-meta-8851 | ∀ x1 x2 plano proyectivo >= Nq/100 (paramétrico) | paramétrico (∀ x1 x2) | liberado (other) | -
+16:12 | L-meta-17615 | TopForm G11 11-vertex <=21 gates (paso 2/2) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:12 | L-meta-17561 | TopForm G11 11-vertex <=21 gates (paso 2/2) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:13 | L-meta-17575 | TopForm G11 11-vertex <=21 gates (paso 1/2) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:13 | L-meta-17667 | TopForm G11 11-vertex <22 gates (paso 2/2) | no es circuito concreto 4x5/4x6 | liberado (other) | -
+16:28 | L-meta-19043 | 4x4 máscara 5805 <=9 compuertas FanInTwo | timeout 15m en CaDiCaL | liberado (out_of_time) | -
+16:32 | L-meta-26080 | refute 1-NOT en grafo 8 vértices | requiere prueba compleja tipo L_meta_10452 | liberado (other) | -
+16:32 | L-gct-280 | GCT 4x5 permanent Submodule C | no es circuito concreto | liberado (other) | -
+16:33 | L-meta-25875 | ∀ k er ec switched inner product (paramétrico) | paramétrico (∀ k er ec) | liberado (other) | -
+16:33 | L-meta-27007 | direction4 grafo 8 vértices (1-NOT vs mono) | requiere prueba tipo L_meta_10452 | liberado (other) | -
+16:34 | L-meta-26815 | direction4 grafo 8 vértices (1-NOT vs mono) | requiere prueba tipo L_meta_10452 | liberado (other) | -
+16:34 | L-meta-26660 | direction4 grafo 8 vértices (1-NOT vs mono) | requiere prueba tipo L_meta_10452 | liberado (other) | -
+16:35 | L-meta-26769 | direction4 grafo 8 vértices (1-NOT vs mono) | requiere prueba tipo L_meta_10452 | liberado (other) | -
