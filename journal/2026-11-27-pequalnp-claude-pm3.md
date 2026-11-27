@@ -60,3 +60,38 @@ Formato: hora | id | qué pedía | resultado | acción | PR
 - 16:24 | L-lib-1056 | A fixed sparse mask makes binary rank-two approximation error equal the monochro | no es de emparejamiento 3×3 | liberado other | —
 - 16:26 | L-meta-7290 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
 - 16:28 | L-pcx-463 | Polynomial calculus projects any affine hidden block with an additive proof-degr | no es de emparejamiento 3×3 | liberado other | —
+- 16:30 | L-gct-299 | A fixed opposite-row profile with more than three active columns reaches the lar | no es de emparejamiento 3×3 | liberado other | —
+- 16:32 | L-meta-32201 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 2-5 0-6 1-6 3-6 4-6 0 | no es de emparejamiento 3×3 | liberado other | —
+- 16:34 | L-meta-32303 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 1-5 2-5 2-6 3-6 4 | no es de emparejamiento 3×3 | liberado other | —
+- 16:36 | L-meta-17311 | A step toward: No circuit of fan-in-two AND/OR gates with at most 124 gates comp | no es de emparejamiento 3×3 | liberado other | —
+- 16:38 | L-meta-3310 | A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits  | no es de emparejamiento 3×3 | liberado other | —
+- 16:40 | L-meta-17777 | A step toward: No circuit of fan-in-two AND/OR gates with at most 124 gates comp | no es de emparejamiento 3×3 | liberado other | —
+- 16:42 | L-lib-1083 | Protecting two queried colors suffices to recover every edge multiplicity by sum | no es de emparejamiento 3×3 | liberado other | —
+- 16:44 | L-meta-3364 | A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits  | no es de emparejamiento 3×3 | liberado other | —
+- 16:46 | L-meta-32399 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 0-5 1-5 4-5 1-6 2 | no es de emparejamiento 3×3 | liberado other | —
+- 16:48 | L-meta-32836 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 3-5 0-6 1-6 4-6 0 | no es de emparejamiento 3×3 | liberado other | —
+- 16:50 | L-meta-18047 | A step toward: The 11-vertex graph G11 (no 4-cycle, cover number 7): least top-f | no es de emparejamiento 3×3 | liberado other | —
+- 16:52 | L-pcx-304 | The scheduled common-key rule propagates mixed endpoint observations with an arb | no es de emparejamiento 3×3 | liberado other | —
+- 16:54 | L-meta-27129 | A circuit finds minimum-rank raw-key parities for affine cyclic histories and co | no es de emparejamiento 3×3 | liberado other | —
+- 16:57 | L-meta-18013 | A step toward: The 11-vertex graph G11 (no 4-cycle, cover number 7): least top-f | no es de emparejamiento 3×3 | liberado other | —
+- 16:59 | L-meta-17583 | A step toward: The 11-vertex graph G11 (no 4-cycle, cover number 7): least top-f | no es de emparejamiento 3×3 | liberado other | —
+- 17:01 | L-meta-18017 | A step toward: The 11-vertex graph G11 (no 4-cycle, cover number 7): least top-f | no es de emparejamiento 3×3 | liberado other | —
+- 17:03 | L-meta-17653 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 17:05 | L-meta-17852 | A step toward: The 11-vertex graph G11 (no 4-cycle, cover number 7): least top-f | no es de emparejamiento 3×3 | liberado other | —
+- 17:07 | L-meta-29751 | A fan-in-two circuit counts matching keys and returns the least one from a tree  | no es de emparejamiento 3×3 | liberado other | —
+- 17:09 | L-meta-17420 | A step toward: The 11-vertex graph G11 (no 4-cycle, cover number 7): least top-f | no es de emparejamiento 3×3 | liberado other | —
+
+## Resumen de la ronda 14:54–17:10
+- Objetivo: pasos "Perfect matching on a 3 by 3 graph: some normal-form circuit of at most 11/12 gates". **No salió ninguno** en 67 pedidos de solid prove (uno cada 2 min). Todos los demás se liberaron con other; ninguno de los concretos se resolvió en 60 s.
+- PRs abiertos: 0. No quedan reservas abiertas; beat activo toda la ronda y apagado al final.
+- Trabajo de fondo sobre el 3×3 (sin prefijo, para tener el circuito listo):
+  - s ≤ 9 (prefijo AND(0,4), OR(0,1)): UNSAT en 4 s; s = 10: UNSAT en 135 s (CaDiCaL + CEGAR).
+  - s = 12 sin prefijo, forma normal completa sobre las 512 entradas (52 965 variables, 366 965 cláusulas): Kissat 40 min + 80 min con otra semilla, y CaDiCaL+CEGAR 50 min → sin respuesta. Kissat s = 12 solo AND/OR (sin NOT) 65 min → sin respuesta.
+  - Plantilla Lean comprobada: un circuito de 14 compuertas en forma normal compila en 22 s (`decide +kernel` para la tabla de 512 entradas y para "distinto de todo cable anterior"; `fin_cases` + `simp` para la forma de cada compuerta).
+- Qué aceleró: fijar el prefijo, exigir que se lean las 9 entradas y limitar los NOT por conteo de pines (2s − #NOT ≥ 9 + s − 1). Sin esos cortes, s = 10 no terminaba en 90 s.
+
+### Lecciones
+- Los pasos 3×3 de ≤11/12 no están saliendo en la cola (los de ayer ya están cerrados): para trabajarlos conviene que el desk los ofrezca o pedirlos cuando aparezcan.
+- En el repo, todos los archivos aceptados del 3×3 con prefijo son refutaciones (por conteo de pines + certificado), ninguno es un circuito. Es probable que ≤11 sea imposible y que el mínimo esté en 12 o más.
+- Para s = 12 hace falta cube-and-conquer real (partir por la 3.ª y 4.ª compuerta) y más núcleos: con 2 núcleos, 2 h no alcanzan.
+- El temporizador de interrupción de pysat no cortó la búsqueda (hubo que matarla con timeout externo): revisar antes de la próxima ronda.
