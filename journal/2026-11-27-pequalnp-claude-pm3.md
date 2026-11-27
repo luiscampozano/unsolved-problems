@@ -31,3 +31,18 @@ Formato: hora | id | qué pedía | resultado | acción | PR
 - 15:27 | L-meta-8867 | A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits  | no es de emparejamiento 3×3 | liberado other | —
 - 15:29 | L-meta-9111 | A step toward: Fano plane: no circuit of at most 27 AND/OR gates of fan-in two ( | no es de emparejamiento 3×3 | liberado other | —
 - 15:31 | L-meta-17659 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 15:33 | L-meta-32267 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 1-5 2-5 0-6 2-6 3 | no es de emparejamiento 3×3 | liberado other | —
+- 15:35 | L-meta-33164 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 1-5 2-5 0-6 2-6 3 | no es de emparejamiento 3×3 | liberado other | —
+- 15:37 | L-meta-33188 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 1-5 2-5 2-6 3-6 4 | no es de emparejamiento 3×3 | liberado other | —
+- 15:39 | L-gct-296 | A characteristic polynomial determines all attainable opposite-pair dimensions f | no es de emparejamiento 3×3 | liberado other | —
+- 15:41 | L-meta-32766 | At fan-in two, one NOT gate saves nothing on edges 0-3 1-4 0-5 1-5 3-5 0-6 1-6 2 | no es de emparejamiento 3×3 | liberado other | —
+- 15:44 | L-meta-25385 | The two-lit function of the graph H on 6 points with mask 6375855 on shared wire | no es de emparejamiento 3×3 | liberado other | —
+- 15:46 | — | SAT libre s=12 (sin prefijo, 512 entradas, forma normal completa; 52 965 vars, 366 965 cláusulas) | Kissat 40 min sin respuesta | relanzado con otra semilla; CaDiCaL+CEGAR en paralelo | —
+- 15:46 | L-meta-33024 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 0-5 2-5 4-5 0-6 1 | no es de emparejamiento 3×3 | liberado other | —
+- 15:48 | L-meta-33625 | One random tape finds full optimal fan-in-two AND/OR equality functions at every | no es de emparejamiento 3×3 | liberado other | —
+- 15:50 | L-meta-18330 | A step toward: Fano plane: a circuit of at most 27 AND/OR gates of fan-in two (d | no es de emparejamiento 3×3 | liberado other | —
+- 15:52 | L-gct-300 | One symmetric equation characterizes every five-column profile that admits an op | no es de emparejamiento 3×3 | liberado other | —
+- 15:55 | L-meta-33074 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 1-5 2-5 0-6 2-6 3 | no es de emparejamiento 3×3 | liberado other | —
+- 15:57 | L-meta-18613 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 15:59 | L-meta-32579 | Simultaneous selector biases of mixed circuits at every product-gate budget | no es de emparejamiento 3×3 | liberado other | —
+- 16:01 | L-meta-32431 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 3-4 1-5 2-5 0-6 1-6 3 | no es de emparejamiento 3×3 | liberado other | —
