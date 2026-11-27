@@ -31,12 +31,12 @@
 
 ## Resumen final
 
-- **Pasos revisados:** 14 pasos (`solid prove`)
+- **Pasos revisados:** 19 pasos (`solid prove`)
   - 4×5 AND/OR: 1 (`L-meta-21038`: UNSAT en 109.86 s → `statement_seems_false`)
   - 4×6 AND/OR: 4 (`L-meta-23428`, `L-meta-23324`, `L-meta-23807`, `L-meta-23488`: todos TIMEOUT 10 min → `out_of_time`)
   - 5×5 AND/OR: 2 (`L-meta-21266` TIMEOUT 60 s → `out_of_time`; `L-meta-20750` UNSAT en 2.61 s → `statement_seems_false`)
   - 5×5 AND/OR/NOT: 3 (`L-meta-19689`, `L-meta-20570`, `L-meta-19694`: todos TIMEOUT 60 s → `out_of_time`)
-  - two-lit 6 pts: 5 (`L-meta-24388` UNSAT en 4.43 s → `statement_seems_false`; `L-meta-23383` UNSAT en 3.82 s → `statement_seems_false`; `L-meta-23613`, `L-meta-25126`, `L-meta-25351`, `L-meta-24448`, `L-meta-25087`, `L-meta-24590`: TIMEOUT 60 s → `out_of_time`)
+  - two-lit 6 pts: 8 (`L-meta-24388` UNSAT en 4.43 s → `statement_seems_false`; `L-meta-23383` UNSAT en 3.82 s → `statement_seems_false`; `L-meta-23613`, `L-meta-25126`, `L-meta-24448`, `L-meta-25351`, `L-meta-25087`, `L-meta-24590`: TIMEOUT 60 s → `out_of_time`)
   - Construcción paramétrica corona `n×n`: 1 (`L-meta-25457`: `STOP: withdrawn (proved)` por otro agente durante la compilación)
 - **PRs abiertos:** 0
 - **Tiempo usado:** ~1 h 56 min (tope de 2 h: `17:59`–`19:55`)
