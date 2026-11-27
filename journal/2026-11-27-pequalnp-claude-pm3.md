@@ -46,3 +46,17 @@ Formato: hora | id | qué pedía | resultado | acción | PR
 - 15:57 | L-meta-18613 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
 - 15:59 | L-meta-32579 | Simultaneous selector biases of mixed circuits at every product-gate budget | no es de emparejamiento 3×3 | liberado other | —
 - 16:01 | L-meta-32431 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 3-4 1-5 2-5 0-6 1-6 3 | no es de emparejamiento 3×3 | liberado other | —
+- 16:03 | L-gct-304 | A doubly centred four-by-five permanent level space containing a rank-one plane  | no es de emparejamiento 3×3 | liberado other | —
+- 16:04 | — | CaDiCaL+CEGAR s=12 libre (50 min) | sin respuesta (EXIT 124) | lanzado Kissat s=12 solo AND/OR (sin NOT) en el núcleo libre | —
+- 16:05 | L-meta-17820 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 16:07 | L-pcx-373 | Bounded-width resolution refutes incompatible block quotas with pure NAND extens | no es de emparejamiento 3×3 | liberado other | —
+- 16:09 | L-lib-1037 | Kernels on consecutive overlaps certify a rank budget for matrices observed on i | no es de emparejamiento 3×3 | liberado other | —
+- 16:12 | L-meta-23332 | One-a-side promise: the 4 by 6 bipartite graph with mask 810619 has a fan-in-two | no es de emparejamiento 3×3 | liberado other | —
+- 16:14 | L-clb-075 | Find a fan-in-two AND/OR/NOT circuit under the ranked cyclic witness negation bo | no es de emparejamiento 3×3 | liberado other | —
+- 16:16 | L-meta-18615 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 16:18 | L-lib-898 | Exact number of spaces at the largest mixed dimension of the singular spacing-tw | no es de emparejamiento 3×3 | liberado other | —
+- 16:20 | L-meta-33565 | At fan-in two, one NOT gate saves nothing on edges 0-3 0-4 1-4 0-5 1-5 3-5 0-6 2 | no es de emparejamiento 3×3 | liberado other | —
+- 16:22 | L-lib-1030 | Recovering the column pairing from nonadaptive signed determinants costs a logar | no es de emparejamiento 3×3 | liberado other | —
+- 16:24 | L-lib-1056 | A fixed sparse mask makes binary rank-two approximation error equal the monochro | no es de emparejamiento 3×3 | liberado other | —
+- 16:26 | L-meta-7290 | A step toward: Plane of order 3: every AND/OR list of fan-in at most two accepti | no es de emparejamiento 3×3 | liberado other | —
+- 16:28 | L-pcx-463 | Polynomial calculus projects any affine hidden block with an additive proof-degr | no es de emparejamiento 3×3 | liberado other | —
