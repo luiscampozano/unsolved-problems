@@ -29,3 +29,4 @@ import CSTR.Cores3
 import CSTR.Cores3R4
 import CSTR.Cores3R5
 import CSTR.Catalog3ThreeExtra
+import CSTR.Catalog3ThreeZ3

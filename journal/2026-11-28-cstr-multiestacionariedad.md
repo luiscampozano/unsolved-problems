@@ -47,6 +47,12 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Errores:** (1) un reemplazo de texto dejó mal la sangría del script; lo corregí. (2) cvc5 no respetaba su límite de tiempo y se colgaba en una red; lo envolví en subprocesos con tope duro de 40 s.
 - **3 especies:** Z3 está corriendo sobre las 565; corrida parcial: de las primeras 86, 78 únicas y 8 sin respuesta a tiempo; ninguna multiestacionaria.
 
+### Sexta sesión de la fase 4 (28 nov, 1 h): las 565 de 3 especies
+- **Sorpresa:** Z3 encontró **3 redes multiestacionarias no heredadas** (724, 772, 845) que el muestreo de 20.000 puntos no vio. Verifiqué el modelo de Z3 de forma exacta en racionales y lo pasé a Lean. Corrige lo que había dicho antes ("nunca apareció la señal").
+- **Formulación más fina:** con x = (1,1,1), las entradas y salidas se eliminan de forma exacta; quedan solo las 3 coordenadas de y y las 6 constantes, en 26 casos según el signo de yᵢ − 1. Pasa los controles (81/81 multiestacionarias y 57/57 únicas en 2 especies) y resolvió la mayoría de las difíciles.
+- **Resultado (565 no heredadas):** 545 únicas, 3 multiestacionarias nuevas, 17 abiertas (Z3 no termina). Las 11 heredadas salen todas multiestacionarias, como debe ser.
+- **Lección:** la evidencia numérica no basta; el muestreo aleatorio puede pasar por alto regiones pequeñas del espacio de parámetros.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
@@ -65,4 +71,5 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
 - Las 107 que el paper resuelve con teoría de deficiencia.
 - Pasar la no degeneración a Lean.
-- Terminar con Z3 las 565 de 3 especies; pasar a Lean las pruebas de unicidad (o extraer certificados).
+- Las 17 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
+- Revisión externa con Gemini antes de publicar en Zenodo.
