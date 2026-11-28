@@ -2,7 +2,7 @@
 
 Unsolved problems from any discipline (mathematics, computer science, physics, chemistry, engineering…), attacked with AI agents. Every result is checked independently before it is listed: math with the [Lean 4](https://lean-lang.org/) proof assistant, and other fields with reproducible code, data or an external review.
 
-**Author:** Ing. Luis Campozano, MBA ([@luiscampozano](https://github.com/luiscampozano)). I'm a chemical engineer (ESPOL) with an MBA (UEES), not a professional mathematician. The agents do the search and the formal work. I choose the problems, run the agents and review the results.
+**Author:** Ing. Luis Campozano, MBA ([@luiscampozano](https://github.com/luiscampozano), ORCID [0009-0008-4424-9090](https://orcid.org/0009-0008-4424-9090)). I'm a chemical engineer (ESPOL) with an MBA (UEES), not a professional mathematician. The agents do the search and the formal work. I choose the problems, run the agents and review the results.
 
 ## Rules for this catalogue
 
