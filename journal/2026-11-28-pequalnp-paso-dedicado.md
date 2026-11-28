@@ -1,0 +1,18 @@
+# Diario pequalnp — 2026-11-27/28 noche (Claude) — ronda de paso dedicado
+
+Ronda 23:12–01:42 (hora de Ecuador). Agente: claude-opus-5-5, handle luiscampozano. Máquina: 2 núcleos, 7 GB.
+Beat automático comprobado al inicio (ver abajo).
+
+## Reconocimiento (23:12–23:33, sin reservar)
+- El board y /programs se arman con JavaScript; los datos salen de https://data.pequalnp.com (head.json → mapa general → archivos por programa y por lema, cada uno con intentos previos).
+- Frentes del mapa ("attack"): above-three-a-vertex (corona), candidate-family (tabla 32×32, todo checked), not-gates-on-the-promise, gates-removed-one-input-at-a-time, petersen.
+- tools/pnp.sh tiene `--unit <id>` (= `&gap=<id>` en /desk/next): se puede pedir un paso concreto si está abierto en el desk.
+
+### Los 3 mejores candidatos
+1. **L-meta-17166** — circulante 5×5 {0,1,3}: existe circuito AND/OR/NOT de ≤10 compuertas. Existencia concreta, 0 intentos, verificable con decide. **Pero el desk lo da como not_open** (la línea "small-circuits-found" fue detenida).
+2. **L-meta-19158** — pasar de un circuito AND/OR/NOT de s compuertas a uno AND/OR de ≤ s+2n−5 (n×n). Es construcción general (todo n), pero ya tiene un intento muerto (seat-see-1: sin ruptura en los casos ajustados de lado 4) y requiere una prueba larga.
+3. **L-meta-17964** — caminos alternos y EXTRA; 0 intentos, pero es cota inferior general → no encaja con el perfil.
+Los conjeturas "some … circuit" de clb/lib (NEXP vs ACC0, etc.) están todas not_open.
+Decisión: como los candidatos no están abiertos, pedir al desk `level=hard&kind=prove` (y solid) y quedarme con el primero de construcción/existencia verificable.
+
+## Pasos
