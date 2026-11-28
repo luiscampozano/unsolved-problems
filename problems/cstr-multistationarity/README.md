@@ -88,7 +88,8 @@ Removing a species from a core gives an embedded network; if that one were multi
 
 - 20,000 samples per network: **no steady state with det(−J) < 0 in any of the 622 undecided networks** (57 on two species, 565 on three). The search found exact witnesses for 9 of the 11 networks that were multistationary only by inheritance (and none outside them) (`Catalog3ThreeExtra.lean`), as a check that it works.
 - Exact partial result (`scripts/steady_det.py`): substituting the steady-state relation `d_i = (u_i + (S r)_i)/x_i` into det(−J) gives a polynomial with **only positive coefficients for 73 of the 622** (14 two-species, 59 three-species). For those, det(−J) > 0 at every positive steady state, for all parameters. Uniqueness then follows by degree theory when trajectories stay bounded; that step is not formalized and boundedness is not automatic for networks like `A → 2A`.
-- Status: the 622 are **conjecturally monostationary** (strong numerical evidence), not proved.
+- **Exact proofs of uniqueness for 27 of the 57 two-species undecided networks** (`scripts/descartes2.py`, `scripts/concave2.py`, results in `catalog/descartes_r3_n2.json`): any positive steady state has its coordinates among the positive roots of the resultants Res(f1, f2); Descartes' rule of signs, applied for every possible sign of the coefficients whose sign depends on the parameters, leaves at most one positive root (25 networks, after factoring the resultants and, when only one coordinate is pinned, using one of the equations for the other); for 2 more, each species enters the other's equation linearly and a convex curve meets a concave one at most once. These are exact computer-algebra proofs (sympy), not yet Lean. Control: the same tests reject all 81 known multistationary two-species networks (0 false proofs).
+- Status: 27 proved monostationary (exact, not Lean); the other 595 **conjecturally monostationary** (strong numerical evidence).
 
 ### Literature check (step 4.1)
 

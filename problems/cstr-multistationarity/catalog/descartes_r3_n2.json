@@ -1,0 +1,458 @@
+{
+ "8": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "10": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "12": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 1
+  },
+  "how": "both resultants"
+ },
+ "15": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 2,
+   "x1": 4
+  },
+  "how": null
+ },
+ "17": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 2
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "18": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "19": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "20": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 2
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "21": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 2
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "22": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 4
+  },
+  "how": "convex/concave curves (scripts/concave2.py)"
+ },
+ "23": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "25": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 2,
+   "x1": 3
+  },
+  "how": null
+ },
+ "26": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": null
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "28": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 2
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "29": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 1
+  },
+  "how": "both resultants"
+ },
+ "30": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 1
+  },
+  "how": "both resultants"
+ },
+ "31": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "32": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 3
+  },
+  "how": null
+ },
+ "33": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "35": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "36": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "37": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 4
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "41": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "42": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 3
+  },
+  "how": null
+ },
+ "43": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 4
+  },
+  "how": null
+ },
+ "52": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 1
+  },
+  "how": "Res fixes x1; f1 fixes x0"
+ },
+ "56": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "57": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 4
+  },
+  "how": null
+ },
+ "58": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "59": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "60": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "61": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 2,
+   "x1": 2
+  },
+  "how": null
+ },
+ "63": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 1
+  },
+  "how": "both resultants"
+ },
+ "64": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 1
+  },
+  "how": "Res fixes x1; f1 fixes x0"
+ },
+ "65": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "76": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "77": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 1
+  },
+  "how": "both resultants"
+ },
+ "81": {
+  "ok": false,
+  "sign_changes": {
+   "x0": null,
+   "x1": null
+  },
+  "how": null
+ },
+ "85": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "86": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "87": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "89": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 2
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "90": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 2
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "91": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": "convex/concave curves (scripts/concave2.py)"
+ },
+ "96": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 3
+  },
+  "how": "Res fixes x0; f1 fixes x1"
+ },
+ "97": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 1
+  },
+  "how": "both resultants"
+ },
+ "101": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "105": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 2,
+   "x1": 2
+  },
+  "how": null
+ },
+ "106": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 2,
+   "x1": 2
+  },
+  "how": null
+ },
+ "108": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 3,
+   "x1": 3
+  },
+  "how": null
+ },
+ "110": {
+  "ok": true,
+  "sign_changes": {
+   "x0": 1,
+   "x1": 4
+  },
+  "how": "Res fixes x0; f2 fixes x1"
+ },
+ "127": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "128": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "129": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "130": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "131": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 4,
+   "x1": 4
+  },
+  "how": null
+ },
+ "150": {
+  "ok": false,
+  "sign_changes": {
+   "x0": 2,
+   "x1": 2
+  },
+  "how": null
+ }
+}

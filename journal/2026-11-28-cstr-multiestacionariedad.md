@@ -31,6 +31,14 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **9 testigos nuevos** (de 11) para redes que solo eran multiestacionarias por herencia, verificados en Lean. La búsqueda no encontró ninguno fuera de esas 11, lo que respalda que el método detecta lo que hay.
 - **Errores:** (1) el muestreo sin la condición u > 0 daba det negativo en todas: el signo solo importa en estados estacionarios. (2) Las 3 redes "nuevas" ya estaban marcadas como heredadas; no son atómicas. (3) Para no creer ciegamente en "350 de 350 candidatos", probé el detector con núcleos fabricados que sí heredan, y los detecta.
 
+### Cuarta sesión de la fase 4 (28 nov, 1 h): unicidad con 2 especies
+- **Idea:** si dos estados estacionarios existen, sus coordenadas son raíces positivas del resultante de las dos ecuaciones. La regla de signos de Descartes acota cuántas raíces positivas hay.
+- **Problema:** varios coeficientes tienen signo que depende de los parámetros (por ejemplo d + k₃ − k₁). Primer intento: 0 de 57.
+- **Arreglo:** no hace falta saber el signo; basta que **cualquier** signo posible deje como máximo un cambio. Con eso, más factorizar los resultantes y usar una de las ecuaciones cuando el resultante fija solo una coordenada: **25 de 57**.
+- **Curvas cóncava y convexa:** cuando cada especie entra de forma lineal en la ecuación de la otra, una curva es convexa y la otra cóncava, y se cortan a lo más una vez: **2 más (27 de 57)**.
+- **Control:** el mismo método falla en las 81 redes de 2 especies que sí son multiestacionarias (0 falsas pruebas). La primera corrida del control perdió su salida; la repetí en 4 procesos en paralelo.
+- Son demostraciones exactas por álgebra computacional (sympy), todavía no en Lean.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
