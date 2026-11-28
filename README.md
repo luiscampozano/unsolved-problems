@@ -15,6 +15,7 @@ Unsolved problems from any discipline (mathematics, computer science, physics, c
 | # | Field | Problem | Source | Result | Status | Files |
 |---|-------|---------|--------|--------|--------|-------|
 | 1 | Computer science (complexity) | L-meta-24145: an AND/OR/NOT circuit of fan-in two with at most 10 gates that represents a given 5-vertex graph (mask 283549) | [pequalnp.com](https://pequalnp.com), the open attack on P vs NP | A circuit with **9 gates** | ✅ Accepted by the project's Lean checker and merged ([PR #34404](https://github.com/open-goat/pequalnp-proofs/pull/34404), 2026-11-26) | [`results/pequalnp/`](results/pequalnp/) |
+| 2 | Mathematics (number theory) | OEIS A085265: every positive integer except 1 and 13 is a positive squarefree number plus a positive square | [Left to Solve](https://lefttosolve.com/p/oeis-a085265) | Reduction R1: 1 and 13 excluded and 2–12 proved; the rest split into H1 (14 ≤ n < 10⁶, finite check) and H2 (n ≥ 10⁶, sieve) | ✅ Accepted by the Lean kernel, axioms audited, merged and credited ([PR #11207](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11207), 2026-11-27) | [`results/lefttosolve/`](results/lefttosolve/) |
 
 ## How the work is done
 
