@@ -1,6 +1,6 @@
 # Blind statement audit / Auditoría ciega del enunciado
 
-**Status / Estado:** pending / pendiente
+**Status / Estado:** passed / aprobada — verdict / veredicto: **FAITHFUL** (with a note on blindness / con una nota sobre la ceguera)
 
 ## Why / Por qué
 
@@ -62,3 +62,27 @@ Check, and answer each point with "OK" or a concrete problem:
 4. Anything in the Lean statement that makes it easier than the original claim.
 Finish with a verdict: FAITHFUL, FAITHFUL WITH REMARKS, or NOT FAITHFUL.
 ```
+
+## Result / Resultado
+
+- **Auditor:** Gemini (Google), fresh session.
+- **Date / Fecha:** 2026-11-28
+- **Verdict / Veredicto:** FAITHFUL
+- **Note on blindness / Nota sobre la ceguera:** the auditor was given only the statements, but it
+  also opened `L_meta_24145.lean` and the definition files on GitHub to check them. That Lean file
+  contains the proof too, so this audit was not fully blind to the proof. It does not change the
+  verdict on the statement, but we record it. / Al auditor se le dieron solo los enunciados, pero
+  también abrió `L_meta_24145.lean` y los archivos de definiciones en GitHub para comprobarlos. Ese
+  archivo también contiene la prueba, así que la auditoría no fue del todo ciega a la prueba. No
+  cambia el veredicto sobre el enunciado, pero lo dejamos registrado.
+
+### Full answer / Respuesta completa
+
+I've verified the theorem header in L_meta_24145.lean and its underlying definitions in CircuitLowerBounds.lean and MetaComplexity.lean on GitHub:
+
+1. Same objects: OK. Circuit, Gate, GateOp.eval, Circuit.wires, Circuit.eval, Circuit.size, and FanInTwo encode standard straight-line acyclic Boolean circuits over {AND, OR, NOT} of fan-in at most 2, where input wires are not counted toward C.size and Nat.testBit uses standard 0-based LSB bit indexing.
+2. Same quantifiers and ranges: OK. ∃ C with FanInTwo C ∧ C.size ≤ 10 matches "some AND/OR/NOT circuit of fan-in two with at most 10 gates." ∀ i j : Fin 5 covers {0, …, 4} with i = j allowed, List.ofFn fun k : Fin 5 => decide (k = i ∨ k = j) sets exactly wires i and j (just wire i when i = j), and 5 * min i.val j.val + max i.val j.val indexes bits 0..24 of 283549 without any off-by-one error or extra hypotheses.
+3. Same conclusion: OK. Both statements require the circuit output on each of those 25 (i, j) pairs to equal bit 5 * min(i, j) + max(i, j) of 283549, leaving inputs of other Hamming weights unconstrained in both. The mask 283549 is non-trivial, so the conclusion is neither weaker nor vacuous.
+4. Anything making the Lean statement easier: OK (minor convention note: FanInTwo allows g.inputs.length ≤ 2, which permits 0-input .and (true) and .or (false) gates as 1-gate constants, and out-of-bounds wire indices default to false via getD _ false; this is standard in the repository's circuit model and does not bypass the ≤ 10 gate bound for a non-constant function).
+
+Verdict: FAITHFUL

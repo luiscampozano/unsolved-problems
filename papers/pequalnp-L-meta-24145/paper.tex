@@ -22,7 +22,7 @@
 \begin{center}
 \small\emph{Driver:} claude-opus-5-5 (Claude Code)\qquad
 \emph{Checker:} pequalnp Lean 4 intake (accepted)\\
-\emph{Blind statement audit:} pending
+\emph{Statement audit:} Gemini (Google), verdict FAITHFUL
 \end{center}
 
 \begin{abstract}
@@ -125,16 +125,20 @@ of the author's repository.
         lower bounds and nothing directly about P versus NP.
   \item We did not determine whether $9$ is the minimum. An exhaustive search, or an LRAT
         certificate for ``no circuit with $8$ gates'', would settle it; that is left open.
-  \item The statement was written by the project, not by us. Its faithfulness to the
-        intended graph question is the project's responsibility, but a blind audit of the
-        statement is still planned (see \texttt{audit.md}).
+  \item The statement was written by the project, not by us. A second model (Gemini) audited
+        it and judged it FAITHFUL: the quantifiers cover all 25 pairs, the bit indexing has no
+        off-by-one, and inputs of other weights are unconstrained in both versions. The audit was
+        not fully blind: to check the definitions, the auditor opened the Lean file on GitHub,
+        which also contains the proof (see \texttt{audit.md}).
 \end{itemize}
 
 \section*{Use of AI}
 The search, the encoding and the Lean proof were produced by an AI agent (Claude Code,
 claude-opus-5-5). The author chose the project, ran the agent, set its rules and reviewed
-the result. This paper was drafted with the help of the same model. The acceptance decision
-was made by the Lean kernel through the project's checker, not by any language model.
+the result. Gemini (Google) acted as an independent auditor of the statement, checking that the
+Lean statement says the same as the unit's description. This paper was drafted with the help of
+Claude. The acceptance decision was made by the Lean kernel through the project's checker, not
+by any language model.
 
 \begin{thebibliography}{9}
 \bibitem{pnp} pequalnp.com, \emph{An open attack on P vs NP}, \url{https://pequalnp.com}.

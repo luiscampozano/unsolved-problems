@@ -8,7 +8,7 @@ código LaTeX, el PDF, los scripts que cita y una auditoría ciega del enunciado
 
 | Result / Resultado | English | Español | Audit / Auditoría |
 |---|---|---|---|
-| pequalnp L-meta-24145: a 9-gate fan-in-two circuit | [PDF](pequalnp-L-meta-24145/paper.pdf) | [PDF](pequalnp-L-meta-24145/paper.es.pdf) | [pending](pequalnp-L-meta-24145/audit.md) |
+| pequalnp L-meta-24145: a 9-gate fan-in-two circuit | [PDF](pequalnp-L-meta-24145/paper.pdf) | [PDF](pequalnp-L-meta-24145/paper.es.pdf) | [FAITHFUL (Gemini)](pequalnp-L-meta-24145/audit.md) |
 | OEIS A085265: formal reduction R1 | [PDF](oeis-a085265-R1/paper.pdf) | [PDF](oeis-a085265-R1/paper.es.pdf) | [FAITHFUL (Gemini)](oeis-a085265-R1/audit.md) |
 
 Build / Compilar: `latexmk -pdf paper.tex` and `latexmk -pdf paper.es.tex`.
