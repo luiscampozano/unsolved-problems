@@ -11,7 +11,7 @@
 | 0 | Repo, Python and Lean set up | ✅ done |
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
-| 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to 242 of the 243 injective two-reaction networks |
+| 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to all 243 injective two-reaction networks (id 384 by splitting into two 4-species blocks); the other 107 unique by Z3 |
 | 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all but 6 of 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
 | 5 | Write-up and outside review | open |
 
@@ -88,7 +88,7 @@ Removing a species from a core gives an embedded network; if that one were multi
 
 ### Nondegenerate multistationarity in Lean (step 2.3)
 
-`CSTR/Nondeg.lean` defines the Jacobian of the fully open field exactly over ℚ and its determinant (cofactor expansion), and `NondegMultistationary`: two different positive steady states with invertible Jacobian at both, the standard notion. Checked against the Python determinants. Proved for the 35 two-reaction networks, the 81 two-species three-reaction networks, the 3 new Z3 networks and their cores, the 9 inheritance-only witnesses, the 4 two-species cores and **all 272 atoms** (`Nondeg*.lean`). Three atom witnesses had a degenerate second steady state (det J = 0) and were replaced by nondegenerate ones. Not yet run on the 1,008 three-species catalog witnesses.
+`CSTR/Nondeg.lean` defines the Jacobian of the fully open field exactly over ℚ and its determinant (cofactor expansion), and `NondegMultistationary`: two different positive steady states with invertible Jacobian at both, the standard notion. Checked against the Python determinants. Proved for the 35 two-reaction networks, the 81 two-species three-reaction networks, the 3 new Z3 networks and their cores, the 9 inheritance-only witnesses, the 4 two-species cores **all 272 atoms** and **all 1,008 three-species catalog witnesses** (`Nondeg*.lean`): every multistationary network in this project is nondegenerately multistationary, proved in Lean. Three atom witnesses had a degenerate second steady state (det J = 0) and were replaced by nondegenerate ones.
 
 ### Atoms decided by Z3 (step 4.4c)
 

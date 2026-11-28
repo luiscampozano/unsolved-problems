@@ -10,10 +10,10 @@ Status: ✅ proved in Lean · 🧮 checked by exact computation (not yet in Lean
 | 1.3 | Classify: Jacobian criterion / witness / undecided | 🧮 243 / 35 / 107 (paper: 244 / 35 / 107) | `scripts/classify.py` |
 | 2.1 | Definition of a multistationary fully open CFSTR | ✅ | `CSTR/Basic.lean` |
 | 2.2 | The 35 multistationary two-reaction networks | ✅ 35/35 | `CSTR/Catalog2.lean` |
-| 2.3 | Nondegeneracy of the witnesses in Lean | ✅ for the 35, the 81 two-species, the new networks and cores, and all 272 atoms; ⬜ the 1,008 three-species catalog | `CSTR/Nondeg*.lean` |
+| 2.3 | Nondegeneracy of the witnesses in Lean | ✅ all: the 35, the 81 two-species, the 1,008 three-species, the new networks and cores, and all 272 atoms | `CSTR/Nondeg*.lean` |
 | 3.1 | General injectivity theorem (Craciun–Feinberg) | ✅ | `CSTR/Injective.lean` |
 | 3.2 | Apply it to the injective two-reaction networks with ≤ 3 species | ✅ 73/73 | `CSTR/Unique2.lean` |
-| 3.3 | Apply it to those with 4 to 8 species | ✅ 169/170 (id 384, 8 species, left: its 8×8 determinant is too large for `simp`; needs a block-diagonal lemma) | `CSTR/Unique2Four*.lean`, `CSTR/Unique2N*.lean` |
+| 3.3 | Apply it to those with 4 to 8 species | ✅ 170/170 (id 384, `A+B ⇄ C+D ; E+F ⇄ G+H`: its two reactions share no species, so uniqueness for one 4-species block, applied twice, gives it; `CSTR/Unique384.lean`) | `CSTR/Unique2Four*.lean`, `CSTR/Unique2N*.lean` |
 | 3.4 | The 107 settled by the CRN Toolbox in the paper | 🧮 all 107 unique by Z3 (7 also by the Deficiency One Theorem) | `catalog/z3_r2.json`, `scripts/deficiency.py` |
 | 4.1 | Literature check for three-reaction classifications | 🧮 none found: Joshi–Shiu (2013) stop at two reactions; Tang–Xu (2021) at two reactions; Yao–Sadeghimanesh–England (2024) label ~104k fully open networks only by one-reaction theory, inheritance from the 35 two-reaction atoms, or absence of positive feedback (so the 4 + 261 non-inherited ones are not covered by their methods); Banaji's NAUTY lists (1,312 fully open 2-species 3-reaction networks) carry no multistationarity labels | `README.md` §References |
 | 4.2 | Three reactions, two species: 151 networks | ✅ 13 unique, 81 multistationary (4 not inherited); 57 open | `CSTR/Catalog3Two.lean`, `CSTR/Unique3Two.lean` |

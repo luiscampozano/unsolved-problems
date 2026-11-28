@@ -65,6 +65,8 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Codificación con variables auxiliares:** variables nuevas para los términos Nᵢ y las leyes de conservación de las reacciones como restricciones redundantes. Resolvió 5 de las 11 abiertas de 3 especies. **Quedan 6 abiertas** (323, 657, 932, 933, 1550, 1568), cada una con un solo caso de 13 que ni Z3 (con cajas recursivas) ni cvc5 deciden; 27.000 programas lineales por red no encontraron testigo.
 - **La red 386 no existe (paso 1.2):** comparando por partición de molecularidad, la única diferencia está en (2,1,1,1,1,1) con m = 7: el paper dice 7 y hay exactamente 6, aun permitiendo reacciones triviales, repetidas o de flujo. El total correcto es 385; el paper probablemente contó una red dos veces. También explica nuestras 243 inyectivas contra sus 244.
 - **No degeneración en Lean (paso 2.3):** definí el jacobiano exacto y su determinante en Lean, comprobé que coincide con Python, y demostré "multiestacionaria no degenerada" para las 35, las 81 de 2 especies, las redes nuevas y los 272 átomos. Tres testigos de átomos tenían determinante 0 en un estado; los reemplacé.
+- **Red 384 en Lean (fase 3 completa, 243/243):** `A+B ⇄ C+D ; E+F ⇄ G+H` tiene dos reacciones sin especies en común. En vez del determinante de 8×8, demostré la unicidad para un bloque de 4 especies y la apliqué dos veces (`Fin.addCases`). Salió al primer intento.
+- **No degeneración también para los 1.008 del catálogo de 3 especies.** Tres partes se quedaron sin memoria al correr en paralelo con Mathlib; las repetí solas.
 - **Errores:** (1) el reparto en subcasos era demasiado lento (cientos de cajas); lo cambié por la codificación auxiliar. (2) Otra vez importé un script sin protección `__main__` y se volvió a ejecutar; ya lo protegí.
 
 ## Lemas de Mathlib usados
@@ -81,7 +83,5 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 8. **Un filtro con error de sintaxis generó 218 teoremas en lugar de 2.** Detuve la corrida y la repetí con el filtro corregido.
 
 ## Pendiente
-- Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
-- No degeneración en Lean para los 1.008 testigos del catálogo de 3 especies.
 - Las 6 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
 - Revisión externa con Gemini antes de publicar en Zenodo.

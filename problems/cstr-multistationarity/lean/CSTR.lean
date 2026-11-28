@@ -42,3 +42,11 @@ import CSTR.NondegCores
 import CSTR.NondegCoresZ3
 import CSTR.NondegAtoms1
 import CSTR.NondegAtoms2
+import CSTR.Unique384
+import CSTR.NondegCatalog3Three1
+import CSTR.NondegCatalog3Three2
+import CSTR.NondegCatalog3Three3
+import CSTR.NondegCatalog3Three4
+import CSTR.NondegCatalog3Three5
+import CSTR.NondegCatalog3Three6
+import CSTR.NondegCatalog3Three7
