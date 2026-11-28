@@ -24,3 +24,5 @@ import CSTR.Unique2N7_1
 import CSTR.Unique2N7_2
 import CSTR.Unique3Three
 import CSTR.Unique3Two
+import CSTR.Cores
+import CSTR.Cores3

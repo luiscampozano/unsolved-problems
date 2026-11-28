@@ -1,0 +1,1752 @@
+[
+ {
+  "core": "A → 2A ; A + B → B + C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 2
+ },
+ {
+  "core": "A → A + B ; A + C → 0 ; B → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 0 ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; B → 2A ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → C ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 0 ; B → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → A ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 0 ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 0 ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → B ; A + C → C ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 0 ; B → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 0 ; B → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → C ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → C ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → A + B ; A + C → C ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 0 ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → 2B ; A + C → 0 ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 0 ; B → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2A ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 0 ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → B ; A + C → 0 ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A + B → 0 ; A + C → C ; B + C → 2C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; A + B → B + C ; B + C → 0",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B + C → 2C ; C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → B + C ; C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; B → 2A ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; B → A + C ; B + C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → A + B ; B → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → 2C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → 2C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → A + C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; B + C → 2C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → C ; 2C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; B → C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → A + C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → A + C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → A + C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → 2C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B + C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → B + C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → 2C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B + C → A ; B + C → 2C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; 2C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; 2C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → B + C ; 2C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → B ; A + C → 2C ; B + C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → 2C ; 2C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B + C → 2C ; 2C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → A + C ; B + C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → A + B ; A + C → C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → 2B ; A + C → C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; B → B + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A + B → A ; A + C → 2A ; B + C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → 2C ; C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → 2B ; A + C → C ; B + C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → A + B ; A + C → C ; B + C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; B → 2C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → B + C ; C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → 2C ; C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B + C → 2C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; 2B → C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → C ; 2C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; 2B → B + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A + B → A ; A + C → 2A ; B + C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; 2B → 2C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; B + C → 2C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → 2C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → 2C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → B + C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → 2B ; A + C → 2C ; B + C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → 2C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B + C → 2C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → B + C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → 2C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → B + C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → A + B ; A + C → 2C ; B + C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → 2C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → 2B ; A + C → C ; B + C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B + C → 2C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A + B → A ; A + C → 2C ; B + C → 2C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; B → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; B + C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → 2C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A + C ; 2C → A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; B + C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; 2C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → 2C ; 2C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → 2C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 2A ; 2C → B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B + C → 2C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → 2C ; B + C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A + C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B + C → 2C ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A + C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A + C ; 2C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → 2C ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → B + C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B + C → 2C ; 2C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 2A ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → A + C ; C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 2A ; 2C → 2B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 2A ; 2C → B + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → 2A ; 2C → 2A",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → A + C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → A + C ; B + C → A + B",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; B + C → A + B ; B + C → A + C",
+  "directed_reactions": 3,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → 2C ; 2B → A ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 2
+ },
+ {
+  "core": "A → B + C ; A + B → C ; 2B → A + C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 2
+ },
+ {
+  "core": "A → B + C ; A + B → 2C ; 2B → A + C ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 2
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → 0 ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; A + B → 0 ; A + C → 0 ; C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; A → B ; B → A ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; A → A + C ; A + B → 0 ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → 0 ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → B + C ; A + C → 0 ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 0 ; A + C → B + C ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; A + B → 0 ; A + C → A ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → 0 ; 2B → 2C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → 2B ; A + C → 0 ; 2B → 2A ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; A → B + C ; A + B → 0 ; C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; A + B → 0 ; A + C → B ; C → B + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → A + C ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 0 ; B + C → A ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 0 ; B + C → A ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 0 ; B + C → A ; B + C → 2C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; 2A → B ; B → 2A ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 0 ; 2B → A ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 0 ; A + C → B + C ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B + C ; B + C → 0 ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B + C ; B + C → 0 ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → B + C ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "2A → B + C ; A + B → 0 ; B + C → 2A ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B + C → 0 ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; 2A → 2C ; A + B → 0 ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; 2A → 2B ; 2B → 2A ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; 2A → A + B ; A + B → 2A ; B + C → 0",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; 2B → C ; C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → C ; A + B → A + C ; C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; A + C → A + B ; C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + B → 2C ; C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → C ; A + B → 2C ; C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → 2A ; B → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A + C ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → B ; B → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → B + C ; A + C → C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A + C ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → B + C ; B → A + C ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A + C ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → B + C ; B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 2A ; A + C → B ; B → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A + C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 2C ; B → A + C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → B + C ; B → 2C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → 2C ; B → A ; B + C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 2A ; B → 2C ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → A + C ; A + C → 2A ; B → 2C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 2B ; 2B → A + C ; C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → A + C ; B → A ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → C ; A + B → A + C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → A + C ; A + C → A + B ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → 2C ; B → A ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → C ; A + B → 2C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → 2B ; 2B → A + C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → C ; 2B → B + C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → 2C ; B → A ; C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → C ; 2B → 2C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B + C ; B → C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → C ; 2B → A + C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2B → 2C ; C → A + B ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + B → C ; 2B → 2C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2C ; B → C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; 2A → A ; A + B → B + C ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2A ; A + B → B + C ; B + C → A + B ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → 2A ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B + C ; B → 2A ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → B ; B → 2A ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B + C ; B → A + C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B + C ; B → B + C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B + C ; B → 2C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; B + C → A ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; B → A + C ; B + C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → A ; A + C → B ; B → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → A + C ; B → 2C ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → C ; 2B → A ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → B ; 2B → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; 2B → A ; B + C → C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → 2A ; A + C → B ; B → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → A + C ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → A + B ; B → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → A + B ; A + C → B ; B → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → B + C ; B → A + C ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → A + C ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B + C ; B → A + C ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → B ; B + C → A ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + C → B ; B → A + C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → B ; B + C → A ; B + C → 2C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; A + C → A + B ; C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; 2C → 2A ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; B → 2C ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; 2C → A + B ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; B → 2C ; B + C → A + C ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → C ; C → 2A ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; 2B → C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → C ; 2B → C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + B → A + C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → C ; A + B → A + C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A + C ; A + C → A + B ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; 2B → 2C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2B → 2C ; C → A + B ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → C ; A + B → C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → C ; 2B → A ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → C ; 2B → C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → C ; 2B → A ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; 2B → A ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → A ; B + C → A ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2A → 2B ; 2B → 2A ; 2C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; 2B → A ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → A ; B + C → A ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → B + C ; 2B → A ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → A ; B + C → A ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → A + C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; 2B → A + C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 2B ; 2B → A + C ; B + C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; B → A + C ; 2C → A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → 2C ; 2A → B + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; 2B → A ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; 2B → A ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; 2B → A ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; B → A + C ; B + C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; 2B → A ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → A + C ; 2B → A ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → B ; B → A + C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → C ; A + B → 2C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → 2C ; 2B → A ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; B → 2C ; 2C → 2A ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → B + C ; 2B → A ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → B + C ; 2B → A ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → C ; A + B → B + C ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → B + C ; B + C → A + B ; C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → 2C ; 2B → A ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2A → 2B ; 2B → 2A ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → 2A ; B + C → A ; 2C → B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → C ; 2B → A + C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → 2C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → C ; 2B → 2C ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → B + C ; 2B → C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → A + C ; C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → B + C ; 2B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + C → 2B ; 2B → A + C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → 2C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → B + C ; 2B → 2C ; B + C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → 2C ; B + C → 2A ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → B + C ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → 2C ; 2B → B + C ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → B + C ; B + C → 2B ; 2C → 2A",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → 2C ; 2C → 2A ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → B + C ; 2B → A ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → B + C ; B + C → A + B ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A + B → B + C ; A + C → B + C ; B + C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2B → A ; 2B → 2C ; 2C → A + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2A → 2B ; 2B → 2A ; C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → 2A ; B + C → A ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2A → 2B ; 2B → 2A ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; A + B → 2C ; 2B → 2A ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → 2A ; B + C → A ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2A → 2B ; 2B → 2A ; 2C → 2B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → 2A ; B + C → A ; 2C → B + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2A → 2B ; 2B → 2A ; 2C → B + C",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B + C ; 2B → A + C ; B + C → A ; 2C → A + B",
+  "directed_reactions": 4,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "0 → A + B ; 2A → C ; A + B → 0 ; B + C → C ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → B ; B → A ; B → 2C ; 2C → B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → B ; B → 2A ; B → 2C ; 2C → B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → 2C ; 2A → B ; B → 2A ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → B + C ; B → A ; B + C → A ; 2C → B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A + C → B ; B → A + C ; 2B → 2C ; 2C → 2B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → B + C ; B → A ; B + C → A ; 2C → 2B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → 2C ; A + C → B ; B → A + C ; 2C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → 2C ; B → A ; 2C → A ; 2C → B + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; A → 2C ; B → A ; B + C → 2C ; 2C → B + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → C ; A + B → B + C ; B → A ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → B ; 2A → C ; A + B → B + C ; B + C → A + B ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → A + C ; A + B → A ; A + B → C ; C → A + B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → A ; A + C → B ; B → A + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; 2A → B ; B → 2A ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; A + B → A ; B → A + B ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; A + B → A ; B → A + C ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → B ; B → A + C ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; A + B → A ; B + C → B ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → C ; 2B → C ; C → A + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A → 2C ; B → B + C ; B + C → B ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + B → C ; B + C → B ; C → A + B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → B ; A + C → C ; B → A + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + B → B + C ; B + C → A + B ; C → A + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + B → B + C ; A + C → C ; C → A + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; A + C → B + C ; B → B + C ; B + C → A + C",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → C ; A + B → A ; 2B → B + C ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; 2B → B + C ; B + C → 2B ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → C ; 2B → B + C ; B + C → 2B ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → C ; A + B → A ; 2B → 2C ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; A + B → A ; 2B → 2C ; C → 2A ; 2C → 2B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → A + B ; 2A → C ; 2B → 2C ; C → 2A ; 2C → 2B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; 2B → A ; B + C → A ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; 2A → C ; 2B → A ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → B + C ; 2B → A ; 2B → C ; C → 2B",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → 2C ; B → 2A ; 2B → A ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; A → 2C ; B → 2C ; 2B → A ; 2C → A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ },
+ {
+  "core": "A → 2B ; 2A → C ; 2B → A ; 2B → C ; C → 2A",
+  "directed_reactions": 5,
+  "supersets_in_catalog": 1
+ }
+]

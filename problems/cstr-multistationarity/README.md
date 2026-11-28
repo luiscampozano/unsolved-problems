@@ -65,6 +65,19 @@ A wider witness search (2,000 more trials each, concentrations from 1/1000 to 10
 
 "Not inherited" is relative to the reversible catalogs here: Joshi & Shiu's atoms also use irreversible subnetworks, so these 261 are candidates, not yet atoms.
 
+### Minimal cores (step 4.4)
+
+For each non-inherited network we searched the subsets of its directed reactions, smallest first, for a multistationary sub-CFSTR (`scripts/minimal_subcfstr.py`; species are not removed).
+
+- **Two species:** the 4 new networks reduce to 4 irreversible three-reaction cores, all certified in Lean (`Cores.lean`):
+  `A → 2A ; A → B ; A + B → 2A` · `A → 2A ; A → B ; 2B → 2A` · `A → 2A ; A → B ; 2B → A + B` · `A → 2A ; A + B → A ; A + B → B`.
+- **Three species:** the 261 networks yield **350 distinct minimal cores** up to relabelling of species (137 with 3 directed reactions, 175 with 4, 38 with 5); 9 networks have no proper multistationary sub-CFSTR. All **137 irreversible three-reaction cores are certified in Lean** (`Cores3.lean`, list in `catalog/cores_r3_n3.json`).
+- No core needs fewer than 3 directed reactions, consistent with the two-reaction classification.
+
+### Literature check (step 4.1)
+
+No classification of fully open networks with three non-flow reactions was found. Joshi & Shiu (2013) and Tang & Xu (2021) stop at two reactions; Yao, Sadeghimanesh & England (2024) build a dataset of ~104,000 labelled fully open networks, but their multistationary labels come from one-reaction theory or inheritance from the two-reaction atoms, so networks that do not inherit (like the 4 + 261 here) are outside those methods; Banaji's NAUTY enumeration lists 1,312 fully open two-species three-reaction networks without multistationarity labels. This is a search, not a proof of novelty.
+
 ## How a result is verified
 
 - **Multistationary** = `CSTR.Multistationary n rx`: positive rate constants (reactions, inflows, outflows) and two different positive concentration vectors that are both steady states of the mass-action field. Exact rational witness, checked by the kernel (`decide +kernel`, no `native_decide`). Nondegeneracy (nonzero Jacobian determinant at both points) is checked in exact rationals in Python, not yet in Lean.
