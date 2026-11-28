@@ -20,9 +20,9 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 
 ### Segunda sesión de la fase 4 (28 nov, 1 h)
 - **Núcleos de 2 especies en Lean:** los 4 núcleos irreversibles de 3 reacciones quedaron demostrados (`Cores.lean`), con axiomas estándar.
-- **Núcleos de 3 especies:** las 261 redes no heredadas se reducen a **350 núcleos mínimos distintos** (137 de 3 reacciones dirigidas, 175 de 4, 38 de 5). En 9 redes no hay subred propia multiestacionaria. Los **137 núcleos de 3 reacciones quedaron demostrados en Lean** (`Cores3.lean`).
+- **Núcleos de 3 especies:** las 261 redes no heredadas se reducen a **350 núcleos mínimos distintos** (137 de 3 reacciones dirigidas, 175 de 4, 38 de 5). En 9 redes no hay subred propia multiestacionaria. **Los 350 núcleos quedaron demostrados en Lean** (`Cores3.lean`, `Cores3R4.lean`, `Cores3R5.lean`).
 - **Literatura:** no encontramos una clasificación de redes totalmente abiertas con tres reacciones. Joshi y Shiu (2013) y Tang y Xu (2021) llegan a dos reacciones. El conjunto de datos de Yao, Sadeghimanesh y England (2024) etiqueta unas 104.000 redes, pero solo por teoría de una reacción o herencia de los átomos de dos reacciones; nuestras redes no heredadas quedan fuera de esos métodos. Las listas de Banaji (NAUTY) no traen etiquetas de multiestacionariedad. Es una búsqueda, no una prueba de novedad.
-- **Error:** el script de núcleos importaba `retry_generic`, que lee argumentos de la línea de comandos al importarse; quité el import.
+- **Error:** el script de núcleos importaba `retry_generic`, que lee argumentos de la línea de comandos al importarse; quité el import. Además, el generador para núcleos de 4 y 5 reacciones cortaba las constantes de velocidad en 3; lo corregí antes de verificar.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
@@ -43,4 +43,3 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - Las 107 que el paper resuelve con teoría de deficiencia.
 - Pasar la no degeneración a Lean.
 - Minimalidad quitando especies (no solo reacciones), para llegar a átomos en el sentido de Joshi y Shiu.
-- Certificar en Lean los 213 núcleos de 4 y 5 reacciones.

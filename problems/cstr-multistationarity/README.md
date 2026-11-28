@@ -71,7 +71,7 @@ For each non-inherited network we searched the subsets of its directed reactions
 
 - **Two species:** the 4 new networks reduce to 4 irreversible three-reaction cores, all certified in Lean (`Cores.lean`):
   `A → 2A ; A → B ; A + B → 2A` · `A → 2A ; A → B ; 2B → 2A` · `A → 2A ; A → B ; 2B → A + B` · `A → 2A ; A + B → A ; A + B → B`.
-- **Three species:** the 261 networks yield **350 distinct minimal cores** up to relabelling of species (137 with 3 directed reactions, 175 with 4, 38 with 5); 9 networks have no proper multistationary sub-CFSTR. All **137 irreversible three-reaction cores are certified in Lean** (`Cores3.lean`, list in `catalog/cores_r3_n3.json`).
+- **Three species:** the 261 networks yield **350 distinct minimal cores** up to relabelling of species (137 with 3 directed reactions, 175 with 4, 38 with 5); 9 networks have no proper multistationary sub-CFSTR. **All 350 cores are certified in Lean** (`Cores3.lean`, `Cores3R4.lean`, `Cores3R5.lean`; list in `catalog/cores_r3_n3.json`).
 - No core needs fewer than 3 directed reactions, consistent with the two-reaction classification.
 
 ### Literature check (step 4.1)

@@ -26,3 +26,5 @@ import CSTR.Unique3Three
 import CSTR.Unique3Two
 import CSTR.Cores
 import CSTR.Cores3
+import CSTR.Cores3R4
+import CSTR.Cores3R5
