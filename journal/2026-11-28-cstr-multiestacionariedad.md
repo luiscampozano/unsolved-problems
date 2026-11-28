@@ -69,6 +69,11 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **No degeneración también para los 1.008 del catálogo de 3 especies.** Tres partes se quedaron sin memoria al correr en paralelo con Mathlib; las repetí solas.
 - **Errores:** (1) el reparto en subcasos era demasiado lento (cientos de cajas); lo cambié por la codificación auxiliar. (2) Otra vez importé un script sin protección `__main__` y se volvió a ejecutar; ya lo protegí.
 
+### Novena sesión (28 nov, 1 h 30 min): las 6 abiertas
+- **Certificados de Farkas:** con el segundo estado fijo, las condiciones son lineales en las constantes; que no haya solución equivale a un certificado μ ≥ 0 (teorema de Motzkin). En 2.400 puntos de los casos difíciles siempre existe. Intenté convertirlo en prueba con μ constante por cajas, verificado con Z3 en solo 3 variables, con mapas locales cerca de y = 1 (dividiendo filas y columnas por potencias de ρ, lo que equivale a reescalar desigualdades y constantes). Certificó cientos de cajas, pero no cerró: en parte de la región el margen del certificado es diminuto (−3·10⁻⁶).
+- **Yices (MCSAT), un tercer solucionador:** decidió en 0,5 s el caso difícil de la 932 → única. Las otras 5 (323, 657, 933, 1550, 1568) resistieron 10 min con dos formulaciones distintas.
+- **Estado final de la fase 4:** 3 especies: 1.022 multiestacionarias, 836 únicas, **5 abiertas**, todas con un solo caso de 13 sin decidir y con evidencia fuerte de unicidad.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
@@ -83,5 +88,5 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 8. **Un filtro con error de sintaxis generó 218 teoremas en lugar de 2.** Detuve la corrida y la repetí con el filtro corregido.
 
 ## Pendiente
-- Las 6 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
+- Las 5 de 3 especies que ningún solucionador resuelve (323, 657, 933, 1550, 1568); núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
 - Revisión externa con Gemini antes de publicar en Zenodo.

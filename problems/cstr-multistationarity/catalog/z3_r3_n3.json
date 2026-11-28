@@ -6881,7 +6881,7 @@
   "per_case_ms": 40000
  },
  "932": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
@@ -6889,7 +6889,7 @@
    "unsat",
    "unsat",
    "unsat",
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -6898,7 +6898,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "12 cases Z3; hard case (-1,1,-1) by Yices (MCSAT), scripts/yices_case.py"
  },
  "933": {
   "z3": "unknown",
