@@ -39,6 +39,14 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Control:** el mismo método falla en las 81 redes de 2 especies que sí son multiestacionarias (0 falsas pruebas). La primera corrida del control perdió su salida; la repetí en 4 procesos en paralelo.
 - Son demostraciones exactas por álgebra computacional (sympy), todavía no en Lean.
 
+### Quinta sesión de la fase 4 (28 nov, 1 h): clasificación completa con 2 especies
+- **Herramienta nueva: Z3**, un solucionador que decide de forma completa la aritmética real no lineal. Pregunta: ¿existen dos estados estacionarios positivos distintos para algunos parámetros positivos? Si responde *unsat*, no existen. A diferencia del muestreo, esto sí es una prueba (aunque Z3 no entrega un certificado verificable).
+- **Reducciones exactas:** por escalamiento de cada especie, el primer estado puede fijarse en (1, 1); por escalamiento del tiempo, d₀ = 1; y x ≠ y se divide en casos.
+- **Resultado:** las **57 redes de 2 especies son únicas**, cada una en menos de un segundo. Con las 13 inyectivas y las 81 multiestacionarias, **la familia de 2 especies y 3 reacciones queda clasificada por completo** (151 redes).
+- **Controles:** Z3 responde *sat* (sí hay dos estados) en las 81 multiestacionarias conocidas, y coincide con las 27 pruebas algebraicas de la sesión anterior. Segundo solucionador independiente (cvc5): confirma 42 de 57, en 15 se acaba el tiempo, y no hay ningún desacuerdo.
+- **Errores:** (1) un reemplazo de texto dejó mal la sangría del script; lo corregí. (2) cvc5 no respetaba su límite de tiempo y se colgaba en una red; lo envolví en subprocesos con tope duro de 40 s.
+- **3 especies:** Z3 está corriendo sobre las 565; corrida parcial: de las primeras 86, 78 únicas y 8 sin respuesta a tiempo; ninguna multiestacionaria.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
@@ -57,4 +65,4 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
 - Las 107 que el paper resuelve con teoría de deficiencia.
 - Pasar la no degeneración a Lean.
-- Demostrar la unicidad de las 622 sin decidir (deficiencia, teoría de grado o eliminación + regla de Descartes).
+- Terminar con Z3 las 565 de 3 especies; pasar a Lean las pruebas de unicidad (o extraer certificados).

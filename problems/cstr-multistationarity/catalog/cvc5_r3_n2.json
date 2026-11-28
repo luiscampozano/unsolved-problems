@@ -1,0 +1,497 @@
+{
+ "8": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "10": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "12": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "15": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "17": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "18": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "19": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "20": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "21": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "22": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "23": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "25": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "26": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "28": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "29": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "30": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "31": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "32": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "33": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "35": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "36": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "37": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "41": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "42": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "43": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "52": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "56": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "57": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "58": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "59": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "60": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "61": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "63": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "64": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "65": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "76": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "77": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "81": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "85": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "86": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "87": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "89": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "90": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "91": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "96": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "97": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "101": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "105": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "106": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "108": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "110": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "127": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "128": {
+  "z3": "timeout",
+  "cases": [],
+  "model": null
+ },
+ "129": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "130": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "131": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ },
+ "150": {
+  "z3": "unique",
+  "cases": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "model": null
+ }
+}
