@@ -60,6 +60,13 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Las 17 abiertas:** ninguna contiene uno de los 272 átomos. Nueva reducción exacta: intercambiar los dos estados convierte el patrón de signos p en −p, así que bastan 13 de los 26 casos (pasa los controles). Con eso salieron 6 más: **quedan 11 abiertas**, y en 10 de ellas falta un solo caso de 13. cvc5 tampoco las resuelve en 4 minutos.
 - **Error:** un testigo salió con los dos estados de determinante negativo (probablemente hay un tercer estado); la rutina de testigos por programación lineal no lo reconstruyó, así que lo armé directo del modelo de Z3. Otro: importar un script sin protección `__main__` lo volvió a ejecutar completo.
 
+### Octava sesión (28 nov, 2 h 10 min): lo que faltaba
+- **Las 107 del paper (paso 3.4):** Z3 dice que las 107 tienen un solo estado, como el paper (que usó el CRN Toolbox). Tres necesitaron la codificación con variables auxiliares. La teoría de deficiencia clásica (Teorema de Deficiencia Uno) cubre solo 7.
+- **Codificación con variables auxiliares:** variables nuevas para los términos Nᵢ y las leyes de conservación de las reacciones como restricciones redundantes. Resolvió 5 de las 11 abiertas de 3 especies. **Quedan 6 abiertas** (323, 657, 932, 933, 1550, 1568), cada una con un solo caso de 13 que ni Z3 (con cajas recursivas) ni cvc5 deciden; 27.000 programas lineales por red no encontraron testigo.
+- **La red 386 no existe (paso 1.2):** comparando por partición de molecularidad, la única diferencia está en (2,1,1,1,1,1) con m = 7: el paper dice 7 y hay exactamente 6, aun permitiendo reacciones triviales, repetidas o de flujo. El total correcto es 385; el paper probablemente contó una red dos veces. También explica nuestras 243 inyectivas contra sus 244.
+- **No degeneración en Lean (paso 2.3):** definí el jacobiano exacto y su determinante en Lean, comprobé que coincide con Python, y demostré "multiestacionaria no degenerada" para las 35, las 81 de 2 especies, las redes nuevas y los 272 átomos. Tres testigos de átomos tenían determinante 0 en un estado; los reemplacé.
+- **Errores:** (1) el reparto en subcasos era demasiado lento (cientos de cajas); lo cambié por la codificación auxiliar. (2) Otra vez importé un script sin protección `__main__` y se volvió a ejecutar; ya lo protegí.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
@@ -74,9 +81,7 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 8. **Un filtro con error de sintaxis generó 218 teoremas en lugar de 2.** Detuve la corrida y la repetí con el filtro corregido.
 
 ## Pendiente
-- Encontrar la red 386 que falta.
 - Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
-- Las 107 que el paper resuelve con teoría de deficiencia.
-- Pasar la no degeneración a Lean.
-- Las 11 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
+- No degeneración en Lean para los 1.008 testigos del catálogo de 3 especies.
+- Las 6 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
 - Revisión externa con Gemini antes de publicar en Zenodo.

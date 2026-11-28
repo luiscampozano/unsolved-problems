@@ -3188,11 +3188,11 @@
   "per_case_ms": 40000
  },
  "538": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -3205,7 +3205,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "z3_aux (auxiliary variables + conservation identities)"
  },
  "546": {
   "z3": "unique",
@@ -4024,7 +4024,7 @@
   "per_case_ms": 40000
  },
  "656": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
@@ -4032,7 +4032,7 @@
    "unsat",
    "unsat",
    "unsat",
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -4041,7 +4041,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "z3_aux (auxiliary variables + conservation identities)"
  },
  "657": {
   "z3": "unknown",
@@ -8473,9 +8473,9 @@
   "per_case_ms": 3000
  },
  "1143": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -8490,7 +8490,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "z3_aux (auxiliary variables + conservation identities)"
  },
  "1148": {
   "z3": "unique",
@@ -10059,9 +10059,9 @@
   "per_case_ms": 3000
  },
  "1547": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -10076,7 +10076,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "z3_aux (auxiliary variables + conservation identities)"
  },
  "1548": {
   "z3": "unique",
@@ -11000,24 +11000,24 @@
   "per_case_ms": 150000
  },
  "1861": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
-   "unknown",
    "unsat",
    "unsat",
    "unsat",
-   "unknown",
    "unsat",
-   "unknown",
+   "unsat",
+   "unsat",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "z3_aux (auxiliary variables + conservation identities)"
  },
  "1862": {
   "z3": "unique",

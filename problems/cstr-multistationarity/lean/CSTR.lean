@@ -33,3 +33,12 @@ import CSTR.Catalog3ThreeZ3
 import CSTR.CoresZ3
 import CSTR.Atoms1
 import CSTR.Atoms2
+import CSTR.Nondeg
+import CSTR.NondegCatalog2
+import CSTR.NondegCatalog3Two
+import CSTR.NondegCatalog3ThreeZ3
+import CSTR.NondegCatalog3ThreeExtra
+import CSTR.NondegCores
+import CSTR.NondegCoresZ3
+import CSTR.NondegAtoms1
+import CSTR.NondegAtoms2
