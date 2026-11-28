@@ -53,6 +53,13 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Resultado (565 no heredadas):** 545 únicas, 3 multiestacionarias nuevas, 17 abiertas (Z3 no termina). Las 11 heredadas salen todas multiestacionarias, como debe ser.
 - **Lección:** la evidencia numérica no basta; el muestreo aleatorio puede pasar por alto regiones pequeñas del espacio de parámetros.
 
+### Séptima sesión de la fase 4 (28 nov, 1 h): átomos decididos con Z3
+- **Núcleos de las 3 redes nuevas:** 724 → `A → A + B ; B → A ; A → 2C ; 2C → A` (4 reacciones); 772 → `A → A + B ; C → A ; 2B → 2C`; 845 → `A → A + B ; 2C → A ; B → C`. Certificados en Lean.
+- **Otra corrección importante:** al rehacer la minimalidad con Z3 en vez de muestreo, **201 de los 357 "candidatos a átomo" no eran átomos**: contienen una subred más pequeña que también es multiestacionaria y que el muestreo no vio. Verifiqué las 201 con testigos exactos en racionales.
+- **Clausura:** reduciendo esas 201 hasta el final salen **272 átomos** (4 de 2 especies; 247 de 3 especies con 3 reacciones; 21 con 4 reacciones). Los 272 están certificados en Lean como multiestacionarios; que sean mínimos lo decide Z3.
+- **Las 17 abiertas:** ninguna contiene uno de los 272 átomos. Z3 y cvc5 siguen corriendo sobre ellas.
+- **Error:** un testigo salió con los dos estados de determinante negativo (hay un tercer estado); mi rutina de testigos lo descartaba por no tener signos opuestos y lo reconstruí directo del modelo de Z3. Otro: importar un script sin protección `__main__` lo volvió a ejecutar completo.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 

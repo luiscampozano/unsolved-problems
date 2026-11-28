@@ -27,6 +27,6 @@ if __name__ == "__main__":
                 v = {"z3": "timeout", "cases": [], "model": None, "per_case_ms": ms}
             if i not in out or out[i]["z3"] != "unique": out[i] = v
             json.dump(out, open(dst, "w"), indent=1)
-            if time.time() - t0 > 540: print("time budget reached", flush=True); pool.terminate(); break
+            if time.time() - t0 > float(__import__("os").environ.get("BUDGET", "540")): print("time budget reached", flush=True); pool.terminate(); break
     from collections import Counter
     print(len(out), Counter(v["z3"] for v in out.values()), flush=True)

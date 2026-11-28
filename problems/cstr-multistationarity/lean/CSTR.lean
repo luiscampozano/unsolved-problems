@@ -30,3 +30,6 @@ import CSTR.Cores3R4
 import CSTR.Cores3R5
 import CSTR.Catalog3ThreeExtra
 import CSTR.Catalog3ThreeZ3
+import CSTR.CoresZ3
+import CSTR.Atoms1
+import CSTR.Atoms2

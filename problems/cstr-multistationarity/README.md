@@ -12,7 +12,7 @@
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
 | 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to 242 of the 243 injective two-reaction networks |
-| 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all but 17 of 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 354 atom candidates certified |
+| 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all but 17 of 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
 | 5 | Write-up and outside review | open |
 
 ## Results
@@ -81,6 +81,15 @@ Removing a species from a core gives an embedded network; if that one were multi
 - **Two-species cores (4):** removing either species leaves a one-species network whose steady-state equation is `c0 + c1 x + c2 x² = 0` with `c0 > 0` and `c2 ≤ 0`, which has exactly one positive root. So none of the 4 inherits from a smaller network by removing species.
 - **Three-species cores (350):** for every core and every species, the embedded two-species network gave no witness (exact search plus the det-sign search below). The detector was checked on cores built to inherit, and it finds them.
 - Together with the reaction-minimality above, the **354 cores are atom candidates**: certified multistationary in Lean, with no smaller multistationary network found by removing reactions or species. "Candidate" because the absence of smaller witnesses is a search result, not a proof.
+
+### Atoms decided by Z3 (step 4.4c)
+
+Sampling can miss small multistationary regions (see below), so the minimality checks were redone with Z3 (`scripts/z3_atoms.py`, `scripts/z3_atom_closure.py`): a network is an **atom** if it is multistationary and every network obtained by deleting one directed reaction or one species is monostationary (Z3 *unsat*; one deletion at a time suffices because multistationarity is inherited upward).
+
+- Of the 357 cores found by sampling (4 + 350 + 3 from the Z3 networks), **156 are atoms** and **201 are not**: each of the 201 contains a smaller multistationary sub-network that sampling missed. All 201 sub-networks were confirmed with an exact rational witness (`catalog/nonatoms_witnesses.json`).
+- Reducing those 201 down to atoms gives the closed list: **272 atoms** (`catalog/atoms_z3.json`): 4 on two species with 3 reactions, 247 on three species with 3 reactions, 21 on three species with 4 reactions. Every one is **certified multistationary in Lean** (`Atoms1.lean`, `Atoms2.lean`); minimality rests on Z3.
+- This supersedes the "354 atom candidates" above, which over-counted.
+- None of the 17 open networks contains any of the 272 atoms.
 
 ### The undecided networks (step 4.5)
 

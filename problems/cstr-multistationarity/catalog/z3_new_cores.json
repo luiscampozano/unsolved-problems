@@ -1,0 +1,38 @@
+{
+ "724": [
+  {
+   "core": "A → A + B ; B → A ; A → 2C ; 2C → A",
+   "directed_reactions": 4,
+   "remove_species": {
+    "A": "unique",
+    "B": "unique",
+    "C": "unique"
+   },
+   "atom_candidate": true
+  }
+ ],
+ "772": [
+  {
+   "core": "A → A + B ; C → A ; 2B → 2C",
+   "directed_reactions": 3,
+   "remove_species": {
+    "A": "unique",
+    "B": "unique",
+    "C": "unique"
+   },
+   "atom_candidate": true
+  }
+ ],
+ "845": [
+  {
+   "core": "A → A + B ; 2C → A ; B → C",
+   "directed_reactions": 3,
+   "remove_species": {
+    "A": "unique",
+    "B": "unique",
+    "C": "unique"
+   },
+   "atom_candidate": true
+  }
+ ]
+}
