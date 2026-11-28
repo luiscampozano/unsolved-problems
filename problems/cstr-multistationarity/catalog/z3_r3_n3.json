@@ -1919,23 +1919,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "327": {
   "z3": "unique",
@@ -3215,23 +3202,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "546": {
   "z3": "unique",
@@ -4064,23 +4038,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "657": {
   "z3": "unknown",
@@ -4097,23 +4058,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "666": {
   "z3": "unique",
@@ -6947,23 +6895,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "933": {
   "z3": "unknown",
@@ -6980,23 +6915,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "936": {
   "z3": "unique",
@@ -8565,26 +8487,13 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "1148": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
@@ -8598,23 +8507,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 60000
+  "per_case_ms": 150000
  },
  "1152": {
   "z3": "unique",
@@ -10177,23 +10073,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1548": {
   "z3": "unique",
@@ -10256,28 +10139,14 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1551": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
-   "unknown",
    "unsat",
    "unsat",
    "unsat",
@@ -10290,22 +10159,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1552": {
   "z3": "unique",
@@ -10355,30 +10212,16 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1587": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
-   "unknown",
    "unsat",
    "unsat",
    "unsat",
@@ -10388,40 +10231,15 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
    "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1606": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
-   "unknown",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -10437,7 +10255,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1639": {
   "z3": "multistationary",
@@ -11103,7 +10921,7 @@
   "per_case_ms": 10000
  },
  "1815": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
@@ -11117,23 +10935,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown"
+   "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1826": {
   "z3": "unique",
@@ -11175,7 +10980,7 @@
   "per_case_ms": 3000
  },
  "1856": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
@@ -11183,20 +10988,7 @@
    "unsat",
    "unsat",
    "unsat",
-   "unknown",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
    "unsat",
    "unsat",
    "unsat",
@@ -11205,7 +10997,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1861": {
   "z3": "unknown",
@@ -11222,23 +11014,10 @@
    "unsat",
    "unsat",
    "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
-   "unsat",
-   "unknown",
-   "unsat",
-   "unsat",
-   "unsat",
-   "unknown",
-   "unsat",
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 10000
+  "per_case_ms": 150000
  },
  "1862": {
   "z3": "unique",

@@ -6,7 +6,7 @@ For each species, by the sign of y_i - 1:
 - y_i != 1: d_i = N_i / (y_i - 1); need d_i > 0 and u_i > 0, i.e. N_i (y_i-1) > 0 and
   (N_i - (S k)_i (y_i - 1)) (y_i - 1) > 0;
 - y_i = 1: need N_i = 0 (d_i can then be taken large, so d_i > 0 and u_i > 0 hold).
-Time scaling: k_0 = 1. All 3^n sign patterns except y = x are checked; 'unsat' for all means at
+Time scaling: k_0 = 1. Sign patterns up to the symmetry p -> -p (swap the two steady states and rescale) are checked; 'unsat' for all means at
 most one positive steady state for all positive parameters."""
 import itertools, sys
 import sympy as sp
@@ -33,6 +33,8 @@ def query(net, timeout_ms=60000):
     verdicts = []
     for pat in itertools.product((-1, 0, 1), repeat=n):
         if all(p == 0 for p in pat): continue
+        # swapping the two steady states and rescaling maps pattern p to -p: keep one of each pair
+        if next(p for p in pat if p != 0) > 0: continue
         cons = []
         for i, p in enumerate(pat):
             yi = env[f"y{i}"]

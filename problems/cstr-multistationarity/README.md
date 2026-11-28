@@ -12,7 +12,7 @@
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
 | 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to 242 of the 243 injective two-reaction networks |
-| 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all but 17 of 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
+| 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all but 11 of 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
 | 5 | Write-up and outside review | open |
 
 ## Results
@@ -89,7 +89,7 @@ Sampling can miss small multistationary regions (see below), so the minimality c
 - Of the 357 cores found by sampling (4 + 350 + 3 from the Z3 networks), **156 are atoms** and **201 are not**: each of the 201 contains a smaller multistationary sub-network that sampling missed. All 201 sub-networks were confirmed with an exact rational witness (`catalog/nonatoms_witnesses.json`).
 - Reducing those 201 down to atoms gives the closed list: **272 atoms** (`catalog/atoms_z3.json`): 4 on two species with 3 reactions, 247 on three species with 3 reactions, 21 on three species with 4 reactions. Every one is **certified multistationary in Lean** (`Atoms1.lean`, `Atoms2.lean`); minimality rests on Z3.
 - This supersedes the "354 atom candidates" above, which over-counted.
-- None of the 17 open networks contains any of the 272 atoms.
+- None of the open networks contains any of the 272 atoms.
 
 ### The undecided networks (step 4.5)
 
@@ -101,11 +101,11 @@ Sampling can miss small multistationary regions (see below), so the minimality c
 - **All 57 two-species undecided networks are monostationary by a complete decision procedure** (`scripts/z3_unique2.py`). The question "are there two distinct positive steady states for some positive parameters?" is a sentence of nonlinear real arithmetic; after exact symmetry reductions (fix the first steady state at (1, …, 1) by scaling each species, fix d₀ = 1 by scaling time, split x ≠ y lexicographically) Z3's nlsat answers *unsat* for every case of every network, in under a second each. Controls: the same query answers *sat* for all 81 known multistationary two-species networks, and agrees with the 27 exact proofs above. Cross-check with an independent solver (cvc5, same encoding): cvc5 confirms *unique* for 42 of the 57 and times out on 15 (40 s cap), with no disagreement (`catalog/cvc5_r3_n2.json`).
 - **So the bimolecular reversible fully open networks with three reactions on two species are completely classified**: 13 injective + 57 monostationary = 70 with at most one steady state, 81 multistationary (Lean witnesses). The 81 are proved in Lean; the uniqueness side rests on Lean (13), exact computer algebra (27) and SMT decision procedures (all 57). Not yet a Lean proof.
 - **Three species (`catalog/z3_r3_n3.json`):** a sharper encoding (`scripts/z3_unique3.py`) eliminates inflows and outflows exactly and splits by the sign of each yᵢ − 1; it passes the same controls (81/81 multistationary, 57/57 unique on two species). Result on the 565 non-inherited undecided networks:
-  - **545 unique** (unsat in every case);
+  - **551 unique** (unsat in every case);
   - **3 multistationary and not inherited**, missed by all sampling: ids 724 (`A ⇄ A+B ; A ⇄ B ; A ⇄ 2C`), 772 (`A ⇄ A+B ; A ⇄ C ; 2B ⇄ 2C`), 845 (`A ⇄ A+B ; A ⇄ 2C ; B ⇄ C`). Z3's models were checked exactly in rationals and turned into Lean witnesses (`Catalog3ThreeZ3.lean`), each with det J of opposite signs at the two steady states;
-  - **17 open** (solver timeout): ids 323, 538, 656, 657, 932, 933, 1143, 1148, 1547, 1550, 1551, 1568, 1587, 1606, 1815, 1856, 1861.
+  - **11 open** (solver timeout): ids 323, 538, 656, 657, 932, 933, 1143, 1547, 1550, 1568, 1861. For 10 of them only 1 of the 13 sign cases is undecided (the symmetry p → −p halves the 26 cases); none contains any of the 272 atoms; cvc5 also times out on them.
   - The 11 networks multistationary only by inheritance all come out *sat*, as they must.
-- Status: two species complete; three species: 545 unique (Z3), 3 new multistationary (Lean), 17 open.
+- Status: two species complete; three species: 551 unique (Z3), 3 new multistationary (Lean), 11 open.
 
 ### Literature check (step 4.1)
 

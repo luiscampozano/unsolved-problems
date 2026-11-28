@@ -57,8 +57,8 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Núcleos de las 3 redes nuevas:** 724 → `A → A + B ; B → A ; A → 2C ; 2C → A` (4 reacciones); 772 → `A → A + B ; C → A ; 2B → 2C`; 845 → `A → A + B ; 2C → A ; B → C`. Certificados en Lean.
 - **Otra corrección importante:** al rehacer la minimalidad con Z3 en vez de muestreo, **201 de los 357 "candidatos a átomo" no eran átomos**: contienen una subred más pequeña que también es multiestacionaria y que el muestreo no vio. Verifiqué las 201 con testigos exactos en racionales.
 - **Clausura:** reduciendo esas 201 hasta el final salen **272 átomos** (4 de 2 especies; 247 de 3 especies con 3 reacciones; 21 con 4 reacciones). Los 272 están certificados en Lean como multiestacionarios; que sean mínimos lo decide Z3.
-- **Las 17 abiertas:** ninguna contiene uno de los 272 átomos. Z3 y cvc5 siguen corriendo sobre ellas.
-- **Error:** un testigo salió con los dos estados de determinante negativo (hay un tercer estado); mi rutina de testigos lo descartaba por no tener signos opuestos y lo reconstruí directo del modelo de Z3. Otro: importar un script sin protección `__main__` lo volvió a ejecutar completo.
+- **Las 17 abiertas:** ninguna contiene uno de los 272 átomos. Nueva reducción exacta: intercambiar los dos estados convierte el patrón de signos p en −p, así que bastan 13 de los 26 casos (pasa los controles). Con eso salieron 6 más: **quedan 11 abiertas**, y en 10 de ellas falta un solo caso de 13. cvc5 tampoco las resuelve en 4 minutos.
+- **Error:** un testigo salió con los dos estados de determinante negativo (probablemente hay un tercer estado); la rutina de testigos por programación lineal no lo reconstruyó, así que lo armé directo del modelo de Z3. Otro: importar un script sin protección `__main__` lo volvió a ejecutar completo.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
@@ -78,5 +78,5 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
 - Las 107 que el paper resuelve con teoría de deficiencia.
 - Pasar la no degeneración a Lean.
-- Las 17 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
+- Las 11 de 3 especies que Z3 no resuelve; núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
 - Revisión externa con Gemini antes de publicar en Zenodo.
