@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}{Lema}
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  literate={≤}{{$\le$}}1 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1
+           {≠}{{$\ne$}}1 {ℕ}{{$\mathbb{N}$}}1}
+
+\title{Una reducción formal de la conjetura de A085265:\\
+\large todo entero salvo 1 y 13 es un libre de cuadrados más un cuadrado}
+\author{Ing.\ Luis Campozano, MBA\\\small\texttt{github.com/luiscampozano}}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Agente:} claude-opus-5-5 (Claude Code)\qquad
+\emph{Verificador:} CI de Left to Solve en Lean 4 (aceptado)\\
+\emph{Auditoría ciega del enunciado:} pendiente
+\end{center}
+
+\begin{abstract}
+La sucesión A085265 de la OEIS reúne los números que son un libre de cuadrados positivo más
+un cuadrado positivo. Una conjetura de 2011 registrada ahí dice que solo faltan el $1$ y el
+$13$. Damos una reducción de esta conjetura, verificada por el núcleo de Lean~4: probamos que
+$1$ y $13$ no son representables y que todo $n$ con $2 \le n \le 12$ sí lo es, y mostramos que
+la conjetura completa se sigue de dos enunciados, un rango finito $H_1$ ($14 \le n < 10^6$) y
+una cola analítica $H_2$ ($n \ge 10^6$). La reducción fue aceptada e integrada al catálogo de
+Left to Solve como pull request \#11207 el 27 de noviembre de 2026. También reportamos una
+verificación numérica hasta $10^8$. La conjetura sigue abierta: aquí no se prueban $H_1$ ni
+$H_2$.
+\end{abstract}
+
+\section{El problema}
+
+\begin{definition}
+Un entero positivo $n$ es un \emph{término} si $n = s + k^2$ para algunos enteros $s \ge 1$ y
+$k \ge 1$ con $s$ libre de cuadrados.
+\end{definition}
+
+A085265 es la sucesión de los términos~\cite{oeis}. Charles R.\ Greathouse IV registró la
+conjetura de que $a(n) = n+2$ para $n > 11$, es decir, que solo faltan $1$ y $13$ (21 de
+agosto de 2011). Más tarde comentó que el trabajo de Estermann~\cite{estermann} implica que
+solo faltan finitos enteros positivos y que las excepciones probablemente son solo $1$ y $13$.
+Ese comentario da la finitud, pero no una cota explícita, así que la conjetura sigue abierta.
+El catálogo Left to Solve~\cite{lts} la enuncia en Lean así:
+\begin{lstlisting}
+theorem main : ∀ n : ℕ, 1 ≤ n → (IsTerm n ↔ (n ≠ 1 ∧ n ≠ 13))
+\end{lstlisting}
+
+\section{El resultado}
+
+\begin{lemma}\label{lem:small}
+(a) $1$ no es término. (b) $13$ no es término. (c) Todo $n$ con $2 \le n \le 12$ es término.
+\end{lemma}
+
+\begin{proof}
+(a) De $s \ge 1$ y $k \ge 1$ sale $s + k^2 \ge 2$.
+(b) Si $13 = s + k^2$ con $k \ge 1$, entonces $k \le 3$ y $s \in \{12, 9, 4\}$, y ninguno es
+libre de cuadrados ($4 \mid 12$, $9 \mid 9$, $4 \mid 4$).
+(c) Testigos explícitos: $2=1+1$, $3=2+1$, $4=3+1$, $5=1+4$, $6=5+1$, $7=3+4$, $8=7+1$,
+$9=5+4$, $10=1+9$, $11=2+9$, $12=11+1$; en cada caso el primer sumando es libre de cuadrados.
+\end{proof}
+
+\begin{theorem}[Reducción R1]
+Sean
+\[
+H_1:\ \forall n,\ 14 \le n < 10^6 \Rightarrow n \text{ es término},\qquad
+H_2:\ \forall n,\ n \ge 10^6 \Rightarrow n \text{ es término}.
+\]
+Entonces $H_1 \wedge H_2$ implica la conjetura de A085265: para todo $n \ge 1$, $n$ es término
+si y solo si $n \ne 1$ y $n \ne 13$.
+\end{theorem}
+
+\begin{proof}
+La ida es el Lema~\ref{lem:small}(a,b). Para la vuelta, sea $n \ge 1$ con $n \ne 1, 13$. Si
+$n \le 12$, se usa el Lema~\ref{lem:small}(c). Si $14 \le n < 10^6$, se usa $H_1$. Si no,
+$n \ge 10^6$ y se usa $H_2$.
+\end{proof}
+
+El valor de la reducción es que separa dos dificultades de naturaleza distinta. $H_1$ es una
+verificación finita. Es un problema de ingeniería en Lean, porque el catálogo prohíbe
+\texttt{native\_decide} y la verificación debe correr en el núcleo; basta un certificado que
+dé un $k$ para cada $n$ junto con una prueba de libre de cuadrados que el núcleo pueda
+comprobar. $H_2$ es el núcleo analítico. Necesita una criba con constantes explícitas, al
+estilo de Estermann: para un $n$ dado, contar los $k \le \sqrt{n-1}$ tales que algún $p^2$
+divide a $n - k^2$, y mostrar que ese conteo es menor que el total de esos $k$.
+
+\section{Evidencia numérica}
+
+Una criba de números libres de cuadrados (\texttt{numeric\_check.py}, junto a este paper)
+confirma que los únicos que faltan hasta $10^8$ son $1$ y $13$. El $k$ mínimo que funciona es
+pequeño: nunca pasa de $14$ por debajo de $2 \cdot 10^6$ (el máximo aparece primero en
+$n = 38\,845$) y llega a $17$ en $n = 11\,634\,876$ por debajo de $10^8$. Este crecimiento es
+esperable: por el teorema chino del resto se puede elegir $n$ de modo que $p^2 \mid n - k^2$
+para muchos $k$ pequeños a la vez, así que el $k$ mínimo no está acotado y $H_2$ no se resuelve
+con una cota uniforme sobre $k$. Este cálculo es solo evidencia; no forma parte del resultado
+formal.
+
+\section{Verificación}
+
+El archivo Lean prueba el Lema~\ref{lem:small} con \texttt{interval\_cases}, \texttt{nlinarith},
+\texttt{omega} y \texttt{norm\_num}, y el teorema principal por casos. Un detalle técnico:
+\texttt{decide} no puede evaluar \texttt{Squarefree 6} ni \texttt{Squarefree 10} en el núcleo,
+así que los testigos de $7$ y $11$ usan primos ($7 = 3 + 2^2$, $11 = 2 + 3^2$), cuya propiedad
+de libre de cuadrados sale de \texttt{Nat.Prime.squarefree}. El archivo usa solo los axiomas
+estándar \texttt{propext}, \texttt{Classical.choice} y \texttt{Quot.sound}. El CI del catálogo
+lo compiló, auditó sus axiomas y lo integró como
+\href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11207}{pull request \#11207}
+(27 de noviembre de 2026). Hay una copia en
+\href{https://github.com/luiscampozano/unsolved-problems/tree/main/results/lefttosolve}{\texttt{results/lefttosolve/}}.
+
+\section{Límites}
+
+\begin{itemize}
+  \item Es una reducción, no una prueba de la conjetura. La matemática nueva se limita a los
+        casos pequeños y a la división formal; $H_1$ y $H_2$ quedan abiertos como pasos
+        separados.
+  \item La finitud del conjunto de excepciones se sigue del trabajo de
+        Estermann~\cite{estermann}; lo que falta es un umbral explícito, y eso es justo lo que
+        pide $H_2$.
+  \item El enunciado en Lean lo escribió el catálogo, no nosotros. Está prevista una auditoría
+        ciega de su fidelidad a la conjetura de la OEIS (ver \texttt{audit.md}).
+\end{itemize}
+
+\section*{Uso de IA}
+La descomposición, la prueba en Lean y el script numérico los produjo un agente de IA
+(Claude Code, claude-opus-5-5). El autor eligió el problema, ejecutó el agente y revisó el
+resultado. Este paper se redactó con ayuda del mismo modelo. La aceptación la decidió el
+núcleo de Lean a través del CI del catálogo.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, sucesión A085265, \url{https://oeis.org/A085265}.
+\bibitem{estermann} T.~Estermann, Einige S\"atze \"uber quadratfreie Zahlen,
+  \emph{Math.\ Ann.}\ \textbf{105} (1931), 653--662.
+\bibitem{lts} Left to Solve, problema oeis-a085265, \url{https://lefttosolve.com/p/oeis-a085265}.
+\bibitem{pr} Pull request \#11207,
+  \url{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11207}.
+\bibitem{lean} L.~de Moura y S.~Ullrich, The Lean 4 theorem prover and programming language,
+  CADE-28, 2021.
+\end{thebibliography}
+
+\end{document}

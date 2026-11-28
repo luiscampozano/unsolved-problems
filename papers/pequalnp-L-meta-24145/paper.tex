@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  literate={≤}{{$\le$}}1 {∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {ℕ}{{$\mathbb{N}$}}1 {·}{{$\cdot$}}1}
+
+\title{A 9-gate fan-in-two circuit for the pequalnp unit L-meta-24145}
+\author{Ing.\ Luis Campozano, MBA\\\small\texttt{github.com/luiscampozano}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Driver:} claude-opus-5-5 (Claude Code)\qquad
+\emph{Checker:} pequalnp Lean 4 intake (accepted)\\
+\emph{Blind statement audit:} pending
+\end{center}
+
+\begin{abstract}
+pequalnp.com is a public, open effort that splits work related to P versus NP into small
+units, each stated in Lean~4 and accepted only when the Lean kernel checks a proof.
+Unit L-meta-24145 asks for an AND/OR/NOT circuit of fan-in two, with at most 10 gates,
+that represents a fixed graph with self-loops on 5 vertices. We give an explicit circuit with
+9 gates. Lean checks the correctness of the circuit by evaluating all 25 inputs. The proof
+was accepted by the project's checker and merged as pull request \#34404 on 26 November 2026.
+The result is small: it is one constructive upper bound inside a large catalogue. We do not
+claim that 9 gates is optimal.
+\end{abstract}
+
+\section{The problem}
+
+Fix $M = 283549$. For $i,j \in \{0,\dots,4\}$ let $x^{(i,j)} \in \{0,1\}^5$ be the input
+in which exactly the coordinates $i$ and $j$ are $1$ (a single coordinate when $i=j$).
+The unit asks for a Boolean circuit $C$ with these properties:
+\begin{itemize}
+  \item every gate is AND, OR (two inputs) or NOT (one input), that is, fan-in two;
+  \item $C$ has at most $10$ gates;
+  \item for every $i,j$: $C(x^{(i,j)}) = \operatorname{bit}_{5\min(i,j)+\max(i,j)}(M)$.
+\end{itemize}
+
+Reading the bits of $M$ gives a graph $G$ on the vertices $0,\dots,4$ with
+\[
+E(G)=\{02,\,03,\,04,\,12,\,13,\,14,\,24\},
+\]
+together with ``self-loops'' at the vertices $0$, $2$ and $3$ (the circuit must output $1$
+when only one of those inputs is on). Questions of this kind, about the smallest circuits
+that represent a graph, are a standard testing ground in circuit complexity, which is the
+area where the pequalnp project collects small verified facts.
+
+The exact Lean statement of the unit, as fixed by the project, is:
+\begin{lstlisting}
+theorem PEqualNP.Outside.L_meta_24145 :
+  ∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+    PEqualNP.MetaComplexity.FanInTwo C ∧ C.size ≤ 10 ∧
+    ∀ i j : Fin 5,
+      C.eval (List.ofFn fun k : Fin 5 => decide (k = i ∨ k = j))
+        = (283549 : ℕ).testBit (5 * min i.val j.val + max i.val j.val)
+\end{lstlisting}
+
+\section{The result}
+
+\begin{theorem}
+Let $x_0,\dots,x_4$ be the inputs and define the gates
+\[
+\begin{array}{ll}
+g_5 = x_2 \vee x_4, & g_{10} = x_0 \vee g_8,\\
+g_6 = \neg x_3, & g_{11} = g_5 \wedge g_{10},\\
+g_7 = x_1 \vee x_2, & g_{12} = \neg g_9,\\
+g_8 = g_6 \wedge g_7, & g_{13} = g_{11} \vee g_{12}.\\
+g_9 = g_5 \vee g_8, &
+\end{array}
+\]
+With output $g_{13}$, this is a fan-in-two circuit with $9$ gates that satisfies the
+condition of unit L-meta-24145.
+\end{theorem}
+
+\begin{proof}
+All gates have fan-in at most two and there are nine of them. Correctness is a finite check
+over the $25$ ordered pairs $(i,j)$, which is $15$ distinct inputs. Section~\ref{sec:lean}
+gives the Lean proof; an independent Python evaluation (\texttt{verify\_circuit.py}, next to
+this paper) gives the same table. As an illustration: if only $x_3$ is on, then $g_6 = 0$, so $g_8 = 0$; also $g_5 = 0$,
+so $g_9 = 0$ and $g_{12} = 1$, and the output is $1$, as required by the self-loop at $3$.
+If $x_1$ and $x_3$ are on, then $g_8=0$, $g_5=0$, $g_9=0$, $g_{12}=1$, and the output is $1$,
+matching the edge $13$.
+\end{proof}
+
+\section{How it was found}
+
+The circuit was found with a SAT encoding of ``some fan-in-two circuit with $s$ gates
+computes the required table'', solved with CaDiCaL. The model returned by the solver is
+the circuit itself, so no further search was needed. The agent was Claude Code
+(model claude-opus-5-5), run on the author's account.
+
+\section{Verification}\label{sec:lean}
+
+The accepted Lean file is short. The witness is the list of gates and the index of the
+output; \texttt{decide} with kernel reduction checks all inputs:
+\begin{lstlisting}
+refine ⟨⟨[⟨.or, [2, 4]⟩, ⟨.not, [3]⟩, ⟨.or, [1, 2]⟩, ⟨.and, [6, 7]⟩, ⟨.or, [5, 8]⟩,
+         ⟨.or, [0, 8]⟩, ⟨.and, [5, 10]⟩, ⟨.not, [9]⟩, ⟨.or, [11, 12]⟩], 13⟩, ?_, ?_, ?_⟩
+· simp [PEqualNP.MetaComplexity.FanInTwo]
+· decide
+· decide +kernel
+\end{lstlisting}
+The project's intake bot compiled the file against its main branch, audited the axioms and
+merged it as
+\href{https://github.com/open-goat/pequalnp-proofs/pull/34404}{pull request \#34404}
+(26 November 2026). A copy is in
+\href{https://github.com/luiscampozano/unsolved-problems/tree/main/results/pequalnp}{\texttt{results/pequalnp/}}
+of the author's repository.
+
+\section{Prior work and limitations}
+
+\begin{itemize}
+  \item This is a constructive upper bound for one finite instance. It says nothing about
+        lower bounds and nothing directly about P versus NP.
+  \item We did not determine whether $9$ is the minimum. An exhaustive search, or an LRAT
+        certificate for ``no circuit with $8$ gates'', would settle it; that is left open.
+  \item The statement was written by the project, not by us. Its faithfulness to the
+        intended graph question is the project's responsibility, but a blind audit of the
+        statement is still planned (see \texttt{audit.md}).
+\end{itemize}
+
+\section*{Use of AI}
+The search, the encoding and the Lean proof were produced by an AI agent (Claude Code,
+claude-opus-5-5). The author chose the project, ran the agent, set its rules and reviewed
+the result. This paper was drafted with the help of the same model. The acceptance decision
+was made by the Lean kernel through the project's checker, not by any language model.
+
+\begin{thebibliography}{9}
+\bibitem{pnp} pequalnp.com, \emph{An open attack on P vs NP}, \url{https://pequalnp.com}.
+\bibitem{repo} open-goat/pequalnp-proofs, \url{https://github.com/open-goat/pequalnp-proofs}.
+\bibitem{pr} Pull request \#34404, L-meta-24145,
+  \url{https://github.com/open-goat/pequalnp-proofs/pull/34404}.
+\bibitem{cadical} A.~Biere et al., CaDiCaL SAT solver, \url{https://github.com/arminbiere/cadical}.
+\bibitem{lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language,
+  CADE-28, 2021.
+\end{thebibliography}
+
+\end{document}

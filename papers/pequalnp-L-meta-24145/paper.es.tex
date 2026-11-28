@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\newtheorem{theorem}{Teorema}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  literate={≤}{{$\le$}}1 {∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {ℕ}{{$\mathbb{N}$}}1 {·}{{$\cdot$}}1}
+
+\title{Un circuito de fan-in dos con 9 compuertas para el paso L-meta-24145 de pequalnp}
+\author{Ing.\ Luis Campozano, MBA\\\small\texttt{github.com/luiscampozano}}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Agente:} claude-opus-5-5 (Claude Code)\qquad
+\emph{Verificador:} intake de pequalnp en Lean 4 (aceptado)\\
+\emph{Auditoría ciega del enunciado:} pendiente
+\end{center}
+
+\begin{abstract}
+pequalnp.com es un esfuerzo público y abierto que divide el trabajo relacionado con
+P versus NP en pasos pequeños, cada uno enunciado en Lean~4 y aceptado solo cuando el núcleo
+de Lean verifica una prueba. El paso L-meta-24145 pide un circuito AND/OR/NOT de fan-in dos,
+con a lo sumo 10 compuertas, que represente un grafo fijo con lazos sobre 5 vértices. Damos un
+circuito explícito con 9 compuertas. Lean verifica que el circuito es correcto evaluando las
+25 entradas. La prueba fue aceptada por el verificador del proyecto e integrada como pull
+request \#34404 el 26 de noviembre de 2026. El resultado es pequeño: es una cota superior
+constructiva dentro de un catálogo grande. No afirmamos que 9 compuertas sea el mínimo.
+\end{abstract}
+
+\section{El problema}
+
+Sea $M = 283549$. Para $i,j \in \{0,\dots,4\}$ sea $x^{(i,j)} \in \{0,1\}^5$ la entrada en la
+que exactamente las coordenadas $i$ y $j$ valen $1$ (una sola coordenada si $i=j$). El paso
+pide un circuito booleano $C$ con estas propiedades:
+\begin{itemize}
+  \item cada compuerta es AND, OR (dos entradas) o NOT (una entrada), es decir, fan-in dos;
+  \item $C$ tiene a lo sumo $10$ compuertas;
+  \item para todo $i,j$: $C(x^{(i,j)}) = \operatorname{bit}_{5\min(i,j)+\max(i,j)}(M)$.
+\end{itemize}
+
+Los bits de $M$ describen un grafo $G$ sobre los vértices $0,\dots,4$ con
+\[
+E(G)=\{02,\,03,\,04,\,12,\,13,\,14,\,24\},
+\]
+más ``lazos'' en los vértices $0$, $2$ y $3$ (el circuito debe dar $1$ cuando solo una de
+esas entradas está encendida). Las preguntas sobre los circuitos más pequeños que representan
+un grafo son un campo de prueba clásico en complejidad de circuitos, el área donde el proyecto
+pequalnp reúne hechos pequeños verificados.
+
+El enunciado exacto en Lean, fijado por el proyecto, es:
+\begin{lstlisting}
+theorem PEqualNP.Outside.L_meta_24145 :
+  ∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+    PEqualNP.MetaComplexity.FanInTwo C ∧ C.size ≤ 10 ∧
+    ∀ i j : Fin 5,
+      C.eval (List.ofFn fun k : Fin 5 => decide (k = i ∨ k = j))
+        = (283549 : ℕ).testBit (5 * min i.val j.val + max i.val j.val)
+\end{lstlisting}
+
+\section{El resultado}
+
+\begin{theorem}
+Sean $x_0,\dots,x_4$ las entradas y definamos las compuertas
+\[
+\begin{array}{ll}
+g_5 = x_2 \vee x_4, & g_{10} = x_0 \vee g_8,\\
+g_6 = \neg x_3, & g_{11} = g_5 \wedge g_{10},\\
+g_7 = x_1 \vee x_2, & g_{12} = \neg g_9,\\
+g_8 = g_6 \wedge g_7, & g_{13} = g_{11} \vee g_{12}.\\
+g_9 = g_5 \vee g_8, &
+\end{array}
+\]
+Con salida $g_{13}$, este es un circuito de fan-in dos con $9$ compuertas que cumple la
+condición del paso L-meta-24145.
+\end{theorem}
+
+\begin{proof}
+Todas las compuertas tienen fan-in a lo sumo dos y son nueve. La corrección es una
+verificación finita sobre los $25$ pares ordenados $(i,j)$, que son $15$ entradas distintas.
+La sección~\ref{sec:lean} da la prueba en Lean; una evaluación independiente en Python
+(\texttt{verify\_circuit.py}, junto a este paper) da la misma tabla. Por ejemplo: si solo
+$x_3$ está encendida, entonces $g_6 = 0$ y por eso $g_8 = 0$; además $g_5 = 0$, así que
+$g_9 = 0$ y $g_{12} = 1$, y la salida es $1$, como pide el lazo en $3$. Si $x_1$ y $x_3$
+están encendidas, entonces $g_8=0$, $g_5=0$, $g_9=0$, $g_{12}=1$ y la salida es $1$, como
+pide la arista $13$.
+\end{proof}
+
+\section{Cómo se encontró}
+
+El circuito se encontró con una codificación SAT de ``algún circuito de fan-in dos con $s$
+compuertas calcula la tabla pedida'', resuelta con CaDiCaL. El modelo que devuelve el solver
+es el propio circuito, así que no hizo falta otra búsqueda. El agente fue Claude Code
+(modelo claude-opus-5-5), ejecutado con la cuenta del autor.
+
+\section{Verificación}\label{sec:lean}
+
+El archivo Lean aceptado es corto. El testigo es la lista de compuertas y el índice de la
+salida; \texttt{decide} con reducción en el núcleo verifica todas las entradas:
+\begin{lstlisting}
+refine ⟨⟨[⟨.or, [2, 4]⟩, ⟨.not, [3]⟩, ⟨.or, [1, 2]⟩, ⟨.and, [6, 7]⟩, ⟨.or, [5, 8]⟩,
+         ⟨.or, [0, 8]⟩, ⟨.and, [5, 10]⟩, ⟨.not, [9]⟩, ⟨.or, [11, 12]⟩], 13⟩, ?_, ?_, ?_⟩
+· simp [PEqualNP.MetaComplexity.FanInTwo]
+· decide
+· decide +kernel
+\end{lstlisting}
+El bot de ingreso del proyecto compiló el archivo contra su rama principal, auditó los
+axiomas y lo integró como
+\href{https://github.com/open-goat/pequalnp-proofs/pull/34404}{pull request \#34404}
+(26 de noviembre de 2026). Hay una copia en
+\href{https://github.com/luiscampozano/unsolved-problems/tree/main/results/pequalnp}{\texttt{results/pequalnp/}}
+del repositorio del autor.
+
+\section{Trabajo previo y límites}
+
+\begin{itemize}
+  \item Es una cota superior constructiva para un caso finito. No dice nada sobre cotas
+        inferiores ni nada directo sobre P versus NP.
+  \item No determinamos si $9$ es el mínimo. Una búsqueda exhaustiva, o un certificado LRAT
+        de ``no existe circuito con $8$ compuertas'', lo resolvería; queda abierto.
+  \item El enunciado lo escribió el proyecto, no nosotros. Su fidelidad a la pregunta
+        original es responsabilidad del proyecto, pero igual está prevista una auditoría ciega
+        del enunciado (ver \texttt{audit.md}).
+\end{itemize}
+
+\section*{Uso de IA}
+La búsqueda, la codificación y la prueba en Lean las produjo un agente de IA (Claude Code,
+claude-opus-5-5). El autor eligió el proyecto, ejecutó el agente, fijó sus reglas y revisó el
+resultado. Este paper se redactó con ayuda del mismo modelo. La decisión de aceptación la
+tomó el núcleo de Lean a través del verificador del proyecto, no un modelo de lenguaje.
+
+\begin{thebibliography}{9}
+\bibitem{pnp} pequalnp.com, \emph{An open attack on P vs NP}, \url{https://pequalnp.com}.
+\bibitem{repo} open-goat/pequalnp-proofs, \url{https://github.com/open-goat/pequalnp-proofs}.
+\bibitem{pr} Pull request \#34404, L-meta-24145,
+  \url{https://github.com/open-goat/pequalnp-proofs/pull/34404}.
+\bibitem{cadical} A.~Biere et al., solver SAT CaDiCaL, \url{https://github.com/arminbiere/cadical}.
+\bibitem{lean} L.~de Moura y S.~Ullrich, The Lean 4 theorem prover and programming language,
+  CADE-28, 2021.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  literate={≤}{{$\le$}}1 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1
+           {≠}{{$\ne$}}1 {ℕ}{{$\mathbb{N}$}}1}
+
+\title{A formal reduction of the A085265 conjecture:\\
+\large every integer except 1 and 13 is a squarefree number plus a square}
+\author{Ing.\ Luis Campozano, MBA\\\small\texttt{github.com/luiscampozano}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Driver:} claude-opus-5-5 (Claude Code)\qquad
+\emph{Checker:} Left to Solve Lean 4 CI (accepted)\\
+\emph{Blind statement audit:} pending
+\end{center}
+
+\begin{abstract}
+OEIS A085265 lists the numbers that are a positive squarefree number plus a positive square.
+A 2011 conjecture recorded there says that only $1$ and $13$ are missing. We give a reduction
+of this conjecture, checked by the Lean~4 kernel: we prove that $1$ and $13$ are not
+representable and that every $n$ with $2 \le n \le 12$ is, and we show that the full conjecture
+follows from two statements, a finite range $H_1$ ($14 \le n < 10^6$) and an analytic tail
+$H_2$ ($n \ge 10^6$). The reduction was accepted and merged into the Left to Solve catalogue
+as pull request \#11207 on 27 November 2026. We also report a numerical check up to $10^8$.
+The conjecture itself remains open: $H_1$ and $H_2$ are not proved here.
+\end{abstract}
+
+\section{The problem}
+
+\begin{definition}
+A positive integer $n$ is a \emph{term} if $n = s + k^2$ for some integers $s \ge 1$ and
+$k \ge 1$ with $s$ squarefree.
+\end{definition}
+
+OEIS A085265 is the sequence of terms~\cite{oeis}. Charles R.\ Greathouse IV recorded the
+conjecture that $a(n) = n+2$ for $n > 11$, that is, only $1$ and $13$ are missing (21 August
+2011). He later remarked that Estermann's work~\cite{estermann} implies that only finitely many
+positive integers are missing, and that the exceptions are probably just $1$ and $13$. That
+remark gives finiteness but no explicit bound, so the conjecture is still open. The Left to
+Solve catalogue~\cite{lts} states it in Lean as:
+\begin{lstlisting}
+theorem main : ∀ n : ℕ, 1 ≤ n → (IsTerm n ↔ (n ≠ 1 ∧ n ≠ 13))
+\end{lstlisting}
+
+\section{The result}
+
+\begin{lemma}\label{lem:small}
+(a) $1$ is not a term. (b) $13$ is not a term. (c) Every $n$ with $2 \le n \le 12$ is a term.
+\end{lemma}
+
+\begin{proof}
+(a) $s \ge 1$ and $k \ge 1$ give $s + k^2 \ge 2$.
+(b) If $13 = s + k^2$ with $k \ge 1$, then $k \le 3$ and $s \in \{12, 9, 4\}$, and none of these
+is squarefree ($4 \mid 12$, $9 \mid 9$, $4 \mid 4$).
+(c) Explicit witnesses: $2=1+1$, $3=2+1$, $4=3+1$, $5=1+4$, $6=5+1$, $7=3+4$, $8=7+1$,
+$9=5+4$, $10=1+9$, $11=2+9$, $12=11+1$, where the first summand is squarefree in each case.
+\end{proof}
+
+\begin{theorem}[Reduction R1]
+Let
+\[
+H_1:\ \forall n,\ 14 \le n < 10^6 \Rightarrow n \text{ is a term},\qquad
+H_2:\ \forall n,\ n \ge 10^6 \Rightarrow n \text{ is a term}.
+\]
+Then $H_1 \wedge H_2$ implies the A085265 conjecture: for every $n \ge 1$, $n$ is a term if and
+only if $n \ne 1$ and $n \ne 13$.
+\end{theorem}
+
+\begin{proof}
+The forward direction is Lemma~\ref{lem:small}(a,b). For the converse take $n \ge 1$ with
+$n \ne 1, 13$. If $n \le 12$, use Lemma~\ref{lem:small}(c). If $14 \le n < 10^6$, use $H_1$.
+Otherwise $n \ge 10^6$, and we use $H_2$.
+\end{proof}
+
+The value of the reduction is that it separates two difficulties of a different nature.
+$H_1$ is a finite verification. It is an engineering problem in Lean, because the catalogue
+forbids \texttt{native\_decide}, so the check must run in the kernel; a certificate listing one
+$k$ per $n$ together with a kernel-checkable squarefreeness test is enough. $H_2$ is the
+analytic core. It needs a sieve with explicit constants, in the spirit of Estermann: for a
+given $n$, count the $k \le \sqrt{n-1}$ such that some $p^2$ divides $n - k^2$, and show that
+this count is smaller than the number of all such $k$.
+
+\section{Numerical evidence}
+
+A sieve of squarefree numbers (\texttt{numeric\_check.py}, next to this paper) confirms that
+the only missing numbers up to $10^8$ are $1$ and $13$. The smallest working $k$ is small:
+it never exceeds $14$ below $2 \cdot 10^6$ (the maximum is first reached at $n = 38\,845$),
+and it reaches $17$ at $n = 11\,634\,876$ below $10^8$. This growth is expected: by the
+Chinese remainder theorem one can choose $n$ so that $p^2 \mid n - k^2$ for many small $k$ at
+once, so the minimal $k$ is unbounded and $H_2$ cannot be settled by a uniform bound on $k$.
+This computation is evidence only; it is not part of the formal result.
+
+\section{Verification}
+
+The Lean file proves Lemma~\ref{lem:small} with \texttt{interval\_cases}, \texttt{nlinarith},
+\texttt{omega} and \texttt{norm\_num}, and the main theorem by case analysis. One technical
+point: \texttt{decide} cannot evaluate \texttt{Squarefree 6} or \texttt{Squarefree 10} in the
+kernel, so the witnesses for $7$ and $11$ use primes ($7 = 3 + 2^2$, $11 = 2 + 3^2$), whose
+squarefreeness follows from \texttt{Nat.Prime.squarefree}. The file uses only the standard
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The catalogue's CI compiled it, audited its axioms and merged it as
+\href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11207}{pull request \#11207}
+(27 November 2026). A copy is in
+\href{https://github.com/luiscampozano/unsolved-problems/tree/main/results/lefttosolve}{\texttt{results/lefttosolve/}}.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item This is a reduction, not a proof of the conjecture. The new mathematics is limited to
+        the small cases and to the formal split; $H_1$ and $H_2$ remain open as separate steps.
+  \item The finiteness of the exceptional set follows from Estermann's work~\cite{estermann};
+        what is missing is an explicit threshold, and that is exactly what $H_2$ asks for.
+  \item The Lean statement was written by the catalogue, not by us. A blind audit of its
+        faithfulness to the OEIS conjecture is planned (see \texttt{audit.md}).
+\end{itemize}
+
+\section*{Use of AI}
+The decomposition, the Lean proof and the numerical script were produced by an AI agent
+(Claude Code, claude-opus-5-5). The author chose the problem, ran the agent and reviewed the
+result. This paper was drafted with the help of the same model. Acceptance was decided by the
+Lean kernel through the catalogue's CI.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, Sequence A085265, \url{https://oeis.org/A085265}.
+\bibitem{estermann} T.~Estermann, Einige S\"atze \"uber quadratfreie Zahlen,
+  \emph{Math.\ Ann.}\ \textbf{105} (1931), 653--662.
+\bibitem{lts} Left to Solve, problem oeis-a085265, \url{https://lefttosolve.com/p/oeis-a085265}.
+\bibitem{pr} Pull request \#11207,
+  \url{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/11207}.
+\bibitem{lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language,
+  CADE-28, 2021.
+\end{thebibliography}
+
+\end{document}
