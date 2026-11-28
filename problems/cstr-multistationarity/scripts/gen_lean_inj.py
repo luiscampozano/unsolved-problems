@@ -63,11 +63,11 @@ def main(src, dst, ns, maxn, only=None):
         ent = [[lean_expr(Ms[i, j]) for j in range(n)] for i in range(n)]
         if n == 1:
             lit = f"!![{ent[0][0]}]"
-        elif n == 4:
+        elif n >= 4:
             lit = "!![" + "; ".join(", ".join(row) for row in ent) + "]"
         else:
             lit = "!![" + "; ".join(", ".join(row) for row in ent) + "]"
-        detlemma = {1: "Matrix.det_unique", 2: "Matrix.det_fin_two_of", 3: "Matrix.det_fin_three", 4: "Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.det_fin_three, Matrix.submatrix, Fin.succAbove"}[n]
+        detlemma = {1: "Matrix.det_unique", 2: "Matrix.det_fin_two_of", 3: "Matrix.det_fin_three", 4: "Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.det_fin_three, Matrix.submatrix, Fin.succAbove", 5: "Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.det_fin_three, Matrix.submatrix, Fin.succAbove"}.get(n, "Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.det_fin_three, Matrix.submatrix, Fin.succAbove")
         sgn = "" if n % 2 == 0 else "-"
         out += [f"theorem det_{r['id']} (κ : Fin {rr} → ℝ) (δ : Fin {n} → ℝ) (hκ : ∀ ρ, 0 < κ ρ) (hδ : ∀ i, 0 < δ i) :",
                 f"    (M ({mat(A)} : Fin {rr} → Fin {n} → ℕ) {mat(B)} κ δ).det ≠ 0 := by",
