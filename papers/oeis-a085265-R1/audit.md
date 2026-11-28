@@ -55,7 +55,7 @@ Finish with a verdict: FAITHFUL, FAITHFUL WITH REMARKS, or NOT FAITHFUL.
 
 ## Result / Resultado
 
-- **Auditor:** Gemini (Google), fresh session without access to the proof or the paper.
+- **Auditor:** Gemini Hydrogen (Google), fresh session without access to the proof or the paper.
 - **Date / Fecha:** 2026-11-28
 - **Verdict / Veredicto:** FAITHFUL
 

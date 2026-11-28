@@ -26,7 +26,7 @@
 \begin{center}
 \small\emph{Agente:} claude-opus-5-5 (Claude Code)\qquad
 \emph{Verificador:} CI de Left to Solve en Lean 4 (aceptado)\\
-\emph{Auditoría ciega del enunciado:} Gemini (Google), veredicto FAITHFUL
+\emph{Auditoría ciega del enunciado:} Gemini Hydrogen (Google), veredicto FAITHFUL
 \end{center}
 
 \begin{abstract}
@@ -130,7 +130,7 @@ lo compiló, auditó sus axiomas y lo integró como
         Estermann~\cite{estermann}; lo que falta es un umbral explícito, y eso es justo lo que
         pide $H_2$.
   \item El enunciado en Lean lo escribió el catálogo, no nosotros. Una auditoría ciega hecha por
-        un segundo modelo (Gemini), que vio solo la conjetura de la OEIS y los enunciados en
+        un segundo modelo (Gemini Hydrogen), que vio solo la conjetura de la OEIS y los enunciados en
         Lean, sin la prueba, lo calificó como FAITHFUL (fiel): la forma de equivalencia
         coincide con $a(n)=n+2$ para $n>11$, y $H_1$ y $H_2$ cubren $[14,\infty)$ sin huecos
         (ver \texttt{audit.md}).
@@ -139,7 +139,7 @@ lo compiló, auditó sus axiomas y lo integró como
 \section*{Uso de IA}
 La descomposición, la prueba en Lean y el script numérico los produjo un agente de IA
 (Claude Code, claude-opus-5-5). El autor eligió el problema, ejecutó el agente y revisó el
-resultado. Gemini (Google) actuó como auditor independiente del enunciado: en una sesión nueva,
+resultado. Gemini Hydrogen (Google) actuó como auditor independiente del enunciado: en una sesión nueva,
 sin acceso a la prueba, comprobó que el enunciado en Lean dice lo mismo que la conjetura de la
 OEIS. Este paper se redactó con ayuda de Claude. La aceptación la decidió el núcleo de Lean a
 través del CI del catálogo.

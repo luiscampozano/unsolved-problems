@@ -65,7 +65,7 @@ Finish with a verdict: FAITHFUL, FAITHFUL WITH REMARKS, or NOT FAITHFUL.
 
 ## Result / Resultado
 
-- **Auditor:** Gemini (Google), fresh session.
+- **Auditor:** Gemini Hydrogen (Google), fresh session.
 - **Date / Fecha:** 2026-11-28
 - **Verdict / Veredicto:** FAITHFUL
 - **Note on blindness / Nota sobre la ceguera:** the auditor was given only the statements, but it
