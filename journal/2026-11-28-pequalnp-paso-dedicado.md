@@ -28,3 +28,20 @@ Decisión: como los candidatos no están abiertos, pedir al desk `level=hard&kin
 - 00:30 | L-meta-25665 | ideas probadas | (1) bosquejo literal P1=(a0⊕b1)(a1⊕b0), P2=(a2⊕b3⊕P1)(a3⊕b2): filas NO a distancia 8. (2) 7,3 M de etiquetas al azar (tablas arbitrarias, numpy): ninguna matriz Hadamard. (3) Análisis: con dos AND en paralelo sale el producto interno (bent) pero los operandos son afines; meter P1 en un operando de P2 crea términos cúbicos L1·L2·L4 que no se anulan si las etiquetas de fila son biyectivas. (4) Barrido exhaustivo con etiquetas lineales: 67 órbitas GL(4) de etiquetas de fila × 2^20 etiquetas de columna × 6 formas (en curso, 2 núcleos) | — | — | —
 - 00:47 | L-meta-25665 | SAT exacto con etiquetas arbitrarias (f_i(u), g_i(v) libres, 120 pares de filas con distancia = 8 por contador secuencial; CaDiCaL) | G = P1 ⊕ (L3⊕P1)·L4: UNSAT en ~5 min; G = (L3⊕P1)·L4: UNSAT en ~10 min. Faltan las variantes con P1 en ambos operandos | — | —
 - 00:57 | L-meta-25665 | G = P1 ⊕ (L3⊕P1)·(L4⊕P1): sin respuesta en 24 min. Lanzado s=3 (64×64, 3 AND, P3 con P1 en un operando; ~totalizer) hasta 01:30 | — | —
+- 01:24 | L-meta-25665 | selector Hadamard ajustado con operando crudo no afín | s=2: dos de las cuatro topologías posibles demostradas imposibles por SAT (UNSAT); las otras dos y s=3 (10,4 M cláusulas) sin respuesta en el tiempo | liberado out_of_time | —
+
+## Resumen de la ronda 23:12–01:24
+- **Paso 1 (elegido por el desk, hard, 329 pts): L-meta-18683** — programa AND/OR de ≤21 compuertas para G11 sobre 40 pruebas. 1 h de SAT (Kissat con simetría + CaDiCaL sin simetría): sin respuesta. Observación clave: las 24 pruebas negativas cubren los 39 pares no-arista, así que en pares la función es exactamente la de aristas; G11 no tiene 4-ciclos y la cota "aristas + cobertura − 1" da 22. Es muy probable que ≤21 sea falso (el paso hermano L-meta-18685 va en esa dirección). Liberado out_of_time.
+- **Paso 2 (cambio único): L-meta-25665** (solid, 59 pts) — construir una matriz 2^{2s}×2^{2s} con filas a distancia exacta N/2, representada con ≤ s compuertas no lineales, una de ellas con un operando no afín en las entradas crudas.
+  - Análisis: con s AND en paralelo sale el producto interno (función bent) usando operandos afines; el requisito de operando no afín obliga a meter el producto P1 dentro de un operando de P2, lo que crea términos cúbicos L1·L2·L4.
+  - SAT exacto para s=2 con etiquetas de fila/columna arbitrarias: `P1 ⊕ (L3⊕P1)·L4` UNSAT; `(L3⊕P1)·L4` UNSAT; con P1 en ambos operandos: sin respuesta en 24 min. Barrido con etiquetas lineales (34 de 67 órbitas) y 7,3 M de etiquetas al azar: nada.
+  - s=3 (64×64): 10,4 M cláusulas, sin respuesta en 27 min.
+  - Plantilla Lean preparada (decide sobre las 256 entradas de la promesa + testigos explícitos x, y para la no afinidad), no se llegó a usar.
+- PRs: 0. Pasos revisados: 4 (18683 y 25665 atacados; 5066 y 5064 liberados con other por ser cotas inferiores generales). Sin pasos hard libres después de las 00:18; el más cercano era nivel open (prohibido).
+- Tiempo usado: 23:12–01:24.
+
+### Lecciones
+- `--unit <id>` (= `&gap=<id>`) permite pedir un paso concreto, pero los candidatos buenos del mapa (coronas n×n "some circuit ≤ k", circulante 5×5) estaban not_open o ya reservados.
+- Los pasos de "búsqueda" de G11 son casi seguro falsos (cuestan 22); conviene no tomarlos como construcción.
+- Para L-meta-25665 lo siguiente sería cerrar las dos topologías restantes de s=2 (si también dan UNSAT, s=2 queda descartado y hay que mirar s≥3) o pedir al proyecto el cut correspondiente.
+- El temporizador de interrupción de pysat no corta CaDiCaL desde un hilo: siempre usar timeout externo.
