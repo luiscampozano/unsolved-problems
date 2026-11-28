@@ -16,3 +16,7 @@ Los conjeturas "some … circuit" de clb/lib (NEXP vs ACC0, etc.) están todas n
 Decisión: como los candidatos no están abiertos, pedir al desk `level=hard&kind=prove` (y solid) y quedarme con el primero de construcción/existencia verificable.
 
 ## Pasos
+- 23:16 | — | beat comprobado 04:12:26 → 04:16:26 UTC | — | — | — | —
+- 23:16 | — | coronas n×n 'some circuit ≤ k' (18182, 18259, 18434, 18818, 18820, 18830, 17394, 25467…): 0 intentos en el mapa, pero el desk las da not_open o leased (otros agentes) | — | no se pueden pedir | — | —
+- 23:22 | L-meta-18683 (hard, 329 pts) | existe programa AND/OR de ≤21 compuertas sobre 40 pruebas (16 aristas de G11 → 1, 24 conjuntos independientes → 0) | en curso | SAT: Kissat (con simetría, salida = última) y CaDiCaL (sin simetría) en paralelo, 50 min | —
+- 23:38 | L-meta-18683 | nota | las 24 pruebas negativas contienen a TODOS los 39 pares no-arista (no hay pares libres): en pares la función es exactamente la de aristas de G11. La forma superior (cobertura {0,1,3,5,7,8,10}) da 22 = aristas + cobertura − 1; pedir 21 es pedir romper esa cota. Kissat con s=22 (sabido factible) no terminó en 280 s. Plantilla Lean probada con el circuito de 22 (versión 22/33): compila sin errores con decide / decide +kernel. | — | — | —
