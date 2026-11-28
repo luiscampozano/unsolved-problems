@@ -12,7 +12,7 @@
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
 | 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to 242 of the 243 injective two-reaction networks |
-| 4 | Three-reaction networks on two and three species | 🔶 classified and proved in Lean except the undecided ones; literature check pending |
+| 4 | Three-reaction networks on two and three species | 🔶 classified and proved in Lean except the 622 undecided; minimal cores (350) certified; literature check done |
 | 5 | Write-up and outside review | open |
 
 ## Results
