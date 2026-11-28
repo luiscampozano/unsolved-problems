@@ -67,14 +67,14 @@ def fmt(y):
     c = Counter(y)
     return " + ".join((str(v) if v > 1 else "") + "ABCDEFGH"[k] for k, v in sorted(c.items()))
 
-def main():
-    data = json.load(open("catalog/classification.json"))
+def main(src="catalog/classification.json", dst="lean/CSTR/Catalog2.lean", ns="CSTR.Catalog2", title="Multistationary bimolecular reversible two-reaction networks", letters="ABCDEFGH"):
+    data = json.load(open(src))
     os.makedirs("lean/CSTR", exist_ok=True)
     open("lean/CSTR/Basic.lean", "w").write(BASIC)
-    out = ["import CSTR.Basic", "", "/-!", "# Multistationary bimolecular reversible two-reaction networks",
+    out = ["import CSTR.Basic", "", "/-!", "# " + title,
            "", "Each theorem gives explicit rate constants and two different positive steady states,",
            "checked by the Lean kernel.  Catalog ids refer to catalog/classification.json.", "-/", "",
-           "namespace CSTR.Catalog2", ""]
+           "namespace " + ns, ""]
     for r in data:
         if r["status"] != "multistationary":
             continue
@@ -85,15 +85,20 @@ def main():
         nk = len(rx)
         th = w["theta"]
         k, u, d = th[:nk], th[nk:nk + n], th[nk + n:]
+        tag = "" if not r.get("inherited", True) is False else " New: no embedded two-reaction network is multistationary."
         name = " ; ".join(f"{fmt(a)} ⇄ {fmt(b)}" for a, b in r["reactions"])
         rxs = ", ".join(f"({vec(a, n)}, {vec(b, n)})" for a, b in rx)
         L = lambda v: "[" + ", ".join(lean_q(s) for s in v) + "]"
-        out += [f"/-- Network {r['id']}: {name}. -/",
+        out += [f"/-- Network {r['id']}: {name}.{tag} -/",
                 f"theorem net_{r['id']} : Multistationary {n} [{rxs}] :=",
                 f"  ⟨{L(k)}, {L(u)}, {L(d)},",
                 f"   {L(w['x'])}, {L(w['y'])}, by decide +kernel⟩", ""]
-    out.append("end CSTR.Catalog2")
-    open("lean/CSTR/Catalog2.lean", "w").write("\n".join(out) + "\n")
+    out.append("end " + ns)
+    open(dst, "w").write("\n".join(out) + "\n")
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1:
+        main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])
+    else:
+        main()

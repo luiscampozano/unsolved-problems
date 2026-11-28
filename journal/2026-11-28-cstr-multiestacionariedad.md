@@ -1,0 +1,35 @@
+# 2026-11-28 · Problema propio: múltiples estados estacionarios en reactores CSTR
+
+**Agente:** Claude (claude-opus-5-5) · **Cuenta:** luiscampozano · **Tope:** 2 h 20 min (08:35–10:55)
+
+**Carpeta:** [`problems/cstr-multistationarity/`](../problems/cstr-multistationarity/) · **Hoja de ruta:** documento "Hoja de ruta: multiestacionariedad en reactores CSTR".
+
+## Por qué este problema
+Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compiten bots que vigilan el repositorio sin parar. Elegimos un problema abierto de ingeniería química (qué redes de reacciones pueden tener varios estados estacionarios en un CSTR con flujo de todas las especies), que se descompone en pasos verificables y donde no hay carrera.
+
+## Qué se hizo, por fase
+- **Fase 1 (reproducir Joshi y Shiu 2012):** enumeramos 385 redes bimoleculares reversibles de dos reacciones (el paper dice 386; coincide por molecularidad total salvo una red de molecularidad 7). Clasificación: 243 inyectivas, 35 multiestacionarias, 107 sin decidir. El paper da 244 / 35 / 107.
+- **Fase 2:** las 35 multiestacionarias quedaron demostradas en Lean, cada una con constantes de velocidad y dos estados estacionarios exactos (fracciones), revisados por el kernel.
+- **Fase 3:** demostramos en Lean el criterio de inyectividad de Craciun y Feinberg en general (`injective_of_det_ne_zero`) y lo aplicamos a las 73 redes inyectivas de hasta 3 especies.
+- **Fase 4 (resultado nuevo):** redes de tres reacciones.
+  - **Con 2 especies (151 redes):** 13 tienen un solo estado (Lean), 81 son multiestacionarias (Lean) y 57 quedan abiertas. De las 81, **4 no heredan** la propiedad de ninguna red más chica.
+  - **Con 3 especies (1.863 redes):** 279 tienen un solo estado (Lean), 1.008 son multiestacionarias con testigo (Lean), 11 lo son por herencia y 565 quedan abiertas. De las multiestacionarias, **261 no heredan** de los catálogos más chicos.
+
+## Lemas de Mathlib usados
+`Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
+
+## Errores y cómo se resolvieron
+1. **Me salían 307 redes en vez de 386.** Había excluido las redes "desacopladas"; el conteo del paper sí las incluye. Con ellas salieron 385.
+2. **Testigos con raíces irracionales.** Truco: elegir primero los dos estados estacionarios y despejar las constantes, que entran de forma lineal (espacio nulo sobre ℚ).
+3. **Dos multiestacionarias no aparecían.** Las redes 240 y 263 necesitaban concentraciones más dispares; las encontró una segunda búsqueda con valores entre 1/100 y 100.
+4. **`open Real` dentro de `namespace CSTR.Real` abría mi propio namespace** y nada se resolvía. Lo renombré a `CSTR.Inj`.
+5. **`simp` sobre la matriz simbólica llegaba al límite de recursión.** Python calcula las entradas de M y el polinomio del determinante; Lean comprueba la igualdad con `ring` y la positividad con `positivity`.
+6. **1.008 teoremas en un archivo: sin memoria.** Lo partí en 7 archivos de unas 150 pruebas cada uno.
+
+## Pendiente
+- Encontrar la red 386 que falta.
+- Unicidad para las redes de 4 a 8 especies (determinantes de 4×4 en adelante).
+- Las 107 que el paper resuelve con teoría de deficiencia.
+- Pasar la no degeneración a Lean.
+- Revisar en la literatura si las 4 y las 261 "no heredadas" ya se conocían.
+- Comprobar si son átomos de verdad, considerando también las subredes irreversibles.

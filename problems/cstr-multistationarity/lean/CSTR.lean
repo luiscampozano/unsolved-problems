@@ -1,2 +1,14 @@
 import CSTR.Basic
+import CSTR.Injective
 import CSTR.Catalog2
+import CSTR.Catalog3Two
+import CSTR.Catalog3Three1
+import CSTR.Catalog3Three2
+import CSTR.Catalog3Three3
+import CSTR.Catalog3Three4
+import CSTR.Catalog3Three5
+import CSTR.Catalog3Three6
+import CSTR.Catalog3Three7
+import CSTR.Unique2
+import CSTR.Unique3Two
+import CSTR.Unique3Three
