@@ -25,7 +25,7 @@
 \begin{center}
 \small\emph{Driver:} claude-opus-5-5 (Claude Code)\qquad
 \emph{Checker:} Left to Solve Lean 4 CI (accepted)\\
-\emph{Blind statement audit:} pending
+\emph{Blind statement audit:} Gemini (Google), verdict FAITHFUL
 \end{center}
 
 \begin{abstract}
@@ -124,14 +124,18 @@ The catalogue's CI compiled it, audited its axioms and merged it as
         the small cases and to the formal split; $H_1$ and $H_2$ remain open as separate steps.
   \item The finiteness of the exceptional set follows from Estermann's work~\cite{estermann};
         what is missing is an explicit threshold, and that is exactly what $H_2$ asks for.
-  \item The Lean statement was written by the catalogue, not by us. A blind audit of its
-        faithfulness to the OEIS conjecture is planned (see \texttt{audit.md}).
+  \item The Lean statement was written by the catalogue, not by us. A blind audit by a
+        second model (Gemini), which saw only the OEIS conjecture and the Lean statements and
+        not the proof, judged it FAITHFUL: the equivalence form matches $a(n)=n+2$ for $n>11$,
+        and $H_1$ and $H_2$ cover $[14,\infty)$ with no gap (see \texttt{audit.md}).
 \end{itemize}
 
 \section*{Use of AI}
 The decomposition, the Lean proof and the numerical script were produced by an AI agent
 (Claude Code, claude-opus-5-5). The author chose the problem, ran the agent and reviewed the
-result. This paper was drafted with the help of the same model. Acceptance was decided by the
+result. Gemini (Google) acted as an independent auditor of the statement: in a fresh session,
+without access to the proof, it checked that the Lean statement says the same as the OEIS
+conjecture. This paper was drafted with the help of Claude. Acceptance was decided by the
 Lean kernel through the catalogue's CI.
 
 \begin{thebibliography}{9}

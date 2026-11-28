@@ -1,6 +1,6 @@
 # Blind statement audit / Auditoría ciega del enunciado
 
-**Status / Estado:** pending / pendiente
+**Status / Estado:** passed / aprobada — verdict / veredicto: **FAITHFUL**
 
 ## Why / Por qué
 
@@ -52,3 +52,21 @@ Check, and answer each point with "OK" or a concrete problem:
 4. Anything in the Lean statement that makes it easier than the original claim.
 Finish with a verdict: FAITHFUL, FAITHFUL WITH REMARKS, or NOT FAITHFUL.
 ```
+
+## Result / Resultado
+
+- **Auditor:** Gemini (Google), fresh session without access to the proof or the paper.
+- **Date / Fecha:** 2026-11-28
+- **Verdict / Veredicto:** FAITHFUL
+
+### Full answer / Respuesta completa
+
+1. Same objects: OK. ℕ, 1 ≤ s, 1 ≤ k, k ^ 2, +, and Mathlib's Squarefree (∀ y, y * y ∣ s → IsUnit y, which on ℕ means no square > 1 divides s, with Squarefree 1 true) match "sum of a positive squarefree number and a positive square" with no hidden changes.
+2. Same quantifiers and ranges: OK.
+   IsTerm n existentially quantifies s, k ≥ 1, and main quantifies over all n ≥ 1, matching the positive integers.
+   main states the set-membership equivalence IsTerm n ↔ (n ≠ 1 ∧ n ≠ 13) rather than defining the 1-indexed increasing enumeration a(n) and proving a(n) = n + 2 for n > 11. Since 1 and 13 are the only non-terms below 14 (leaving 11 terms in [2, 12]), the two formulations are mathematically equivalent.
+   Reduction (H1 and H2): OK (no gap, no overlap). H1 covers [14, 10^6) (14 ≤ n and n < 10^6) and H2 covers [10^6, ∞) (10^6 ≤ n), partitioning [14, ∞) cleanly at 10^6. The remaining finite range [1, 13] (¬ IsTerm 1, ¬ IsTerm 13, and IsTerm n for 2 ≤ n ≤ 12) is what the reduction bridges to derive main.
+3. Same conclusion: OK. main is a full biconditional (IsTerm n ↔ n ≠ 1 ∧ n ≠ 13) for all n ≥ 1; neither direction is weaker, trivial, or vacuous. (In the reduction file, main is proved conditionally on H1 and H2.)
+4. Anything making the Lean statement easier: OK. Nothing in main weakens the conjecture. Note only that the reduction H1 → H2 → main factors out both the finite search [14, 10^6) (H1) and the infinite tail [10^6, ∞) (H2) as hypotheses rather than proving them.
+
+Verdict: FAITHFUL
