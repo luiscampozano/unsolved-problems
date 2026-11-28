@@ -28,7 +28,7 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Átomos:** a los 354 núcleos les quitamos una especie a la vez. Ninguno hereda de una red más chica. En los 4 de 2 especies es riguroso (queda una ecuación cuadrática con una sola raíz positiva); en los 350 de 3 especies es por búsqueda. Son **354 candidatos a átomo**, todos con certificado Lean de multiestacionariedad.
 - **Las 622 sin decidir:** nueva búsqueda guiada por el signo de det(−J) en estados estacionarios (20.000 muestras por red). **Nunca apareció det(−J) < 0**, la señal de multiestacionariedad. Conjetura: las 622 tienen un solo estado.
 - **Resultado exacto parcial:** en 73 de las 622, al sustituir la condición de estado estacionario, det(−J) queda como polinomio de coeficientes positivos: es positivo en todo estado estacionario. Falta el paso de teoría de grado (requiere trayectorias acotadas) para concluir unicidad.
-- **3 testigos nuevos** para redes que solo eran multiestacionarias por herencia, verificados en Lean.
+- **9 testigos nuevos** (de 11) para redes que solo eran multiestacionarias por herencia, verificados en Lean. La búsqueda no encontró ninguno fuera de esas 11, lo que respalda que el método detecta lo que hay.
 - **Errores:** (1) el muestreo sin la condición u > 0 daba det negativo en todas: el signo solo importa en estados estacionarios. (2) Las 3 redes "nuevas" ya estaban marcadas como heredadas; no son atómicas. (3) Para no creer ciegamente en "350 de 350 candidatos", probé el detector con núcleos fabricados que sí heredan, y los detecta.
 
 ## Lemas de Mathlib usados

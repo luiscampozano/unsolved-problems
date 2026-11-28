@@ -86,7 +86,7 @@ Removing a species from a core gives an embedded network; if that one were multi
 
 `scripts/detsign_search.py` samples steady states directly (choose x, k, d; the inflow u is then forced and the sample is kept when u > 0) and looks for one where det(−J) < 0, the signature of multistationarity, then hunts a second steady state and makes it exact.
 
-- 20,000 samples per network: **no steady state with det(−J) < 0 in any of the 622 undecided networks** (57 on two species, 565 on three). The search found exact witnesses for 3 networks that were multistationary only by inheritance (`Catalog3ThreeExtra.lean`), as a check that it works.
+- 20,000 samples per network: **no steady state with det(−J) < 0 in any of the 622 undecided networks** (57 on two species, 565 on three). The search found exact witnesses for 9 of the 11 networks that were multistationary only by inheritance (and none outside them) (`Catalog3ThreeExtra.lean`), as a check that it works.
 - Exact partial result (`scripts/steady_det.py`): substituting the steady-state relation `d_i = (u_i + (S r)_i)/x_i` into det(−J) gives a polynomial with **only positive coefficients for 73 of the 622** (14 two-species, 59 three-species). For those, det(−J) > 0 at every positive steady state, for all parameters. Uniqueness then follows by degree theory when trajectories stay bounded; that step is not formalized and boundedness is not automatic for networks like `A → 2A`.
 - Status: the 622 are **conjecturally monostationary** (strong numerical evidence), not proved.
 

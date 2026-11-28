@@ -21,5 +21,5 @@ Status: ✅ proved in Lean · 🧮 checked by exact computation (not yet in Lean
 | 4.4 | Minimality of the "not inherited" ones with irreversible subnetworks (true atoms) | ✅ the 4 two-species ones: each has a minimal multistationary sub-CFSTR with 3 irreversible reactions, certified in Lean (`CSTR/Cores.lean`); ✅ the 261 three-species ones: 350 distinct cores (137/175/38 with 3/4/5 directed reactions), all 350 certified in Lean | `CSTR/Cores.lean`, `CSTR/Cores3.lean`, `CSTR/Cores3R4.lean`, `CSTR/Cores3R5.lean`, `catalog/cores_r3_n3.json` | |
 | 4.5 | Atoms: remove species from the cores | 🧮 all 354 cores are atom candidates (2-species ones rigorous for species removal; 3-species by search) | `scripts/atoms_species.py`, `catalog/cores_r3_n3_atoms.json` |
 | 4.6 | The 622 undecided three-reaction networks | 🧮 evidence only: no steady state with det(−J) < 0 in 20,000 samples each; exact det(−J) > 0 at all steady states for 73; uniqueness proof open | `scripts/detsign_search.py`, `scripts/steady_det.py` |
-| 4.7 | Explicit witnesses for networks multistationary only by inheritance | ✅ 3 of 11 | `CSTR/Catalog3ThreeExtra.lean` |
+| 4.7 | Explicit witnesses for networks multistationary only by inheritance | ✅ 9 of 11 | `CSTR/Catalog3ThreeExtra.lean` |
 | 5.1 | Write-up and outside review | ⬜ | |
