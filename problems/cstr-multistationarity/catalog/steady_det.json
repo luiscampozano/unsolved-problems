@@ -1,0 +1,2490 @@
+{
+ "classification_r3_n2.json:8": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:10": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:12": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:15": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:17": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:18": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:19": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:20": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:21": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:22": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:23": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n2.json:25": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n2.json:26": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:28": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:29": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:30": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:31": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:32": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:33": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:35": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:36": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:37": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:41": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:42": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:43": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:52": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:56": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:57": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:58": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:59": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:60": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:61": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:63": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:64": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n2.json:65": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:76": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n2.json:77": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:81": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n2.json:85": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n2.json:86": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n2.json:87": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:89": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:90": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:91": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:96": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n2.json:97": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:101": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:105": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n2.json:106": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n2.json:108": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:110": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n2.json:127": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:128": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n2.json:129": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:130": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:131": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n2.json:150": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:16": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:25": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:28": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:37": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:38": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:44": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:46": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:57": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:64": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:79": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:80": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:81": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:83": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:84": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:86": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:88": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:89": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:91": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:93": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:95": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:96": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:97": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:98": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:99": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:101": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:102": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:104": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:107": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:115": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:116": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:117": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:120": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:123": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:124": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:125": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:127": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:128": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:131": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:139": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:141": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:144": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:147": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:148": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:149": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:151": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:153": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:154": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:159": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:162": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:164": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:165": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:166": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:171": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:172": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:173": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:174": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:178": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:179": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:180": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:181": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:183": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:191": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:192": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:195": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:198": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:199": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:200": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:203": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:204": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:211": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:212": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:215": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:218": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:219": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:220": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:221": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:223": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:225": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:226": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:228": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:229": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:232": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:234": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:236": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:237": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:238": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:239": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:241": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:242": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:243": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:246": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:248": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:249": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:250": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:251": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:253": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:254": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:255": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:257": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:258": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:259": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:260": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:261": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:262": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:264": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:265": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:266": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:267": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:271": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:272": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:275": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:276": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:277": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:281": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:282": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:283": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:287": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:291": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:292": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:293": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:297": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:299": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:304": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:305": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:306": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:307": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:308": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:316": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:317": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:319": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:320": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:323": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:327": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:329": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:334": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:335": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:336": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:337": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:338": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:340": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:341": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:345": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:349": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:350": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:368": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:380": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:382": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:384": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:387": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:405": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:407": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:412": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:413": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:415": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:417": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:418": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:421": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:447": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:449": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:457": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:459": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:462": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:465": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:466": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:469": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:478": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:482": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:483": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:489": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:493": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:498": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:500": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:507": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:509": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:512": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:515": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:516": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:519": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:523": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:529": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:534": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:536": {
+  "positive": false,
+  "negative_terms": 20
+ },
+ "classification_r3_n3.json:537": {
+  "positive": false,
+  "negative_terms": 22
+ },
+ "classification_r3_n3.json:538": {
+  "positive": false,
+  "negative_terms": 21
+ },
+ "classification_r3_n3.json:546": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:549": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:557": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:561": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:565": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:566": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:571": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:576": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:577": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:579": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:586": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:588": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:591": {
+  "positive": false,
+  "negative_terms": 22
+ },
+ "classification_r3_n3.json:593": {
+  "positive": false,
+  "negative_terms": 20
+ },
+ "classification_r3_n3.json:595": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:596": {
+  "positive": false,
+  "negative_terms": 19
+ },
+ "classification_r3_n3.json:598": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:599": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:604": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:605": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:607": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:614": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:616": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:620": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:621": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:625": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:630": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:631": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:633": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:634": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:652": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:654": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:656": {
+  "positive": false,
+  "negative_terms": 24
+ },
+ "classification_r3_n3.json:657": {
+  "positive": false,
+  "negative_terms": 23
+ },
+ "classification_r3_n3.json:666": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:668": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:669": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:671": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:673": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:674": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:677": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:678": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:679": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:680": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:681": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:683": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:684": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:685": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:686": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:687": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:688": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:689": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:691": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:692": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:693": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:694": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:695": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:696": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:698": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:702": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:704": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:706": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:707": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:708": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:709": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:710": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:711": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:712": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:713": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:714": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:717": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:718": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:719": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:720": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:721": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:722": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:724": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:726": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:728": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:729": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:730": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:731": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:732": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:733": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:734": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:735": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:736": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:737": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:738": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:739": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:741": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:742": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:743": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:744": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:745": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:746": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:747": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:749": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:753": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:754": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:755": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:756": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:757": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:758": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:759": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:765": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:769": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:772": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:778": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:779": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:780": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:781": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:782": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:783": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:785": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:786": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:788": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:789": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:790": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:791": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:792": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:793": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:794": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:795": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:799": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:800": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:802": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:803": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:805": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:815": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:821": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:822": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:823": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:824": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:825": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:826": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:833": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:837": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:842": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:845": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:847": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:853": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:864": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:871": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:874": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:875": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:881": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:890": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:891": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:892": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:894": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:895": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:896": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:897": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:898": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:901": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:906": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:907": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:909": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:910": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:913": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:915": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:919": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:920": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:921": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:922": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:928": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:930": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:932": {
+  "positive": false,
+  "negative_terms": 23
+ },
+ "classification_r3_n3.json:933": {
+  "positive": false,
+  "negative_terms": 24
+ },
+ "classification_r3_n3.json:936": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:939": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:942": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:944": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:945": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:947": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:949": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:950": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:953": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:954": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:958": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:959": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:960": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:962": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:963": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:964": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:965": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:966": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:967": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:968": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:969": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:973": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:974": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:975": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:976": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:977": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1017": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1018": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:1019": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1021": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1022": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1023": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1024": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1025": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1026": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1027": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1028": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1032": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1033": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1035": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:1036": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1038": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1039": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1041": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1042": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1043": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1044": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1045": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1047": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1049": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1052": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1053": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1054": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1055": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1056": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1078": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1079": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1081": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1082": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1084": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1085": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1087": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1088": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1089": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1090": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1091": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1092": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:1093": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1094": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1095": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1096": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1100": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1104": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1106": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1109": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1110": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1116": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1120": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1122": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1128": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1129": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1130": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1131": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1133": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1139": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1140": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1141": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:1142": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1143": {
+  "positive": false,
+  "negative_terms": 9
+ },
+ "classification_r3_n3.json:1148": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1152": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1153": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1158": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1159": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1160": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1161": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1172": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1173": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1176": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1177": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1188": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1219": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1222": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1224": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1227": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1230": {
+  "positive": false,
+  "negative_terms": 20
+ },
+ "classification_r3_n3.json:1243": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1245": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1265": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1266": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:1267": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1268": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1269": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1270": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1271": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1272": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1273": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1275": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1277": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1278": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1280": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1281": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1282": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1283": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:1284": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1287": {
+  "positive": false,
+  "negative_terms": 5
+ },
+ "classification_r3_n3.json:1288": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1289": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1290": {
+  "positive": false,
+  "negative_terms": 1
+ },
+ "classification_r3_n3.json:1291": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1293": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:1294": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1297": {
+  "positive": false,
+  "negative_terms": 7
+ },
+ "classification_r3_n3.json:1313": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1314": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1320": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1330": {
+  "positive": false,
+  "negative_terms": 6
+ },
+ "classification_r3_n3.json:1331": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1332": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1338": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1353": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:1373": {
+  "positive": false,
+  "negative_terms": 21
+ },
+ "classification_r3_n3.json:1377": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:1386": {
+  "positive": false,
+  "negative_terms": 2
+ },
+ "classification_r3_n3.json:1397": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1399": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:1401": {
+  "positive": true,
+  "negative_terms": 0
+ },
+ "classification_r3_n3.json:1403": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1419": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1426": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1454": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1458": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1468": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1470": {
+  "positive": false,
+  "negative_terms": 3
+ },
+ "classification_r3_n3.json:1482": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1504": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1505": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1506": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1507": {
+  "positive": false,
+  "negative_terms": 23
+ },
+ "classification_r3_n3.json:1526": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1527": {
+  "positive": false,
+  "negative_terms": 18
+ },
+ "classification_r3_n3.json:1528": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1539": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1541": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1542": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:1544": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1545": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:1547": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:1548": {
+  "positive": false,
+  "negative_terms": 4
+ },
+ "classification_r3_n3.json:1549": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1550": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1551": {
+  "positive": false,
+  "negative_terms": 17
+ },
+ "classification_r3_n3.json:1552": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1568": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1587": {
+  "positive": false,
+  "negative_terms": 23
+ },
+ "classification_r3_n3.json:1606": {
+  "positive": false,
+  "negative_terms": 10
+ },
+ "classification_r3_n3.json:1657": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1661": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1685": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1707": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1708": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:1709": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1710": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1718": {
+  "positive": false,
+  "negative_terms": 24
+ },
+ "classification_r3_n3.json:1721": {
+  "positive": false,
+  "negative_terms": 21
+ },
+ "classification_r3_n3.json:1729": {
+  "positive": false,
+  "negative_terms": 23
+ },
+ "classification_r3_n3.json:1741": {
+  "positive": false,
+  "negative_terms": 23
+ },
+ "classification_r3_n3.json:1755": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1756": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1775": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1776": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1777": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1780": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:1783": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:1784": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1786": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1791": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1792": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1793": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1794": {
+  "positive": false,
+  "negative_terms": 16
+ },
+ "classification_r3_n3.json:1795": {
+  "positive": false,
+  "negative_terms": 12
+ },
+ "classification_r3_n3.json:1808": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:1813": {
+  "positive": false,
+  "negative_terms": 14
+ },
+ "classification_r3_n3.json:1814": {
+  "positive": false,
+  "negative_terms": 15
+ },
+ "classification_r3_n3.json:1815": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1826": {
+  "positive": false,
+  "negative_terms": 8
+ },
+ "classification_r3_n3.json:1827": {
+  "positive": false,
+  "negative_terms": 11
+ },
+ "classification_r3_n3.json:1842": {
+  "positive": false,
+  "negative_terms": 13
+ },
+ "classification_r3_n3.json:1856": {
+  "positive": false,
+  "negative_terms": 19
+ },
+ "classification_r3_n3.json:1861": {
+  "positive": false,
+  "negative_terms": 29
+ },
+ "classification_r3_n3.json:1862": {
+  "positive": false,
+  "negative_terms": 23
+ }
+}

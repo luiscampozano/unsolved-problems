@@ -12,7 +12,7 @@
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
 | 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to 242 of the 243 injective two-reaction networks |
-| 4 | Three-reaction networks on two and three species | 🔶 classified and proved in Lean except the 622 undecided; minimal cores (350) certified; literature check done |
+| 4 | Three-reaction networks on two and three species | 🔶 classified and proved in Lean except the 622 undecided (numerical evidence: all monostationary); 354 atom candidates certified; literature check done |
 | 5 | Write-up and outside review | open |
 
 ## Results
@@ -73,6 +73,22 @@ For each non-inherited network we searched the subsets of its directed reactions
   `A → 2A ; A → B ; A + B → 2A` · `A → 2A ; A → B ; 2B → 2A` · `A → 2A ; A → B ; 2B → A + B` · `A → 2A ; A + B → A ; A + B → B`.
 - **Three species:** the 261 networks yield **350 distinct minimal cores** up to relabelling of species (137 with 3 directed reactions, 175 with 4, 38 with 5); 9 networks have no proper multistationary sub-CFSTR. **All 350 cores are certified in Lean** (`Cores3.lean`, `Cores3R4.lean`, `Cores3R5.lean`; list in `catalog/cores_r3_n3.json`).
 - No core needs fewer than 3 directed reactions, consistent with the two-reaction classification.
+
+### Atoms: removing species (step 4.4b)
+
+Removing a species from a core gives an embedded network; if that one were multistationary, the core would inherit and would not be an atom. It is enough to remove one species at a time (`scripts/atoms_species.py`).
+
+- **Two-species cores (4):** removing either species leaves a one-species network whose steady-state equation is `c0 + c1 x + c2 x² = 0` with `c0 > 0` and `c2 ≤ 0`, which has exactly one positive root. So none of the 4 inherits from a smaller network by removing species.
+- **Three-species cores (350):** for every core and every species, the embedded two-species network gave no witness (exact search plus the det-sign search below). The detector was checked on cores built to inherit, and it finds them.
+- Together with the reaction-minimality above, the **354 cores are atom candidates**: certified multistationary in Lean, with no smaller multistationary network found by removing reactions or species. "Candidate" because the absence of smaller witnesses is a search result, not a proof.
+
+### The undecided networks (step 4.5)
+
+`scripts/detsign_search.py` samples steady states directly (choose x, k, d; the inflow u is then forced and the sample is kept when u > 0) and looks for one where det(−J) < 0, the signature of multistationarity, then hunts a second steady state and makes it exact.
+
+- 20,000 samples per network: **no steady state with det(−J) < 0 in any of the 622 undecided networks** (57 on two species, 565 on three). The search found exact witnesses for 3 networks that were multistationary only by inheritance (`Catalog3ThreeExtra.lean`), as a check that it works.
+- Exact partial result (`scripts/steady_det.py`): substituting the steady-state relation `d_i = (u_i + (S r)_i)/x_i` into det(−J) gives a polynomial with **only positive coefficients for 73 of the 622** (14 two-species, 59 three-species). For those, det(−J) > 0 at every positive steady state, for all parameters. Uniqueness then follows by degree theory when trajectories stay bounded; that step is not formalized and boundedness is not automatic for networks like `A → 2A`.
+- Status: the 622 are **conjecturally monostationary** (strong numerical evidence), not proved.
 
 ### Literature check (step 4.1)
 

@@ -24,6 +24,13 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Literatura:** no encontramos una clasificación de redes totalmente abiertas con tres reacciones. Joshi y Shiu (2013) y Tang y Xu (2021) llegan a dos reacciones. El conjunto de datos de Yao, Sadeghimanesh y England (2024) etiqueta unas 104.000 redes, pero solo por teoría de una reacción o herencia de los átomos de dos reacciones; nuestras redes no heredadas quedan fuera de esos métodos. Las listas de Banaji (NAUTY) no traen etiquetas de multiestacionariedad. Es una búsqueda, no una prueba de novedad.
 - **Error:** el script de núcleos importaba `retry_generic`, que lee argumentos de la línea de comandos al importarse; quité el import. Además, el generador para núcleos de 4 y 5 reacciones cortaba las constantes de velocidad en 3; lo corregí antes de verificar.
 
+### Tercera sesión de la fase 4 (28 nov, 1 h)
+- **Átomos:** a los 354 núcleos les quitamos una especie a la vez. Ninguno hereda de una red más chica. En los 4 de 2 especies es riguroso (queda una ecuación cuadrática con una sola raíz positiva); en los 350 de 3 especies es por búsqueda. Son **354 candidatos a átomo**, todos con certificado Lean de multiestacionariedad.
+- **Las 622 sin decidir:** nueva búsqueda guiada por el signo de det(−J) en estados estacionarios (20.000 muestras por red). **Nunca apareció det(−J) < 0**, la señal de multiestacionariedad. Conjetura: las 622 tienen un solo estado.
+- **Resultado exacto parcial:** en 73 de las 622, al sustituir la condición de estado estacionario, det(−J) queda como polinomio de coeficientes positivos: es positivo en todo estado estacionario. Falta el paso de teoría de grado (requiere trayectorias acotadas) para concluir unicidad.
+- **3 testigos nuevos** para redes que solo eran multiestacionarias por herencia, verificados en Lean.
+- **Errores:** (1) el muestreo sin la condición u > 0 daba det negativo en todas: el signo solo importa en estados estacionarios. (2) Las 3 redes "nuevas" ya estaban marcadas como heredadas; no son atómicas. (3) Para no creer ciegamente en "350 de 350 candidatos", probé el detector con núcleos fabricados que sí heredan, y los detecta.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
@@ -42,4 +49,4 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
 - Las 107 que el paper resuelve con teoría de deficiencia.
 - Pasar la no degeneración a Lean.
-- Minimalidad quitando especies (no solo reacciones), para llegar a átomos en el sentido de Joshi y Shiu.
+- Demostrar la unicidad de las 622 sin decidir (deficiencia, teoría de grado o eliminación + regla de Descartes).
