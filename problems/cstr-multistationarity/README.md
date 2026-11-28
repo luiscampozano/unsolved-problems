@@ -11,7 +11,7 @@
 | 0 | Repo, Python and Lean set up | ✅ done |
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
-| 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to every injective network with at most 3 species |
+| 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to 242 of the 243 injective two-reaction networks |
 | 4 | Three-reaction networks on two and three species | 🔶 classified and proved in Lean except the undecided ones; literature check pending |
 | 5 | Write-up and outside review | open |
 
@@ -24,7 +24,7 @@ All counts are networks up to relabeling of species. "Lean" means a theorem chec
 | Class | This repo | Joshi & Shiu | Verified by |
 |---|---|---|---|
 | Networks | 385 | 386 | `scripts/enumerate.py` |
-| At most one steady state (injective) | 243 | 244 | **Lean** for the 73 with ≤ 3 species (`Unique2.lean`); exact SymPy expansion for the other 170 |
+| At most one steady state (injective) | 243 | 244 | **Lean** for 242 (`Unique2*.lean`); the last one (id 384, 8 species, two decoupled reactions) is checked by exact SymPy expansion only, its 8×8 determinant is too large for `simp` |
 | Multistationary | **35** | 35 | **Lean**, explicit witness each (`Catalog2.lean`) |
 | Not multistationary by deficiency theory in the paper | 107 undecided here | 107 | not yet proved here |
 
@@ -41,6 +41,17 @@ Open discrepancy: one network of total molecularity 7 is in the paper's count bu
 | Undecided | 57 | — |
 
 The four: `A ⇄ 2A ; A ⇄ B ; 2A ⇄ A + B` · `A ⇄ 2A ; A ⇄ B ; 2A ⇄ 2B` · `A ⇄ 2A ; A ⇄ B ; A + B ⇄ 2B` · `A ⇄ 2A ; A ⇄ A + B ; A + B ⇄ B`. Their one-species restrictions are reversible and bimolecular, so each has a unique steady state; none of their two-reaction subnetworks is in the multistationary list. In each witness both steady states are nondegenerate.
+
+Minimal multistationary sub-CFSTRs (`scripts/minimal_subcfstr.py`: every subset of the six directed reactions, Jacobian criterion and witness search; no subset of one or two directed reactions is multistationary). These irreversible three-reaction networks are the atom candidates:
+
+| Network | Minimal multistationary sub-CFSTR found |
+|---|---|
+| `A ⇄ 2A ; A ⇄ B ; 2A ⇄ A + B` | `A → 2A ; A → B ; A + B → 2A` |
+| `A ⇄ 2A ; A ⇄ B ; 2A ⇄ 2B` | `A → 2A ; A → B ; 2B → 2A` |
+| `A ⇄ 2A ; A ⇄ B ; A + B ⇄ 2B` | `A → 2A ; A → B ; 2B → A + B` |
+| `A ⇄ 2A ; A ⇄ A + B ; A + B ⇄ B` | `A → 2A ; A + B → A ; A + B → B` |
+
+A wider witness search (2,000 more trials each, concentrations from 1/1000 to 1000) found no witness among the 57 undecided two-species networks.
 
 ### Three reactions on three species (new)
 

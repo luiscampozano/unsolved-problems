@@ -10,10 +10,13 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 ## Qué se hizo, por fase
 - **Fase 1 (reproducir Joshi y Shiu 2012):** enumeramos 385 redes bimoleculares reversibles de dos reacciones (el paper dice 386; coincide por molecularidad total salvo una red de molecularidad 7). Clasificación: 243 inyectivas, 35 multiestacionarias, 107 sin decidir. El paper da 244 / 35 / 107.
 - **Fase 2:** las 35 multiestacionarias quedaron demostradas en Lean, cada una con constantes de velocidad y dos estados estacionarios exactos (fracciones), revisados por el kernel.
-- **Fase 3:** demostramos en Lean el criterio de inyectividad de Craciun y Feinberg en general (`injective_of_det_ne_zero`) y lo aplicamos a las 73 redes inyectivas de hasta 3 especies.
+- **Fase 3:** demostramos en Lean el criterio de inyectividad de Craciun y Feinberg en general (`injective_of_det_ne_zero`). Lo aplicamos a 242 de las 243 redes inyectivas de dos reacciones; falta la 384, con 8 especies, cuyo determinante de 8×8 es demasiado grande para `simp`.
 - **Fase 4 (resultado nuevo):** redes de tres reacciones.
   - **Con 2 especies (151 redes):** 13 tienen un solo estado (Lean), 81 son multiestacionarias (Lean) y 57 quedan abiertas. De las 81, **4 no heredan** la propiedad de ninguna red más chica.
   - **Con 3 especies (1.863 redes):** 279 tienen un solo estado (Lean), 1.008 son multiestacionarias con testigo (Lean), 11 lo son por herencia y 565 quedan abiertas. De las multiestacionarias, **261 no heredan** de los catálogos más chicos.
+
+- **Átomos candidatos:** cada una de las 4 redes nuevas de 2 especies tiene como núcleo mínimo una subred irreversible de 3 reacciones (por ejemplo, `A → 2A ; A → B ; A + B → 2A`). Ninguna subred de 1 o 2 reacciones es multiestacionaria.
+- Una búsqueda más amplia, de 2.000 intentos por red, no encontró testigos entre las 57 redes de 2 especies sin decidir.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
@@ -25,11 +28,13 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 4. **`open Real` dentro de `namespace CSTR.Real` abría mi propio namespace** y nada se resolvía. Lo renombré a `CSTR.Inj`.
 5. **`simp` sobre la matriz simbólica llegaba al límite de recursión.** Python calcula las entradas de M y el polinomio del determinante; Lean comprueba la igualdad con `ring` y la positividad con `positivity`.
 6. **1.008 teoremas en un archivo: sin memoria.** Lo partí en 7 archivos de unas 150 pruebas cada uno.
+7. **Determinantes de 7×7 y 8×8:** `simp` agotó su presupuesto. Las de 7 especies salieron con `maxHeartbeats` más alto; la de 8 queda pendiente.
+8. **Un filtro con error de sintaxis generó 218 teoremas en lugar de 2.** Detuve la corrida y la repetí con el filtro corregido.
 
 ## Pendiente
 - Encontrar la red 386 que falta.
-- Unicidad para las redes de 4 a 8 especies (determinantes de 4×4 en adelante).
+- Unicidad de la red 384 (8 especies, desacoplada): requiere un lema de determinante por bloques.
 - Las 107 que el paper resuelve con teoría de deficiencia.
 - Pasar la no degeneración a Lean.
 - Revisar en la literatura si las 4 y las 261 "no heredadas" ya se conocían.
-- Comprobar si son átomos de verdad, considerando también las subredes irreversibles.
+- Hacer la misma comprobación de núcleo mínimo para las 261 de 3 especies.
