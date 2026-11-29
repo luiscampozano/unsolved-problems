@@ -1,2 +1,3 @@
 967 GOOD KKCC_967
 1272 CHAIN-FAIL
+1280 BUILD-FAIL KKCC_1280_c1 error: Lean exited with code 137
