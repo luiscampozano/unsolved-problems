@@ -59,8 +59,8 @@ en la fase 3.
 5. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
    estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
 
-## Conjetura abierta (próxima etapa)
-Todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). Conjetura: un CSTR con ASM1/ASM3, sedimentador ideal y X_H,in > 0 (por encima de un umbral pequeño) tiene un único estado estable.
+## Conjetura abierta (próxima etapa): siembra
+Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L.
 
 ## Reproducir
 ```

@@ -233,3 +233,18 @@ heterótrofos, L2.3 con dos coexistencias, ASM3 completo con afluente particulad
 trae heterótrofos activos** (X_H,in ≳ 1 mg/L). Conjetura: un CSTR con ASM1/ASM3, sedimentador ideal y X_H,in > 0
 (por encima de un umbral pequeño) tiene un único estado estacionario estable. Encaja con la experiencia de planta:
 el agua residual cruda siempre siembra el reactor.
+
+### Conjetura de siembra, caso L1.3 (`fase5_siembra_L13.py`, `fase5_siembra_caso.py`)
+- Con X_H,in > 0 el lavado deja de ser equilibrio. Reducción exacta a una variable S:
+  X = D·X_H,in/(m − μ(S)); la recta queda A·X + d·X_S = c′(S) + D·X_S,in con c′ = D(S_in − S) + D·X_H,in/Y.
+  Si c′ > 0 en los equilibrios, el lema de estática comparativa (`XH_mono`) daría unicidad; pero c′ < 0
+  ocurre a menudo (4.089 raíces en el muestreo), así que esa vía no basta.
+- **La siembra no siempre elimina la biestabilidad:** 189 de 40.000 casos con 2–3 equilibrios, confirmados por
+  simulación desde arranques distintos. Casi todos con X_H,in muy chico (mediana 0,0066 mg/L; umbral de 10⁻⁴ a
+  0,8 mg/L). Pero el peor caso (μ_H 1,61 contra b_H 1,23, Y_H 0,9, S_in ≈ 0, X_S,in ≈ 827, TRS 51 d) sigue
+  biestable con X_H,in = 18,7 mg/L y recién es único con ≈ 47 mg/L.
+- **Conjetura corregida:** el umbral de siembra crece cuando los heterótrofos están cerca de no poder crecer
+  (μ_H apenas mayor que b_H + 1/TRS). Con cinética realista es de milésimas a décimas de mg/L.
+- **Defecto numérico de la reducción:** 11.001 casos con "cero equilibrios" son estados casi lavados
+  (X ~ 0,001–0,006, X_S ≫ X) donde g = r/(K_X + r) está a 10⁻⁶–10⁻¹⁶ de 1 y la cancelación los oculta. Por eso
+  las afirmaciones de multiplicidad de esta sección se verificaron por simulación directa, no con la reducción.
