@@ -14,3 +14,7 @@ FAILED batch 8 (BAD) ids: 305 307 316 319 323 329 335 337
 GOOD lean/CSTR/Cert3LB_9.lean ids: 340 345 350 380 384 405 413 418 
 GOOD lean/CSTR/Cert3LB_10.lean ids: 447 457 462 466 478 483 498 507 
 GOOD lean/CSTR/Cert3LB_11.lean ids: 512 516 523 
+GOOD lean/CSTR/Cert3LB_12.lean ids: 305 307 316 319 
+GOOD lean/CSTR/Cert3LB_13.lean ids: 323 329 335 337 
+
+Note: batch 8 was killed by the OOM killer (exit 137, >7 GB RAM for one Lean process with 8 networks); its 8 ids were retried as two batches of 4 (Cert3LB_12, Cert3LB_13).
