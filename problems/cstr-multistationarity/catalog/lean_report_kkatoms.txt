@@ -1,0 +1,17 @@
+cert_kk fill of null sign cases (scripts/kk_missing.py, KDEG=2, Dmax=3) and Lean proofs
+
+== deletions: catalog/certs_del2_3.json -> catalog/certs_del2_3_kk.json
+cases filled: 3, FAIL: 4
+  729 (-1, 1, -1) FAIL 30s
+  732 (-1, 1, -1) kk D=1 10s
+  737 (-1, 1, -1) kk D=1 12s
+  741 (-1, 1, -1) FAIL 47s
+  752 (-1, -1, 1) kk D=1 13s
+  799 (-1, -1, -1) FAIL 123s
+  800 (-1, -1, -1) FAIL 78s
+
+== undecided: catalog/atoms_undecided_certs_all.json -> catalog/atoms_undecided_certs_kk.json
+cases filled: 0, FAIL: 0
+
+== Lean (standalone check: Field.lean + file, lake env lean; GOOD = no error and axioms [propext, Classical.choice, Quot.sound])
+GOOD lean/CSTR/KKDel_1.lean id=732 (33s)
