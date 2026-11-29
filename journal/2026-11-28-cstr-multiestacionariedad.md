@@ -85,6 +85,14 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 ### Revisión de Gemini (28 nov, noche)
 Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código: tres bugs reales en los scripts de flujos (patrones con yᵢ = 1, sustitución de igualdades que podía perder la región A = 0 ∧ B = 0, y signos que podían cambiar entre dos llamadas). Los corregí y **repetí las demostraciones de las 5 redes difíciles: siguen saliendo imposibles**, y los controles siguen fallando donde deben. También aclaré que "único" significa "a lo sumo un estado estacionario", que la lista de 272 átomos no está demostrada completa, y arreglé dos contradicciones del README. Detalle en `REVIEW.md`.
 
+### Sesión de la noche (28 nov, 4 h): certificados y átomos
+- **Certificados en vez de solucionadores.** Para cada caso imposible fabriqué una identidad algebraica exacta: una suma, con coeficientes ≥ 0, de productos de cantidades positivas que da idénticamente 0. Como cada término es positivo, eso es una contradicción. Los encuentra la programación lineal, se vuelven exactos en fracciones y se comprueban sin confiar en ningún solucionador.
+- **Lo que trababa:** en ciertos casos el certificado tiene que anularse sobre una curva interior. Se resolvió partiendo el caso por el signo de un polinomio (la curva de equilibrio de una reacción, o una diferencia como z_B − z_A); así la curva pasa a ser frontera.
+- **2 especies, en Lean:** escribí un generador que convierte cada certificado en una prueba de Lean. **Las 57 redes de 2 especies quedan demostradas en Lean** (228 casos), solo con axiomas estándar. Con eso, la clasificación completa de 2 especies está toda en Lean.
+- **3 especies:** 123 de 562 redes ya tienen certificados exactos (ningún caso falló); la corrida se puede reanudar.
+- **Átomos:** busqué en las 1.138 redes multiestacionarias. Resultado: **394 átomos**, los 272 anteriores más **122 nuevos**; Gemini tenía razón. Quedan 57 subredes que ningún solucionador decidió; ninguna está dentro de un átomo, así que solo podrían agregar átomos, no quitar.
+- **Errores:** (1) dejé activados por defecto unos generadores "cuadrados" que, mal usados, podían volver inválido un certificado; los apagué, auditando que ningún certificado de 2 especies los usara, y reinicié la corrida de 3 especies. (2) Varios errores del generador de Lean (términos de igualdad perdidos, sangría, `rw` sobre ecuaciones que no contenían la variable); todos corregidos antes de la compilación final. (3) La primera búsqueda de átomos se trabó con reintentos de 120 s; la reinicié guardando los resultados en disco.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 

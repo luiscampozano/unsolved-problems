@@ -42,10 +42,10 @@ Reactores de flujo continuo totalmente abiertos (CFSTR): cada especie tiene entr
 |---|---|---|
 | 1 | `flux_fm.py` daría unsat falso con patrones que contienen yᵢ = 1 | Correcto como bug; no afectaba a las 5 redes (sus patrones no tienen ceros). Corregido: aserción que prohíbe esos patrones |
 | 2 | La sustitución de igualdades podía perder la región A = 0 ∧ B = 0; además el bucle no actualizaba las igualdades restantes | Correcto. Corregido con `subst_branches` (dos ramas exactas, recursiva). Las 5 redes se volvieron a demostrar: todas unsat; Z3 coincide en 56 hojas, 1 desconocida, 0 desacuerdos |
-| 3 | Los 272 átomos pueden no ser todos | Correcto. Se aclara el alcance; la completitud queda pendiente (buscar en las 758 redes heredadas) |
+| 3 | Los 272 átomos pueden no ser todos | Correcto, y se confirmó: buscando en las 1.138 redes multiestacionarias aparecen más átomos (ver `catalog/atoms_complete.json`). La lista nueva depende de unas pocas subredes que ningún solucionador decidió |
 | 4 | "Un solo estado" debe ser "a lo sumo uno" | Correcto. Corregido en todo el texto |
 | 5 | `zsign` podía dar resultados distintos en dos llamadas | Correcto. Corregido: el signo se calcula una vez y se guarda |
-| 6 | Los solucionadores no dan certificados | Correcto; es la principal limitación. Pendiente: certificados (Positivstellensatz / sumas de cuadrados) verificados en Lean |
+| 6 | Los solucionadores no dan certificados | Resuelto para 2 especies: las 57 redes tienen prueba en Lean con certificados explícitos (sin SMT). En 3 especies, 123 de 562 redes ya tienen certificados exactos (verificados en Python); el resto, pendiente |
 | 7 | 385 incluye redes desacopladas, aunque el texto del paper dice quitarlas | Aclarado en el README |
 | 8 | `detL`/`jac` de Lean no están ligados a `Matrix.det` ni a la derivada | Correcto; anotado como pendiente |
 | 9 | Contradicciones en el README (red 384, no degeneración) | Corregidas |

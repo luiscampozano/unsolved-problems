@@ -97,7 +97,7 @@ Sampling can miss small multistationary regions (see below), so the minimality c
 - Of the 357 cores found by sampling (4 + 350 + 3 from the Z3 networks), **156 are atoms** and **201 are not**: each of the 201 contains a smaller multistationary sub-network that sampling missed. All 201 sub-networks were confirmed with an exact rational witness (`catalog/nonatoms_witnesses.json`).
 - Reducing those 201 down to atoms gives the closed list: **272 atoms** (`catalog/atoms_z3.json`): 4 on two species with 3 reactions, 247 on three species with 3 reactions, 21 on three species with 4 reactions. Every one is **certified multistationary in Lean** (`Atoms1.lean`, `Atoms2.lean`); minimality rests on Z3.
 - This supersedes the "354 atom candidates" above, which over-counted.
-- **Scope (not a complete list of atoms).** The search started from the networks that are *not* multistationary by inheritance (261 + 3 on three species, 4 on two). Networks that do inherit (758 on three species) were not searched, and one of them could contain a minimal multistationary sub-network absent from this list. So the 272 are atoms (multistationary, Lean; minimal, Z3), but *completeness* of the list is not claimed. Also, the closure reduces by deleting reactions; deletion of species is only checked, not used to reduce (no case arose).
+- **Scope (superseded by step 4.9 below).** The search started from the networks that are *not* multistationary by inheritance (261 + 3 on three species, 4 on two). Networks that do inherit (758 on three species) were not searched, and one of them could contain a minimal multistationary sub-network absent from this list. So the 272 are atoms (multistationary, Lean; minimal, Z3), but *completeness* of the list is not claimed. Also, the closure reduces by deleting reactions; deletion of species is only checked, not used to reduce (no case arose).
 - None of the open networks contains any of the 272 atoms.
 
 ### The undecided networks (step 4.5)
@@ -117,6 +117,25 @@ Sampling can miss small multistationary regions (see below), so the minimality c
 - Status: **both families completely classified.** Three species: 1,022 multistationary, 841 with at most one positive steady state (279 Lean, 562 decision procedures), 0 open.
 
 **On "unique".** Throughout, "unique"/"monostationary" means **at most one** positive steady state: all uniqueness arguments here (injectivity, Descartes, decision procedures) show that two distinct positive steady states cannot coexist. Existence of a steady state is *not* claimed: in fully open networks with autocatalysis (e.g. `A → 2A`) there may be none for some parameters.
+
+### Certificates instead of solvers (step 4.8)
+
+To remove the dependence on SMT solvers for the "at most one steady state" claims, every sign case is now closed by an explicit, exactly checkable **certificate of infeasibility** (`scripts/cert_k.py`, `cert_flux.py`, `cert_fluxm.py`, driver `cert_driver.py`, fillers `cert_fill2.py`):
+
+- With y = z·x (z_i = y_i/x_i) and kp_r = k_r x^{a_r}, the steady-state equations give exactly N_i(z,kp) = d_i x_i (z_i − 1) and U_i(z,kp) = u_i (z_i − 1), so in a sign case p the rows p_i N_i and p_i U_i are > 0; they are linear in kp.
+- A certificate is a polynomial identity Σ c · m(z) · row + Σ e · m(z) · kp_r (+ multiples of equalities) ≡ 0 with rational c, e ≥ 0 and some row coefficient > 0, where the multipliers m(z) are products of positive quantities (z_i, p_i(z_i − 1)). Every term is > 0 (or = 0), so the case is impossible. Found by linear programming, then made exact over ℚ and checked by exact polynomial arithmetic.
+- Where this fails, the case is first split, exactly, by the sign of a polynomial: the equilibrium difference g = z^a − z^b of a reversible pair, with the pair's constants replaced by its net fluxes (`flux`, `fluxm`), or a difference of complex monomials such as z_B − z_A (`split`). The splitting polynomial (times its sign) becomes a positive multiplier, and its zero set is handled with free multiples.
+
+**Two species: all in Lean.** The certificates for the 57 two-species networks (228 sign cases; 182 direct, 46 after a split) are turned into Lean proofs (`scripts/lean_certs2.py` → `lean/CSTR/Cert2_1..8.lean`). Each theorem `atmostone_ID` says: for all positive rate constants, inflows and outflows, two positive steady states x, y of `CSTR.Inj.field` are equal. The proof derives the rows from the equations by `linear_combination`, builds each certificate term with `mul_pos`/`mul_eq_zero_of_right`, and closes with `linarith`; the cases with the inequality reversed follow by swapping x and y. All 57 compile with only `propext`, `Classical.choice`, `Quot.sound`. **So the classification of the 151 two-species three-reaction networks is now entirely proved in Lean** (81 multistationary, nondegenerate; 13 by the injectivity theorem; 57 by certificates).
+
+**Three species: certificates in progress.** 123 of the 562 networks decided by solvers already have exact certificates for all their sign cases (1,599 cases, none failed; `catalog/certs_r3_n3.json`); the run is resumable (`cert_driver.py`). They are checked by exact arithmetic in Python, not yet in Lean (the Lean generator is written for two species).
+
+### Complete list of atoms (step 4.9)
+
+`scripts/atoms_complete.py` searches **all** 1,138 multistationary networks of the catalogs (35 two-reaction, 81 two-species, 1,022 three-species), not only the non-inherited ones, for minimal multistationary sub-networks (deleting directed reactions or species), with shared memoisation (`catalog/atoms_memo.json`). Result (`catalog/atoms_complete.json`): **394 atoms** (347 on three species with 3 directed reactions, 25 with 4, 5 with 5; 8 on two species with 2 and 8 with 3 directed reactions; 1 on three species with 2). All 272 atoms listed before are among them; **122 are new**, confirming Gemini's point that the earlier list was incomplete.
+- Every atom is multistationary (each is a sub-network found multistationary by Z3; Lean certificates exist for the earlier 272, not yet for the 122 new) and minimal (Z3 decides every one-reaction and one-species deletion).
+- **Not yet complete:** 57 sub-networks met during the search remain undecided (Z3 20 s, Yices 15–40 s per case); 112 were undecided at first, 36 were then settled by Yices and 19 by inheritance (a sub-network contained in a network with at most one steady state has at most one too). None of the 394 atoms contains an undecided sub-network, so these can only *add* atoms (if one of them were multistationary), never remove one.
+- Cross-check still to do: the two-reaction atoms found here (9 with 2 directed reactions, 8 two-species with 3) should be compared with the 11 CFSTR atoms of Joshi & Shiu's Figure 3.
 
 ### Literature check (step 4.1)
 
