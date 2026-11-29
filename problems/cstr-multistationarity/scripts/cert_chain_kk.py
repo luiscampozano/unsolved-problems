@@ -22,6 +22,9 @@ if __name__ == "__main__":
     dnet = {"n": n, "directed": C.directed(net), "reactions": []}
     cands = [h for h in CM.split_candidates(dnet) if not h.is_number] + [Y[i] - Y[j] for i in range(n) for j in range(i + 1, n)]
     cands += [-h for h in cands]
+    if all(p != 0 for p in pat):   # m - 1 has a fixed sign when every z_i is on the same side of 1
+        same = len(set(pat)) == 1
+        cands = [h for h in cands if not (same and sp.expand(h).as_coefficients_dict().get(1, 0) != 0)]
     NG, cells, t0 = [], [], time.time()
     for step in range(maxlen + 1):
         r = leaf(net, pat, [], NG)

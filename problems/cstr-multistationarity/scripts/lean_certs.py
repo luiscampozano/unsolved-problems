@@ -156,6 +156,8 @@ def gen(net, certs, nid):
             binders = "(" + " ".join(f"z{i}" for i in nzi) + " " + " ".join(f"K{q}" for q in range(r)) + " : ℝ)"
             callargs = " ".join(f"z{i}" for i in nzi) + " " + " ".join(f"{lean(kpL[q])}" for q in range(r)) + " " + " ".join(f"hkp{q}" for q in range(r))
             for i in nzi: callargs += f" hzp{i} hs{i} (by linear_combination hN{i}) (by linear_combination hU{i})"
+            lcall = " ".join(f"z{i}" for i in nzi) + " " + " ".join(f"K{q}" for q in range(r)) + " " + " ".join(f"hkp{q}" for q in range(r))
+            for i in nzi: lcall += f" hzp{i} hs{i} hN{i} hU{i}"
             lines_all, ng = [], []
             saved = dict(allpos)
             for c_i, cell in enumerate(cert["cells"]):
@@ -174,7 +176,7 @@ def gen(net, certs, nid):
                 pre_lemmas.append("set_option maxHeartbeats 40000000 in\nset_option maxRecDepth 200000 in\n" +
                                   f"theorem {lem} {binders} " + " ".join(lhyp + extra_h) + " : False := by\n" + "\n".join("  " + l for l in body))
                 ind = "  " * c_i
-                call = f"exact {lem} {callargs}{extra_a}"
+                call = f"exact {lem} {lcall}{extra_a}"
                 if not last:
                     lines_all.append(ind + f"  rcases lt_or_ge 0 {lean(h)} with hc{c_i} | hc{c_i}")
                     lines_all.append(ind + "  · " + call)
@@ -182,6 +184,11 @@ def gen(net, certs, nid):
                     ng.append(-h)
                 else:
                     lines_all.append(ind + "  " + call)
+            # the chain itself is a lemma over plain reals too; the case converts each row once
+            chain = f"chain_{nid}_{names[pat]}"
+            pre_lemmas.append("set_option maxHeartbeats 40000000 in\nset_option maxRecDepth 200000 in\n" +
+                              f"theorem {chain} {binders} " + " ".join(lhyp) + " : False := by\n" + "\n".join(lines_all))
+            lines_all = [f"  exact {chain} {callargs}"]
             allpos.clear(); allpos.update(saved)
             b += lines_all
         elif method is None or method == "kk":
