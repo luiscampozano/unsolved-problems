@@ -101,6 +101,13 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
   - la minimalidad de los átomos (2 tareas).
 - **Minimalidad de los átomos, reducida.** Borrar una reacción o una especie de cada uno de los 394 átomos da solo **811 subredes distintas** (13 de 1 especie, 465 de 2, 333 de 3), todas únicas según los solucionadores. Para que la minimalidad quede demostrada en Lean, falta certificar esas 811. El flujo funciona igual para redes de 1 especie (probado con dos redes).
 - **Las 57 subredes indecisas.** De 42 procesadas, 32 tienen certificado de unicidad. Las 10 restantes contienen 2A ⇄ B+C más otro par reversible. El procedimiento de flujos con dos pares (Fourier–Motzkin + Yices) descartó la mayoría de sus casos; dos casos dieron "desconocido" y los estoy corriendo con Yices con 15 min de límite.
+- **Hallazgo de un error mío (03:10).** El catálogo de las 811 subredes de borrado guardaba reacciones irreversibles en el campo que los scripts leen como pares reversibles, así que dos tareas estaban probando la unicidad de otra red. Lo detecté antes de fusionar, corregí `classify.directed` para que respete la clave `directed`, descarté esas dos ramas y relancé las tareas.
+- **Certificados en árbol.** Para los casos que ni un corte por signo cerraba, `cert_tree.py` parte la región en árbol por el signo de varias diferencias de monomios (z_A − z_B z_C, z_A z_C − 1, …), y el generador de Lean emite el mismo árbol con `rcases` anidados. Con eso salieron los 3 casos que ningún solucionador había decidido.
+- **Balance a las 04:40:**
+  - 3 especies: 495 de las 562 redes únicas con prueba en Lean; a 66 les falta un caso, que se está llenando con árboles en dos tareas, y 1 red no llegó a calcularse.
+  - Dos reacciones: 104 de 107 en Lean. Faltan 342 y 352 (5 especies, un caso cada una) y 368 (6 especies; Lean se quedó sin memoria).
+  - Minimalidad de átomos: 478 de 478 subredes de 1–2 especies en Lean; las 333 de 3 especies siguen corriendo.
+  - Subredes indecisas: 47 de 57 en Lean, 3 más compilando. A 7 les falta un caso sin certificado exacto; las decidió como únicas Fourier–Motzkin + Yices, no un certificado.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
