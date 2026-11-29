@@ -57,5 +57,7 @@ check "  … y la siembra (10 mg/L) lo elimina"        "1 estados estables" env 
 check "Amonificación exacta: condición de L21_amon_unique (BSM1, ASM1)" "TRS 100: 1.10" python3 fase7_L21_amon_cond.py
 check "ASM3 + nitrif., kLa fijo: 3 equilibrios, 2 estables (intervalos)" "DEMOSTRADO" env DPS=200 python3 -W ignore fase6_asm3_kla_krawczyk.py
 check "L2.3 con siembra 0,05 mg/L: 3 coexistencias, 2 estables (intervalos)" "DEMOSTRADO" env DPS=60 python3 -W ignore fase8_L23_siembra_krawczyk.py 1/20
+check "B8: subcaja de muestra (O 0,003–0,0216, TRS 3–9,5 d), bolas Arb" "DEMOSTRADO" python3 -W ignore fase9_asm3_kla_prueba.py 50 0.003 3 9.4868 0.021558
+echo "  (la prueba completa de B8 tarda ≈ 4–5 h: scripts/fase9_correr_prueba.sh)"
 echo
 if [ "$FALLAS" -eq 0 ]; then echo "TODO OK"; else echo "$FALLAS comprobación(es) fallaron"; exit 1; fi

@@ -434,3 +434,42 @@ como propuesta para que otros pongan a prueba la teoría.
 - Regla clave: aire constante (kLa fijo) y no OD controlado. Reactor recomendado: MBR, que se parece al
   sedimentador ideal y fija la TRS con la purga. Criterio de "dos estados", mediciones mínimas, uso de datos SCADA
   y registro previo.
+
+## Sesión 8 (29 nov, 12:58–): prueba computacional de B8 — **lograda**
+
+Pedido de Luis: "quiero la prueba computacional, hay que agotar todos los recursos antes de publicar".
+
+### Qué se demostró (B8)
+ASM3 aerobio con almacenamiento + nitrificantes + N, kLa fijo, cinética ASM3 por defecto (Gujer 1999). Para
+TRS 3–30 d, S_S,in 20–300, X_S,in 20–500 mg DQO/L, N_in/(S_S,in + X_S,in) 0,06–0,2, todo TRH y todo kLa, entre los
+equilibrios con heterótrofos y S_S ≤ 5 mg/L: a lo más uno con nitrificantes, a lo más uno sin ellos, y si existe el
+primero, el segundo es invadible (sin histéresis de nitrificación). Prueba con aritmética de bolas Arb.
+
+### Cómo se llegó (y qué falló en el camino)
+1. **Cuello de botella en g′** (casi cero con OD alto). Solución matemática: (G) solo hace falta en los ceros de g
+   (si g′ > 0 en cada cero, el cruce es único y ascendente). Pasó de 0,04 % a 15 % del volumen por minuto.
+2. **Atasco cerca del umbral de los nitrificantes** (N* = K_NH m_A/viaA, empinado). Identidad exacta:
+   m_A′ viaA − m_A viaA′ = −μ_A d τ_A′, o sea −N*′ = K_NH μ_A d τ_A′/viaA² > 0. Con eso critQ se separa en términos de
+   signo conocido. Error encontrado: la bola x·x pierde el signo cuando el radio es comparable al centro (Arb
+   multiplica las bolas como independientes); se corrigió usando el intervalo [lo², hi²].
+3. **Frontera N* ≈ N_in** (sin coexistencia, pero g pasa por 1/viaA). Polinomio sin división:
+   h_B = (N_in − βX_H) viaA − K_NH m_A, con h_B ≥ 0 ⇔ g ≥ 0. En la coexistencia viaA ≥ K_NH m_A/N_h, y eso acota −N*′.
+4. **Umbral de viabilidad de los heterótrofos** (ρ, S → ∞, salía `nan`). Polinomio sin división:
+   h_S = Y_STO (κ − cτ)·viaH (identidad verificada con SymPy); h_S > 0 ⇔ sin heterótrofos o S > S_MAX.
+5. **Borde S = S_MAX a O muy bajo**, mal condicionado: con S_MAX = 20 mg/L avanzaba ~0,1 % cada 10 min. Se bajó a
+   S_MAX = 5 mg/L ("la planta trata"; los estados de B6 tienen 2,2 y 0,26): la derivada escala con 1/(1−s)², unas
+   10 veces menos. Una subcaja intratable pasó a resolverse en 3 s.
+6. Medí que S decrece con O (s = κ/(k_STO τ) es suma y producto de factores positivos decrecientes en τ), así que
+   {S ≤ S_MAX} es un intervalo de O y los argumentos de monotonía valen dentro de él.
+7. **Revisión de la reducción:** comparé con ASM3 completo (sin anóxicos, i_N,SS = i_N,XS = 0). Los estados coinciden
+   hasta 10⁻⁴ y la demanda de O coincide con la suma de procesos (1187,124). La diferencia de la sesión 5 (O = 3,80
+   contra 3,16) era el O disuelto que sale con el efluente, D·O, que la reducción omitía. Con ese término,
+   kLa = D[q + O/(O_sat − O)], y lo agregado es creciente e igual para q y q_H: la prueba vale para el modelo exacto.
+8. Quise repartir el cómputo en GitHub Actions (20 trabajos × 4 núcleos); el sistema bloqueó agregar un archivo de
+   flujo al repositorio sin autorización de Luis. Se hizo todo en los 2 núcleos de la sesión (~5 h de CPU).
+9. Por debajo de O = 0,003 los heterótrofos no son viables para ninguna TRS ≤ 30 d: (μ_H − b_H)τ(0,003) = 0,0266 < 1/30.
+
+### Cobertura y registros (`scripts/datos/fase9/`, script `scripts/fase9_correr_prueba.sh`)
+- TRS 9,49–30 d, O 0,003–8: 1.767.435 celdas, 0 sin certificar.
+- TRS 3–9,49 d: O 0,003–0,0216 (321 celdas); 0,0216–0,05779 (694.072); 0,0577903–0,0577907 (6.976, empalme);
+  0,0578–0,155 (ver abajo); 0,155–8 (700.923). Todas: 0 sin certificar.

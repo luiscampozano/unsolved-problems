@@ -66,6 +66,7 @@ README de la carpeta; con BSM1 va de 1,31 (TRS 1 d) a 0,03 (TRS → ∞).
 | B5 | L2.3: tres coexistencias, dos estables (biestabilidad entre dos estados con heterótrofos y nitrificantes) | Intervalos: `fase2_L23_krawczyk.py tri` |
 | B6 | ASM3 completo (12 procesos) + nitrificantes, kLa fijo: tres equilibrios, dos estables (uno nitrifica con O ≈ 3,3; otro sin nitrificantes con O ≈ 0,02) y uno inestable. Contraejemplo a la unicidad, con afluente casi todo particulado y X_S ≈ 21 g/L | Intervalos (Krawczyk en 10 variables, Hurwitz con eliminación en intervalos a 200 dígitos): `DPS=200 fase6_asm3_kla_krawczyk.py` |
 | B7 | L2.3 con siembra X_H,in = 0,05 mg/L (y 0,01): siguen tres coexistencias, dos estables. La siembra no basta en general | Intervalos: `DPS=60 fase8_L23_siembra_krawczyk.py 1/20` |
+| B8 | ASM3 aerobio + nitrificantes + N, kLa fijo, **cinética ASM3 por defecto**, TRS 3–30 d, S_S,in 20–300, X_S,in 20–500, N_in/(S_S,in+X_S,in) 0,06–0,2, todo TRH y kLa: entre los equilibrios con heterótrofos y S_S ≤ 5 mg/L, a lo más uno con nitrificantes y sin histéresis de nitrificación. Incluye el término D·O del efluente (ver encabezado del script) | Prueba asistida con bolas Arb (python-flint): 4,9 millones de celdas, 0 sin certificar. `scripts/fase9_correr_prueba.sh` (≈ 4–5 h de CPU); registros en `scripts/datos/fase9/` |
 
 Los parámetros de B4 y B5 son **físicamente implausibles** (b_H endógeno 1,89 y 2,37; μ_A 3,57). El resultado
 matemático es correcto; su relevancia de planta es baja.
@@ -83,7 +84,7 @@ matemático es correcto; su relevancia de planta es baja.
 | C8 | Dos "histéresis" numéricas eran transitorios lentos cerca del umbral de nitrificación | `fase3_diag.py`, `fase3_do_diag.py` |
 | C9 | El contraejemplo B6 desaparece con X_H,in = 10 mg/L (con 1 mg/L no) | `fase6_asm3_kla_full.py 92.4` (`ASM3_COMPLETO=1`, `XHIN=…`), `fase6_asm3_kla_verifica.py` |
 | C10 | Mismo modelo en caja plausible (parámetros ×e^{±0,5}, TRS 3–30 d, sólidos ≤ 8 g/L): 1.366 casos sin biestabilidad para kLa 5–400 d⁻¹ (contando el estado sin nitrificantes no invadible); 3 búsquedas adversariales: q(O) siempre creciente (pendiente log-log mínima +0,025). En caja amplia: 2/1.308 biestables, ambos con sólidos > 12 g/L | `fase6_asm3_kla_estados.py`, `fase6_asm3_kla_plaus.py`, `fase6_asm3_kla_q.py` |
-| C11 | ASM3 + nitrificantes con kLa fijo, **cinética ASM3 por defecto**, TRS 3–30 d, S_S,in 20–400, X_S,in 20–600, N_in 10–60: q(O) y q_H(O) siempre crecientes (pendiente log-log mínima +0,05 y +0,08) y X_A cruza a positivo una sola vez, en 3.000 casos: una coexistencia y sin histéresis. Prueba con intervalos intentada y no terminada (`fase9_asm3_kla_prueba.py`, ver su encabezado) | `fase9_asm3_defecto_muestreo.py` |
+| C11 | ASM3 + nitrificantes con kLa fijo, **cinética ASM3 por defecto**, TRS 3–30 d, S_S,in 20–400, X_S,in 20–600, N_in 10–60: q(O) y q_H(O) siempre crecientes (pendiente log-log mínima +0,05 y +0,08) y X_A cruza a positivo una sola vez, en 3.000 casos: una coexistencia y sin histéresis. Ahora demostrado con aritmética rigurosa en una caja algo menor (B8) | `fase9_asm3_defecto_muestreo.py` |
 
 Propuesta para probar la teoría en reactores reales: `PROPUESTA-EXPERIMENTAL.md` (revísala también: ¿las predicciones son refutables y el protocolo es correcto?).
 
@@ -101,8 +102,11 @@ Propuesta para probar la teoría en reactores reales: `PROPUESTA-EXPERIMENTAL.md
 6. **Z3** (`fase2_L22_z3.py`) no entrega certificado.
 7. **Cajas de parámetros:** no mezclar b_H de muerte–regeneración (ASM1) con b_H endógeno (equivalente
    ≈ b_H·(1 − Y_H(1 − f_P))). Ya cometimos ese error una vez.
-8. **Solo evidencia numérica (sin prueba formal):** que los contraejemplos B6 y B7 no ocurran con lodo y siembra
-   realistas (C6, C10), y la amonificación exacta con kLa fijo o fuera de la condición de A9 (C4). Si encuentras
+8. **Solo evidencia numérica (sin prueba formal):** B8 con la cinética variando (C10); que B7 no ocurra con siembra
+   realista (C6); la amonificación exacta con kLa fijo o fuera de la condición de A9 (C4).
+   **B8 en particular:** revisa la reducción (`fase6_asm3_kla.py`; no tiene procesos anóxicos ni i_N,SS, i_N,XS), las
+   cuatro condiciones (Q), (H), (G), (P) y el argumento que las une (encabezado de `fase9_asm3_kla_prueba.py`), y
+   las tres reformulaciones sin divisiones (h_S, h_B y la descomposición de critQ con −N*' = K_NH μ_A d τ_A'/viaA²). Si encuentras
    un contraejemplo con lodo realista, es el hallazgo más valioso.
 9. **Reducción de F6** (`fase6_asm3_kla.py`): el balance de N no incluye i_N,SS ni i_N,XS; por eso el contraejemplo
    se demuestra en ASM3 completo con esos valores (B6).
