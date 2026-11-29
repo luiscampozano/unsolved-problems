@@ -1,18 +1,18 @@
 Part 2 (slice 1 of catalog/cert_slices_r3_n3.json): certificates and Lean proofs
 
-ids certified (all cases covered) [52]: 546 571 591 604 621 652 669 679 686 693 704 711 719 729 735 742 749 758 780 788 794 805 853 890 897 910 922 939 950 962 968 977 1023 1032 1041 1049 1078 1087 1093 1106 1128 1140 1153 1173 1224 1338 1399 1458 1506 1606 1709 1755
+ids certified (all cases covered) [54]: 546 571 591 604 621 652 669 679 686 693 704 711 719 729 735 742 749 758 780 788 794 805 853 890 897 910 922 939 950 962 968 977 1023 1032 1041 1049 1078 1087 1093 1106 1128 1140 1153 1173 1224 1338 1399 1458 1506 1606 1709 1755 1794 1826
 
-ids with missing cases [9]: 415 (missing 1), 825 (missing 1), 1266 (missing 1), 1272 (missing 1), 1281 (missing 1), 1289 (missing 1), 1313 (missing 2), 1541 (missing 1), 1549 (missing 1)
+ids with missing cases [10]: 415 (missing 1), 825 (missing 1), 1266 (missing 1), 1272 (missing 1), 1281 (missing 1), 1289 (missing 1), 1313 (missing 2), 1541 (missing 1), 1549 (missing 1), 1783 (missing 2)
 
-ids not yet processed [3]: 1783 1794 1826
-
-GOOD Lean files (compiled, axioms [propext, Classical.choice, Quot.sound]) [6]:
+GOOD Lean files (compiled, axioms [propext, Classical.choice, Quot.sound]) [8]:
   lean/CSTR/Cert3p2_1.lean: 968 977 1023 1032 1041 1049 1078 1087
   lean/CSTR/Cert3p2_3.lean: 546 571 591 604
   lean/CSTR/Cert3p2_4.lean: 621 652 669 679
   lean/CSTR/Cert3p2_6.lean: 686 693 704 711
   lean/CSTR/Cert3p2_7.lean: 719 729 735 742
   lean/CSTR/Cert3p2_9.lean: 749 758 780 788
+  lean/CSTR/Cert3p2_10.lean: 794 805 853 890
+  lean/CSTR/Cert3p2_11.lean: 897 910 922 939 950 962 1093 1106
 
 failed batches [0]:
 
