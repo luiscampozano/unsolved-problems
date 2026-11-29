@@ -78,6 +78,8 @@ matemático es correcto; su relevancia de planta es baja.
 | C6 | L2.3 con siembra (X_H,in 0,5–60 mg/L): sin multiplicidad en 6.000 casos de la caja amplia ni en la búsqueda adversarial (caja realista y amplia); sin siembra la misma caja amplia sí la tiene | `fase5_siembra_L23.py` |
 | C7 | La siembra no siempre basta sin S_S suficiente: un caso extremo es biestable hasta X_H,in ≈ 19 mg/L | `fase5_siembra_caso.py` |
 | C8 | Dos "histéresis" numéricas eran transitorios lentos cerca del umbral de nitrificación | `fase3_diag.py`, `fase3_do_diag.py` |
+| C9 | ASM3 aerobio + nitrificantes + N con kLa fijo: **contraejemplo a la unicidad** en ASM3 completo (dos estados estables y una silla, Newton + autovalores numéricos; también con procesos anóxicos y N de ASM3 por defecto), pero con X_S ≈ 21 g/L y afluente casi todo particulado; desaparece con X_H,in = 10 mg/L | `fase6_asm3_kla_full.py 92.4` (`ASM3_COMPLETO=1`, `XHIN=…`), `fase6_asm3_kla_verifica.py` |
+| C10 | Mismo modelo en caja plausible (parámetros ×e^{±0,5}, TRS 3–30 d, sólidos ≤ 8 g/L): 1.366 casos sin biestabilidad para kLa 5–400 d⁻¹ (contando el estado sin nitrificantes no invadible); 3 búsquedas adversariales: q(O) siempre creciente (pendiente log-log mínima +0,025). En caja amplia: 2/1.308 biestables, ambos con sólidos > 12 g/L | `fase6_asm3_kla_estados.py`, `fase6_asm3_kla_plaus.py`, `fase6_asm3_kla_q.py` |
 
 ## 5. Puntos débiles que conviene atacar
 1. **Fidelidad del modelo en Lean.** Las ecuaciones de equilibrio se escribieron a mano desde ASM1/ASM3. Revisa
@@ -93,7 +95,12 @@ matemático es correcto; su relevancia de planta es baja.
 6. **Z3** (`fase2_L22_z3.py`) no entrega certificado.
 7. **Cajas de parámetros:** no mezclar b_H de muerte–regeneración (ASM1) con b_H endógeno (equivalente
    ≈ b_H·(1 − Y_H(1 − f_P))). Ya cometimos ese error una vez.
-8. **Novedad.** Revisa especialmente los trabajos de la sección 6.
+8. **Abierto sin prueba formal:** unicidad con siembra + desnitrificación simultánea (C6); amonificación exacta en
+   L2.1/L2.4 (C4: F(r) no monótona en 58 casos, el argumento de Lean no se traslada); ASM3 + nitrificantes con kLa
+   fijo en caja plausible (C10). Si encuentras un contraejemplo con lodo realista, es el hallazgo más valioso.
+9. **Reducción de F6** (`fase6_asm3_kla.py`): el balance de N no incluye i_N,SS ni i_N,XS; por eso el contraejemplo
+   se verifica también en ASM3 completo con esos valores (C9).
+10. **Novedad.** Revisa especialmente los trabajos de la sección 6.
 
 ## 6. Literatura consultada (búsquedas breves; varias solo por resumen)
 - Henze, Grady, Gujer, Marais, Matsuo (1987). Activated Sludge Model No. 1. IAWPRC.

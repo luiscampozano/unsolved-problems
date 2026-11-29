@@ -3,7 +3,7 @@
 **Pregunta:** ¿qué partes de los modelos de la IWA (ASM1, ASM3) en un tanque con sedimentador, recirculación y
 purga pueden tener más de un estado estacionario, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno?
 
-**Estado:** fases 1–4 (sesiones del 28–29 nov 2026). Sin revisión externa todavía (Gemini, ver `REVIEW.md`).
+**Estado:** fases 1–6 (sesiones del 28–29 nov 2026). Sin revisión externa todavía (Gemini, ver `REVIEW.md`).
 Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos-activados.md).
 
 ## Resumen (para leer primero)
@@ -17,7 +17,11 @@ Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos
    las simulaciones desaparece con ~1 mg/L de heterótrofos en el afluente (y con siembra no apareció en ninguna
    búsqueda).
 4. **Planta BSM1 completa y ASM3 completo con afluente típico:** siempre un solo estado (cientos de combinaciones).
-5. **Lectura de planta:** si una planta "no recupera" la nitrificación, en ASM1 no es otro equilibrio: es rebrote
+5. **ASM3 con nitrificantes y kLa fijo:** la unicidad es **falsa en general** (ASM3 completo: un estado que
+   nitrifica y otro sin nitrificantes con OD ≈ 0,02 mg/L, ambos estables), pero solo con afluente casi todo
+   particulado y lodo absurdo (X_S ≈ 21 g/L). Con sólidos ≤ 8 g/L no apareció (muestreo + búsqueda adversarial),
+   y 10 mg/L de heterótrofos en el afluente la eliminan. *Numérico, sin prueba.*
+6. **Lectura de planta:** si una planta "no recupera" la nitrificación, en ASM1 no es otro equilibrio: es rebrote
    lento o algo fuera del modelo (amonio libre, ácido nitroso, flóculo, tóxicos). Ver "Lectura de planta".
 
 ## Convenciones
@@ -54,6 +58,7 @@ en la fase 3.
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
 | F4 | **ASM3 completo** (12 procesos, Gujer et al. 1999), un tanque con kLa fijo: afluente típico → 30/30 un solo estado; afluente particulado sin biomasa → biestable (solo heterótrofos / solo nitrificantes) | numérico | `scripts/fase4_asm3_full.py` |
 | F3 | **Planta BSM1 completa** (2 anóxicos + 3 aerobios, recirculación interna y de lodos, sedimentador ideal): 120 combinaciones (TRS 2,7–25 d, Q_a/Q_0 = 0–5, aire ×0,15–1,5), 5 arranques aleatorios: **siempre un solo estado**. Reproduce el estado de referencia del BSM1 en el tanque 5 | numérico | `scripts/fase3_bsm1_*.py` |
+| F6 | **ASM3 aerobio + nitrificantes + N, kLa fijo** (análogo de L2.4 para ASM3). Reducción exacta: para cada O el núcleo heterótrofo sale en forma cerrada y las coexistencias son las raíces de `kLa = D·q(O)`, `q = demanda de O/(O_sat − O)`. **La unicidad es falsa en general:** en ASM3 completo (Newton + autovalores) hay dos estados estables con el mismo kLa (O ≈ 3,3 nitrificando y O ≈ 0,02 sin nitrificantes) más una silla; se mantiene con los procesos anóxicos y el N de S_S/X_S de ASM3 por defecto. Pero exige afluente casi todo particulado (S_S,in 17, X_S,in 376 mg DQO/L) y X_S ≈ 21 g/L en el tanque; **en una caja plausible (sólidos ≤ 8 g/L) q siempre fue creciente** (1.366 casos sin biestabilidad, 3 búsquedas adversariales con pendiente mínima +0,025) y 10 mg/L de X_H en el afluente la eliminan | numérico | `scripts/fase6_asm3_kla*.py` |
 | F3 | Afluente particulado estéril: biestable en todo el rango; desaparece con 0,1 mg/L de X_BH en el afluente (TRS ≥ 10 d) | numérico | `scripts/fase3_particulado_semilla.py` |
 
 `γ = (1 − Y_H) − β i_XB Y_H`, con `β = (4,57 − Y_A)/(1 + i_XB Y_A)`. Con valores ASM1 por defecto `γ = 0,086 > 0`;
@@ -78,9 +83,19 @@ en la fase 3.
 5. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
    estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
 
+6. **Afluente muy particulado + aireación justa (ASM3, F6):** si el oxígeno cae casi a cero, los heterótrofos
+   decaen menos, se acumulan, hidrolizan más particulado y consumen todavía más oxígeno: el OD se queda abajo y
+   los nitrificantes no entran. Con el mismo kLa, el tanque puede quedarse ahí o en el estado que nitrifica.
+   Solo aparece con lodo irreal (X_S de ~20 g/L), pero el mecanismo (demanda heterótrofa que *baja* al subir el OD)
+   es el que habría que vigilar en plantas con afluente muy particulado y aireación limitada.
+
 ## Siembra: demostrado y abierto
 Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado en Lean:** si el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad: núcleo heterótrofo (L1.3 e), con nitrificantes y N a OD fijo (L2.1 s), y con kLa fijo (L2.4 s, sin histéresis de nitrificación: L2.4 sb). Todos los casos multiestables con siembra tenían S_in ≪ S*.
-También **ASM3 con siembra** (ASM3 s). **Evidencia numérica (sin prueba):** siembra + desnitrificación simultánea (L2.3) no mostró multiplicidad ni en muestreo ni en búsqueda adversarial (`fase5_siembra_L23.py`). **Abierto:** demostrarlo; ASM3 con nitrificantes y kLa fijo; quitar la amonificación instantánea de las pruebas en Lean (hoy solo evidencia numérica).
+También **ASM3 con siembra** (ASM3 s). **Evidencia numérica (sin prueba):** siembra + desnitrificación simultánea (L2.3) no mostró multiplicidad ni en muestreo ni en búsqueda adversarial (`fase5_siembra_L23.py`). **Abierto (sin prueba formal, documentado como conjetura con evidencia numérica):** (i) unicidad con siembra +
+desnitrificación simultánea; (ii) quitar la amonificación instantánea de L2.1/L2.4 (la función reducida F(r) no es
+monótona en 58 casos, así que el argumento de las pruebas actuales no se traslada; no se halló multiplicidad);
+(iii) ASM3 con nitrificantes y kLa fijo: **la unicidad general es falsa** (F6), la conjetura que queda es la
+unicidad con lodo realista (sólidos ≤ 8 g/L) o con siembra suficiente.
 
 ## Reproducir
 ```

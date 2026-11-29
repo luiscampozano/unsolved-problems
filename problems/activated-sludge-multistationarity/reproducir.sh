@@ -51,5 +51,7 @@ check "L2.3: identidad Ψ"                       "OK: Ψ"                   pyth
 check "L2.3 caja2: dos coexistencias (intervalos)" "al menos 2 equilibrios" env DPS=150 python3 -W ignore fase2_L23_krawczyk.py caja2
 check "L2.3 tri: tres coexistencias (intervalos)"  "al menos 3 equilibrios" env DPS=150 python3 -W ignore fase2_L23_krawczyk.py tri
 check "L2.3 con siembra: validación"            "validación: simulación"  python3 -W ignore fase5_siembra_L23.py validar
+check "ASM3 + nitrif., kLa fijo: contraejemplo (2 estables)" "2 estados estables" env ASM3_COMPLETO=1 python3 -W ignore fase6_asm3_kla_full.py 92.4
+check "  … y la siembra (10 mg/L) lo elimina"        "1 estados estables" env ASM3_COMPLETO=1 XHIN=10 python3 -W ignore fase6_asm3_kla_full.py 92.4
 echo
 if [ "$FALLAS" -eq 0 ]; then echo "TODO OK"; else echo "$FALLAS comprobación(es) fallaron"; exit 1; fi

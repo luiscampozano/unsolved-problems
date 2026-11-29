@@ -311,3 +311,49 @@ el agua residual cruda siempre siembra el reactor.
 - Prompt para Gemini guardado en el Proyecto: `claude/prompt-gemini-revision-lodos.md` (su entrega va a
   `REVISION-GEMINI.md` en esta carpeta).
 - Corrección: el número de teoremas principales es 18 (antes dije 19).
+
+## Sesión 5 (29 nov, 11:15–13:15): los tres pendientes
+
+Meta: demostrar o documentar como conjetura los tres abiertos: (1) ASM3 + nitrificantes con kLa fijo,
+(2) amonificación exacta en L2.1/L2.4, (3) siembra + desnitrificación simultánea.
+
+### (1) ASM3 aerobio + nitrificantes + N, kLa fijo (`scripts/fase6_asm3_kla*.py`)
+- **Reducción exacta.** Para cada O el núcleo heterótrofo de ASM3 sale en forma cerrada (τ, ρ = X_STO/X_H, κ,
+  S, r = X_S/X_H, X_H); N(O) sale de los nitrificantes y X_A del balance de N, que es afín. Las coexistencias son
+  las raíces de kLa = D·q(O), q = demanda de O/(O_sat − O). q es proporcional a D: el TRH no cambia el número.
+- **Medición previa:** la demanda total crece con O en 1.487 de 1.488 casos (la excepción: caída relativa
+  1,6e-4, real pero con pendiente −15 que exige kLa < 15 d⁻¹), pero X_H(O) y κ(O) **no** son monótonas en un
+  tercio de los casos, así que el argumento de L2.4 (Γ ≥ 0) no se traslada.
+- **Muestreo de q (caja ancha, 4.000 casos):** 2 con q no monótona. **Evolución diferencial:** encuentra q muy
+  no monótona, siempre con TRS ~75 d y X_S,in ~1.300 mg/L.
+- **Verificación en ASM3 completo** (`fase6_asm3_kla_full.py`, Newton desde 60 arranques + autovalores): con el
+  caso del muestreo (TRS 16 d, TRH 6 h, S_S,in 17, X_S,in 376) hay, para kLa 70–115 d⁻¹, **dos estados
+  estables** (uno nitrificando con O ≈ 2–4,5; otro sin nitrificantes con O ≈ 0,02) **y una silla**. Se mantiene
+  con los procesos anóxicos y el N de S_S/X_S de ASM3 por defecto (`ASM3_COMPLETO=1`). **La unicidad general es
+  falsa.**
+- Pero el lodo es absurdo: **X_S ≈ 21 g/L** (y X_STO ≈ 4,8 g/L en el estado de OD bajo). Con 10 mg/L de X_H en el
+  afluente queda un solo estado estable; con 1 mg/L no basta.
+- **Caja plausible** (parámetros ×e^{±0,5}, TRS 3–30 d, TRH 2–24 h, sólidos ≤ 8 g/L): 1.366 casos con
+  coexistencia, 0 biestables para kLa 5–400 d⁻¹ (contando el estado sin nitrificantes no invadible,
+  `fase6_asm3_kla_estados.py`); 3 búsquedas adversariales sobre q (`fase6_asm3_kla_plaus.py`) terminan las
+  tres en pendiente log-log mínima +0,025 (q creciente). Caja amplia: 2/1.308 biestables, ambos con sólidos > 12 g/L.
+- **Mecanismo (lectura de planta):** con OD casi cero los heterótrofos decaen menos, se acumulan, hidrolizan más
+  particulado y consumen más oxígeno, así que la demanda heterótrofa **baja** al subir el OD. El tanque puede
+  quedarse con OD ≈ 0 sin nitrificar, o en el estado que nitrifica, con el mismo aire.
+- **Errores/avisos:** la reducción no lleva i_N,SS ni i_N,XS, y el primer intento de simular desde las raíces
+  predichas cayó en otro estado. Por eso la verificación final se hizo con Newton en el modelo completo y no con
+  la reducción. El testigo es numérico (no intervalos): **no** se movió a la sección B.
+- **Estado:** la conjetura que queda es la unicidad con lodo realista. No hay prueba formal.
+
+### (2) Amonificación exacta y (3) siembra + desnitrificación simultánea
+- No se logró prueba formal en el tiempo. Quedan como **conjeturas con evidencia numérica** (C4 y C6 de
+  `REVIEW.md`). En (2), la función reducida F(r) no es monótona en 58 casos, así que hace falta otro argumento
+  (o una prueba asistida por computadora sobre una caja). En (3), la reducción Ψ/G con siembra es el punto de partida.
+
+### Documentos
+- README de la carpeta (no el de la raíz): resumen 5, fila F6, lectura de planta 6, "Abierto" reescrito con los
+  tres pendientes. `REVIEW.md`: C9, C10 y puntos débiles 8–9. `reproducir.sh`: 2 comprobaciones nuevas
+  (contraejemplo ASM3 y su eliminación con siembra). Teoremas en Lean: siguen siendo 18, sin cambios.
+- **Verificación final (11:39):** `./reproducir.sh` desde cero → Lean compila, 18 teoremas con axiomas estándar,
+  sin `sorry`, 13 comprobaciones de scripts: **TODO OK**. Prompt de Gemini actualizado en el Proyecto (C1–C10 y
+  los tres abiertos).
