@@ -26,3 +26,9 @@ Failures (files deleted): 3
   lean/CSTR/Tree3p4_3.lean: 1159 1842: killed (exit 137, memory); retried one network at a time
   lean/CSTR/Tree3p4_5.lean: 1842: exit 137; 
   lean/CSTR/Tree3p4_6.lean: 1842: exit 137; 
+
+Notes:
+- 1842: all 3 null cases filled by tree certificates, but its Lean check was killed by the out-of-memory killer even alone (lean anon-rss ~4.9 GB at kill, container cgroup limit; tried twice, once with tree searches running and once with nothing else running). Not proved in Lean; needs a machine with more memory.
+- 1862 not proved: 2 of its 3 null cases filled, (-1, -1, 1) FAIL.
+- Networks proved in Lean (all null cases filled, file GOOD): 412 668 824 1092 1288 1815 (part 1); 534 656 754 821 1159 (part 4); 561 579 631 1813 (part 5) = 15.
+- Part 5 was run as three tree_missing.py processes on disjoint id subsets (561 579 631 822 1026 / 1293 1330 1545 1552 / 1813), with outputs merged into certs_r3_n3_part5_tree.json (only null cases filled; same format as tree_missing.py output).
