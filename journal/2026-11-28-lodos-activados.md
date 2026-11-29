@@ -256,3 +256,10 @@ el agua residual cruda siempre siembra el reactor.
   hidrólisis y N (`L21_seed_unique`): la recta conserva su forma con constante decreciente en S. Hubo que sacar
   los pasos no lineales a lemas propios (`seed_growth`, `seed_dec`) con su identidad algebraica explícita
   (la diferencia es exactamente μ_H·K_S·(S_a − S_b)); dentro del teorema, `nlinarith` agotaba el tiempo.
+- **L2.4 con siembra (Lean), el caso más realista** (`L24_seed_unique`): kLa fijo (O como estado),
+  muerte–regeneración, hidrólisis, nitrificantes, N y X_H,in > 0; con Γ ≥ 0 (vale con BSM1/ASM1 para toda TRS) y
+  S < S_in, la coexistencia es única. Prueba: si O₁ < O₂, el balance de O da X_H,1 > X_H,2; si además S₁ < S₂, el
+  crecimiento con siembra (μ crece en S y en O) da X_H,1 < X_H,2; si S₁ ≥ S₂, la estática comparativa
+  (`XH_mono_le`) da X_H,1 ≤ X_H,2. Con O igual, S igual por el mismo par de argumentos. Compiló a la primera.
+  **Ojo:** no incluye desnitrificación (L2.3 muestra que con desnitrificación simultánea puede romperse, aunque solo
+  con parámetros implausibles y sin siembra suficiente).
