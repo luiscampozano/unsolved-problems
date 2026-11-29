@@ -15,3 +15,4 @@ cases filled: 0, FAIL: 0
 
 == Lean (standalone check: Field.lean + file, lake env lean; GOOD = no error and axioms [propext, Classical.choice, Quot.sound])
 GOOD lean/CSTR/KKDel_1.lean id=732 (33s)
+GOOD lean/CSTR/KKDel_2.lean id=737 (28s)
