@@ -34,3 +34,8 @@ Dataset público verificado: `DBPICR_Aux1.zip` ([US EPA Six-Year Review 3](https
 
 ## 4. Próximo paso
 Revisión cruzada con **Claude** sobre `problems/thm-transferability/` antes de redactar el paper bilingüe (ES/EN) para Zenodo.
+
+---
+
+## 2026-11-29 · Revisión cruzada de Claude
+Ver [`problems/thm-transferability/REVIEW-claude.md`](../problems/thm-transferability/REVIEW-claude.md). Las cifras principales se reproducen exactamente. Correcciones antes del paper: ICC ANOVA 0,45 (IC 0,31–0,55) en vez de 0,531 "irreducible"; SW→GW con solo 14 empresas (IC del cambio de RMSE [−37 %, +2 %]) y ganancia que depende del residual medido al final de la prueba; degradación entre regiones +20,5 % (no +64,6 %); verificar unidades de Amy 1987 y el exponente de tiempo de Amy 1998; faltan scripts que generen varios campos de los JSON.
