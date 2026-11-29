@@ -4,11 +4,11 @@ Lean: scripts/lean_certs.py, checked standalone (Field.lean + file) with Lean v4
 GOOD = no 'error' and every atmostone_<id> depends only on [propext, Classical.choice, Quot.sound].
 Note: batches of 8 were OOM-killed (~5.6 GB, container memory limit); batches of 4 used instead.
 
-Certified (all cases) [40]: 565 586 598 616 633 666 684 691 698 709 717 726 733 739 746 756 778 785 792 802 842 875 895 907 920 933 947 959 966 975 1021 1027 1038 1045 1055 1084 1091 1100 1120 1133
-Missing cases [4]: 537(1) 677(2) 823(1) 1148(1)
-Not yet computed [20]: 1161 1219 1245 1270 1278 1287 1294 1331 1386 1426 1504 1528 1547 1568 1707 1729 1777 1792 1814 1861
+Certified (all cases) [47]: 565 586 598 616 633 666 684 691 698 709 717 726 733 739 746 756 778 785 792 802 842 875 895 907 920 933 947 959 966 975 1021 1027 1038 1045 1055 1084 1091 1100 1120 1133 1161 1219 1245 1386 1426 1504 1528
+Missing cases [9]: 537(1) 677(2) 823(1) 1148(1) 1270(1) 1278(1) 1287(1) 1294(1) 1331(1)
+Not yet computed [8]: 1547 1568 1707 1729 1777 1792 1814 1861
 
-GOOD Lean files [10]:
+GOOD Lean files [12]:
   lean/CSTR/Cert3p6_1.lean: 565 586 598 616
   lean/CSTR/Cert3p6_2.lean: 633 666 684 691
   lean/CSTR/Cert3p6_3.lean: 698 709 717 726
@@ -19,7 +19,9 @@ GOOD Lean files [10]:
   lean/CSTR/Cert3p6_9.lean: 920 933 947 959
   lean/CSTR/Cert3p6_10.lean: 966 975 1021 1027
   lean/CSTR/Cert3p6_11.lean: 1038 1045 1055 1084
-Networks with compiled Lean proof: 36
+  lean/CSTR/Cert3p6_12.lean: 1091 1100 1120 1133
+  lean/CSTR/Cert3p6_13.lean: 1161 1219 1245 1386
+Networks with compiled Lean proof: 44
 
 Failed batches [0]:
 
