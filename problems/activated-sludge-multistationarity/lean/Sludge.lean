@@ -8,3 +8,5 @@ import Sludge.L24
 import Sludge.L24B
 import Sludge.L12Haldane
 import Sludge.L13AtMostTwo
+import Sludge.ASM3
+import Sludge.ASM3Witness

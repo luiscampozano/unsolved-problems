@@ -111,3 +111,39 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 3. **Quitar la amonificación instantánea** de L2.1/L2.4 (ASM1 exacto: X_ND → S_ND → S_NH). Los barridos numéricos con ASM1 exacto (fase 3) no muestran cambios.
 4. **Siguiente familia de modelos:** nitrificación en dos pasos con inhibición por amonio libre / ácido nitroso (tipo ASM3-2N). Ahí sí hay Haldane y es donde se espera biestabilidad real (nitritación parcial).
 5. **Revisión externa (Gemini)** con `problems/activated-sludge-multistationarity/REVIEW.md`, y luego el paper.
+
+## Sesión 3 (29 nov, 07:48–10:48): pendientes y fase 4
+
+### L2.3 — desnitrificación simultánea en un tanque: **la conjetura era falsa (en general)**
+- **Reducción nueva:** sumando el balance de O y 2,86 × el de NO₃ desaparece la fracción aerobia φ:
+  `Ψ(O, NO) = κ(O_sat − O) − 2,86·NO − γ₃R − c₄(N_in − N(O))/q`, decreciente en O y en NO si `γ₃ ≥ 0`.
+  Queda una sola ecuación G(O) = 0 (balance de NO₃ a lo largo de Ψ = 0). Validada contra simulación
+  (O = 0,7234 contra 0,7243). `fase2_L23_psi.py`, `fase2_L23_psi_check.py`.
+- **Muestreo amplio** (60.000 casos, cinética ×e^±1,5): G no monótona en ~1 %, y **un caso con dos coexistencias**.
+  Verificado en la EDO completa de 6 estados (residuo ~10⁻¹⁴): una coexistencia estable, una silla, y un
+  **estado sin heterótrofos (solo nitrificantes) también estable**. Biestabilidad real. `fase2_L23_caso.py`.
+- **Mecanismo:** con kLa bajo, los nitrificantes agotan el O; los heterótrofos dependen del NO₃ (anóxico), y si
+  η_g es bajo y están cerca del límite de viabilidad (μ_H apenas mayor que b_H + 1/TRS), no pueden reinvadir.
+  La sensibilidad (`fase2_L23_sens.py`) muestra que la multiplicidad se va al acercar μ_H, b_H o η_g a ASM1 por defecto.
+- **Caja "de planta" — error mío y corrección:** primero usé una caja con b_H hasta 1,9 d⁻¹, tomando valores
+  publicados de calibraciones de ASM1. Muestreo: 57.619 casos factibles, cero multiplicidad. **Pero la búsqueda
+  adversarial (evolución diferencial) sí encontró dos coexistencias en la esquina μ_H ≈ 3, b_H ≈ 1,9, η_g ≈ 0,6,
+  TRS ≈ 60 d** (otra vez: el muestreo no basta). Luego me di cuenta de que esa caja estaba mal: este modelo usa
+  decaimiento simple, y los b_H publicados son de muerte–regeneración; el equivalente endógeno es
+  b_H·(1 − Y_H(1 − f_P)) ≈ 0,09–0,56. Corregí la caja a b_H ∈ [0,05; 0,6] y repetí la búsqueda adversarial.
+- **ASM1 completo** (muerte–regeneración con b_H = 1,89 como en la calibración publicada de 1,82, hidrólisis,
+  desnitrificación): sin heterótrofos en el afluente hay dos estados (sin heterótrofos / con X_BH ≈ 112);
+  **con 1 mg/L de X_BH en el afluente queda uno solo**. `fase3_L23_asm1.py`.
+- **Lectura de planta:** la biestabilidad de L2.3 es el mismo fenómeno que L1.3 b: los heterótrofos se lavan y
+  no vuelven. En agua residual real (que trae heterótrofos) no ocurre. Pero en un afluente pretratado, casi sin
+  biomasa, con aireación muy baja y lodo muy viejo, una planta podría quedar "solo nitrificando" sin remover DQO.
+
+### Fase 4 — ASM3 (almacenamiento, respiración endógena)
+- La nitrificación en dos pasos (otra candidata) ya está resuelta en la literatura (Volcke et al. 2007, 2010:
+  multiplicidad con cinética general y diagramas operativos). No la repetí.
+- **ASM3, núcleo heterótrofo con OD fijo (Lean):** el crecimiento sobre X_STO fija la razón X_STO/X_H; el balance
+  de X_STO fija S; queda la estructura de L1.3 (recta + hidrólisis). **Si algún equilibrio tiene S < S_in, el
+  equilibrio con biomasa es único** (`asm3_unique`). Más simple que ASM1: la respiración endógena no devuelve X_S.
+- **Testigo ASM3 (Lean):** con parámetros ASM3 por defecto (Gujer et al. 1999, 20 °C), TRS 10 d, TRH 6 h,
+  S_S,in = 0 y X_S,in ≈ 147: dos equilibrios, X_H ≈ 907 y ≈ 0,48 mg DQO/L (`asm3_two_equilibria`). El umbral de
+  inóculo es aún menor que en ASM1. S* ≈ 0,28 mg/L, así que el caso biestable exige un afluente casi sin S_S.
