@@ -1,0 +1,17 @@
+CSTR multistationarity r3 n3 -- part 5 (cert_slices_r3_n3.json slices[4], 64 networks)
+
+Certificates: catalog/certs_r3_n3_part5.json (scripts/cert_driver.py ... 2 3)
+Note: Lean batches use 4 networks (not 8): an 8-network standalone check peaked above the 6.2 GB memory limit of the worker and was OOM-killed; a batch killed for memory is split in halves and retried.
+ids certified (all cases, 29): 536 596 614 657 674 683 689 696 708 714 722 732 738 745 755 769 783 791 800 837 874 894 906 919 932 945 958 965 974
+ids with missing cases (4): 561(missing 1) 579(missing 1) 631(missing 1) 822(missing 1)
+ids not processed (31): 1019 1026 1036 1044 1054 1082 1090 1096 1116 1131 1143 1160 1188 1243 1269 1277 1284 1293 1330 1377 1419 1482 1527 1545 1552 1685 1721 1776 1791 1813 1856
+
+GOOD Lean files (compiled with Lean v4.33.1 + Mathlib; no errors; every theorem depends on axioms [propext, Classical.choice, Quot.sound]):
+  lean/CSTR/Cert3p5_1.lean: 536 596 614 657
+  lean/CSTR/Cert3p5_2.lean: 674 683 689 696
+
+Failed batches (files deleted):
+
+Generator failures (per network):
+
+certified ids without a GOOD Lean proof: 708 714 722 732 738 745 755 769 783 791 800 837 874 894 906 919 932 945 958 965 974
