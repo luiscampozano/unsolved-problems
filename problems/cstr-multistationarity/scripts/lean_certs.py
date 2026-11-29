@@ -50,7 +50,7 @@ def gen(net, certs, nid):
     out = []
     for pat in reps:
         cert = certs[str(pat)]
-        b = ["set_option maxHeartbeats 40000000 in",
+        b = ["set_option maxHeartbeats 40000000 in", "set_option maxRecDepth 200000 in",
              f"theorem case_{nid}_{names[pat]} {hyps} " + " ".join(
                  (f"(h{i} : y {i} < x {i})" if pat[i] < 0 else f"(h{i} : y {i} = x {i})" if pat[i] == 0 else f"(h{i} : x {i} < y {i})") for i in range(n)) + " : False := by"]
         b.append("  have := hk 0; " + "; ".join(f"have := hx {i}; have := hy {i}" for i in range(n)))
