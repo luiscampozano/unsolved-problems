@@ -48,6 +48,7 @@ en la fase 3.
 | L2.1 N exacto | L2.1 sin amonificación instantánea (X_ND → S_ND → S_NH): reducción exacta a F(r) = 0, validada contra simulación; 17.791 casos sin multiplicidad; búsqueda adversarial en `fase2_L21_adversarial.py` | numérico | `scripts/fase2_L21_*.py` |
 | **ASM3 a** | ASM3, heterótrofos con almacenamiento, OD fijo: si algún equilibrio tiene `S < S_in`, el equilibrio con biomasa es **único** | **Lean** (`asm3_unique`) | `lean/Sludge/ASM3.lean` |
 | **ASM3 c** | ASM3: nunca más de dos equilibrios con biomasa (cualquier parámetro). Con (a) y (b): misma clasificación que ASM1 | **Lean** (`asm3_at_most_two`) | `lean/Sludge/ASM3AtMostTwo.lean` |
+| **ASM3 s** | **ASM3 con siembra** (X_H,in > 0), OD fijo: si los equilibrios tienen S < S_in, el equilibrio es **único** | **Lean** (`asm3_seed_unique`) | `lean/Sludge/ASM3Seed.lean` |
 | **ASM3 b** | Testigo: parámetros ASM3 por defecto, S_S,in = 0: dos equilibrios (X_H ≈ 907 estable y ≈ 0,48 silla) | **Lean** (`asm3_two_equilibria`) + estabilidad exacta (`estabilidad_exacta.py`) | `lean/Sludge/ASM3Witness.lean`, `scripts/fase4_asm3.py` |
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
 | F4 | **ASM3 completo** (12 procesos, Gujer et al. 1999), un tanque con kLa fijo: afluente típico → 30/30 un solo estado; afluente particulado sin biomasa → biestable (solo heterótrofos / solo nitrificantes) | numérico | `scripts/fase4_asm3_full.py` |
@@ -78,7 +79,7 @@ en la fase 3.
 
 ## Siembra: demostrado y abierto
 Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado en Lean:** si el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad: núcleo heterótrofo (L1.3 e), con nitrificantes y N a OD fijo (L2.1 s), y con kLa fijo (L2.4 s, sin histéresis de nitrificación: L2.4 sb). Todos los casos multiestables con siembra tenían S_in ≪ S*.
-**Abierto:** siembra + desnitrificación simultánea (L2.3) en una caja de parámetros realista; ASM3 con siembra; quitar la amonificación instantánea de las pruebas en Lean (hoy solo evidencia numérica).
+También **ASM3 con siembra** (ASM3 s). **Abierto:** siembra + desnitrificación simultánea (L2.3) en una caja de parámetros realista; ASM3 con nitrificantes y kLa fijo; quitar la amonificación instantánea de las pruebas en Lean (hoy solo evidencia numérica).
 
 ## Reproducir
 ```

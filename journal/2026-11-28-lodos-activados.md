@@ -267,3 +267,23 @@ el agua residual cruda siempre siembra el reactor.
   El paso 1 de L2.4 b (O de coexistencia < O sin nitrificar) usaba que S queda fijo por O; con siembra se
   reemplazó por el par "crecimiento con siembra / estática comparativa". Los pasos 2 y 3 quedan igual porque
   los términos D·X_H,in se cancelan. Compiló a la primera.
+- **ASM3 con siembra (Lean):** con X_H,in > 0 y S < S_in en los equilibrios, el equilibrio es único
+  (`asm3_seed_unique`). Argumento en una variable: si X_H sube, u = D·X_H,in/X_H baja; suben la razón X_STO/X_H,
+  κ = k_STO s(S) y S; por la recta baja X_S y con ella la hidrólisis por biomasa; pero la ecuación de S exige que
+  suba. Comprobado que no es vacuo (parámetros ASM3 por defecto, X_H,in de 0,01 a 30 mg/L: S ≈ 0,21–0,28 < S_in).
+  Compiló a la primera.
+
+### Verificación final (sesión 3)
+- Lean desde cero (`rm -rf .lake/build && lake build`): compila, 19 teoremas principales, sin `sorry`, solo los
+  axiomas estándar (propext, Classical.choice, Quot.sound).
+- Re-ejecutados: testigos exactos (L1.3, ASM3), estabilidad exacta, Krawczyk (dos casos de L2.3, 150 dígitos),
+  validación de N exacto. Los datos de L2.3 que estaban en /tmp ahora están en `scripts/datos/`.
+
+### Qué sigue (actualizado)
+1. **Siembra + desnitrificación simultánea** (L2.3) en una caja realista: ¿se puede demostrar unicidad? La
+   reducción Ψ/G sirve de punto de partida.
+2. **ASM3 con nitrificantes y kLa fijo** (análogo de L2.4 s).
+3. **Quitar la amonificación instantánea** de L2.1/L2.4 en Lean (hoy: evidencia numérica fuerte, F(r) exacta).
+4. **Sedimentador real** (Takács / teoría de flujo): fuera de ASM, con multiplicidad conocida en la literatura
+   (Diehl, Bürger); revisar si cambia algo de lo nuestro.
+5. **Revisión externa (Gemini)** con `REVIEW.md`; después, el paper (español e inglés) para Zenodo.

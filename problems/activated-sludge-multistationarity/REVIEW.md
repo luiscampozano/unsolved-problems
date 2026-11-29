@@ -35,6 +35,7 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
 | 6b | L2.3: con desnitrificación simultánea hay biestabilidad (coexistencia / sin heterótrofos) para algunos parámetros; desaparece con X_BH en el afluente | Prueba asistida por computador: Krawczyk + Routh–Hurwitz en aritmética de intervalos (mpmath.iv), parámetros racionales exactos (`fase2_L23_krawczyk.py`). Revisar el código del test y si los parámetros son físicamente posibles (b_H endógeno 1,89: no) |
 | 6b' | L2.3: tres coexistencias, dos estables, con el estado sin heterótrofos invadible | Intervalos (Krawczyk + Routh–Hurwitz, 150 dígitos): `fase2_L23_krawczyk.py tri`. Parámetros implausibles (μ_A 3,57; b_H endógeno 2,37) |
 | 6c | ASM3 (OD fijo): unicidad si `S < S_in`; dos equilibrios con S_S,in = 0 | Lean (`asm3_unique`, `asm3_two_equilibria`) |
+| 6d | ASM3 con siembra, OD fijo, S < S_in: equilibrio único | Lean (`asm3_seed_unique`) |
 | 7 | ASM1 completo con afluente BSM1: sin biestabilidad en 300 combinaciones (kLa fijo y OD fijo) | Numérico (arranques aleatorios); no es prueba |
 
 ## Puntos débiles que conviene atacar
