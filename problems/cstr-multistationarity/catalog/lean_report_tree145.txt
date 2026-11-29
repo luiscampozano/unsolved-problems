@@ -15,7 +15,8 @@ Part 5: 11 null cases in 10 networks; filled 0, FAIL 0, not reached 11
   FAIL: 
   not reached: 561 (-1, 1, -1); 579 (-1, 1, -1); 631 (-1, 1, -1); 822 (-1, -1, -1); 1026 (-1, -1, -1); 1293 (-1, -1, -1); 1330 (-1, -1, -1); 1545 (-1, -1, -1); 1552 (-1, -1, -1); 1813 (-1, -1, 1); 1813 (-1, 1, -1)
 
-GOOD files: 1 (2 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
+GOOD files: 2 (4 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
   lean/CSTR/Tree3p1_1.lean: 412 668  (275 s)
+  lean/CSTR/Tree3p4_1.lean: 534 656  (294 s)
 
 Failures (files deleted): 0
