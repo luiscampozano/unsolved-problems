@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+\title{¿Se trasladan los modelos de trihalometanos de una planta a otra?\\
+\large Validación fuera de planta con la base de datos ICR de la EPA}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{29 de noviembre de 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Análisis y código:} Gemini (Google)\qquad
+\emph{Revisión cruzada y reproducción:} claude-opus-5-5 (Anthropic)\\
+\emph{Datos:} US EPA, DBP ICR Auxiliary~1 (públicos)\quad
+\emph{Código:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/thm-transferability}{\texttt{problems/thm-transferability}}
+\end{center}
+
+\begin{abstract}
+Los trihalometanos (THM) se forman al clorar agua con materia orgánica natural; en EE.~UU.\ su
+límite es 80~µg/L. Hay decenas de ecuaciones para predecirlos, pero se ajustan con el agua de
+una planta y no está claro cuánto fallan en otra. Medimos ese fallo con la base pública ICR de
+la EPA (1997--1998), validando siempre fuera de la planta de ajuste: el modelo se entrena sin
+ninguna muestra de la empresa que se predice. En 597 muestras de 108 empresas que usan cloro
+libre, tres ecuaciones publicadas, con unidades verificadas en fuentes primarias, dan errores
+cuadráticos medios (RMSE) de 24,5 a 26,9~µg/L y siempre subestiman (de $-11{,}7$ a
+$-17{,}5$~µg/L). Recalibrando con datos de otras empresas, ningún modelo con variables de
+rutina supera $R^2 = 0{,}53$; un modelo de \emph{gradient boosting} con 17 variables gana solo
+$0{,}03$ de $R^2$ sobre un log-lineal de siete variables. Un modelo ajustado con agua
+superficial sobreestima los THM en agua subterránea en 25--33~µg/L. Entre el 31~\% y el
+55~\% del error restante (correlación intraclase ANOVA $0{,}45$) es un sesgo propio de cada
+empresa que las variables del ICR no explican. Usar el cloro consumido reduce el error en agua
+subterránea, pero ese beneficio depende de un dato medido al final de la misma prueba. Todo el
+análisis es reproducible con scripts públicos.
+\end{abstract}
+
+\section{El problema}
+
+Al desinfectar con cloro, la materia orgánica natural del agua forma subproductos; los
+principales son los cuatro trihalometanos (cloroformo, bromodiclorometano, dibromoclorometano
+y bromoformo). Para anticipar si una planta cumplirá el límite, se usan ecuaciones empíricas que
+relacionan los THM con el carbono orgánico, la absorbancia UV a 254~nm, el bromuro, la dosis de
+cloro, el pH, la temperatura y el tiempo de contacto. Revisiones como la de Chowdhury et~al.\
+\cite{chowdhury2009} reúnen decenas de estas ecuaciones, muchas con $R^2 > 0{,}9$ en sus propios
+datos. Ged et~al.\ \cite{ged2015} y Hogue et~al.\ \cite{hogue2023} mostraron que, aplicadas a
+datos independientes, su desempeño cae mucho; Hogue et~al.\ lo hicieron con distribuciones de
+calidad de agua tomadas de la literatura.
+
+\textbf{Pregunta.} ¿Cuánto falla un modelo de THM cuando se lleva a una empresa cuyas muestras no
+vio, y qué parte de ese error se puede explicar con las variables que una planta mide de rutina?
+
+\textbf{Qué aporta este trabajo.} Hasta donde sabemos, es la primera evaluación con la base ICR
+completa que (i)~valida dejando fuera cada empresa, (ii)~mide el traslado de agua superficial a
+subterránea, (iii)~separa la parte del error que es propia de cada empresa, con su intervalo
+de confianza, y (iv)~verifica en fuentes primarias las unidades de las ecuaciones publicadas.
+
+\section{Datos}
+
+Usamos la base \emph{DBP ICR Auxiliary~1} de la EPA \cite{icr}: 296 sistemas públicos de agua,
+julio de 1997 a diciembre de 1998. Tomamos las pruebas SDS (\emph{simulated distribution
+system}), en las que se guarda el agua tratada con cloro durante un tiempo que imita la red, y se
+miden los THM al final. De 2\,711 muestras SDS, 1\,258 son de plantas que usan cloro libre en
+planta y en la red (150 empresas, 227 plantas). Exigimos las variables básicas completas
+(THM, carbono orgánico total y UV254 del agua tratada, pH, temperatura, tiempo, dosis de cloro de
+planta y bromuro del agua cruda), con lo que quedan 597 muestras de 108 empresas. Para los
+modelos que usan el cloro residual al final de la prueba quedan 568 muestras de 103 empresas.
+Unidades según la guía de usuario: bromuro en mg/L (\texttt{Br\_ppmBr}), tiempo en horas
+(\texttt{Dist\_Sys\_Time\_hrs}) y THM en µg/L (\texttt{TTHM\_ppb}).
+
+\section{Métodos}
+
+\paragraph{Ecuaciones publicadas sin recalibrar.} Evaluamos tres, con sus unidades verificadas:
+\begin{itemize}
+\item Amy, Chadik y Chowdhury (1987) \cite{amy1987}. Según la tabla~1 de Rodriguez, Sérodes y
+Morin \cite{rodriguez2000}, la ecuación da THM en µmol/L, con el bromuro en µg/L. La pasamos a
+µg/L con la masa molar de THM medida en cada muestra (mediana $159{,}9$~g/mol; mediana para el
+81~\% de muestras sin las cuatro especies).
+\item Amy et~al.\ (1998), ecuación para agua cruda: ec.~5-130 del manual del modelo WTP~v2.0 de
+la EPA \cite{wtp}, p.~91, con exponente del tiempo $0{,}263$.
+\item Amy et~al.\ (1998), ecuación para agua coagulada o tratada: ec.~5-138 del mismo manual,
+p.~95, que usa el producto $\mathrm{TOC}\times\mathrm{UVA}$. Es la adecuada para el ICR, porque
+las muestras SDS son de agua ya tratada.
+\end{itemize}
+Una ecuación con UV254 atribuida a Sohn et~al.\ (2004), usada en una versión previa del análisis,
+se retiró porque no pudimos verificar sus coeficientes en una fuente primaria.
+
+\paragraph{Modelos recalibrados.} (a)~Log-lineal tipo Amy: regresión de $\ln \mathrm{THM}$ sobre
+el logaritmo de siete variables, con corrección de sesgo por \emph{smearing}. (b)~Cinético:
+log-lineal que reemplaza la dosis por el cloro consumido
+$\Delta\mathrm{Cl}_2 = \text{dosis} - \text{residual al final de la prueba}$ y añade SUVA254,
+la razón bromuro/TOC, temperatura de Arrhenius y pH; también lo ajustamos sin el residual final
+(versión \emph{a priori}, con la dosis). (c)~Dos fases: fracción rápida y lenta del carbono
+orgánico, no lineal, inspirado en Clark \cite{clark1998}. (d)~\emph{Gradient boosting} (HGBR) con
+17 variables de agua cruda, tratada y operación.
+
+\paragraph{Validación.} \emph{Dejando fuera cada empresa} (LOUO, por sus siglas en inglés): para
+cada empresa se ajusta el modelo con todas las demás y se predicen sus muestras. \emph{Traslado
+superficial $\to$ subterránea}: ajuste con agua superficial, predicción en agua subterránea.
+\emph{Traslado entre regiones}: ajuste en la región~4 de la EPA (la de más muestras de agua
+superficial), comparando el error LOUO dentro de la región con el error en las demás regiones.
+
+\paragraph{Sesgo propio de cada empresa.} Con los residuos LOUO del mejor modelo, en empresas con
+al menos tres muestras, estimamos la correlación intraclase (ICC) con el estimador ANOVA de
+efectos aleatorios, que descuenta el ruido de las medias por empresa. Los intervalos de
+confianza (IC) del 95~\% vienen de un \emph{bootstrap} que remuestrea empresas, no muestras.
+
+\section{Resultados}
+
+\paragraph{Ecuaciones publicadas.} Las tres fallan de forma parecida y todas subestiman
+(tabla~\ref{tab:pub}). Solo el 29,8~\% de las muestras cae dentro de los límites de calibración
+que da el manual (TOC, dosis, bromuro, 15--25~°C, pH 6,5--8,5, 2--168~h); dentro de ellos
+($n = 178$) el error no mejora.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Ecuación (sin recalibrar, $n=597$) & $R^2$ & RMSE (µg/L) & Sesgo (µg/L)\\
+\midrule
+Amy et~al.\ 1987 (µmol/L $\to$ µg/L) & $0{,}156$ & $24{,}53$ & $-13{,}75$\\
+Amy et~al.\ 1998, agua cruda (ec.~5-130) & $0{,}133$ & $24{,}87$ & $-11{,}72$\\
+Amy et~al.\ 1998, agua tratada (ec.~5-138) & $-0{,}017$ & $26{,}94$ & $-17{,}53$\\
+\quad dentro de límites de calibración ($n=178$) & $-0{,}275$ & $26{,}44$ & $-18{,}95$\\
+\bottomrule
+\end{tabular}
+\caption{Ecuaciones publicadas aplicadas tal cual a las pruebas SDS del ICR.}
+\label{tab:pub}
+\end{table}
+
+\paragraph{Fuera de la planta de ajuste.} Recalibrar ayuda, pero el techo es bajo
+(tabla~\ref{tab:louo} y figura~\ref{fig:rmse}). Con las 597 muestras, el log-lineal tipo Amy
+logra $R^2 = 0{,}426$ con validación cruzada aleatoria (que mezcla muestras de una misma empresa
+en entrenamiento y prueba) y baja a $0{,}371$ (RMSE $21{,}18$~µg/L) al dejar fuera cada empresa.
+En las 86 empresas con al menos tres muestras, el RMSE por empresa tiene mediana
+$13{,}7$~µg/L, percentil~90 de $33{,}1$~µg/L y máximo de $82{,}3$~µg/L. En el subconjunto de 568
+muestras el mismo modelo llega a $R^2 = 0{,}499$: el resultado es sensible a unas pocas
+empresas. Ahí el HGBR con 17 variables gana solo $0{,}03$ de $R^2$.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{LOUO ($n=568$, 103 empresas)} & \multicolumn{2}{c}{Superficial $\to$ subterránea ($n=38$)}\\
+Modelo & $R^2$ & RMSE (µg/L) & $R^2$ & RMSE (µg/L)\\
+\midrule
+Log-lineal tipo Amy (7 variables) & $0{,}499$ & $18{,}87$ & $-1{,}851$ & $34{,}74$\\
+Cinético, con residual final & $0{,}379$ & $21{,}00$ & $-0{,}484$ & $25{,}07$\\
+Cinético \emph{a priori}, sin residual final & $0{,}379$ & $21{,}00$ & $-1{,}370$ & $31{,}68$\\
+Dos fases, no lineal & $0{,}408$ & $20{,}52$ & $-2{,}286$ & $37{,}30$\\
+HGBR (17 variables) & $0{,}529$ & $18{,}30$ & $-0{,}856$ & $28{,}03$\\
+\bottomrule
+\end{tabular}
+\caption{Modelos recalibrados, validados fuera de la planta de ajuste. Las dos variantes
+cinéticas coinciden en LOUO por casualidad ($R^2$ $0{,}3792$ y $0{,}3794$; sus predicciones
+individuales difieren).}
+\label{tab:louo}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_rmse_es.pdf}
+\caption{RMSE fuera de muestra: dejando fuera cada empresa y ajustando en agua superficial para
+predecir agua subterránea.}
+\label{fig:rmse}
+\end{figure}
+
+\paragraph{De río a pozo.} Un modelo ajustado con agua superficial sobreestima los THM en agua
+subterránea: con las 597 muestras, el log-lineal da RMSE $46{,}9$~µg/L y sesgo $+32{,}7$~µg/L
+($n = 43$); en el subconjunto de 568, sesgo $+24{,}6$~µg/L. El modelo cinético con el cloro
+consumido baja el RMSE de $34{,}74$ a $25{,}07$~µg/L, pero (i)~son solo 14 empresas de agua
+subterránea, y el IC del 95~\% del cambio relativo de RMSE va de $-37{,}1~\%$ a $+2{,}5~\%$ (el
+modelo cinético gana en el 96,7~\% de las réplicas), y (ii)~casi toda la mejora viene del
+residual medido al final de la misma prueba: sin él, el RMSE es $31{,}68$~µg/L ($-8{,}8~\%$). Es
+un indicio fuerte de que el cloro consumido capta la menor reactividad del agua subterránea,
+pero no un predictor \emph{a priori}.
+
+\paragraph{Entre regiones.} Ajustado en la región~4 (114 muestras, 19 empresas), el log-lineal
+tiene RMSE $11{,}35$~µg/L dentro de la muestra de ajuste, pero $15{,}50$~µg/L dejando fuera cada
+empresa de la región. En las demás regiones (411 muestras) sube a $18{,}68$~µg/L: $+20{,}5~\%$
+frente a la comparación justa.
+
+\paragraph{Sesgo propio de cada empresa.} En 82 empresas con al menos tres muestras ($n = 537$),
+la ICC ANOVA de los residuos del HGBR es $0{,}451$ (IC 95~\%: $0{,}31$--$0{,}55$). Entre un
+tercio y la mitad del error restante es un desplazamiento fijo de cada empresa (de $-42{,}9$ a
+$+61{,}3$~µg/L; percentiles 10 y 90: $-9{,}9$ y $+19{,}2$~µg/L; figura~\ref{fig:bias}). Calibrar
+ese desplazamiento con una sola muestra local empeora el error (RMSE de $20{,}93$ a $23{,}69$~µg/L,
+$n = 465$) porque una muestra trae su propio ruido estacional.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_bias_es.pdf}
+\caption{Sesgo medio del mejor modelo (HGBR, LOUO) por empresa.}
+\label{fig:bias}
+\end{figure}
+
+\paragraph{Qué se asocia al error.} Los residuos LOUO del log-lineal (597 muestras) se correlacionan
+con el SUVA del agua cruda (Spearman $\rho = -0{,}302$, $p = 1{,}3\times10^{-13}$), la alcalinidad
+cruda ($\rho = +0{,}187$, $p = 5{,}1\times10^{-6}$) y el cloro consumido en la prueba
+($\rho = -0{,}154$, $p = 2{,}4\times10^{-4}$); el error absoluto crece con el bromuro
+($\rho = +0{,}198$, $p = 1{,}1\times10^{-6}$).
+
+\section{Qué significa en planta}
+
+\begin{itemize}
+\item Una ecuación de la literatura sin calibrar se equivoca en unos 25~µg/L y tiende a decir que
+hay menos THM de los que hay, frente a un límite de 80~µg/L.
+\item Un modelo de río aplicado a un pozo exagera los THM; el cloro que realmente se consume
+explica parte de esa diferencia.
+\item Ni un modelo más complejo ni más variables de rutina cierran la brecha: una parte grande del
+error es propia de cada planta. Para reducirla hacen falta mediciones que hoy no son de rutina,
+como la reactividad espectroscópica de la materia orgánica, y el balance de cloro por etapa
+(precloración y poscloración por separado), además de una calibración local con varias muestras
+a lo largo del año.
+\end{itemize}
+
+\section{Límites}
+
+Los datos son de EE.~UU.\ en 1997--1998 y de pruebas SDS de laboratorio, no de la red real. Solo
+14 empresas aportan agua subterránea al análisis de traslado. La dosis de cloro de planta suma
+precloración y poscloración, y el ICR no registra la dosis aplicada en la prueba SDS
+(\texttt{DSCFDLVL} vacío). La ICC se estima con los residuos de un modelo concreto (HGBR). Las
+conclusiones son empíricas: describen estos datos y su variabilidad, no son teoremas.
+
+\section{Reproducibilidad}
+
+Todo está en \texttt{problems/thm-transferability/} del repositorio: \texttt{00} descarga y
+exporta la base de la EPA, \texttt{01}--\texttt{06} generan cada cifra en \texttt{results/*.json},
+y \texttt{papers/thm-transferability/make\_figures.py} genera las figuras. La revisión cruzada
+está en \texttt{REVIEW-claude.md}: en dos rondas se reprodujo todo desde cero, se corrigió la ICC
+(antes $0{,}531$ con un estimador ingenuo), el intervalo del traslado a agua subterránea, la
+comparación entre regiones y las unidades de las ecuaciones publicadas.
+
+\section*{Uso de IA}
+El análisis de datos y el código los produjo Gemini (Google). Claude (Anthropic,
+claude-opus-5-5) hizo la revisión cruzada: reprodujo todo desde los datos de la EPA, encontró y
+corrigió errores de estimación y de unidades, verificó las ecuaciones en fuentes primarias y
+redactó este paper. El autor eligió el problema, dirigió el trabajo y revisó el resultado, y es
+responsable de su contenido. Ningún modelo de IA figura como autor.
+
+\begin{thebibliography}{9}
+\bibitem{icr} U.S. EPA. \emph{DBP ICR Auxiliary 1 Database} (DBPICR\_Aux1), datos complementarios
+de la tercera revisión de seis años.
+\url{https://www.epa.gov/dwsixyearreview/supplemental-data-six-year-review-3}
+\bibitem{wtp} U.S. EPA. \emph{Water Treatment Plant Model Version~2.0: User's Manual}, 2001.
+Ecuaciones 5-130 (p.~91) y 5-138 (p.~95).
+\bibitem{amy1987} G.~L. Amy, P.~A. Chadik y Z.~K. Chowdhury. Developing models for predicting
+trihalomethane formation potential and kinetics. \emph{J.\ AWWA} 79(7):89--97, 1987.
+\bibitem{rodriguez2000} M.~J. Rodriguez, J.~Sérodes y M.~Morin. Estimation of water utility
+compliance with trihalomethane regulations using a modelling approach. \emph{J.\ Water Supply:
+Res.\ Technol.--AQUA} 49(2):57--73, 2000.
+\bibitem{chowdhury2009} S.~Chowdhury, P.~Champagne y P.~J. McLellan. Models for predicting
+disinfection byproduct (DBP) formation in drinking waters: a chronological review.
+\emph{Sci.\ Total Environ.} 407:4189--4206, 2009.
+\bibitem{ged2015} E.~C. Ged, P.~A. Chadik y T.~H. Boyer. Predictive capability of chlorination
+disinfection byproducts models. \emph{J.\ Environ.\ Manage.} 149:253--262, 2015.
+\bibitem{hogue2023} D.~Hogue, P.~B. Mirchandani y T.~H. Boyer. Predictive capability of THM models
+for drinking water treatment and distribution. \emph{Environ.\ Sci.: Water Res.\ Technol.}
+9:2745--2759, 2023.
+\bibitem{clark1998} R.~M. Clark. Chlorine demand and TTHM formation kinetics: a second-order
+model. \emph{J.\ Environ.\ Eng.} 124(1):16--24, 1998.
+\end{thebibliography}
+
+\end{document}

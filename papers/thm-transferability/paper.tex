@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\title{Do trihalomethane models transfer from one plant to another?\\
+\large Out-of-utility validation on the US EPA ICR database}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{29 November 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Analysis and code:} Gemini (Google)\qquad
+\emph{Cross-review and reproduction:} claude-opus-5-5 (Anthropic)\\
+\emph{Data:} US EPA, DBP ICR Auxiliary~1 (public)\quad
+\emph{Code:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/thm-transferability}{\texttt{problems/thm-transferability}}
+\end{center}
+
+\begin{abstract}
+Trihalomethanes (THMs) form when water containing natural organic matter is chlorinated; the US
+limit is 80~µg/L. Dozens of equations predict them, but each is fitted on one plant's water and
+it is unclear how badly it fails on another. We measure that failure on the public US EPA ICR
+database (1997--1998), always validating outside the fitting utility: the model is trained
+without any sample from the utility being predicted. On 597 samples from 108 utilities using
+free chlorine, three published equations, with units checked against primary sources, give
+root-mean-square errors (RMSE) of 24.5--26.9~µg/L and all underpredict (bias $-11.7$ to
+$-17.5$~µg/L). After recalibration on other utilities, no model built on routine variables
+exceeds $R^2 = 0.53$; gradient boosting with 17 variables gains only $0.03$ in $R^2$ over a
+seven-variable log-linear model. A model fitted on surface water overpredicts THMs in
+groundwater by 25--33~µg/L. Between 31\% and 55\% of the remaining error (ANOVA intraclass
+correlation $0.45$) is a utility-specific bias that the ICR variables do not explain. Using the
+chlorine actually consumed reduces the error in groundwater, but that gain depends on a value
+measured at the end of the same test. The whole analysis is reproducible with public scripts.
+\end{abstract}
+
+\section{The problem}
+
+When water is disinfected with chlorine, natural organic matter forms by-products; the main ones
+are the four trihalomethanes (chloroform, bromodichloromethane, dibromochloromethane and
+bromoform). To anticipate whether a plant will meet the limit, empirical equations relate THMs to
+organic carbon, UV absorbance at 254~nm, bromide, chlorine dose, pH, temperature and contact
+time. Reviews such as Chowdhury et~al.\ \cite{chowdhury2009} list dozens of them, many with
+$R^2 > 0.9$ on their own data. Ged et~al.\ \cite{ged2015} and Hogue et~al.\ \cite{hogue2023}
+showed that their performance drops sharply on independent data; Hogue et~al.\ did so with
+water-quality distributions compiled from the literature.
+
+\textbf{Question.} How badly does a THM model fail when it is moved to a utility whose samples it
+has not seen, and how much of that error can be explained with the variables a plant measures
+routinely?
+
+\textbf{Contribution.} To our knowledge this is the first evaluation on the full ICR database
+that (i)~validates by leaving out each utility, (ii)~measures transfer from surface water to
+groundwater, (iii)~separates the utility-specific part of the error, with its confidence
+interval, and (iv)~checks the units of the published equations against primary sources.
+
+\section{Data}
+
+We use the US EPA \emph{DBP ICR Auxiliary~1} database \cite{icr}: 296 public water systems, July
+1997 to December 1998. We take the SDS (\emph{simulated distribution system}) tests, in which
+treated, chlorinated water is held for a time that mimics the network and THMs are measured at
+the end. Of 2,711 SDS samples, 1,258 come from plants using free chlorine both in the plant and in
+the network (150 utilities, 227 plants). Requiring the core variables (THMs, total organic carbon
+and UV254 of treated water, pH, temperature, holding time, plant chlorine dose and raw-water
+bromide) leaves 597 samples from 108 utilities. Models that use the residual chlorine at the end
+of the test use 568 samples from 103 utilities. Units follow the user guide: bromide in mg/L
+(\texttt{Br\_ppmBr}), time in hours (\texttt{Dist\_Sys\_Time\_hrs}), THMs in µg/L
+(\texttt{TTHM\_ppb}).
+
+\section{Methods}
+
+\paragraph{Published equations, not recalibrated.} We evaluate three, with checked units:
+\begin{itemize}
+\item Amy, Chadik and Chowdhury (1987) \cite{amy1987}. Per Table~1 of Rodriguez, Sérodes and
+Morin \cite{rodriguez2000}, the equation gives THMs in µmol/L with bromide in µg/L. We convert to
+µg/L with each sample's measured THM molar mass (median $159.9$~g/mol; the median is used for the
+81\% of samples without all four species).
+\item Amy et~al.\ (1998), raw-water equation: Eq.~5-130 of the EPA WTP Model v2.0 manual
+\cite{wtp}, p.~91, with time exponent $0.263$.
+\item Amy et~al.\ (1998), coagulated/treated-water equation: Eq.~5-138 of the same manual, p.~95,
+using the product $\mathrm{TOC}\times\mathrm{UVA}$. This is the appropriate one for the ICR,
+since SDS samples are of treated water.
+\end{itemize}
+A UV254 equation attributed to Sohn et~al.\ (2004), used in an earlier version of the analysis,
+was removed because its coefficients could not be verified in a primary source.
+
+\paragraph{Recalibrated models.} (a)~Amy-type log-linear: regression of $\ln \mathrm{THM}$ on the
+logarithm of seven variables, with smearing bias correction. (b)~Kinetic: log-linear model that
+replaces the dose by the consumed chlorine
+$\Delta\mathrm{Cl}_2 = \text{dose} - \text{residual at the end of the test}$ and adds SUVA254, the
+bromide/TOC ratio, an Arrhenius temperature term and pH; we also fit it without the end residual
+(\emph{a priori} version, using the dose). (c)~Two-phase: fast and slow organic carbon fractions,
+nonlinear, inspired by Clark \cite{clark1998}. (d)~Gradient boosting (HGBR) with 17 raw-water,
+treated-water and operating variables.
+
+\paragraph{Validation.} \emph{Leave-one-utility-out} (LOUO): for each utility the model is fitted
+on all the others and predicts its samples. \emph{Surface $\to$ groundwater transfer}: fit on
+surface water, predict groundwater. \emph{Cross-region transfer}: fit in EPA Region~4 (the region
+with most surface-water samples), comparing the LOUO error inside the region with the error in
+the other regions.
+
+\paragraph{Utility-specific bias.} From the LOUO residuals of the best model, in utilities with at
+least three samples, we estimate the intraclass correlation (ICC) with the one-way random-effects
+ANOVA estimator, which discounts the noise in per-utility means. 95\% confidence intervals (CI)
+come from a bootstrap that resamples utilities, not samples.
+
+\section{Results}
+
+\paragraph{Published equations.} All three fail in a similar way and all underpredict
+(Table~\ref{tab:pub}). Only 29.8\% of the samples fall inside the calibration bounds given in the
+manual (TOC, dose, bromide, 15--25~°C, pH 6.5--8.5, 2--168~h); inside them ($n = 178$) the error
+does not improve.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Equation (not recalibrated, $n=597$) & $R^2$ & RMSE (µg/L) & Bias (µg/L)\\
+\midrule
+Amy et~al.\ 1987 (µmol/L $\to$ µg/L) & $0.156$ & $24.53$ & $-13.75$\\
+Amy et~al.\ 1998, raw water (Eq.~5-130) & $0.133$ & $24.87$ & $-11.72$\\
+Amy et~al.\ 1998, treated water (Eq.~5-138) & $-0.017$ & $26.94$ & $-17.53$\\
+\quad inside calibration bounds ($n=178$) & $-0.275$ & $26.44$ & $-18.95$\\
+\bottomrule
+\end{tabular}
+\caption{Published equations applied as is to the ICR SDS tests.}
+\label{tab:pub}
+\end{table}
+
+\paragraph{Outside the fitting utility.} Recalibration helps, but the ceiling is low
+(Table~\ref{tab:louo} and Figure~\ref{fig:rmse}). On the 597 samples, the Amy-type log-linear
+model reaches $R^2 = 0.426$ with random cross-validation (which mixes samples of the same utility
+in training and test) and drops to $0.371$ (RMSE $21.18$~µg/L) when each utility is left out. In
+the 86 utilities with at least three samples, per-utility RMSE has median $13.7$~µg/L, 90th
+percentile $33.1$~µg/L and maximum $82.3$~µg/L. On the 568-sample subset the same model reaches
+$R^2 = 0.499$: the result is sensitive to a few utilities. There, HGBR with 17 variables gains only
+$0.03$ in $R^2$.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{LOUO ($n=568$, 103 utilities)} & \multicolumn{2}{c}{Surface $\to$ groundwater ($n=38$)}\\
+Model & $R^2$ & RMSE (µg/L) & $R^2$ & RMSE (µg/L)\\
+\midrule
+Amy-type log-linear (7 variables) & $0.499$ & $18.87$ & $-1.851$ & $34.74$\\
+Kinetic, with end residual & $0.379$ & $21.00$ & $-0.484$ & $25.07$\\
+Kinetic \emph{a priori}, no end residual & $0.379$ & $21.00$ & $-1.370$ & $31.68$\\
+Two-phase, nonlinear & $0.408$ & $20.52$ & $-2.286$ & $37.30$\\
+HGBR (17 variables) & $0.529$ & $18.30$ & $-0.856$ & $28.03$\\
+\bottomrule
+\end{tabular}
+\caption{Recalibrated models, validated outside the fitting utility. The two kinetic variants
+coincide under LOUO by chance ($R^2$ $0.3792$ and $0.3794$; their individual predictions differ).}
+\label{tab:louo}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_rmse_en.pdf}
+\caption{Out-of-sample RMSE: leaving out each utility, and fitting on surface water to predict
+groundwater.}
+\label{fig:rmse}
+\end{figure}
+
+\paragraph{From river to well.} A model fitted on surface water overpredicts THMs in groundwater:
+on the 597 samples the log-linear model gives RMSE $46.9$~µg/L and bias $+32.7$~µg/L ($n = 43$);
+on the 568-sample subset, bias $+24.6$~µg/L. The kinetic model with consumed chlorine lowers the
+RMSE from $34.74$ to $25.07$~µg/L, but (i)~only 14 groundwater utilities are available, and the 95\%
+CI of the relative RMSE change runs from $-37.1\%$ to $+2.5\%$ (the kinetic model wins in 96.7\% of
+replicates), and (ii)~almost all of the gain comes from the residual measured at the end of the
+same test: without it the RMSE is $31.68$~µg/L ($-8.8\%$). This is strong evidence that consumed
+chlorine captures the lower reactivity of groundwater, but not an \emph{a priori} predictor.
+
+\paragraph{Across regions.} Fitted in Region~4 (114 samples, 19 utilities), the log-linear model has
+RMSE $11.35$~µg/L on its own fitting data, but $15.50$~µg/L when each utility of the region is
+left out. In the other regions (411 samples) it rises to $18.68$~µg/L: $+20.5\%$ against the fair
+comparison.
+
+\paragraph{Utility-specific bias.} In 82 utilities with at least three samples ($n = 537$), the
+ANOVA ICC of the HGBR residuals is $0.451$ (95\% CI $0.31$--$0.55$). Between a third and a half of
+the remaining error is a fixed offset per utility (from $-42.9$ to $+61.3$~µg/L; 10th and 90th
+percentiles $-9.9$ and $+19.2$~µg/L; Figure~\ref{fig:bias}). Calibrating that offset with a single
+local sample makes the error worse (RMSE from $20.93$ to $23.69$~µg/L, $n = 465$) because one sample
+carries its own seasonal noise.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_bias_en.pdf}
+\caption{Mean bias of the best model (HGBR, LOUO) by utility.}
+\label{fig:bias}
+\end{figure}
+
+\paragraph{What the error is associated with.} The LOUO residuals of the log-linear model
+(597 samples) correlate with raw-water SUVA (Spearman $\rho = -0.302$, $p = 1.3\times10^{-13}$),
+raw-water alkalinity ($\rho = +0.187$, $p = 5.1\times10^{-6}$) and chlorine consumed in the test
+($\rho = -0.154$, $p = 2.4\times10^{-4}$); the absolute error grows with bromide ($\rho = +0.198$,
+$p = 1.1\times10^{-6}$).
+
+\section{What it means at the plant}
+
+\begin{itemize}
+\item An uncalibrated literature equation is off by about 25~µg/L and tends to report fewer THMs
+than are present, against an 80~µg/L limit.
+\item A river model applied to a well overstates THMs; the chlorine actually consumed explains
+part of that difference.
+\item Neither a more complex model nor more routine variables close the gap: a large part of the
+error belongs to each plant. Reducing it needs measurements that are not routine today, such as
+the spectroscopic reactivity of organic matter, and a chlorine balance per stage (pre- and
+post-chlorination separately), plus local calibration with several samples across the year.
+\end{itemize}
+
+\section{Limitations}
+
+The data are from the US in 1997--1998 and from laboratory SDS tests, not the real network. Only
+14 utilities contribute groundwater to the transfer analysis. The plant chlorine dose sums pre-
+and post-chlorination, and the ICR does not record the dose applied in the SDS test
+(\texttt{DSCFDLVL} is empty). The ICC is estimated from the residuals of one particular model
+(HGBR). The conclusions are empirical: they describe these data and their variability; they are
+not theorems.
+
+\section{Reproducibility}
+
+Everything is in \texttt{problems/thm-transferability/} of the repository: \texttt{00} downloads and
+exports the EPA database, \texttt{01}--\texttt{06} produce every number in
+\texttt{results/*.json}, and \texttt{papers/thm-transferability/make\_figures.py} produces the
+figures. The cross-review is in \texttt{REVIEW-claude.md}: over two rounds everything was
+reproduced from scratch, and the ICC (previously $0.531$ with a naive estimator), the groundwater
+transfer interval, the cross-region comparison and the units of the published equations were
+corrected.
+
+\section*{Use of AI}
+The data analysis and code were produced by Gemini (Google). Claude (Anthropic, claude-opus-5-5)
+did the cross-review: it reproduced everything from the EPA data, found and corrected estimation
+and unit errors, checked the equations against primary sources and drafted this paper. The author
+chose the problem, directed the work and reviewed the result, and is responsible for its content.
+No AI model is listed as an author.
+
+\begin{thebibliography}{9}
+\bibitem{icr} U.S. EPA. \emph{DBP ICR Auxiliary 1 Database} (DBPICR\_Aux1), supplemental data for
+the third six-year review.
+\url{https://www.epa.gov/dwsixyearreview/supplemental-data-six-year-review-3}
+\bibitem{wtp} U.S. EPA. \emph{Water Treatment Plant Model Version~2.0: User's Manual}, 2001.
+Equations 5-130 (p.~91) and 5-138 (p.~95).
+\bibitem{amy1987} G.~L. Amy, P.~A. Chadik and Z.~K. Chowdhury. Developing models for predicting
+trihalomethane formation potential and kinetics. \emph{J.\ AWWA} 79(7):89--97, 1987.
+\bibitem{rodriguez2000} M.~J. Rodriguez, J.~Sérodes and M.~Morin. Estimation of water utility
+compliance with trihalomethane regulations using a modelling approach. \emph{J.\ Water Supply:
+Res.\ Technol.--AQUA} 49(2):57--73, 2000.
+\bibitem{chowdhury2009} S.~Chowdhury, P.~Champagne and P.~J. McLellan. Models for predicting
+disinfection byproduct (DBP) formation in drinking waters: a chronological review.
+\emph{Sci.\ Total Environ.} 407:4189--4206, 2009.
+\bibitem{ged2015} E.~C. Ged, P.~A. Chadik and T.~H. Boyer. Predictive capability of chlorination
+disinfection byproducts models. \emph{J.\ Environ.\ Manage.} 149:253--262, 2015.
+\bibitem{hogue2023} D.~Hogue, P.~B. Mirchandani and T.~H. Boyer. Predictive capability of THM models
+for drinking water treatment and distribution. \emph{Environ.\ Sci.: Water Res.\ Technol.}
+9:2745--2759, 2023.
+\bibitem{clark1998} R.~M. Clark. Chlorine demand and TTHM formation kinetics: a second-order
+model. \emph{J.\ Environ.\ Eng.} 124(1):16--24, 1998.
+\end{thebibliography}
+
+\end{document}

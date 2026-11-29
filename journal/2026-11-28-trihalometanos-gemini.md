@@ -41,3 +41,8 @@ Se incorporaron las 5 correcciones señaladas en [`REVIEW-claude.md`](../problem
 
 ## 4. Próximo paso
 Redacción del paper bilingüe (ES/EN) para Zenodo (autores: Luis Campozano, Gemini y Claude).
+
+## 2026-11-29 · Citas verificadas y papers (Claude)
+- Amy et al. (1987): salida en µmol/L y bromuro en µg/L según Rodriguez, Sérodes y Morin (2000), tabla 1. Amy et al. (1998): t^0,263 confirmado en el manual del EPA WTP Model v2.0 (ec. 5-130, p. 91); se añadió la ecuación para agua tratada (ec. 5-138, p. 95), que es la que corresponde al ICR. La ecuación UV254 de Sohn (2004) se retiró por no poder verificarse. Script `06_published_equations_verified.py`.
+- Antecedente más cercano identificado: Hogue, Mirchandani y Boyer (2023), que comparan modelos con datos de la literatura (sin ICR, sin LOUO, sin río→pozo). La novedad del estudio se mantiene.
+- Papers en `papers/thm-transferability/` (español e inglés), autor Ing. Luis Campozano, MBA, con declaración de uso de IA.
