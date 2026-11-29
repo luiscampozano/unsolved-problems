@@ -1,0 +1,13 @@
+Lean report LA: certificates catalog/certs_r3_n3.json, ids = cert_slices_r3_n3.json['lean_only'][0::2] (84 ids, 11 batches of <=8).
+Generator: scripts/lean_certs.py; check: Field.lean + generated file + #print axioms, `lake env lean` (Lean v4.33.1, Mathlib pinned).
+GOOD = no 'error' in output and every network depends only on [propext, Classical.choice, Quot.sound].
+Generator skipped no networks.
+
+GOOD files:
+  lean/CSTR/Cert3LA_1.lean  (1263s)  ids: 80 83 86 89 93 96 98 101
+  lean/CSTR/Cert3LA_3.lean  (190s)  ids: 148 151 154 162 165 171 173 178
+  lean/CSTR/Cert3LA_5.lean  (211s)  ids: 220 223 226 229 234 237 239 242
+
+Failed batches:
+  batch 2 (rc=137, 1188s) ids: 104 115 117 123 125 128 139 144
+    killed (rc=137, out of memory)
