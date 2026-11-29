@@ -1,0 +1,22 @@
+Informe cstr-kk-14: certificados cert_kk (scripts/kk_missing.py, KDEG=2, Dmax=3; multiplicadores que pueden incluir constantes de velocidad) para los casos de signo nulos de catalog/certs_r3_n3_part{1,4}_tree.json, y pruebas Lean de las redes completadas.
+Compilación: Field.lean + archivo generado + #print axioms; GOOD = sin errores y axiomas [propext, Classical.choice, Quot.sound] (Lean v4.33.1, Mathlib según lakefile).
+Límite de tiempo de la ejecución: 2 h 15 min. Algunos casos no se intentaron (quedan null en los archivos _kk.json, igual que en la entrada).
+Nota: la máquina tenía ~6.3 GB de límite de memoria; al ejecutar ambos tramos en paralelo el proceso del tramo 1 fue terminado por OOM durante el caso 1271 (sin resultado), y los tramos siguieron en serie.
+
+== Tramo 1 (certs_r3_n3_part1_kk.json): 1 caso rellenado, 1 FAIL, 4 sin intentar
+  kk D=3  1265 (-1, -1, -1)   115 s
+  FAIL    967 (-1, -1, -1)    100 s
+  no intentado (tiempo / OOM): 1271, 1280, 1297, 1862
+
+== Tramo 4 (certs_r3_n3_part4_kk.json): 2 casos rellenados, 3 FAIL, 2 sin intentar
+  kk D=3  1268 (-1, -1, -1)   91 s
+  kk D=3  1283 (-1, -1, -1)   113 s
+  FAIL    799 (-1, -1, -1)    258 s
+  FAIL    1275 (-1, -1, -1)   2328 s
+  FAIL    1291 (-1, -1, -1)   186 s
+  no intentado (tiempo): 1544 (en curso > 50 min al cortar), 1551
+
+== Pruebas Lean: 3 GOOD, 0 fallos
+  GOOD  lean/CSTR/KK3p1_1.lean  red 1265  (CSTR.KK3p1_1.atmostone_1265, 50 s)
+  GOOD  lean/CSTR/KK3p4_1.lean  red 1268  (CSTR.KK3p4_1.atmostone_1268, 40 s)
+  GOOD  lean/CSTR/KK3p4_2.lean  red 1283  (CSTR.KK3p4_2.atmostone_1283, 31 s)

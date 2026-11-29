@@ -1,0 +1,26 @@
+cstr-kk-36 — informe (ejecución programada 2026-11-29, límite 2 h 15 min)
+
+Entorno: 2 núcleos, ~8 GB RAM (límite de cgroup ~6-7 GB). Lean v4.33.1 + caché de Mathlib OK.
+
+Casos nulos de entrada:
+  part3_tree: 6 casos en 5 redes {1273:1, 1314:2, 1542:1, 1550:1, 1710:1}
+  part6_tree: 7 casos en 7 redes {823, 1148, 1278, 1287, 1294, 1331, 1547: 1 cada una}
+
+Casos rellenados: 0
+FAIL: 0 (ningún caso llegó a terminar)
+Archivos Lean GOOD: 0
+Fallos Lean: ninguno (no hubo redes completas que probar)
+
+Detalle:
+- kk_missing.py part3 (KDEG=2, Dmax=3): el primer caso, red 1273 patrón (-1,-1,-1),
+  agotó D=0..3/kd=1 y (0..2,2) sin certificado y quedó ~1 h 40 min en el último LP
+  (D=3, kd=2: 28224 columnas x 3702 filas, HiGHS, ~2,9 GB RSS) sin terminar. Detenido al límite.
+  No se escribió certs_r3_n3_part3_kk.json (el script solo guarda al cerrar un caso).
+- kk_missing.py part6: lanzado en paralelo dos veces; la primera murió con el fin de la
+  shell, la segunda fue matada por OOM del cgroup (dos procesos de ~3 GB no caben).
+  Sin resultados; certs_r3_n3_part6_kk.json no existe.
+- Red 1568 (cert_driver): no iniciada por falta de tiempo.
+
+Sugerencias: correr un solo proceso por máquina; poner un time_limit al LP de HiGHS
+(p. ej. 15 min) o saltar (D=3,kd=2) para que 1273 no bloquee el resto; empezar part6
+por separado en otra máquina.
