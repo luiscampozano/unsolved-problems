@@ -44,13 +44,20 @@ def score(x):
     if f.sum() < 8: return 1.0
     inv = invasion(p, op)
     pen = 0.0 if (inv is None or inv > 0) else 10.0 + (-inv)
-    g = G[f]; o = np.log(Os[f])
-    slope = np.diff(g) / np.diff(o) / (np.max(np.abs(g)) + 1e-9)
+    g = G[f] / (np.max(np.abs(G[f])) + 1e-12)
+    # segunda raíz: después del primer cruce, ¿cuánto vuelve G hacia su signo inicial?
+    sg = np.sign(g); cross = np.where(sg[1:] != sg[:-1])[0]
+    if len(cross) == 0:
+        back = -1.0 + 0.5 * (1 - np.min(np.abs(g)))          # sin raíces: premiar acercarse a cero
+    else:
+        s0 = sg[0]; after = g[cross[0] + 1:]
+        back = float(np.max(s0 * after))                     # > 0: volvió a cruzar → ≥ 2 raíces
+    slope = np.array([-back])
     return float(max(np.min(slope), -1.0)) + pen      # recorte: un caso penalizado (≥ 9) siempre pierde
 if __name__ == '__main__':
     res = differential_evolution(score, bounds, seed=int(sys.argv[1]), popsize=25, maxiter=250, tol=1e-12, polish=False)
     p, op = unpack(res.x)
     Os, G, _ = G_curve(p, 1 / op['SRT'], op['kla'] * op['HRT'], op['Sin'], op['Nin'], nO=5000)
-    print(f"[refinada {sys.argv[1]}] objetivo = {res.fun:.5f} (< 0: G no monótona CON heterótrofos invasores; ≥ 9: solo con el estado sin heterótrofos estable); "
+    print(f"[refinada {sys.argv[1]}] objetivo = {res.fun:.5f} (< 0: dos o más coexistencias CON heterótrofos invasores; ≥ 9: solo con el estado sin heterótrofos estable); "
           f"raíces = {n_roots(Os, G)}; invasión = {invasion(p, op)}")
     print(json.dumps({k: round(float(v), 5) for k, v in p.items()}), json.dumps({k: round(v, 4) for k, v in op.items()}))

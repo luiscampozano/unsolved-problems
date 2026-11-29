@@ -199,3 +199,14 @@ estable, X_H ≈ 0,48 silla (+0,174). Haldane: S = 10 estable, S = 200 silla, la
 La penalización (+10) no dominaba porque la pendiente mínima de G puede ser −34: el optimizador "pagaba" la
 penalización y devolvía casos con el estado sin heterótrofos ESTABLE. Esos resultados no dicen nada sobre la
 conjetura. Ahora la pendiente se recorta a [−1, ∞) (todo caso penalizado puntúa ≥ 9). Relanzado.
+
+### ASM3 completo (fase 3 para ASM3, `fase4_asm3_full.py`)
+12 procesos (almacenamiento y crecimiento aerobio/anóxico, respiración endógena de X_H, X_STO y X_A,
+nitrificación), parámetros de Gujer et al. (1999) a 20 °C, un tanque con kLa fijo, TRH 6 h,
+TRS 3–40 d, kLa 5–240, 5 arranques aleatorios. Comprobado: la DQO cierra en cada proceso.
+- **Afluente típico** (S_S 60, X_S 150, X_H 30, NH₄ 25): 30/30 combinaciones con un solo estado.
+- **Afluente particulado sin biomasa** (S_S 0, X_S 300, X_H 0): biestabilidad real en 7/30 combinaciones,
+  entre "solo heterótrofos" (consumen el O, los nitrificantes no crecen) y "solo nitrificantes" (sin S_S ni X_H
+  en el afluente, los heterótrofos no pueden arrancar: efecto de siembra de ASM3 b).
+- **Afluente con S_S pero sin X_H:** 3 marcas de "biestable" son artefactos (X_A 0,0 contra 0,1: transitorio
+  lento con los nitrificantes en el umbral, igual que en la fase 3 de ASM1).
