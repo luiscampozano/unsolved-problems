@@ -15,10 +15,12 @@ Lean (v4.33.1 + Mathlib; checked standalone: Field.lean + file + #print axioms;
 GOOD = no error and every atmostone_<id> depends only on [propext, Classical.choice, Quot.sound]).
 Note: batches of 4 networks (not 8): an 8-network batch was OOM-killed (lean >5.4 GB, ~6 GB machine limit).
 
-GOOD files: 2 (8 networks)
+GOOD files: 4 (16 networks)
   lean/CSTR/Cert3p4_1.lean: 557 577 595 607
   lean/CSTR/Cert3p4_2.lean: 630 673 681 688
+  lean/CSTR/Cert3p4_3.lean: 695 707 713 721
+  lean/CSTR/Cert3p4_4.lean: 731 737 744 973
 
 Failed batches: 0
 
-Certified but not (yet) in a GOOD Lean file: 695 707 713 721 731 737 744 973 1018 1025 1035 1043 1053 1081 1089 1095 1110 1130 1142 1177
+Certified but not (yet) in a GOOD Lean file: 1018 1025 1035 1043 1053 1081 1089 1095 1110 1130 1142 1177
