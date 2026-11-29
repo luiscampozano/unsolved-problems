@@ -24,8 +24,9 @@ en la fase 3.
 | **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
 | **L2.2 b** | Con `γ ≥ 0` **no hay histéresis de nitrificación**: si existe el estado que nitrifica, el que no nitrifica es invadible | **Lean** | `lean/Sludge/L22.lean` |
 | **L2.4** | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N (amonificación instantánea): si `Γ ≥ 0`, coexistencia **única**. `Γ > 0` para toda TRS con rendimientos BSM1 y ASM1 | **Lean** (`L24_unique`); reducción validada contra simulación | `lean/Sludge/L24.lean`, `scripts/fase2_L24_*.py` |
+| **L2.4 b** | Mismo modelo: con `Γ ≥ 0` **no hay histéresis de nitrificación** (si existe la coexistencia, el estado sin nitrificantes es invadible) | **Lean** (`L24_no_nitrification_hysteresis`) | `lean/Sludge/L24B.lean` |
 | L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
-| L2.3 | kLa fijo con desnitrificación simultánea: sin multiplicidad en 1.500 casos muestreados | numérico; Z3 en curso | `scripts/fase2_L23_*.py` |
+| L2.3 | kLa fijo con desnitrificación simultánea: sin multiplicidad en 1.500 casos muestreados | numérico; Z3 *unknown* tras 25 min (abierto) | `scripts/fase2_L23_*.py` |
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
 | F3 | **Planta BSM1 completa** (2 anóxicos + 3 aerobios, recirculación interna y de lodos, sedimentador ideal): 120 combinaciones (TRS 2,7–25 d, Q_a/Q_0 = 0–5, aire ×0,15–1,5), 5 arranques aleatorios: **siempre un solo estado**. Reproduce el estado de referencia del BSM1 en el tanque 5 | numérico | `scripts/fase3_bsm1_*.py` |
 | F3 | Afluente particulado estéril: biestable en todo el rango; desaparece con 0,1 mg/L de X_BH en el afluente (TRS ≥ 10 d) | numérico | `scripts/fase3_particulado_semilla.py` |
