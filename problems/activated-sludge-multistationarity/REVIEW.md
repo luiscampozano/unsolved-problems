@@ -21,6 +21,7 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
 |---|---|---|
 | 1 | L1.3 a: heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo: si `μ(S_in) > b + 1/TRS`, a lo más un equilibrio con biomasa | Lean (`L13_unique`) |
 | 2 | L1.3 b: con S_S,in = 0 y parámetros ASM1 por defecto (TRS 10 d, TRH 6 h, X_S,in ≈ 166,9) hay dos equilibrios con biomasa | Lean (`two_equilibria`, racionales exactos); estabilidad (estable / silla / lavado estable) solo numérica |
+| 2b | L1.3 d: nunca más de dos equilibrios con biomasa (cualquier parámetro) | Lean (`L13_at_most_two`) |
 | 3 | L1.3 c: a TRS fija, cambiar el TRH escala la biomasa y conserva el número de equilibrios | Lean (`eq_scale_D`) |
 | 4 | L2.1: OD fijo, ASM1 aerobio con nitrificantes y N: coexistencia única si `μ_H(S_in) > b_H + 1/TRS` | Lean (`L21_unique`) |
 | 5 | L2.2: kLa fijo, decaimiento simple: si `γ ≥ 0`, a lo más una coexistencia y no hay biestabilidad nitrifica/no nitrifica | Lean (`L22_unique_coexistence`, `L22_no_nitrification_hysteresis`); reducción verificada con SymPy |

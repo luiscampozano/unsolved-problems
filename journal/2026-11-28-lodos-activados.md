@@ -68,6 +68,7 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 - **L1.3 (heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo).** Reducción exacta: `μ(S) = b + d` fija S; sumando las ecuaciones de S y X_S sale una recta, y queda un cuadrático en `r = X_S/X_BH`.
   - **(a) Lean:** si `μ(S_in) > b + 1/TRS`, un solo equilibrio con biomasa (`L13_unique`). La prueba: si hubiera dos, la hidrólisis por unidad de biomasa tendría que crecer y decrecer a la vez.
   - **(b) Lean:** si `μ(S_in) < b + 1/TRS` (afluente casi sin S_S), hay 0 o 2 equilibrios con biomasa y el lavado es estable. Testigo exacto en racionales con parámetros ASM1 por defecto, TRS = 10 d, X_S,in ≈ 167 mg/L: X_BH ≈ 1.298 (estable) y ≈ 5,7 mg/L (silla). Es un **efecto Allee**: pocos heterótrofos no hidrolizan lo suficiente para comer.
+  - **(d) Lean:** nunca más de dos equilibrios con biomasa, para cualquier parámetro (`L13_at_most_two`): cada equilibrio da una raíz `r = X_S/X_BH` de un polinomio de grado ≤ 2 que nunca es el polinomio cero, y `r` determina el equilibrio. Con (a) y (b), **la fase 1 queda clasificada por completo**.
   - **(c) Lean:** con la misma TRS, cambiar el TRH solo escala la biomasa (biyección de equilibrios).
   - **Literatura:** que la hidrólisis cause biestabilidad ya se conoce en modelos de digestión anaerobia de tres pasos y de un reactor intestinal. Lo propio aquí: el modelo de ASM1 con TRS ≠ TRH, la condición cerrada `μ(S_in)` vs `b + 1/TRS`, la independencia del TRH y los certificados en Lean.
 

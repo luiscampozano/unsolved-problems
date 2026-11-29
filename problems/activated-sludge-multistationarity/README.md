@@ -19,6 +19,7 @@ en la fase 3.
 | L1.2 | Haldane: diagrama operativo exacto en (TRS, S_in); biestable sii `S_in > S₂` (control positivo) | SymPy + testigo en Lean (`haldane_two_equilibria`) | `scripts/fase1_L11_L12_L14.py`, `lean/Sludge/L12Haldane.lean` |
 | **L1.3 a** | Heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo: si `μ(S_in) > b + 1/TRS`, **un solo** equilibrio con biomasa | **Lean** | `lean/Sludge/L13Unique.lean` |
 | **L1.3 b** | Si `μ(S_in) < b + 1/TRS` (afluente casi sin S_S), hay **0 o 2** equilibrios con biomasa más el lavado estable: biestabilidad. Testigo exacto con parámetros ASM1 por defecto, TRS = 10 d | **Lean** (testigo) + SymPy (a lo más 2) + numérico (estabilidad) | `lean/Sludge/L13Witness.lean`, `scripts/fase1_L13*.py` |
+| **L1.3 d** | Para cualquier parámetro: **nunca más de dos** equilibrios con biomasa. Con (a) y (b): clasificación completa (1 si el S_S del afluente alcanza; 0 o 2 si no) | **Lean** (`L13_at_most_two`) | `lean/Sludge/L13AtMostTwo.lean` |
 | L1.3 c | Con la misma TRS, cambiar el TRH solo escala la biomasa: biyección entre equilibrios | **Lean** | `lean/Sludge/L13Scaling.lean` |
 | **L2.1** | OD fijo, ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea): si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es **única** | **Lean** | `lean/Sludge/L21.lean` |
 | **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
