@@ -12,7 +12,15 @@ GOOD files:
   lean/CSTR/Cert3LA_6.lean  (165s)  ids: 246 249 251 254 257 259 261 264
   lean/CSTR/Cert3LA_7.lean  (195s)  ids: 266 271 275 277 282 287 292 297
   lean/CSTR/Cert3LA_11.lean  (128s)  ids: 509 515 519 529
+  lean/CSTR/Cert3LA_12.lean  (132s)  ids: 304 306 308 317
+  lean/CSTR/Cert3LA_13.lean  (111s)  ids: 320 327 334 336
+  lean/CSTR/Cert3LA_14.lean  (115s)  ids: 338 341 349 368
+  lean/CSTR/Cert3LA_15.lean  (114s)  ids: 382 387 407 417
 
 Failed batches:
+  batch 8 (rc=137, 296s) ids: 304 306 308 317 320 327 334 336
+    killed (rc=137, out of memory)
   batch 9 (rc=137, 203s) ids: 338 341 349 368 382 387 407 417
+    killed (rc=137, out of memory)
+  batch 10 (rc=137, 208s) ids: 421 449 459 465 469 482 489 500
     killed (rc=137, out of memory)
