@@ -1,9 +1,10 @@
 """L2.3: desde el caso biestable encontrado, mover un parámetro a la vez hacia su valor ASM1 por defecto
 y ver cuándo desaparece la segunda coexistencia (cuántas raíces tiene G)."""
+import os
 import json, numpy as np, warnings
 warnings.filterwarnings('ignore')
 from fase2_L23_psi import G_curve, n_roots, ASM1
-c = json.load(open('/tmp/l23_case.json')); p0, op0 = c['p'], c['op']
+c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos', 'l23_caso1.json'))); p0, op0 = c['p'], c['op']
 def roots(p, op):
     Os, G, g3 = G_curve(p, 1 / op['SRT'], op['kla'] * op['HRT'], op['Sin'], op['Nin'], nO=3000)
     return n_roots(Os, G) if g3 >= 0 else -1

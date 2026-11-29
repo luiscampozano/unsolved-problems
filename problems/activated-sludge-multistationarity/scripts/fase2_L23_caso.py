@@ -1,13 +1,14 @@
 """L2.3: verificación del caso con dos coexistencias (semilla 2, caso 5834) en la EDO completa de 6 estados.
 Se reconstruyen los equilibrios desde la reducción, se refinan con Newton en la EDO completa, se calculan
 autovalores y se simula desde condiciones iniciales distintas."""
+import os
 import json, numpy as np, warnings
 warnings.filterwarnings('ignore')
 from scipy.optimize import fsolve
 from scipy.integrate import solve_ivp
 from fase2_L23_psi import G_curve
 from fase2_L23_anox import rhs, jac
-c = json.load(open('/tmp/l23_case.json')) if __name__ == '__main__' else None
+c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos', 'l23_caso1.json'))) if __name__ == '__main__' else None
 p, op = c['p'], c['op']
 D, d, kla, Sin, Nin = 1 / op['HRT'], 1 / op['SRT'], op['kla'], op['Sin'], op['Nin']
 args = (p, D, d, kla, Sin, Nin)

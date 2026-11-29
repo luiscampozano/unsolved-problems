@@ -1,10 +1,11 @@
 """L2.3 caso de tres coexistencias: ¿sobrevive la biestabilidad (dos coexistencias estables) si el afluente trae
 heterótrofos (X_H,in > 0)? Se agrega D·X_H,in a la ecuación de X_H y se integra desde los dos estados."""
+import os
 import json, numpy as np, warnings
 warnings.filterwarnings('ignore')
 from scipy.integrate import solve_ivp
 from fase2_L23_anox import rhs as rhs0
-c = json.load(open('/tmp/l23_tri.json')); p, op = c['p'], c['op']
+c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos', 'l23_tri.json'))); p, op = c['p'], c['op']
 D, d = 1 / op['HRT'], 1 / op['SRT']
 A = np.array([318.837107, 133.658117, 2.389118, 10.942505, 298.228932, 0.031989])
 B = np.array([158.423452, 1150.711026, 0.216087, 1.027040, 94.545126, 0.409593])

@@ -1,10 +1,23 @@
-# Varios estados estacionarios en lodos activados (ASM1)
+# Varios estados estacionarios en lodos activados (ASM1 y ASM3)
 
-**Pregunta:** ¿qué partes del modelo ASM1 de la IWA (tanque aireado + sedimentador + recirculación + purga)
-pueden tener más de un estado estacionario, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno?
+**Pregunta:** ¿qué partes de los modelos de la IWA (ASM1, ASM3) en un tanque con sedimentador, recirculación y
+purga pueden tener más de un estado estacionario, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno?
 
-**Estado:** fases 1–4 (sesiones del 28–29 nov 2026). Sin revisión externa todavía (Gemini).
+**Estado:** fases 1–4 (sesiones del 28–29 nov 2026). Sin revisión externa todavía (Gemini, ver `REVIEW.md`).
 Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos-activados.md).
+
+## Resumen (para leer primero)
+1. **Clasificación completa del núcleo heterótrofo** (ASM1 con muerte–regeneración e hidrólisis; también ASM3):
+   si el S_S del afluente alcanza para sostener la biomasa (μ(S_in) > b + 1/TRS) hay **un solo** estado; si no,
+   hay **0 o 2** más el lavado (biestabilidad: hace falta inóculo). Nunca más de dos. *Lean.*
+2. **Con siembra** (X_H,in > 0, como en el agua residual real) y S_S suficiente, **un solo estado**, incluso con
+   nitrificantes, nitrógeno y oxígeno como variable (kLa fijo), y **sin histéresis de nitrificación**. *Lean.*
+3. **Sí hay multiplicidad con desnitrificación simultánea** en un tanque (L2.3): dos o tres coexistencias, con
+   biestabilidad real, **demostrada con aritmética de intervalos**. Pero solo con parámetros implausibles, y en
+   las simulaciones desaparece con ~1 mg/L de heterótrofos en el afluente.
+4. **Planta BSM1 completa y ASM3 completo con afluente típico:** siempre un solo estado (cientos de combinaciones).
+5. **Lectura de planta:** si una planta "no recupera" la nitrificación, en ASM1 no es otro equilibrio: es rebrote
+   lento o algo fuera del modelo (amonio libre, ácido nitroso, flóculo, tóxicos). Ver "Lectura de planta".
 
 ## Convenciones
 Sedimentador ideal: solubles salen con `D = 1/TRH`, particulados con `d = 1/TRS`. Unidades: mg DQO/L,
@@ -54,7 +67,7 @@ en la fase 3.
    invasión es ~0,001–0,002 d⁻¹: el sistema tarda años en asentarse. Con kLa fijo, después de perder la
    nitrificación, subir el aire a su valor anterior la recupera, pero puede tardar meses si quedaron pocos
    nitrificantes. Conviene resembrar (lodo de otra planta) en vez de esperar.
-3. **Los casos biestables de ASM1 (y ASM3) son siempre del tipo "los heterótrofos se lavan y no vuelven"**: afluente particulado sin biomasa (L1.3 b, ASM3 b) o, con kLa muy bajo y desnitrificación simultánea, nitrificantes que dejan sin oxígeno a heterótrofos casi al límite (L2.3). En los dos, la biomasa heterótrofa que trae el afluente los elimina. Para el primero (L1.3 b): los heterótrofos tienen que
+3. **Los casos biestables encontrados desaparecen con la biomasa del afluente.** Son: afluente particulado sin biomasa (L1.3 b, ASM3 b); con kLa muy bajo y desnitrificación simultánea, nitrificantes que dejan sin oxígeno a heterótrofos casi al límite (L2.3 i); y dos coexistencias estables con parámetros implausibles (L2.3 ii). Con S_S suficiente en el afluente, la siembra garantiza un solo estado (L1.3 e, L2.1 s, L2.4 s, demostrado). Para el primero (L1.3 b): los heterótrofos tienen que
    hidrolizar el X_S para comer, y si son muy pocos no alcanzan. Arrancar exige inóculo. En agua residual real el
    afluente ya trae heterótrofos y el efecto desaparece.
 4. **Inóculo mínimo (caso particulado estéril):** `X_BH,mín ≈ (Q/V)·S*/(k_h − (b_H + 1/TRS)/Y_H)`. Con ASM1 por
@@ -63,8 +76,9 @@ en la fase 3.
 5. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
    estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
 
-## Conjetura abierta (próxima etapa): siembra
-Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado (L1.3 e):** si además el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad. Todos los casos multiestables con siembra tenían S_in ≪ S*.
+## Siembra: demostrado y abierto
+Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado en Lean:** si el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad: núcleo heterótrofo (L1.3 e), con nitrificantes y N a OD fijo (L2.1 s), y con kLa fijo (L2.4 s, sin histéresis de nitrificación: L2.4 sb). Todos los casos multiestables con siembra tenían S_in ≪ S*.
+**Abierto:** siembra + desnitrificación simultánea (L2.3) en una caja de parámetros realista; ASM3 con siembra; quitar la amonificación instantánea de las pruebas en Lean (hoy solo evidencia numérica).
 
 ## Reproducir
 ```

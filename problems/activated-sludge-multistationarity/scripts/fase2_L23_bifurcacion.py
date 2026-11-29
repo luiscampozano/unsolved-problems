@@ -1,5 +1,6 @@
 """L2.3: diagrama de bifurcación en kLa para el caso biestable ('caja 2'), con la reducción Ψ/G.
 Para cada kLa: equilibrios de coexistencia (raíces de G) y si existe/es invadible el estado sin heterótrofos."""
+import os
 import json, numpy as np, warnings
 warnings.filterwarnings('ignore')
 from fase2_L23_psi import G_curve

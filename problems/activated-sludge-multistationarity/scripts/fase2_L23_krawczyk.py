@@ -23,10 +23,10 @@ CASES = {
 }
 name = sys.argv[1] if len(sys.argv) > 1 else 'caja2'
 if name == 'tri':
-    c = json.load(open('/tmp/l23_tri.json'))
+    c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos', 'l23_tri.json')))
     CASES['tri'] = (c['p'], c['op'])
 if name == 'caso1':
-    c = json.load(open('/tmp/l23_case.json'))
+    c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos', 'l23_caso1.json')))
     c['p'] = {k: round(v, 5) for k, v in c['p'].items()}; c['op'] = {k: round(v, 5) for k, v in c['op'].items()}
     CASES['caso1'] = (c['p'], c['op'])
 pf, opf = CASES[name]
