@@ -11,7 +11,7 @@ for i, p in todo:
     pat = tuple(int(t) for t in p.strip("()").split(",") if t.strip())
     t = time.time(); R = C.directed(nets[i])
     c = CM.certify_split(nets[i], pat, 3, budget=240)
-    if not c: c = CF.certify_case(nets[i], pat, 4, list(range(0, len(R), 2)), budget=90)
+    if not c: c = CF.certify_case(nets[i], pat, 4, [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])], budget=90)
     if not c: c = CM.certify_case(nets[i], pat, 3, budget=240)
     if c:
         certs = json.load(open(cf)); certs[i][p] = c; json.dump(certs, open(cf, "w"), indent=1)

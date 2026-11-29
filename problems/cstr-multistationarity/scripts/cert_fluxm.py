@@ -9,9 +9,12 @@ import sympy as sp
 from scipy.optimize import linprog
 sys.path.insert(0, "scripts")
 import classify as C
+import os
+EXTRA_PAIRS = os.environ.get('EXTRA_PAIRS') == '1'
 
 def build(net, pat, Q, S_, H=(), HS=()):
     n = net["n"]; R = C.directed(net)
+    assert all(R[q + 1] == (R[q][1], R[q][0]) for q in Q), "flux needs genuine reversible pairs"
     Y = sp.symbols(f"y0:{n}", positive=True)
     Yv = [1 if p == 0 else Y[i] for i, p in enumerate(pat)]
     inQ = {r for q in Q for r in (q, q + 1)}
@@ -88,7 +91,7 @@ def find(net, pat, Q, S_, D, H=(), HS=()):
     return None
 
 def certify_case(net, pat, Dmax, budget=600):
-    R = C.directed(net); pairs = list(range(0, len(R), 2)); t0 = time.time()
+    R = C.directed(net); pairs = [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])]; t0 = time.time()
     for size in (2, 3):
         for Q in itertools.combinations(pairs, size):
             subs = []
@@ -127,14 +130,14 @@ def split_candidates(net):
 
 def certify_split(net, pat, Dmax, budget=600):
     """Split by the sign of one candidate polynomial h (and optionally one flux pair)."""
-    R = C.directed(net); pairs = list(range(0, len(R), 2)); t0 = time.time()
+    R = C.directed(net); pairs = [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])]; t0 = time.time()
     Y = sp.symbols(f"y0:{net['n']}", positive=True)
     cands = []
     for h in split_candidates(net):
         hs = sp.expand(h.subs({Y[i]: 1 for i in range(net["n"]) if pat[i] == 0}))
         if hs.is_number or any(sp.expand(hs - c2) == 0 or sp.expand(hs + c2) == 0 for c2 in cands): continue
         cands.append(hs)
-    for Q in [()] + [(q,) for q in pairs]:
+    for Q in [()] + [(q,) for q in pairs] + (list(itertools.combinations(pairs, 2)) if EXTRA_PAIRS else []):
         for h in cands:
             subs = []
             for S_ in itertools.product((1, -1, 0), repeat=len(Q)):

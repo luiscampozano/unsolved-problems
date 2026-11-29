@@ -58,3 +58,11 @@ import CSTR.Cert2_5
 import CSTR.Cert2_6
 import CSTR.Cert2_7
 import CSTR.Cert2_8
+import CSTR.AtomsAll1
+import CSTR.NondegAtomsAll1
+import CSTR.AtomsAll2
+import CSTR.NondegAtomsAll2
+import CSTR.AtomsAll3
+import CSTR.NondegAtomsAll3
+import CSTR.Field
+import CSTR.Bridge

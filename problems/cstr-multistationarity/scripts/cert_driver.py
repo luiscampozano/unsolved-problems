@@ -29,7 +29,7 @@ if __name__ == "__main__":
                 if c: break
             if not c: c = CM.certify_split(e, pat, Df, budget=200)
             if not c:
-                R = C.directed(e); c = CF.certify_case(e, pat, Df, list(range(0, len(R), 2)), budget=120)
+                R = C.directed(e); c = CF.certify_case(e, pat, Df, [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])], budget=120)
             if not c: c = CM.certify_case(e, pat, Df, budget=200)
             cur[str(pat)] = c
         res[i] = cur; json.dump(res, open(out, "w"), indent=1)

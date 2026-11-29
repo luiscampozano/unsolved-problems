@@ -19,6 +19,7 @@ import classify as C
 
 def build(net, pat, q, s):
     n = net["n"]; R = C.directed(net)
+    assert R[q + 1] == (R[q][1], R[q][0]), "flux needs a genuine reversible pair"
     Y = sp.symbols(f"y0:{n}", positive=True)
     Yv = [1 if p == 0 else Y[i] for i, p in enumerate(pat)]
     others = [r for r in range(len(R)) if r not in (q, q + 1)]
@@ -108,7 +109,7 @@ if __name__ == "__main__":
     print("missing", len(todo), flush=True)
     for i, p in todo:
         pat = tuple(int(t) for t in p.strip("()").split(",") if t.strip())
-        R = C.directed(nets[i]); pairs = list(range(0, len(R), 2))
+        R = C.directed(nets[i]); pairs = [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])]
         t = time.time(); c = certify_case(nets[i], pat, Dmax, pairs)
         if c: certs[i][p] = c; json.dump(certs, open(cf, "w"), indent=1)
         print(i, p, "OK pair %d" % c["pair"] if c else "still missing", f"{time.time()-t:.0f}s", flush=True)
