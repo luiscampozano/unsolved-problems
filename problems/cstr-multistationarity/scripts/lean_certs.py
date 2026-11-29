@@ -138,27 +138,51 @@ def gen(net, certs, nid):
             lines.append(f"have key : (0:ℝ) < 0 := by linear_combination {comb}")
             lines.append("exact absurd key (lt_irrefl 0)")
             return lines
-        allpos = dict(posval); NONNEG = set()
+        allpos = dict(posval); NONNEG = set(); pre_lemmas = []
         method = cert.get("method")
         zero_base = []
         if method == "kkchain":
+            # Each cell is a separate lemma over plain reals (z's and abstract rate constants K q):
+            # the polynomials stay small and Lean checks one cell at a time.
+            nzi = [i for i in range(n) if pat[i] != 0]
+            pl = lambda e: "((" + sp.sstr(sp.expand(e)).replace("**", "^") + ") : ℝ)"
+            NK = [sum(S[i][q] * kl[q] * (mono(A[q]) - 1) for q in range(r)) for i in range(n)]
+            UK = [sum(S[i][q] * kl[q] * (mono(A[q]) - zz[i]) for q in range(r)) for i in range(n)]
+            lpos = {f"hkp{q}": kl[q] for q in range(r)}
+            lhyp = [f"(hkp{q} : 0 < K{q})" for q in range(r)]
+            for i in nzi:
+                lpos.update({f"hzp{i}": zl[i], f"hs{i}": pat[i] * (zl[i] - 1), f"hN{i}": pat[i] * NK[i], f"hU{i}": pat[i] * UK[i]})
+                lhyp += [f"(hzp{i} : 0 < z{i})", f"(hs{i} : 0 < {pat[i]} * (z{i} - 1))", f"(hN{i} : 0 < {pl(pat[i] * NK[i])})", f"(hU{i} : 0 < {pl(pat[i] * UK[i])})"]
+            binders = "(" + " ".join(f"z{i}" for i in nzi) + " " + " ".join(f"K{q}" for q in range(r)) + " : ℝ)"
+            callargs = " ".join(f"z{i}" for i in nzi) + " " + " ".join(f"{lean(kpL[q])}" for q in range(r)) + " " + " ".join(f"hkp{q}" for q in range(r))
+            for i in nzi: callargs += f" hzp{i} hs{i} (by linear_combination hN{i}) (by linear_combination hU{i})"
             lines_all, ng = [], []
+            saved = dict(allpos)
             for c_i, cell in enumerate(cert["cells"]):
                 last = c_i == len(cert["cells"]) - 1
-                gfc = list(genf); pre = []
-                for t_, g in enumerate(ng):
-                    gfc.append(f"hn{t_}")
+                gfc = list(genf); extra_h, extra_a = [], ""
+                cellpos = dict(lpos)
                 if not last:
                     h = zpoly(cell["HG"][0])
-                    lines_all.append(("  " * c_i) + f"  rcases lt_or_ge 0 {lean(h)} with hc{c_i} | hc{c_i}")
-                    allpos[f"hc{c_i}"] = h
-                    body = finish(cell["cert"]["terms"], rowf, gfc[:len(genf)] + [f"hc{c_i}"] + gfc[len(genf):], [], None, [])
-                    lines_all.append(("  " * c_i) + "  · " + ("\n" + "  " * c_i + "    ").join(body))
-                    lines_all.append(("  " * c_i) + f"  · have hn{c_i} : 0 ≤ -{lean(h)} := by linarith")
-                    allpos[f"hn{c_i}"] = -h; NONNEG.add(f"hn{c_i}"); ng.append(-h)
+                    gfc.append(f"hc{c_i}"); cellpos[f"hc{c_i}"] = h; extra_h.append(f"(hc{c_i} : 0 < {lean(h)})"); extra_a += f" hc{c_i}"
+                for t_, g in enumerate(ng):
+                    gfc.append(f"hn{t_}"); cellpos[f"hn{t_}"] = g; extra_h.append(f"(hn{t_} : 0 ≤ {lean(g)})"); extra_a += f" hn{t_}"
+                    NONNEG.add(f"hn{t_}")
+                allpos.clear(); allpos.update(cellpos)
+                body = finish(cell["cert"]["terms"], rowf, gfc, [], None, [])
+                lem = f"cell_{nid}_{names[pat]}_{c_i}"
+                pre_lemmas.append("set_option maxHeartbeats 40000000 in\nset_option maxRecDepth 200000 in\n" +
+                                  f"theorem {lem} {binders} " + " ".join(lhyp + extra_h) + " : False := by\n" + "\n".join("  " + l for l in body))
+                ind = "  " * c_i
+                call = f"exact {lem} {callargs}{extra_a}"
+                if not last:
+                    lines_all.append(ind + f"  rcases lt_or_ge 0 {lean(h)} with hc{c_i} | hc{c_i}")
+                    lines_all.append(ind + "  · " + call)
+                    lines_all.append(ind + f"  · have hn{c_i} : 0 ≤ {lean(-h)} := by linarith")
+                    ng.append(-h)
                 else:
-                    body = finish(cell["cert"]["terms"], rowf, gfc, [], None, [])
-                    lines_all.append("\n".join(("  " * c_i) + "  " + l for l in body))
+                    lines_all.append(ind + "  " + call)
+            allpos.clear(); allpos.update(saved)
             b += lines_all
         elif method is None or method == "kk":
             terms = cert["terms"]
@@ -255,7 +279,7 @@ def gen(net, certs, nid):
                     S_, HS_ = SS[:len(Q)], SS[len(Q):]
                     lines = cell(S_, HS_, Hs, cert.get("H", []), subs[SS])
                     b.append("  · " + "\n    ".join(lines))
-        out.append("\n".join(b))
+        out.extend(pre_lemmas); out.append("\n".join(b))
     # main theorem
     args = "k u d x y hk hu hd hx hy hfx hfy"; sargs = "k u d y x hk hu hd hy hx hfy hfx"
     m = [f"theorem atmostone_{nid} {hyps} : x = y := by",

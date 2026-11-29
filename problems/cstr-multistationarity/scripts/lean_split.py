@@ -1,20 +1,25 @@
-"""Split a one-network file made by lean_certs.py into several modules, so that Lean never holds all
-the sign cases of a big network in memory at once. Parts <Base>_c1..cK hold the case theorems;
-<Base> imports them and holds the main theorem. All in the same namespace.
-Usage: lean_split.py <generated.lean> <dir> <Base> <K>"""
+"""Split a one-network file made by lean_certs.py into small modules, so that Lean never holds a big
+network in memory at once: <Base>_l<j> holds one cell lemma, <Base>_c<j> one case theorem (importing
+the cell lemmas it uses), and <Base> imports the cases and holds the main theorem. Same namespace.
+Usage: lean_split.py <generated.lean> <dir> <Base> [K]   (K: number of case modules; default one per case)"""
 import re, sys
-src, d, base, K = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+src, d, base = sys.argv[1], sys.argv[2], sys.argv[3]
 text = open(src).read()
 ns = re.search(r"^namespace (\S+)", text, re.M).group(1)
 body = text.split(f"namespace {ns}\n", 1)[1].rsplit(f"end {ns}", 1)[0]
 blocks = [b.strip() for b in re.split(r"\n(?=set_option maxHeartbeats|theorem atmostone_)", body) if b.strip()]
-cases = [b for b in blocks if "theorem case_" in b]
+lemmas = [b for b in blocks if re.search(r"theorem cell_", b)]
+cases = [b for b in blocks if re.search(r"theorem case_", b)]
 main = [b for b in blocks if b.startswith("theorem atmostone_")]
-assert len(main) == 1 and len(cases) + 1 == len(blocks)
-mod = lambda s: base if s is None else f"{base}_c{s}"
+assert len(main) == 1 and len(lemmas) + len(cases) + 1 == len(blocks)
+K = int(sys.argv[4]) if len(sys.argv) > 4 else len(cases)
+lname = {re.search(r"theorem (cell_\S+)", b).group(1): f"{base}_l{j + 1}" for j, b in enumerate(lemmas)}
+wrap = lambda imports, parts: "\n".join(imports) + f"\n\nnamespace {ns}\n\n" + "\n\n".join(parts) + f"\n\nend {ns}\n"
+for j, b in enumerate(lemmas):
+    open(f"{d}/{base}_l{j + 1}.lean", "w").write(wrap(["import CSTR.Field"], [b]))
 for j in range(K):
     part = cases[j::K]
-    open(f"{d}/{mod(j + 1)}.lean", "w").write(f"import CSTR.Field\n\nnamespace {ns}\n\n" + "\n\n".join(part) + f"\n\nend {ns}\n")
-imports = "\n".join(f"import CSTR.{mod(j + 1)}" for j in range(K))
-open(f"{d}/{base}.lean", "w").write(imports + f"\n\nnamespace {ns}\n\n" + main[0] + f"\n\nend {ns}\n")
-print(len(cases), "case theorems in", K, "parts")
+    used = sorted({lname[m] for p in part for m in re.findall(r"\b(cell_\S+?)\s", p) if m in lname})
+    open(f"{d}/{base}_c{j + 1}.lean", "w").write(wrap(["import CSTR.Field"] + [f"import CSTR.{u}" for u in used], part))
+open(f"{d}/{base}.lean", "w").write(wrap([f"import CSTR.{base}_c{j + 1}" for j in range(K)], main))
+print(len(lemmas), "cell lemmas,", len(cases), "case theorems in", K, "modules")

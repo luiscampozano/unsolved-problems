@@ -7,8 +7,12 @@ os.environ.setdefault("KKLP", "highs-ipm")
 sys.path.insert(0, "scripts")
 import cert_kk2 as KK, cert_fluxm as CM, classify as C
 
-def leaf(net, pat, HG, NG, D=3, kd=2):
-    return KK.find(net, pat, D, kd, HG=tuple(HG), NG=tuple(NG))
+def leaf(net, pat, HG, NG):
+    # smallest certificates first (Lean memory grows fast with the degree)
+    for D in range(1, int(os.environ.get("MAXD", "3")) + 1):
+        r = KK.find(net, pat, D, int(os.environ.get("KD", "2")), HG=tuple(HG), NG=tuple(NG))
+        if r: return r
+    return None
 
 if __name__ == "__main__":
     src, nid, pat, out = sys.argv[1], sys.argv[2], tuple(eval(sys.argv[3])), sys.argv[4]
