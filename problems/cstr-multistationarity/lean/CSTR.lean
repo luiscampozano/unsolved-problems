@@ -50,3 +50,11 @@ import CSTR.NondegCatalog3Three4
 import CSTR.NondegCatalog3Three5
 import CSTR.NondegCatalog3Three6
 import CSTR.NondegCatalog3Three7
+import CSTR.Cert2_1
+import CSTR.Cert2_2
+import CSTR.Cert2_3
+import CSTR.Cert2_4
+import CSTR.Cert2_5
+import CSTR.Cert2_6
+import CSTR.Cert2_7
+import CSTR.Cert2_8
