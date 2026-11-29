@@ -8,12 +8,11 @@ Part 1: 14 null cases in 12 networks; filled 8, FAIL 6
 Part 4: 15 null cases in 13 networks; filled 8, FAIL 7
   filled: 534 (-1, 1, -1); 656 (-1, 1, -1); 754 (-1, -1, -1); 821 (-1, -1, -1); 1159 (-1, -1, 1); 1842 (-1, -1, 1); 1842 (-1, 1, -1); 1842 (-1, 1, 1)
   FAIL: 799 (-1, -1, -1); 1268 (-1, -1, -1); 1275 (-1, -1, -1); 1283 (-1, -1, -1); 1291 (-1, -1, -1); 1544 (-1, -1, -1); 1551 (-1, -1, -1)
-Part 5: 11 null cases in 10 networks; filled 2, FAIL 0, not reached 9
-  filled: 561 (-1, 1, -1); 579 (-1, 1, -1)
-  FAIL: 
-  not reached: 631 (-1, 1, -1); 822 (-1, -1, -1); 1026 (-1, -1, -1); 1293 (-1, -1, -1); 1330 (-1, -1, -1); 1545 (-1, -1, -1); 1552 (-1, -1, -1); 1813 (-1, -1, 1); 1813 (-1, 1, -1)
+Part 5: 11 null cases in 10 networks; filled 5, FAIL 6
+  filled: 561 (-1, 1, -1); 579 (-1, 1, -1); 631 (-1, 1, -1); 1813 (-1, -1, 1); 1813 (-1, 1, -1)
+  FAIL: 822 (-1, -1, -1); 1026 (-1, -1, -1); 1293 (-1, -1, -1); 1330 (-1, -1, -1); 1545 (-1, -1, -1); 1552 (-1, -1, -1)
 
-GOOD files: 7 (13 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
+GOOD files: 8 (15 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
   lean/CSTR/Tree3p1_1.lean: 412 668  (275 s)
   lean/CSTR/Tree3p4_1.lean: 534 656  (294 s)
   lean/CSTR/Tree3p4_2.lean: 754 821  (151 s)
@@ -21,7 +20,9 @@ GOOD files: 7 (13 networks), each prints depends on axioms: [propext, Classical.
   lean/CSTR/Tree3p1_3.lean: 1288 1815  (187 s)
   lean/CSTR/Tree3p4_4.lean: 1159  (100 s)
   lean/CSTR/Tree3p5_1.lean: 561 579  (222 s)
+  lean/CSTR/Tree3p5_2.lean: 631 1813  (129 s)
 
-Failures (files deleted): 2
+Failures (files deleted): 3
   lean/CSTR/Tree3p4_3.lean: 1159 1842: killed (exit 137, memory); retried one network at a time
   lean/CSTR/Tree3p4_5.lean: 1842: exit 137; 
+  lean/CSTR/Tree3p4_6.lean: 1842: exit 137; 
