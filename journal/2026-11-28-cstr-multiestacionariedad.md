@@ -74,6 +74,14 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Yices (MCSAT), un tercer solucionador:** decidió en 0,5 s el caso difícil de la 932 → única. Las otras 5 (323, 657, 933, 1550, 1568) resistieron 10 min con dos formulaciones distintas.
 - **Estado final de la fase 4:** 3 especies: 1.022 multiestacionarias, 836 únicas, **5 abiertas**, todas con un solo caso de 13 sin decidir y con evidencia fuerte de unicidad.
 
+### Décima sesión (28 nov, 2 h 30 min): las 5 últimas, resueltas
+- **Diagnóstico:** el margen del certificado se anulaba porque una reacción reversible estaba casi en equilibrio: sus dos constantes casi se cancelan y el segundo estado cae sobre su curva de equilibrio (y_A² = y_B·y_C en la 323, y_A² = y_C en la 1568). Por eso los solucionadores se trababan.
+- **Cambio de variables exacto:** reemplacé las dos constantes de esa reacción por sus flujos netos en cada estado (φ, ψ). La positividad de las constantes se vuelve dos desigualdades simples según el signo de g = y^a − y^b. Después eliminé ψ y φ con Fourier–Motzkin (exacto), partiendo en casos cuando el signo de un coeficiente no estaba determinado. Cada hoja la decidió Yices en décimas de segundo.
+- **Combinación:** las pocas hojas que una reacción no cerraba las cerró la formulación con otra reacción, restringida a la misma región.
+- **Resultado:** las 5 (323, 657, 933, 1550, 1568) tienen un solo estado. **Las dos familias quedan clasificadas por completo.**
+- **Controles:** Z3 revisó cada hoja: 43 de acuerdo, 1 sin respuesta, 0 en desacuerdo. En las multiestacionarias 724, 772 y 845, el método deja abierto justo el caso de sus dos estados, como debe ser.
+- **Errores en el camino:** la eliminación completa con las tres reacciones a la vez explotó en tamaño; el margen positivo de 10⁻⁸ que pareció indicar multiestacionariedad era ruido numérico (la verificación exacta lo descartó).
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
@@ -88,5 +96,5 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 8. **Un filtro con error de sintaxis generó 218 teoremas en lugar de 2.** Detuve la corrida y la repetí con el filtro corregido.
 
 ## Pendiente
-- Las 5 de 3 especies que ningún solucionador resuelve (323, 657, 933, 1550, 1568); núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
+ núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
 - Revisión externa con Gemini antes de publicar en Zenodo.

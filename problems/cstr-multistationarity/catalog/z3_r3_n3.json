@@ -1905,7 +1905,7 @@
   "per_case_ms": 10000
  },
  "323": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
@@ -1913,7 +1913,7 @@
    "unsat",
    "unsat",
    "unsat",
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -1922,7 +1922,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "12 cases Z3; hard case by flux encoding + Fourier-Motzkin + Yices (scripts/flux_combo.py): pairs 2 then 4; Z3 agrees 17/17"
  },
  "327": {
   "z3": "unique",
@@ -4044,11 +4044,11 @@
   "encoding": "z3_aux (auxiliary variables + conservation identities)"
  },
  "657": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -4061,7 +4061,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "12 cases Z3; hard case by flux encoding + Fourier-Motzkin + Yices (scripts/flux_combo.py): pairs 2 then 0; Z3 agrees 14 of 15, 1 unknown, 0 disagree"
  },
  "666": {
   "z3": "unique",
@@ -6901,11 +6901,11 @@
   "encoding": "12 cases Z3; hard case (-1,1,-1) by Yices (MCSAT), scripts/yices_case.py"
  },
  "933": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
    "unsat",
    "unsat",
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -6918,7 +6918,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "12 cases Z3; hard case by flux encoding + Fourier-Motzkin + Yices (scripts/flux_combo.py): pairs 0 then 2; Z3 agrees 3/3"
  },
  "936": {
   "z3": "unique",
@@ -10125,9 +10125,9 @@
   "per_case_ms": 3000
  },
  "1550": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -10142,7 +10142,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "12 cases Z3; hard case by flux encoding + Fourier-Motzkin + Yices (scripts/flux_combo.py): pairs 2 then 0; Z3 agrees 9/9"
  },
  "1551": {
   "z3": "unique",
@@ -10198,9 +10198,9 @@
   "per_case_ms": 10000
  },
  "1568": {
-  "z3": "unknown",
+  "z3": "unique",
   "cases": [
-   "unknown",
+   "unsat",
    "unsat",
    "unsat",
    "unsat",
@@ -10215,7 +10215,7 @@
    "unsat"
   ],
   "model": null,
-  "per_case_ms": 150000
+  "encoding": "12 cases Z3; hard case by flux encoding + Fourier-Motzkin + Yices (scripts/flux_combo.py): pairs 2 then 0; Z3 agrees 5/5"
  },
  "1587": {
   "z3": "unique",

@@ -12,7 +12,7 @@
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
 | 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to all 243 injective two-reaction networks (id 384 by splitting into two 4-species blocks); the other 107 unique by Z3 |
-| 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all but 5 of 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
+| 4 | Three-reaction networks on two and three species | 🔶 two species complete (151 networks); three species: all 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
 | 5 | Write-up and outside review | open |
 
 ## Results
@@ -65,7 +65,7 @@ A wider witness search (2,000 more trials each, concentrations from 1/1000 to 10
 | At most one steady state | 279 | **Lean** (`Unique3Three.lean`) |
 | Multistationary, inherited from a smaller network in the catalogs above | 747 with witness, plus 11 by inheritance only | **Lean** witness for the 747 (`Catalog3Three1..7.lean`) |
 | Multistationary, not inherited from any smaller reversible network in the catalogs | **261** | **Lean** witness each |
-| Undecided | 565 | — |
+| Undecided after the Jacobian criterion and witnesses | 565 | all decided later: 3 multistationary, 562 unique (see below) |
 
 "Not inherited" is relative to the reversible catalogs here: Joshi & Shiu's atoms also use irreversible subnetworks, so these 261 are candidates, not yet atoms.
 
@@ -111,9 +111,9 @@ Sampling can miss small multistationary regions (see below), so the minimality c
 - **Three species (`catalog/z3_r3_n3.json`):** a sharper encoding (`scripts/z3_unique3.py`) eliminates inflows and outflows exactly and splits by the sign of each yᵢ − 1; it passes the same controls (81/81 multistationary, 57/57 unique on two species). Result on the 565 non-inherited undecided networks:
   - **557 unique** (unsat in every case; 5 of them with the auxiliary-variable encoding `scripts/z3_aux.py`, which adds variables for the Nᵢ and the conservation identities of the reactions; for id 932 the last case was decided by Yices, an independent MCSAT solver, `scripts/yices_case.py`);
   - **3 multistationary and not inherited**, missed by all sampling: ids 724 (`A ⇄ A+B ; A ⇄ B ; A ⇄ 2C`), 772 (`A ⇄ A+B ; A ⇄ C ; 2B ⇄ 2C`), 845 (`A ⇄ A+B ; A ⇄ 2C ; B ⇄ C`). Z3's models were checked exactly in rationals and turned into Lean witnesses (`Catalog3ThreeZ3.lean`), each with det J of opposite signs at the two steady states;
-  - **5 open**: ids 323 (`0 ⇄ 2A ; 2A ⇄ B+C ; A+B ⇄ 2C`), 657 (`0 ⇄ A+B ; 2A ⇄ B+C ; A+C ⇄ 2B`), 933 (`A ⇄ B ; 2A ⇄ B+C ; A+C ⇄ 2B`), 1550 (`A ⇄ 2B ; 2A ⇄ C ; A+C ⇄ B`), 1568 (`A ⇄ 2B ; 2A ⇄ C ; B ⇄ 2C`). In each, 12 of the 13 sign cases are unsat and one resists Z3, cvc5 and Yices (10 min each), also with recursive box splitting. Evidence that they are monostationary: ~27,000 LPs per network found no witness, and at 400 sampled points of the hard case a Farkas certificate of impossibility exists at every point; but a piecewise-constant certificate (`scripts/farkas_cover.py`) does not close because the certificate margin becomes tiny in part of the region. None contains any of the 272 atoms.
+  - **The 5 hardest (323, 657, 933, 1550, 1568) are unique too** (`scripts/flux_combo.py`, `catalog/flux_results.json`). Their last sign case is degenerate in the rate-constant variables: near the equilibrium curve of a reversible pair its two constants nearly cancel, which stalls every solver. The fix is an exact change of variables: replace the pair's constants by its net fluxes φ = J(x), ψ = J(y); positivity of the constants becomes ψ − φ y^b > 0, ψ − φ y^a > 0 (or both < 0, or ψ = φ y^b) according to the sign of g = y^a − y^b. ψ and then φ are eliminated exactly by Fourier–Motzkin (their coefficients are constants or monomials in y with signs decided from the case, splitting when needed), and every leaf is decided by Yices. Leaves left open by one pair are decided by the formulation of another pair restricted to the same region of y (each formulation is exact on any region). Checks: every unsat leaf re-run in Z3 (43 agree, 1 unknown, 0 disagree); negative controls: on the multistationary networks 724, 772, 845 the same procedure leaves open exactly the sign case of their two steady states.
   - The 11 networks multistationary only by inheritance all come out *sat*, as they must.
-- Status: two species complete; three species: 557 unique (Z3/Yices), 3 new multistationary (Lean), 5 open.
+- Status: **both families completely classified.** Three species: 1,022 multistationary, 841 unique (279 Lean, 562 decision procedures), 0 open.
 
 ### Literature check (step 4.1)
 
