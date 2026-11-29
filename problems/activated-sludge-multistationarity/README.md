@@ -27,12 +27,13 @@ en la fase 3.
 | **L2.4** | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N (amonificación instantánea): si `Γ ≥ 0`, coexistencia **única**. `Γ > 0` para toda TRS con rendimientos BSM1 y ASM1 | **Lean** (`L24_unique`); reducción validada contra simulación | `lean/Sludge/L24.lean`, `scripts/fase2_L24_*.py` |
 | **L2.4 b** | Mismo modelo: con `Γ ≥ 0` **no hay histéresis de nitrificación** (si existe la coexistencia, el estado sin nitrificantes es invadible) | **Lean** (`L24_no_nitrification_hysteresis`) | `lean/Sludge/L24B.lean` |
 | L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
-| **L2.3** | kLa fijo con desnitrificación simultánea (un tanque): **la unicidad es falsa en general**. Hay casos con dos coexistencias y un estado sin heterótrofos estable (biestabilidad verificada en la EDO de 6 estados). Ocurre solo con heterótrofos casi al límite de viabilidad, η_g bajo y kLa muy bajo; en ASM1 completo, 1 mg/L de X_BH en el afluente la elimina | reducción exacta Ψ/G (SymPy) + búsqueda adversarial + **prueba con aritmética de intervalos** (Krawczyk: dos coexistencias; Routh–Hurwitz: una estable, una silla, y el estado sin heterótrofos estable) | `scripts/fase2_L23_psi*.py`, `fase2_L23_caso.py`, `fase2_L23_verifica.py`, `fase2_L23_krawczyk.py`, `fase3_L23_asm1.py` |
+| **L2.3** | kLa fijo con desnitrificación simultánea (un tanque): **la unicidad es falsa en general**. (i) Dos coexistencias + estado sin heterótrofos estable; (ii) **tres coexistencias, dos estables** (biestabilidad entre dos estados con heterótrofos y nitrificantes), aun con el estado sin heterótrofos invadible. Ocurre solo con heterótrofos casi al límite de viabilidad, η_g bajo y kLa muy bajo; en ASM1 completo y en el modelo reducido, 1 mg/L de X_BH en el afluente la elimina | reducción exacta Ψ/G (SymPy) + búsqueda adversarial + **prueba con aritmética de intervalos** (Krawczyk: dos coexistencias; Routh–Hurwitz: una estable, una silla, y el estado sin heterótrofos estable) | `scripts/fase2_L23_psi*.py`, `fase2_L23_caso.py`, `fase2_L23_verifica.py`, `fase2_L23_krawczyk.py`, `fase3_L23_asm1.py` |
 | L2.1 N exacto | L2.1 sin amonificación instantánea (X_ND → S_ND → S_NH): reducción exacta a F(r) = 0, validada contra simulación; 17.791 casos sin multiplicidad; búsqueda adversarial en `fase2_L21_adversarial.py` | numérico | `scripts/fase2_L21_*.py` |
 | **ASM3 a** | ASM3, heterótrofos con almacenamiento, OD fijo: si algún equilibrio tiene `S < S_in`, el equilibrio con biomasa es **único** | **Lean** (`asm3_unique`) | `lean/Sludge/ASM3.lean` |
 | **ASM3 c** | ASM3: nunca más de dos equilibrios con biomasa (cualquier parámetro). Con (a) y (b): misma clasificación que ASM1 | **Lean** (`asm3_at_most_two`) | `lean/Sludge/ASM3AtMostTwo.lean` |
 | **ASM3 b** | Testigo: parámetros ASM3 por defecto, S_S,in = 0: dos equilibrios (X_H ≈ 907 estable y ≈ 0,48 silla) | **Lean** (`asm3_two_equilibria`) + estabilidad exacta (`estabilidad_exacta.py`) | `lean/Sludge/ASM3Witness.lean`, `scripts/fase4_asm3.py` |
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
+| F4 | **ASM3 completo** (12 procesos, Gujer et al. 1999), un tanque con kLa fijo: afluente típico → 30/30 un solo estado; afluente particulado sin biomasa → biestable (solo heterótrofos / solo nitrificantes) | numérico | `scripts/fase4_asm3_full.py` |
 | F3 | **Planta BSM1 completa** (2 anóxicos + 3 aerobios, recirculación interna y de lodos, sedimentador ideal): 120 combinaciones (TRS 2,7–25 d, Q_a/Q_0 = 0–5, aire ×0,15–1,5), 5 arranques aleatorios: **siempre un solo estado**. Reproduce el estado de referencia del BSM1 en el tanque 5 | numérico | `scripts/fase3_bsm1_*.py` |
 | F3 | Afluente particulado estéril: biestable en todo el rango; desaparece con 0,1 mg/L de X_BH en el afluente (TRS ≥ 10 d) | numérico | `scripts/fase3_particulado_semilla.py` |
 
@@ -57,6 +58,9 @@ en la fase 3.
    es poco, pero sube mucho con TRS corta (52 mg/L con TRS = 1 d y TRH = 6 h). `scripts/fase1_L13_inoculo.py`.
 5. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
    estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
+
+## Conjetura abierta (próxima etapa)
+Todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). Conjetura: un CSTR con ASM1/ASM3, sedimentador ideal y X_H,in > 0 (por encima de un umbral pequeño) tiene un único estado estable.
 
 ## Reproducir
 ```

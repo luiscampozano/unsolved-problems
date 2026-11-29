@@ -210,3 +210,26 @@ TRS 3–40 d, kLa 5–240, 5 arranques aleatorios. Comprobado: la DQO cierra en 
   en el afluente, los heterótrofos no pueden arrancar: efecto de siembra de ASM3 b).
 - **Afluente con S_S pero sin X_H:** 3 marcas de "biestable" son artefactos (X_A 0,0 contra 0,1: transitorio
   lento con los nitrificantes en el umbral, igual que en la fase 3 de ASM1).
+
+### L2.3 — la conjetura refinada también es falsa: biestabilidad entre DOS coexistencias
+- Conjetura refinada: "si los heterótrofos pueden invadir el estado sin heterótrofos, la coexistencia es única".
+  Tras corregir dos errores en la búsqueda (función de invasión y penalización), el objetivo nuevo (¿G vuelve a
+  cruzar cero después del primer cruce?) encontró en la semilla 1 **tres coexistencias** con el estado sin
+  heterótrofos invadible (+0,028).
+- **Demostrado con intervalos** (`fase2_L23_krawczyk.py tri`, 150 dígitos, cajas de radio relativo 10⁻⁷⁵):
+  tres equilibrios de coexistencia distintos; A (O ≈ 0,032, X_H ≈ 134, X_A ≈ 298, dominan los nitrificantes,
+  S ≈ 319 de 340: casi no remueve DQO) **estable**; silla (O ≈ 0,047) inestable; B (O ≈ 0,41, X_H ≈ 1151,
+  X_A ≈ 95) **estable**. El estado sin heterótrofos es inestable. → biestabilidad entre dos estados que tienen
+  ambos heterótrofos y nitrificantes.
+- Detalle técnico: con 40 dígitos, Routh–Hurwitz no certificaba A (Δ₆ cruzaba el cero por sobreestimación: el
+  sistema es muy rígido, autovalores de −30.115 a −0,021). Con 150 dígitos y Δ₆ = a₆·Δ₅ (identidad exacta), sí.
+- **Parámetros:** μ_A 3,57, b_H endógeno 2,37 (≈ 7,9 de muerte–regeneración), TRH 1,2 h: físicamente implausibles.
+- **Siembra** (`fase2_L23_tri_siembra.py`): con X_H,in = 1 mg/L ya hay un solo estado (con TRH 1,2 h, eso aporta
+  20 mg/L/d de biomasa).
+
+### Conjetura unificadora (para la próxima etapa)
+Todos los casos de multiestacionariedad encontrados en ASM1 y ASM3 (L1.3 b, ASM3 b, L2.3 con exclusión de
+heterótrofos, L2.3 con dos coexistencias, ASM3 completo con afluente particulado) **desaparecen cuando el afluente
+trae heterótrofos activos** (X_H,in ≳ 1 mg/L). Conjetura: un CSTR con ASM1/ASM3, sedimentador ideal y X_H,in > 0
+(por encima de un umbral pequeño) tiene un único estado estacionario estable. Encaja con la experiencia de planta:
+el agua residual cruda siempre siembra el reactor.

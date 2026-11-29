@@ -14,13 +14,17 @@ from mpmath import iv, mp
 from fractions import Fraction
 from scipy.optimize import fsolve
 
-mp.dps = 40; iv.dps = 40
+import os
+mp.dps = int(os.environ.get('DPS', 40)); iv.dps = mp.dps
 CASES = {
     'caja2': (dict(muHm=3.003, KS=17.31135, KOH=0.19848, KNO=0.3936, etag=0.60275, bH=1.89335, YH=0.73995,
                    muAm=0.77333, KNH=0.66332, KOA=0.40369, bA=0.05038, YA=0.20272, iXB=0.08954, Osat=8.0),
               dict(Sin=250.3232, Nin=12.1357, SRT=59.5494, HRT=0.2769, kla=19.2974)),
 }
 name = sys.argv[1] if len(sys.argv) > 1 else 'caja2'
+if name == 'tri':
+    c = json.load(open('/tmp/l23_tri.json'))
+    CASES['tri'] = (c['p'], c['op'])
 if name == 'caso1':
     c = json.load(open('/tmp/l23_case.json'))
     c['p'] = {k: round(v, 5) for k, v in c['p'].items()}; c['op'] = {k: round(v, 5) for k, v in c['op'].items()}
@@ -56,7 +60,7 @@ def newton_mp(x0):
     for _ in range(60):
         F = mpmath.matrix(f_mp(*x)); Jm = mpmath.matrix(J_mp(*x))
         dx = mpmath.lu_solve(Jm, F); x = x - dx
-        if mpmath.norm(dx) < mpmath.mpf(10) ** (-35): break
+        if mpmath.norm(dx) < mpmath.mpf(10) ** (-(mp.dps - 5)): break
     return x
 
 
@@ -111,21 +115,21 @@ for st in starts:
     x0 = fsolve(lambda z: np.array(f_np(*z), float), st, xtol=1e-14)
     xt = newton_mp(x0)
     ok = False
-    for rel in (1e-20, 1e-16, 1e-12, 1e-9):
-        rad = [abs(v) * mpmath.mpf(rel) + mpmath.mpf(10) ** (-25) for v in xt]
+    for rel in ([mpmath.mpf(10) ** (-(mp.dps // 2))] + [mpmath.mpf(x) for x in ('1e-20', '1e-16', '1e-12', '1e-9')]):
+        rad = [abs(v) * rel + mpmath.mpf(10) ** (-(mp.dps // 2 + 5)) for v in xt]
         ok, X, K = krawczyk(xt, rad)
         if ok: break
     eig = np.linalg.eigvals(np.array(J_np(*[float(v) for v in xt]), float))
     print(f"  S={float(xt[0]):.6f} XH={float(xt[1]):.6f} NH={float(xt[2]):.6f} NO={float(xt[3]):.6f} XA={float(xt[4]):.6f} "
-          f"O={float(xt[5]):.6f} | Krawczyk {'OK (cero único en la caja, radio relativo ' + str(rel) + ')' if ok else 'FALLA'} "
+          f"O={float(xt[5]):.6f} | Krawczyk {'OK (cero único en la caja, radio relativo ' + mpmath.nstr(rel, 3) + ')' if ok else 'FALLA'} "
           f"| λmáx (numérico) = {max(eig.real):+.5f}")
     proved.append((ok, X))
 if len(proved) >= 2 and all(o for o, _ in proved):
-    X1, X2 = proved[0][1], proved[1][1]
-    disjoint = any(X1[i].b < X2[i].a or X2[i].b < X1[i].a for i in range(6))
+    disjoint = all(any(proved[a][1][i].b < proved[b][1][i].a or proved[b][1][i].b < proved[a][1][i].a for i in range(6))
+                   for a in range(len(proved)) for b in range(a + 1, len(proved)))
     pos = all(Xk[i].a > 0 for _, Xk in proved for i in range(6))
     print(f"RESULTADO: dos cajas disjuntas = {disjoint}; todas las coordenadas positivas = {pos}")
-    print("=> DEMOSTRADO: el modelo tiene al menos dos equilibrios de coexistencia distintos (XH > 0, XA > 0)."
+    print(f"=> DEMOSTRADO: el modelo tiene al menos {len(proved)} equilibrios de coexistencia distintos (XH > 0, XA > 0)."
           if disjoint and pos else "=> no concluyente")
 print("parámetros racionales exactos:", {k: str(v) for k, v in p.items()}, {k: str(v) for k, v in op.items()})
 
@@ -154,8 +158,9 @@ def hurwitz_minors(a):
             if 0 <= k <= n:
                 H[i][j] = a[k]
     mins = []
-    for m in range(1, n + 1):
+    for m in range(1, n):
         mins.append(iv_det([row[:m] for row in H[:m]]))
+    mins.append(a[n] * mins[-1])          # Δn = a_n·Δ(n−1) (identidad exacta)
     return mins
 
 
@@ -185,6 +190,10 @@ for ok, X in proved:
     if not ok: continue
     st, dn, a, mins = certify_stability(X)
     print(f"  O ∈ [{float(X[5].a):.6f}, {float(X[5].b):.6f}]: Routh–Hurwitz todos > 0: {st}; det(J) < 0 (⇒ autovalor real positivo, inestable): {dn}")
+    xm = [(X[i].a + X[i].b) / 2 for i in range(6)]
+    Jex = np.array([[float(mpmath.mpf(v)) for v in row] for row in J_mp(*[mpmath.mpf(v) for v in xm])])
+    print("     autovalores del jacobiano exacto:", np.round(np.sort_complex(np.linalg.eigvals(Jex)), 5))
+    print("     menores de Hurwitz:", [f"[{mpmath.nstr(m.a, 6)}, {mpmath.nstr(m.b, 6)}]" for m in mins])
 
 # estado sin heterótrofos (XH = 0): Krawczyk en las 5 variables restantes y estabilidad en el sistema completo
 idx5 = [0, 2, 3, 4, 5]
