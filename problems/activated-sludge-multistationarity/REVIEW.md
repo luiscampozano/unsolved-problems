@@ -1,54 +1,109 @@
 # Paquete de revisión externa (para Gemini u otro revisor)
 
-Repositorio: `luiscampozano/unsolved-problems`, carpeta `problems/activated-sludge-multistationarity/`.
-Índice de los teoremas en Lean (con hipótesis): `lean/README.md`.
-Autores previstos: Ing. Luis Campozano, MBA; Claude; Gemini.
+**Proyecto:** varios estados estacionarios en lodos activados (ASM1 y ASM3).
+**Repositorio:** `luiscampozano/unsolved-problems`, carpeta `problems/activated-sludge-multistationarity/`.
+**Autores previstos del paper:** Ing. Luis Campozano, MBA; Claude; Gemini.
+**Diario completo** (incluye los errores y cómo se corrigieron): `journal/2026-11-28-lodos-activados.md`.
 
-## Instrucciones para el revisor
+## 1. Qué se te pide
 
 Actúa como revisor escéptico de un artículo de ingeniería de procesos (tratamiento de aguas) y sistemas
-dinámicos. Tu trabajo es **encontrar errores**, no confirmar. Para cada afirmación: (1) di si el método la
-respalda, (2) señala supuestos ocultos (sobre todo diferencias con el ASM1 original de Henze et al. 1987),
-(3) propone una prueba concreta que podría refutarla. Revisa `scripts/` y `lean/Sludge/`.
+dinámicos. Tu trabajo es **encontrar errores**, no confirmar. Para cada afirmación de la sección 4:
 
-## Marco
-Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D = 1/TRH`; particulados con
-`d = 1/TRS`. Las definiciones en Lean están en `lean/Sludge/Model.lean` (fase 1) y en los enunciados de
-`L21.lean` y `L22.lean`.
+1. ¿El método la respalda? (Lean / aritmética exacta / intervalos / numérico.)
+2. ¿Hay supuestos ocultos? Sobre todo diferencias con ASM1 (Henze et al. 1987) y ASM3 (Gujer et al. 1999).
+3. Propón una prueba concreta que podría refutarla, y si puedes, ejecútala.
+4. ¿Es nueva? Busca trabajos que ya la contengan.
 
-## Afirmaciones y nivel de verificación
+**Formato de tu respuesta** (para incorporarla al paper): una tabla con `# | veredicto (correcto / dudoso /
+incorrecto) | problema encontrado | prueba propuesta o hecha`, y al final una lista de referencias que debamos
+citar o con las que choquemos.
 
+## 2. Cómo reproducir todo
+
+```
+cd problems/activated-sludge-multistationarity
+pip install -r requirements.txt
+./reproducir.sh            # Lean desde cero (~10 min) + scripts clave, con la salida esperada
+```
+`reproducir.sh` termina con `TODO OK` si cada comprobación da lo esperado. El índice de los teoremas de Lean, con
+sus hipótesis exactas, está en `lean/README.md`.
+
+## 3. Marco y convenciones
+
+- Un tanque completamente mezclado con **sedimentador ideal**: solubles salen con `D = 1/TRH`, particulados con
+  `d = 1/TRS`. Afluente: concentraciones `S_in`, `X_S,in`, `N_in`, `X_H,in` (siembra).
+- Unidades: g DQO/m³ (= mg/L), g N/m³, días.
+- Parámetros: ASM1 por defecto (20 °C) en fases 1–2, BSM1 (15 °C) en fase 3, ASM3 por defecto (20 °C) en fase 4.
+- `μ(S_in) > b + 1/TRS` significa "el S_S del afluente alcanza para sostener a los heterótrofos" (equivale a
+  `S_in > S*`, con `S*` el S_S del tanque en equilibrio).
+
+## 4. Afirmaciones y nivel de verificación
+
+### A. Unicidad (Lean 4 + Mathlib, sin `sorry`, solo axiomas estándar)
+| # | Afirmación | Teorema |
+|---|---|---|
+| A1 | Heterótrofos + muerte–regeneración + hidrólisis (ASM1), OD fijo: si `μ(S_in) > b + 1/TRS`, un solo equilibrio con biomasa | `L13_unique` |
+| A2 | Mismo modelo: nunca más de dos equilibrios con biomasa (cualquier parámetro) | `L13_at_most_two` |
+| A3 | A TRS fija, cambiar el TRH escala la biomasa y conserva el número de equilibrios | `eq_scale_D` |
+| A4 | Con siembra `X_H,in > 0` y `μ(S_in) ≥ b + 1/TRS`: un solo equilibrio | `L13_seed_unique` |
+| A5 | OD fijo + nitrificantes + N (amonificación instantánea): una sola coexistencia; también con siembra | `L21_unique`, `L21_seed_unique` |
+| A6 | kLa fijo (O como estado), decaimiento simple: si `γ ≥ 0`, una sola coexistencia y sin histéresis nitrifica / no nitrifica | `L22_unique_coexistence`, `L22_no_nitrification_hysteresis` |
+| A7 | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N: si `Γ ≥ 0`, una sola coexistencia y sin histéresis; también con siembra | `L24_unique`, `L24_no_nitrification_hysteresis`, `L24_seed_unique`, `L24_seed_no_nitrification_hysteresis` |
+| A8 | ASM3 (almacenamiento), OD fijo: unicidad si `S < S_in`; nunca más de dos; con siembra, unicidad | `asm3_unique`, `asm3_at_most_two`, `asm3_seed_unique` |
+
+`γ = (1 − Y_H) − β i_XB Y_H`, `β = (4,57 − Y_A)/(1 + i_XB Y_A)`; con ASM1 por defecto `γ = 0,086`. `Γ` está en el
+README de la carpeta; con BSM1 va de 1,31 (TRS 1 d) a 0,03 (TRS → ∞).
+
+### B. Multiplicidad (testigos exactos)
 | # | Afirmación | Verificación |
 |---|---|---|
-| 1 | L1.3 a: heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo: si `μ(S_in) > b + 1/TRS`, a lo más un equilibrio con biomasa | Lean (`L13_unique`) |
-| 2 | L1.3 b: con S_S,in = 0 y parámetros ASM1 por defecto (TRS 10 d, TRH 6 h, X_S,in ≈ 166,9) hay dos equilibrios con biomasa | Lean (`two_equilibria`, racionales exactos); estabilidad (estable / silla / lavado estable) solo numérica |
-| 2b | L1.3 d: nunca más de dos equilibrios con biomasa (cualquier parámetro) | Lean (`L13_at_most_two`) |
-| 2c | L1.3 e: con siembra X_H,in > 0 y μ(S_in) ≥ b + 1/TRS, a lo más un equilibrio | Lean (`L13_seed_unique`) |
-| 3 | L1.3 c: a TRS fija, cambiar el TRH escala la biomasa y conserva el número de equilibrios | Lean (`eq_scale_D`) |
-| 4 | L2.1: OD fijo, ASM1 aerobio con nitrificantes y N: coexistencia única si `μ_H(S_in) > b_H + 1/TRS` | Lean (`L21_unique`) |
-| 4s | L2.1 con siembra (X_H,in > 0) y μ_H(S_in) ≥ b_H + 1/TRS: coexistencia única | Lean (`L21_seed_unique`) |
-| 5 | L2.2: kLa fijo, decaimiento simple: si `γ ≥ 0`, a lo más una coexistencia y no hay biestabilidad nitrifica/no nitrifica | Lean (`L22_unique_coexistence`, `L22_no_nitrification_hysteresis`); reducción verificada con SymPy |
-| 5b | L2.4: kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N: coexistencia única si `Γ ≥ 0` | Lean (`L24_unique`) |
-| 5s | L2.4 con siembra (kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N + X_H,in > 0), Γ ≥ 0: coexistencia única | Lean (`L24_seed_unique`) |
-| 5sb | L2.4 con siembra: sin histéresis nitrifica/no nitrifica | Lean (`L24_seed_no_nitrification_hysteresis`) |
-| 5c | L2.4 b: mismo modelo, con `Γ ≥ 0` no hay histéresis nitrifica/no nitrifica | Lean (`L24_no_nitrification_hysteresis`) |
-| 6 | Con cinética ASM1 por defecto, dos coexistencias son imposibles también con `i_XB = 0,2` | Z3 *unsat* (sin certificado) |
-| 6b | L2.3: con desnitrificación simultánea hay biestabilidad (coexistencia / sin heterótrofos) para algunos parámetros; desaparece con X_BH en el afluente | Prueba asistida por computador: Krawczyk + Routh–Hurwitz en aritmética de intervalos (mpmath.iv), parámetros racionales exactos (`fase2_L23_krawczyk.py`). Revisar el código del test y si los parámetros son físicamente posibles (b_H endógeno 1,89: no) |
-| 6b' | L2.3: tres coexistencias, dos estables, con el estado sin heterótrofos invadible | Intervalos (Krawczyk + Routh–Hurwitz, 150 dígitos): `fase2_L23_krawczyk.py tri`. Parámetros implausibles (μ_A 3,57; b_H endógeno 2,37) |
-| 6c | ASM3 (OD fijo): unicidad si `S < S_in`; dos equilibrios con S_S,in = 0 | Lean (`asm3_unique`, `asm3_two_equilibria`) |
-| 6d | ASM3 con siembra, OD fijo, S < S_in: equilibrio único | Lean (`asm3_seed_unique`) |
-| 7 | ASM1 completo con afluente BSM1: sin biestabilidad en 300 combinaciones (kLa fijo y OD fijo) | Numérico (arranques aleatorios); no es prueba |
+| B1 | ASM1 (A1) con afluente sin S_S, parámetros por defecto, TRS 10 d, TRH 6 h: dos equilibrios (X ≈ 1298 estable, X ≈ 5,7 silla) y el lavado | Lean `two_equilibria` (racionales exactos) + estabilidad exacta `scripts/estabilidad_exacta.py` |
+| B2 | ASM3 con afluente sin S_S, parámetros por defecto: dos equilibrios (X_H ≈ 907 estable, ≈ 0,48 silla) | Lean `asm3_two_equilibria` + `estabilidad_exacta.py` |
+| B3 | Haldane (control positivo): dos equilibrios y lavado estable | Lean `haldane_two_equilibria` + `estabilidad_exacta.py` |
+| B4 | Desnitrificación simultánea en un tanque, kLa fijo (L2.3): dos coexistencias + estado sin heterótrofos estable | Intervalos (Krawczyk + Routh–Hurwitz, 150 dígitos): `fase2_L23_krawczyk.py caja2` |
+| B5 | L2.3: tres coexistencias, dos estables (biestabilidad entre dos estados con heterótrofos y nitrificantes) | Intervalos: `fase2_L23_krawczyk.py tri` |
 
-## Puntos débiles que conviene atacar
-1. **Simplificaciones de modelo.** L2.1 supone amonificación instantánea (el N orgánico del decaimiento pasa
-   directo a S_NH; en ASM1 pasa por X_ND → S_ND con cinética propia). L2.2 usa decaimiento simple (respiración
-   endógena), no muerte–regeneración. El OD fijo absorbe los factores de oxígeno y omite el crecimiento anóxico.
-   ¿Cambian las conclusiones con el ASM1 exacto?
-2. **Sedimentador ideal.** Sin sólidos en el efluente; con sedimentador real, `d` depende del estado.
-3. **Estabilidades.** Las de los testigos (L1.3 b, ASM3 b, Haldane) ya son exactas: jacobiano racional, polinomio característico y menores de Hurwitz en aritmética racional (`scripts/estabilidad_exacta.py`); las de L2.3, con intervalos. Falta: el lavado de L1.3/ASM3 (la hidrólisis tipo Contois no es diferenciable en X = 0) y pasar los criterios de Hurwitz a Lean.
-4. **Falsas biestabilidades.** Dos detecciones numéricas resultaron transitorios lentos cerca del umbral de
-   nitrificación (`fase3_diag.py`, `fase3_do_diag.py`). ¿Quedó alguna sin diagnosticar?
-5. **Novedad.** Que la hidrólisis cause biestabilidad ya se conoce en digestión anaerobia de tres pasos; revisar
-   si L1.3 b, L2.1 o L2.2 ya están publicados (grupo Nelson–Sidhu–Watt; Harmand, Rapaport, Sari).
-6. **Z3** no entrega certificado; la afirmación 6 depende del solucionador.
-7. **Cajas de parámetros.** Ojo con mezclar b_H de muerte–regeneración (ASM1) con b_H de respiración endógena (modelos reducidos y ASM3): el equivalente endógeno es ≈ b_H·(1 − Y_H(1 − f_P)). Ya cometimos ese error una vez (diario, sesión 3).
+Los parámetros de B4 y B5 son **físicamente implausibles** (b_H endógeno 1,89 y 2,37; μ_A 3,57). El resultado
+matemático es correcto; su relevancia de planta es baja.
+
+### C. Evidencia numérica (no son pruebas)
+| # | Afirmación | Script |
+|---|---|---|
+| C1 | ASM1 completo, un tanque, afluente BSM1: 300 combinaciones (kLa y OD fijos), un solo estado | `fase3_random_starts.py`, `fase3_do_fijo.py` |
+| C2 | Planta BSM1 completa (2 anóxicos + 3 aerobios): 120 combinaciones, un solo estado; reproduce el estado de referencia | `fase3_bsm1_*.py` |
+| C3 | ASM3 completo, afluente típico: 30/30 un solo estado; afluente particulado estéril: biestable | `fase4_asm3_full.py` |
+| C4 | L2.1 sin amonificación instantánea (N exacto): sin multiplicidad (17.791 casos + búsqueda adversarial) | `fase2_L21_Nexacto.py`, `fase2_L21_adversarial.py` |
+| C5 | L2.3 con caja realista (b_H endógeno ≤ 0,6): la búsqueda adversarial no logra romper la monotonía de G | `fase2_L23_adversarial.py caja` |
+| C6 | L2.3 con siembra: ver resultado en el diario (sesión 4) | `fase5_siembra_L23.py` |
+| C7 | La siembra no siempre basta sin S_S suficiente: un caso extremo es biestable hasta X_H,in ≈ 19 mg/L | `fase5_siembra_caso.py` |
+| C8 | Dos "histéresis" numéricas eran transitorios lentos cerca del umbral de nitrificación | `fase3_diag.py`, `fase3_do_diag.py` |
+
+## 5. Puntos débiles que conviene atacar
+1. **Fidelidad del modelo en Lean.** Las ecuaciones de equilibrio se escribieron a mano desde ASM1/ASM3. Revisa
+   estequiometría y signos (en especial `eN` y `eO` de `L24.lean`/`L24Seed.lean` y el modelo de `ASM3.lean`).
+2. **Simplificaciones.** Amonificación instantánea (A5, A7); decaimiento simple (A6); OD fijo absorbido en las
+   constantes; sin crecimiento anóxico en A5/A7; sin alcalinidad; sedimentador ideal (con uno real, `d` depende
+   del estado y la literatura de sedimentadores tiene su propia multiplicidad).
+3. **Hipótesis `S < S_in`** en A7 y A8: está dentro de la definición de equilibrio. ¿Restringe demasiado?
+4. **Estabilidad.** Exacta para los testigos y con intervalos para L2.3; falta el lavado de L1.3/ASM3 (la
+   hidrólisis tipo Contois no es diferenciable en X = 0) y llevar los criterios de Hurwitz a Lean.
+5. **Código de intervalos** (`fase2_L23_krawczyk.py`): revisa que el test de Krawczyk y la identidad Δ₆ = a₆·Δ₅
+   estén bien aplicados.
+6. **Z3** (`fase2_L22_z3.py`) no entrega certificado.
+7. **Cajas de parámetros:** no mezclar b_H de muerte–regeneración (ASM1) con b_H endógeno (equivalente
+   ≈ b_H·(1 − Y_H(1 − f_P))). Ya cometimos ese error una vez.
+8. **Novedad.** Revisa especialmente los trabajos de la sección 6.
+
+## 6. Literatura consultada (búsquedas breves; varias solo por resumen)
+- Henze, Grady, Gujer, Marais, Matsuo (1987). Activated Sludge Model No. 1. IAWPRC.
+- Gujer, Henze, Mino, van Loosdrecht (1999). Activated Sludge Model No. 3. Water Sci. Technol.
+- Andrews (1968): quimiostato con inhibición por sustrato (biestabilidad clásica).
+- Ramanathan y Gaudy (1971); análisis posteriores de unicidad con recirculación.
+- Nelson, Sidhu, Watt y colaboradores (2006–2025): continuación numérica de ASM1 en el TRH (dos bifurcaciones
+  transcríticas), p. ej. "Performance analysis of the activated sludge model (number 1)", 2019.
+- Volcke et al. (2007), Biotechnol. Bioeng.; Volcke et al. (2010): multiplicidad en nitrificación en dos pasos
+  con cinética general (por eso no la repetimos).
+- Harmand, Rapaport, Sari, Fekih-Salem y colaboradores: diagramas operativos de modelos de dos pasos con
+  inhibición; biestabilidad inducida por hidrólisis en digestión anaerobia de tres pasos.
+- Calibraciones publicadas de ASM1 (rangos de Y_H y b_H) usadas para definir la caja "realista".

@@ -83,7 +83,8 @@ También **ASM3 con siembra** (ASM3 s). **Abierto:** siembra + desnitrificación
 
 ## Reproducir
 ```
-pip install sympy z3-solver numpy scipy
-cd scripts && python3 fase1_L13.py && python3 fase1_L13_witness.py && python3 fase2_L22_kla.py
-cd ../lean && lake exe cache get && lake build      # Lean 4.33.1 + Mathlib (rev fijada en lakefile.toml)
+pip install -r requirements.txt
+./reproducir.sh      # Lean desde cero + scripts clave; termina en "TODO OK"
 ```
+Lean 4.33.1 + Mathlib (revisión fijada en `lean/lakefile.toml`). Las búsquedas largas (barridos, evolución
+diferencial) se corren por separado: ver la sección C de `REVIEW.md`.

@@ -274,7 +274,7 @@ el agua residual cruda siempre siembra el reactor.
   Compiló a la primera.
 
 ### Verificación final (sesión 3)
-- Lean desde cero (`rm -rf .lake/build && lake build`): compila, 19 teoremas principales, sin `sorry`, solo los
+- Lean desde cero (`rm -rf .lake/build && lake build`): compila, 18 teoremas principales (corregido: antes dije 19 por error de conteo), sin `sorry`, solo los
   axiomas estándar (propext, Classical.choice, Quot.sound).
 - Re-ejecutados: testigos exactos (L1.3, ASM3), estabilidad exacta, Krawczyk (dos casos de L2.3, 150 dígitos),
   validación de N exacto. Los datos de L2.3 que estaban en /tmp ahora están en `scripts/datos/`.
