@@ -156,3 +156,16 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 - **L2.1 con N exacto** (X_ND → S_ND → S_NH): reducción exacta a F(r) = 0 (lineal en X_BA), validada contra
   simulación con 6 cifras; 17.791 casos sin multiplicidad y 3 búsquedas adversariales que no logran que F vuelva a
   cruzar cero. `fase2_L21_Nexacto.py`, `fase2_L21_adversarial.py`.
+
+### L2.3 — refutación demostrada con aritmética de intervalos
+- `fase2_L23_krawczyk.py`: parámetros racionales exactos (los de la búsqueda adversarial "caja 2", redondeados a
+  5 decimales: μ_H 3003/1000, b_H 37867/20000, η_g 2411/4000, Y_H 14799/20000, kLa 96487/5000, TRS 297747/5000 d,
+  TRH 2769/10000 d, ...). Con mpmath.iv (redondeo dirigido):
+  - **Test de Krawczyk:** dos cajas disjuntas (radio relativo 10⁻²⁰), cada una con exactamente un equilibrio de
+    coexistencia (X_H, X_A > 0). **Queda demostrado que la coexistencia no es única en este modelo.**
+  - **Estabilidad (Routh–Hurwitz en intervalos):** la coexistencia con O ≈ 0,287 es localmente asintóticamente
+    estable; la de O ≈ 0,073 tiene det(J) < 0, así que tiene un autovalor real positivo (silla).
+  - **Estado sin heterótrofos:** existe (Krawczyk en las 5 variables restantes) y es estable (Routh–Hurwitz en el
+    sistema completo de 6). → **biestabilidad demostrada** (prueba asistida por computador, no Lean).
+- Ojo: los parámetros son de la esquina de la caja equivocada (b_H endógeno 1,89, que no es realista). El
+  resultado matemático es correcto; su relevancia de planta es baja (ver arriba).
