@@ -103,3 +103,10 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 2. Cerca del umbral de nitrificación (TRS mínima para el OD que se tiene), el modelo tarda años en asentarse. Mejor resembrar que esperar.
 3. El único caso biestable es un afluente particulado sin biomasa (tipo digestor aerobio con lodo estéril): exige inóculo para arrancar.
 4. La edad de lodo decide si la biomasa existe y cuántos estados hay; el TRH solo escala la cantidad.
+
+### Qué sigue
+1. **L2.3 (abierto):** un tanque con kLa fijo y desnitrificación simultánea. Pista: sumando el balance de O y 2,86 × el de NO₃ se elimina la fracción aerobia φ y queda `Ψ(O, NO) = κ(O_sat − O) − 2,86·NO − c₂R − c₄A = 0`, decreciente en O y en NO si `c₂ − c₄ i_XB/den ≥ 0` (otra condición tipo γ). Falta controlar la ecuación de NO₃ a lo largo de esa curva.
+2. **L2.2 con γ < 0** (i_XB > 0,117): Z3 sigue sin decidir la biestabilidad; fuera del rango físico típico.
+3. **Quitar la amonificación instantánea** de L2.1/L2.4 (ASM1 exacto: X_ND → S_ND → S_NH). Los barridos numéricos con ASM1 exacto (fase 3) no muestran cambios.
+4. **Siguiente familia de modelos:** nitrificación en dos pasos con inhibición por amonio libre / ácido nitroso (tipo ASM3-2N). Ahí sí hay Haldane y es donde se espera biestabilidad real (nitritación parcial).
+5. **Revisión externa (Gemini)** con `problems/activated-sludge-multistationarity/REVIEW.md`, y luego el paper.
