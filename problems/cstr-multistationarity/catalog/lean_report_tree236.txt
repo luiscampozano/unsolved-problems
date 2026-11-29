@@ -1,0 +1,62 @@
+Informe cstr-tree-236: certificados de árbol (scripts/tree_missing.py, timeout 1800 s por caso) para los casos de signo nulos de catalog/certs_r3_n3_part{2,3,6}.json, y pruebas Lean de las redes completadas.
+Compilación: Field.lean + archivo generado + #print axioms; GOOD = sin errores y axiomas [propext, Classical.choice, Quot.sound] (Lean v4.33.1, Mathlib según lakefile).
+Nota: el tramo 6 se ejecutó en paralelo por subconjuntos de ids (mismo script y parámetros) y los resultados se fusionaron en certs_r3_n3_part6_tree.json.
+
+== Tramo 2: 4 casos rellenados, 8 FAIL
+  tree  415 (-1, 1, -1)
+  tree  1313 (-1, 1, -1)
+  tree  1783 (-1, -1, 1)
+  tree  1783 (-1, 1, -1)
+  FAIL  825 (-1, -1, -1)
+  FAIL  1266 (-1, -1, -1)
+  FAIL  1272 (-1, -1, -1)
+  FAIL  1281 (-1, -1, -1)
+  FAIL  1289 (-1, -1, -1)
+  FAIL  1313 (-1, -1, -1)
+  FAIL  1541 (-1, -1, -1)
+  FAIL  1549 (-1, -1, -1)
+  Archivos Lean GOOD:
+    lean/CSTR/Tree3p2_1.lean  red 415  (CSTR.Tree3p2_1.atmostone_415)
+    lean/CSTR/Tree3p2_2.lean  red 1783  (CSTR.Tree3p2_2.atmostone_1783)
+
+== Tramo 3: 7 casos rellenados, 6 FAIL
+  tree  576 (-1, 1, -1)
+  tree  654 (-1, 1, -1)
+  tree  671 (-1, 1, 1)
+  tree  891 (-1, -1, -1)
+  tree  1314 (-1, -1, 1)
+  tree  1314 (-1, 1, -1)
+  tree  1827 (-1, 1, -1)
+  FAIL  1273 (-1, -1, -1)
+  FAIL  1314 (-1, -1, -1)
+  FAIL  1314 (-1, 1, 1)
+  FAIL  1542 (-1, -1, -1)
+  FAIL  1550 (-1, -1, -1)
+  FAIL  1710 (-1, -1, -1)
+  Archivos Lean GOOD:
+    lean/CSTR/Tree3p3_1.lean  red 576  (CSTR.Tree3p3_1.atmostone_576)
+    lean/CSTR/Tree3p3_2.lean  red 654  (CSTR.Tree3p3_2.atmostone_654)
+    lean/CSTR/Tree3p3_3.lean  red 671  (CSTR.Tree3p3_3.atmostone_671)
+    lean/CSTR/Tree3p3_4.lean  red 891  (CSTR.Tree3p3_4.atmostone_891)
+    lean/CSTR/Tree3p3_5.lean  red 1827  (CSTR.Tree3p3_5.atmostone_1827)
+
+== Tramo 6: 5 casos rellenados, 7 FAIL
+  tree  537 (-1, 1, -1)
+  tree  677 (-1, 1, -1)
+  tree  677 (-1, 1, 1)
+  tree  1270 (-1, -1, -1)
+  tree  1792 (-1, 1, -1)
+  FAIL  823 (-1, -1, -1)
+  FAIL  1148 (-1, -1, -1)
+  FAIL  1278 (-1, -1, -1)
+  FAIL  1287 (-1, -1, -1)
+  FAIL  1294 (-1, -1, -1)
+  FAIL  1331 (-1, -1, -1)
+  FAIL  1547 (-1, -1, -1)
+  Archivos Lean GOOD:
+    lean/CSTR/Tree3p6_1.lean  red 537  (CSTR.Tree3p6_1.atmostone_537)
+    lean/CSTR/Tree3p6_2.lean  red 677  (CSTR.Tree3p6_2.atmostone_677)
+    lean/CSTR/Tree3p6_3.lean  red 1270  (CSTR.Tree3p6_3.atmostone_1270)
+    lean/CSTR/Tree3p6_4.lean  red 1792  (CSTR.Tree3p6_4.atmostone_1792)
+
+Total: 16 casos rellenados, 21 FAIL; 11 archivos Lean GOOD; 0 fallos de compilación.
