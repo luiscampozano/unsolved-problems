@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """
 05_diagnose_and_plot.py
-1) Evalúa si el consumo puro en botella SDS (DCL2_BOTTLE = FCL2_FIN - FCL2_SDS > 0)
-   mejora la predicción fuera de muestra frente a DCL2_TOT.
-2) Verifica qué variables operacionales/fuente del ICR explican el sesgo persistente
-   entre plantas (53.1% de la varianza residual).
-3) Genera 3 figuras reproducibles de alta resolución para el repositorio.
+1) Evalúa DCL2_BOTTLE = FCL2_FIN - FCL2_SDS > 0 bajo LOUO.
+2) Resume sesgo persistente por planta.
+3) Genera 3 figuras reproducibles leyendo todas las métricas directamente de los JSON.
 """
 import json
 from pathlib import Path
@@ -15,9 +13,10 @@ import pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-PRED_CSV = Path("thm_work/results/04_predictions_louo.csv")
-OUT_JSON = Path("thm_work/results/05_diagnostics.json")
-FIG_DIR = Path("thm_work/results/figures")
+PRED_CSV = Path("results/04_predictions_louo.csv")
+KINETIC_JSON = Path("results/04_kinetic_model.json")
+OUT_JSON = Path("results/05_diagnostics.json")
+FIG_DIR = Path("results/figures")
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -32,6 +31,8 @@ def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
 
 def main() -> None:
     sub = pd.read_csv(PRED_CSV, low_memory=False)
+    kres = json.loads(KINETIC_JSON.read_text())
+
     b = sub[sub["FCL2_FIN"].notna() & sub["FCL2_SDS"].notna()].copy()
     b["DCL2_BOTTLE"] = b["FCL2_FIN"] - b["FCL2_SDS"]
     b = b[b["DCL2_BOTTLE"] > 0.02].reset_index(drop=True)
@@ -79,11 +80,17 @@ def main() -> None:
     }
     OUT_JSON.write_text(json.dumps(diag, indent=2))
 
+    lc = kres["louo_comparison"]
+    sg = kres["sw_to_gw_comparison"]
+    icc = kres["between_utility_heterogeneity_anova"]["icc_anova"]
+    icc_lo = kres["between_utility_heterogeneity_anova"]["icc_ci95_low"]
+    icc_hi = kres["between_utility_heterogeneity_anova"]["icc_ci95_high"]
+
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharex=True, sharey=True)
-    for ax, col, title, r2_val, rmse_val in [
-        (axes[0], "PRED_AMY", "Amy log-lineal (LOUO)", 0.499, 18.87),
-        (axes[1], "PRED_HGBR", "Gradient Boosting 17 vars (LOUO)", 0.529, 18.30),
+    for ax, col, title, m_dict in [
+        (axes[0], "PRED_AMY", "Amy log-lineal (LOUO)", lc["amy_loglinear"]),
+        (axes[1], "PRED_HGBR", "Gradient Boosting 17 vars (LOUO)", lc["hgbr_all_features"]),
     ]:
         sw_m, gw_m = sub["MSRC_CAT"] == "SW", sub["MSRC_CAT"] == "GW"
         ax.scatter(sub.loc[sw_m, "TTHM_SDS"], sub.loc[sw_m, col], alpha=0.45, s=20, c="#1f77b4", label="Superficial (SW)")
@@ -93,35 +100,36 @@ def main() -> None:
         ax.axhline(80, color="gray", ls=":", lw=1.0)
         ax.set_xlim(0, 160); ax.set_ylim(0, 160)
         ax.set_xlabel("TTHM SDS observado (µg/L)")
-        ax.set_title(f"{title}\nR² = {r2_val:.3f} | RMSE = {rmse_val:.2f} µg/L")
+        ax.set_title(f"{title}\nR² = {m_dict['r2']:.3f} | RMSE = {m_dict['rmse_ug_l']:.2f} µg/L")
         ax.legend(frameon=False, fontsize=8.5)
     axes[0].set_ylabel("TTHM SDS predicho (µg/L)")
-    fig.suptitle("Validación fuera de planta (Leave-One-Utility-Out, n=568, 103 empresas)", fontsize=12, fontweight="bold")
+    fig.suptitle(f"Validación fuera de planta (LOUO, n={kres['n_total']}, {kres['n_utilities']} empresas)", fontsize=12, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig1_louo_observed_vs_predicted.png", dpi=200)
+    fig.savefig(FIG_DIR / "fig1_louo_observed_vs_predicted.png", dpi=130)
     plt.close(fig)
 
-    models = ["Amy\nlog-lineal", "Cinético\n(ΔCl₂ + SUVA)", "Dos fases\n(no lineal)", "HGBR\n(17 vars)"]
-    louo_rmse, swgw_rmse = [18.87, 21.00, 20.52, 18.30], [34.74, 25.07, 37.30, 28.03]
+    models = ["Amy\nlog-lineal", "Cinético\n(con FCL2_SDS)", "Cinético\n(sin FCL2_SDS)", "HGBR\n(17 vars)"]
+    louo_rmse = [lc["amy_loglinear"]["rmse_ug_l"], lc["kinetic_dcl2_log"]["rmse_ug_l"], lc["kinetic_apriori_no_fcl2sds"]["rmse_ug_l"], lc["hgbr_all_features"]["rmse_ug_l"]]
+    swgw_rmse = [sg["amy_loglinear"]["rmse_ug_l"], sg["kinetic_dcl2_log_with_fcl2sds"]["rmse_ug_l"], sg["kinetic_apriori_no_fcl2sds"]["rmse_ug_l"], sg["hgbr_all_features"]["rmse_ug_l"]]
     x, w = np.arange(len(models)), 0.36
-    fig, ax = plt.subplots(figsize=(8.2, 4.6))
-    b1 = ax.bar(x - w / 2, louo_rmse, w, label="LOUO global (n=568)", color="#2b5c8f")
-    b2 = ax.bar(x + w / 2, swgw_rmse, w, label="Transferencia SW → GW (n=38)", color="#d95f02")
+    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    b1 = ax.bar(x - w / 2, louo_rmse, w, label=f"LOUO global (n={kres['n_total']})", color="#2b5c8f")
+    b2 = ax.bar(x + w / 2, swgw_rmse, w, label=f"Transferencia SW → GW (n={sg['amy_loglinear']['n']})", color="#d95f02")
     ax.bar_label(b1, fmt="%.1f", padding=3, fontsize=8.5); ax.bar_label(b2, fmt="%.1f", padding=3, fontsize=8.5)
-    ax.set_xticks(x); ax.set_xticklabels(models); ax.set_ylabel("RMSE (µg/L)"); ax.set_ylim(0, 44)
+    ax.set_xticks(x); ax.set_xticklabels(models); ax.set_ylabel("RMSE (µg/L)"); ax.set_ylim(0, 42)
     ax.set_title("Error fuera de muestra: LOUO global vs. transferencia Superficial → Subterránea")
     ax.legend(frameon=False); fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig2_louo_vs_sw_to_gw_rmse.png", dpi=200); plt.close(fig)
+    fig.savefig(FIG_DIR / "fig2_louo_vs_sw_to_gw_rmse.png", dpi=130); plt.close(fig)
 
     util_sorted = util_bias.sort_values("mean_resid").reset_index(drop=True)
     colors = ["#d62728" if m == "GW" else "#1f77b4" for m in util_sorted["msrc"]]
     fig, ax = plt.subplots(figsize=(9.5, 4.4))
     ax.bar(range(len(util_sorted)), util_sorted["mean_resid"], color=colors, width=0.8)
     ax.axhline(0, color="black", lw=1.0)
-    ax.set_xlabel("Empresas de agua potable (82 empresas con ≥ 3 muestras, ordenadas por sesgo)")
+    ax.set_xlabel(f"Empresas de agua potable ({len(util_sorted)} empresas con ≥ 3 muestras, ordenadas por sesgo)")
     ax.set_ylabel("Sesgo medio residual (Obs − Pred, µg/L)")
-    ax.set_title("53.1% de la varianza residual del mejor modelo (HGBR) es un sesgo fijo por planta (ICC = 0.531)")
-    fig.tight_layout(); fig.savefig(FIG_DIR / "fig3_utility_persistent_bias_icc.png", dpi=200); plt.close(fig)
+    ax.set_title(f"Heterogeneidad entre plantas (ANOVA ICC = {icc:.2f}, IC 95%: {icc_lo:.2f}–{icc_hi:.2f})")
+    fig.tight_layout(); fig.savefig(FIG_DIR / "fig3_utility_persistent_bias_icc.png", dpi=130); plt.close(fig)
 
 
 if __name__ == "__main__":
