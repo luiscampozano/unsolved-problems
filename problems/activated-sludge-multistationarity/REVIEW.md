@@ -38,7 +38,7 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
    endógena), no muerte–regeneración. El OD fijo absorbe los factores de oxígeno y omite el crecimiento anóxico.
    ¿Cambian las conclusiones con el ASM1 exacto?
 2. **Sedimentador ideal.** Sin sólidos en el efluente; con sedimentador real, `d` depende del estado.
-3. **Paso del lema a la planta.** Las estabilidades de la fase 1 (silla, lavado estable) son numéricas, no Lean.
+3. **Estabilidades.** Las de los testigos (L1.3 b, ASM3 b, Haldane) ya son exactas: jacobiano racional, polinomio característico y menores de Hurwitz en aritmética racional (`scripts/estabilidad_exacta.py`); las de L2.3, con intervalos. Falta: el lavado de L1.3/ASM3 (la hidrólisis tipo Contois no es diferenciable en X = 0) y pasar los criterios de Hurwitz a Lean.
 4. **Falsas biestabilidades.** Dos detecciones numéricas resultaron transitorios lentos cerca del umbral de
    nitrificación (`fase3_diag.py`, `fase3_do_diag.py`). ¿Quedó alguna sin diagnosticar?
 5. **Novedad.** Que la hidrólisis cause biestabilidad ya se conoce en digestión anaerobia de tres pasos; revisar

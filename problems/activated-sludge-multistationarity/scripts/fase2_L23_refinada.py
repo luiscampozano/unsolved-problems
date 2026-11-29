@@ -21,11 +21,15 @@ def invasion(p, op):
     def N_of(O):
         g = p['muAm'] * O / (p['KOA'] + O); return p['KNH'] * mA / (g - mA) if g > mA else np.inf
     def phi(O):
-        N = N_of(O); return kap * (p['Osat'] - O) - c3 * mA * 0 - c3 * (op['Nin'] - N) / q
-    Omin = p['KOA'] * mA / (p['muAm'] - mA) if p['muAm'] > mA else None
-    if Omin is None or Omin >= p['Osat']: return None
-    lo, hi = Omin * (1 + 1e-9), p['Osat'] * (1 - 1e-12)
-    if phi(lo) > 0 or op['Nin'] - N_of(hi) <= 0: return None
+        N = N_of(O); return kap * (p['Osat'] - O) - c3 * (op['Nin'] - N) / q
+    if p['muAm'] <= mA: return None
+    # O mínimo con el que los nitrificantes solos dejan N = N_in (más O → menos N)
+    gNin = mA * (p['KNH'] + op['Nin']) / op['Nin']          # μ_A,máx·O/(K_OA+O) necesario para N = N_in
+    if gNin >= p['muAm']: return None
+    O_lo = p['KOA'] * gNin / (p['muAm'] - gNin)
+    if O_lo >= p['Osat']: return None
+    lo, hi = O_lo * (1 + 1e-12), p['Osat'] * (1 - 1e-12)
+    if phi(lo) <= 0 or phi(hi) >= 0: return None
     O = brentq(phi, lo, hi)
     N = N_of(O); A = (op['Nin'] - N) / q
     if A <= 0: return None
@@ -42,10 +46,11 @@ def score(x):
     pen = 0.0 if (inv is None or inv > 0) else 10.0 + (-inv)
     g = G[f]; o = np.log(Os[f])
     slope = np.diff(g) / np.diff(o) / (np.max(np.abs(g)) + 1e-9)
-    return float(np.min(slope)) + pen
-res = differential_evolution(score, bounds, seed=int(sys.argv[1]), popsize=25, maxiter=250, tol=1e-12, polish=False)
-p, op = unpack(res.x)
-Os, G, _ = G_curve(p, 1 / op['SRT'], op['kla'] * op['HRT'], op['Sin'], op['Nin'], nO=5000)
-print(f"[refinada {sys.argv[1]}] objetivo = {res.fun:.5f} (negativo y < 10: G no monótona con heterótrofos invasores); "
-      f"raíces = {n_roots(Os, G)}; invasión = {invasion(p, op)}")
-print(json.dumps({k: round(float(v), 5) for k, v in p.items()}), json.dumps({k: round(v, 4) for k, v in op.items()}))
+    return float(max(np.min(slope), -1.0)) + pen      # recorte: un caso penalizado (≥ 9) siempre pierde
+if __name__ == '__main__':
+    res = differential_evolution(score, bounds, seed=int(sys.argv[1]), popsize=25, maxiter=250, tol=1e-12, polish=False)
+    p, op = unpack(res.x)
+    Os, G, _ = G_curve(p, 1 / op['SRT'], op['kla'] * op['HRT'], op['Sin'], op['Nin'], nO=5000)
+    print(f"[refinada {sys.argv[1]}] objetivo = {res.fun:.5f} (< 0: G no monótona CON heterótrofos invasores; ≥ 9: solo con el estado sin heterótrofos estable); "
+          f"raíces = {n_roots(Os, G)}; invasión = {invasion(p, op)}")
+    print(json.dumps({k: round(float(v), 5) for k, v in p.items()}), json.dumps({k: round(v, 4) for k, v in op.items()}))

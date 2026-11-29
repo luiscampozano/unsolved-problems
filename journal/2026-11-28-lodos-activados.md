@@ -169,3 +169,33 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
     sistema completo de 6). → **biestabilidad demostrada** (prueba asistida por computador, no Lean).
 - Ojo: los parámetros son de la esquina de la caja equivocada (b_H endógeno 1,89, que no es realista). El
   resultado matemático es correcto; su relevancia de planta es baja (ver arriba).
+
+### L2.3 — diagrama de bifurcación en kLa (caso biestable, `fase2_L23_bifurcacion.py`)
+| kLa (d⁻¹) | coexistencias (O) | estado sin heterótrofos |
+|---|---|---|
+| < 18,6 | ninguna | estable |
+| 18,6 | 0,081 (silla) y 0,232 (estable) | estable → **biestable** |
+| 19,8 | 0,069 y 0,326 | estable → **biestable** |
+| 21,1 | 0,062 y 0,442 | estable → **biestable** |
+| 22,4 | 0,600 | invadible |
+| ≥ 23,9 | ninguna (la reducción deja de ser factible; se pierden los nitrificantes) | invadible |
+
+**Ventana de histéresis de aireación** (~18,3 a ~22 d⁻¹): subiendo el aire desde un estado sin heterótrofos, la
+remoción de DQO no vuelve hasta kLa ≈ 22; bajándolo desde la coexistencia, se mantiene hasta ≈ 18. Un pliegue
+(≈ 18,3) y una transcrítica (≈ 22). Recordar: parámetros no realistas (b_H endógeno 1,89).
+
+### Error corregido en la conjetura refinada
+La primera corrida de `fase2_L23_refinada.py` (penalizar casos con el estado sin heterótrofos estable) tenía un
+error: buscaba el estado "solo nitrificantes" empezando en un O donde el amonio requerido es infinito, y siempre
+respondía "no existe". La penalización nunca se aplicaba. Corregido (ahora da −0,0405 en el caso conocido, igual
+al autovalor de la EDO) y relanzado.
+
+### Estabilidad exacta de los testigos (`estabilidad_exacta.py`)
+Los equilibrios testigo son racionales → jacobiano, polinomio característico y menores de Hurwitz exactos:
+L1.3 b: X ≈ 1298 estable (autovalores ≈ −453,6; −41,1; −0,33), X ≈ 5,67 silla (+0,398). ASM3 b: X_H ≈ 907
+estable, X_H ≈ 0,48 silla (+0,174). Haldane: S = 10 estable, S = 200 silla, lavado estable.
+
+### Otro error de diseño (búsqueda refinada)
+La penalización (+10) no dominaba porque la pendiente mínima de G puede ser −34: el optimizador "pagaba" la
+penalización y devolvía casos con el estado sin heterótrofos ESTABLE. Esos resultados no dicen nada sobre la
+conjetura. Ahora la pendiente se recorta a [−1, ∞) (todo caso penalizado puntúa ≥ 9). Relanzado.
