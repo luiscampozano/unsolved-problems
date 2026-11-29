@@ -17,3 +17,8 @@ cases filled: 0, FAIL: 0
 GOOD lean/CSTR/KKDel_1.lean id=732 (33s)
 GOOD lean/CSTR/KKDel_2.lean id=737 (28s)
 GOOD lean/CSTR/KKDel_3.lean id=752 (26s)
+
+== Notes
+undecided: id 21 (only null case) was still running in kk_missing.py after ~2 h (no certificate found by then); process stopped at the time limit, so it remains null.
+undecided: atoms_undecided_certs_kk.json has no new certificates (all 6 finished cases FAIL, 21 unfinished); it equals the input certificates.
+Networks proved: 3 of 7 (deletions), 0 of 7 (undecided).
