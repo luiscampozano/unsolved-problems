@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 04_kinetic_model.py
-Paso (c): Formulación y validación fuera de muestra (LOUO y SW -> GW) de
-modelos con base cinética (cloro consumido, fracciones reactivas SUVA254,
-Arrhenius, hidrólisis alcalina y bromuro) frente a Amy log-lineal y ML
-regularizado. Incluye descomposición de varianza irreducible entre plantas
+Paso (c): Validación fuera de muestra (LOUO y SW -> GW) de modelos con base
+cinética (con y sin FCL2_SDS) frente a Amy log-lineal y HGBR.
+Incluye bootstrap por empresa (IC 95 %) para SW -> GW, estimador ANOVA de
+efectos aleatorios + bootstrap por empresa para heterogeneidad entre plantas,
 y prueba de anclaje con 1 muestra local.
 """
 import json
@@ -16,9 +16,9 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-IN_DATA = Path("thm_work/data/icr_sds_clean.csv")
-OUT_JSON = Path("thm_work/results/04_kinetic_model.json")
-OUT_PRED_CSV = Path("thm_work/results/04_predictions_louo.csv")
+IN_DATA = Path("data/icr_sds_clean.csv")
+OUT_JSON = Path("results/04_kinetic_model.json")
+OUT_PRED_CSV = Path("results/04_predictions_louo.csv")
 
 
 def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
@@ -59,9 +59,10 @@ def fit_pred_amy(tr: pd.DataFrame, te: pd.DataFrame) -> np.ndarray:
     return np.exp(reg.predict(X_fn(te))) * smear
 
 
-def fit_pred_kinetic_log(tr: pd.DataFrame, te: pd.DataFrame) -> np.ndarray:
+def fit_pred_kinetic_log(tr: pd.DataFrame, te: pd.DataFrame, use_fcl2_sds: bool = True) -> np.ndarray:
+    cl_col = "DCL2_TOT" if use_fcl2_sds else "CL2_DOSE_PLANT"
     def X_fn(d: pd.DataFrame) -> np.ndarray:
-        return np.column_stack([np.log(d["DCL2_TOT"]), np.log(d["TOC_FIN"]), np.log(d["SUVA_FIN"]), np.log(d["DSCNT_TM"]), d["INV_TEMP_K"].to_numpy(), d["PH_SDS"].to_numpy() - 7.0, np.log(d["BR_EFF"] + 0.01), np.log(d["BR_TOC_RATIO"] + 0.005)])
+        return np.column_stack([np.log(d[cl_col]), np.log(d["TOC_FIN"]), np.log(d["SUVA_FIN"]), np.log(d["DSCNT_TM"]), d["INV_TEMP_K"].to_numpy(), d["PH_SDS"].to_numpy() - 7.0, np.log(d["BR_EFF"] + 0.01), np.log(d["BR_TOC_RATIO"] + 0.005)])
     y_tr = np.log(tr["TTHM_SDS"].to_numpy())
     reg = Ridge(alpha=1.0).fit(X_fn(tr), y_tr)
     smear = float(np.mean(np.exp(y_tr - reg.predict(X_fn(tr)))))
@@ -96,18 +97,76 @@ def run_louo(sub: pd.DataFrame, fn) -> np.ndarray:
     return pred
 
 
+def anova_icc(df_g: pd.DataFrame, col: str = "RESID_HGBR", group_col: str = "ICRPWSID") -> float:
+    groups = [g[col].to_numpy() for _, g in df_g.groupby(group_col) if len(g) >= 2]
+    k = len(groups)
+    ns = np.array([len(g) for g in groups], dtype=float)
+    N = ns.sum()
+    grand_mean = np.concatenate(groups).mean()
+    ss_between = sum(len(g) * (g.mean() - grand_mean) ** 2 for g in groups)
+    ss_within = sum(((g - g.mean()) ** 2).sum() for g in groups)
+    ms_between = ss_between / (k - 1)
+    ms_within = ss_within / (N - k)
+    n0 = (N - (ns ** 2).sum() / N) / (k - 1)
+    var_between = max(0.0, (ms_between - ms_within) / n0)
+    return float(var_between / (var_between + ms_within)) if (var_between + ms_within) > 0 else 0.0
+
+
 def main() -> None:
     sub = prepare_data()
     y_true = sub["TTHM_SDS"].to_numpy()
-    p_amy, p_kin, p_2ph, p_hgbr = run_louo(sub, fit_pred_amy), run_louo(sub, fit_pred_kinetic_log), run_louo(sub, fit_pred_twophase), run_louo(sub, fit_pred_hgbr)
+    p_amy = run_louo(sub, fit_pred_amy)
+    p_kin = run_louo(sub, lambda tr, te: fit_pred_kinetic_log(tr, te, use_fcl2_sds=True))
+    p_kin_apriori = run_louo(sub, lambda tr, te: fit_pred_kinetic_log(tr, te, use_fcl2_sds=False))
+    p_2ph = run_louo(sub, fit_pred_twophase)
+    p_hgbr = run_louo(sub, fit_pred_hgbr)
+
     sw, gw = sub[sub["MSRC_CAT"] == "SW"].copy(), sub[sub["MSRC_CAT"] == "GW"].copy()
+    gw_amy, gw_kin = fit_pred_amy(sw, gw), fit_pred_kinetic_log(sw, gw, use_fcl2_sds=True)
+    gw_kin_apriori, gw_2ph, gw_hgbr = fit_pred_kinetic_log(sw, gw, use_fcl2_sds=False), fit_pred_twophase(sw, gw), fit_pred_hgbr(sw, gw)
+
+    rng = np.random.default_rng(42)
+    gw_eval = gw[["ICRPWSID", "TTHM_SDS"]].copy()
+    gw_eval["AMY"], gw_eval["KIN"] = gw_amy, gw_kin
+    gw_groups = [g for _, g in gw_eval.groupby("ICRPWSID")]
+    pct_diffs, kin_wins = [], 0
+    for _ in range(2000):
+        idx = rng.integers(0, len(gw_groups), size=len(gw_groups))
+        boot = pd.concat([gw_groups[i] for i in idx], ignore_index=True)
+        r_amy = np.sqrt(mean_squared_error(boot["TTHM_SDS"], boot["AMY"]))
+        r_kin = np.sqrt(mean_squared_error(boot["TTHM_SDS"], boot["KIN"]))
+        pct_diffs.append(((r_kin - r_amy) / r_amy) * 100.0)
+        if r_kin < r_amy:
+            kin_wins += 1
+
     sub["PRED_AMY"], sub["PRED_KIN"], sub["PRED_2PH"], sub["PRED_HGBR"] = p_amy, p_kin, p_2ph, p_hgbr
     sub["RESID_HGBR"] = sub["TTHM_SDS"] - sub["PRED_HGBR"]
+
+    multi = sub.groupby("ICRPWSID").filter(lambda g: len(g) >= 2).copy()
+    anch_obs, anch_un, anch_1 = [], [], []
+    for _, g in multi.groupby("ICRPWSID"):
+        g = g.sort_values("SAMP_PER")
+        ratio = np.clip(g["TTHM_SDS"].iloc[0] / max(g["PRED_KIN"].iloc[0], 1.0), 0.25, 4.0)
+        for i in range(1, len(g)):
+            anch_obs.append(g["TTHM_SDS"].iloc[i]); anch_un.append(g["PRED_KIN"].iloc[i]); anch_1.append(g["PRED_KIN"].iloc[i] * ratio)
+
     g3 = sub.groupby("ICRPWSID").filter(lambda g: len(g) >= 3).copy()
-    total_var = float(np.var(g3["RESID_HGBR"]))
-    within_var = float(np.var(g3["RESID_HGBR"] - g3.groupby("ICRPWSID")["RESID_HGBR"].transform("mean")))
-    between_var = total_var - within_var
-    OUT_JSON.write_text(json.dumps({"n_total": int(len(sub)), "n_utilities": int(sub["ICRPWSID"].nunique()), "louo_comparison": {"amy_loglinear": metrics(y_true, p_amy), "kinetic_dcl2_log": metrics(y_true, p_kin), "twophase_nonlinear": metrics(y_true, p_2ph), "hgbr_all_features": metrics(y_true, p_hgbr)}, "sw_to_gw_comparison": {"amy_loglinear": metrics(gw["TTHM_SDS"].to_numpy(), fit_pred_amy(sw, gw)), "kinetic_dcl2_log": metrics(gw["TTHM_SDS"].to_numpy(), fit_pred_kinetic_log(sw, gw)), "twophase_nonlinear": metrics(gw["TTHM_SDS"].to_numpy(), fit_pred_twophase(sw, gw)), "hgbr_all_features": metrics(gw["TTHM_SDS"].to_numpy(), fit_pred_hgbr(sw, gw))}, "irreducible_variance_decomposition_hgbr": {"total_resid_var": total_var, "between_utility_var": between_var, "within_utility_var": within_var, "between_utility_share_icc": float(between_var / total_var)}}, indent=2))
+    icc_anova = anova_icc(g3)
+    g3_groups = [g for _, g in g3.groupby("ICRPWSID")]
+    icc_boots = []
+    for _ in range(1000):
+        idx = rng.integers(0, len(g3_groups), size=len(g3_groups))
+        boot = pd.concat([g3_groups[i].assign(_grp_id=j) for j, i in enumerate(idx)], ignore_index=True)
+        icc_boots.append(anova_icc(boot, group_col="_grp_id"))
+
+    results = {
+        "n_total": int(len(sub)), "n_utilities": int(sub["ICRPWSID"].nunique()),
+        "louo_comparison": {"amy_loglinear": metrics(y_true, p_amy), "kinetic_dcl2_log": metrics(y_true, p_kin), "kinetic_apriori_no_fcl2sds": metrics(y_true, p_kin_apriori), "twophase_nonlinear": metrics(y_true, p_2ph), "hgbr_all_features": metrics(y_true, p_hgbr)},
+        "sw_to_gw_comparison": {"n_gw_utilities": int(gw["ICRPWSID"].nunique()), "amy_loglinear": metrics(gw["TTHM_SDS"].to_numpy(), gw_amy), "kinetic_dcl2_log_with_fcl2sds": metrics(gw["TTHM_SDS"].to_numpy(), gw_kin), "kinetic_apriori_no_fcl2sds": metrics(gw["TTHM_SDS"].to_numpy(), gw_kin_apriori), "twophase_nonlinear": metrics(gw["TTHM_SDS"].to_numpy(), gw_2ph), "hgbr_all_features": metrics(gw["TTHM_SDS"].to_numpy(), gw_hgbr), "kinetic_vs_amy_bootstrap_pct_diff": {"ci95_low": float(np.percentile(pct_diffs, 2.5)), "ci95_high": float(np.percentile(pct_diffs, 97.5)), "prob_kinetic_better": float(kin_wins / 2000.0)}},
+        "one_sample_local_anchoring": {"n_eval_samples": int(len(anch_obs)), "unanchored_kinetic": metrics(np.array(anch_obs), np.array(anch_un)), "anchored_1sample_kinetic": metrics(np.array(anch_obs), np.array(anch_1))},
+        "between_utility_heterogeneity_anova": {"n_samples_ge3": int(len(g3)), "n_utilities_ge3": int(g3["ICRPWSID"].nunique()), "icc_anova": icc_anova, "icc_ci95_low": float(np.percentile(icc_boots, 2.5)), "icc_ci95_high": float(np.percentile(icc_boots, 97.5))},
+    }
+    OUT_JSON.write_text(json.dumps(results, indent=2))
     sub.to_csv(OUT_PRED_CSV, index=False)
 
 
