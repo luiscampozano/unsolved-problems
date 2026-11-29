@@ -93,6 +93,15 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 - **Átomos:** busqué en las 1.138 redes multiestacionarias. Resultado: **394 átomos**, los 272 anteriores más **122 nuevos**; Gemini tenía razón. Quedan 57 subredes que ningún solucionador decidió; ninguna está dentro de un átomo, así que solo podrían agregar átomos, no quitar.
 - **Errores:** (1) dejé activados por defecto unos generadores "cuadrados" que, mal usados, podían volver inválido un certificado; los apagué, auditando que ningún certificado de 2 especies los usara, y reinicié la corrida de 3 especies. (2) Varios errores del generador de Lean (términos de igualdad perdidos, sangría, `rw` sobre ecuaciones que no contenían la variable); todos corregidos antes de la compilación final. (3) La primera búsqueda de átomos se trabó con reintentos de 120 s; la reinicié guardando los resultados en disco.
 
+### Madrugada (29 nov): cómputo en paralelo
+- **Trabajo repartido en 12 tareas programadas en la nube.** Cada una calcula certificados, los convierte a Lean, los compila y sube a una rama propia (nunca a main) solo lo que compiló sin errores con axiomas estándar:
+  - las 385 redes de 3 especies que faltaban (6 tramos);
+  - las 167 que ya tenían certificado pero no Lean (2 mitades);
+  - las 107 redes de dos reacciones (2 tareas, de 1–3 y de 4–6 especies);
+  - la minimalidad de los átomos (2 tareas).
+- **Minimalidad de los átomos, reducida.** Borrar una reacción o una especie de cada uno de los 394 átomos da solo **811 subredes distintas** (13 de 1 especie, 465 de 2, 333 de 3), todas únicas según los solucionadores. Para que la minimalidad quede demostrada en Lean, falta certificar esas 811. El flujo funciona igual para redes de 1 especie (probado con dos redes).
+- **Las 57 subredes indecisas.** De 42 procesadas, 32 tienen certificado de unicidad. Las 10 restantes contienen 2A ⇄ B+C más otro par reversible. El procedimiento de flujos con dos pares (Fourier–Motzkin + Yices) descartó la mayoría de sus casos; dos casos dieron "desconocido" y los estoy corriendo con Yices con 15 min de límite.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
