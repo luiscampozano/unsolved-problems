@@ -287,3 +287,27 @@ el agua residual cruda siempre siembra el reactor.
 4. **Sedimentador real** (Takács / teoría de flujo): fuera de ASM, con multiplicidad conocida en la literatura
    (Diehl, Bürger); revisar si cambia algo de lo nuestro.
 5. **Revisión externa (Gemini)** con `REVIEW.md`; después, el paper (español e inglés) para Zenodo.
+
+## Sesión 4 (29 nov, 09:39–11:39): cierre para la revisión de Gemini
+
+### Siembra + desnitrificación simultánea (`fase5_siembra_L23.py`)
+- La reducción Ψ/G se extiende a X_H,in > 0 sin cambiar Ψ (usa R = Y_H(S_in − S), que sale del balance de S).
+  Solo cambia el cálculo de S: μ_H,máx s(S) T(O, NO) = m_H − D·X_H,in/X_H(S), con
+  X_H(S) = (Y_H D (S_in − S) + D X_H,in)/m_H; el lado izquierdo crece y el derecho decrece en S, así que hay una
+  sola raíz en (0, S_in). Validada contra simulación (O = 0,7237 contra 0,7239).
+- Muestreo en la caja amplia (6.000 casos, X_H,in 0,5–60): 0 casos con ≥ 2 coexistencias (sin siembra, la misma
+  caja daba ~1 % de G no monótona y casos múltiples).
+- Evolución diferencial (objetivo: que G vuelva a cruzar cero): caja realista y caja amplia, semilla 1, ambas con
+  objetivo 0 → no logra una segunda coexistencia. (Las semillas 2 se detuvieron para terminar antes del tope.)
+- **Conclusión:** con siembra no hay evidencia de multiplicidad ni siquiera con desnitrificación simultánea.
+  Sigue sin demostración.
+
+### Paquete de revisión
+- `REVIEW.md` reescrito: qué se pide, cómo reproducir, afirmaciones A (Lean), B (testigos exactos e intervalos),
+  C (numéricas), puntos débiles y literatura.
+- `reproducir.sh` + `requirements.txt`: Lean desde cero + 18 teoremas con axiomas estándar + 11 comprobaciones de
+  scripts. Corrida completa a las 10:52: **TODO OK**.
+- `lean/README.md`: índice de teoremas con hipótesis.
+- Prompt para Gemini guardado en el Proyecto: `claude/prompt-gemini-revision-lodos.md` (su entrega va a
+  `REVISION-GEMINI.md` en esta carpeta).
+- Corrección: el número de teoremas principales es 18 (antes dije 19).

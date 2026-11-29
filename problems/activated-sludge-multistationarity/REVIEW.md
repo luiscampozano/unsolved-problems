@@ -75,7 +75,7 @@ matemático es correcto; su relevancia de planta es baja.
 | C3 | ASM3 completo, afluente típico: 30/30 un solo estado; afluente particulado estéril: biestable | `fase4_asm3_full.py` |
 | C4 | L2.1 sin amonificación instantánea (N exacto): sin multiplicidad (17.791 casos + búsqueda adversarial) | `fase2_L21_Nexacto.py`, `fase2_L21_adversarial.py` |
 | C5 | L2.3 con caja realista (b_H endógeno ≤ 0,6): la búsqueda adversarial no logra romper la monotonía de G | `fase2_L23_adversarial.py caja` |
-| C6 | L2.3 con siembra: ver resultado en el diario (sesión 4) | `fase5_siembra_L23.py` |
+| C6 | L2.3 con siembra (X_H,in 0,5–60 mg/L): sin multiplicidad en 6.000 casos de la caja amplia ni en la búsqueda adversarial (caja realista y amplia); sin siembra la misma caja amplia sí la tiene | `fase5_siembra_L23.py` |
 | C7 | La siembra no siempre basta sin S_S suficiente: un caso extremo es biestable hasta X_H,in ≈ 19 mg/L | `fase5_siembra_caso.py` |
 | C8 | Dos "histéresis" numéricas eran transitorios lentos cerca del umbral de nitrificación | `fase3_diag.py`, `fase3_do_diag.py` |
 

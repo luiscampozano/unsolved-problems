@@ -14,7 +14,8 @@ Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos
    nitrificantes, nitrógeno y oxígeno como variable (kLa fijo), y **sin histéresis de nitrificación**. *Lean.*
 3. **Sí hay multiplicidad con desnitrificación simultánea** en un tanque (L2.3): dos o tres coexistencias, con
    biestabilidad real, **demostrada con aritmética de intervalos**. Pero solo con parámetros implausibles, y en
-   las simulaciones desaparece con ~1 mg/L de heterótrofos en el afluente.
+   las simulaciones desaparece con ~1 mg/L de heterótrofos en el afluente (y con siembra no apareció en ninguna
+   búsqueda).
 4. **Planta BSM1 completa y ASM3 completo con afluente típico:** siempre un solo estado (cientos de combinaciones).
 5. **Lectura de planta:** si una planta "no recupera" la nitrificación, en ASM1 no es otro equilibrio: es rebrote
    lento o algo fuera del modelo (amonio libre, ácido nitroso, flóculo, tóxicos). Ver "Lectura de planta".
@@ -79,7 +80,7 @@ en la fase 3.
 
 ## Siembra: demostrado y abierto
 Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado en Lean:** si el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad: núcleo heterótrofo (L1.3 e), con nitrificantes y N a OD fijo (L2.1 s), y con kLa fijo (L2.4 s, sin histéresis de nitrificación: L2.4 sb). Todos los casos multiestables con siembra tenían S_in ≪ S*.
-También **ASM3 con siembra** (ASM3 s). **Abierto:** siembra + desnitrificación simultánea (L2.3) en una caja de parámetros realista; ASM3 con nitrificantes y kLa fijo; quitar la amonificación instantánea de las pruebas en Lean (hoy solo evidencia numérica).
+También **ASM3 con siembra** (ASM3 s). **Evidencia numérica (sin prueba):** siembra + desnitrificación simultánea (L2.3) no mostró multiplicidad ni en muestreo ni en búsqueda adversarial (`fase5_siembra_L23.py`). **Abierto:** demostrarlo; ASM3 con nitrificantes y kLa fijo; quitar la amonificación instantánea de las pruebas en Lean (hoy solo evidencia numérica).
 
 ## Reproducir
 ```
