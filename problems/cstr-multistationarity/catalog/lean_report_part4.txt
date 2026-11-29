@@ -1,28 +1,39 @@
 Part 4 report: catalog/cert_slices_r3_n3.json slices[3] (64 networks)
 Certificates: scripts/cert_driver.py ... 2 3 -> catalog/certs_r3_n3_part4.json
 
-Certified (all sign cases): 28
-557 577 595 607 630 673 681 688 695 707 713 721 731 737 744 973 1018 1025 1035 1043 1053 1081 1089 1095 1110 1130 1142 1177
+Certified (all sign cases): 41
+557 577 595 607 630 673 681 688 695 707 713 721 731 737 744 765 782 790 833 871 892 901 915 973 1018 1025 1035 1043 1053 1081 1089 1095 1110 1130 1142 1177 1230 1320 1373 1403 1470
 
-With missing cases: 3
+With missing cases: 10
   534 missing 1 of 13 cases
   656 missing 1 of 13 cases
+  754 missing 1 of 13 cases
+  799 missing 1 of 13 cases
+  821 missing 1 of 13 cases
   1159 missing 1 of 13 cases
+  1268 missing 1 of 13 cases
+  1275 missing 1 of 13 cases
+  1283 missing 1 of 13 cases
+  1291 missing 1 of 13 cases
 
-Not computed: 754 765 782 790 799 821 833 871 892 901 915 930 944 954 964 1230 1268 1275 1283 1291 1320 1373 1403 1470 1526 1544 1551 1661 1718 1775 1786 1808 1842
+Not computed: 930 944 954 964 1526 1544 1551 1661 1718 1775 1786 1808 1842
 
 Lean (v4.33.1 + Mathlib; checked standalone: Field.lean + file + #print axioms;
 GOOD = no error and every atmostone_<id> depends only on [propext, Classical.choice, Quot.sound]).
 Note: batches of 4 networks (not 8): an 8-network batch was OOM-killed (lean >5.4 GB, ~6 GB machine limit).
 
-GOOD files: 6 (24 networks)
+GOOD files: 10 (40 networks)
   lean/CSTR/Cert3p4_1.lean: 557 577 595 607
   lean/CSTR/Cert3p4_2.lean: 630 673 681 688
   lean/CSTR/Cert3p4_3.lean: 695 707 713 721
   lean/CSTR/Cert3p4_4.lean: 731 737 744 973
   lean/CSTR/Cert3p4_5.lean: 1018 1025 1035 1043
   lean/CSTR/Cert3p4_6.lean: 1053 1081 1089 1095
+  lean/CSTR/Cert3p4_7.lean: 1110 1130 1142 1177
+  lean/CSTR/Cert3p4_8.lean: 765 782 790 833
+  lean/CSTR/Cert3p4_9.lean: 871 892 901 915
+  lean/CSTR/Cert3p4_10.lean: 1230 1320 1373 1403
 
 Failed batches: 0
 
-Certified but not (yet) in a GOOD Lean file: 1110 1130 1142 1177
+Certified but not (yet) in a GOOD Lean file: 1470
