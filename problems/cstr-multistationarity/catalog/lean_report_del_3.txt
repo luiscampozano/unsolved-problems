@@ -1,0 +1,15 @@
+Lean report: deletion-class networks with n == 3 (catalog/atoms_deletions_class.json)
+n==3 networks: 333; processed by cert_driver: 60; all cases certified: 56; with missing cases: 4
+
+CERTIFIED (all cases): 478 479 480 481 482 485 486 487 488 489 491 492 493 494 495 496 497 498 499 500 501 502 503 504 505 506 507 508 510 511 512 513 514 515 516 517 518 519 520 521 522 523 524 525 526 527 528 529 530 531 532 533 534 535 536 537
+
+MISSING CASES (id:missing count): 483:1 484:1 490:1 509:1
+
+GOOD Lean files (2, 16 networks; each compiled standalone with Field.lean, #print axioms = [propext, Classical.choice, Quot.sound]):
+  lean/CSTR/Del3_1.lean: 478 479 480 481 482 485 486 487  (341 s)
+  lean/CSTR/Del3_2.lean: 488 489 491 492 493 494 495 496  (363 s)
+
+FAILED batches (file deleted):
+
+GENERATOR FAILURES: none
+PENDING batches: 3 4 5 6 7
