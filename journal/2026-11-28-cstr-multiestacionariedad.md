@@ -107,7 +107,7 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
   - 3 especies: 495 de las 562 redes únicas con prueba en Lean; a 66 les falta un caso, que se está llenando con árboles en dos tareas, y 1 red no llegó a calcularse.
   - Dos reacciones: 104 de 107 en Lean. Faltan 342 y 352 (5 especies, un caso cada una) y 368 (6 especies; Lean se quedó sin memoria).
   - Minimalidad de átomos: 478 de 478 subredes de 1–2 especies en Lean; las 333 de 3 especies siguen corriendo.
-  - Subredes indecisas: 47 de 57 en Lean, 3 más compilando. A 7 les falta un caso sin certificado exacto; las decidió como únicas Fourier–Motzkin + Yices, no un certificado.
+  - Subredes indecisas: 50 de 57 en Lean (3 de ellas con certificado en árbol). A 7 les falta un caso sin certificado exacto; las decidió como únicas Fourier–Motzkin + Yices, no un certificado.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
