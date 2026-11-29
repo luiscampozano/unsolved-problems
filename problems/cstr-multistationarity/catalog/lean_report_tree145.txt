@@ -2,10 +2,10 @@ Tree certificates for the null sign cases of catalog/certs_r3_n3_part{1,4,5}.jso
 Certificates: python3 -I scripts/tree_missing.py catalog/classification_r3_n3.json catalog/certs_r3_n3_partK.json catalog/certs_r3_n3_partK_tree.json 1800
 Lean: scripts/lean_certs.py ...partK_tree.json lean/CSTR/Tree3pK_J.lean CSTR.Tree3pK_J <ids>; check = lean/CSTR/Field.lean + generated file without imports + #print axioms per network, `lake env lean` from lean/ (Lean v4.33.1, pinned Mathlib).
 
-Part 1: 14 null cases in 12 networks; filled 3, FAIL 0, not reached 11
-  filled: 412 (-1, 1, -1); 668 (-1, 1, -1); 824 (-1, -1, -1)
+Part 1: 14 null cases in 12 networks; filled 4, FAIL 0, not reached 10
+  filled: 412 (-1, 1, -1); 668 (-1, 1, -1); 824 (-1, -1, -1); 1092 (-1, -1, -1)
   FAIL: 
-  not reached: 967 (-1, -1, -1); 1092 (-1, -1, -1); 1265 (-1, -1, -1); 1271 (-1, -1, -1); 1280 (-1, -1, -1); 1288 (-1, -1, -1); 1297 (-1, -1, -1); 1815 (-1, 1, -1); 1862 (-1, -1, 1); 1862 (-1, 1, -1); 1862 (-1, 1, 1)
+  not reached: 967 (-1, -1, -1); 1265 (-1, -1, -1); 1271 (-1, -1, -1); 1280 (-1, -1, -1); 1288 (-1, -1, -1); 1297 (-1, -1, -1); 1815 (-1, 1, -1); 1862 (-1, -1, 1); 1862 (-1, 1, -1); 1862 (-1, 1, 1)
 Part 4: 15 null cases in 13 networks; filled 4, FAIL 0, not reached 11
   filled: 534 (-1, 1, -1); 656 (-1, 1, -1); 754 (-1, -1, -1); 821 (-1, -1, -1)
   FAIL: 
@@ -15,9 +15,10 @@ Part 5: 11 null cases in 10 networks; filled 0, FAIL 0, not reached 11
   FAIL: 
   not reached: 561 (-1, 1, -1); 579 (-1, 1, -1); 631 (-1, 1, -1); 822 (-1, -1, -1); 1026 (-1, -1, -1); 1293 (-1, -1, -1); 1330 (-1, -1, -1); 1545 (-1, -1, -1); 1552 (-1, -1, -1); 1813 (-1, -1, 1); 1813 (-1, 1, -1)
 
-GOOD files: 3 (6 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
+GOOD files: 4 (8 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
   lean/CSTR/Tree3p1_1.lean: 412 668  (275 s)
   lean/CSTR/Tree3p4_1.lean: 534 656  (294 s)
   lean/CSTR/Tree3p4_2.lean: 754 821  (151 s)
+  lean/CSTR/Tree3p1_2.lean: 824 1092  (212 s)
 
 Failures (files deleted): 0
