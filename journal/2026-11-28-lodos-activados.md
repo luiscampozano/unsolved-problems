@@ -147,3 +147,12 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 - **Testigo ASM3 (Lean):** con parámetros ASM3 por defecto (Gujer et al. 1999, 20 °C), TRS 10 d, TRH 6 h,
   S_S,in = 0 y X_S,in ≈ 147: dos equilibrios, X_H ≈ 907 y ≈ 0,48 mg DQO/L (`asm3_two_equilibria`). El umbral de
   inóculo es aún menor que en ASM1. S* ≈ 0,28 mg/L, así que el caso biestable exige un afluente casi sin S_S.
+- **ASM3 c (Lean):** nunca más de dos equilibrios con biomasa (`asm3_at_most_two`): ASM3 queda clasificado
+  igual que ASM1 (1 si S < S_in; 0 o 2 si no).
+
+### Búsquedas adversariales (evolución diferencial)
+- **L2.3, caja corregida** (b_H endógeno ≤ 0,6): la mejor pendiente mínima de G es +0,009 > 0 (semilla 3):
+  no se logra romper la monotonía → unicidad con parámetros realistas (evidencia, no prueba).
+- **L2.1 con N exacto** (X_ND → S_ND → S_NH): reducción exacta a F(r) = 0 (lineal en X_BA), validada contra
+  simulación con 6 cifras; 17.791 casos sin multiplicidad y 3 búsquedas adversariales que no logran que F vuelva a
+  cruzar cero. `fase2_L21_Nexacto.py`, `fase2_L21_adversarial.py`.

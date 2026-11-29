@@ -28,6 +28,8 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
 | 5b | L2.4: kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N: coexistencia única si `Γ ≥ 0` | Lean (`L24_unique`) |
 | 5c | L2.4 b: mismo modelo, con `Γ ≥ 0` no hay histéresis nitrifica/no nitrifica | Lean (`L24_no_nitrification_hysteresis`) |
 | 6 | Con cinética ASM1 por defecto, dos coexistencias son imposibles también con `i_XB = 0,2` | Z3 *unsat* (sin certificado) |
+| 6b | L2.3: con desnitrificación simultánea hay biestabilidad (coexistencia / sin heterótrofos) para algunos parámetros; desaparece con X_BH en el afluente | Numérico (EDO completa, Newton, autovalores); revisar si los parámetros son físicamente posibles |
+| 6c | ASM3 (OD fijo): unicidad si `S < S_in`; dos equilibrios con S_S,in = 0 | Lean (`asm3_unique`, `asm3_two_equilibria`) |
 | 7 | ASM1 completo con afluente BSM1: sin biestabilidad en 300 combinaciones (kLa fijo y OD fijo) | Numérico (arranques aleatorios); no es prueba |
 
 ## Puntos débiles que conviene atacar
@@ -42,3 +44,4 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
 5. **Novedad.** Que la hidrólisis cause biestabilidad ya se conoce en digestión anaerobia de tres pasos; revisar
    si L1.3 b, L2.1 o L2.2 ya están publicados (grupo Nelson–Sidhu–Watt; Harmand, Rapaport, Sari).
 6. **Z3** no entrega certificado; la afirmación 6 depende del solucionador.
+7. **Cajas de parámetros.** Ojo con mezclar b_H de muerte–regeneración (ASM1) con b_H de respiración endógena (modelos reducidos y ASM3): el equivalente endógeno es ≈ b_H·(1 − Y_H(1 − f_P)). Ya cometimos ese error una vez (diario, sesión 3).

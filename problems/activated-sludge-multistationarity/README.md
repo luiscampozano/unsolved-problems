@@ -3,7 +3,7 @@
 **Pregunta:** ¿qué partes del modelo ASM1 de la IWA (tanque aireado + sedimentador + recirculación + purga)
 pueden tener más de un estado estacionario, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno?
 
-**Estado:** fases 1–3 en curso (sesión del 28–29 nov 2026). Sin revisión externa todavía (Gemini).
+**Estado:** fases 1–4 (sesiones del 28–29 nov 2026). Sin revisión externa todavía (Gemini).
 Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos-activados.md).
 
 ## Convenciones
@@ -27,7 +27,11 @@ en la fase 3.
 | **L2.4** | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N (amonificación instantánea): si `Γ ≥ 0`, coexistencia **única**. `Γ > 0` para toda TRS con rendimientos BSM1 y ASM1 | **Lean** (`L24_unique`); reducción validada contra simulación | `lean/Sludge/L24.lean`, `scripts/fase2_L24_*.py` |
 | **L2.4 b** | Mismo modelo: con `Γ ≥ 0` **no hay histéresis de nitrificación** (si existe la coexistencia, el estado sin nitrificantes es invadible) | **Lean** (`L24_no_nitrification_hysteresis`) | `lean/Sludge/L24B.lean` |
 | L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
-| L2.3 | kLa fijo con desnitrificación simultánea (un tanque): sin multiplicidad en 1.500 casos ASM1 y 2.500 con cinética amplia (×e^±1,2). **Conjetura abierta** | numérico; Z3 *unknown* tras 25 min | `scripts/fase2_L23_*.py` |
+| **L2.3** | kLa fijo con desnitrificación simultánea (un tanque): **la unicidad es falsa en general**. Hay casos con dos coexistencias y un estado sin heterótrofos estable (biestabilidad verificada en la EDO de 6 estados). Ocurre solo con heterótrofos casi al límite de viabilidad, η_g bajo y kLa muy bajo; en ASM1 completo, 1 mg/L de X_BH en el afluente la elimina | reducción exacta Ψ/G (SymPy) + búsqueda adversarial + verificación en la EDO | `scripts/fase2_L23_psi*.py`, `fase2_L23_caso.py`, `fase2_L23_verifica.py`, `fase3_L23_asm1.py` |
+| L2.1 N exacto | L2.1 sin amonificación instantánea (X_ND → S_ND → S_NH): reducción exacta a F(r) = 0, validada contra simulación; 17.791 casos sin multiplicidad; búsqueda adversarial en `fase2_L21_adversarial.py` | numérico | `scripts/fase2_L21_*.py` |
+| **ASM3 a** | ASM3, heterótrofos con almacenamiento, OD fijo: si algún equilibrio tiene `S < S_in`, el equilibrio con biomasa es **único** | **Lean** (`asm3_unique`) | `lean/Sludge/ASM3.lean` |
+| **ASM3 c** | ASM3: nunca más de dos equilibrios con biomasa (cualquier parámetro). Con (a) y (b): misma clasificación que ASM1 | **Lean** (`asm3_at_most_two`) | `lean/Sludge/ASM3AtMostTwo.lean` |
+| **ASM3 b** | Testigo: parámetros ASM3 por defecto, S_S,in = 0: dos equilibrios (X_H ≈ 907 y ≈ 0,48) | **Lean** (`asm3_two_equilibria`) | `lean/Sludge/ASM3Witness.lean`, `scripts/fase4_asm3.py` |
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
 | F3 | **Planta BSM1 completa** (2 anóxicos + 3 aerobios, recirculación interna y de lodos, sedimentador ideal): 120 combinaciones (TRS 2,7–25 d, Q_a/Q_0 = 0–5, aire ×0,15–1,5), 5 arranques aleatorios: **siempre un solo estado**. Reproduce el estado de referencia del BSM1 en el tanque 5 | numérico | `scripts/fase3_bsm1_*.py` |
 | F3 | Afluente particulado estéril: biestable en todo el rango; desaparece con 0,1 mg/L de X_BH en el afluente (TRS ≥ 10 d) | numérico | `scripts/fase3_particulado_semilla.py` |
@@ -45,7 +49,7 @@ en la fase 3.
    invasión es ~0,001–0,002 d⁻¹: el sistema tarda años en asentarse. Con kLa fijo, después de perder la
    nitrificación, subir el aire a su valor anterior la recupera, pero puede tardar meses si quedaron pocos
    nitrificantes. Conviene resembrar (lodo de otra planta) en vez de esperar.
-3. **El único caso biestable de ASM1 es un afluente particulado sin biomasa** (L1.3 b): los heterótrofos tienen que
+3. **Los casos biestables de ASM1 (y ASM3) son siempre del tipo "los heterótrofos se lavan y no vuelven"**: afluente particulado sin biomasa (L1.3 b, ASM3 b) o, con kLa muy bajo y desnitrificación simultánea, nitrificantes que dejan sin oxígeno a heterótrofos casi al límite (L2.3). En los dos, la biomasa heterótrofa que trae el afluente los elimina. Para el primero (L1.3 b): los heterótrofos tienen que
    hidrolizar el X_S para comer, y si son muy pocos no alcanzan. Arrancar exige inóculo. En agua residual real el
    afluente ya trae heterótrofos y el efecto desaparece.
 4. **Inóculo mínimo (caso particulado estéril):** `X_BH,mín ≈ (Q/V)·S*/(k_h − (b_H + 1/TRS)/Y_H)`. Con ASM1 por
