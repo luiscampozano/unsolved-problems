@@ -20,6 +20,7 @@ en la fase 3.
 | **L1.3 a** | Heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo: si `μ(S_in) > b + 1/TRS`, **un solo** equilibrio con biomasa | **Lean** | `lean/Sludge/L13Unique.lean` |
 | **L1.3 b** | Si `μ(S_in) < b + 1/TRS` (afluente casi sin S_S), hay **0 o 2** equilibrios con biomasa más el lavado estable: biestabilidad. Testigo exacto con parámetros ASM1 por defecto, TRS = 10 d | **Lean** (testigo) + Lean (a lo más 2, L1.3 d) + **estabilidad exacta** en racionales (Routh–Hurwitz: X ≈ 1298 estable, X ≈ 5,7 silla) | `lean/Sludge/L13Witness.lean`, `scripts/fase1_L13*.py` |
 | **L1.3 d** | Para cualquier parámetro: **nunca más de dos** equilibrios con biomasa. Con (a) y (b): clasificación completa (1 si el S_S del afluente alcanza; 0 o 2 si no) | **Lean** (`L13_at_most_two`) | `lean/Sludge/L13AtMostTwo.lean` |
+| **L1.3 e** | **Con siembra** (X_H,in > 0) y `μ(S_in) ≥ b + 1/TRS`: a lo más **un** equilibrio (y no hay lavado). Es el caso normal de planta | **Lean** (`L13_seed_unique`) | `lean/Sludge/L13Seed.lean` |
 | L1.3 c | Con la misma TRS, cambiar el TRH solo escala la biomasa: biyección entre equilibrios | **Lean** | `lean/Sludge/L13Scaling.lean` |
 | **L2.1** | OD fijo, ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea): si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es **única** | **Lean** | `lean/Sludge/L21.lean` |
 | **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
@@ -60,7 +61,7 @@ en la fase 3.
    estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
 
 ## Conjetura abierta (próxima etapa): siembra
-Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L.
+Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado (L1.3 e):** si además el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad. Todos los casos multiestables con siembra tenían S_in ≪ S*.
 
 ## Reproducir
 ```

@@ -248,3 +248,7 @@ el agua residual cruda siempre siembra el reactor.
 - **Defecto numérico de la reducción:** 11.001 casos con "cero equilibrios" son estados casi lavados
   (X ~ 0,001–0,006, X_S ≫ X) donde g = r/(K_X + r) está a 10⁻⁶–10⁻¹⁶ de 1 y la cancelación los oculta. Por eso
   las afirmaciones de multiplicidad de esta sección se verificaron por simulación directa, no con la reducción.
+- **L1.3 e (Lean): con siembra y S_S suficiente, unicidad** (`L13_seed_unique`). Si X_H,in > 0 y
+  μ(S_in) ≥ b + 1/TRS: en todo equilibrio μ(S) < m ≤ μ(S_in), así que S < S_in y c′ > 0; con S₁ < S₂ la ecuación
+  de X da X₁ < X₂ y `XH_mono` da X₂ < X₁. Contradicción. Es el caso normal de planta, y explica por qué todos los
+  casos multiestables con siembra tenían S_in ≪ S*.
