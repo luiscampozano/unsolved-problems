@@ -11,7 +11,14 @@ cases filled: 3, FAIL: 4
   800 (-1, -1, -1) FAIL 78s
 
 == undecided: catalog/atoms_undecided_certs_all.json -> catalog/atoms_undecided_certs_kk.json
-cases filled: 0, FAIL: 0
+cases filled: 0, FAIL: 6, unfinished: 1 (id 21)
+  24 (-1, -1, 1) FAIL 107s
+  25 (-1, -1, 1) FAIL 99s
+  26 (-1, -1, 1) FAIL 123s
+  28 (-1, -1, 1) FAIL 84s
+  34 (-1, -1, 1) FAIL 87s
+  44 (-1, 1, -1) FAIL 177s
+  21 (null case) unfinished at time limit
 
 == Lean (standalone check: Field.lean + file, lake env lean; GOOD = no error and axioms [propext, Classical.choice, Quot.sound])
 GOOD lean/CSTR/KKDel_1.lean id=732 (33s)
