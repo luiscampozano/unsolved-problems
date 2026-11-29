@@ -7,7 +7,9 @@ GOOD files:
   lean/CSTR/Cert3LA_1.lean  (1263s)  ids: 80 83 86 89 93 96 98 101
   lean/CSTR/Cert3LA_2.lean  (175s)  ids: 104 115 117 123 125 128 139 144
   lean/CSTR/Cert3LA_3.lean  (190s)  ids: 148 151 154 162 165 171 173 178
+  lean/CSTR/Cert3LA_4.lean  (199s)  ids: 180 183 192 198 200 204 212 218
   lean/CSTR/Cert3LA_5.lean  (211s)  ids: 220 223 226 229 234 237 239 242
+  lean/CSTR/Cert3LA_6.lean  (165s)  ids: 246 249 251 254 257 259 261 264
   lean/CSTR/Cert3LA_7.lean  (195s)  ids: 266 271 275 277 282 287 292 297
   lean/CSTR/Cert3LA_11.lean  (128s)  ids: 509 515 519 529
 
