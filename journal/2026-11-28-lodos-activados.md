@@ -357,3 +357,49 @@ Meta: demostrar o documentar como conjetura los tres abiertos: (1) ASM3 + nitrif
 - **Verificación final (11:39):** `./reproducir.sh` desde cero → Lean compila, 18 teoremas con axiomas estándar,
   sin `sorry`, 13 comprobaciones de scripts: **TODO OK**. Prompt de Gemini actualizado en el Proyecto (C1–C10 y
   los tres abiertos).
+
+## Sesión 6 (29 nov, 11:51–14:51): cerrar los tres pendientes para Gemini
+
+Pedido de Luis: entregar a Gemini algo terminado, sin pendientes abiertos.
+
+### (2) Amonificación exacta, OD fijo: **demostrado en Lean** (`L21_amon_unique`, `lean/Sludge/L21Amon.lean`)
+- El argumento de las pruebas anteriores ("F(r) siempre crece") no sirve: F no es monótona en 58 casos. Nuevo
+  argumento con dos balances:
+  1. **DQO:** si X_H sube, r = X_S/X_H sube, y el balance de DQO obliga a que X_A suba al menos a/((1−f_P) b_A)
+     por unidad de X_H (a = m_H/Y_H − (1−f_P) b_H > 0).
+  2. **N:** X_A solo puede subir tanto como suba la amonificación k_a S_ND X_H, y esta está acotada: el N
+     hidrolizado sube a lo más lo que sube el X_ND producido, y la fracción amonificada k_a X_H/(D + k_a X_H)
+     sube a lo más k_a·ΔX_H/D (con la desigualdad 4 k_a D X_H ≤ (D + k_a X_H)² para el término de b_H).
+  Las dos cosas son incompatibles si `a Q' > (1 − f_P) b_A [k_a (S_ND,in + X_ND,in) + e b_H/4 + k_a e b_A X̄_A]`.
+- La condición no depende del TRH. Con BSM1 el cociente va de 26,5 (TRS 3 d) a 1,10 (TRS 100 d); con ASM1, de 7,2
+  a 1,19. En una caja ×e^{±0,5} alrededor de BSM1 con TRS 3–30 d se cumple en el 95,4 % (`fase7_L21_amon_cond.py`).
+- Lean: el primer intento agotó el límite de heartbeats (un lema enorme); se resolvió sacando dos lemas
+  (`amon_partB`, `amon_final`) con pasos `mul_le_mul` explícitos. Un signo de `linear_combination` corregido.
+  Solo axiomas estándar, sin `sorry`. Teoremas principales: 19.
+- Queda solo con evidencia numérica: L2.4 (kLa fijo) con N exacto y el 5 % fuera de la condición.
+
+### (3) Siembra + desnitrificación simultánea: **la siembra sola no basta (intervalos)**
+- Como los equilibrios del caso "tri" de L2.3 son hiperbólicos, debían sobrevivir a una siembra chica. Se comprobó
+  con prueba asistida: con X_H,in = 0,05 y 0,01 mg/L hay tres coexistencias, dos estables (Krawczyk + Hurwitz,
+  `fase8_L23_siembra_krawczyk.py`). Por continuación, la biestabilidad desaparece en X_H,in ≈ 0,073 mg/L.
+- Primer intento fallido: el filtro de equilibrios descartaba el estado con X_A = 0; se separaron las coexistencias.
+- Enunciado final: con S_S suficiente y sin desnitrificación simultánea, la siembra garantiza unicidad (Lean);
+  con desnitrificación simultánea no, aunque el umbral en el caso conocido es de centésimas de mg/L y en la caja
+  amplia con X_H,in ≥ 0,5 mg/L no hubo multiplicidad (numérico).
+
+### (1) ASM3 + nitrificantes, kLa fijo: **contraejemplo demostrado con intervalos**
+- `fase6_asm3_kla_krawczyk.py`: ASM3 completo (12 procesos, anóxicos y N por defecto) en racionales exactos;
+  Krawczyk en 10 variables para los tres equilibrios; Hurwitz con eliminación gaussiana en intervalos.
+- Error/ajuste: a 60 dígitos la eliminación sobreestimaba (los coeficientes van de 1 a 10⁵²) y un menor quedaba
+  con 0 dentro. A 200 dígitos y cajas de radio 10⁻¹⁶⁰ todo se certifica: dos estables y uno inestable (p(0) < 0).
+- En los estados sin nitrificantes, X_A = S_NOX = 0 exactamente (caras invariantes); son equilibrios legítimos.
+
+### Estado final
+- Demostrado (Lean): 19 teoremas. Demostrado con intervalos: B4–B7. Numérico: C1–C10.
+- Lo único que queda solo con evidencia numérica, dicho explícitamente en README y REVIEW: que los contraejemplos B6
+  y B7 no ocurran con lodo y siembra realistas, y la amonificación exacta con kLa fijo o fuera de la condición.
+- **Verificación final (12:15):** `./reproducir.sh` desde cero → 19 teoremas con axiomas estándar, sin `sorry`;
+  16 comprobaciones de scripts (incluidas las tres pruebas nuevas con intervalos y la condición de A9): **TODO OK**.
+- Intenté extender A9 a kLa fijo (L2.4 con N exacto) y no lo logré: el paso "si sube el O, sube X_H" de L2.4 usaba
+  que X_A es afín en X_H, y con la cadena exacta solo tengo una desigualdad. Queda cubierto solo por ASM1 completo
+  (C1, C2), dicho así en REVIEW.

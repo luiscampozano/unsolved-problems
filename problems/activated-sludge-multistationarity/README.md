@@ -17,11 +17,16 @@ Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos
    las simulaciones desaparece con ~1 mg/L de heterótrofos en el afluente (y con siembra no apareció en ninguna
    búsqueda).
 4. **Planta BSM1 completa y ASM3 completo con afluente típico:** siempre un solo estado (cientos de combinaciones).
-5. **ASM3 con nitrificantes y kLa fijo:** la unicidad es **falsa en general** (ASM3 completo: un estado que
-   nitrifica y otro sin nitrificantes con OD ≈ 0,02 mg/L, ambos estables), pero solo con afluente casi todo
-   particulado y lodo absurdo (X_S ≈ 21 g/L). Con sólidos ≤ 8 g/L no apareció (muestreo + búsqueda adversarial),
-   y 10 mg/L de heterótrofos en el afluente la eliminan. *Numérico, sin prueba.*
-6. **Lectura de planta:** si una planta "no recupera" la nitrificación, en ASM1 no es otro equilibrio: es rebrote
+5. **ASM3 con nitrificantes y kLa fijo:** la unicidad es **falsa**: en ASM3 completo hay tres equilibrios, uno
+   que nitrifica y otro sin nitrificantes con OD ≈ 0,02 mg/L (ambos estables) más uno inestable, **demostrado con
+   aritmética de intervalos**. Pero exige afluente casi todo particulado y lodo absurdo (X_S ≈ 21 g/L). Con sólidos
+   ≤ 8 g/L no apareció en muestreo ni en búsqueda adversarial, y 10 mg/L de heterótrofos en el afluente lo eliminan.
+6. **La siembra sola no garantiza un solo estado con desnitrificación simultánea:** con X_H,in = 0,05 mg/L el caso
+   de tres coexistencias de L2.3 sigue biestable (*intervalos*); desaparece desde ≈ 0,07 mg/L. Con S_S suficiente
+   y sin desnitrificación simultánea, la siembra sí garantiza unicidad (*Lean*).
+7. **Amonificación exacta** (X_ND → S_ND → S_NH) con OD fijo: coexistencia única bajo una condición explícita que
+   se cumple con BSM1 y ASM1 para toda TRS de 3 a 100 d (*Lean*).
+8. **Lectura de planta:** si una planta "no recupera" la nitrificación, en ASM1 no es otro equilibrio: es rebrote
    lento o algo fuera del modelo (amonio libre, ácido nitroso, flóculo, tóxicos). Ver "Lectura de planta".
 
 ## Convenciones
@@ -50,7 +55,7 @@ en la fase 3.
 | **L2.4 b** | Mismo modelo: con `Γ ≥ 0` **no hay histéresis de nitrificación** (si existe la coexistencia, el estado sin nitrificantes es invadible) | **Lean** (`L24_no_nitrification_hysteresis`) | `lean/Sludge/L24B.lean` |
 | L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
 | **L2.3** | kLa fijo con desnitrificación simultánea (un tanque): **la unicidad es falsa en general**. (i) Dos coexistencias + estado sin heterótrofos estable; (ii) **tres coexistencias, dos estables** (biestabilidad entre dos estados con heterótrofos y nitrificantes), aun con el estado sin heterótrofos invadible. Ocurre solo con heterótrofos casi al límite de viabilidad, η_g bajo y kLa muy bajo; en ASM1 completo y en el modelo reducido, 1 mg/L de X_BH en el afluente la elimina | reducción exacta Ψ/G (SymPy) + búsqueda adversarial + **prueba con aritmética de intervalos** (Krawczyk: dos coexistencias; Routh–Hurwitz: una estable, una silla, y el estado sin heterótrofos estable) | `scripts/fase2_L23_psi*.py`, `fase2_L23_caso.py`, `fase2_L23_verifica.py`, `fase2_L23_krawczyk.py`, `fase3_L23_asm1.py` |
-| L2.1 N exacto | L2.1 sin amonificación instantánea (X_ND → S_ND → S_NH): reducción exacta a F(r) = 0, validada contra simulación; 17.791 casos sin multiplicidad; búsqueda adversarial en `fase2_L21_adversarial.py` | numérico | `scripts/fase2_L21_*.py` |
+| **L2.1 N exacto** | L2.1 **sin amonificación instantánea** (X_ND → S_ND → S_NH), OD fijo: si `a·Q' > (1 − f_P) b_A [k_a (S_ND,in + X_ND,in) + e b_H/4 + k_a e b_A X̄_A]`, la coexistencia es **única**. La condición no depende del TRH y vale con BSM1 y ASM1 para TRS 3–100 d (95 % de una caja ×e^{±0,5}). Fuera de ella: 17.791 casos y búsqueda adversarial sin multiplicidad | **Lean** (`L21_amon_unique`) + numérico | `lean/Sludge/L21Amon.lean`, `scripts/fase7_L21_amon_cond.py`, `scripts/fase2_L21_*.py` |
 | **ASM3 a** | ASM3, heterótrofos con almacenamiento, OD fijo: si algún equilibrio tiene `S < S_in`, el equilibrio con biomasa es **único** | **Lean** (`asm3_unique`) | `lean/Sludge/ASM3.lean` |
 | **ASM3 c** | ASM3: nunca más de dos equilibrios con biomasa (cualquier parámetro). Con (a) y (b): misma clasificación que ASM1 | **Lean** (`asm3_at_most_two`) | `lean/Sludge/ASM3AtMostTwo.lean` |
 | **ASM3 s** | **ASM3 con siembra** (X_H,in > 0), OD fijo: si los equilibrios tienen S < S_in, el equilibrio es **único** | **Lean** (`asm3_seed_unique`) | `lean/Sludge/ASM3Seed.lean` |
@@ -58,7 +63,8 @@ en la fase 3.
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
 | F4 | **ASM3 completo** (12 procesos, Gujer et al. 1999), un tanque con kLa fijo: afluente típico → 30/30 un solo estado; afluente particulado sin biomasa → biestable (solo heterótrofos / solo nitrificantes) | numérico | `scripts/fase4_asm3_full.py` |
 | F3 | **Planta BSM1 completa** (2 anóxicos + 3 aerobios, recirculación interna y de lodos, sedimentador ideal): 120 combinaciones (TRS 2,7–25 d, Q_a/Q_0 = 0–5, aire ×0,15–1,5), 5 arranques aleatorios: **siempre un solo estado**. Reproduce el estado de referencia del BSM1 en el tanque 5 | numérico | `scripts/fase3_bsm1_*.py` |
-| F6 | **ASM3 aerobio + nitrificantes + N, kLa fijo** (análogo de L2.4 para ASM3). Reducción exacta: para cada O el núcleo heterótrofo sale en forma cerrada y las coexistencias son las raíces de `kLa = D·q(O)`, `q = demanda de O/(O_sat − O)`. **La unicidad es falsa en general:** en ASM3 completo (Newton + autovalores) hay dos estados estables con el mismo kLa (O ≈ 3,3 nitrificando y O ≈ 0,02 sin nitrificantes) más una silla; se mantiene con los procesos anóxicos y el N de S_S/X_S de ASM3 por defecto. Pero exige afluente casi todo particulado (S_S,in 17, X_S,in 376 mg DQO/L) y X_S ≈ 21 g/L en el tanque; **en una caja plausible (sólidos ≤ 8 g/L) q siempre fue creciente** (1.366 casos sin biestabilidad, 3 búsquedas adversariales con pendiente mínima +0,025) y 10 mg/L de X_H en el afluente la eliminan | numérico | `scripts/fase6_asm3_kla*.py` |
+| **F6** | **ASM3 + nitrificantes + N, kLa fijo** (análogo de L2.4 para ASM3). Reducción exacta: para cada O el núcleo heterótrofo sale en forma cerrada y las coexistencias son las raíces de `kLa = D·q(O)`, `q = demanda de O/(O_sat − O)`. **La unicidad es falsa:** en ASM3 completo (12 procesos, con los anóxicos y el N de S_S/X_S por defecto) hay, con el mismo kLa, tres equilibrios: dos estables (O ≈ 3,3 nitrificando y O ≈ 0,02 sin nitrificantes) y uno inestable, **demostrado con intervalos** (Krawczyk en 10 variables + Hurwitz). Pero exige afluente casi todo particulado (S_S,in 17, X_S,in 376 mg DQO/L) y X_S ≈ 21 g/L en el tanque; **en una caja plausible (sólidos ≤ 8 g/L) q siempre fue creciente** (1.366 casos sin biestabilidad, 3 búsquedas adversariales con pendiente mínima +0,025) y 10 mg/L de X_H en el afluente la eliminan | **intervalos** (contraejemplo) + numérico (caja plausible) | `scripts/fase6_asm3_kla*.py` |
+| **L2.3 s** | **Siembra + desnitrificación simultánea:** la siembra no basta en general. Caso de tres coexistencias de L2.3 con X_H,in = 0,05 mg/L (y 0,01): siguen tres coexistencias, dos estables. Por continuación, la biestabilidad desaparece en X_H,in ≈ 0,073 mg/L. En la caja amplia con X_H,in ≥ 0,5 mg/L: sin multiplicidad (6.000 casos + búsqueda adversarial) | **intervalos** (Krawczyk + Hurwitz) + numérico | `scripts/fase8_L23_siembra_krawczyk.py`, `scripts/fase5_siembra_L23.py` |
 | F3 | Afluente particulado estéril: biestable en todo el rango; desaparece con 0,1 mg/L de X_BH en el afluente (TRS ≥ 10 d) | numérico | `scripts/fase3_particulado_semilla.py` |
 
 `γ = (1 − Y_H) − β i_XB Y_H`, con `β = (4,57 − Y_A)/(1 + i_XB Y_A)`. Con valores ASM1 por defecto `γ = 0,086 > 0`;
@@ -89,13 +95,9 @@ en la fase 3.
    Solo aparece con lodo irreal (X_S de ~20 g/L), pero el mecanismo (demanda heterótrofa que *baja* al subir el OD)
    es el que habría que vigilar en plantas con afluente muy particulado y aireación limitada.
 
-## Siembra: demostrado y abierto
+## Siembra: qué está demostrado
 Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado en Lean:** si el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad: núcleo heterótrofo (L1.3 e), con nitrificantes y N a OD fijo (L2.1 s), y con kLa fijo (L2.4 s, sin histéresis de nitrificación: L2.4 sb). Todos los casos multiestables con siembra tenían S_in ≪ S*.
-También **ASM3 con siembra** (ASM3 s). **Evidencia numérica (sin prueba):** siembra + desnitrificación simultánea (L2.3) no mostró multiplicidad ni en muestreo ni en búsqueda adversarial (`fase5_siembra_L23.py`). **Abierto (sin prueba formal, documentado como conjetura con evidencia numérica):** (i) unicidad con siembra +
-desnitrificación simultánea; (ii) quitar la amonificación instantánea de L2.1/L2.4 (la función reducida F(r) no es
-monótona en 58 casos, así que el argumento de las pruebas actuales no se traslada; no se halló multiplicidad);
-(iii) ASM3 con nitrificantes y kLa fijo: **la unicidad general es falsa** (F6), la conjetura que queda es la
-unicidad con lodo realista (sólidos ≤ 8 g/L) o con siembra suficiente.
+También **ASM3 con siembra** (ASM3 s). **Evidencia numérica (sin prueba):** siembra + desnitrificación simultánea (L2.3) no mostró multiplicidad ni en muestreo ni en búsqueda adversarial (`fase5_siembra_L23.py`). **Qué está demostrado y qué es solo evidencia numérica.** Demostrado: (i) con S_S suficiente, la siembra da unicidad en todos los modelos sin desnitrificación simultánea (Lean); (ii) con desnitrificación simultánea, la siembra **no** basta en general: con 0,05 mg/L sigue habiendo biestabilidad (intervalos, L2.3 s); (iii) ASM3 con nitrificantes y kLa fijo **no** tiene unicidad en general (intervalos, F6); (iv) la amonificación exacta no rompe la unicidad de L2.1 bajo una condición que vale con BSM1/ASM1 (Lean). **Solo evidencia numérica, sin prueba:** que con lodo y siembra realistas (X_H,in ≥ 0,5 mg/L, sólidos ≤ 8 g/L) esos dos contraejemplos no ocurran, y la unicidad con amonificación exacta con kLa fijo (L2.4) o fuera de la condición de L2.1. Probarlo exigiría pruebas asistidas por computadora sobre cajas de 15–20 parámetros.
 
 ## Reproducir
 ```

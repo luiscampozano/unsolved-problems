@@ -33,10 +33,11 @@ import Sludge
 #print axioms Sludge.asm3_at_most_two
 #print axioms Sludge.asm3_two_equilibria
 #print axioms Sludge.asm3_seed_unique
+#print axioms Sludge.L21_amon_unique
 LEAN
 AX="$(cd lean && lake env lean /tmp/_ax.lean 2>&1)"
 N_OK=$(echo "$AX" | grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]")
-if [ "$N_OK" -eq 18 ] && ! grep -rqn "sorry" lean/Sludge; then echo "  OK    18 teoremas, solo axiomas estándar, sin sorry"; else echo "  FALLA axiomas ($N_OK/18)"; echo "$AX" | head; FALLAS=$((FALLAS+1)); fi
+if [ "$N_OK" -eq 19 ] && ! grep -rqn "sorry" lean/Sludge; then echo "  OK    19 teoremas, solo axiomas estándar, sin sorry"; else echo "  FALLA axiomas ($N_OK/19)"; echo "$AX" | head; FALLAS=$((FALLAS+1)); fi
 
 echo "== Scripts"
 cd scripts
@@ -53,5 +54,8 @@ check "L2.3 tri: tres coexistencias (intervalos)"  "al menos 3 equilibrios" env 
 check "L2.3 con siembra: validación"            "validación: simulación"  python3 -W ignore fase5_siembra_L23.py validar
 check "ASM3 + nitrif., kLa fijo: contraejemplo (2 estables)" "2 estados estables" env ASM3_COMPLETO=1 python3 -W ignore fase6_asm3_kla_full.py 92.4
 check "  … y la siembra (10 mg/L) lo elimina"        "1 estados estables" env ASM3_COMPLETO=1 XHIN=10 python3 -W ignore fase6_asm3_kla_full.py 92.4
+check "Amonificación exacta: condición de L21_amon_unique (BSM1, ASM1)" "TRS 100: 1.10" python3 fase7_L21_amon_cond.py
+check "ASM3 + nitrif., kLa fijo: 3 equilibrios, 2 estables (intervalos)" "DEMOSTRADO" env DPS=200 python3 -W ignore fase6_asm3_kla_krawczyk.py
+check "L2.3 con siembra 0,05 mg/L: 3 coexistencias, 2 estables (intervalos)" "DEMOSTRADO" env DPS=60 python3 -W ignore fase8_L23_siembra_krawczyk.py 1/20
 echo
 if [ "$FALLAS" -eq 0 ]; then echo "TODO OK"; else echo "$FALLAS comprobación(es) fallaron"; exit 1; fi

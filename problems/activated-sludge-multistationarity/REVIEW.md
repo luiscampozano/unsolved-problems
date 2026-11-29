@@ -40,7 +40,7 @@ sus hipótesis exactas, está en `lean/README.md`.
 
 ## 4. Afirmaciones y nivel de verificación
 
-### A. Unicidad (Lean 4 + Mathlib, sin `sorry`, solo axiomas estándar)
+### A. Unicidad (Lean 4 + Mathlib, sin `sorry`, solo axiomas estándar; 19 teoremas)
 | # | Afirmación | Teorema |
 |---|---|---|
 | A1 | Heterótrofos + muerte–regeneración + hidrólisis (ASM1), OD fijo: si `μ(S_in) > b + 1/TRS`, un solo equilibrio con biomasa | `L13_unique` |
@@ -51,6 +51,7 @@ sus hipótesis exactas, está en `lean/README.md`.
 | A6 | kLa fijo (O como estado), decaimiento simple: si `γ ≥ 0`, una sola coexistencia y sin histéresis nitrifica / no nitrifica | `L22_unique_coexistence`, `L22_no_nitrification_hysteresis` |
 | A7 | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N: si `Γ ≥ 0`, una sola coexistencia y sin histéresis; también con siembra | `L24_unique`, `L24_no_nitrification_hysteresis`, `L24_seed_unique`, `L24_seed_no_nitrification_hysteresis` |
 | A8 | ASM3 (almacenamiento), OD fijo: unicidad si `S < S_in`; nunca más de dos; con siembra, unicidad | `asm3_unique`, `asm3_at_most_two`, `asm3_seed_unique` |
+| A9 | L2.1 con la cadena de N exacta (X_ND → S_ND → S_NH), OD fijo: coexistencia única bajo una condición explícita (vale con BSM1 y ASM1, TRS 3–100 d) | `L21_amon_unique` |
 
 `γ = (1 − Y_H) − β i_XB Y_H`, `β = (4,57 − Y_A)/(1 + i_XB Y_A)`; con ASM1 por defecto `γ = 0,086`. `Γ` está en el
 README de la carpeta; con BSM1 va de 1,31 (TRS 1 d) a 0,03 (TRS → ∞).
@@ -63,6 +64,8 @@ README de la carpeta; con BSM1 va de 1,31 (TRS 1 d) a 0,03 (TRS → ∞).
 | B3 | Haldane (control positivo): dos equilibrios y lavado estable | Lean `haldane_two_equilibria` + `estabilidad_exacta.py` |
 | B4 | Desnitrificación simultánea en un tanque, kLa fijo (L2.3): dos coexistencias + estado sin heterótrofos estable | Intervalos (Krawczyk + Routh–Hurwitz, 150 dígitos): `fase2_L23_krawczyk.py caja2` |
 | B5 | L2.3: tres coexistencias, dos estables (biestabilidad entre dos estados con heterótrofos y nitrificantes) | Intervalos: `fase2_L23_krawczyk.py tri` |
+| B6 | ASM3 completo (12 procesos) + nitrificantes, kLa fijo: tres equilibrios, dos estables (uno nitrifica con O ≈ 3,3; otro sin nitrificantes con O ≈ 0,02) y uno inestable. Contraejemplo a la unicidad, con afluente casi todo particulado y X_S ≈ 21 g/L | Intervalos (Krawczyk en 10 variables, Hurwitz con eliminación en intervalos a 200 dígitos): `DPS=200 fase6_asm3_kla_krawczyk.py` |
+| B7 | L2.3 con siembra X_H,in = 0,05 mg/L (y 0,01): siguen tres coexistencias, dos estables. La siembra no basta en general | Intervalos: `DPS=60 fase8_L23_siembra_krawczyk.py 1/20` |
 
 Los parámetros de B4 y B5 son **físicamente implausibles** (b_H endógeno 1,89 y 2,37; μ_A 3,57). El resultado
 matemático es correcto; su relevancia de planta es baja.
@@ -73,12 +76,12 @@ matemático es correcto; su relevancia de planta es baja.
 | C1 | ASM1 completo, un tanque, afluente BSM1: 300 combinaciones (kLa y OD fijos), un solo estado | `fase3_random_starts.py`, `fase3_do_fijo.py` |
 | C2 | Planta BSM1 completa (2 anóxicos + 3 aerobios): 120 combinaciones, un solo estado; reproduce el estado de referencia | `fase3_bsm1_*.py` |
 | C3 | ASM3 completo, afluente típico: 30/30 un solo estado; afluente particulado estéril: biestable | `fase4_asm3_full.py` |
-| C4 | L2.1 sin amonificación instantánea (N exacto): sin multiplicidad (17.791 casos + búsqueda adversarial) | `fase2_L21_Nexacto.py`, `fase2_L21_adversarial.py` |
+| C4 | L2.1 con N exacto fuera de la condición de A9 (≈ 5 % de una caja ×e^{±0,5}): sin multiplicidad (17.791 casos + búsqueda adversarial). L2.4 (kLa fijo) con N exacto: cubierto solo por ASM1 completo (C1, C2) | `fase2_L21_Nexacto.py`, `fase2_L21_adversarial.py` |
 | C5 | L2.3 con caja realista (b_H endógeno ≤ 0,6): la búsqueda adversarial no logra romper la monotonía de G | `fase2_L23_adversarial.py caja` |
-| C6 | L2.3 con siembra (X_H,in 0,5–60 mg/L): sin multiplicidad en 6.000 casos de la caja amplia ni en la búsqueda adversarial (caja realista y amplia); sin siembra la misma caja amplia sí la tiene | `fase5_siembra_L23.py` |
+| C6 | L2.3 con siembra realista (X_H,in 0,5–60 mg/L; con siembra menor ver B7; umbral del caso tri ≈ 0,073 mg/L, `fase8_L23_siembra_krawczyk.py umbral`): sin multiplicidad en 6.000 casos de la caja amplia ni en la búsqueda adversarial (caja realista y amplia); sin siembra la misma caja amplia sí la tiene | `fase5_siembra_L23.py` |
 | C7 | La siembra no siempre basta sin S_S suficiente: un caso extremo es biestable hasta X_H,in ≈ 19 mg/L | `fase5_siembra_caso.py` |
 | C8 | Dos "histéresis" numéricas eran transitorios lentos cerca del umbral de nitrificación | `fase3_diag.py`, `fase3_do_diag.py` |
-| C9 | ASM3 aerobio + nitrificantes + N con kLa fijo: **contraejemplo a la unicidad** en ASM3 completo (dos estados estables y una silla, Newton + autovalores numéricos; también con procesos anóxicos y N de ASM3 por defecto), pero con X_S ≈ 21 g/L y afluente casi todo particulado; desaparece con X_H,in = 10 mg/L | `fase6_asm3_kla_full.py 92.4` (`ASM3_COMPLETO=1`, `XHIN=…`), `fase6_asm3_kla_verifica.py` |
+| C9 | El contraejemplo B6 desaparece con X_H,in = 10 mg/L (con 1 mg/L no) | `fase6_asm3_kla_full.py 92.4` (`ASM3_COMPLETO=1`, `XHIN=…`), `fase6_asm3_kla_verifica.py` |
 | C10 | Mismo modelo en caja plausible (parámetros ×e^{±0,5}, TRS 3–30 d, sólidos ≤ 8 g/L): 1.366 casos sin biestabilidad para kLa 5–400 d⁻¹ (contando el estado sin nitrificantes no invadible); 3 búsquedas adversariales: q(O) siempre creciente (pendiente log-log mínima +0,025). En caja amplia: 2/1.308 biestables, ambos con sólidos > 12 g/L | `fase6_asm3_kla_estados.py`, `fase6_asm3_kla_plaus.py`, `fase6_asm3_kla_q.py` |
 
 ## 5. Puntos débiles que conviene atacar
@@ -95,11 +98,11 @@ matemático es correcto; su relevancia de planta es baja.
 6. **Z3** (`fase2_L22_z3.py`) no entrega certificado.
 7. **Cajas de parámetros:** no mezclar b_H de muerte–regeneración (ASM1) con b_H endógeno (equivalente
    ≈ b_H·(1 − Y_H(1 − f_P))). Ya cometimos ese error una vez.
-8. **Abierto sin prueba formal:** unicidad con siembra + desnitrificación simultánea (C6); amonificación exacta en
-   L2.1/L2.4 (C4: F(r) no monótona en 58 casos, el argumento de Lean no se traslada); ASM3 + nitrificantes con kLa
-   fijo en caja plausible (C10). Si encuentras un contraejemplo con lodo realista, es el hallazgo más valioso.
+8. **Solo evidencia numérica (sin prueba formal):** que los contraejemplos B6 y B7 no ocurran con lodo y siembra
+   realistas (C6, C10), y la amonificación exacta con kLa fijo o fuera de la condición de A9 (C4). Si encuentras
+   un contraejemplo con lodo realista, es el hallazgo más valioso.
 9. **Reducción de F6** (`fase6_asm3_kla.py`): el balance de N no incluye i_N,SS ni i_N,XS; por eso el contraejemplo
-   se verifica también en ASM3 completo con esos valores (C9).
+   se demuestra en ASM3 completo con esos valores (B6).
 10. **Novedad.** Revisa especialmente los trabajos de la sección 6.
 
 ## 6. Literatura consultada (búsquedas breves; varias solo por resumen)

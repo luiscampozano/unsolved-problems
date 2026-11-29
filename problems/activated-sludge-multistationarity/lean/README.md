@@ -26,6 +26,7 @@ mano y con SymPy en `scripts/`) y la estabilidad (exacta en racionales o con int
 | `L24_no_nitrification_hysteresis` | L24B | Sin histéresis de nitrificación en ese modelo | `Γ ≥ 0`, `X_A > 0` |
 | `L24_seed_unique` | L24Seed | **Caso más realista:** lo anterior con siembra | `Γ ≥ 0`, `X_H,in > 0`, `S < S_in` |
 | `L24_seed_no_nitrification_hysteresis` | L24SeedB | Con siembra, sin histéresis de nitrificación | ídem |
+| `L21_amon_unique` | L21Amon | OD fijo con nitrificantes y la cadena de N **exacta** (X_ND → S_ND → S_NH): una sola coexistencia | condición suficiente explícita (vale con BSM1/ASM1 para TRS 3–100 d) |
 | `asm3_unique` | ASM3 | ASM3, OD fijo: un solo estado con biomasa | algún equilibrio con `S < S_in` |
 | `asm3_two_equilibria` | ASM3Witness | ASM3 por defecto, afluente sin S_S: dos estados | testigo racional exacto |
 | `asm3_at_most_two` | ASM3AtMostTwo | ASM3: nunca más de dos | `b_STO ≥ 0` |
@@ -41,12 +42,13 @@ ASM1/BSM1 son positivas para toda edad de lodo.
 - `XH_mono`, `XH_mono_le` (L24, L24B): estática comparativa: si `c` y `K` suben, `X_H` sube.
 - `dmonod_strict`, `S_antitone`, `S_strict_anti` (L22): monotonía de la cinética doble Monod.
 - `seed_XH_mono` (L24Seed): con siembra, si `(S, O)` sube, `X_H` sube.
+- `amon_partB`, `amon_final`, `amon_XA_bound` (L21Amon): cota del salto de amonificación y balance total de N.
 - `quad_three` (L13AtMostTwo): un polinomio de grado ≤ 2 no nulo no tiene tres raíces.
 
 ## Puntos a revisar con cuidado
 
 1. Que cada sistema de ecuaciones en Lean sea fiel al modelo ASM (estequiometría, unidades, signos).
-2. Las simplificaciones: amonificación instantánea (L2.1, L2.4), decaimiento simple (L2.2), OD fijo absorbido en
+2. Las simplificaciones: amonificación instantánea (L2.1, L2.4; `L21_amon_unique` la quita en L2.1), decaimiento simple (L2.2), OD fijo absorbido en
    las constantes, sin crecimiento anóxico en L2.1/L2.4.
 3. Las hipótesis `S < S_in` en L2.4/ASM3: se incluyen en la definición de equilibrio (son físicamente naturales,
    pero restringen el enunciado).
