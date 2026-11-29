@@ -1,0 +1,53 @@
+# Varios estados estacionarios en lodos activados (ASM1)
+
+**Pregunta:** ¿qué partes del modelo ASM1 de la IWA (tanque aireado + sedimentador + recirculación + purga)
+pueden tener más de un estado estacionario, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno?
+
+**Estado:** fases 1–3 en curso (sesión del 28–29 nov 2026). Sin revisión externa todavía (Gemini).
+Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos-activados.md).
+
+## Convenciones
+Sedimentador ideal: solubles salen con `D = 1/TRH`, particulados con `d = 1/TRS`. Unidades: mg DQO/L,
+mg N/L, días. Parámetros: ASM1 por defecto (Henze et al. 1987, 20 °C) en las fases 1–2; BSM1 (15 °C)
+en la fase 3.
+
+## Resultados
+
+| Lema | Enunciado | Tipo de prueba | Archivo |
+|---|---|---|---|
+| L1.1 / L1.4 | Monod (heterótrofos o nitrificantes con OD fijo): a lo más un equilibrio con biomasa; existe sii `μ(S_in) > b + 1/TRS` | álgebra (SymPy) | `scripts/fase1_L11_L12_L14.py` |
+| L1.2 | Haldane: diagrama operativo exacto en (TRS, S_in); biestable sii `S_in > S₂` | álgebra (SymPy) + estabilidad numérica | `scripts/fase1_L11_L12_L14.py` |
+| **L1.3 a** | Heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo: si `μ(S_in) > b + 1/TRS`, **un solo** equilibrio con biomasa | **Lean** | `lean/Sludge/L13Unique.lean` |
+| **L1.3 b** | Si `μ(S_in) < b + 1/TRS` (afluente casi sin S_S), hay **0 o 2** equilibrios con biomasa más el lavado estable: biestabilidad. Testigo exacto con parámetros ASM1 por defecto, TRS = 10 d | **Lean** (testigo) + SymPy (a lo más 2) + numérico (estabilidad) | `lean/Sludge/L13Witness.lean`, `scripts/fase1_L13*.py` |
+| L1.3 c | Con la misma TRS, cambiar el TRH solo escala la biomasa: biyección entre equilibrios | **Lean** | `lean/Sludge/L13Scaling.lean` |
+| **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
+| **L2.2 b** | Con `γ ≥ 0` **no hay histéresis de nitrificación**: si existe el estado que nitrifica, el que no nitrifica es invadible | **Lean** | `lean/Sludge/L22.lean` |
+| L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
+| L2.3 | kLa fijo con desnitrificación simultánea: sin multiplicidad en 1.500 casos muestreados | numérico; Z3 en curso | `scripts/fase2_L23_*.py` |
+| F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
+| F3 | Afluente particulado estéril: biestable en todo el rango; desaparece con 0,1 mg/L de X_BH en el afluente (TRS ≥ 10 d) | numérico | `scripts/fase3_particulado_semilla.py` |
+
+`γ = (1 − Y_H) − β i_XB Y_H`, con `β = (4,57 − Y_A)/(1 + i_XB Y_A)`. Con valores ASM1 por defecto `γ = 0,086 > 0`;
+`γ < 0` solo si `i_XB > 0,117` g N/g DQO (fuera del rango típico 0,068–0,086).
+
+## Lectura de planta
+1. **Con afluente doméstico normal, ASM1 no tiene dos estados estables.** Si una planta "se queda" sin nitrificar
+   después de recuperar la aireación, el modelo no lo explica con un segundo equilibrio: es (a) un rebrote lento
+   de los nitrificantes desde muy poca biomasa, o (b) algo que ASM1 no incluye (inhibición por amonio libre o
+   ácido nitroso, difusión en el flóculo, temperatura, tóxicos).
+2. **El rebrote es lento cerca del umbral.** Con OD fijo y TRS cerca del mínimo para nitrificar, la tasa de
+   invasión es ~0,001–0,002 d⁻¹: el sistema tarda años en asentarse. Con kLa fijo, después de perder la
+   nitrificación, subir el aire a su valor anterior la recupera, pero puede tardar meses si quedaron pocos
+   nitrificantes. Conviene resembrar (lodo de otra planta) en vez de esperar.
+3. **El único caso biestable de ASM1 es un afluente particulado sin biomasa** (L1.3 b): los heterótrofos tienen que
+   hidrolizar el X_S para comer, y si son muy pocos no alcanzan. Arrancar exige inóculo. En agua residual real el
+   afluente ya trae heterótrofos y el efecto desaparece.
+4. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
+   estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
+
+## Reproducir
+```
+pip install sympy z3-solver numpy scipy
+cd scripts && python3 fase1_L13.py && python3 fase1_L13_witness.py && python3 fase2_L22_kla.py
+cd ../lean && lake exe cache get && lake build      # Lean 4.33.1 + Mathlib (rev fijada en lakefile.toml)
+```

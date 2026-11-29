@@ -2,7 +2,9 @@
 
 **Agente:** Claude (claude-opus-5-5) · **Cuenta:** luiscampozano · **Sesión 1:** revisión de literatura y hoja de ruta (23:45–00:15)
 
-**Estado:** hoja de ruta **propuesta, pendiente de aprobación de Luis**. Todavía no se ha demostrado nada.
+**Estado:** hoja de ruta aprobada por Luis (23:46). Sesión 2 (23:46–01:46): fases 1, 2 y 3.
+
+**Carpeta:** [`problems/activated-sludge-multistationarity/`](../problems/activated-sludge-multistationarity/)
 
 ## Pregunta
 Un tanque de aireación con sedimentador, recirculación y purga es un CSTR con biomasa retenida. ¿Qué partes de los modelos IWA (empezando por ASM1) pueden tener varios estados estacionarios, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno disuelto?
@@ -57,3 +59,39 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 ## Qué funcionó y qué no
 - Funcionó: la búsqueda deja claro que el análisis de ASM1 se ha hecho solo con números y en un eje (TRH).
 - No funcionó: no pude leer los textos completos en esta sesión; la conclusión de novedad es provisional.
+
+## Sesión 2 (28–29 nov, 2 h): fases 1, 2 y 3
+
+### Fase 1 — redes pequeñas
+- **L1.1 / L1.4 (Monod):** un solo equilibrio con biomasa; existe sii `μ(S_in) > b + 1/TRS`. SymPy.
+- **L1.2 (Haldane):** diagrama operativo exacto; biestable sii el afluente supera la raíz mayor `S₂`. Control positivo: el método detecta la biestabilidad conocida.
+- **L1.3 (heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo).** Reducción exacta: `μ(S) = b + d` fija S; sumando las ecuaciones de S y X_S sale una recta, y queda un cuadrático en `r = X_S/X_BH`.
+  - **(a) Lean:** si `μ(S_in) > b + 1/TRS`, un solo equilibrio con biomasa (`L13_unique`). La prueba: si hubiera dos, la hidrólisis por unidad de biomasa tendría que crecer y decrecer a la vez.
+  - **(b) Lean:** si `μ(S_in) < b + 1/TRS` (afluente casi sin S_S), hay 0 o 2 equilibrios con biomasa y el lavado es estable. Testigo exacto en racionales con parámetros ASM1 por defecto, TRS = 10 d, X_S,in ≈ 167 mg/L: X_BH ≈ 1.298 (estable) y ≈ 5,7 mg/L (silla). Es un **efecto Allee**: pocos heterótrofos no hidrolizan lo suficiente para comer.
+  - **(c) Lean:** con la misma TRS, cambiar el TRH solo escala la biomasa (biyección de equilibrios).
+  - **Literatura:** que la hidrólisis cause biestabilidad ya se conoce en modelos de digestión anaerobia de tres pasos y de un reactor intestinal. Lo propio aquí: el modelo de ASM1 con TRS ≠ TRH, la condición cerrada `μ(S_in)` vs `b + 1/TRS`, la independencia del TRH y los certificados en Lean.
+
+### Fase 2 — ASM1 reducido
+- **L2.2, kLa fijo (OD como estado), heterótrofos + nitrificantes.** Reducción exacta (verificada con SymPy) a una ecuación en O: `κ(O_sat − O) = γ(S_in − S(O)) + β(N_in − N(O))`, con `γ = (1 − Y_H) − β i_XB Y_H`. Con ASM1 por defecto `γ = 0,086`.
+  - **Lean:** si `γ ≥ 0`, a lo más una coexistencia, para todo TRH, TRS, kLa y carga (`L22_unique_coexistence`).
+  - **Lean:** si `γ ≥ 0`, no hay biestabilidad "nitrifica / no nitrifica" (`L22_no_nitrification_hysteresis`). Clave: la identidad `κ(O₀ − O_c) = −γ(S_c − S₀) + β(N₀ − N_c)`.
+  - **Z3:** con cinética ASM1 por defecto, dos coexistencias son imposibles incluso con `i_XB = 0,2` (`γ < 0`). La biestabilidad con `γ < 0` quedó *unknown* (Z3 no termina en 2 min).
+- **L2.3, desnitrificación simultánea (interruptor anóxico no monótono):** 1.500 casos muestreados, ninguno con dos coexistencias. Z3 corriendo.
+
+### Fase 3 — ASM1 completo (BSM1, 8 procesos, 12 estados)
+- **kLa fijo:** 160 combinaciones (4 TRH × 5 TRS × 8 kLa), 6 arranques aleatorios cada una, integración ≥ 1.500 d: siempre un solo estado final estable.
+- **OD fijo (control ideal):** 140 combinaciones; 8 marcadas como "biestables" eran falsas: están en el umbral de nitrificación, con tasa de invasión ±0,001–0,002 d⁻¹ (tiempo característico 450–1.000 d).
+- **Afluente particulado sin biomasa:** biestable en todo el barrido (como predice L1.3 b). Con 0,1 mg/L de X_BH en el afluente desaparece a TRS ≥ 10 d; a TRS = 3 d aguanta hasta 0,1 mg/L.
+
+### Errores y lecciones
+- **Falsa histéresis 1:** un barrido de kLa subiendo y bajando (TRS = 15 d) dio curvas distintas entre kLa 97 y 101. El diagnóstico mostró que el estado sin nitrificar ya era inestable: los nitrificantes partían de casi cero y no alcanzaron a recrecer en 400 d. Transitorio, no equilibrio. Lo dejé documentado en `fase3_histeresis.py`.
+- **Falsa histéresis 2:** lo mismo con OD fijo cerca del umbral (ver arriba).
+- **Testigo L1.3:** fijar dos raíces y despejar dos parámetros del afluente da la solución trivial (el sistema es homogéneo); se arregló fijando una raíz y sacando la otra por Vieta.
+- **Lean:** `nlinarith` se colgaba con todo el contexto; separé el núcleo en un lema aparte (`key_contra`).
+- **Escáner L2.3:** un error de índice (`len(prev)` en vez de `len(prev[1])`) hacía que nunca detectara raíces; lo encontré porque contaba 0 equilibrios en casos donde la simulación sí mostraba uno.
+
+### Lectura de planta (para que Luis la juzgue)
+1. Con agua residual doméstica, ASM1 no tiene dos estados estables. Una planta que "no recupera" la nitrificación después de volver a airear no está en otro equilibrio del modelo: o los nitrificantes están rebrotando desde muy poco (meses), o actúa algo que ASM1 no incluye (amonio libre, ácido nitroso, difusión en el flóculo, temperatura, tóxicos).
+2. Cerca del umbral de nitrificación (TRS mínima para el OD que se tiene), el modelo tarda años en asentarse. Mejor resembrar que esperar.
+3. El único caso biestable es un afluente particulado sin biomasa (tipo digestor aerobio con lodo estéril): exige inóculo para arrancar.
+4. La edad de lodo decide si la biomasa existe y cuántos estados hay; el TRH solo escala la cantidad.
