@@ -29,6 +29,7 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
 | 5 | L2.2: kLa fijo, decaimiento simple: si `γ ≥ 0`, a lo más una coexistencia y no hay biestabilidad nitrifica/no nitrifica | Lean (`L22_unique_coexistence`, `L22_no_nitrification_hysteresis`); reducción verificada con SymPy |
 | 5b | L2.4: kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N: coexistencia única si `Γ ≥ 0` | Lean (`L24_unique`) |
 | 5s | L2.4 con siembra (kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N + X_H,in > 0), Γ ≥ 0: coexistencia única | Lean (`L24_seed_unique`) |
+| 5sb | L2.4 con siembra: sin histéresis nitrifica/no nitrifica | Lean (`L24_seed_no_nitrification_hysteresis`) |
 | 5c | L2.4 b: mismo modelo, con `Γ ≥ 0` no hay histéresis nitrifica/no nitrifica | Lean (`L24_no_nitrification_hysteresis`) |
 | 6 | Con cinética ASM1 por defecto, dos coexistencias son imposibles también con `i_XB = 0,2` | Z3 *unsat* (sin certificado) |
 | 6b | L2.3: con desnitrificación simultánea hay biestabilidad (coexistencia / sin heterótrofos) para algunos parámetros; desaparece con X_BH en el afluente | Prueba asistida por computador: Krawczyk + Routh–Hurwitz en aritmética de intervalos (mpmath.iv), parámetros racionales exactos (`fase2_L23_krawczyk.py`). Revisar el código del test y si los parámetros son físicamente posibles (b_H endógeno 1,89: no) |

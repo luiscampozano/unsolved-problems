@@ -263,3 +263,7 @@ el agua residual cruda siempre siembra el reactor.
   (`XH_mono_le`) da X_H,1 ≤ X_H,2. Con O igual, S igual por el mismo par de argumentos. Compiló a la primera.
   **Ojo:** no incluye desnitrificación (L2.3 muestra que con desnitrificación simultánea puede romperse, aunque solo
   con parámetros implausibles y sin siembra suficiente).
+- **L2.4 b con siembra (Lean):** tampoco hay histéresis de nitrificación (`L24_seed_no_nitrification_hysteresis`).
+  El paso 1 de L2.4 b (O de coexistencia < O sin nitrificar) usaba que S queda fijo por O; con siembra se
+  reemplazó por el par "crecimiento con siembra / estática comparativa". Los pasos 2 y 3 quedan igual porque
+  los términos D·X_H,in se cancelan. Compiló a la primera.
