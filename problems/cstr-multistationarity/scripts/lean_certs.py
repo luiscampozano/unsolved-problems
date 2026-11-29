@@ -96,6 +96,7 @@ def gen(net, certs, nid):
                 kind, coef = t[0], sp.Rational(t[-1])
                 if kind in ("row", "k"):
                     facts = [gf[g_] for g_ in t[2]] + ([rf[t[1]]] if kind == "row" else [f"hkp{t[1] if isinstance(t[1], int) else int(str(t[1])[1:])}"])
+                    if len(t) == 5: facts += [f"hkp{s_}" for s_ in t[3]]   # cert_kk: extra rate-constant factors
                     pf = facts[0]
                     for f in facts[1:]: pf = f"(mul_pos {pf} {f})"
                     lines.append(f"have t{j} := {pf}")
@@ -135,7 +136,7 @@ def gen(net, certs, nid):
         allpos = dict(posval)
         method = cert.get("method")
         zero_base = []
-        if method is None:
+        if method is None or method == "kk":
             terms = cert["terms"]
             zav = []
             ymon_terms = [t for t in terms if t[0] == "eq"]
