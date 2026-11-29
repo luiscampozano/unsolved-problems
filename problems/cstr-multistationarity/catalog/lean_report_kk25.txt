@@ -1,0 +1,23 @@
+cstr-kk-25 — relleno de casos de signo nulos con scripts/kk_missing.py (cert_kk, KDEG=2, Dmax=3) y pruebas Lean
+Fecha: 2026-11-29. Base: main 5856650. Máquina: 2 núcleos, ~8 GB (límite de memoria del contenedor).
+
+Nota de ejecución: los dos trabajos en paralelo provocaron OOM (el de la parte 5 fue matado a ~3.3 GB),
+así que se corrieron en secuencia (parte 2 primero). Los casos FAIL tardan ~45 min (agotan todo el orden
+(D,kd) hasta (3,2)); con el límite de 2 h 15 min solo se procesaron 3 de 14 casos nulos.
+
+JOB KK3p2 (catalog/certs_r3_n3_part2_tree.json -> catalog/certs_r3_n3_part2_kk.json)
+  redes con caso nulo en la entrada (8): 825 1266 1272 1281 1289 1313 1541 1549
+  casos rellenados: 1266 (-1,-1,-1) kk D=3 (202 s)
+  FAIL: 825 (-1,-1,-1) (2662 s)
+  interrumpido por tiempo: 1272 (-1,-1,-1) (>80 min en la LP D=3, kd=2, sin resultado)
+  no intentados: 1281 1289 1313 1541 1549
+
+JOB KK3p5 (catalog/certs_r3_n3_part5_tree.json -> catalog/certs_r3_n3_part5_kk.json)
+  redes con caso nulo en la entrada (6): 822 1026 1293 1330 1545 1552
+  no se procesó ningún caso (primer intento murió por OOM; luego en cola tras la parte 2). Sin archivo de salida.
+
+LEAN (Field.lean + archivo generado + #print axioms; lake env lean)
+  GOOD: lean/CSTR/KK3p2_1.lean  red 1266  (120 s; depends on axioms: [propext, Classical.choice, Quot.sound])
+  Fallos: ninguno.
+
+Resumable: volver a ejecutar kk_missing.py con la misma salida reintenta los nulos (incluidos 825 y 1272).
