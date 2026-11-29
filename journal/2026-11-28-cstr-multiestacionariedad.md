@@ -109,6 +109,19 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
   - Minimalidad de átomos: 478 de 478 subredes de 1–2 especies en Lean; las 333 de 3 especies siguen corriendo.
   - Subredes indecisas: 50 de 57 en Lean (3 de ellas con certificado en árbol). A 7 les falta un caso sin certificado exacto; las decidió como únicas Fourier–Motzkin + Yices, no un certificado.
 
+### Domingo 29, 11:30–15:00: el caso "todo baja"
+- **Todos los agentes de la noche terminaron.** Fusioné sus resultados: 326 subredes de borrado de 3 especies y 26 redes de 3 especies con certificados en árbol.
+- **Casi todo lo que faltaba era el mismo caso de signo:** las tres concentraciones del segundo estado más bajas que las del primero. Con la red 823 lo resolví a mano: se eliminan dos especies y la ecuación que queda es cóncava, así que solo puede tener una raíz. Ese argumento divide entre constantes de velocidad, por eso los certificados anteriores no lo capturaban.
+- **Nuevo `cert_kk.py`:** los multiplicadores pueden llevar hasta dos constantes de velocidad. Cerró 823 (en local, en Lean en 3,8 min) y, en la nube, 1265, 1266, 1268, 1283, 732, 737 y 752. No alcanza para todos los casos.
+- **Red 368** (6 especies): partida en 24 módulos con `lean_split.py`, compila completa con axiomas estándar. La red 1842 sigue sin compilar: un caso con un certificado en árbol muy grande agota la memoria.
+- **Balance a las 15:00.** En Lean están:
+  - 3 especies: 526 de 562 redes únicas;
+  - dos reacciones: 105 de 107;
+  - minimalidad de átomos: 807 de 811 subredes;
+  - subredes indecisas: 50 de 57.
+
+  Faltan 49 redes. Todas son únicas según los solucionadores, pero les falta un certificado exacto.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
