@@ -20,6 +20,7 @@ en la fase 3.
 | **L1.3 a** | Heterótrofos + muerte–regeneración + hidrólisis ASM1, OD fijo: si `μ(S_in) > b + 1/TRS`, **un solo** equilibrio con biomasa | **Lean** | `lean/Sludge/L13Unique.lean` |
 | **L1.3 b** | Si `μ(S_in) < b + 1/TRS` (afluente casi sin S_S), hay **0 o 2** equilibrios con biomasa más el lavado estable: biestabilidad. Testigo exacto con parámetros ASM1 por defecto, TRS = 10 d | **Lean** (testigo) + SymPy (a lo más 2) + numérico (estabilidad) | `lean/Sludge/L13Witness.lean`, `scripts/fase1_L13*.py` |
 | L1.3 c | Con la misma TRS, cambiar el TRH solo escala la biomasa: biyección entre equilibrios | **Lean** | `lean/Sludge/L13Scaling.lean` |
+| **L2.1** | OD fijo, ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea): si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es **única** | **Lean** | `lean/Sludge/L21.lean` |
 | **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
 | **L2.2 b** | Con `γ ≥ 0` **no hay histéresis de nitrificación**: si existe el estado que nitrifica, el que no nitrifica es invadible | **Lean** | `lean/Sludge/L22.lean` |
 | L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
@@ -42,7 +43,10 @@ en la fase 3.
 3. **El único caso biestable de ASM1 es un afluente particulado sin biomasa** (L1.3 b): los heterótrofos tienen que
    hidrolizar el X_S para comer, y si son muy pocos no alcanzan. Arrancar exige inóculo. En agua residual real el
    afluente ya trae heterótrofos y el efecto desaparece.
-4. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
+4. **Inóculo mínimo (caso particulado estéril):** `X_BH,mín ≈ (Q/V)·S*/(k_h − (b_H + 1/TRS)/Y_H)`. Con ASM1 por
+   defecto y TRS = 10 d: ~5,7 mg DQO/L con TRH de 6 h y ~1,4 con TRH de 24 h. Comparado con un SSLM de miles de mg/L
+   es poco, pero sube mucho con TRS corta (52 mg/L con TRS = 1 d y TRH = 6 h). `scripts/fase1_L13_inoculo.py`.
+5. **La edad de lodo manda; el TRH no.** En todos los lemas de la fase 1, que exista o no la biomasa (y cuántos
    estados hay) depende de la TRS y del afluente; el caudal solo cambia cuánta biomasa hay.
 
 ## Reproducir

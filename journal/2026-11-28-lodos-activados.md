@@ -78,6 +78,9 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
   - **Z3:** con cinética ASM1 por defecto, dos coexistencias son imposibles incluso con `i_XB = 0,2` (`γ < 0`). La biestabilidad con `γ < 0` quedó *unknown* (Z3 no termina en 2 min).
 - **L2.3, desnitrificación simultánea (interruptor anóxico no monótono):** 1.500 casos muestreados, ninguno con dos coexistencias. Z3 corriendo.
 
+- **L2.1 (Lean), OD fijo:** ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea). Si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es única (`L21_unique`). Truco: el balance de N da X_BA como función afín decreciente de X_BH; al sustituir queda otra recta `A' X_BH + d' X_S = K` y se aplica el mismo núcleo de L1.3.
+- **Inóculo mínimo (L1.3 b):** `X_BH,mín ≈ (Q/V)·S*/(k_h − (b_H + 1/TRS)/Y_H)`, que no depende de X_S,in. ASM1 por defecto: 5,7 mg/L (TRS 10 d, TRH 6 h); 52 mg/L (TRS 1 d, TRH 6 h).
+
 ### Fase 3 — ASM1 completo (BSM1, 8 procesos, 12 estados)
 - **kLa fijo:** 160 combinaciones (4 TRH × 5 TRS × 8 kLa), 6 arranques aleatorios cada una, integración ≥ 1.500 d: siempre un solo estado final estable.
 - **OD fijo (control ideal):** 140 combinaciones; 8 marcadas como "biestables" eran falsas: están en el umbral de nitrificación, con tasa de invasión ±0,001–0,002 d⁻¹ (tiempo característico 450–1.000 d).
