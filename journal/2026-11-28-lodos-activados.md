@@ -79,6 +79,7 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 - **L2.3, desnitrificación simultánea (interruptor anóxico no monótono):** 1.500 casos muestreados, ninguno con dos coexistencias. Z3 corriendo.
 
 - **L2.1 (Lean), OD fijo:** ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea). Si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es única (`L21_unique`). Truco: el balance de N da X_BA como función afín decreciente de X_BH; al sustituir queda otra recta `A' X_BH + d' X_S = K` y se aplica el mismo núcleo de L1.3.
+- **L2.4 (Lean), kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N:** coexistencia única si `Γ ≥ 0` (`L24_unique`). Primero una reducción exacta a una ecuación en O (validada contra simulación: O = 0,2728 contra 0,2731; X_BH 3343 en ambas) y 1.500 casos con Φ(O) siempre monótona. Luego la prueba: si O sube, bajan S y N; eso sube `c = D(S_in − S)` y la constante de la recta de L2.1, y obliga a X_BH a subir (`XH_mono`). Entonces la demanda de O sube y la oferta `kLa(O_sat − O)` baja: contradicción. Con BSM1, Γ va de 1,31 (TRS 1 d) a 0,03 (TRS → ∞): siempre positiva.
 - **Inóculo mínimo (L1.3 b):** `X_BH,mín ≈ (Q/V)·S*/(k_h − (b_H + 1/TRS)/Y_H)`, que no depende de X_S,in. ASM1 por defecto: 5,7 mg/L (TRS 10 d, TRH 6 h); 52 mg/L (TRS 1 d, TRH 6 h).
 
 ### Fase 3 — ASM1 completo (BSM1, 8 procesos, 12 estados)

@@ -23,6 +23,7 @@ en la fase 3.
 | **L2.1** | OD fijo, ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea): si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es **única** | **Lean** | `lean/Sludge/L21.lean` |
 | **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
 | **L2.2 b** | Con `γ ≥ 0` **no hay histéresis de nitrificación**: si existe el estado que nitrifica, el que no nitrifica es invadible | **Lean** | `lean/Sludge/L22.lean` |
+| **L2.4** | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N (amonificación instantánea): si `Γ ≥ 0`, coexistencia **única**. `Γ > 0` para toda TRS con rendimientos BSM1 y ASM1 | **Lean** (`L24_unique`); reducción validada contra simulación | `lean/Sludge/L24.lean`, `scripts/fase2_L24_*.py` |
 | L2.2 c | Cinética ASM1 por defecto: dos coexistencias imposibles también con `iXB = 0,2` (`γ < 0`) | Z3 (unsat, sin certificado) | `scripts/fase2_L22_z3.py` |
 | L2.3 | kLa fijo con desnitrificación simultánea: sin multiplicidad en 1.500 casos muestreados | numérico; Z3 en curso | `scripts/fase2_L23_*.py` |
 | F3 | ASM1 completo, afluente BSM1: 160 combinaciones (TRH, TRS, kLa) con 6 arranques aleatorios y 140 con OD fijo; **ninguna biestabilidad real** | numérico | `scripts/fase3_*.py` |
@@ -31,6 +32,7 @@ en la fase 3.
 
 `γ = (1 − Y_H) − β i_XB Y_H`, con `β = (4,57 − Y_A)/(1 + i_XB Y_A)`. Con valores ASM1 por defecto `γ = 0,086 > 0`;
 `γ < 0` solo si `i_XB > 0,117` g N/g DQO (fuera del rango típico 0,068–0,086).
+`Γ = den·(1−Y_H)/Y_H·m_H − (4,57−Y_A)/Y_A·m_A·δ` (L2.4), con `den`, `δ` de L2.1; con BSM1, Γ baja de 1,31 (TRS 1 d) a 0,03 (TRS → ∞), siempre positiva.
 
 ## Lectura de planta
 1. **Con afluente doméstico normal, ASM1 no tiene dos estados estables.** Si una planta "se queda" sin nitrificar

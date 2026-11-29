@@ -24,6 +24,7 @@ Un tanque completamente mezclado con sedimentador ideal: solubles salen con `D =
 | 3 | L1.3 c: a TRS fija, cambiar el TRH escala la biomasa y conserva el número de equilibrios | Lean (`eq_scale_D`) |
 | 4 | L2.1: OD fijo, ASM1 aerobio con nitrificantes y N: coexistencia única si `μ_H(S_in) > b_H + 1/TRS` | Lean (`L21_unique`) |
 | 5 | L2.2: kLa fijo, decaimiento simple: si `γ ≥ 0`, a lo más una coexistencia y no hay biestabilidad nitrifica/no nitrifica | Lean (`L22_unique_coexistence`, `L22_no_nitrification_hysteresis`); reducción verificada con SymPy |
+| 5b | L2.4: kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N: coexistencia única si `Γ ≥ 0` | Lean (`L24_unique`) |
 | 6 | Con cinética ASM1 por defecto, dos coexistencias son imposibles también con `i_XB = 0,2` | Z3 *unsat* (sin certificado) |
 | 7 | ASM1 completo con afluente BSM1: sin biestabilidad en 300 combinaciones (kLa fijo y OD fijo) | Numérico (arranques aleatorios); no es prueba |
 
