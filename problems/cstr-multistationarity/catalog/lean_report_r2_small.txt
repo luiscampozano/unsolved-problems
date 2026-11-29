@@ -1,0 +1,24 @@
+CSTR two-reaction networks, status 'undecided', n <= 3 species (catalog/classification.json)
+Branch cstr-r2-small, generated 2026-11-29.
+
+(A) Certificates: scripts/cert_driver.py catalog/classification.json catalog/certs_r2_small.json 2 3 <ids>
+Networks: 67; sign cases: 679; missing cases: 0
+Ids certified (all cases covered): 0 8 9 11 16 18 19 20 21 23 25 26 27 28 29 30 32 33 37 41 42 53 63 70 78 79 80 82 85 88 89 90 91 92 94 95 97 99 106 107 110 113 114 115 117 118 120 125 128 131 132 133 135 137 140 142 143 144 146 148 153 154 155 156 162 164 165
+Missing cases: none
+
+(B) Lean proofs: scripts/lean_certs.py, batches of 8; each checked as a standalone file (Field.lean + generated file)
+with `lake env lean` (Lean v4.33.1, pinned Mathlib). GOOD = no errors and every theorem
+`atmostone_<id>` depends on axioms: [propext, Classical.choice, Quot.sound].
+
+GOOD lean/CSTR/CertR2s_1.lean (CSTR.CertR2s_1): 0 8 9 11 16 18 19 20
+GOOD lean/CSTR/CertR2s_2.lean (CSTR.CertR2s_2): 21 23 25 26 27 28 29 30
+GOOD lean/CSTR/CertR2s_3.lean (CSTR.CertR2s_3): 32 33 37 41 42 53 63 70
+GOOD lean/CSTR/CertR2s_4.lean (CSTR.CertR2s_4): 78 79 80 82 85 88 89 90
+GOOD lean/CSTR/CertR2s_5.lean (CSTR.CertR2s_5): 91 92 94 95 97 99 106 107
+GOOD lean/CSTR/CertR2s_6.lean (CSTR.CertR2s_6): 110 113 114 115 117 118 120 125
+GOOD lean/CSTR/CertR2s_7.lean (CSTR.CertR2s_7): 128 131 132 133 135 137 140 142
+GOOD lean/CSTR/CertR2s_8.lean (CSTR.CertR2s_8): 143 144 146 148 153 154 155 156
+GOOD lean/CSTR/CertR2s_9.lean (CSTR.CertR2s_9): 162 164 165
+
+Failures: none (generator skipped no networks; all 9 files compiled).
+Note: an attempt compiling two large batches in parallel was OOM-killed (rc=137, not a proof error); recompiled sequentially, GOOD.
