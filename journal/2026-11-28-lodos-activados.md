@@ -252,3 +252,7 @@ el agua residual cruda siempre siembra el reactor.
   μ(S_in) ≥ b + 1/TRS: en todo equilibrio μ(S) < m ≤ μ(S_in), así que S < S_in y c′ > 0; con S₁ < S₂ la ecuación
   de X da X₁ < X₂ y `XH_mono` da X₂ < X₁. Contradicción. Es el caso normal de planta, y explica por qué todos los
   casos multiestables con siembra tenían S_in ≪ S*.
+- **L2.1 con siembra (Lean):** el mismo argumento vale para OD fijo con nitrificantes, muerte–regeneración,
+  hidrólisis y N (`L21_seed_unique`): la recta conserva su forma con constante decreciente en S. Hubo que sacar
+  los pasos no lineales a lemas propios (`seed_growth`, `seed_dec`) con su identidad algebraica explícita
+  (la diferencia es exactamente μ_H·K_S·(S_a − S_b)); dentro del teorema, `nlinarith` agotaba el tiempo.

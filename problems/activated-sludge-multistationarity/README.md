@@ -23,6 +23,7 @@ en la fase 3.
 | **L1.3 e** | **Con siembra** (X_H,in > 0) y `μ(S_in) ≥ b + 1/TRS`: a lo más **un** equilibrio (y no hay lavado). Es el caso normal de planta | **Lean** (`L13_seed_unique`) | `lean/Sludge/L13Seed.lean` |
 | L1.3 c | Con la misma TRS, cambiar el TRH solo escala la biomasa: biyección entre equilibrios | **Lean** | `lean/Sludge/L13Scaling.lean` |
 | **L2.1** | OD fijo, ASM1 aerobio con heterótrofos, nitrificantes, muerte–regeneración, hidrólisis y balance de N (amonificación instantánea): si `μ_H(S_in) > b_H + 1/TRS`, la coexistencia es **única** | **Lean** | `lean/Sludge/L21.lean` |
+| **L2.1 s** | **L2.1 con siembra**: OD fijo, heterótrofos + nitrificantes + N + muerte–regeneración + hidrólisis, X_H,in > 0 y `μ_H(S_in) ≥ b_H + 1/TRS`: coexistencia **única** | **Lean** (`L21_seed_unique`) | `lean/Sludge/L21Seed.lean` |
 | **L2.2 a** | kLa fijo, heterótrofos + nitrificantes (aerobio, decaimiento simple): si `γ ≥ 0`, a lo más **una** coexistencia | **Lean** | `lean/Sludge/L22.lean` |
 | **L2.2 b** | Con `γ ≥ 0` **no hay histéresis de nitrificación**: si existe el estado que nitrifica, el que no nitrifica es invadible | **Lean** | `lean/Sludge/L22.lean` |
 | **L2.4** | kLa fijo + muerte–regeneración + hidrólisis + nitrificantes + N (amonificación instantánea): si `Γ ≥ 0`, coexistencia **única**. `Γ > 0` para toda TRS con rendimientos BSM1 y ASM1 | **Lean** (`L24_unique`); reducción validada contra simulación | `lean/Sludge/L24.lean`, `scripts/fase2_L24_*.py` |
