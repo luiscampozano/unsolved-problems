@@ -14,9 +14,9 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold
 
-IN_DATA = Path("thm_work/data/icr_sds_clean.csv")
-OUT_JSON = Path("thm_work/results/03_cross_source_failure.json")
-OUT_UTIL_CSV = Path("thm_work/results/03_utility_errors.csv")
+IN_DATA = Path("data/icr_sds_clean.csv")
+OUT_JSON = Path("results/03_cross_source_failure.json")
+OUT_UTIL_CSV = Path("results/03_utility_errors.csv")
 
 
 def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
@@ -68,6 +68,18 @@ def main() -> None:
     sub["PRED_LOUO"], sub["RESID_LOUO"] = pred_louo, pred_louo - sub["TTHM_SDS"]
     sub["ABS_ERR_LOUO"] = np.abs(sub["RESID_LOUO"])
 
+    util_stats = []
+    for pws, g in sub.groupby("ICRPWSID"):
+        if len(g) >= 3:
+            util_stats.append({
+                "ICRPWSID": pws, "UTILNAME": g["UTILNAME"].iloc[0], "MSRC_CAT": g["MSRC_CAT"].iloc[0],
+                "EPAREG": g["EPAREG"].iloc[0], "n": len(g), "mean_tthm": float(g["TTHM_SDS"].mean()),
+                "rmse_ug_l": float(np.sqrt(np.mean(g["RESID_LOUO"] ** 2))),
+                "mae_ug_l": float(g["ABS_ERR_LOUO"].mean()), "bias_ug_l": float(g["RESID_LOUO"].mean()),
+            })
+    util_df = pd.DataFrame(util_stats).sort_values("rmse_ug_l", ascending=False)
+    util_df.to_csv(OUT_UTIL_CSV, index=False)
+
     sw, gw = sub[sub["MSRC_CAT"] == "SW"].copy(), sub[sub["MSRC_CAT"] == "GW"].copy()
     diag = {}
     for col in ["SUVA_FIN", "SUVA_RAW", "BR_EFF", "ALK_RAW", "CLD", "DCL2_SDS", "TOC_FIN", "UV254_FIN", "DSCNT_TM"]:
@@ -80,6 +92,11 @@ def main() -> None:
     OUT_JSON.write_text(json.dumps({
         "random_5fold_mixed_utilities": metrics(y_true, pred_random),
         "leave_one_utility_out": metrics(y_true, pred_louo),
+        "utility_rmse_quantiles_n_ge_3": {
+            "n_utilities": int(len(util_df)), "median_rmse": float(util_df["rmse_ug_l"].median()),
+            "p75_rmse": float(util_df["rmse_ug_l"].quantile(0.75)), "p90_rmse": float(util_df["rmse_ug_l"].quantile(0.90)),
+            "max_rmse": float(util_df["rmse_ug_l"].max()),
+        },
         "sw_to_gw_transfer": metrics(gw["TTHM_SDS"].to_numpy(), fit_predict_log(sw, gw)),
         "gw_to_sw_transfer": metrics(sw["TTHM_SDS"].to_numpy(), fit_predict_log(gw, sw)),
         "residual_spearman_diagnostics": diag,
