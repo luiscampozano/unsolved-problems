@@ -30,10 +30,10 @@ def solve(net, pat, Q, S_, H, HS, cands, depth):
 
 if __name__ == "__main__":
     out = sys.argv[1]; R = [tuple(map(tuple, r)) for r in ast.literal_eval(sys.argv[2])]
-    pat = ast.literal_eval(sys.argv[3]); net = {"n": 3, "directed": R, "reactions": []}
+    pat = ast.literal_eval(sys.argv[3]); net = {"n": len(pat), "directed": R, "reactions": []}
     pairs = [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])]
-    Y = sp.symbols("y0:3", positive=True)
-    cands = CM.split_candidates(net) + [Y[0] - Y[1], Y[1] - Y[2], Y[0] - Y[2]]
+    Y = sp.symbols(f"y0:{len(pat)}", positive=True)
+    cands = CM.split_candidates(net) + [Y[i] - Y[j] for i in range(len(pat)) for j in range(i + 1, len(pat))]
     seen = []
     for c in cands:
         if c.is_number or any(sp.expand(c - x) == 0 or sp.expand(c + x) == 0 for x in seen): continue
