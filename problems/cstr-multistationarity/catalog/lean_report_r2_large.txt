@@ -1,0 +1,58 @@
+CSTR, two-reaction networks, status 'undecided', n >= 4 (40 networks): certificates and Lean 4 proofs
+Branch cstr-r2-large. Generated 2026-11-29 by scripts/cert_driver.py (Dk=2, Df=3) and scripts/lean_certs.py.
+
+(A) CERTIFICATES (catalog/certs_r2_large.json): 40 networks, 2491 sign cases, 2 cases without certificate
+  fully certified (38): 182 195 197 199 200 210 217 227 234 241 243 244 247 250 257 258 260 262 264 265 266 267 268 269 278 280 282 284 289 290 291 292 304 330 333 334 335 368
+  342 (n=5): missing 1 of 121 cases: (-1, -1, 1, 1, -1)
+  352 (n=5): missing 1 of 121 cases: (-1, -1, 1, -1, 1)
+
+(B) LEAN: GOOD files (37), one network per file; each compiled standalone (Field.lean + file), no errors,
+    '#print axioms' = [propext, Classical.choice, Quot.sound] for CSTR.CertR2l_J.atmostone_<id>
+  lean/CSTR/CertR2l_1.lean  network 182 (n=4)  rc=0 time=132s
+  lean/CSTR/CertR2l_2.lean  network 195 (n=4)  rc=0 time=126s
+  lean/CSTR/CertR2l_3.lean  network 197 (n=4)  rc=0 time=126s
+  lean/CSTR/CertR2l_4.lean  network 199 (n=4)  rc=0 time=134s
+  lean/CSTR/CertR2l_5.lean  network 200 (n=4)  rc=0 time=114s
+  lean/CSTR/CertR2l_6.lean  network 210 (n=4)  rc=0 time=157s
+  lean/CSTR/CertR2l_7.lean  network 217 (n=4)  rc=0 time=123s
+  lean/CSTR/CertR2l_8.lean  network 227 (n=4)  rc=0 time=194s
+  lean/CSTR/CertR2l_9.lean  network 234 (n=4)  rc=0 time=143s
+  lean/CSTR/CertR2l_10.lean  network 241 (n=4)  rc=0 time=198s
+  lean/CSTR/CertR2l_11.lean  network 243 (n=4)  rc=0 time=165s
+  lean/CSTR/CertR2l_12.lean  network 244 (n=4)  rc=0 time=99s
+  lean/CSTR/CertR2l_13.lean  network 247 (n=4)  rc=0 time=97s
+  lean/CSTR/CertR2l_14.lean  network 250 (n=4)  rc=0 time=83s
+  lean/CSTR/CertR2l_15.lean  network 257 (n=4)  rc=0 time=78s
+  lean/CSTR/CertR2l_16.lean  network 258 (n=4)  rc=0 time=96s
+  lean/CSTR/CertR2l_17.lean  network 260 (n=4)  rc=0 time=69s
+  lean/CSTR/CertR2l_18.lean  network 262 (n=4)  rc=0 time=73s
+  lean/CSTR/CertR2l_19.lean  network 264 (n=4)  rc=0 time=84s
+  lean/CSTR/CertR2l_20.lean  network 265 (n=4)  rc=0 time=69s
+  lean/CSTR/CertR2l_21.lean  network 266 (n=4)  rc=0 time=72s
+  lean/CSTR/CertR2l_22.lean  network 267 (n=4)  rc=0 time=82s
+  lean/CSTR/CertR2l_23.lean  network 268 (n=4)  rc=0 time=72s
+  lean/CSTR/CertR2l_24.lean  network 269 (n=4)  rc=0 time=75s
+  lean/CSTR/CertR2l_25.lean  network 278 (n=4)  rc=0 time=83s
+  lean/CSTR/CertR2l_26.lean  network 280 (n=4)  rc=0 time=111s
+  lean/CSTR/CertR2l_27.lean  network 282 (n=4)  rc=0 time=105s
+  lean/CSTR/CertR2l_28.lean  network 284 (n=4)  rc=0 time=84s
+  lean/CSTR/CertR2l_29.lean  network 289 (n=4)  rc=0 time=67s
+  lean/CSTR/CertR2l_30.lean  network 290 (n=4)  rc=0 time=96s
+  lean/CSTR/CertR2l_31.lean  network 291 (n=4)  rc=0 time=96s
+  lean/CSTR/CertR2l_32.lean  network 292 (n=4)  rc=0 time=72s
+  lean/CSTR/CertR2l_33.lean  network 334 (n=5)  rc=0 time=689s (-j1, swap)
+  lean/CSTR/CertR2l_34.lean  network 304 (n=5)  rc=0 time=658s
+  lean/CSTR/CertR2l_35.lean  network 330 (n=5)  rc=0 time=616s
+  lean/CSTR/CertR2l_36.lean  network 333 (n=5)  rc=0 time=798s
+  lean/CSTR/CertR2l_37.lean  network 335 (n=5)  rc=0 time=560s
+
+FAILURES / NOT COMPILED
+  342 (n=5): not generated (certificates do not cover all cases)
+  352 (n=5): not generated (certificates do not cover all cases)
+  368 (n=6): BAD: ['rc=137 time=2843s'] -- lean killed by OOM (exit 137); peak ~5.8 GB RAM + 16 GB swap exhausted after 47 min. No Lean error message; file deleted.
+
+NOTES
+  - The prescribed batch of 4 networks (182 195 197 199) was killed by OOM (exit 137, ~5.6 GB RSS on an 8 GB machine);
+    batches were therefore reduced to 1 network per file (memory grows ~65 MB per case lemma: n=4 ~3.3 GB).
+  - n=5 files first OOM'd too (304, 330, 333 at first attempt); they compiled with 'lean -j1' plus swap (~6 GB RAM + ~3 GB swap).
+  - n=6 (368, 364 cases) needs >22 GB; splitting the case lemmas across modules would be required.
