@@ -21,6 +21,9 @@ import numpy as np
 from scipy.optimize import linprog
 
 def directed(net):
+    """Directed reactions. A network given by "directed" (irreversible reactions, e.g. sub-networks of
+    atoms) is used as is; otherwise each entry of "reactions" is a reversible pair."""
+    if net.get("directed"): return [(tuple(a), tuple(b)) for a, b in net["directed"]]
     out = []
     for a, b in net["reactions"]:
         out.append((tuple(a), tuple(b)))
