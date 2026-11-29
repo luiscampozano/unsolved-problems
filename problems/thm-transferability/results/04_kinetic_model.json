@@ -1,0 +1,22 @@
+{
+  "n_total": 568,
+  "n_utilities": 103,
+  "louo_comparison": {
+    "amy_loglinear": {"n": 568, "r2": 0.49871641784597676, "rmse_ug_l": 18.871896328881842, "mae_ug_l": 13.239305289618427, "mape_pct": 36.59504356564176, "bias_ug_l": 0.3029653871683239},
+    "kinetic_dcl2_log": {"n": 568, "r2": 0.37920394934227897, "rmse_ug_l": 21.001401333979256, "mae_ug_l": 15.236579841003747, "mape_pct": 44.27424469255764, "bias_ug_l": 0.23729638112882306},
+    "twophase_nonlinear": {"n": 568, "r2": 0.4075368341642168, "rmse_ug_l": 20.516556902885235, "mae_ug_l": 14.143052774672853, "mape_pct": 36.62210744342894, "bias_ug_l": -2.4890671337344172},
+    "hgbr_all_features": {"n": 568, "r2": 0.5286662384091259, "rmse_ug_l": 18.299451657174426, "mae_ug_l": 12.517984751673021, "mape_pct": 33.09024370994759, "bias_ug_l": -1.7894553325276346}
+  },
+  "sw_to_gw_comparison": {
+    "amy_loglinear": {"n": 38, "r2": -1.8506079250522331, "rmse_ug_l": 34.742761338442264, "mae_ug_l": 27.294961530957895, "mape_pct": 124.737623010001, "bias_ug_l": 24.55853871795111},
+    "kinetic_dcl2_log": {"n": 38, "r2": -0.4840837952690631, "rmse_ug_l": 25.068295211032197, "mae_ug_l": 21.667837961130484, "mape_pct": 115.47328480605444, "bias_ug_l": 19.00454309935883},
+    "twophase_nonlinear": {"n": 38, "r2": -2.2862079883150153, "rmse_ug_l": 37.30294435513741, "mae_ug_l": 26.48495502303809, "mape_pct": 90.6107313589186, "bias_ug_l": 21.328512945612303},
+    "hgbr_all_features": {"n": 38, "r2": -0.8558245620669762, "rmse_ug_l": 28.032643118631285, "mae_ug_l": 24.29456706016605, "mape_pct": 116.9793178708495, "bias_ug_l": 17.832872671805415}
+  },
+  "one_sample_local_anchoring": {
+    "n_eval_samples": 465,
+    "unanchored_kinetic": {"n": 465, "r2": 0.37679505829008564, "rmse_ug_l": 20.9345878248308, "mae_ug_l": 15.072033535476395, "mape_pct": 44.82738331673822, "bias_ug_l": 1.0004718280713507},
+    "anchored_1sample_kinetic": {"n": 465, "r2": 0.2018282940418753, "rmse_ug_l": 23.69174964377039, "mae_ug_l": 17.171252548878876, "mape_pct": 48.102057302638976, "bias_ug_l": 8.110048140958012}
+  },
+  "irreducible_variance_decomposition_hgbr": {"n_samples_ge3": 537, "n_utilities_ge3": 82, "total_resid_var": 337.93631690252676, "between_utility_var": 179.28637124527876, "within_utility_var": 158.649945657248, "between_utility_share_icc": 0.5305330095581042}
+}
