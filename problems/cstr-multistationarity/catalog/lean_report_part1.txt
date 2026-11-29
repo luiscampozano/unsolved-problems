@@ -2,19 +2,19 @@ Part 1 (cert_slices_r3_n3.json, slices[0], 65 networks): certificates and Lean p
 Certificates: scripts/cert_driver.py catalog/classification_r3_n3.json catalog/certs_r3_n3_part1.json 2 3 <ids>
 (certificate run still in progress at this commit)
 
-Ids certified (all cases): 31
-538 566 588 599 620 634 678 685 692 702 710 718 728 734 741 747 757 779 786 793 803 847 881 896 909 921 936 949 960 976 1022
+Ids certified (all cases): 37
+538 566 588 599 620 634 678 685 692 702 710 718 728 734 741 747 757 779 786 793 803 847 881 896 909 921 936 949 960 976 1022 1028 1039 1047 1056 1085 1104
 
-Ids with missing cases: 4
-412(missing 1/13) 668(missing 1/13) 824(missing 1/13) 967(missing 1/13)
+Ids with missing cases: 5
+412(missing 1/13) 668(missing 1/13) 824(missing 1/13) 967(missing 1/13) 1092(missing 1/13)
 
-Ids not yet processed: 30
-1028 1039 1047 1056 1085 1092 1104 1122 1139 1152 1172 1222 1265 1271 1280 1288 1297 1332 1397 1454 1505 1539 1548 1587 1708 1741 1780 1793 1815 1862
+Ids not yet processed: 23
+1122 1139 1152 1172 1222 1265 1271 1280 1288 1297 1332 1397 1454 1505 1539 1548 1587 1708 1741 1780 1793 1815 1862
 
 Note: batches have 3 networks instead of 8. A first 8-network batch (ids 538 566 588 599 620 634 678 685) was killed by the out-of-memory killer (lean peak > 5.6 GB, container limit 6.27 GB; one network ~2.8 GB, +~1 GB per extra network), so it was redone in batches of 3.
 Check: standalone file = lean/CSTR/Field.lean + generated file without imports + #print axioms per network, `lake env lean` from lean/ (Lean v4.33.1, pinned Mathlib).
 
-GOOD files: 10 (30 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
+GOOD files: 12 (36 networks), each prints depends on axioms: [propext, Classical.choice, Quot.sound] for every network, no errors
   lean/CSTR/Cert3p1_1.lean: 538 566 588  (186 s)
   lean/CSTR/Cert3p1_2.lean: 599 620 634  (158 s)
   lean/CSTR/Cert3p1_3.lean: 678 685 692  (148 s)
@@ -25,6 +25,8 @@ GOOD files: 10 (30 networks), each prints depends on axioms: [propext, Classical
   lean/CSTR/Cert3p1_8.lean: 847 881 896  (181 s)
   lean/CSTR/Cert3p1_9.lean: 909 921 936  (168 s)
   lean/CSTR/Cert3p1_10.lean: 949 960 976  (133 s)
+  lean/CSTR/Cert3p1_11.lean: 1022 1028 1039  (161 s)
+  lean/CSTR/Cert3p1_12.lean: 1047 1056 1085  (130 s)
 
 Failed batches: 0
 
