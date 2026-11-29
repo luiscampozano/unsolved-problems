@@ -16,11 +16,11 @@ Reactores de flujo continuo totalmente abiertos (CFSTR): cada especie tiene entr
 | # | Afirmación | Cómo está verificada |
 |---|---|---|
 | 1 | Las redes bimoleculares reversibles de 2 reacciones son 385, no 386; el paper de Joshi y Shiu (2013) cuenta 7 en la partición (2,1,1,1,1,1) con m = 7 y existen 6 | Enumeración exhaustiva en Python (`scripts/enumerate.py`); las otras 14 particiones de m = 7 coinciden con el paper |
-| 2 | De esas 385: 35 multiestacionarias, 243 inyectivas, 107 únicas | 35: Lean (no degeneradas). 243: Lean (teorema general de inyectividad de Craciun–Feinberg demostrado en Lean, `Injective.lean`). 107: Z3 |
-| 3 | 3 reacciones, 2 especies: 151 redes; 81 multiestacionarias, 70 con un solo estado. **Clasificación completa** | 81: Lean (no degeneradas). 13: Lean. 57: Z3 (todas), cvc5 (42), álgebra exacta con Descartes (27) |
-| 4 | 3 reacciones, 3 especies: 1.863 redes; 1.022 multiestacionarias, 841 únicas, **0 abiertas** | Multiestacionarias: Lean (no degeneradas) para 1.020; las otras 2 solo por herencia (Joshi–Shiu). Únicas: 279 Lean, 562 por procedimientos de decisión (Z3; Yices; las 5 más difíciles con la codificación de flujos + Fourier–Motzkin de `scripts/flux_combo.py`, revisada hoja por hoja con Z3) |
+| 2 | De esas 385 (contando las desacopladas, como la Tabla 2 del paper): 35 multiestacionarias, 243 inyectivas, 107 con a lo sumo un estado | 35: Lean (no degeneradas). 243: Lean (teorema general de inyectividad de Craciun–Feinberg demostrado en Lean, `Injective.lean`). 107: Z3 |
+| 3 | 3 reacciones, 2 especies: 151 redes; 81 multiestacionarias, 70 con a lo sumo un estado estacionario positivo. **Clasificación completa** | 81: Lean (no degeneradas). 13: Lean. 57: Z3 (todas), cvc5 (42), álgebra exacta con Descartes (27) |
+| 4 | 3 reacciones, 3 especies: 1.863 redes; 1.022 multiestacionarias, 841 con a lo sumo un estado, **0 abiertas** | Multiestacionarias: Lean (no degeneradas) para 1.020; las otras 2 solo por herencia (Joshi–Shiu). Únicas: 279 Lean, 562 por procedimientos de decisión (Z3; Yices; las 5 más difíciles con la codificación de flujos + Fourier–Motzkin de `scripts/flux_combo.py`, revisada hoja por hoja con Z3) |
 | 5 | 3 redes multiestacionarias no heredadas que el muestreo no encontró: 724, 772, 845 | Modelo de Z3 verificado en racionales exactos; Lean |
-| 6 | 272 átomos de multiestacionariedad (4 de 2 especies; 247 de 3 especies con 3 reacciones; 21 con 4) | Multiestacionariedad: Lean (no degenerada). Minimalidad: Z3 (quitar cualquier reacción o especie da *unsat*) |
+| 6 | 272 átomos de multiestacionariedad (lista no necesariamente completa: solo se buscaron a partir de redes no heredadas) (4 de 2 especies; 247 de 3 especies con 3 reacciones; 21 con 4) | Multiestacionariedad: Lean (no degenerada). Minimalidad: Z3 (quitar cualquier reacción o especie da *unsat*) |
 
 ## Puntos débiles que conviene atacar
 
@@ -35,3 +35,17 @@ Reactores de flujo continuo totalmente abiertos (CFSTR): cada especie tiene entr
 
 - Lean 4 v4.33.1 + Mathlib (rev en `lean/lakefile.toml`): `lake build` en `lean/`; cada archivo imprime los axiomas usados (solo `propext`, `Classical.choice`, `Quot.sound`).
 - Python 3 con `sympy`, `scipy`, `z3-solver`, `cvc5`: los scripts están en `scripts/`; los resultados, en `catalog/*.json`.
+
+## Revisión de Gemini (28 nov 2026) y respuesta
+
+| # | Punto de Gemini | Estado |
+|---|---|---|
+| 1 | `flux_fm.py` daría unsat falso con patrones que contienen yᵢ = 1 | Correcto como bug; no afectaba a las 5 redes (sus patrones no tienen ceros). Corregido: aserción que prohíbe esos patrones |
+| 2 | La sustitución de igualdades podía perder la región A = 0 ∧ B = 0; además el bucle no actualizaba las igualdades restantes | Correcto. Corregido con `subst_branches` (dos ramas exactas, recursiva). Las 5 redes se volvieron a demostrar: todas unsat; Z3 coincide en 56 hojas, 1 desconocida, 0 desacuerdos |
+| 3 | Los 272 átomos pueden no ser todos | Correcto. Se aclara el alcance; la completitud queda pendiente (buscar en las 758 redes heredadas) |
+| 4 | "Un solo estado" debe ser "a lo sumo uno" | Correcto. Corregido en todo el texto |
+| 5 | `zsign` podía dar resultados distintos en dos llamadas | Correcto. Corregido: el signo se calcula una vez y se guarda |
+| 6 | Los solucionadores no dan certificados | Correcto; es la principal limitación. Pendiente: certificados (Positivstellensatz / sumas de cuadrados) verificados en Lean |
+| 7 | 385 incluye redes desacopladas, aunque el texto del paper dice quitarlas | Aclarado en el README |
+| 8 | `detL`/`jac` de Lean no están ligados a `Matrix.det` ni a la derivada | Correcto; anotado como pendiente |
+| 9 | Contradicciones en el README (red 384, no degeneración) | Corregidas |

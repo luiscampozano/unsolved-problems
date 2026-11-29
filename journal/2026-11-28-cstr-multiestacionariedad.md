@@ -82,6 +82,9 @@ Dejamos Left to Solve: los problemas fáciles se agotan en minutos porque compit
 - **Controles:** Z3 revisó cada hoja: 43 de acuerdo, 1 sin respuesta, 0 en desacuerdo. En las multiestacionarias 724, 772 y 845, el método deja abierto justo el caso de sus dos estados, como debe ser.
 - **Errores en el camino:** la eliminación completa con las tres reacciones a la vez explotó en tamaño; el margen positivo de 10⁻⁸ que pareció indicar multiestacionariedad era ruido numérico (la verificación exacta lo descartó).
 
+### Revisión de Gemini (28 nov, noche)
+Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código: tres bugs reales en los scripts de flujos (patrones con yᵢ = 1, sustitución de igualdades que podía perder la región A = 0 ∧ B = 0, y signos que podían cambiar entre dos llamadas). Los corregí y **repetí las demostraciones de las 5 redes difíciles: siguen saliendo imposibles**, y los controles siguen fallando donde deben. También aclaré que "único" significa "a lo sumo un estado estacionario", que la lista de 272 átomos no está demostrada completa, y arreglé dos contradicciones del README. Detalle en `REVIEW.md`.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 

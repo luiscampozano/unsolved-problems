@@ -12,7 +12,13 @@ import yices_case as Y
 from z3_split import patterns
 from flux_fm import rows_for, fm, smt
 
+_SIGN_CACHE = {}
 def zsign(expr, side, Ys):
+    key = (str(sp.expand(expr)), tuple(map(str, side[0])), tuple(map(str, side[1])))
+    if key in _SIGN_CACHE: return _SIGN_CACHE[key]
+    _SIGN_CACHE[key] = _zsign(expr, side, Ys); return _SIGN_CACHE[key]
+
+def _zsign(expr, side, Ys):
     env = {str(s): z3.Real(str(s)) for s in Ys}
     Z = lambda e: eval(str(e).replace("^", "**"), {}, env)
     base = [env[str(s)] > 0 for s in Ys] + [Z(e) > 0 for e in side[0]] + [Z(e) == 0 for e in side[1]]
@@ -61,19 +67,10 @@ if __name__ == "__main__":
             Ys, K, phi, psi, rows, side = rows_for(nets[i], pat, q, gs)
             rows = fm(rows, psi)
             for lv, (r2, sd) in enumerate(leaves(rows, phi, Ys, (side, []))):
-                pos_side, eqs = list(sd[0]), list(sd[1])
-                # substitute equalities that are linear in some y (exact; the dropped variable is
-                # recovered from the equation, and its positivity is kept as a side condition)
-                for e in list(eqs):
-                    for v in Ys:
-                        if sp.degree(e, v) == 1:
-                            sol = sp.solve(e, v)
-                            if len(sol) == 1:
-                                pos_side.append(sp.together(sol[0]))
-                                r2 = [sp.expand(sp.numer(sp.together(r.subs(v, sol[0]))) * sp.denom(sp.together(r.subs(v, sol[0])))) for r in r2]
-                                pos_side = [sp.expand(sp.numer(sp.together(c.subs(v, sol[0]))) * sp.denom(sp.together(c.subs(v, sol[0])))) for c in pos_side]
-                                eqs = [sp.expand(sp.numer(sp.together(c.subs(v, sol[0])))) for c in eqs if c is not e]
-                                break
-                txt = smt(Ys, K, r2, pos_side, (), eqs)
-                t = time.time(); v = Y.yices(txt, tmo)
+                from flux_fm import subst_branches
+                vs = []
+                for rr, pp, ee in subst_branches(Ys, r2, list(sd[0]), list(sd[1])):
+                    vs.append(Y.yices(smt(Ys, K, rr, pp, (), ee), tmo))
+                v = "unsat" if all(x == "unsat" for x in vs) else ("sat" if "sat" in vs else "/".join(vs))
+                t = time.time()
                 print(i, pat, f"g{'>' if gs > 0 else '<'}0 leaf {lv}", "eq-sides" if sd[1] else "", v, f"{time.time()-t:.1f}s", len(r2), "rows", flush=True)

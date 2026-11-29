@@ -13,19 +13,6 @@ from flux_fm import rows_for, fm, smt
 
 PATS = {'1550': (-1, -1, -1), '323': (-1, 1, -1), '933': (-1, -1, 1), '657': (-1, -1, 1), '1568': (-1, -1, -1)}
 
-def subst_eqs(Ys, r2, pos, eqs):
-    pos, eqs = list(pos), list(eqs)
-    for e in list(eqs):
-        for v in Ys:
-            if sp.degree(e, v) == 1:
-                sol = sp.solve(e, v)
-                if len(sol) == 1:
-                    T = lambda c: sp.expand(sp.numer(sp.together(c.subs(v, sol[0]))) * sp.denom(sp.together(c.subs(v, sol[0]))))
-                    pos = [T(c) for c in pos + [sp.together(sol[0])]]; r2 = [T(r) for r in r2]
-                    eqs = [sp.expand(sp.numer(sp.together(c.subs(v, sol[0])))) for c in eqs if c is not e]
-                    break
-    return r2, pos, eqs
-
 def leaves_of(net, pat, q, gs, extra_pos, extra_eq):
     Ys, K, phi, psi, rows, side = rows_for(net, pat, q, gs, extra_pos)
     rows = fm(rows, psi)
@@ -40,9 +27,12 @@ def crosscheck(txt, v):
     return v
 
 def run_leaf(Ys, K, r2, sd, tmo):
-    r2, pos, eqs = subst_eqs(Ys, r2, sd[0], sd[1])
-    txt = smt(Ys, K, r2, pos, (), eqs)
-    return crosscheck(txt, Y.yices(txt, tmo))
+    from flux_fm import subst_branches
+    res = []
+    for rr, pp, ee in subst_branches(Ys, r2, list(sd[0]), list(sd[1])):
+        txt = smt(Ys, K, rr, pp, (), ee)
+        res.append(crosscheck(txt, Y.yices(txt, tmo)))
+    return "unsat" if all(x == "unsat" for x in res) else ("sat" if "sat" in res else "unknown/" + "/".join(res))
 
 def g0(net, pat, q, extra_pos, extra_eq, tmo):
     smt0, cons = FC.formula(net, pat, q, 0)

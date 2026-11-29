@@ -22,6 +22,7 @@ def rows_for(net, pat, q, gsign, extra_side=()):
     a, b = R[q]; g = mono(a) - mono(b)
     rows = []   # expressions that must be > 0
     side = []   # polynomial side conditions (in y only), > 0
+    assert all(p != 0 for p in pat), "flux encoding implemented only for patterns without y_i = 1"
     for i, p in enumerate(pat):
         S = [C.counts(bb, n)[i] - C.counts(aa, n)[i] for aa, bb in R]
         Ni = sum(S[r] * K[r] * (mono(R[r][0]) - 1) for r in others) + S[q] * (psi - phi)
@@ -69,3 +70,28 @@ if __name__ == "__main__":
             t = time.time(); v = Y.yices(smt(Ys, K, rows, side, (phi,)), tmo)
             out.append(f"g{'>' if gs > 0 else '<'}0:{v}({time.time()-t:.1f}s,{len(rows)} rows)")
         print(i, pat, " ".join(out), flush=True)
+
+
+def subst_branches(Ys, rows, pos, eqs):
+    """Remove equalities e = A*v + B = 0 (linear in some y-variable v) exactly, by branching:
+    A != 0: v = -B/A is substituted; every strict inequality c > 0 becomes numer*denom > 0 (same
+            sign since denom != 0), the positivity v > 0 is kept the same way, and A^2 > 0 is added;
+    A = 0:  then B = 0 too; both are kept as equalities, v is not eliminated.
+    Equalities not linear in any variable are kept as they are. Returns a list of branches
+    (rows, pos, eqs) whose union is exactly the original set."""
+    if not eqs: return [(rows, pos, eqs)]
+    e, rest = sp.expand(eqs[0]), list(eqs[1:])
+    for v in Ys:
+        if sp.degree(e, v) == 1:
+            A = sp.expand(e.coeff(v, 1)); B = sp.expand(e - A * v)
+            sol = -B / A
+            def T(c):
+                t = sp.together(sp.sympify(c).subs(v, sol)); return sp.expand(sp.numer(t) * sp.denom(t))
+            def Te(c):
+                return sp.expand(sp.numer(sp.together(sp.sympify(c).subs(v, sol))))
+            out = subst_branches(Ys, [T(r) for r in rows], [T(c) for c in pos] + [T(sol), sp.expand(A ** 2)], [Te(c) for c in rest])
+            if not (A.is_number and A != 0):
+                out += subst_branches(Ys, rows, pos, rest + [A, B]) if A != 0 else []
+            return out
+    tail = subst_branches(Ys, rows, pos, rest)
+    return [(r, p, [e] + q) for r, p, q in tail]
