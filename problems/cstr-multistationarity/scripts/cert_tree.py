@@ -38,10 +38,15 @@ if __name__ == "__main__":
     for c in cands:
         if c.is_number or any(sp.expand(c - x) == 0 or sp.expand(c + x) == 0 for x in seen): continue
         seen.append(c)
-    for Q in [(q,) for q in pairs] + [()] + list(itertools.combinations(pairs, 2)):
+    import os
+    order = os.environ.get("QORDER", "single")
+    Qs = [(q,) for q in pairs] + [()] + list(itertools.combinations(pairs, 2))
+    if order == "pairs": Qs = list(itertools.combinations(pairs, 2)) + [(q,) for q in pairs]
+    depth = int(os.environ.get("DEPTH", "3"))
+    for Q in Qs:
         res = {}; t0 = time.time()
         for S_ in itertools.product((1, -1, 0), repeat=len(Q)):
-            r = solve(net, pat, Q, S_, [], [], seen, 3)
+            r = solve(net, pat, Q, S_, [], [], seen, depth)
             print(Q, S_, "ok" if r else "FAIL", f"{time.time()-t0:.0f}s", flush=True)
             if r is None: break
             res[str(S_)] = r

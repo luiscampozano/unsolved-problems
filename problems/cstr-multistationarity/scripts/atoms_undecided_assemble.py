@@ -22,7 +22,7 @@ for i, (k, v) in enumerate(d.items()):
         t = trees.get((json.dumps(R), p))
         if t:
             net = {"n": 3, "directed": [tuple(map(tuple, r)) for r in R], "reactions": []}
-            cs[p] = TG.convert(net, ast.literal_eval(p), tuple(t["Q"]), t["tree"])
+            cs[p] = {"method": "tree", "Q": t["Q"], "tree": t["tree"]}
         else:
             missing.append((i, p))
     certs[str(i)] = cs

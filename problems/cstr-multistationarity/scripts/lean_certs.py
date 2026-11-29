@@ -147,23 +147,20 @@ def gen(net, certs, nid):
         else:
             if method == "flux": Q = [cert["pair"]]; subs = {(sc["gsign"],): sc for sc in cert["subcases"]}; Hs = []
             elif method == "fluxm": Q = cert["Q"]; subs = {tuple(sc["S"]): sc for sc in cert["subcases"]}; Hs = []
+            elif method == "tree": Q = cert["Q"]; Hs = []
             else:
                 Q = cert["Q"]; Hs = [zpoly(h) for h in cert["H"]]
                 subs = {tuple(sc["S"]) + tuple(sc["HS"]): sc for sc in cert["subcases"]}
             g = {q: sp.expand(mono(A[q]) - mono(B[q])) for q in Q}
             phi = {q: kpL[q] - kpL[q + 1] for q in Q}
             psi = {q: kpL[q] * mono(A[q]) - kpL[q + 1] * mono(B[q]) for q in Q}
-            splits = [f"rcases lt_trichotomy {lean(g[q])} 0 with hg{q} | hg{q} | hg{q}" for q in Q] + [f"rcases lt_trichotomy {lean(h)} 0 with hh{t} | hh{t} | hh{t}" for t, h in enumerate(Hs)]
-            b.append("  " + " <;> ".join(splits))
-            for SS in itertools.product((-1, 0, 1), repeat=len(Q) + len(Hs)):
-                S_, HS_ = SS[:len(Q)], SS[len(Q):]
-                sc = subs[SS]
+            def cell(S_, HS_, Hs, Hstr, sc):
                 if method == "flux": built = CF.build(net, pat, Q[0], S_[0])
                 elif method == "fluxm": built = CM.build(net, pat, Q, S_)
-                else: built = CM.build(net, pat, Q, S_, [sp.sympify(h, locals=loc) for h in cert["H"]], HS_)
+                else: built = CM.build(net, pat, Q, S_, [sp.sympify(h, locals=loc) for h in Hstr], HS_)
                 rows_c = built[3]; nposrows = len(rowf)
                 rf = list(rowf); gf = list(genf); pre = []
-                allpos = dict(posval)
+                allpos.clear(); allpos.update(posval)
                 for q, s_ in zip(Q, S_):
                     if s_ != 0:
                         pre.append(f"have hgs{q} : 0 < {lean(s_ * g[q])} := by linear_combination ({-s_} : ℝ) * hg{q}" if False else f"have hgs{q} : 0 < {lean(s_ * g[q])} := by linarith"); gf.append(f"hgs{q}"); allpos[f"hgs{q}"] = s_ * g[q]
@@ -213,8 +210,26 @@ def gen(net, certs, nid):
                             tt = int(key[1:]); zav.append((f"q{len(zav)}", f"mul_eq_zero_of_right {lean(mm)} hh{tt}", mm * Hs[tt]))
                         else:
                             zav.append((f"q{len(zav)}", f"mul_eq_zero_of_right {lean(mm)} hg{key}", mm * g[key]))
-                lines = finish(sc["terms"], rf, gf, zav, None, pre)
-                b.append("  · " + "\n    ".join(lines))
+                return finish(sc["terms"], rf, gf, zav, None, pre)
+            def bullet(lines): return ["· " + lines[0]] + ["  " + l for l in lines[1:]]
+            def emit(node, S_, Hstr, HS_):
+                if "leaf" in node: return cell(S_, tuple(HS_), [zpoly(h) for h in Hstr], list(Hstr), node["leaf"])
+                t = len(Hstr); h = node["split"]
+                out_ = [f"rcases lt_trichotomy {lean(zpoly(h))} 0 with hh{t} | hh{t} | hh{t}"]
+                for s in (-1, 0, 1): out_ += bullet(emit(node["subs"][str(s)], S_, Hstr + [h], HS_ + [s]))
+                return out_
+            if method == "tree":
+                if Q: b.append("  " + " <;> ".join(f"rcases lt_trichotomy {lean(g[q])} 0 with hg{q} | hg{q} | hg{q}" for q in Q))
+                for S_ in itertools.product((-1, 0, 1), repeat=len(Q)):
+                    lines = emit(cert["tree"][str(S_)], S_, [], [])
+                    b.append("\n".join("  " + l for l in (bullet(lines) if Q else lines)))
+            else:
+                splits = [f"rcases lt_trichotomy {lean(g[q])} 0 with hg{q} | hg{q} | hg{q}" for q in Q] + [f"rcases lt_trichotomy {lean(h)} 0 with hh{t} | hh{t} | hh{t}" for t, h in enumerate(Hs)]
+                b.append("  " + " <;> ".join(splits))
+                for SS in itertools.product((-1, 0, 1), repeat=len(Q) + len(Hs)):
+                    S_, HS_ = SS[:len(Q)], SS[len(Q):]
+                    lines = cell(S_, HS_, Hs, cert.get("H", []), subs[SS])
+                    b.append("  · " + "\n    ".join(lines))
         out.append("\n".join(b))
     # main theorem
     args = "k u d x y hk hu hd hx hy hfx hfy"; sargs = "k u d y x hk hu hd hy hx hfy hfx"
