@@ -15,7 +15,7 @@ Missing cases: 10
 1710 missing 1 8953s
 1827 missing 1 9561s
 
-GOOD Lean files: 12
+GOOD Lean files: 13
   lean/CSTR/Cert3p3_2.lean: 493 549 593 605
   lean/CSTR/Cert3p3_3.lean: 625 680 687 694
   lean/CSTR/Cert3p3_4.lean: 706 712 720 730 736 743 753 759
@@ -28,6 +28,7 @@ GOOD Lean files: 12
   lean/CSTR/Cert3p3_15.lean: 1094 1109 1129 1141
   lean/CSTR/Cert3p3_17.lean: 1158 1176 1227 1267
   lean/CSTR/Cert3p3_18.lean: 1282 1290 1353 1401
+  lean/CSTR/Cert3p3_19.lean: 1468 1507 1657 1756 1784 1795
 
 Generator failures (network skipped): 0
 
