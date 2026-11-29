@@ -43,7 +43,10 @@ def run(name, cons, timeout=120000):
 
 
 O1, S1, N1, O2, S2, N2 = z3.Reals('O1 S1 N1 O2 S2 N2')
-run("A: dos coexistencias", base + coex(O1, S1, N1) + coex(O2, S2, N2) + [O1 < O2])
+import os
+TB = int(os.environ.get("Z3_TIMEOUT_B", "120000"))
+if os.environ.get("ONLY_B") != "1":
+    run("A: dos coexistencias", base + coex(O1, S1, N1) + coex(O2, S2, N2) + [O1 < O2])
 
 O0, S0 = z3.Reals('O0 S0')
 N0 = Nin - Q(P['iXB'] * P['YH']) * (Sin - S0)
@@ -51,4 +54,4 @@ honly = [O0 > 0, O0 < Osat, S0 > 0, S0 < Sin,
          Q(P['muHm']) * S0 * O0 == mH * (Q(P['KS']) + S0) * (Q(P['KOH']) + O0),
          kap * (Osat - O0) == Q(1 - P['YH']) * (Sin - S0),
          z3.Or(N0 <= 0, Q(P['muAm']) * N0 * O0 <= mA * (Q(P['KNH']) + N0) * (Q(P['KOA']) + O0))]
-run("B: coexistencia + solo-heterótrofos no invadible", base + coex(O1, S1, N1) + honly)
+run("B: coexistencia + solo-heterótrofos no invadible", base + coex(O1, S1, N1) + honly, timeout=TB)

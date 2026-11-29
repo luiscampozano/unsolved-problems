@@ -84,6 +84,7 @@ Traducción a lenguaje de planta, revisión externa de Gemini, paper en español
 ### Fase 3 — ASM1 completo (BSM1, 8 procesos, 12 estados)
 - **kLa fijo:** 160 combinaciones (4 TRH × 5 TRS × 8 kLa), 6 arranques aleatorios cada una, integración ≥ 1.500 d: siempre un solo estado final estable.
 - **OD fijo (control ideal):** 140 combinaciones; 8 marcadas como "biestables" eran falsas: están en el umbral de nitrificación, con tasa de invasión ±0,001–0,002 d⁻¹ (tiempo característico 450–1.000 d).
+- **Planta BSM1 completa** (2 tanques anóxicos + 3 aerobios, Q_a y Q_r, sedimentador ideal): primero comprobé que reproduce el estado abierto de referencia en el tanque 5 (OD 0,49; NO₃ 10,5; X_BA 163, contra ~0,49 / 10,4 / 149 con sedimentador real). Luego 120 combinaciones (purga 120–1.200 m³/d → TRS 2,7–25 d; Q_a/Q_0 = 0, 1, 3, 5; aire ×0,15 a ×1,5), 5 arranques aleatorios: siempre un solo estado final.
 - **Afluente particulado sin biomasa:** biestable en todo el barrido (como predice L1.3 b). Con 0,1 mg/L de X_BH en el afluente desaparece a TRS ≥ 10 d; a TRS = 3 d aguanta hasta 0,1 mg/L.
 
 ### Errores y lecciones
