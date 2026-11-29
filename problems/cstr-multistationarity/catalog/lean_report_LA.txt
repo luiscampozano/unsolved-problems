@@ -16,11 +16,15 @@ GOOD files:
   lean/CSTR/Cert3LA_13.lean  (111s)  ids: 320 327 334 336
   lean/CSTR/Cert3LA_14.lean  (115s)  ids: 338 341 349 368
   lean/CSTR/Cert3LA_15.lean  (114s)  ids: 382 387 407 417
+  lean/CSTR/Cert3LA_16.lean  (154s)  ids: 421 449 459 465
+  lean/CSTR/Cert3LA_17.lean  (109s)  ids: 469 482 489 500
 
 Failed batches:
   batch 8 (rc=137, 296s) ids: 304 306 308 317 320 327 334 336
-    killed (rc=137, out of memory)
+    killed (rc=137, out of memory, >~6 GB); file deleted; ids re-generated and compiled in halves of 4 (see Cert3LA_12..17)
   batch 9 (rc=137, 203s) ids: 338 341 349 368 382 387 407 417
-    killed (rc=137, out of memory)
+    killed (rc=137, out of memory, >~6 GB); file deleted; ids re-generated and compiled in halves of 4 (see Cert3LA_12..17)
   batch 10 (rc=137, 208s) ids: 421 449 459 465 469 482 489 500
-    killed (rc=137, out of memory)
+    killed (rc=137, out of memory, >~6 GB); file deleted; ids re-generated and compiled in halves of 4 (see Cert3LA_12..17)
+
+Coverage: all 84 ids are proved in GOOD files (batch 2 first OOM-killed when run in parallel, then GOOD alone).
