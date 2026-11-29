@@ -9,9 +9,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path("thm_work/data/csv")
-OUT_DATA = Path("thm_work/data/icr_sds_clean.csv")
-OUT_JSON = Path("thm_work/results/01_audit_summary.json")
+DATA_DIR = Path("data/csv")
+OUT_DATA = Path("data/icr_sds_clean.csv")
+OUT_JSON = Path("results/01_audit_summary.json")
+OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
 
 
 def clean_sentinels(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
@@ -85,6 +86,29 @@ def main() -> None:
     df["DTHM_SDS"] = df["TTHM_SDS"] - df["TTHM_FIN"]
     df["IS_FREE_CL2"] = (df["WTP_DIS"] == "CL2") & (df["DS_DIS"] == "CL2")
     df.to_csv(OUT_DATA, index=False)
+
+    free = df[df["IS_FREE_CL2"]].copy()
+    complete_core = free.dropna(subset=["TTHM_SDS", "TOC_FIN", "UV254_FIN", "PH_SDS", "TEMP_SDS", "DSCNT_TM", "CL2_DOSE_PLANT"])
+    complete_br = complete_core.dropna(subset=["BR_RAW_MGL"])
+    complete_dcl2 = complete_core.dropna(subset=["FCL2_FIN", "FCL2_SDS"])
+
+    summary = {
+        "total_sds_rows": int(len(df)),
+        "free_cl2_sds_rows": int(len(free)),
+        "free_cl2_utilities": int(free["ICRPWSID"].nunique()),
+        "free_cl2_plants": int(free[["ICRPWSID", "ICRWTPID"]].drop_duplicates().shape[0]),
+        "free_cl2_by_source": {str(k): int(v) for k, v in free["MSRC_CAT"].value_counts(dropna=False).to_dict().items()},
+        "complete_core_rows": int(len(complete_core)),
+        "complete_core_utilities": int(complete_core["ICRPWSID"].nunique()),
+        "complete_core_by_source": {str(k): int(v) for k, v in complete_core["MSRC_CAT"].value_counts(dropna=False).to_dict().items()},
+        "complete_with_bromide_rows": int(len(complete_br)),
+        "complete_with_bromide_utilities": int(complete_br["ICRPWSID"].nunique()),
+        "complete_with_dcl2_rows": int(len(complete_dcl2)),
+        "complete_with_dcl2_utilities": int(complete_dcl2["ICRPWSID"].nunique()),
+        "positive_dcl2_rows": int((complete_dcl2["DCL2_SDS"] > 0).sum()),
+    }
+    OUT_JSON.write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
