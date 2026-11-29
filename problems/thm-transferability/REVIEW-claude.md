@@ -57,3 +57,11 @@ Pendiente antes de Zenodo (no se puede cerrar desde el código):
 - **Citar con página** el origen de la unidad µmol/L de Amy et al. (1987, JAWWA 79(7):89–97) y la ecuación de Amy et al. (1998) con t^0,263 del manual del EPA WTP Model v2.0. No pude verificar ninguna de las dos en fuentes primarias accesibles; si no se confirman, el paper debe presentar ambas variantes como supuestos.
 
 **Veredicto:** listo para redactar el paper, con ese pendiente de citas.
+
+---
+
+## Pendiente de citas: cerrado (2026-11-29)
+- **Amy et al. (1987):** Rodriguez, Sérodes y Morin (2000), *J. Water Supply Res. Technol.–AQUA* 49(2):57–73, tabla 1, da la salida en **µmol/L** y el bromuro en **µg/L** (el script anterior usaba mg/L). Con la masa molar medida de cada muestra: RMSE 24,53 µg/L.
+- **Amy et al. (1998):** el manual del EPA WTP Model v2.0 (2001) confirma **t^0,263** (ec. 5-130, p. 91). Pero esa es la ecuación para **agua cruda**; para agua tratada el manual usa la ec. 5-138 (p. 95), que es la adecuada para las muestras del ICR. Resultado: RMSE 26,94 µg/L; solo el 29,8 % de las muestras está dentro de los límites de calibración.
+- **Sohn et al. (2004), versión UV254:** no se encontró en ninguna fuente primaria; se retiró del análisis.
+- Script nuevo: `scripts/06_published_equations_verified.py`. La conclusión no cambia: todas las ecuaciones publicadas subestiman (sesgo −11,7 a −17,5 µg/L) y tienen RMSE de 24,5–27 µg/L.

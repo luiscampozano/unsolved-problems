@@ -7,10 +7,11 @@
 
 ## 1. Resumen ejecutivo (corregido tras revisión cruzada de Claude)
 
-1. **Ecuaciones publicadas sin recalibración (`02_reproduce_amy.py`, n=597 muestras SDS de 108 empresas con cloro libre):**
-   - **Amy et al. (1987)** (salida en µmol/L convertida a µg/L con 119.38 g/mol): R² = -0.365, RMSE = 31.20 µg/L, sesgo -24.01 µg/L.
-   - **Amy et al. (1998)** (ecuación oficial EPA WTP Model v2.0 con t^0.263): R² = 0.133, RMSE = 24.87 µg/L (Br⁻ en µg/L) / R² = -0.454, RMSE = 32.20 µg/L (Br⁻ en mg/L).
-   - **Sohn et al. (2004)** (UV254, Br⁻ en µg/L): R² = 0.200, RMSE = 23.89 µg/L.
+1. **Ecuaciones publicadas sin recalibración, con unidades verificadas en fuentes primarias (`06_published_equations_verified.py`, n=597 muestras SDS de 108 empresas con cloro libre):**
+   - **Amy, Chadik y Chowdhury (1987)**, unidades según Rodriguez, Sérodes y Morin (2000, *J. Water Supply Res. Technol.–AQUA* 49(2), tabla 1): THM en µmol/L y bromuro en µg/L. Convertida a µg/L con la masa molar de THM de cada muestra (mediana 159,9 g/mol): R² = 0,156, RMSE = 24,53 µg/L, sesgo −13,75 µg/L.
+   - **Amy et al. (1998), ecuación para agua cruda** (manual del EPA WTP Model v2.0, ec. 5-130, p. 91; t^0,263): R² = 0,133, RMSE = 24,87 µg/L, sesgo −11,72 µg/L.
+   - **Amy et al. (1998), ecuación para agua coagulada/tratada** (mismo manual, ec. 5-138, p. 95; usa TOC×UVA, que es lo que corresponde a las muestras del ICR, tomadas tras el tratamiento): R² = −0,017, RMSE = 26,94 µg/L, sesgo −17,53 µg/L. Solo el 29,8 % de las muestras cae dentro de los límites de calibración del manual; dentro de ellos (n=178) el RMSE es 26,44 µg/L.
+   - La ecuación de Sohn et al. (2004) con UV254 que se usaba en la versión anterior se retiró: no se pudieron verificar sus coeficientes en una fuente primaria.
 2. **Degradación al transferir entre regiones (`02_reproduce_amy.py`):**
    - En la Región EPA 4 (agua superficial, n=114, 19 empresas), el ajuste dentro de muestra da RMSE = 11.35 µg/L (R² = 0.609), pero en validación justa **LOUO dentro de la Región 4** el RMSE es **15.50 µg/L** (R² = 0.270).
    - Trasladado al resto de regiones de EE. UU. (agua superficial, n=411): RMSE = 18.68 µg/L (R² = 0.460), una degradación real de **+20.5 %** frente al LOUO intra-regional.
@@ -44,7 +45,7 @@
 
 ## 3. Qué significa esto en lenguaje de planta (para el operador)
 
-- **Por qué no basta copiar fórmulas de la literatura:** usar Amy et al. (1987/1998) o Sohn et al. (2004) sin recalibración local genera errores de 24–32 µg/L frente a un límite regulatorio de 80 µg/L.
+- **Por qué no basta copiar fórmulas de la literatura:** usar las ecuaciones de Amy et al. (1987, 1998) sin recalibración local genera errores de 24,5–27 µg/L, siempre subestimando (11,7–17,5 µg/L), frente a un límite regulatorio de 80 µg/L.
 - **El riesgo al cambiar de fuente (río ↔ pozo):** un modelo calibrado en agua superficial sobreestima sistemáticamente los THM en agua subterránea (+24.6 a +32.7 µg/L). El cloro consumido explica el mecanismo (menor reactividad del agua subterránea), pero como `FCL2_SDS` se mide al final del ensayo, sin él la mejora *a priori* desde agua cruda se reduce a -8.8 %.
 - **Por qué no existe aún un modelo universal con datos rutinarios:** entre 31 % y 55 % del error restante (ANOVA ICC = 0.45) es un sesgo propio de cada planta/cuenca que ni TOC, ni UV254, ni SUVA254, ni el bromuro capturan.
 - **Qué variables faltan en planta para cerrar la brecha:**
@@ -64,4 +65,5 @@ python3 scripts/02_reproduce_amy.py
 python3 scripts/03_cross_source_failure.py
 python3 scripts/04_kinetic_model.py
 python3 scripts/05_diagnose_and_plot.py
+python3 scripts/06_published_equations_verified.py
 ```
