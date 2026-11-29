@@ -4,7 +4,7 @@ ids certified (all cases covered) [54]: 546 571 591 604 621 652 669 679 686 693 
 
 ids with missing cases [10]: 415 (missing 1), 825 (missing 1), 1266 (missing 1), 1272 (missing 1), 1281 (missing 1), 1289 (missing 1), 1313 (missing 2), 1541 (missing 1), 1549 (missing 1), 1783 (missing 2)
 
-GOOD Lean files (compiled, axioms [propext, Classical.choice, Quot.sound]) [10]:
+GOOD Lean files (compiled, axioms [propext, Classical.choice, Quot.sound]) [12]:
   lean/CSTR/Cert3p2_1.lean: 968 977 1023 1032 1041 1049 1078 1087
   lean/CSTR/Cert3p2_3.lean: 546 571 591 604
   lean/CSTR/Cert3p2_4.lean: 621 652 669 679
@@ -15,6 +15,8 @@ GOOD Lean files (compiled, axioms [propext, Classical.choice, Quot.sound]) [10]:
   lean/CSTR/Cert3p2_11.lean: 897 910 922 939 950 962 1093 1106
   lean/CSTR/Cert3p2_14.lean: 1128 1140
   lean/CSTR/Cert3p2_15.lean: 1153 1173
+  lean/CSTR/Cert3p2_16.lean: 1224 1338 1399 1458
+  lean/CSTR/Cert3p2_17.lean: 1506 1606 1709 1755 1794 1826
 
 failed batches [0]:
 
