@@ -83,6 +83,9 @@ matemático es correcto; su relevancia de planta es baja.
 | C8 | Dos "histéresis" numéricas eran transitorios lentos cerca del umbral de nitrificación | `fase3_diag.py`, `fase3_do_diag.py` |
 | C9 | El contraejemplo B6 desaparece con X_H,in = 10 mg/L (con 1 mg/L no) | `fase6_asm3_kla_full.py 92.4` (`ASM3_COMPLETO=1`, `XHIN=…`), `fase6_asm3_kla_verifica.py` |
 | C10 | Mismo modelo en caja plausible (parámetros ×e^{±0,5}, TRS 3–30 d, sólidos ≤ 8 g/L): 1.366 casos sin biestabilidad para kLa 5–400 d⁻¹ (contando el estado sin nitrificantes no invadible); 3 búsquedas adversariales: q(O) siempre creciente (pendiente log-log mínima +0,025). En caja amplia: 2/1.308 biestables, ambos con sólidos > 12 g/L | `fase6_asm3_kla_estados.py`, `fase6_asm3_kla_plaus.py`, `fase6_asm3_kla_q.py` |
+| C11 | ASM3 + nitrificantes con kLa fijo, **cinética ASM3 por defecto**, TRS 3–30 d, S_S,in 20–400, X_S,in 20–600, N_in 10–60: q(O) y q_H(O) siempre crecientes (pendiente log-log mínima +0,05 y +0,08) y X_A cruza a positivo una sola vez, en 3.000 casos: una coexistencia y sin histéresis. Prueba con intervalos intentada y no terminada (`fase9_asm3_kla_prueba.py`, ver su encabezado) | `fase9_asm3_defecto_muestreo.py` |
+
+Propuesta para probar la teoría en reactores reales: `PROPUESTA-EXPERIMENTAL.md` (revísala también: ¿las predicciones son refutables y el protocolo es correcto?).
 
 ## 5. Puntos débiles que conviene atacar
 1. **Fidelidad del modelo en Lean.** Las ecuaciones de equilibrio se escribieron a mano desde ASM1/ASM3. Revisa

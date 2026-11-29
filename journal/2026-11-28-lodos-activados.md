@@ -403,3 +403,34 @@ Pedido de Luis: entregar a Gemini algo terminado, sin pendientes abiertos.
 - Intenté extender A9 a kLa fijo (L2.4 con N exacto) y no lo logré: el paso "si sube el O, sube X_H" de L2.4 usaba
   que X_A es afín en X_H, y con la cadena exacta solo tengo una desigualdad. Queda cubierto solo por ASM1 completo
   (C1, C2), dicho así en REVIEW.
+
+## Sesión 7 (29 nov, 12:18–): prueba asistida en rango realista y propuesta experimental
+
+Pedido de Luis: intentar la prueba con intervalos de lo que quedó como evidencia numérica, y dejar lo experimental
+como propuesta para que otros pongan a prueba la teoría.
+
+### Prueba con intervalos de ASM3 + nitrificantes, kLa fijo, cinética por defecto: **no terminó**
+- Plan: con cinética ASM3 por defecto y caja operativa (TRS 3–30 d, S_S,in 20–300, X_S,in 20–500, N_in/DQO 0,06–0,2),
+  certificar (Q) q creciente, (H) q_H creciente, (G) un solo cruce ascendente de X_A y (P) amonio no agotado. Eso
+  da a lo más una coexistencia y sin histéresis (el argumento está en el encabezado de `fase9_asm3_kla_prueba.py`).
+- Numérico primero (`fase9_asm3_defecto_muestreo.py`): margen positivo en 3.000 casos (pendiente mínima de log q
+  contra log O: +0,05).
+- Intento 1: bolas Arb + derivación automática en O, r por bisección. Sobreestimación enorme (±422 sobre 341 con
+  celdas del 1 %).
+- Intento 2: expresiones simbólicas en SymPy con r explícito (la ecuación de r es cuadrática) para la forma
+  centrada. SymPy no terminó en 10 min al derivar; abandonado.
+- Intento 3: jets de segundo orden propios (valor, d/dO, gradiente y gradiente de d/dO) sobre Arb, forma centrada,
+  r explícito, ν evaluado en los extremos (entra lineal), y solo equilibrios con S_S ≤ 20 mg/L. Rápido (0,6 ms por
+  celda), pero la forma centrada de primer orden obliga a refinar casi uniformemente. A profundidad 14 fallan
+  15.616 de 15.808 celdas; el avance medido (0,04 % del volumen en 2 min) implica días de CPU con 2 núcleos.
+  **Detenido.** El script queda con su estado en el encabezado y no forma parte de las afirmaciones.
+- Para terminarlo haría falta: modelos de Taylor de orden alto, reparametrizar O por S (monótona), y cómputo en
+  paralelo en un clúster. Es un proyecto aparte.
+
+### Propuesta experimental (`PROPUESTA-EXPERIMENTAL.md`)
+- Cinco predicciones refutables: P1 sin histéresis de nitrificación con agua residual normal; P2 la TRS manda y no el
+  TRH; P3 inóculo mínimo con afluente estéril particulado; P4 desnitrificación simultánea con aire muy bajo;
+  P5 afluente muy particulado + aire justo (el contraejemplo B6 no debería aparecer con SSLM ≤ 8 g/L).
+- Regla clave: aire constante (kLa fijo) y no OD controlado. Reactor recomendado: MBR, que se parece al
+  sedimentador ideal y fija la TRS con la purga. Criterio de "dos estados", mediciones mínimas, uso de datos SCADA
+  y registro previo.
