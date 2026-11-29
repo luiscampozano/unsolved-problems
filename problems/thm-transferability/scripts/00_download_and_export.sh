@@ -4,8 +4,7 @@ set -euo pipefail
 mkdir -p data/csv results/figures
 
 if [ ! -f data/DBPICR_Aux1.zip ]; then
-  curl -sL -A 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)' \
-    "https://www.epa.gov/sites/default/files/2017-07/dbpicr_aux1_updated.zip" \
+  curl -sSfL "https://www.epa.gov/sites/default/files/2017-07/dbpicr_aux1_updated.zip" \
     -o data/DBPICR_Aux1.zip
 fi
 

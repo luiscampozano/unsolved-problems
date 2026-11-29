@@ -6,7 +6,7 @@
   "free_cl2_by_source": {
     "SW": 984,
     "GW": 209,
-    "NaN": 57,
+    "nan": 57,
     "MIX": 8
   },
   "complete_core_rows": 628,
@@ -14,7 +14,7 @@
   "complete_core_by_source": {
     "SW": 547,
     "GW": 50,
-    "NaN": 26,
+    "nan": 26,
     "MIX": 5
   },
   "complete_with_bromide_rows": 354,

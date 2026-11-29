@@ -34,9 +34,11 @@
 | :--- | :---: | :---: | :---: | :---: |
 | **Amy log-lineal (7 vars)** | 0.499 | 18.87 | -1.851 | 34.74 |
 | **Cinético ΔCl2_tot (con FCL2_SDS)** | 0.379 | 21.00 | -0.484 | 25.07 |
-| **Cinético *a priori* (sin FCL2_SDS)** | 0.379 | 21.00 | -1.370 | 31.68 |
+| **Cinético *a priori* (sin FCL2_SDS)** | 0.379¹ | 21.00¹ | -1.370 | 31.68 |
 | **Dos fases (rápida/lenta no lineal)** | 0.408 | 20.52 | -2.286 | 37.30 |
 | **HGBR (17 vars ICR)** | **0.529** | **18.30** | -0.856 | 28.03 |
+
+¹ No es un error de copia: en LOUO global las dos variantes cinéticas coinciden por casualidad (R² 0,3792 con `FCL2_SDS` y 0,3794 sin él; predicciones individuales distintas). `FCL2_SDS` solo cambia el resultado en la transferencia a agua subterránea.
 
 ---
 

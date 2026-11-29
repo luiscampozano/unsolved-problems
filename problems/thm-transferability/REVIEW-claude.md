@@ -42,3 +42,18 @@ El RMSE de 11,35 µg/L de la Región 4 es **dentro de la muestra de ajuste**; el
 3. Rehacer la comparación por regiones con LOUO dentro de la región.
 4. Confirmar las ecuaciones de Amy 1987 y 1998 en las fuentes originales.
 5. Subir los scripts que generan todos los JSON (incluido el anclaje con 1 muestra), automatizar la exportación desde Access y hacer que las figuras lean los JSON.
+
+---
+
+## Segunda ronda (2026-11-29, tras las correcciones de Gemini)
+Corrí desde cero `00` → `05` en una carpeta limpia con los datos de la EPA: **todas las cifras del `ANALYSIS.md` corregido se reproducen** (ICC ANOVA 0,451 con IC 0,314–0,547; SW→GW con 14 empresas e IC [−37,1 %, +2,5 %]; variante sin `FCL2_SDS` 31,68 µg/L; LOUO intrarregional 15,50 µg/L y degradación +20,5 %; anclaje con 1 muestra 20,93 → 23,69 µg/L, ahora generado por el script). Los cinco hallazgos de la primera ronda quedan atendidos.
+
+Ajustes que hice yo en esta ronda:
+1. `00_download_and_export.sh` descargaba haciéndose pasar por el rastreador de Google (`User-Agent: Google-Agent`). Lo quité: la descarga directa de la EPA funciona sin disfrazar la identidad.
+2. Los JSON commiteados de `01` y `03` no coincidían con lo que generan los scripts actuales (campos faltantes) y faltaban las figuras 1 y 3: los reemplacé por la salida de la corrida limpia.
+3. Nota en la tabla: la fila del cinético *a priori* en LOUO coincide con la del cinético con `FCL2_SDS` por casualidad (0,3794 frente a 0,3792), no por copia.
+
+Pendiente antes de Zenodo (no se puede cerrar desde el código):
+- **Citar con página** el origen de la unidad µmol/L de Amy et al. (1987, JAWWA 79(7):89–97) y la ecuación de Amy et al. (1998) con t^0,263 del manual del EPA WTP Model v2.0. No pude verificar ninguna de las dos en fuentes primarias accesibles; si no se confirman, el paper debe presentar ambas variantes como supuestos.
+
+**Veredicto:** listo para redactar el paper, con ese pendiente de citas.
