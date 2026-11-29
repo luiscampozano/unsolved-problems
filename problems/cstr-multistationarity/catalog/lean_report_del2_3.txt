@@ -12,7 +12,7 @@ With missing cases: 7
   799: missing 1
   800: missing 1
 
-GOOD Lean files: 48 (networks: 288)
+GOOD Lean files: 50 (networks: 300)
   lean/CSTR/Del23_1.lean: 478 479 480 481 482 483
   lean/CSTR/Del23_2.lean: 484 485 486 487 488 489
   lean/CSTR/Del23_3.lean: 490 491 492 493 494 495
@@ -61,6 +61,8 @@ GOOD Lean files: 48 (networks: 288)
   lean/CSTR/Del23_46.lean: 753 754 755 756 757 758
   lean/CSTR/Del23_47.lean: 759 760 761 762 763 764
   lean/CSTR/Del23_48.lean: 765 766 767 768 769 770
+  lean/CSTR/Del23_49.lean: 771 772 773 774 775 776
+  lean/CSTR/Del23_50.lean: 777 778 779 780 781 782
 
 Generator failures: 0
 
