@@ -1,6 +1,7 @@
 # Paquete de revisión externa (para Gemini u otro revisor)
 
 Repositorio: `luiscampozano/unsolved-problems`, carpeta `problems/activated-sludge-multistationarity/`.
+Índice de los teoremas en Lean (con hipótesis): `lean/README.md`.
 Autores previstos: Ing. Luis Campozano, MBA; Claude; Gemini.
 
 ## Instrucciones para el revisor
