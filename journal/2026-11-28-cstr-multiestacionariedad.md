@@ -122,6 +122,18 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 
   Faltan 49 redes. Todas son únicas según los solucionadores, pero les falta un certificado exacto.
 
+### Domingo 29, 15:00–18:00
+- **`cert_kk2.py`:** arma el mismo LP de `cert_kk` con polinomios en diccionario y lo resuelve por punto interior, así que grado 4 tarda segundos en vez de no terminar. Cerró 8 redes más en Lean: 825, 1297, 1313, 1314, 1330, 1541, 1542 y 1862. La 1297 necesitó subir `maxRecDepth`.
+- **Por qué fallan las otras 28.** Subir el grado (5 en z, 3 en constantes de velocidad) no ayuda. En la red 1281 la región difícil queda acotada por el signo de unas pocas diferencias de monomios. Una cadena de dos cortes con hojas kk la certifica (`cert_chain_kk.py`, se guardó en `catalog/chain_kk_1281.json`).
+- **Lean de esa cadena:** el generador ya la escribe (`kkchain`, con hechos ≥ 0 y `mul_nonneg`). Los 12 casos fáciles de la red compilan; el caso de la cadena agota la memoria (6 GB) incluso en un módulo propio. El siguiente paso es enunciar cada celda como lema aparte, sobre variables reales sin la estructura de la red.
+- **Balance a las 18:00.** En Lean están:
+  - 3 especies: 534 de 562;
+  - dos reacciones: 105 de 107;
+  - minimalidad de átomos: 807 de 811;
+  - subredes indecisas: 50 de 57.
+
+  Faltan 41 redes, todas únicas según los solucionadores.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 

@@ -18,9 +18,10 @@ def pmul(p, q):
             e = tuple(i + j for i, j in zip(a, b)); out[e] = out.get(e, 0) + x * y
     return {e: c for e, c in out.items() if c != 0}
 
-def find(net, pat, D, KDEG=2, maxden=2 ** 20, SQ=()):
+def find(net, pat, D, KDEG=2, maxden=2 ** 20, SQ=(), HG=(), NG=()):
     yv, K, rows, eqs, gens = CK.case(net, pat)
-    nstrict = len(gens); gens = gens + [sp.expand(q ** 2) for q in SQ]
+    gens = gens + [sp.expand(h) for h in HG]   # extra strictly positive generators (split cells)
+    nstrict = len(gens); gens = gens + [sp.expand(q ** 2) for q in SQ] + [sp.expand(g) for g in NG]   # non-strict (>= 0)
     assert not eqs
     V = yv + K; nv = len(V)
     todict = lambda e: {tuple(m): Fraction(int(c.p), int(c.q)) for m, c in sp.Poly(sp.expand(e), *V).as_dict().items()}

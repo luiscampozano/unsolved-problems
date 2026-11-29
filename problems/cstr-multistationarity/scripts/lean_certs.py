@@ -97,8 +97,13 @@ def gen(net, certs, nid):
                 if kind in ("row", "k"):
                     facts = [gf[g_] for g_ in t[2]] + ([rf[t[1]]] if kind == "row" else [f"hkp{t[1] if isinstance(t[1], int) else int(str(t[1])[1:])}"])
                     if len(t) == 5: facts += [f"hkp{s_}" for s_ in t[3]]   # cert_kk: extra rate-constant factors
-                    pf = facts[0]
-                    for f in facts[1:]: pf = f"(mul_pos {pf} {f})"
+                    if any(f in NONNEG for f in facts):   # cert_kk2 chains: some factors are only >= 0
+                        le = lambda f: f if f in NONNEG else f"(le_of_lt {f})"
+                        pf = le(facts[0])
+                        for f in facts[1:]: pf = f"(mul_nonneg {pf} {le(f)})"
+                    else:
+                        pf = facts[0]
+                        for f in facts[1:]: pf = f"(mul_pos {pf} {f})"
                     lines.append(f"have t{j} := {pf}")
                     pos.append((f"t{j}", coef, sp.expand(sp.Mul(*[allpos[f] for f in facts]))))
             # zero facts: solve for their coefficients exactly
@@ -133,10 +138,29 @@ def gen(net, certs, nid):
             lines.append(f"have key : (0:ℝ) < 0 := by linear_combination {comb}")
             lines.append("exact absurd key (lt_irrefl 0)")
             return lines
-        allpos = dict(posval)
+        allpos = dict(posval); NONNEG = set()
         method = cert.get("method")
         zero_base = []
-        if method is None or method == "kk":
+        if method == "kkchain":
+            lines_all, ng = [], []
+            for c_i, cell in enumerate(cert["cells"]):
+                last = c_i == len(cert["cells"]) - 1
+                gfc = list(genf); pre = []
+                for t_, g in enumerate(ng):
+                    gfc.append(f"hn{t_}")
+                if not last:
+                    h = zpoly(cell["HG"][0])
+                    lines_all.append(("  " * c_i) + f"  rcases lt_or_ge 0 {lean(h)} with hc{c_i} | hc{c_i}")
+                    allpos[f"hc{c_i}"] = h
+                    body = finish(cell["cert"]["terms"], rowf, gfc[:len(genf)] + [f"hc{c_i}"] + gfc[len(genf):], [], None, [])
+                    lines_all.append(("  " * c_i) + "  · " + ("\n" + "  " * c_i + "    ").join(body))
+                    lines_all.append(("  " * c_i) + f"  · have hn{c_i} : 0 ≤ -{lean(h)} := by linarith")
+                    allpos[f"hn{c_i}"] = -h; NONNEG.add(f"hn{c_i}"); ng.append(-h)
+                else:
+                    body = finish(cell["cert"]["terms"], rowf, gfc, [], None, [])
+                    lines_all.append("\n".join(("  " * c_i) + "  " + l for l in body))
+            b += lines_all
+        elif method is None or method == "kk":
             terms = cert["terms"]
             zav = []
             ymon_terms = [t for t in terms if t[0] == "eq"]
