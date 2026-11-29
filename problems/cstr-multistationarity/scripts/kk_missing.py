@@ -19,11 +19,12 @@ for i, cs in certs.items():
     for p, c in cs.items():
         if c is not None: continue
         t = time.time(); res = None
-        for D in range(0, Dmax + 1):
-            for kd in range(1, KDEG + 1):
+        order = [(D, kd) for kd in range(1, KDEG + 1) for D in range(0, Dmax + 1)]
+        order.sort(key=lambda t: (t[0] + 2 * t[1], t[1]))   # cheap LPs first
+        for D, kd in order:
+            if True:
                 res = KK.find(nets[i], tuple(json.loads(p.replace("(", "[").replace(")", "]").replace(",]", "]"))), D, kd)
                 if res: break
-            if res: break
         certs[i][p] = res
         print(i, p, f"kk D={res['D']}" if res else "FAIL", f"{time.time()-t:.0f}s", flush=True)
         json.dump(certs, open(cout, "w"))
