@@ -14,6 +14,7 @@ Con (G), (GA), (GN): a lo más una coexistencia. El estado sin nitrificantes es 
 histéresis (analítico + (GH)): en la coexistencia, κ(O_sat − O_c) − O_c = 2,86 NO + (1−Y_H)/Y_H R_c + c₄ m_A X_A, y como
 NO ≥ 0 ⇔ S_c ≤ S_H(O_c), R_c ≥ R_H(O_c); entonces el estado sin nitrificantes tiene O_h > O_c y
 g_H(O_c) ≥ q m_A X_A > 0, así que g_H(O_h) > 0: es invadible.
+Con κ ≤ 400 todo equilibrio cumple O ≤ κ O_sat/(κ + 1) ≤ 7,98 (κ(O_sat − O) − O = demanda ≥ 0): basta O ≤ 7,99.
 Uso: python3 fase11_prueba.py prof O0 O1 TRS0 TRS1 κ0 κ1 s0 s1"""
 import sys, time, signal, numpy as np
 from flint import arb
@@ -135,7 +136,7 @@ def bracket(box):
         Nl, Nu = max(NO0 - w, 0.0), NO0 + w
         if Fc(Nu) > 0 and (Nl == 0.0 or Fc(Nl) < 0): return (Nl, Nu)
         eps *= 3
-        if eps > 1e3: return None
+        if eps > 1e7: return None
     return None
 
 def rootjet(box, Sb, branch):
@@ -207,7 +208,7 @@ def _check(cell):
     return bool(cder(Cm, Cb, 'G', rads) > 0)                       # (G)
 
 def run(maxdepth, box, verbose=True):
-    vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))
+    vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))   # (solo para el informe de avance)
     V0 = vol(box); done = 0.0; t0 = time.time(); stack = [(box, 0)]; ok = 0; fails = []; it = 0
     while stack:
         cell, dep = stack.pop(); it += 1
@@ -218,8 +219,12 @@ def run(maxdepth, box, verbose=True):
             fails.append(cell if len(fails) < 100 else None)
             if verbose and len(fails) <= 3: print('  SIN CERTIFICAR:', cell, flush=True)
             continue
-        widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2
+        widths = [np.log(b / a) for a, b in cell]
+        Os = float(P_['Osat'])
+        if cell[0][0] > 1: widths[0] = np.log((Os - cell[0][0]) / (Os - cell[0][1]))   # cerca de saturación: log(O_sat − O)
+        widths[0] *= 2
         k = int(np.argmax(widths)); a, b = cell[k]; mm = (a * b) ** 0.5
+        if k == 0 and a > 1: mm = Os - ((Os - a) * (Os - b)) ** 0.5
         stack.append((cell[:k] + [(a, mm)] + cell[k + 1:], dep + 1)); stack.append((cell[:k] + [(mm, b)] + cell[k + 1:], dep + 1))
     return ok, fails, time.time() - t0
 

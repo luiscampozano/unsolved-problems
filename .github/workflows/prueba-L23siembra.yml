@@ -1,5 +1,5 @@
 # Prueba asistida por computador: siembra + desnitrificación simultánea (L2.3 con X_H,in > 0), cinética BSM1,
-# afluente tipo BSM1 × s. 80 subcajas que cubren O ∈ [0,003; 7,99] × TRS ∈ [3; 30] d × κ ∈ [2; 400] × s ∈ [0,25; 1,75].
+# afluente tipo BSM1 × s (v2). 80 subcajas que cubren O ∈ [0,003; 7,99] × TRS ∈ [3; 30] d × κ ∈ [2; 400] × s ∈ [0,25; 1,75].
 name: prueba-L23siembra
 on:
   workflow_dispatch:
