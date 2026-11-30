@@ -395,3 +395,4 @@ import CSTR.KKGI_1545
 import CSTR.KKGU_21
 import CSTR.KKGU_24
 import CSTR.KKGV_25
+import CSTR.KKGJ_822

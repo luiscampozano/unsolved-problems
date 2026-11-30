@@ -182,6 +182,7 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 - **Comprobación completa, primera pasada:** 18 de 20 trozos, con 0 problemas y unos 21.800 teoremas comprobados. Los trozos 9 y 18 se pasaron del tiempo límite porque cada trozo compilaba en serie módulos grandes. Esos módulos, más los 15 que se agregaron después, se relanzan en `cstr-full-check-2.yml`, uno por trabajo (53 en total).
 - **Lote 4** (`cstr-chains-4.yml`): las 8 redes que faltan (822, 1148, 1275, 1547, 1550, 1551, 342 y la subred 25), con cadenas de hasta 24 cortes, multiplicadores con hasta 3 constantes de velocidad y 3 h de búsqueda por red. La 1568 sigue en su propio lote (`cstr-chains-3.yml`).
 - **11:15:** entró la subred 25 (`KKGV_25`), con lo que **las 57 subredes que la búsqueda de átomos había dejado sin decidir ya están en Lean**. La segunda pasada de la comprobación completa va en 50 de 53 módulos: 2.212 teoremas, 0 problemas.
+- **13:15:** entró la 822 (lote 4, `KKGJ_822`); 3 especies van en 556 de 562. El lote 3 (red 1568) terminó sin cadena. Se relanzó en `cstr-chains-5.yml` con certificados de menos términos (`KKOBJ`), grado 4 y cadenas de hasta 30 cortes.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
