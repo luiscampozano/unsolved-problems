@@ -1,0 +1,3 @@
+caja: O ∈ [0.3, 1.5], TRS ∈ [11.0, 18.0] d, intensidad ∈ [0.8, 1.2] × BSM1
+celdas certificadas: 131069; sin certificar: 0; 1949 s
+=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, a lo más un estado sin nitrificantes, sin histéresis

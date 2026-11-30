@@ -482,3 +482,25 @@ primero, el segundo es invadible (sin histéresis de nitrificación). Prueba con
 - Lo que sigue solo con evidencia numérica: B8 con la cinética variando (17 dimensiones), siembra + desnitrificación
   simultánea con siembra realista, y amonificación exacta con kLa fijo. Ahora que Actions está disponible, el
   siguiente paso natural es atacar esos con el mismo método.
+
+## Sesión 9 (29 nov, 19:17–): terminar las dos pruebas computacionales que faltaban
+
+Pedido de Luis: "hay que terminar el trabajo". Se atacan, con el método de B8 y GitHub Actions (autorizado), la
+amonificación exacta con kLa fijo y la siembra + desnitrificación simultánea.
+
+### B9: L2.4 con amonificación exacta, kLa fijo, cinética BSM1 — **demostrado**
+- Modelo (`fase10_L24amon.py`): a O fijo, S* y N* salen de las tasas y queda F(r) = 0 (L2.1 exacto). Validado contra
+  la EDO de 8 estados con kLa fijo y O en el efluente: q = kLa/D hasta 10⁻¹⁴.
+- La condición A9 (unicidad a O fijo) vale hasta 1,75 × BSM1 (cociente 1,06); de ahí la caja s ∈ [0,25; 1,75].
+- Primera versión lenta por cancelación en X_H = c/(m_Y − G): se cambió la variable de la raíz a u = c/X_H.
+- **Atascos y arreglos (en orden):** (1) umbral de los heterótrofos con S* → S_in: se adoptó el mismo corte que en B8,
+  S_S efluente ≤ 5 mg/L; (2) error mío: exigía h_S5 > 0 certificado y la frontera S* = 5 se refinaba sin fin;
+  se corrigió (en celdas que cruzan la frontera se exigen los criterios); (3) umbral de los nitrificantes (viaA = 0):
+  la cota analítica X_H ≤ X* da N_max y, en toda raíz con X_A ≥ 0, viaA ≥ K_NH m_A/N_max (prueba de "sin
+  coexistencia" y recorte); (4) GitHub apagó tres runners por memoria: la lista de celdas fallidas crecía sin tope en
+  esa región; se acotó.
+- Unicidad de la raíz a O fijo sin A9: F es estrictamente creciente en u (`fase10_monotonia.py`, celda en (O, d, s, w));
+  para u → 0, F < 0 por cota analítica.
+- **Resultado:** `prueba-L24amon` 80/80 subcajas, 8.258.355 celdas; `prueba-L24amon-monotonia` 80/80, 277.910 celdas;
+  0 sin certificar. Junto con `L13_unique` y `XH_mono` (Lean): a lo más una coexistencia, uno sin nitrificantes, sin
+  histéresis (argumento en el encabezado de `fase10_prueba.py`).

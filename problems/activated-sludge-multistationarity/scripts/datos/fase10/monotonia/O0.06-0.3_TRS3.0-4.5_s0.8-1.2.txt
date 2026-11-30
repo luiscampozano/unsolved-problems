@@ -1,0 +1,3 @@
+caja: O ∈ [0.06, 0.3], TRS ∈ [3.0, 4.5] d, intensidad ∈ [0.8, 1.2]
+u chico (cota analítica): 3 celdas, sin certificar 0; F_u > 0 o sin raíz: 40 celdas, sin certificar 0; 0 s
+=> DEMOSTRADO: a O fijo, F tiene a lo más una raíz (coexistencia única a O fijo)
