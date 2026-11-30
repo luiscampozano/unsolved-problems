@@ -18,7 +18,7 @@ PY
   python3 -I scripts/lean_certs.py $src /tmp/cert_$i.json /tmp/$B.lean CSTR.$B $i > /dev/null 2>&1 || { echo "$i GEN-FAIL" >> $rep; continue; }
   python3 scripts/lean_split.py /tmp/$B.lean lean/CSTR $B > /dev/null
   ok=1
-  for f in $(ls lean/CSTR/${B}_l*.lean lean/CSTR/${B}_c*.lean 2>/dev/null | sort -V) lean/CSTR/$B.lean; do m=$(basename $f .lean)
+  for f in $(ls lean/CSTR/${B}_l*.lean 2>/dev/null | sort -V) $(ls lean/CSTR/${B}_c*.lean 2>/dev/null | sort -V) lean/CSTR/$B.lean; do m=$(basename $f .lean)
     (cd lean && timeout 2400 lake build CSTR.$m > /tmp/bn_$m.log 2>&1) || { ok=0; echo "$i BUILD-FAIL $m $(grep -m1 -i error /tmp/bn_$m.log | cut -c1-150)" >> $rep; break; }
   done
   if [ $ok = 1 ]; then
