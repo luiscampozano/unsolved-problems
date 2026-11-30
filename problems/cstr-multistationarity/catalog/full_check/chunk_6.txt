@@ -1,0 +1,20 @@
+Catalog3Three4 150 theorems OK
+Cores 4 theorems OK
+NondegCatalog3Three2 150 theorems OK
+Field no theorems
+Cert3LA_3 112 theorems OK
+Cert3p1_12 42 theorems OK
+Cert3p4_2 56 theorems OK
+Cert3p5_7 56 theorems OK
+Cert3p3_15 56 theorems OK
+Cert3p6_7 28 theorems OK
+CertR2l_25 41 theorems OK
+Del2S_1 41 theorems OK
+Del2S_28 80 theorems OK
+AtomsUnd_13 42 theorems OK
+Del23_21 84 theorems OK
+Del23_4 84 theorems OK
+Del23_8 84 theorems OK
+Tree3p6_4 14 theorems OK
+KKCD_1026 1 theorems OK
+chunk 6/20: 19 modules, 1125 theorems, 0 problems
