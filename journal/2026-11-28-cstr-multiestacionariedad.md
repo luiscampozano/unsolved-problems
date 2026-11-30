@@ -169,6 +169,13 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
   - dos reacciones: 106 de 107;
   - minimalidad: 811 de 811;
   - subredes indecisas: 54 de 57.
+- **05:00:** entraron 1545 (3 especies) y las subredes indecisas 21 y 24. Balance:
+  - 3 especies: 555 de 562;
+  - dos reacciones: 106 de 107;
+  - minimalidad: 811 de 811;
+  - indecisas: 56 de 57.
+
+  Los trozos 9 y 18 de la comprobación completa siguen sin entregar.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
