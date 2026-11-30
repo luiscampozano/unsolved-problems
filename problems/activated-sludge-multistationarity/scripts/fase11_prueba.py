@@ -63,7 +63,14 @@ def S_of_T(T, Sin, XHin, m, sqrt):
     a0 = −m Y_H S_in K_S (es la raíz menor y la única en (0, S_in): f(0) < 0 < f(S_in))."""
     p = PP; A = p['muH'] * T; B = m * p['YH']
     a2 = B - A * p['YH']; a1 = A * (p['YH'] * Sin + XHin) - B * (Sin - p['KS']); a0n = B * Sin * p['KS']
-    return 2 * a0n / (a1 + sqrt(a1 * a1 + 4 * a2 * a0n))
+    disc = a1 * a1 + 4 * a2 * a0n
+    # el discriminante verdadero es ≥ 0 (hay raíz real en (0, S_in) porque f(0) < 0 < f(S_in)); recortar a [0, ∞)
+    dv = disc.v if isinstance(disc, J) else disc
+    if not dv >= 0:
+        lo = arb(0); dv2 = arb(max(dv.upper(), 0) / 2, max(dv.upper(), 0) / 2) if dv.upper() > 0 else arb(0)
+        if isinstance(disc, J): disc = J(dv2, disc.o, disc.g, disc.go)
+        else: disc = dv2
+    return 2 * a0n / (a1 + sqrt(disc))
 
 def model(O, d, kap, s, NO, branch, PPd=None):
     """branch 'H': estado sin nitrificantes (NO = 0, todo explícito); 'C': coexistencia con raíz NO (F = −Ψ, creciente)."""
@@ -78,7 +85,7 @@ def model(O, d, kap, s, NO, branch, PPd=None):
         Psi0 = kap * (p['Osat'] - O) - O - g3_ * R - c4_ * (Nin - N) / q_
         return dict(hGH=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA, Psi0=Psi0,
                     hPsi0=(kap * (p['Osat'] - O) - O - g3_ * R - c4_ * Nin / q_) * viaA + c4_ / q_ * p['KNH'] * mA)
-    y = NO / (p['KNO'] + NO)
+    y = 1 - p['KNO'] / (p['KNO'] + NO)                     # una sola aparición de NO (encierro más ajustado)
     T = gO + p['etag'] * iO * y
     S = S_of_T(T, Sin, XHin, m, sq); R = p['YH'] * (Sin - S)
     N = p['KNH'] * mA / viaA
