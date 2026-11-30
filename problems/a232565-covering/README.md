@@ -35,3 +35,16 @@ Autor: Ing. Luis Campozano, MBA. Uso de IA: Claude Code (claude-opus-5-5) escrib
    conjetura de Ordowski es cierta para P(7), probablemente no lo es por cobertura.
 
 La búsqueda grande en GitHub Actions (L ≤ 400 000, B = 10^9) deja su resumen en `results/SUMMARY.md`.
+
+## Resultado de GitHub Actions (run 46478218393, 30-11-2026)
+
+Se probaron los 174 módulos candidatos (L = 384·k·2^a ≤ 400 000, k impar y 13-liso), con primos hasta B = 10^9 más
+la factorización completa de Φ_d(2) cuando tiene a lo sumo 230 bits.
+
+- **Ningún conjunto de cobertura**, ni del lado R ni del lado D.
+- La mejor fracción sin cubrir es 0,426 % (L = 374 400: quedan 1596 de 374 400 residuos).
+- Todos los residuos sin cubrir caen en m ≡ 110 (mod 128) para R y m ≡ 18 (mod 128) para D, tal como predice la
+  obstrucción estructural de la sección anterior.
+
+Conclusión: no existe un conjunto de cobertura para P(7) con módulo 13-liso hasta 400 000 y primos hasta 10^9.
+Si la conjetura de Ordowski es cierta para n = 7, casi seguro no es por cobertura. Detalle completo en `results/`.
