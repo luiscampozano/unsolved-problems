@@ -10,6 +10,8 @@ Se certifica, en cada celda (O, d, κ, s), con forma centrada y jets de 2.º ord
  (GA) X_A(O) a lo largo de la coexistencia: X_A' > 0 en sus ceros (con NO ≥ 0);
  (GN) NO(O): NO' < 0 en sus ceros (así {NO ≥ 0} es un intervalo O ≤ O₀);
  (GH) g_H(O) = N_in − N*(O) − i_XB Y_H (S_in − S_H(O)): g_H' > 0 en sus ceros.
+Enunciado para las coexistencias con N* ≤ N_MAX = 10 mg N/L (la planta nitrifica; BSM1 exige 4): N* decrece con O,
+así que {N* ≤ N_MAX} = {O ≥ O_N} es un intervalo; la comparación de histéresis usa O_h > O_c ≥ O_N.
 Con (G), (GA), (GN): a lo más una coexistencia. El estado sin nitrificantes es único (monotonía analítica). Sin
 histéresis (analítico + (GH)): en la coexistencia, κ(O_sat − O_c) − O_c = 2,86 NO + (1−Y_H)/Y_H R_c + c₄ m_A X_A, y como
 NO ≥ 0 ⇔ S_c ≤ S_H(O_c), R_c ≥ R_H(O_c); entonces el estado sin nitrificantes tiene O_h > O_c y
@@ -52,6 +54,7 @@ class J:
 
 P = {k: arb(str(v)) for k, v in P_.items()}
 IN = {k: arb(str(v)) for k, v in INF.items()}
+NMAX = arb(10)     # enunciado para coexistencias con NH₄⁺ efluente N* ≤ 10 mg N/L (la planta nitrifica)
 q_, c4_, c1_, g3_ = (arb(str(x)) for x in consts(P_))
 # constantes exactas como bolas (consts en flotante se recalculan en Arb)
 YA, YH, ix = P['YA'], P['YH'], P['iXB']
@@ -227,6 +230,8 @@ def _check(cell):
     Hb = evaluate(box, 'H'); Hm = evaluate(mids, 'H')
     viaA = Hb['viaA'].v
     if viaA < 0: return True                                       # nitrificantes no viables
+    vN = Hb['KmA'].v / NMAX                                        # N* ≤ N_MAX ⇔ viaA ≥ K_NH m_A/N_MAX
+    if viaA < vN: return True                                      # N* > N_MAX en toda la celda: fuera del enunciado
     hGH = cval(Hm, Hb, 'hGH', rads)
     # h_GH < 0 ⇒ g_H < 0 (o viaA ≤ 0) ⇒ X_A < 0 en la coexistencia (h_XA ≤ h_GH porque R_c ≥ R_H): nada que certificar
     if hGH < 0: return True
@@ -239,7 +244,7 @@ def _check(cell):
     # en la coexistencia X_A ≥ 0 y R_c ≥ R_H dan viaA ≥ L = K_NH m_A/(N_in − i_XB R_H) > 0
     NHu = Hb['NH'].v.upper()
     if not NHu > 0: return True                                    # N_in − i_XB R_H ≤ 0 ⇒ X_A < 0
-    L = arb(Hb['KmA'].v.lower() / NHu)
+    L = arb(max(Hb['KmA'].v.lower() / NHu, vN.lower()))
     if viaA.upper() < L.lower(): return True
     Cb = evaluate(box, 'C', L); Cm = evaluate(mids, 'C', L)
     if Cb is None or Cm is None: return False
@@ -262,7 +267,7 @@ def viaA_split(cell, k):
     p = P_; (O0, O1), (d0, d1) = cell[0], cell[1]
     gA = lambda O: O / (p['KOA'] + O)
     v0 = p['muA'] * gA(O0) - p['bA'] - d1; v1 = p['muA'] * gA(O1) - p['bA'] - d0
-    if v1 <= 0 or (v0 > 0 and (v1 - v0) < 0.1 * v1): return k
+    if v1 <= 0 or (v0 > 0 and (v1 - v0) < 0.5 * v1): return k
     cO = p['muA'] * (gA(O1) - gA(O0)); cd = d1 - d0
     kk = 0 if cO >= cd else 1
     if np.log(cell[kk][1] / cell[kk][0]) < 3e-4: return k
