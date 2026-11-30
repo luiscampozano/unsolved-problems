@@ -552,3 +552,16 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
 - Idea analítica para (G) (sin terminar): en un cero de g, N* = n y −N*' = n μ_A d τ_A(1 − τ_A)/(O m_A viaA), que no
   depende de K_NH; así K_NH sale de (G) y μ_A entra de forma monótona (μ_A/viaA decrece con μ_A). No basta para (Q),
   donde entran todos los parámetros.
+
+### B9 con temperatura: código listo, costo mucho mayor que lo previsto (30 nov, 18:50)
+- Luis aceptó una semana de cómputo con revisiones 3 veces al día. Se buscó la fuente de la corrección de temperatura
+  de BSM1: el informe técnico de BSM2 dice que µ_H, b_H, µ_A, b_A, k_h y k_a son exponenciales desde 15 °C y las K
+  constantes; los coeficientes no se pudieron leer (PDF ilegible). Se usan los valores a 10 °C que recuerdo de BSM2
+  (3; 0,2; 0,3; 0,03; 2,5; 0,04) — **pendiente verificar** contra el informe original.
+- `fase13_L24amon_temp.py` y `fase13_monotonia_temp.py`: T como variable con jets (raíz en el índice 4). Con T fijo
+  reproducen B9 exacto (14.739 celdas en la subcaja de control; monotonía 5.721).
+- Costo: monotonía ×111 para 10–20 °C (aceptable, es barata). La prueba principal: una franja de 1 °C ×32 y una de
+  **0,25 °C ×27** en la subcaja de control. Causa: el encierro de la raíz t se hace sobre toda la celda y t se mueve
+  con T, así que el encierro se ensancha y con él todas las derivadas (critH pasa de 200 ± 31 a ± 460).
+  Partir más en T no ayuda (peso de T ×20: peor). Hay que encerrar la raíz con forma centrada también en T (o con
+  Krawczyk) antes de lanzar; B10 usa la misma técnica y tendrá el mismo problema. Decisión para Luis.
