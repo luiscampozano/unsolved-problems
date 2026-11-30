@@ -11,6 +11,10 @@ if os.environ.get("MODS"): mine = [m for m in os.environ["MODS"].split() if m in
 OK = "[propext, Classical.choice, Quot.sound]"
 bad, total = [], 0
 for m in mine:
+    import glob   # build the pieces of a split network one at a time (lemmas first) to bound memory
+    parts = sorted(glob.glob(f"lean/CSTR/{m}_l*.lean"), key=lambda f: int(re.findall(r"_l(\d+)", f)[-1])) + \
+            sorted(glob.glob(f"lean/CSTR/{m}_c*.lean"), key=lambda f: int(re.findall(r"_c(\d+)", f)[-1]))
+    for f in parts: subprocess.run(["lake", "build", "CSTR." + f.split("/")[-1][:-5]], cwd="lean", capture_output=True)
     r = subprocess.run(["lake", "build", f"CSTR.{m}"], cwd="lean", capture_output=True, text=True)
     if r.returncode != 0:
         bad.append(f"{m}: BUILD FAILED\n" + r.stdout[-1500:] + r.stderr[-500:]); print(m, "BUILD FAILED", flush=True); continue

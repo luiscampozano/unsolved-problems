@@ -1,0 +1,45 @@
+# Second pass of the full check: the 53 modules that the first pass did not cover (chunks 9 and 18
+# ran out of time, and modules added afterwards), one module per job.
+# Full check of the CSTR Lean development: every module imported by lean/CSTR.lean is built and the
+# axioms of every theorem are printed; a chunk fails if anything beyond propext, Classical.choice and
+# Quot.sound appears. 20 chunks; the summary of each chunk is pushed to branch actions-check-<k>.
+name: cstr-full-check-3
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cstr-full-check-3.yml']
+permissions:
+  contents: write
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean + Mathlib (prebuilt cache)
+        working-directory: problems/cstr-multistationarity/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+      - name: Build and check axioms
+        working-directory: problems/cstr-multistationarity
+        env:
+          MODS: "KKGH_1552 KKGU_26 KKGI_1545 KKGJ_822 KKGV_25"
+        run: python3 -u scripts/check_all.py ${{ matrix.k }} 3 2>&1 | tee /tmp/check3_${{ matrix.k }}.txt
+      - name: Push summary
+        if: always()
+        run: |
+          git config user.name luiscampozano
+          git config user.email 343792236+luiscampozano@users.noreply.github.com
+          git checkout -b actions-check3-${{ matrix.k }}
+          mkdir -p problems/cstr-multistationarity/catalog/full_check
+          cp /tmp/check3_${{ matrix.k }}.txt problems/cstr-multistationarity/catalog/full_check/chunk3_${{ matrix.k }}.txt || echo "no output" > problems/cstr-multistationarity/catalog/full_check/chunk3_${{ matrix.k }}.txt
+          git add problems/cstr-multistationarity/catalog/full_check/chunk3_${{ matrix.k }}.txt
+          git commit -m "Comprobación completa de Lean: trozo ${{ matrix.k }}"
+          git push -f origin actions-check3-${{ matrix.k }}

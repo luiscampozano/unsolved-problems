@@ -1,0 +1,75 @@
+# Sixth batch: the 6 networks left by batch 4, again with sparse certificates (KKOBJ), degree 4 and longer chains.
+# (Earlier note:) the remaining networks of every part (3 species retried with longer chains, two-reaction
+# networks with 5 species, atom-minimality deletions, undecided atom sub-networks) and network 1842.
+# One job per network; GOOD results go to branch actions2-cstr-<prefix>-<id>.
+name: cstr-chains-6
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cstr-chains-6.yml']
+permissions:
+  contents: write
+jobs:
+  red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job:
+          - {pre: KKGN, id: '1148', src: classification_r3_n3.json, certs: certs_r3_n3_rem_kk2.json, key: '(-1, -1, -1)'}
+          - {pre: KKGN, id: '1275', src: classification_r3_n3.json, certs: certs_r3_n3_rem_kk2.json, key: '(-1, -1, -1)'}
+          - {pre: KKGN, id: '1547', src: classification_r3_n3.json, certs: certs_r3_n3_rem_kk2.json, key: '(-1, -1, -1)'}
+          - {pre: KKGN, id: '1550', src: classification_r3_n3.json, certs: certs_r3_n3_rem_kk2.json, key: '(-1, -1, -1)'}
+          - {pre: KKGN, id: '1551', src: classification_r3_n3.json, certs: certs_r3_n3_rem_kk2.json, key: '(-1, -1, -1)'}
+          - {pre: KKGT, id: '342', src: classification.json, certs: certs_r2_large.json, key: '(-1, -1, 1, 1, -1)'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install sympy scipy numpy z3-solver
+      - name: Lean + Mathlib (prebuilt cache)
+        working-directory: problems/cstr-multistationarity/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+          lake build CSTR.Field
+      - name: Chain certificate and Lean proof
+        working-directory: problems/cstr-multistationarity
+        env: {MAXD: '4', KD: '2', KKOBJ: '1', CHAIN_TMO: '12000', CHAIN_LEN: '30'}
+        run: |
+          pre=${{ matrix.job.pre }}; i=${{ matrix.job.id }}
+          if [ "$pre" = KKGX ]; then
+            # certificates already complete: generate, split into modules, build one by one
+            B=${pre}_$i; rep=catalog/lean_report_$pre.txt
+            python3 -I scripts/lean_certs.py catalog/${{ matrix.job.src }} catalog/${{ matrix.job.certs }} /tmp/$B.lean CSTR.$B $i
+            python3 scripts/lean_split.py /tmp/$B.lean lean/CSTR $B
+            ok=1
+            for f in $(ls lean/CSTR/${B}_l*.lean 2>/dev/null | sort -V) $(ls lean/CSTR/${B}_c*.lean | sort -V) lean/CSTR/$B.lean; do m=$(basename $f .lean)
+              (cd lean && lake build CSTR.$m > /tmp/bn_$m.log 2>&1) || { ok=0; echo "$i BUILD-FAIL $m" >> $rep; tail -5 /tmp/bn_$m.log; break; }
+            done
+            if [ $ok = 1 ]; then
+              printf "import CSTR.$B\n#print axioms CSTR.$B.atmostone_$i\n" > /tmp/ax.lean
+              (cd lean && lake env lean /tmp/ax.lean) | tee /tmp/ax.out
+              grep -q "\[propext, Classical.choice, Quot.sound\]" /tmp/ax.out && echo "$i GOOD $B" >> $rep
+            fi
+          else
+            bash scripts/chain_pipeline.sh catalog/${{ matrix.job.src }} catalog/${{ matrix.job.certs }} $pre "${{ matrix.job.key }}" $i || true
+          fi
+          cat catalog/lean_report_$pre.txt || true
+          tail -20 /tmp/chain_$pre.log || true
+      - name: Push GOOD result
+        run: |
+          pre=${{ matrix.job.pre }}; i=${{ matrix.job.id }}
+          P=problems/cstr-multistationarity
+          grep -q "^$i GOOD" $P/catalog/lean_report_$pre.txt || exit 0
+          git config user.name luiscampozano
+          git config user.email 343792236+luiscampozano@users.noreply.github.com
+          git checkout -b actions2-cstr-$pre-$i
+          git add $P/lean/CSTR/${pre}_$i*.lean $P/catalog/lean_report_$pre.txt
+          [ -f $P/catalog/chain_${pre}_$i.json ] && git add $P/catalog/chain_${pre}_$i.json
+          git commit -m "Lean (GitHub Actions, lote 2): $pre $i"
+          git push -f origin actions2-cstr-$pre-$i

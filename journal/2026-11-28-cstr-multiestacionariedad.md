@@ -183,6 +183,7 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 - **Lote 4** (`cstr-chains-4.yml`): las 8 redes que faltan (822, 1148, 1275, 1547, 1550, 1551, 342 y la subred 25), con cadenas de hasta 24 cortes, multiplicadores con hasta 3 constantes de velocidad y 3 h de búsqueda por red. La 1568 sigue en su propio lote (`cstr-chains-3.yml`).
 - **11:15:** entró la subred 25 (`KKGV_25`), con lo que **las 57 subredes que la búsqueda de átomos había dejado sin decidir ya están en Lean**. La segunda pasada de la comprobación completa va en 50 de 53 módulos: 2.212 teoremas, 0 problemas.
 - **13:15:** entró la 822 (lote 4, `KKGJ_822`); 3 especies van en 556 de 562. El lote 3 (red 1568) terminó sin cadena. Se relanzó en `cstr-chains-5.yml` con certificados de menos términos (`KKOBJ`), grado 4 y cadenas de hasta 30 cortes.
+- **15:15:** el lote 4 terminó sin más redes que la 822. Se relanzaron 1148, 1275, 1547, 1550, 1551 y 342 en `cstr-chains-6.yml`, con la estrategia del lote 5. Los 3 módulos de la comprobación que se pasaron del tiempo (KKGH_1552, KKGU_26, KKGI_1545) se relanzan en `cstr-full-check-3.yml` junto con KKGJ_822 y KKGV_25, ahora compilando sus piezas una a una. Esos módulos ya habían pasado la comprobación de axiomas en el trabajo que los produjo.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
