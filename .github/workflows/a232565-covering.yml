@@ -1,0 +1,59 @@
+name: a232565 covering-set search
+on:
+  workflow_dispatch:
+  push:
+    paths: ['problems/a232565-covering/run.trigger']
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install sympy
+      - name: search
+        working-directory: problems/a232565-covering
+        run: |
+          Ls=$(python candidates2.py 400000 20 ${{ matrix.shard }})
+          timeout 19800 python cover2.py 7 18 1000000000 $Ls > shard_${{ matrix.shard }}.jsonl || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: problems/a232565-covering/shard_${{ matrix.shard }}.jsonl
+  collect:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: shards}
+      - name: summarise and commit
+        run: |
+          mkdir -p problems/a232565-covering/results
+          cat shards/*/*.jsonl > problems/a232565-covering/results/all_shards.jsonl || true
+          python3 - <<'PY'
+          import json
+          rows=[json.loads(l) for l in open('problems/a232565-covering/results/all_shards.jsonl') if l.startswith('{')]
+          rows.sort(key=lambda r: r['R_uncovered']/r['L'])
+          with open('problems/a232565-covering/results/SUMMARY.md','w') as f:
+              f.write('# a232565 covering search: summary\n\n')
+              f.write(f'moduli tried: {len(rows)}\n\n')
+              cov=[r for r in rows if r['R_uncovered']==0 or r['D_uncovered']==0]
+              f.write(f'covering sets found: {len(cov)}\n\n')
+              for r in cov: f.write(json.dumps(r)+'\n\n')
+              f.write('best (fewest uncovered residues, R side):\n\n')
+              for r in rows[:15]: f.write(f"- L={r['L']}: R uncovered {r['R_uncovered']}, D uncovered {r['D_uncovered']}, secs {r.get('secs')}\n")
+          PY
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add problems/a232565-covering/results
+          git commit -m 'a232565 covering search: results from Actions' || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
