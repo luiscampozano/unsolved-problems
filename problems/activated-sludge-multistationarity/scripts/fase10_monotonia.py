@@ -1,11 +1,11 @@
-"""Unicidad de la raíz de coexistencia a O fijo para fase10_prueba.py: F(u) estrictamente creciente en
+"""Unicidad de la raíz de coexistencia a O fijo para fase10_prueba.py (donde puede haber X_A ≥ 0): F(u) estrictamente creciente en
 u = m_H/Y_H − G ∈ (0, m_H/Y_H) donde F puede anularse (bolas Arb, subdivisión en (O, d, s, w), u = w·m_H/Y_H).
 Para w < W0 = 10⁻⁶: F < 0 por la cota analítica F ≤ X_S,in + c + f b_A (N_in + S_ND,in + X_ND,in)/Q' − (a − f b_A e b_H/Q') X_H
 (f = 1 − f_P; se usa X_A ≤ (N_in + S_ND,in + X_ND,in + e b_H X_H)/Q', den ≥ Q' = (i_XB + 1/Y_A) m_A − e b_A), que es < 0
 si X_H = c/u > X*. Se certifica X*·W0·m_H/Y_H < c en cada celda. Uso: python3 fase10_monotonia.py [prof] O0 O1 TRS0 TRS1 s0 s1"""
 import sys, time, numpy as np
 from flint import arb
-from fase10_prueba import P, IN, common, Fparts, seedJ, Z
+from fase10_prueba import P, IN, common, Fparts, seedJ, Z, no_coex
 W0 = 1e-6
 
 def check(cell):
@@ -13,7 +13,10 @@ def check(cell):
     O, d, s, w = box
     C = common(O, d, s)
     if C['viaH'] < 0 or C['hS5'] < 0 or C['viaA'] < 0: return True      # sin coexistencia (o S* > S_MAX: fuera del enunciado)
-    if not (C['viaH'] > 0 and C['hS5'] > 0 and C['viaA'] > 0): return False
+    if not (C['viaH'] > 0 and C['hS'] > 0): return False                # (si cruza S* = S_MAX se certifica igual)
+    if no_coex(O, d, s): return True                                      # ninguna raíz con X_A ≥ 0
+    if not C['viaA'] > 0: return False
+    if no_coex(O, d, s): return True                                      # ninguna raíz con X_A ≥ 0
     p = P; m = C['m']; mY = m / p['YH']
     u = w * mY
     try:
@@ -28,7 +31,7 @@ def check_small_u(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     O, d, s = box; p = P; C = common(O, d, s)
     if C['viaH'] < 0 or C['hS5'] < 0 or C['viaA'] < 0: return True
-    if not (C['viaH'] > 0 and C['hS5'] > 0): return False
+    if not (C['viaH'] > 0 and C['hS'] > 0): return False
     m = C['m']; mA = C['mA']; mY = m / p['YH']; fb = 1 - p['fP']; e = p['iXB'] - p['fP'] * p['iXP']
     S = p['KS'] * m / C['viaH']
     Sin, Xsin, Nin, Dsn, Dxn = (s * IN[k] for k in ('Sin', 'Xsin', 'Nin', 'SNDin', 'XNDin'))
@@ -44,7 +47,10 @@ def run(maxdepth, box, chk, wdim):
     while stack:
         cell, dep = stack.pop()
         if chk(cell): ok += 1; continue
-        if dep >= maxdepth: fails.append(cell); continue
+        if dep >= maxdepth:
+            if len(fails) < 100: fails.append(cell)
+            else: fails.append(None)
+            continue
         widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2
         k = int(np.argmax(widths)); a, b = cell[k]; mm = (a * b) ** 0.5
         stack.append((cell[:k] + [(a, mm)] + cell[k + 1:], dep + 1)); stack.append((cell[:k] + [(mm, b)] + cell[k + 1:], dep + 1))

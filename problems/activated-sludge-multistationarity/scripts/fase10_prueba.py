@@ -64,6 +64,22 @@ def common(O, d, s):
     hS5 = viaH * SMAX - p['KS'] * m                       # > 0 ⇔ S* < S_MAX (si viaH > 0)
     return dict(m=m, mA=mA, gO=gO, gA=gA, viaH=viaH, viaA=viaA, hS=hS, hS5=hS5)
 
+def no_coex(O, d, s):
+    """True si no puede haber coexistencia (X_A ≥ 0) en la caja: toda raíz de F cumple X_H ≤ X* (cota analítica de
+    fase10_monotonia.py) y entonces N_libre ≤ N_max = N_in + S_ND,in + X_ND,in + e b_H X*; X_A ≥ 0 exige N* ≤ N_max,
+    o sea N_max·viaA − K_NH m_A ≥ 0 (con viaA > 0). Si eso es < 0 (o viaA ≤ 0), no hay coexistencia."""
+    p = P; C = common(O, d, s); m = C['m']; mA = C['mA']; mY = m / p['YH']; fb = 1 - p['fP']
+    e = p['iXB'] - p['fP'] * p['iXP']
+    if not C['viaH'] > 0: return False
+    S = p['KS'] * m / C['viaH']
+    Sin, Xsin, Nin, Dsn, Dxn = (s * IN[k] for k in ('Sin', 'Xsin', 'Nin', 'SNDin', 'XNDin'))
+    c = Sin - S; Q = (p['iXB'] + 1 / p['YA']) * mA - e * p['bA']
+    a2 = mY - fb * p['bH'] - fb * p['bA'] * e * p['bH'] / Q
+    if not a2 > 0: return False
+    Xs = (Xsin + c + fb * p['bA'] * (Nin + Dsn + Dxn) / Q) / a2
+    Nmax = Nin + Dsn + Dxn + e * p['bH'] * Xs
+    return bool(C['viaA'] < 0 or Nmax * C['viaA'] - p['KNH'] * mA < 0)
+
 def Fparts(O, d, s, t, nitr):
     """Ecuaciones a O fijo con la variable t. Devuelve F y las cantidades derivadas."""
     p = P; C = common(O, d, s)
@@ -189,24 +205,29 @@ def _check(cell):
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
     C = common(*box)
     if C['viaH'] < 0 or C['hS5'] < 0: return True                # sin heterótrofos o S* > S_MAX: fuera del enunciado
-    if not (C['viaH'] > 0 and C['hS5'] > 0): return False
+    # si la celda cruza S* = S_MAX se exigen los criterios igual (más fuerte); basta S* < S_in para el modelo
+    if not (C['viaH'] > 0 and C['hS'] > 0): return False
     # --- estado sin nitrificantes
     Mb = evaluate(box, False); Mm = evaluate(mids, False)
     if Mb is None or Mm is None: return False
     critH = centered_val(Mm, Mb, 'Nq', rads, crit=True, Ob=box[0], Om=mids[0])
     if not critH > 0: return False                                 # (H)
-    if C['viaA'] > 0:
+    # (GH): g_H' > 0 en los ceros de g_H. h_BH = N_h viaA − K_NH m_A (sin divisiones): si h_BH < 0 no hay cero.
+    if not C['viaA'] < 0:
         hBH = centered_val(Mm, Mb, 'hBH', rads)
-        if not hBH > 0:                                             # posible cero de g_H: g_H' > 0
-            p = P; vA = C['viaA']
-            l, u = arb(vA.lower()), arb(vA.upper())
-            mNd = p['KNH'] * C['mA'] * p['muA'] * (p['KOA'] / ((p['KOA'] + box[0]) * (p['KOA'] + box[0]))) / ((l * l).union(u * u))
-            Nhd = centered_deriv(Mm, Mb, 'Nh', rads)
-            if not (Nhd + mNd > 0): return False                  # (GH)
-    elif not C['viaA'] < 0:
-        return False
+        if not (hBH > 0 or hBH < 0):
+            p = P; Nh = Mb['Nh'].v
+            if not Nh > 0: return False
+            L = (p['KNH'] * C['mA']).lower() / Nh.upper()          # en un cero de g_H: viaA = K_NH m_A/N_h ≥ L > 0
+            vA = C['viaA']
+            if vA.upper() < L: pass                                # no hay ceros de g_H en la celda
+            else:
+                l, u = arb(max(vA.lower(), L)), arb(vA.upper())
+                mNd = p['KNH'] * C['mA'] * p['muA'] * (p['KOA'] / ((p['KOA'] + box[0]) * (p['KOA'] + box[0]))) / ((l * l).union(u * u))
+                Nhd = centered_deriv(Mm, Mb, 'Nh', rads)
+                if not (Nhd + mNd > 0): return False              # (GH)
     # --- coexistencia
-    if C['viaA'] < 0: return True
+    if C['viaA'] < 0 or no_coex(*box): return True
     Mb = evaluate(box, True); Mm = evaluate(mids, True)
     if Mb is None or Mm is None: return False
     hBA = centered_val(Mm, Mb, 'hBA', rads)
@@ -227,7 +248,7 @@ def run(maxdepth, box, verbose=True):
             print(f"  … {it} celdas, {ok} certificadas, {100*done/V0:.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
         if check(cell): ok += 1; done += vol(cell); continue
         if dep >= maxdepth:
-            fails.append(cell)
+            fails.append(cell if len(fails) < 100 else None)
             if verbose and len(fails) <= 3: print('  SIN CERTIFICAR:', cell, flush=True)
             continue
         widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2

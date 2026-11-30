@@ -1,5 +1,5 @@
 # Prueba asistida por computador: L2.4 con amonificación exacta, kLa fijo, cinética BSM1, afluente BSM1 × s.
-# Equilibrios con S_S efluente ≤ 5 mg/L. 80 subcajas (20 trabajos × 4 procesos) que cubren O ∈ [0,003; 8] × TRS ∈ [3; 30] d × s ∈ [0,25; 1,75].
+# Equilibrios con S_S efluente ≤ 5 mg/L (v3). 80 subcajas (20 trabajos × 4 procesos) que cubren O ∈ [0,003; 8] × TRS ∈ [3; 30] d × s ∈ [0,25; 1,75].
 name: prueba-L24amon
 on:
   workflow_dispatch:

@@ -215,7 +215,7 @@ def run(maxdepth, box, verbose=True):
             print(f"  … {it} celdas, {ok} certificadas, {100*done/V0:.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
         if check(cell): ok += 1; done += vol(cell); continue
         if dep >= maxdepth:
-            fails.append(cell)
+            fails.append(cell if len(fails) < 100 else None)
             if verbose and len(fails) <= 3: print('  SIN CERTIFICAR:', cell, flush=True)
             continue
         widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2
