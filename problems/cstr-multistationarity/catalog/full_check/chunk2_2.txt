@@ -1,0 +1,2 @@
+Cores3R5 38 theorems OK
+chunk 2/53: 1 modules, 38 theorems, 0 problems
