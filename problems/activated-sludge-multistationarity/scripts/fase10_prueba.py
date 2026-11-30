@@ -1,6 +1,7 @@
 """Prueba asistida por computador (bolas Arb): L2.4 con AMONIFICACIÓN EXACTA (X_ND → S_ND → S_NH), kLa fijo,
 CINÉTICA BSM1 (ASM1, 15 °C; incluye k_a = 0,05), afluente con la composición de BSM1 a intensidad s ∈ [0,25; 1,75],
 TRS 3–30 d, cualquier TRH (D = 1, todo escala) y cualquier kLa. Modelo validado contra la EDO (fase10_L24amon.py).
+Enunciado para los equilibrios con S_S efluente ≤ 5 mg DQO/L (S* decrece con O, así que es un intervalo de O).
 
 Variable de la raíz u = m_H/Y_H − G = c/X_H ∈ (0, m_H/Y_H), con G = k_h r/(K_X + r) (así X_H = c/u sin cancelaciones).
 En cada celda (O, d, s) se certifica, con forma centrada y jets de 2.º orden (la raíz t(O, d, s) de F = 0 se
@@ -51,6 +52,7 @@ class J:
 
 P = {k: arb(str(v)) for k, v in P_.items()}
 IN = {k: arb(str(v)) for k, v in INF.items()}
+SMAX = arb(5)      # enunciado para los equilibrios con S_S efluente ≤ 5 mg DQO/L (la planta trata)
 
 def common(O, d, s):
     p = P
@@ -59,7 +61,8 @@ def common(O, d, s):
     viaH = p['muH'] * gO - m; viaA = p['muA'] * gA - mA
     Sin = s * IN['Sin']
     hS = viaH * Sin - p['KS'] * m                         # > 0 ⇔ S* < S_in (si viaH > 0)
-    return dict(m=m, mA=mA, gO=gO, gA=gA, viaH=viaH, viaA=viaA, hS=hS)
+    hS5 = viaH * SMAX - p['KS'] * m                       # > 0 ⇔ S* < S_MAX (si viaH > 0)
+    return dict(m=m, mA=mA, gO=gO, gA=gA, viaH=viaH, viaA=viaA, hS=hS, hS5=hS5)
 
 def Fparts(O, d, s, t, nitr):
     """Ecuaciones a O fijo con la variable t. Devuelve F y las cantidades derivadas."""
@@ -185,8 +188,8 @@ def _check(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
     C = common(*box)
-    if C['viaH'] < 0 or C['hS'] < 0: return True                 # sin heterótrofos
-    if not (C['viaH'] > 0 and C['hS'] > 0): return False
+    if C['viaH'] < 0 or C['hS5'] < 0: return True                # sin heterótrofos o S* > S_MAX: fuera del enunciado
+    if not (C['viaH'] > 0 and C['hS5'] > 0): return False
     # --- estado sin nitrificantes
     Mb = evaluate(box, False); Mm = evaluate(mids, False)
     if Mb is None or Mm is None: return False
