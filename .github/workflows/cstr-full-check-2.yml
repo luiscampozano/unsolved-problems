@@ -1,0 +1,45 @@
+# Second pass of the full check: the 53 modules that the first pass did not cover (chunks 9 and 18
+# ran out of time, and modules added afterwards), one module per job.
+# Full check of the CSTR Lean development: every module imported by lean/CSTR.lean is built and the
+# axioms of every theorem are printed; a chunk fails if anything beyond propext, Classical.choice and
+# Quot.sound appears. 20 chunks; the summary of each chunk is pushed to branch actions-check-<k>.
+name: cstr-full-check-2
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cstr-full-check-2.yml']
+permissions:
+  contents: write
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean + Mathlib (prebuilt cache)
+        working-directory: problems/cstr-multistationarity/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+      - name: Build and check axioms
+        working-directory: problems/cstr-multistationarity
+        env:
+          MODS: "Catalog3Three7 Unique2N5_4 Cores3R5 NondegCatalog3ThreeZ3 NondegCatalog3Three5 Cert2_7 CertR2s_2 Cert3LA_11 Cert3LA_6 Cert3LB_4 Cert3p1_15 Cert3p1_7 Cert3p4_5 Cert3p5_14 AtomsUnd_1 Cert3p2_4 Cert3p3_19 Cert3p6_12 CertR2l_1 CertR2l_18 CertR2l_28 CertR2l_36 Del2S_12 Del2S_20 Del2S_30 AtomsUnd_4 AtomsUnd_16 Del23_14 Del23_24 Del23_32 Del23_42 Del23_50 Tree3p1_2 Tree3p3_1 KK3p4_1 KK2_3 KKCA_1331 KKGH_1552 KKGD_729 KKGD_741 KKGD_799 KKGD_800 KKGI_1289 KKGI_1549 KKGR_352 KKGU_26 KKGU_28 KKGU_34 KKGU_44 KKGX_1842 KKGI_1545 KKGU_21 KKGU_24"
+        run: python3 -u scripts/check_all.py ${{ matrix.k }} 53 2>&1 | tee /tmp/check2_${{ matrix.k }}.txt
+      - name: Push summary
+        if: always()
+        run: |
+          git config user.name luiscampozano
+          git config user.email 343792236+luiscampozano@users.noreply.github.com
+          git checkout -b actions-check2-${{ matrix.k }}
+          mkdir -p problems/cstr-multistationarity/catalog/full_check
+          cp /tmp/check2_${{ matrix.k }}.txt problems/cstr-multistationarity/catalog/full_check/chunk2_${{ matrix.k }}.txt || echo "no output" > problems/cstr-multistationarity/catalog/full_check/chunk2_${{ matrix.k }}.txt
+          git add problems/cstr-multistationarity/catalog/full_check/chunk2_${{ matrix.k }}.txt
+          git commit -m "Comprobación completa de Lean: trozo ${{ matrix.k }}"
+          git push -f origin actions-check2-${{ matrix.k }}

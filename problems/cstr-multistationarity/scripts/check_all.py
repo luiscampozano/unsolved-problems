@@ -6,6 +6,8 @@ import re, subprocess, sys
 k, N = int(sys.argv[1]), int(sys.argv[2])
 mods = re.findall(r"^import CSTR\.(\S+)", open("lean/CSTR.lean").read(), re.M)
 mine = mods[k::N]
+import os
+if os.environ.get("MODS"): mine = [m for m in os.environ["MODS"].split() if m in mods][k::N]
 OK = "[propext, Classical.choice, Quot.sound]"
 bad, total = [], 0
 for m in mine:
