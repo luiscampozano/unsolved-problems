@@ -1,0 +1,37 @@
+# Cierre (v8) de prueba-L23siembra: las 8 piezas (O, TRS, s) abiertas, con N_MAX = 5 mg N/L (enunciado global N* ≤ 5:
+# lo certificado con N_MAX = 10 lo implica) y κ completo en 7 tramos.
+name: prueba-L23siembra-e
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba-L23siembra-e.yml']
+jobs:
+  subcaja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        P: ['0.06 0.3 7 11 0.25 0.5', '0.3 1.5 4.5 7 0.25 0.5', '0.06 0.3 11 18 0.25 0.5', '0.06 0.3 11 18 0.5 0.8',
+            '0.06 0.3 18 30 0.25 0.5', '0.06 0.3 18 30 0.5 0.8', '0.06 0.3 18 30 0.8 1.2', '0.06 0.3 18 30 1.2 1.75']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint numpy scipy
+      - name: Certificar (7 procesos por tramo de κ)
+        working-directory: problems/activated-sludge-multistationarity/scripts
+        run: |
+          set -- ${{ matrix.P }}
+          for K in "2 3" "3 4.5" "4.5 6.7" "6.7 10" "10 40" "40 120" "120 400"; do
+            NMAX=5 python3 -u -W ignore fase11_prueba.py 48 $1 $2 $3 $4 $K $5 $6 > "log_${K// /-}.txt" 2>&1 &
+          done
+          wait
+          for f in log_*.txt; do echo "== $f"; grep -v "…" "$f"; done
+          ! grep -q "SIN CERTIFICAR" log_*.txt
+          test "$(cat log_*.txt | grep -c DEMOSTRADO)" -eq 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros-${{ strategy.job-index }}
+          path: problems/activated-sludge-multistationarity/scripts/log_*.txt

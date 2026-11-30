@@ -54,7 +54,8 @@ class J:
 
 P = {k: arb(str(v)) for k, v in P_.items()}
 IN = {k: arb(str(v)) for k, v in INF.items()}
-NMAX = arb(10)     # enunciado para coexistencias con NH₄⁺ efluente N* ≤ 10 mg N/L (la planta nitrifica)
+import os
+NMAX = arb(os.environ.get('NMAX', '10'))   # enunciado: coexistencias con NH₄⁺ efluente N* ≤ N_MAX mg N/L (10 por defecto)
 q_, c4_, c1_, g3_ = (arb(str(x)) for x in consts(P_))
 # constantes exactas como bolas (consts en flotante se recalculan en Arb)
 YA, YH, ix = P['YA'], P['YH'], P['iXB']
@@ -300,6 +301,6 @@ if __name__ == '__main__':
     a = sys.argv; md = int(a[1]) if len(a) > 1 else 50
     O0, O1, T0, T1, k0, k1, s0, s1 = (map(float, a[2:10]) if len(a) > 9 else (0.003, 7.99, 3, 30, 2, 400, 0.25, 1.75))
     ok, fails, t = run(md, [(O0, O1), (1 / T1, 1 / T0), (k0, k1), (s0, s1)])
-    print(f"caja: O ∈ [{O0}, {O1}], TRS ∈ [{T0}, {T1}] d, κ ∈ [{k0}, {k1}], intensidad ∈ [{s0}, {s1}]")
+    print(f"caja: O ∈ [{O0}, {O1}], TRS ∈ [{T0}, {T1}] d, κ ∈ [{k0}, {k1}], intensidad ∈ [{s0}, {s1}]; N_MAX = {os.environ.get('NMAX', '10')} mg N/L")
     print(f"celdas certificadas: {ok}; sin certificar: {len(fails)}; {t:.0f} s")
     if not fails: print("=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, un estado sin nitrificantes y sin histéresis")
