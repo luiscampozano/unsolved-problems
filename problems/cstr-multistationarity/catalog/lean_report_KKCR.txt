@@ -1,0 +1,6 @@
+1273 GOOD KKCR_1273
+1294 BUILD-FAIL KKCR_1294_l7 
+1272 BUILD-FAIL KKCR_1272_l8 error: Lean exited with code 137
+1552 BUILD-FAIL KKCR_1552_l7 
+799 BUILD-FAIL KKCR_799_l5 error: Lean exited with code 137
+1294 BUILD-FAIL KKCR_1294_l7 error: Lean exited with code 137

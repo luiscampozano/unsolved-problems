@@ -134,6 +134,20 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 
   Faltan 41 redes, todas únicas según los solucionadores.
 
+### Domingo 29, 18:00–20:45: cadenas en Lean
+- **La técnica de cortes en cadena ya funciona en Lean.** Cada celda es un lema sobre reales sueltos (z y constantes K abstractas); la cadena es otro lema, y el caso convierte cada fila una sola vez. Cada lema va en su propio módulo y se compilan uno por uno. Con eso entraron en Lean 1281, 1026, 1287, 1280, 1273, 1331 y 967.
+- **Dos errores encontrados por el camino:**
+  - El orden de compilación ponía los casos antes que sus lemas, así que lake compilaba lemas grandes en paralelo y se agotaba la memoria. Ahora van primero los lemas.
+  - Algunos candidatos a corte tienen signo fijo dentro del patrón (por ejemplo z_A − 1 < 0), así que no aportan nada y alargaban la cadena. Ahora se descartan, y gracias a eso 1272, 1273 y 1294 sí tienen cadena.
+- **Lo que no salió:** en 799, 1272, 1294 y 1552 algún lema de celda pasa de 6 GB por sí solo. Bajar el grado a 1 no alcanza (la red 1294 no se corta). El siguiente paso es pedirle al LP certificados con menos términos.
+- **Balance a las 20:45.** En Lean están:
+  - 3 especies: 541 de 562;
+  - dos reacciones: 105 de 107;
+  - minimalidad de átomos: 807 de 811;
+  - subredes indecisas: 50 de 57.
+
+  Faltan 34 redes, todas únicas según los solucionadores.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
