@@ -1,0 +1,36 @@
+# Prueba asistida por computador: L2.4 con amonificación exacta, kLa fijo, cinética BSM1, afluente BSM1 × s.
+# 80 subcajas (20 trabajos × 4 procesos) que cubren O ∈ [0,003; 8] × TRS ∈ [3; 30] d × s ∈ [0,25; 1,75].
+name: prueba-L24amon
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba-L24amon.yml']
+jobs:
+  subcaja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        O: ['0.003 0.06', '0.06 0.3', '0.3 1.5', '1.5 8.0']
+        TRS: ['3 4.5', '4.5 7', '7 11', '11 18', '18 30']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint numpy scipy
+      - name: Certificar (4 procesos, uno por tramo de intensidad)
+        working-directory: problems/activated-sludge-multistationarity/scripts
+        run: |
+          for S in "0.25 0.5" "0.5 0.8" "0.8 1.2" "1.2 1.75"; do
+            python3 -u -W ignore fase10_prueba.py 48 ${{ matrix.O }} ${{ matrix.TRS }} $S > "log_${S// /-}.txt" 2>&1 &
+          done
+          wait
+          for f in log_*.txt; do echo "== $f"; grep -v "…" "$f"; done
+          ! grep -q "SIN CERTIFICAR" log_*.txt
+          test "$(cat log_*.txt | grep -c DEMOSTRADO)" -eq 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros-${{ strategy.job-index }}
+          path: problems/activated-sludge-multistationarity/scripts/log_*.txt
