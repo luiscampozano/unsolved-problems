@@ -72,7 +72,7 @@ def S_of_T(T, Sin, XHin, m, sqrt):
         else: disc = dv2
     return 2 * a0n / (a1 + sqrt(disc))
 
-def model(O, d, kap, s, NO, branch, PPd=None):
+def model(O, d, kap, s, NO, branch, vmin=None, Nst=None):
     """branch 'H': estado sin nitrificantes (NO = 0, todo explícito); 'C': coexistencia con raíz NO (F = −Ψ, creciente)."""
     p = P; m = p['bH'] + d; mA = p['bA'] + d
     Sin, Nin, XHin = (s * IN[k] for k in ('Sin', 'Nin', 'XHin'))
@@ -83,18 +83,23 @@ def model(O, d, kap, s, NO, branch, PPd=None):
         S = S_of_T(gO, Sin, XHin, m, sq); R = p['YH'] * (Sin - S)
         N = p['KNH'] * mA / viaA
         Psi0 = kap * (p['Osat'] - O) - O - g3_ * R - c4_ * (Nin - N) / q_
-        return dict(hGH=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA, Psi0=Psi0,
+        return dict(hGH=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA, Psi0=Psi0, NH=Nin - ix * R, KmA=p['KNH'] * mA,
                     hPsi0=(kap * (p['Osat'] - O) - O - g3_ * R - c4_ * Nin / q_) * viaA + c4_ / q_ * p['KNH'] * mA)
+    if vmin is not None:                                   # en la coexistencia viaA ≥ vmin > 0 (ver _check)
+        vv = viaA.v if isinstance(viaA, J) else viaA
+        cut = arb(max(vv.lower(), vmin.lower()) / 2 + vv.upper() / 2, (vv.upper() - max(vv.lower(), vmin.lower())) / 2) \
+            if vv.upper() > vmin.lower() else vmin
+        viaA = J(cut, viaA.o, viaA.g, viaA.go) if isinstance(viaA, J) else cut
     y = 1 - p['KNO'] / (p['KNO'] + NO)                     # una sola aparición de NO (encierro más ajustado)
     T = gO + p['etag'] * iO * y
     S = S_of_T(T, Sin, XHin, m, sq); R = p['YH'] * (Sin - S)
-    N = p['KNH'] * mA / viaA
+    N = p['KNH'] * mA / viaA if Nst is None else Nst
     Psi = kap * (p['Osat'] - O) - O - arb('2.86') * NO - g3_ * R - c4_ * (Nin - N) / q_
     XA = (Nin - N - ix * R) / (q_ * mA)
     G = mA * XA / YA - c1_ * R * (1 - gO / T) - NO
     return dict(F=-Psi, NO=NO, XA=XA, G=G, hXA=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA)
 
-def model_f(O, d, kap, s, NO):
+def model_f(O, d, kap, s, NO, vmin=0.0):
     p = P_; m = p['bH'] + d; mA = p['bA'] + d
     Sin, Nin, XHin = (s * INF[k] for k in ('Sin', 'Nin', 'XHin'))
     gO = O / (p['KOH'] + O); iO = 1 - gO; gA = O / (p['KOA'] + O)
@@ -103,23 +108,25 @@ def model_f(O, d, kap, s, NO):
     a2 = B - A * p['YH']; a1 = A * (p['YH'] * Sin + XHin) - B * (Sin - p['KS']); a0n = B * Sin * p['KS']
     S = 2 * a0n / (a1 + (a1 * a1 + 4 * a2 * a0n) ** 0.5); R = p['YH'] * (Sin - S)
     q, c4, c1, g3 = consts(p)
-    N = p['KNH'] * mA / (p['muA'] * gA - mA)
+    N = p['KNH'] * mA / max(p['muA'] * gA - mA, vmin, 1e-300)
     return -(kap * (p['Osat'] - O) - O - 2.86 * NO - g3 * R - c4 * (Nin - N) / q)
 
 PP = P
 
 def seedJ(vals, odir):
+    # odir = −1: ninguna variable lleva la dirección 'o'
     out = []
     for i, x in enumerate(vals):
         g = [Z] * NV; g[i] = arb(1)
         out.append(J(x, arb(1) if i == odir else Z, g, [Z] * NV))
     return out
 
-def bracket(box):
+def bracket(box, vmin=None):
     """Encierra la raíz NO ≥ 0 de F = −Ψ (creciente en NO). Si el extremo bajo llega a 0 basta F(NO_u) > 0: toda raíz
     con NO ≥ 0 cae en [0, NO_u] (donde no hay raíz con NO ≥ 0 no hay coexistencia y nada que certificar)."""
     Om, dm, km, sm = (float(b.mid()) for b in box)
-    f = lambda NO: model_f(Om, dm, km, sm, NO)
+    vf = float(vmin.lower()) if vmin is not None else 0.0
+    f = lambda NO: model_f(Om, dm, km, sm, NO, vf)
     try:
         if f(0.0) < 0:
             hi = 1.0
@@ -132,8 +139,8 @@ def bracket(box):
     eps = 1e-10
     mids = [arb(b.mid()) for b in box]; rads = [arb(b.rad()) for b in box]
     def Fc(NO):                                    # forma centrada de F a NO fijo
-        Mm = model(*mids, arb(NO), 'C')['F']
-        Mb = model(*seedJ(list(box) + [arb(NO)], 0), 'C')['F']
+        Mm = model(*mids, arb(NO), 'C', vmin)['F']
+        Mb = model(*seedJ(list(box) + [arb(NO)], 0), 'C', vmin)['F']
         acc = Mm
         for i in range(4): acc = acc + Mb.g[i] * arb(0, 1) * rads[i]
         nv = Mb.v
@@ -146,9 +153,10 @@ def bracket(box):
         if eps > 1e7: return None
     return None
 
-def rootjet(box, Sb, branch):
-    a = model(*seedJ(list(box) + [Sb], 0), branch)['F']
-    b = model(*seedJ(list(box) + [Sb], 4), branch)['F']
+def rootjet(box, Sb, branch, vmin=None, Nst=None, odir=0):
+    a = model(*seedJ(list(box) + [Sb], odir), branch, vmin, Nst)['F']
+    Nfz = J(Nst.v) if isinstance(Nst, J) else Nst              # para F_NO, N* sin la dirección 'o'
+    b = model(*seedJ(list(box) + [Sb], 4), branch, vmin, Nfz)['F']
     FS = b.o
     if not (FS > 0): return None
     SO = -a.o / FS; Si = [-a.g[i] / FS for i in range(4)]
@@ -156,15 +164,15 @@ def rootjet(box, Sb, branch):
     go = [-(a.go[i] + FOS * Si[i] + b.go[i] * SO + FSS * SO * Si[i]) / FS for i in range(4)]
     return J(Sb, SO, Si + [Z], go + [Z])
 
-def evaluate(box, branch):
+def evaluate(box, branch, vmin=None):
     if branch == 'H':
         return model(*seedJ(list(box) + [arb(0)], 0), 'H')
-    br = bracket(box)
+    br = bracket(box, vmin)
     if br is None: return None
     Sb = arb((br[0] + br[1]) / 2, (br[1] - br[0]) / 2)
-    SJ = rootjet(box, Sb, branch)
+    SJ = rootjet(box, Sb, branch, vmin)
     if SJ is None: return None
-    out = model(*seedJ(list(box), 0)[:4], SJ, branch); out['_Sb'] = Sb
+    out = model(*seedJ(list(box), 0)[:4], SJ, branch, vmin); out['_Sb'] = Sb
     return out
 
 def cval(Mm, Mb, key, rads):
@@ -189,6 +197,30 @@ def check(cell):
     except (ZeroDivisionError, ValueError): return False
     finally: signal.setitimer(signal.ITIMER_REAL, 0)
 
+def nstar_split(box, Sb, L):
+    """Derivadas totales en O de X_A y G separando N*: Q' = Q'|_(N* fijo) + (dQ/dN*)·N*', con
+    N*' = −K_NH m_A μ_A g_A'/viaA² (exacto; m_A no depende de O en ASM1). Devuelve (cota inferior de X_A', de G')."""
+    p = P; O, d, kap, s = box
+    mA = p['bA'] + d; gA = O / (p['KOA'] + O); viaA = p['muA'] * gA - mA
+    vlo = max(viaA.lower(), L.lower()); vhi = viaA.upper()
+    if not vhi > vlo: return None
+    vA = arb(vlo).union(arb(vhi))
+    Nb = p['KNH'] * mA / vA
+    mNd = p['KNH'] * mA * p['muA'] * (p['KOA'] / ((p['KOA'] + O) * (p['KOA'] + O))) / ((arb(vlo) * arb(vlo)).union(arb(vhi) * arb(vhi)))
+    # (1) N* congelado
+    Nf = J(Nb)
+    SJ = rootjet(box, Sb, 'C', None, Nf, 0)
+    if SJ is None: return None
+    Mf = model(*seedJ(list(box), 0)[:4], SJ, 'C', None, Nf)
+    # (2) dirección N*: N* con o = 1, sin dirección O en las demás
+    Nn = J(Nb, arb(1))
+    SJn = rootjet(box, Sb, 'C', None, Nn, -1)
+    if SJn is None: return None
+    Mn = model(*seedJ(list(box), -1)[:4], SJn, 'C', None, Nn)
+    XAd = Mf['XA'].o - Mn['XA'].o * mNd
+    Gd = Mf['G'].o - Mn['G'].o * mNd
+    return XAd, Gd
+
 def _check(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
@@ -204,15 +236,25 @@ def _check(cell):
     # coexistencia: NO ≥ 0 ⇔ Ψ(O, NO = 0) ≥ 0; hPsi0 = Ψ0·viaA (sin divisiones)
     hP = cval(Hm, Hb, 'hPsi0', rads)
     if hP < 0: return True                                         # sin coexistencia con NO ≥ 0
-    Cb = evaluate(box, 'C'); Cm = evaluate(mids, 'C')
+    # en la coexistencia X_A ≥ 0 y R_c ≥ R_H dan viaA ≥ L = K_NH m_A/(N_in − i_XB R_H) > 0
+    NHu = Hb['NH'].v.upper()
+    if not NHu > 0: return True                                    # N_in − i_XB R_H ≤ 0 ⇒ X_A < 0
+    L = arb(Hb['KmA'].v.lower() / NHu)
+    if viaA.upper() < L.lower(): return True
+    Cb = evaluate(box, 'C', L); Cm = evaluate(mids, 'C', L)
     if Cb is None or Cm is None: return False
     hXA = cval(Cm, Cb, 'hXA', rads)
     if hXA < 0: return True                                        # X_A < 0
+    split = None
     if not hXA > 0:
-        if not cder(Cm, Cb, 'hXA', rads) > 0: return False         # (GA)
+        if not cder(Cm, Cb, 'hXA', rads) > 0:                      # (GA); alternativa: separar N*
+            split = nstar_split(box, Cb['_Sb'], L)
+            if split is None or not split[0] > 0: return False
     G = cval(Cm, Cb, 'G', rads)
     if G > 0 or G < 0: return True
-    return bool(cder(Cm, Cb, 'G', rads) > 0)                       # (G)
+    if cder(Cm, Cb, 'G', rads) > 0: return True                    # (G)
+    if split is None: split = nstar_split(box, Cb['_Sb'], L)
+    return bool(split is not None and split[1] > 0)
 
 def run(maxdepth, box, verbose=True):
     vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))   # (solo para el informe de avance)
