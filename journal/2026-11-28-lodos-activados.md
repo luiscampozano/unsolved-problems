@@ -473,3 +473,12 @@ primero, el segundo es invadible (sin histéresis de nitrificación). Prueba con
 - TRS 9,49–30 d, O 0,003–8: 1.767.435 celdas, 0 sin certificar.
 - TRS 3–9,49 d: O 0,003–0,0216 (321 celdas); 0,0216–0,05779 (694.072); 0,0577903–0,0577907 (6.976, empalme);
   0,0578–0,155 (ver abajo); 0,155–8 (700.923). Todas: 0 sin certificar.
+- Subcaja O 0,0577903–0,155 (TRS 3–9,49 d): 1.224.765 celdas, 0 sin certificar. **Total local: 4.394.492 celdas,
+  todas certificadas.** Cubre O ∈ [0,003; 8] × TRS ∈ [3; 30] d con las cinco subcajas más la rama de TRS alta.
+- **Repetición independiente en GitHub Actions** (Luis autorizó el flujo a las 18:43): corrida 46324933057,
+  25 trabajos × 4 procesos = 100 subcajas con otra partición (también en S_S,in), 4.826.518 celdas, 100/100
+  "DEMOSTRADO", 0 sin certificar; ~30 min de reloj. Registros en `scripts/datos/fase9/actions/`.
+- **Estado de B8: demostrado** (prueba asistida rigurosa, verificada dos veces en máquinas distintas).
+- Lo que sigue solo con evidencia numérica: B8 con la cinética variando (17 dimensiones), siembra + desnitrificación
+  simultánea con siembra realista, y amonificación exacta con kLa fijo. Ahora que Actions está disponible, el
+  siguiente paso natural es atacar esos con el mismo método.

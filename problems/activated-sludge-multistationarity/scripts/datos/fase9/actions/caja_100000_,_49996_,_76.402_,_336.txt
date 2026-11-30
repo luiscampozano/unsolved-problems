@@ -1,0 +1,3 @@
+caja: O ∈ [0.15491933384829668, 0.6], TRS ∈ [15.0000, 30.0000] d, S_S,in ∈ [80.0, 160.0]
+celdas certificadas: 65187; sin certificar: 0; 398 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación
