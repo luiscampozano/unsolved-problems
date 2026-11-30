@@ -12,8 +12,8 @@ def check(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     O, d, s, w = box
     C = common(O, d, s)
-    if C['viaH'] < 0 or C['hS'] < 0 or C['viaA'] < 0: return True       # sin coexistencia posible
-    if not (C['viaH'] > 0 and C['hS'] > 0 and C['viaA'] > 0): return False
+    if C['viaH'] < 0 or C['hS5'] < 0 or C['viaA'] < 0: return True      # sin coexistencia (o S* > S_MAX: fuera del enunciado)
+    if not (C['viaH'] > 0 and C['hS5'] > 0 and C['viaA'] > 0): return False
     p = P; m = C['m']; mY = m / p['YH']
     u = w * mY
     try:
@@ -27,8 +27,8 @@ def check_small_u(cell):
     """Para w ∈ (0, W0]: F < 0 por la cota analítica."""
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     O, d, s = box; p = P; C = common(O, d, s)
-    if C['viaH'] < 0 or C['hS'] < 0 or C['viaA'] < 0: return True
-    if not (C['viaH'] > 0 and C['hS'] > 0): return False
+    if C['viaH'] < 0 or C['hS5'] < 0 or C['viaA'] < 0: return True
+    if not (C['viaH'] > 0 and C['hS5'] > 0): return False
     m = C['m']; mA = C['mA']; mY = m / p['YH']; fb = 1 - p['fP']; e = p['iXB'] - p['fP'] * p['iXP']
     S = p['KS'] * m / C['viaH']
     Sin, Xsin, Nin, Dsn, Dxn = (s * IN[k] for k in ('Sin', 'Xsin', 'Nin', 'SNDin', 'XNDin'))
