@@ -177,6 +177,11 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 
   Los trozos 9 y 18 de la comprobación completa siguen sin entregar.
 
+### Lunes 30, 09:00: cierre del lote 2 y lanzamiento del lote 4
+- El lote 2 no entregó nada más después de las 05:00. Su balance final fue de 15 de 23 redes.
+- **Comprobación completa, primera pasada:** 18 de 20 trozos, con 0 problemas y unos 21.800 teoremas comprobados. Los trozos 9 y 18 se pasaron del tiempo límite porque cada trozo compilaba en serie módulos grandes. Esos módulos, más los 15 que se agregaron después, se relanzan en `cstr-full-check-2.yml`, uno por trabajo (53 en total).
+- **Lote 4** (`cstr-chains-4.yml`): las 8 redes que faltan (822, 1148, 1275, 1547, 1550, 1551, 342 y la subred 25), con cadenas de hasta 24 cortes, multiplicadores con hasta 3 constantes de velocidad y 3 h de búsqueda por red. La 1568 sigue en su propio lote (`cstr-chains-3.yml`).
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
