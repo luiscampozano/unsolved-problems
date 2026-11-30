@@ -8,7 +8,7 @@ src=$1; cin=$2; pre=$3; key=$4; shift 4
 rep=catalog/lean_report_$pre.txt
 for i in "$@"; do
   out=catalog/chain_${pre}_$i.json
-  [ -f $out ] || MAXD=2 timeout 2400 python3 -I scripts/cert_chain_kk.py $src $i "$key" $out 10 >> /tmp/chain_$pre.log 2>&1
+  [ -f $out ] || MAXD=${MAXD:-2} timeout ${CHAIN_TMO:-2400} python3 -I scripts/cert_chain_kk.py $src $i "$key" $out ${CHAIN_LEN:-10} >> /tmp/chain_$pre.log 2>&1
   [ -f $out ] || { echo "$i CHAIN-FAIL" >> $rep; continue; }
   python3 -I - "$cin" "$i" "$key" "$out" <<'PY'
 import json,sys
