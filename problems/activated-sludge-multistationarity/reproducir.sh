@@ -58,6 +58,8 @@ check "Amonificación exacta: condición de L21_amon_unique (BSM1, ASM1)" "TRS 1
 check "ASM3 + nitrif., kLa fijo: 3 equilibrios, 2 estables (intervalos)" "DEMOSTRADO" env DPS=200 python3 -W ignore fase6_asm3_kla_krawczyk.py
 check "L2.3 con siembra 0,05 mg/L: 3 coexistencias, 2 estables (intervalos)" "DEMOSTRADO" env DPS=60 python3 -W ignore fase8_L23_siembra_krawczyk.py 1/20
 check "B8: subcaja de muestra (O 0,003–0,0216, TRS 3–9,5 d), bolas Arb" "DEMOSTRADO" python3 -W ignore fase9_asm3_kla_prueba.py 50 0.003 3 9.4868 0.021558
+check "B10: los registros certificados cubren toda la caja" "COBERTURA COMPLETA" python3 fase11_cobertura.py
 echo "  (la prueba completa de B8 tarda ≈ 4–5 h: scripts/fase9_correr_prueba.sh)"
+echo "  (B9 y B10 completas: flujos prueba-L24amon*.yml y prueba-L23siembra*.yml de GitHub Actions)"
 echo
 if [ "$FALLAS" -eq 0 ]; then echo "TODO OK"; else echo "$FALLAS comprobación(es) fallaron"; exit 1; fi

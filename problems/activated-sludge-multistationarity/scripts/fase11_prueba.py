@@ -10,7 +10,8 @@ Se certifica, en cada celda (O, d, κ, s), con forma centrada y jets de 2.º ord
  (GA) X_A(O) a lo largo de la coexistencia: X_A' > 0 en sus ceros (con NO ≥ 0);
  (GN) NO(O): NO' < 0 en sus ceros (así {NO ≥ 0} es un intervalo O ≤ O₀);
  (GH) g_H(O) = N_in − N*(O) − i_XB Y_H (S_in − S_H(O)): g_H' > 0 en sus ceros.
-Enunciado para las coexistencias con N* ≤ N_MAX = 10 mg N/L (la planta nitrifica; BSM1 exige 4): N* decrece con O,
+Enunciado para las coexistencias con N* ≤ N_MAX mg N/L (por defecto 10, variable NMAX; el resultado final usa 5,
+ver REVIEW B10; la planta nitrifica; BSM1 exige 4): N* decrece con O,
 así que {N* ≤ N_MAX} = {O ≥ O_N} es un intervalo; la comparación de histéresis usa O_h > O_c ≥ O_N.
 Con (G), (GA), (GN): a lo más una coexistencia. El estado sin nitrificantes es único (monotonía analítica). Sin
 histéresis (analítico + (GH)): en la coexistencia, κ(O_sat − O_c) − O_c = 2,86 NO + (1−Y_H)/Y_H R_c + c₄ m_A X_A, y como

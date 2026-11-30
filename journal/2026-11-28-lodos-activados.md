@@ -504,3 +504,24 @@ amonificación exacta con kLa fijo y la siembra + desnitrificación simultánea.
 - **Resultado:** `prueba-L24amon` 80/80 subcajas, 8.258.355 celdas; `prueba-L24amon-monotonia` 80/80, 277.910 celdas;
   0 sin certificar. Junto con `L13_unique` y `XH_mono` (Lean): a lo más una coexistencia, uno sin nitrificantes, sin
   histéresis (argumento en el encabezado de `fase10_prueba.py`).
+
+### B10: L2.3 con siembra (desnitrificación simultánea), kLa fijo, cinética BSM1 — **demostrado**
+- Modelo (`fase11_L23siembra.py`): BSM1 con decaimiento simple equivalente (b_H = 0,115), afluente tipo BSM1 × s
+  con su propia siembra X_H,in = 28,17 s. Reducción validada contra la EDO a 10⁻¹³.
+- **Atascos y arreglos (en orden):** (1) g ≈ 1 muy empinada con S como raíz: se cambió la variable de la raíz a NO,
+  con S explícita de una cuadrática (discriminante recortado en 0) y una sola aparición de NO en y = 1 − K_NO/(K_NO+NO);
+  (2) puntos falsos por el recorte de viaA: cota L = max(KmA/NH_sup, K_mA/N_MAX); (3) error mío: escribí una partición
+  "centrada" inválida (omitía el término de variación de N*); la revertí antes de usarla; (4) la partición guiada por
+  viaA partía O y TRS sin fin: se le puso un tope de ancho logarítmico; (5) cerca de N* ≈ 9 hay un **punto triple
+  transcrítico** (X_A = NO = g_H = 0) donde los encierros no se cierran: las piezas que quedaban (OD bajo, TRS 11–30,
+  κ 2–40) se corrieron con **N_MAX = 5**.
+- **Por qué el corte N* ≤ 5 mg N/L:** el enunciado es sobre plantas que nitrifican; BSM1 exige NH₄⁺ efluente ≤ 4. Un
+  estado con 5–10 mg N/L ya no cumple norma, y justo ahí (≈ 9) está el punto triple que impide cerrar la prueba. Lo
+  certificado con N_MAX = 10 implica el enunciado con 5, así que el resultado final se enuncia con 5 en toda la caja.
+- **Resultado:** 261 subcajas (19 locales + 242 en GitHub Actions, flujos `prueba-L23siembra` y refuerzos b–i),
+  **10.702.267 celdas, 0 sin certificar**; `fase11_cobertura.py` verifica que la unión cubre O [0,003; 7,99] ×
+  TRS [3, 30] × κ [2, 400] × s [0,25; 1,75]: **COBERTURA COMPLETA** (30 nov, 20:05 UTC). Las corridas a–d se
+  cancelaron y se rehicieron más finas; e y f tenían una pieza (s 1,2–1,75) redundante con i, que también quedó cubierta.
+- **Estado al cierre de la sesión 9:** B8, B9 y B10 demostrados con prueba asistida; A9 en Lean (19 teoremas).
+  Queda abierta solo la versión con la cinética variando (C4, C6, C10: 17 dimensiones), declarada como trabajo futuro,
+  y la validación experimental (`PROPUESTA-EXPERIMENTAL.md`). Listo para la revisión de Gemini.
