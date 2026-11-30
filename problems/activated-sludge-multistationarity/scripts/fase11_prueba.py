@@ -256,6 +256,19 @@ def _check(cell):
     if split is None: split = nstar_split(box, Cb['_Sb'], L)
     return bool(split is not None and split[1] > 0)
 
+def viaA_split(cell, k):
+    """Si viaA = μ_A g_A(O) − b_A − d es chico frente a su variación en la celda (N* = K m_A/viaA mal condicionado),
+    parte la dimensión (O o d) que más contribuye a esa variación."""
+    p = P_; (O0, O1), (d0, d1) = cell[0], cell[1]
+    gA = lambda O: O / (p['KOA'] + O)
+    v0 = p['muA'] * gA(O0) - p['bA'] - d1; v1 = p['muA'] * gA(O1) - p['bA'] - d0
+    if v1 <= 0: return k
+    vm = max(v0, 0.0); width = v1 - v0
+    if width < 0.1 * max(v1, 1e-12) and v0 > 0: return k
+    cO = p['muA'] * (gA(O1) - gA(O0)); cd = d1 - d0
+    kk = 0 if cO >= cd else 1
+    return kk if (k in (2, 3) or kk == k) else k if width < 0.3 * v1 else kk
+
 def run(maxdepth, box, verbose=True):
     vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))   # (solo para el informe de avance)
     V0 = vol(box); done = 0.0; t0 = time.time(); stack = [(box, 0)]; ok = 0; fails = []; it = 0
@@ -272,7 +285,9 @@ def run(maxdepth, box, verbose=True):
         Os = float(P_['Osat'])
         if cell[0][0] > 1: widths[0] = np.log((Os - cell[0][0]) / (Os - cell[0][1]))   # cerca de saturación: log(O_sat − O)
         widths[0] *= 2
-        k = int(np.argmax(widths)); a, b = cell[k]; mm = (a * b) ** 0.5
+        k = int(np.argmax(widths))
+        k = viaA_split(cell, k)
+        a, b = cell[k]; mm = (a * b) ** 0.5
         if k == 0 and a > 1: mm = Os - ((Os - a) * (Os - b)) ** 0.5
         stack.append((cell[:k] + [(a, mm)] + cell[k + 1:], dep + 1)); stack.append((cell[:k] + [(mm, b)] + cell[k + 1:], dep + 1))
     return ok, fails, time.time() - t0
