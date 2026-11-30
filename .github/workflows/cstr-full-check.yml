@@ -1,0 +1,41 @@
+# Full check of the CSTR Lean development: every module imported by lean/CSTR.lean is built and the
+# axioms of every theorem are printed; a chunk fails if anything beyond propext, Classical.choice and
+# Quot.sound appears. 20 chunks; the summary of each chunk is pushed to branch actions-check-<k>.
+name: cstr-full-check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cstr-full-check.yml']
+permissions:
+  contents: write
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean + Mathlib (prebuilt cache)
+        working-directory: problems/cstr-multistationarity/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+      - name: Build and check axioms
+        working-directory: problems/cstr-multistationarity
+        run: python3 -u scripts/check_all.py ${{ matrix.k }} 20 2>&1 | tee /tmp/check_${{ matrix.k }}.txt
+      - name: Push summary
+        if: always()
+        run: |
+          git config user.name luiscampozano
+          git config user.email 343792236+luiscampozano@users.noreply.github.com
+          git checkout -b actions-check-${{ matrix.k }}
+          mkdir -p problems/cstr-multistationarity/catalog/full_check
+          cp /tmp/check_${{ matrix.k }}.txt problems/cstr-multistationarity/catalog/full_check/chunk_${{ matrix.k }}.txt || echo "no output" > problems/cstr-multistationarity/catalog/full_check/chunk_${{ matrix.k }}.txt
+          git add problems/cstr-multistationarity/catalog/full_check/chunk_${{ matrix.k }}.txt
+          git commit -m "Comprobación completa de Lean: trozo ${{ matrix.k }}"
+          git push -f origin actions-check-${{ matrix.k }}
