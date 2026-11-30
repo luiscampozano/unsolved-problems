@@ -157,6 +157,19 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 - Sin prueba en Lean siguen 822, 1148, 1275, 1289, 1545, 1547, 1549, 1550 y 1551: ninguna encontró cadena de cortes en el tiempo dado. Siguen también la 1842 (problema de memoria) y la 1568 (nunca se calculó).
 - Siguiente: el lote 2, con cadenas más largas y más tiempo por red, que además incluye las redes de dos reacciones, la minimalidad, las subredes indecisas y la 1842.
 
+### Lunes 30, 04:15: lote 2 de GitHub Actions y comprobación completa
+- **El lote 2 entregó 12 redes en algo más de una hora:**
+  - 3 especies: 1289, 1549 y 1842 (la de memoria);
+  - dos reacciones: 352;
+  - minimalidad de átomos: 729, 741, 799 y 800, con lo que **las 811 subredes de borrado ya están en Lean**;
+  - subredes indecisas: 26, 28, 34 y 44.
+- **Comprobación completa** (`cstr-full-check.yml`, 20 trozos): 18 trozos terminados con **0 problemas**. Compilan unos 21.800 teoremas y todos dependen solo de propext, Classical.choice y Quot.sound. Los trozos 9 y 18 siguen corriendo.
+- **Balance:**
+  - 3 especies: 554 de 562;
+  - dos reacciones: 106 de 107;
+  - minimalidad: 811 de 811;
+  - subredes indecisas: 54 de 57.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
