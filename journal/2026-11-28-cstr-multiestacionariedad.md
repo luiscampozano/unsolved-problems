@@ -148,6 +148,10 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 
   Faltan 34 redes, todas únicas según los solucionadores.
 
+### Domingo 29, 21:30: GitHub Actions
+- El flujo `cstr-chains.yml` corre un trabajo por red en servidores de GitHub con 16 GB. En la primera hora entregó 10 redes en Lean: 799, 1271, 1272, 1278, 1291, 1293, 1294, 1544, 1552 y 1710, cada una en su rama `actions-cstr-<id>`, ya fusionadas a main.
+- **3 especies: 551 de 562.** Faltan 11, varias todavía corriendo en Actions.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
