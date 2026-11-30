@@ -565,3 +565,19 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   con T, así que el encierro se ensancha y con él todas las derivadas (critH pasa de 200 ± 31 a ± 460).
   Partir más en T no ayuda (peso de T ×20: peor). Hay que encerrar la raíz con forma centrada también en T (o con
   Krawczyk) antes de lanzar; B10 usa la misma técnica y tendrá el mismo problema. Decisión para Luis.
+
+### Fase inicial de B9 y B10 con temperatura (30 nov, 17:55–18:45) — lista, sin lanzar
+- **Encierro contraído de la raíz (B9):** con el encierro de t sobre toda la celda (bracket) como cota a priori, se
+  aplica la forma de valor medio t(celda) ⊂ t(c) + Σ ∇t(celda × t_b)·[−r_i, r_i], ∇t = −F_x/F_t, intersecando e
+  iterando (`contract` en `fase13_L24amon_temp.py`). Riguroso: si t_b encierra las raíces y F_t > 0 en celda × t_b,
+  el teorema del valor medio da el encierro. Subcaja de control: con T fijo, 1.946 celdas en 16 s (antes 14.739 en
+  32 s); franja 14–15 °C: 30.699 celdas, 257 s; 13–15 °C: 516 s (lineal); 10–11 °C: 407 s.
+- **B10** (`fase14_L23siembra_temp.py`, T con jets; su encierro de NO ya era centrado): control con T fijo 3.062
+  celdas (3.144 antes; la diferencia es el descarte nuevo κ(O_sat − O) < O); 14–15 °C: 109 s (×3,4); 10–11 °C: 180 s.
+- Corredor genérico `.github/workflows/tareas-lodos.yml` (4 comandos por trabajo, uno por núcleo) y
+  `consolidar_temp.py` (bajar, estado, refuerzo automático partiendo en 4, cobertura). Probados en local.
+- Listas en `scripts/tareas/`: B9 1.600 tareas (subcajas partidas en TRS según su tiempo viejo × 13), monotonía 80,
+  B10 2.060 (121 cajas disjuntas de B10 + capa O 7,99–8,97, partidas en κ según tiempo × 6, N* ≤ 5). Cobertura de
+  las listas comprobada: B9 O [0,003; 9] × TRS [3, 30] × s [0,25; 1,75] × T [10, 20]; B10 O [0,003; 8,97] ×
+  TRS × κ [2, 400] × s × T, 0 celdas sin cubrir. Estimado: ~650 trabajo-h (B9) + ~540 (B10), ≈ 2 días con 31 a la vez.
+- Se lanzaron por error antes de terminar la fase inicial y se cancelaron en cola (Luis pidió no lanzar nada aún).
