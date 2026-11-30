@@ -1,0 +1,232 @@
+"""Prueba asistida por computador (bolas Arb): SIEMBRA + DESNITRIFICACIÓN SIMULTÁNEA (L2.3 con X_H,in > 0), kLa fijo,
+cinética BSM1 con decaimiento simple equivalente, afluente tipo BSM1 a intensidad s ∈ [0,25; 1,75] (con su siembra
+X_H,in = 28,17 s), TRS 3–30 d, κ = kLa·TRH ∈ [2, 400] (cualquier TRH; D = 1). Modelo: fase11_L23siembra.py
+(reducción validada contra la EDO a 10⁻¹³).
+
+A O fijo, Ψ(O, S) es estrictamente creciente en S (T, g y NO decrecen con S; γ₃ > 0): raíz única S_c(O).
+Sin nitrificantes: NO = 0, S_H(O) de la ecuación de siembra con T = g_O (raíz única).
+Se certifica, en cada celda (O, d, κ, s), con forma centrada y jets de 2.º orden por función implícita:
+ (G)  G(O) = m_A X_A/Y_A − c₁ R (1 − φ) − NO: G' > 0 en sus ceros, donde X_A > 0 y NO ≥ 0;
+ (GA) X_A(O) a lo largo de la coexistencia: X_A' > 0 en sus ceros (con NO ≥ 0);
+ (GN) NO(O): NO' < 0 en sus ceros (así {NO ≥ 0} es un intervalo O ≤ O₀);
+ (GH) g_H(O) = N_in − N*(O) − i_XB Y_H (S_in − S_H(O)): g_H' > 0 en sus ceros.
+Con (G), (GA), (GN): a lo más una coexistencia. El estado sin nitrificantes es único (monotonía analítica). Sin
+histéresis (analítico + (GH)): en la coexistencia, κ(O_sat − O_c) − O_c = 2,86 NO + (1−Y_H)/Y_H R_c + c₄ m_A X_A, y como
+NO ≥ 0 ⇔ S_c ≤ S_H(O_c), R_c ≥ R_H(O_c); entonces el estado sin nitrificantes tiene O_h > O_c y
+g_H(O_c) ≥ q m_A X_A > 0, así que g_H(O_h) > 0: es invadible.
+Uso: python3 fase11_prueba.py prof O0 O1 TRS0 TRS1 κ0 κ1 s0 s1"""
+import sys, time, signal, numpy as np
+from flint import arb
+from scipy.optimize import brentq
+from fase11_L23siembra import P as P_, INF, consts
+NV = 5                      # O, d, κ, s, NO (raíz)
+Z = arb(0)
+
+class J:
+    __slots__ = ('v', 'o', 'g', 'go')
+    def __init__(s, v, o=Z, g=None, go=None):
+        s.v = v; s.o = o; s.g = g if g is not None else [Z] * NV; s.go = go if go is not None else [Z] * NV
+    @staticmethod
+    def c(x): return J(x if isinstance(x, arb) else arb(x))
+    def __add__(s, t):
+        t = t if isinstance(t, J) else J.c(t)
+        return J(s.v + t.v, s.o + t.o, [a + b for a, b in zip(s.g, t.g)], [a + b for a, b in zip(s.go, t.go)])
+    __radd__ = __add__
+    def __neg__(s): return J(-s.v, -s.o, [-a for a in s.g], [-a for a in s.go])
+    def __sub__(s, t): return s + (-(t if isinstance(t, J) else J.c(t)))
+    def __rsub__(s, t): return J.c(t) + (-s)
+    def __mul__(s, t):
+        if not isinstance(t, J):
+            t = t if isinstance(t, arb) else arb(t)
+            return J(s.v * t, s.o * t, [a * t for a in s.g], [a * t for a in s.go])
+        return J(s.v * t.v, s.o * t.v + s.v * t.o, [a * t.v + s.v * b for a, b in zip(s.g, t.g)],
+                 [s.go[i] * t.v + s.o * t.g[i] + s.g[i] * t.o + s.v * t.go[i] for i in range(NV)])
+    __rmul__ = __mul__
+    def fun(s, f0, f1, f2):
+        return J(f0, f1 * s.o, [f1 * a for a in s.g], [f2 * s.g[i] * s.o + f1 * s.go[i] for i in range(NV)])
+    def inv(s): x = s.v; ix = 1 / x; return s.fun(ix, -ix * ix, 2 * ix * ix * ix)
+    def __truediv__(s, t): return s * (t.inv() if isinstance(t, J) else 1 / (t if isinstance(t, arb) else arb(t)))
+    def __rtruediv__(s, t): return s.inv() * t
+    def sqrt(s): r = s.v.sqrt(); return s.fun(r, 1 / (2 * r), -1 / (4 * r * s.v))
+
+P = {k: arb(str(v)) for k, v in P_.items()}
+IN = {k: arb(str(v)) for k, v in INF.items()}
+q_, c4_, c1_, g3_ = (arb(str(x)) for x in consts(P_))
+# constantes exactas como bolas (consts en flotante se recalculan en Arb)
+YA, YH, ix = P['YA'], P['YH'], P['iXB']
+q_ = ix + 1 / YA; c4_ = (arb('1.71') - YA) / YA; c1_ = (1 - YH) / (arb('2.86') * YH); g3_ = (1 - YH) / YH - c4_ * ix / q_
+
+def S_of_T(T, Sin, XHin, m, sqrt):
+    """Raíz en (0, S_in) de μ_H T S (Y_H(S_in − S) + X_H,in) = m Y_H (S_in − S)(K_S + S) (cuadrática), sin cancelación:
+    S = 2|a0|/(a1 + √(a1² − 4 a2 a0)), a2 = m Y_H − μ_H T Y_H, a1 = μ_H T (Y_H S_in + X_H,in) − m Y_H (S_in − K_S),
+    a0 = −m Y_H S_in K_S (es la raíz menor y la única en (0, S_in): f(0) < 0 < f(S_in))."""
+    p = PP; A = p['muH'] * T; B = m * p['YH']
+    a2 = B - A * p['YH']; a1 = A * (p['YH'] * Sin + XHin) - B * (Sin - p['KS']); a0n = B * Sin * p['KS']
+    return 2 * a0n / (a1 + sqrt(a1 * a1 + 4 * a2 * a0n))
+
+def model(O, d, kap, s, NO, branch, PPd=None):
+    """branch 'H': estado sin nitrificantes (NO = 0, todo explícito); 'C': coexistencia con raíz NO (F = −Ψ, creciente)."""
+    p = P; m = p['bH'] + d; mA = p['bA'] + d
+    Sin, Nin, XHin = (s * IN[k] for k in ('Sin', 'Nin', 'XHin'))
+    gO = O / (p['KOH'] + O); iO = 1 - gO; gA = O / (p['KOA'] + O)
+    viaA = p['muA'] * gA - mA
+    sq = (lambda x: x.sqrt())
+    if branch == 'H':
+        S = S_of_T(gO, Sin, XHin, m, sq); R = p['YH'] * (Sin - S)
+        N = p['KNH'] * mA / viaA
+        Psi0 = kap * (p['Osat'] - O) - O - g3_ * R - c4_ * (Nin - N) / q_
+        return dict(hGH=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA, Psi0=Psi0,
+                    hPsi0=(kap * (p['Osat'] - O) - O - g3_ * R - c4_ * Nin / q_) * viaA + c4_ / q_ * p['KNH'] * mA)
+    y = NO / (p['KNO'] + NO)
+    T = gO + p['etag'] * iO * y
+    S = S_of_T(T, Sin, XHin, m, sq); R = p['YH'] * (Sin - S)
+    N = p['KNH'] * mA / viaA
+    Psi = kap * (p['Osat'] - O) - O - arb('2.86') * NO - g3_ * R - c4_ * (Nin - N) / q_
+    XA = (Nin - N - ix * R) / (q_ * mA)
+    G = mA * XA / YA - c1_ * R * (1 - gO / T) - NO
+    return dict(F=-Psi, NO=NO, XA=XA, G=G, hXA=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA)
+
+def model_f(O, d, kap, s, NO):
+    p = P_; m = p['bH'] + d; mA = p['bA'] + d
+    Sin, Nin, XHin = (s * INF[k] for k in ('Sin', 'Nin', 'XHin'))
+    gO = O / (p['KOH'] + O); iO = 1 - gO; gA = O / (p['KOA'] + O)
+    T = gO + p['etag'] * iO * NO / (p['KNO'] + NO)
+    A = p['muH'] * T; B = m * p['YH']
+    a2 = B - A * p['YH']; a1 = A * (p['YH'] * Sin + XHin) - B * (Sin - p['KS']); a0n = B * Sin * p['KS']
+    S = 2 * a0n / (a1 + (a1 * a1 + 4 * a2 * a0n) ** 0.5); R = p['YH'] * (Sin - S)
+    q, c4, c1, g3 = consts(p)
+    N = p['KNH'] * mA / (p['muA'] * gA - mA)
+    return -(kap * (p['Osat'] - O) - O - 2.86 * NO - g3 * R - c4 * (Nin - N) / q)
+
+PP = P
+
+def seedJ(vals, odir):
+    out = []
+    for i, x in enumerate(vals):
+        g = [Z] * NV; g[i] = arb(1)
+        out.append(J(x, arb(1) if i == odir else Z, g, [Z] * NV))
+    return out
+
+def bracket(box):
+    """Encierra la raíz NO ≥ 0 de F = −Ψ (creciente en NO). Si el extremo bajo llega a 0 basta F(NO_u) > 0: toda raíz
+    con NO ≥ 0 cae en [0, NO_u] (donde no hay raíz con NO ≥ 0 no hay coexistencia y nada que certificar)."""
+    Om, dm, km, sm = (float(b.mid()) for b in box)
+    f = lambda NO: model_f(Om, dm, km, sm, NO)
+    try:
+        if f(0.0) < 0:
+            hi = 1.0
+            while f(hi) < 0 and hi < 1e7: hi *= 4
+            NO0 = brentq(f, 0.0, hi, xtol=1e-15, rtol=1e-15)
+        else:
+            NO0 = 0.0
+    except Exception:
+        return None
+    eps = 1e-10
+    mids = [arb(b.mid()) for b in box]; rads = [arb(b.rad()) for b in box]
+    def Fc(NO):                                    # forma centrada de F a NO fijo
+        Mm = model(*mids, arb(NO), 'C')['F']
+        Mb = model(*seedJ(list(box) + [arb(NO)], 0), 'C')['F']
+        acc = Mm
+        for i in range(4): acc = acc + Mb.g[i] * arb(0, 1) * rads[i]
+        nv = Mb.v
+        return acc.intersection(nv) if acc.overlaps(nv) else acc
+    for _ in range(45):
+        w = eps * (NO0 + 1e-3)
+        Nl, Nu = max(NO0 - w, 0.0), NO0 + w
+        if Fc(Nu) > 0 and (Nl == 0.0 or Fc(Nl) < 0): return (Nl, Nu)
+        eps *= 3
+        if eps > 1e3: return None
+    return None
+
+def rootjet(box, Sb, branch):
+    a = model(*seedJ(list(box) + [Sb], 0), branch)['F']
+    b = model(*seedJ(list(box) + [Sb], 4), branch)['F']
+    FS = b.o
+    if not (FS > 0): return None
+    SO = -a.o / FS; Si = [-a.g[i] / FS for i in range(4)]
+    FOS = a.go[4]; FSS = b.go[4]
+    go = [-(a.go[i] + FOS * Si[i] + b.go[i] * SO + FSS * SO * Si[i]) / FS for i in range(4)]
+    return J(Sb, SO, Si + [Z], go + [Z])
+
+def evaluate(box, branch):
+    if branch == 'H':
+        return model(*seedJ(list(box) + [arb(0)], 0), 'H')
+    br = bracket(box)
+    if br is None: return None
+    Sb = arb((br[0] + br[1]) / 2, (br[1] - br[0]) / 2)
+    SJ = rootjet(box, Sb, branch)
+    if SJ is None: return None
+    out = model(*seedJ(list(box), 0)[:4], SJ, branch); out['_Sb'] = Sb
+    return out
+
+def cval(Mm, Mb, key, rads):
+    acc = Mm[key].v
+    for i in range(4): acc = acc + Mb[key].g[i] * arb(0, 1) * rads[i]
+    nv = Mb[key].v
+    return acc.intersection(nv) if acc.overlaps(nv) else acc
+
+def cder(Mm, Mb, key, rads):
+    acc = Mm[key].o
+    for i in range(4): acc = acc + Mb[key].go[i] * arb(0, 1) * rads[i]
+    return acc
+
+class _TO(Exception): pass
+def _alarm(*a): raise _TO()
+signal.signal(signal.SIGALRM, _alarm)
+
+def check(cell):
+    signal.setitimer(signal.ITIMER_REAL, 3.0)
+    try: return _check(cell)
+    except _TO: return False
+    except (ZeroDivisionError, ValueError): return False
+    finally: signal.setitimer(signal.ITIMER_REAL, 0)
+
+def _check(cell):
+    box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
+    mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
+    Hb = evaluate(box, 'H'); Hm = evaluate(mids, 'H')
+    viaA = Hb['viaA'].v
+    if viaA < 0: return True                                       # nitrificantes no viables
+    hGH = cval(Hm, Hb, 'hGH', rads)
+    # h_GH < 0 ⇒ g_H < 0 (o viaA ≤ 0) ⇒ X_A < 0 en la coexistencia (h_XA ≤ h_GH porque R_c ≥ R_H): nada que certificar
+    if hGH < 0: return True
+    if not viaA > 0: return False
+    if not (hGH > 0 or hGH < 0):
+        if not cder(Hm, Hb, 'hGH', rads) > 0: return False         # (GH): en los ceros de g_H, hGH' = viaA·g_H' > 0
+    # coexistencia: NO ≥ 0 ⇔ Ψ(O, NO = 0) ≥ 0; hPsi0 = Ψ0·viaA (sin divisiones)
+    hP = cval(Hm, Hb, 'hPsi0', rads)
+    if hP < 0: return True                                         # sin coexistencia con NO ≥ 0
+    Cb = evaluate(box, 'C'); Cm = evaluate(mids, 'C')
+    if Cb is None or Cm is None: return False
+    hXA = cval(Cm, Cb, 'hXA', rads)
+    if hXA < 0: return True                                        # X_A < 0
+    if not hXA > 0:
+        if not cder(Cm, Cb, 'hXA', rads) > 0: return False         # (GA)
+    G = cval(Cm, Cb, 'G', rads)
+    if G > 0 or G < 0: return True
+    return bool(cder(Cm, Cb, 'G', rads) > 0)                       # (G)
+
+def run(maxdepth, box, verbose=True):
+    vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))
+    V0 = vol(box); done = 0.0; t0 = time.time(); stack = [(box, 0)]; ok = 0; fails = []; it = 0
+    while stack:
+        cell, dep = stack.pop(); it += 1
+        if verbose and it % 100000 == 0:
+            print(f"  … {it} celdas, {ok} certificadas, {100*done/V0:.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
+        if check(cell): ok += 1; done += vol(cell); continue
+        if dep >= maxdepth:
+            fails.append(cell)
+            if verbose and len(fails) <= 3: print('  SIN CERTIFICAR:', cell, flush=True)
+            continue
+        widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2
+        k = int(np.argmax(widths)); a, b = cell[k]; mm = (a * b) ** 0.5
+        stack.append((cell[:k] + [(a, mm)] + cell[k + 1:], dep + 1)); stack.append((cell[:k] + [(mm, b)] + cell[k + 1:], dep + 1))
+    return ok, fails, time.time() - t0
+
+if __name__ == '__main__':
+    a = sys.argv; md = int(a[1]) if len(a) > 1 else 50
+    O0, O1, T0, T1, k0, k1, s0, s1 = (map(float, a[2:10]) if len(a) > 9 else (0.003, 7.99, 3, 30, 2, 400, 0.25, 1.75))
+    ok, fails, t = run(md, [(O0, O1), (1 / T1, 1 / T0), (k0, k1), (s0, s1)])
+    print(f"caja: O ∈ [{O0}, {O1}], TRS ∈ [{T0}, {T1}] d, κ ∈ [{k0}, {k1}], intensidad ∈ [{s0}, {s1}]")
+    print(f"celdas certificadas: {ok}; sin certificar: {len(fails)}; {t:.0f} s")
+    if not fails: print("=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, un estado sin nitrificantes y sin histéresis")

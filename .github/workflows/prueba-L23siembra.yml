@@ -1,0 +1,36 @@
+# Prueba asistida por computador: siembra + desnitrificación simultánea (L2.3 con X_H,in > 0), cinética BSM1,
+# afluente tipo BSM1 × s. 80 subcajas que cubren O ∈ [0,003; 7,99] × TRS ∈ [3; 30] d × κ ∈ [2; 400] × s ∈ [0,25; 1,75].
+name: prueba-L23siembra
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba-L23siembra.yml']
+jobs:
+  subcaja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        O: ['0.003 0.06', '0.06 0.3', '0.3 1.5', '1.5 7.99']
+        TRS: ['3 4.5', '4.5 7', '7 11', '11 18', '18 30']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint numpy scipy
+      - name: Certificar (4 procesos, uno por tramo de κ = kLa·TRH)
+        working-directory: problems/activated-sludge-multistationarity/scripts
+        run: |
+          for K in "2 10" "10 40" "40 120" "120 400"; do
+            python3 -u -W ignore fase11_prueba.py 48 ${{ matrix.O }} ${{ matrix.TRS }} $K 0.25 1.75 > "log_${K// /-}.txt" 2>&1 &
+          done
+          wait
+          for f in log_*.txt; do echo "== $f"; grep -v "…" "$f"; done
+          ! grep -q "SIN CERTIFICAR" log_*.txt
+          test "$(cat log_*.txt | grep -c DEMOSTRADO)" -eq 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros-${{ strategy.job-index }}
+          path: problems/activated-sludge-multistationarity/scripts/log_*.txt
