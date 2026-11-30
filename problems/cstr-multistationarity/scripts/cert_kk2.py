@@ -56,7 +56,7 @@ def find(net, pat, D, KDEG=2, maxden=2 ** 20, SQ=(), HG=(), NG=()):
     b = np.zeros(nr + 1); b[nr] = 1
     import os, time as _t; T = _t.time(); dbg = os.environ.get("KKDBG")
     if dbg: print("  LP", A.shape, A.nnz, flush=True)
-    res = linprog(np.zeros(len(cols)), A_eq=A, b_eq=b, bounds=(0, None), method=__import__("os").environ.get("KKLP", "highs"))
+    res = linprog((np.array([1.0 + len(c[2]) + len(c[3]) for c in cols]) if os.environ.get("KKOBJ") else np.zeros(len(cols))), A_eq=A, b_eq=b, bounds=(0, None), method=__import__("os").environ.get("KKLP", "highs"))
     if dbg: print("  LP done", res.status, f"{_t.time()-T:.0f}s", flush=True)
     if res.status != 0: return None
     supp = [j for j in range(len(cols)) if res.x[j] > 1e-10]
