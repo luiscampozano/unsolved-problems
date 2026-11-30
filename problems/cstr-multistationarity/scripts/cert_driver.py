@@ -13,7 +13,8 @@ if __name__ == "__main__":
     try: z = json.load(open("catalog/z3_r3_n3.json")) if "r3_n3" in src else json.load(open("catalog/z3_r2.json")) if src.endswith("classification.json") else {}
     except FileNotFoundError: pass
     nets = [e for e in data if e["status"] == "undecided" and (not z or z.get(str(e["id"]), {}).get("z3") == "unique")]
-    if len(sys.argv) > 5: nets = [e for e in nets if str(e["id"]) in set(sys.argv[5:])]
+    if len(sys.argv) > 5:   # ids given explicitly: take them even without a stored solver verdict
+        want = set(sys.argv[5:]); nets = [e for e in data if str(e["id"]) in want]
     try: res = json.load(open(out))
     except FileNotFoundError: res = {}
     t0 = time.time()
@@ -22,7 +23,7 @@ if __name__ == "__main__":
         if i in res and all(v is not None for v in res[i].values()): continue
         cur = res.get(i, {})
         for pat in patterns(e["n"]):
-            if cur.get(str(pat)): continue
+            if cur.get(str(pat)) or str(pat) in __import__("os").environ.get("SKIP_PATS", "").split(";"): continue
             c = None
             for D in range(Dk + 1):
                 c = CK.find(e, pat, D)
@@ -32,6 +33,7 @@ if __name__ == "__main__":
                 R = C.directed(e); c = CF.certify_case(e, pat, Df, [q for q in range(0, len(R) - 1, 2) if R[q + 1] == (R[q][1], R[q][0])], budget=120)
             if not c: c = CM.certify_case(e, pat, Df, budget=200)
             cur[str(pat)] = c
+            res[i] = cur; json.dump(res, open(out, "w"), indent=1)   # save after every case
         res[i] = cur; json.dump(res, open(out, "w"), indent=1)
         miss = sum(v is None for v in cur.values())
         print(i, "missing" if miss else "ok", miss, f"{time.time()-t0:.0f}s", flush=True)
