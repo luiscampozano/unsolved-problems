@@ -1,0 +1,2 @@
+NondegCatalog3ThreeZ3 3 theorems OK
+chunk 3/53: 1 modules, 3 theorems, 0 problems
