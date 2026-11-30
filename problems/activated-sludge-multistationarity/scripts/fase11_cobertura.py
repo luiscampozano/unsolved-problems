@@ -19,6 +19,6 @@ for idx in itertools.product(*[range(len(c) - 1) for c in cortes]):
     mid = [(a + b) / 2 for a, b in cel]
     if not any(all(b[k][0] - 1e-9 <= cel[k][0] and cel[k][1] <= b[k][1] + 1e-9 for k in range(4)) for b in cajas):
         faltan += 1
-        if faltan <= 5: print('sin cubrir:', cel)
+        if faltan <= 40: print('sin cubrir:', cel)
 print(f"{len(cajas)} subcajas certificadas; celdas de la rejilla sin cubrir: {faltan}")
 if not faltan: print("=> COBERTURA COMPLETA")
