@@ -1,0 +1,51 @@
+# CSTR multistationarity: chain certificates + Lean proofs for the networks that do not fit in the
+# memory of the Claude sessions (16 GB runners). One job per network; each GOOD network is pushed to
+# its own branch actions-cstr-<id> (lean/CSTR/KKGH_<id>*.lean, chain json, report).
+name: cstr-chains
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cstr-chains.yml']
+permissions:
+  contents: write
+jobs:
+  red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: [799, 822, 1148, 1271, 1272, 1275, 1278, 1289, 1291, 1293, 1294, 1544, 1545, 1547, 1549, 1550, 1551, 1552, 1710]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install sympy scipy numpy z3-solver
+      - name: Lean + Mathlib (prebuilt cache)
+        working-directory: problems/cstr-multistationarity/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+          lake build CSTR.Field
+      - name: Chain certificate and Lean proof
+        working-directory: problems/cstr-multistationarity
+        run: |
+          i=${{ matrix.id }}
+          for f in catalog/chain_KK*_$i.json; do [ -f "$f" ] && cp "$f" catalog/chain_KKGH_$i.json && break; done
+          MAXD=3 bash scripts/chain_pipeline.sh catalog/classification_r3_n3.json catalog/certs_r3_n3_rem_kk2.json KKGH "(-1, -1, -1)" $i || true
+          cat catalog/lean_report_KKGH.txt || true
+          tail -20 /tmp/chain_KKGH.log || true
+      - name: Push GOOD result
+        run: |
+          i=${{ matrix.id }}
+          P=problems/cstr-multistationarity
+          grep -q "^$i GOOD" $P/catalog/lean_report_KKGH.txt || exit 0
+          git config user.name luiscampozano
+          git config user.email 343792236+luiscampozano@users.noreply.github.com
+          git checkout -b actions-cstr-$i
+          git add $P/lean/CSTR/KKGH_$i*.lean $P/catalog/chain_KKGH_$i.json $P/catalog/lean_report_KKGH.txt
+          git commit -m "Lean (GitHub Actions): red $i por cadena de cortes"
+          git push -f origin actions-cstr-$i
