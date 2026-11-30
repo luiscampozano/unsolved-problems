@@ -525,3 +525,30 @@ amonificación exacta con kLa fijo y la siembra + desnitrificación simultánea.
 - **Estado al cierre de la sesión 9:** B8, B9 y B10 demostrados con prueba asistida; A9 en Lean (19 teoremas).
   Queda abierta solo la versión con la cinética variando (C4, C6, C10: 17 dimensiones), declarada como trabajo futuro,
   y la validación experimental (`PROPUESTA-EXPERIMENTAL.md`). Listo para la revisión de Gemini.
+
+## Sesión 10 (30 nov, 16:16–): cinética variable — medición de costo y versión con temperatura
+
+Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la cinética variando; tope 3 h para empezar.
+
+### Medición del costo (subcaja de B8: O 0,5–1, TRS 9,5–15, S_S,in 20–60; 16.251 celdas, 38 s con cinética fija)
+- μ_A ±10 %: 32.402 celdas (×2). μ_A ±30 %: 65.103 (×4); con menos partición en μ_A, 36.837.
+- μ_A y b_A ±30 %, o μ_H ±30 % solo: no terminan en 10 min (> ×16).
+- Conclusión: cada parámetro libre multiplica el cálculo por 4 o más; con los 13 de B8, ≥ 4¹³ ≈ 7·10⁷ veces B8.
+  **No se puede por fuerza bruta**, con ningún reparto. Se le explicó a Luis; se descartaron Fourier (no hay nada
+  periódico), CRNT (B6 muestra que la estructura sola no da unicidad) y se dejó la vía analítica como apuesta.
+
+### Versión con temperatura (una sola dimensión: la cinética publicada a T ∈ [10, 20] °C)
+- B8: `fase12_asm3_kin_prueba.py` (sin variables nuevas reproduce B8: 16.251 celdas en la subcaja de control).
+  T entra como variable con jets; corrección de ASM3 con sus valores a 10 y 20 °C (interpolación exponencial) y
+  O_sat(T) = 8 f(T)/f(20) (APHA). Costo: una franja de 1 °C ≈ ×3,4; 10–20 °C entero en una sola celda, > ×37.
+  Se reparte en franjas de 1 °C: flujo `prueba-asm3-temp.yml`, 250 trabajos × 4 procesos = 1000 subcajas,
+  corrida 46520473472 (lanzada 16:47).
+- B9 y B10: probé meter T como bola (sin derivadas), que solo exigía cambiar los parámetros. Una franja de 0,25 °C
+  costó más de ×80 en una subcaja de B9 (600.000 celdas y 49 % del volumen en 12 min, contra 14.739 celdas en 32 s):
+  inviable. Hace falta T con jets, lo que obliga a rehacer el código de función implícita de fase10 y fase11.
+  Con el factor de B8 (×35) sobre cálculos que ya tomaron horas (B9) y un día con refinamientos (B10), son días de
+  Actions. Revertido; queda la decisión para Luis. Corrección de temperatura prevista para BSM1: la de BSM2 (valores
+  a 15 y 10 °C) — **verificar la fuente** antes de usarla.
+- Idea analítica para (G) (sin terminar): en un cero de g, N* = n y −N*' = n μ_A d τ_A(1 − τ_A)/(O m_A viaA), que no
+  depende de K_NH; así K_NH sale de (G) y μ_A entra de forma monótona (μ_A/viaA decrece con μ_A). No basta para (Q),
+  donde entran todos los parámetros.
