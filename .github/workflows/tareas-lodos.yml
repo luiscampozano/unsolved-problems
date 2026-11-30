@@ -1,0 +1,42 @@
+# Corredor genérico de pruebas asistidas (lodos activados). Cada trabajo toma 4 líneas consecutivas de la lista
+# (líneas 4·idx a 4·idx+3 de scripts/tareas/<lista>) y las corre en paralelo (una por núcleo). Cada línea es un
+# comando que termina en "DEMOSTRADO" si certifica su subcaja. Se lanza con workflow_dispatch (lista e índices).
+name: tareas-lodos
+run-name: tareas ${{ inputs.lista }}
+on:
+  workflow_dispatch:
+    inputs:
+      lista: {description: 'archivo en scripts/tareas/', required: true}
+      idx: {description: 'arreglo JSON de índices de trabajo, p. ej. [0,1,2]', required: true}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ${{ fromJSON(inputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint numpy scipy
+      - name: Certificar
+        working-directory: problems/activated-sludge-multistationarity/scripts
+        run: |
+          i=0
+          sed -n "$(( ${{ matrix.idx }} * 4 + 1 )),$(( ${{ matrix.idx }} * 4 + 4 ))p" "tareas/${{ inputs.lista }}" > mis_tareas.txt
+          while IFS= read -r cmd; do
+            [ -z "$cmd" ] && continue
+            echo "$cmd" > "log_${{ matrix.idx }}_$i.txt"
+            bash -c "$cmd" >> "log_${{ matrix.idx }}_$i.txt" 2>&1 &
+            i=$((i+1))
+          done < mis_tareas.txt
+          wait
+          for f in log_*.txt; do echo "== $f"; grep -v "…" "$f"; done
+          test "$(cat log_*.txt | grep -c DEMOSTRADO)" -eq "$i"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reg-${{ matrix.idx }}
+          path: problems/activated-sludge-multistationarity/scripts/log_*.txt

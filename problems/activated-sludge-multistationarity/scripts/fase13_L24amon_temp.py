@@ -204,11 +204,35 @@ def tjet(box, tb, nitr):
         go.append(-(FOi + FOt * ti[i] + Fti * tO + Ftt * tO * ti[i]) / Ft)
     return J(tb, tO, ti + [Z], go + [Z])
 
+CONTRAER = __import__('os').environ.get('CONTRAER', '1') == '1'
+
+def contract(box, tb, nitr, iters=6):
+    """Encierro ajustado de la raíz t(x) en la celda (forma de valor medio, riguroso): si tb encierra t(x) para todo x
+    de la celda y F_t > 0 en celda × tb, entonces t(x) = t(c) + ∇t(ξ)·(x − c) con ∇t(ξ) = −F_x/F_t evaluado en
+    celda × tb; así t(celda) ⊂ t(c) + Σ ∇t(celda × tb)·[−r_i, r_i]. Se itera intersecando con tb."""
+    if all(b.rad() == 0 for b in box): return tb
+    mids = [arb(b.mid()) for b in box]; rads = [arb(b.rad()) for b in box]
+    brc = bracket(*mids, nitr, mids)
+    if brc is None: return tb
+    tc = arb((brc[0] + brc[1]) / 2, (brc[1] - brc[0]) / 2)
+    for _ in range(iters):
+        tJ = tjet(box, tb, nitr)
+        if tJ is None: return tb
+        Y = tc
+        for i in range(4): Y = Y + tJ.g[i] * arb(0, 1) * rads[i]
+        if not Y.overlaps(tb): return tb
+        new = Y.intersection(tb)
+        shrink = new.rad() < 0.8 * tb.rad()
+        tb = new
+        if not shrink: break
+    return tb
+
 def evaluate(box, nitr):
     """Para la caja (bolas O, d, s): jets totales de las cantidades en la raíz, en el centro y en la caja."""
     br = bracket(*box, nitr, box)
     if br is None: return None
     tb = arb((br[0] + br[1]) / 2, (br[1] - br[0]) / 2)
+    if CONTRAER: tb = contract(box, tb, nitr)
     tJ = tjet(box, tb, nitr)
     if tJ is None: return None
     return Fparts(*seedJ(list(box), 0)[:4], tJ, nitr)
