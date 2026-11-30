@@ -1,0 +1,21 @@
+Basic no theorems
+Unique2N6_2 14 theorems OK
+NondegCores 4 theorems OK
+AtomsAll1 140 theorems OK
+Cert3LA_13 56 theorems OK
+Cert3LB_6 112 theorems OK
+Cert3p1_9 42 theorems OK
+Cert3p5_16 28 theorems OK
+Cert3p2_7 56 theorems OK
+Cert3p6_14 56 theorems OK
+CertR2l_2 41 theorems OK
+CertR2l_4 41 theorems OK
+Del2S_22 80 theorems OK
+AtomsUnd_6 42 theorems OK
+Del23_16 84 theorems OK
+Del23_34 84 theorems OK
+Del23_52 84 theorems OK
+Tree3p3_3 14 theorems OK
+KK2_5 14 theorems OK
+KKGH_799 1 theorems OK
+chunk 0/20: 20 modules, 993 theorems, 0 problems

@@ -1,0 +1,2 @@
+Del23_42 84 theorems OK
+chunk 30/53: 1 modules, 84 theorems, 0 problems
