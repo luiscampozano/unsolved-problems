@@ -1,0 +1,3 @@
+caja: O ∈ [0.06, 0.3], TRS ∈ [18.0, 30.0] d, κ ∈ [40.0, 120.0], intensidad ∈ [0.5, 0.8]; N_MAX = 5 mg N/L
+celdas certificadas: 122; sin certificar: 0; 1 s
+=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, un estado sin nitrificantes y sin histéresis

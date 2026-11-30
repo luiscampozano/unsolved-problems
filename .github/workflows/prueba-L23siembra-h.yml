@@ -1,0 +1,36 @@
+# Refuerzo (v8): κ 6,7–10 en cuartos para TRS 18–30, O 0,06–0,3, s 0,5–0,8, con N_MAX = 5 mg N/L (enunciado global N* ≤ 5:
+# N_MAX = 5. La cobertura total se verifica con fase11_cobertura.py.
+name: prueba-L23siembra-h
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba-L23siembra-h.yml']
+jobs:
+  subcaja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        P: ['0.06 0.3 18 30 0.5 0.65', '0.06 0.3 18 30 0.65 0.8']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint numpy scipy
+      - name: Certificar (7 procesos por tramo de κ)
+        working-directory: problems/activated-sludge-multistationarity/scripts
+        run: |
+          set -- ${{ matrix.P }}
+          for K in "6.7 7.5" "7.5 8.3" "8.3 9.1" "9.1 10"; do
+            NMAX=5 python3 -u -W ignore fase11_prueba.py 48 $1 $2 $3 $4 $K $5 $6 > "log_${K// /-}.txt" 2>&1 &
+          done
+          wait
+          for f in log_*.txt; do echo "== $f"; grep -v "…" "$f"; done
+          ! grep -q "SIN CERTIFICAR" log_*.txt
+          test "$(cat log_*.txt | grep -c DEMOSTRADO)" -eq 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros-${{ strategy.job-index }}
+          path: problems/activated-sludge-multistationarity/scripts/log_*.txt

@@ -1,0 +1,3 @@
+caja: O ∈ [0.06, 0.3], TRS ∈ [11.0, 18.0] d, κ ∈ [10.0, 40.0], intensidad ∈ [0.5, 0.8]
+celdas certificadas: 95574; sin certificar: 0; 1784 s
+=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, un estado sin nitrificantes y sin histéresis
