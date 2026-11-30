@@ -152,6 +152,11 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 - El flujo `cstr-chains.yml` corre un trabajo por red en servidores de GitHub con 16 GB. En la primera hora entregó 10 redes en Lean: 799, 1271, 1272, 1278, 1291, 1293, 1294, 1544, 1552 y 1710, cada una en su rama `actions-cstr-<id>`, ya fusionadas a main.
 - **3 especies: 551 de 562.** Faltan 11, varias todavía corriendo en Actions.
 
+### Lunes 30, 02:45: cierre del primer lote de GitHub Actions
+- El lote `cstr-chains.yml` terminó con **10 de 19** redes en Lean (las fusionadas a las 21:30). No hubo ramas nuevas después.
+- Sin prueba en Lean siguen 822, 1148, 1275, 1289, 1545, 1547, 1549, 1550 y 1551: ninguna encontró cadena de cortes en el tiempo dado. Siguen también la 1842 (problema de memoria) y la 1568 (nunca se calculó).
+- Siguiente: el lote 2, con cadenas más largas y más tiempo por red, que además incluye las redes de dos reacciones, la minimalidad, las subredes indecisas y la 1842.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
