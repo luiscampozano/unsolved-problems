@@ -1,4 +1,4 @@
-# (v2) Unicidad de la raíz de coexistencia a O fijo (F creciente en u) para la prueba de L2.4 con amonificación exacta.
+# (v3) Unicidad de la raíz de coexistencia a O fijo (F creciente en u) para la prueba de L2.4 con amonificación exacta.
 # 80 subcajas (20 trabajos × 4 procesos) que cubren O ∈ [0,003; 8] × TRS ∈ [3; 30] d × s ∈ [0,25; 1,75].
 name: prueba-L24amon-monotonia
 on:

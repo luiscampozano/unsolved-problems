@@ -80,7 +80,21 @@ def no_coex(O, d, s):
     Nmax = Nin + Dsn + Dxn + e * p['bH'] * Xs
     return bool(C['viaA'] < 0 or Nmax * C['viaA'] - p['KNH'] * mA < 0)
 
-def Fparts(O, d, s, t, nitr):
+def vmin_coex(O, d, s):
+    """Cota inferior de viaA en cualquier raíz con X_A ≥ 0: viaA ≥ K_NH m_A/N_max (ver no_coex). None si no se puede."""
+    p = P; C = common(O, d, s); m = C['m']; mA = C['mA']; mY = m / p['YH']; fb = 1 - p['fP']
+    e = p['iXB'] - p['fP'] * p['iXP']
+    if not C['viaH'] > 0: return None
+    S = p['KS'] * m / C['viaH']
+    Sin, Xsin, Nin, Dsn, Dxn = (s * IN[k] for k in ('Sin', 'Xsin', 'Nin', 'SNDin', 'XNDin'))
+    c = Sin - S; Q = (p['iXB'] + 1 / p['YA']) * mA - e * p['bA']
+    a2 = mY - fb * p['bH'] - fb * p['bA'] * e * p['bH'] / Q
+    if not a2 > 0: return None
+    Xs = (Xsin + c + fb * p['bA'] * (Nin + Dsn + Dxn) / Q) / a2
+    Nmax = Nin + Dsn + Dxn + e * p['bH'] * Xs
+    return arb((p['KNH'] * mA).lower() / Nmax.upper())
+
+def Fparts(O, d, s, t, nitr, vmin=None):
     """Ecuaciones a O fijo con la variable t. Devuelve F y las cantidades derivadas."""
     p = P; C = common(O, d, s)
     m, mA, viaH, viaA = C['m'], C['mA'], C['viaH'], C['viaA']
@@ -100,6 +114,13 @@ def Fparts(O, d, s, t, nitr):
     s0 = (Dsn + h * alpha) / (1 + p['ka'] * XH); s1 = h * beta / (1 + p['ka'] * XH)
     den = (p['iXB'] + 1 / p['YA']) * mA - p['ka'] * XH * s1
     Nfree = Nin - p['iXB'] * m * XH + p['ka'] * XH * s0     # X_A = (N_free − N*)/den
+    if vmin is not None:          # recorte: en las raíces con X_A ≥ 0, viaA ≥ vmin (los demás puntos no importan)
+        vv = viaA.v if isinstance(viaA, J) else viaA
+        if vv.upper() > vmin.lower():
+            lo = max(vv.lower(), vmin.lower()); cut = arb(lo).union(arb(vv.upper()))
+        else:
+            cut = vmin
+        viaA = J(cut, viaA.o, viaA.g, viaA.go) if isinstance(viaA, J) else cut
     N = p['KNH'] * mA / viaA
     XA = (Nfree - N) / den
     F = Xsin - d * r * XH + fb * (p['bH'] * XH + p['bA'] * XA) - G * XH

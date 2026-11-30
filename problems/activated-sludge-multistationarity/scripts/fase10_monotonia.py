@@ -5,7 +5,7 @@ Para w < W0 = 10⁻⁶: F < 0 por la cota analítica F ≤ X_S,in + c + f b_A (N
 si X_H = c/u > X*. Se certifica X*·W0·m_H/Y_H < c en cada celda. Uso: python3 fase10_monotonia.py [prof] O0 O1 TRS0 TRS1 s0 s1"""
 import sys, time, numpy as np
 from flint import arb
-from fase10_prueba import P, IN, common, Fparts, seedJ, Z, no_coex
+from fase10_prueba import P, IN, common, Fparts, seedJ, Z, no_coex, vmin_coex
 W0 = 1e-6
 
 def check(cell):
@@ -15,12 +15,12 @@ def check(cell):
     if C['viaH'] < 0 or C['hS5'] < 0 or C['viaA'] < 0: return True      # sin coexistencia (o S* > S_MAX: fuera del enunciado)
     if not (C['viaH'] > 0 and C['hS'] > 0): return False                # (si cruza S* = S_MAX se certifica igual)
     if no_coex(O, d, s): return True                                      # ninguna raíz con X_A ≥ 0
-    if not C['viaA'] > 0: return False
-    if no_coex(O, d, s): return True                                      # ninguna raíz con X_A ≥ 0
+    vm = vmin_coex(O, d, s)                                               # en raíces con X_A ≥ 0: viaA ≥ vm
+    if vm is None: return False
     p = P; m = C['m']; mY = m / p['YH']
     u = w * mY
     try:
-        F = Fparts(*seedJ([O, d, s, u], 3), True)['F']
+        F = Fparts(*seedJ([O, d, s, u], 3), True, vm)['F']
     except (ZeroDivisionError, ValueError):
         return False
     if F.v < 0 or F.v > 0: return True                                    # sin raíz en la celda
