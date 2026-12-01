@@ -187,6 +187,16 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 
 - **17:15: comprobación completa terminada.** Las tres pasadas cubren todos los módulos: unos 24.000 teoremas revisados, **0 problemas**. Los lotes 5 y 6 siguen corriendo.
 
+### Lunes 30, 21:15: balance del día
+- **Se cerró hoy en Lean:**
+  - minimalidad de los átomos completa (811/811);
+  - las 57 subredes indecisas (57/57);
+  - en 3 especies, de 541 a 556 de 562;
+  - en dos reacciones, de 105 a 106 de 107;
+  - la comprobación completa del proyecto: unos 24.000 teoremas revisados en GitHub Actions, sin ningún problema.
+- **Sin prueba en Lean** (todas únicas según los solucionadores): 1148, 1275, 1547, 1550, 1551 y 1568 (3 especies), y 342 (dos reacciones, 5 especies).
+- A las 18:20, a pedido de Luis, se canceló el lote 6 para liberar máquinas de GitHub, y quedó en pausa lanzar lotes nuevos mientras él revisa qué pasó con las máquinas. No hay nada del proyecto corriendo.
+
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.
 
