@@ -173,7 +173,16 @@ def centered(cell):
         val = Fm.o * (Osm.v - mids[0]) + Fm.v
         grad = [Fb.go[i] * (Osb.v - box[0]) + Fb.g[i] + Fb.o * (Osb.g[i] - (arb(1) if i == 0 else Z)) for i in range(NV)]
         out[nm] = enclose(val, grad)
+        out[nm + '_t'] = [float(abs(grad[i] * rads[i]).upper()) for i in range(NV)]   # contribución de cada eje
     return out
+
+# Partición guiada (GUIA=1): si la celda falla en (H) o (Q), se parte el eje que más aporta al ancho del encierro
+# (|∂crit/∂x_i|·r_i). Solo cambia el orden de partición, no el rigor.
+GUIA = os.environ.get('GUIA', '1') == '1'
+PISTA = None
+def _pista(t):
+    global PISTA
+    PISTA = t
 
 class _TO(Exception): pass
 def _alarm(*a): raise _TO()
@@ -181,6 +190,8 @@ signal.signal(signal.SIGALRM, _alarm)
 
 def check(cell):
     """Envoltura con tope de tiempo: una celda que tarda > 2 s no se certifica (se parte). No afecta el rigor."""
+    global PISTA
+    PISTA = None
     signal.setitimer(signal.ITIMER_REAL, 2.0)
     try:
         return _check(cell)
@@ -204,7 +215,8 @@ def _check(cell):
     if neg(lo['Osat_O']): return True                                       # O > O_sat(T): ningún equilibrio
     if neg(lo['viaH']) or neg(lo['one_s']) or neg(lo['SinS']): return True   # S* > S_MAX (o sin heterótrofos): fuera del enunciado
     if not (pos(lo['viaH']) and pos(lo['one_s'])): return False
-    if not pos(lo['critH']): return False                                     # (H)
+    if not pos(lo['critH']):                                                  # (H)
+        _pista(lo['critH_t']); return False
     if not (pos(lo['Nh']) and pos(hi['Nh'])): return False                    # (P)
     if neg(lo['hA']) and neg(hi['hA']): return True                           # N* > N_in: sin coexistencia
     # h_B = (N_in − βX_H) viaA − K_NH m_A: con viaA > 0, g ≥ 0 ⇔ h_B ≥ 0 (sin divisiones); crece con ν si viaA > 0,
@@ -231,6 +243,7 @@ def _check(cell):
     if not pos(lo['g']) and not gd_ok(lo): return False                       # (G)
     # (Q): critQ es afín en ν (vía g); la forma alternativa usa g ∈ [0, N_h] y no depende de ν.
     if (critQ_ok(lo) and critQ_ok(hi)): return True
+    _pista([max(a, b) for a, b in zip(lo['critQ_t'], hi['critQ_t'])])
     return False
 
 KW = float(os.environ.get('KW', '1'))
@@ -252,7 +265,10 @@ def run(maxdepth, Omin, verbose=True, dlo=1 / 30, dhi=1 / 3, Omax=8.0, Sin=(20.0
             continue
         widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2; widths[4] *= 0.05
         for j in range(5, len(widths)): widths[j] *= KW
-        k = int(np.argmax(widths)); a, b = cell[k]; m = (a * b) ** 0.5
+        k = int(np.argmax(widths))
+        if GUIA and PISTA is not None and max(PISTA) > 0:
+            k = int(np.argmax(PISTA))
+        a, b = cell[k]; m = (a * b) ** 0.5
         stack.append((cell[:k] + [(a, m)] + cell[k + 1:], dep + 1)); stack.append((cell[:k] + [(m, b)] + cell[k + 1:], dep + 1))
     return ok, fails, time.time() - t0
 
