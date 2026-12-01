@@ -1,0 +1,15 @@
+# Resumen de trozos certificados en Oracle (claude-calculo, res/b8t_oracle/<n>.txt): n|T|CAJA (O0,O1,TRS0,TRS1,Sin0,Sin1)|resultado
+# Los registros completos quedan en la máquina; Run Command solo devuelve ~1 KB por orden.
+1|10:11 0.6,2,3,3.67423,20,28.2843|certificadas: 201335; sin certificar: 0; 1578 s
+2|10:11 0.6,2,3,3.67423,28.2843,40|certificadas: 168929; sin certificar: 0; 1369 s
+3|10:11 0.6,2,3.67423,4.5,20,28.2843|certificadas: 87402; sin certificar: 0; 721 s
+4|10:11 0.6,2,3.67423,4.5,28.2843,40|certificadas: 91773; sin certificar: 0; 763 s
+5|11:12 0.6,2,3,3.67423,20,28.2843|certificadas: 97701; sin certificar: 0; 764 s
+6|11:12 0.6,2,3,3.67423,28.2843,40|certificadas: 88038; sin certificar: 0; 699 s
+7|11:12 0.6,2,3.67423,4.5,20,28.2843|certificadas: 147728; sin certificar: 0; 1181 s
+8|11:12 0.6,2,3.67423,4.5,28.2843,40|certificadas: 158100; sin certificar: 0; 1306 s
+9|12:13 0.6,2,3,3.67423,20,28.2843|certificadas: 140841; sin certificar: 0; 1134 s
+10|12:13 0.6,2,3,3.67423,28.2843,40|certificadas: 147017; sin certificar: 0; 1220 s
+11|12:13 0.6,2,3.67423,4.5,20,28.2843|certificadas: 193985; sin certificar: 0; 1548 s
+12|12:13 0.6,2,3.67423,4.5,28.2843,40|certificadas: 208446; sin certificar: 0; 1679 s
+13|13:14 0.6,2,3,3.67423,20,28.2843|certificadas: 301741; sin certificar: 0; 2430 s
