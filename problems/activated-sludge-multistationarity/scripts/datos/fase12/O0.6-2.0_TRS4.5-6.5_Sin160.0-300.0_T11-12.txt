@@ -1,0 +1,29 @@
+  … 100000 celdas, 49998 certificadas, 35.440 % del volumen, 383 s
+  … 200000 celdas, 99992 certificadas, 37.853 % del volumen, 756 s
+  … 300000 celdas, 149992 certificadas, 40.168 % del volumen, 1131 s
+  … 400000 celdas, 199992 certificadas, 43.062 % del volumen, 1508 s
+  … 500000 celdas, 249994 certificadas, 47.254 % del volumen, 1882 s
+  … 600000 celdas, 299991 certificadas, 51.958 % del volumen, 2256 s
+  … 700000 celdas, 349993 certificadas, 53.373 % del volumen, 2626 s
+  … 800000 celdas, 399994 certificadas, 54.834 % del volumen, 2998 s
+  … 900000 celdas, 449992 certificadas, 56.480 % del volumen, 3377 s
+  … 1000000 celdas, 499993 certificadas, 58.230 % del volumen, 3727 s
+  … 1100000 celdas, 549995 certificadas, 60.027 % del volumen, 3946 s
+  … 1200000 celdas, 599995 certificadas, 62.180 % del volumen, 4168 s
+  … 1300000 celdas, 649993 certificadas, 65.041 % del volumen, 4384 s
+  … 1400000 celdas, 699994 certificadas, 69.005 % del volumen, 4600 s
+  … 1500000 celdas, 749993 certificadas, 74.985 % del volumen, 4814 s
+  … 1600000 celdas, 799994 certificadas, 82.901 % del volumen, 5030 s
+  … 1700000 celdas, 849995 certificadas, 89.445 % del volumen, 5246 s
+  … 1800000 celdas, 899993 certificadas, 95.174 % del volumen, 5462 s
+  … 1900000 celdas, 949995 certificadas, 101.775 % del volumen, 5676 s
+  … 2000000 celdas, 999996 certificadas, 132.529 % del volumen, 5889 s
+  … 2100000 celdas, 1049995 certificadas, 145.072 % del volumen, 6103 s
+  … 2200000 celdas, 1099994 certificadas, 154.315 % del volumen, 6317 s
+  … 2300000 celdas, 1149995 certificadas, 162.125 % del volumen, 6532 s
+  … 2400000 celdas, 1199995 certificadas, 171.488 % del volumen, 6751 s
+  … 2500000 celdas, 1249993 certificadas, 182.885 % del volumen, 6969 s
+  … 2600000 celdas, 1299996 certificadas, 192.038 % del volumen, 7185 s
+caja: O ∈ [0.6, 2.0], TRS ∈ [4.5000, 6.5000] d, S_S,in ∈ [160.0, 300.0]; cinética: por defecto; T: 11:12
+celdas certificadas: 1321625; sin certificar: 0; 7276 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación

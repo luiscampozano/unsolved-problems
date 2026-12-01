@@ -1,0 +1,29 @@
+  … 100000 celdas, 49995 certificadas, 13.899 % del volumen, 498 s
+  … 200000 celdas, 99993 certificadas, 25.911 % del volumen, 996 s
+  … 300000 celdas, 149993 certificadas, 31.572 % del volumen, 1495 s
+  … 400000 celdas, 199993 certificadas, 33.164 % del volumen, 1994 s
+  … 500000 celdas, 249994 certificadas, 34.305 % del volumen, 2495 s
+  … 600000 celdas, 299994 certificadas, 35.345 % del volumen, 2995 s
+  … 700000 celdas, 349995 certificadas, 36.428 % del volumen, 3493 s
+  … 800000 celdas, 399995 certificadas, 37.396 % del volumen, 3994 s
+  … 900000 celdas, 449992 certificadas, 38.855 % del volumen, 4493 s
+  … 1000000 celdas, 499995 certificadas, 39.910 % del volumen, 4992 s
+  … 1100000 celdas, 549993 certificadas, 41.399 % del volumen, 5494 s
+  … 1200000 celdas, 599995 certificadas, 43.409 % del volumen, 5996 s
+  … 1300000 celdas, 649994 certificadas, 45.335 % del volumen, 6497 s
+  … 1400000 celdas, 699993 certificadas, 47.413 % del volumen, 6996 s
+  … 1500000 celdas, 749994 certificadas, 52.910 % del volumen, 7495 s
+  … 1600000 celdas, 799996 certificadas, 56.996 % del volumen, 7994 s
+  … 1700000 celdas, 849993 certificadas, 59.459 % del volumen, 8492 s
+  … 1800000 celdas, 899993 certificadas, 62.532 % del volumen, 8993 s
+  … 1900000 celdas, 949993 certificadas, 66.410 % del volumen, 9406 s
+  … 2000000 celdas, 999996 certificadas, 77.151 % del volumen, 9682 s
+  … 2100000 celdas, 1049995 certificadas, 89.183 % del volumen, 10045 s
+  … 2200000 celdas, 1099997 certificadas, 98.339 % del volumen, 10370 s
+  … 2300000 celdas, 1149995 certificadas, 104.675 % del volumen, 10644 s
+  … 2400000 celdas, 1199998 certificadas, 111.597 % del volumen, 10919 s
+  … 2500000 celdas, 1249996 certificadas, 120.190 % del volumen, 11193 s
+  … 2600000 celdas, 1299997 certificadas, 128.138 % del volumen, 11469 s
+caja: O ∈ [0.15491933384829668, 0.6], TRS ∈ [6.5000, 9.4868] d, S_S,in ∈ [80.0, 160.0]; cinética: por defecto; T: 15:16
+celdas certificadas: 1301829; sin certificar: 0; 11479 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación

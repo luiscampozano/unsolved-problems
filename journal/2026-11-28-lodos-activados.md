@@ -581,3 +581,15 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   las listas comprobada: B9 O [0,003; 9] × TRS [3, 30] × s [0,25; 1,75] × T [10, 20]; B10 O [0,003; 8,97] ×
   TRS × κ [2, 400] × s × T, 0 celdas sin cubrir. Estimado: ~650 trabajo-h (B9) + ~540 (B10), ≈ 2 días con 31 a la vez.
 - Se lanzaron por error antes de terminar la fase inicial y se cancelaron en cola (Luis pidió no lanzar nada aún).
+
+### 1 dic: máquina propia en Oracle y estado de B8 con temperatura
+- Luis pidió una máquina propia: `claude-calculo` (VM.Standard.A1.Flex, 2 OCPU, 12 GB, Oracle Linux 9.8 aarch64,
+  sa-bogota-1, subred `datalab-subnet` de `datalab-vcn`, disco de 50 GB; Always Free junto con `datalab-robot`:
+  4 OCPU / 24 GB / 100 GB en total). Se maneja con Run Command: dynamic group `claude-calculo-dg` (solo esa
+  instancia) y policy `claude-calculo-runcommand`. El agente no tomó comandos hasta reiniciar la máquina (el grupo y la
+  policy se crearon después de lanzarla). Corre como `ocarun`, sin sudo; entorno en /var/lib/ocarun (micromamba,
+  Python 3.12, git, numpy, scipy, python-flint 0.9.0) y el repo clonado. Cada núcleo es ~2,2 veces más lento que uno
+  de GitHub (subcaja de control de B9: 36 s contra 16 s).
+- B8 con temperatura (corrida 46520473472): 157 trabajos completos, 81 cortados por el límite de 5 h 50 min, 12 en
+  curso. Certificadas **662 de 1000 subcajas**, todas sin celdas pendientes (registros en `scripts/datos/fase12/`).
+  Faltan 338, casi todas de OD bajo (O < 0,6) y TRS corto: hay que partirlas más fino.
