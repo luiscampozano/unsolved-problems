@@ -127,7 +127,7 @@ def cobertura():
                 cs.append([(a[i], a[i + 1]) for i in range(0, len(a), 2)])
         return cs
     objetivos = {('b9t_', 'fase13_L24amon'): [(0.003, 9.0), (3, 30), (0.25, 1.75), (10, 20)],
-                 ('b9t_mono', 'monotonia'): [(0.003, 9.0), (3, 30), (0.25, 1.75), (10, 20)],
+                 ('b9t_', 'monotonia'): [(0.003, 9.0), (3, 30), (0.25, 1.75), (10, 20)],
                  ('b10t_', 'fase14'): [(0.003, 8.97), (3, 30), (2, 400), (0.25, 1.75), (10, 20)]}
     todo = True
     for (pref, script), obj in objetivos.items():
