@@ -203,19 +203,36 @@ def evaluate(box, branch, vmin=None):
 def cval(Mm, Mb, key, rads):
     acc = Mm[key].v
     for i in range(5): acc = acc + Mb[key].g[i] * arb(0, 1) * rads[i]
+    _ultimo([Mb[key].g[i] * rads[i] for i in range(5)])
     nv = Mb[key].v
     return acc.intersection(nv) if acc.overlaps(nv) else acc
 
 def cder(Mm, Mb, key, rads):
     acc = Mm[key].o
     for i in range(5): acc = acc + Mb[key].go[i] * arb(0, 1) * rads[i]
+    _ultimo([Mb[key].go[i] * rads[i] for i in range(5)])
     return acc
+
+# Partición guiada (GUIA=1, por defecto): si la celda falla en (GH), (GA) o (G), se parte el eje que más aporta al
+# ancho del encierro de esa derivada (|∂/∂x_i|·r_i). Solo cambia el orden de partición, no el rigor.
+GUIA = os.environ.get('GUIA', '1') == '1'
+ULT = None; PISTA = None
+def _ultimo(terms):
+    global ULT
+    try: ULT = [float(abs(x).upper()) for x in terms]
+    except Exception: ULT = None
+def _falla():
+    global PISTA
+    PISTA = ULT
+    return False
 
 class _TO(Exception): pass
 def _alarm(*a): raise _TO()
 signal.signal(signal.SIGALRM, _alarm)
 
 def check(cell):
+    global PISTA, ULT
+    PISTA = None; ULT = None
     signal.setitimer(signal.ITIMER_REAL, 3.0)
     try: return _check(cell)
     except _TO: return False
@@ -261,7 +278,7 @@ def _check(cell):
     if hGH < 0: return True
     if not viaA > 0: return False
     if not (hGH > 0 or hGH < 0):
-        if not cder(Hm, Hb, 'hGH', rads) > 0: return False         # (GH): en los ceros de g_H, hGH' = viaA·g_H' > 0
+        if not cder(Hm, Hb, 'hGH', rads) > 0: return _falla()      # (GH): en los ceros de g_H, hGH' = viaA·g_H' > 0
     # coexistencia: NO ≥ 0 ⇔ Ψ(O, NO = 0) ≥ 0; hPsi0 = Ψ0·viaA (sin divisiones)
     hP = cval(Hm, Hb, 'hPsi0', rads)
     if hP < 0: return True                                         # sin coexistencia con NO ≥ 0
@@ -277,13 +294,17 @@ def _check(cell):
     split = None
     if not hXA > 0:
         if not cder(Cm, Cb, 'hXA', rads) > 0:                      # (GA); alternativa: separar N*
+            pista = ULT
             split = nstar_split(box, Cb['_Sb'], L)
-            if split is None or not split[0] > 0: return False
+            if split is None or not split[0] > 0:
+                globals()['ULT'] = pista; return _falla()
     G = cval(Cm, Cb, 'G', rads)
     if G > 0 or G < 0: return True
     if cder(Cm, Cb, 'G', rads) > 0: return True                    # (G)
+    pista = ULT
     if split is None: split = nstar_split(box, Cb['_Sb'], L)
-    return bool(split is not None and split[1] > 0)
+    if split is not None and split[1] > 0: return True
+    globals()['ULT'] = pista; return _falla()
 
 def viaA_split(cell, k):
     """Si viaA cruza 0 en la celda o su ancho relativo es grande (N* = K m_A/viaA mal condicionado), parte la dimensión
@@ -314,6 +335,7 @@ def run(maxdepth, box, verbose=True):
         if cell[0][0] > 1 and Os > cell[0][1]: widths[0] = np.log((Os - cell[0][0]) / (Os - cell[0][1]))   # cerca de saturación: log(O_sat − O)
         widths[0] *= 2
         k = int(np.argmax(widths))
+        if GUIA and PISTA is not None and max(PISTA) > 0 and np.isfinite(max(PISTA)): k = int(np.argmax(PISTA))
         k = viaA_split(cell, k)
         a, b = cell[k]; mm = (a * b) ** 0.5
         if k == 0 and a > 1 and Os > b: mm = Os - ((Os - a) * (Os - b)) ** 0.5
