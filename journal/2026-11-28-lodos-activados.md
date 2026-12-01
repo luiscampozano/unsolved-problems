@@ -614,3 +614,17 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   mejora algo: subcaja de control 15.060 celdas (antes 16.251) y con 19–20 °C 42.609 (antes 55.103, −23 %); en las
   hojas de OD bajo, con 0,1 °C pasan 120/150 (antes 93). Se deja en `fase12`. No alcanza: lo que falta es una forma de
   orden 2 (hessianas) para que el gradiente no se infle; queda como siguiente paso.
+
+### 1 dic, 12:18–: sesión 2 de 3 h — partición guiada
+- Esquema acordado con Luis: GitHub con 8 máquinas como máximo (una corrida a la vez, `max-parallel: 8`), Oracle con
+  su máquina, y yo en sesiones de 3 h. B9 con temperatura lanzado (`b9t_A.txt`, corrida 46700262759).
+- **Partición guiada** (`fase12`): cuando una celda falla en (H) o (Q), se parte el eje que más aporta al ancho del
+  encierro (|∂crit/∂x_i|·r_i) en vez del eje más ancho. No toca el rigor (solo el orden de partición). Resultados:
+  subcaja de control a T fijo 1.457 celdas en 6 s (antes 15.060 en 62 s); con 19–20 °C 8.142 celdas en 51 s (antes
+  42.609 en 266 s). **La subcaja difícil O 0,003–0,058, TRS 4,5–6,5, S_S,in 20–40, 18–19 °C —que no cerró en 5 h 50 min
+  en Actions— cierra en 572 s** (127.211 celdas). Con esto las 305 subcajas de OD bajo pasan a ser factibles.
+- En B9 (`fase13`) no ayuda (casi todas las fallas son del encierro de la raíz, sin pista): se dejó como estaba. En B10
+  (`fase14`) ayuda poco (−6 % de celdas) y se dejó activada.
+- Oracle reiniciado con el código nuevo: `cadena.sh` corre `b8t_oracle.txt` (O ≥ 0,6) y luego `b8t_bajo_inv.txt`
+  (OD bajo, de abajo hacia arriba); yo corro `b8t_bajo.txt` de arriba hacia abajo en mis sesiones. Los trozos de O ≥ 0,6
+  con el código viejo llevaban 2 h sin cerrar.
