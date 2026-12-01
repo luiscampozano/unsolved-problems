@@ -593,3 +593,20 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
 - B8 con temperatura (corrida 46520473472): 157 trabajos completos, 81 cortados por el límite de 5 h 50 min, 12 en
   curso. Certificadas **662 de 1000 subcajas**, todas sin celdas pendientes (registros en `scripts/datos/fase12/`).
   Faltan 338, casi todas de OD bajo (O < 0,6) y TRS corto: hay que partirlas más fino.
+
+### 1 dic, 11:30–12:45: por qué B8 con temperatura es tan cara con OD bajo (diagnóstico, sin solución aún)
+- Barrido de las 306 subcajas pendientes con O < 0,6 (30 s cada una): ninguna cierra; son pesadas de verdad (el
+  supuesto de que los trabajos cortados en Actions tenían piezas ya terminadas sin subir no aplica: no se subieron, pero
+  tampoco cierran rápido).
+- Subcaja de prueba O 0,003–0,058, TRS 4,5–6,5, S_S,in 20–40, T = 18 °C fijo: 53.273 celdas en 267 s. Sobre 150 hojas
+  ya certificadas a T fijo, al darles ancho en T: 0,01 °C → 139 siguen certificadas; 0,1 °C → 93; 0,25 °C → 7; 1 °C → 0.
+  Siempre falla la condición (H) (q_H creciente, critH > 0).
+- Causa: la cota del gradiente sobre la celda se infla. Con 0,25 °C el término de T vale ±1.270 cuando la variación
+  real de critH es ~100 por 0,25 °C (sobreestimación ×25), y los demás términos crecen ×1,4. Con OD bajo los
+  heterótrofos están cerca del lavado (viaH chico) y las bolas pierden mucho por cancelación. Probar critH > 0 vía
+  N_H > 0 y N_H' > 0 por separado tampoco sirve (N_H' ∈ 770 ± 1.240).
+- Partir T en franjas de 0,01–0,1 °C costaría ×30–100 por grado: inviable. Ideas para seguir: (1) reescalar el tiempo
+  —todas las tasas heterótrofas de ASM3 bajan a la mitad de 20 a 10 °C salvo k_H—, de modo que (H) a T equivale a (H)
+  a 20 °C con TRS·λ(T), k_H × [1; 4/3] y O_sat(T): quita T pero agrega dos parámetros; (2) una reformulación sin
+  cancelación cerca del lavado (como h_S en B8); (3) formas de Taylor de orden 2 para el gradiente.
+- Mientras tanto Oracle sigue con las 32 subcajas de O ≥ 0,6.
