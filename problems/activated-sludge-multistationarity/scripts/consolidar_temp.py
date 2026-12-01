@@ -65,7 +65,13 @@ def listas():
 
 
 def trozos(cmd):
-    """Parte una tarea en 4: B9 (fase13) por TRS, B10 (fase14) por κ, monotonía por T."""
+    """Parte una tarea en 4: B9 (fase13) por TRS, B10 (fase14) por κ, monotonía por T, B8 (fase12) por TRS y S_S,in."""
+    if 'fase12' in cmd:
+        m = re.match(r'TEMPC=(\S+) CAJA=(\S+) (.*)$', cmd)
+        T, caja, rest = m.groups(); o0, o1, t0, t1, s0, s1 = map(float, caja.split(','))
+        tm, sm = (t0 * t1) ** 0.5, (s0 * s1) ** 0.5
+        return [f"TEMPC={T} CAJA={o0:g},{o1:g},{a:.6g},{b:.6g},{c:.6g},{e:.6g} {rest}"
+                for a, b in ((t0, tm), (tm, t1)) for c, e in ((s0, sm), (sm, s1))]
     pre, args = cmd.split('.py ', 1); a = args.split()
     if 'monotonia' in pre:   # prof O0 O1 TRS0 TRS1 s0 s1 T0 T1 → parte T
         T = np.linspace(float(a[7]), float(a[8]), 5)
