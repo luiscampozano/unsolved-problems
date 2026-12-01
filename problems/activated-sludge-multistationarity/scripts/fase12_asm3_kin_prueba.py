@@ -95,8 +95,8 @@ def model(O, d, Sin, Xsin, nu, *kin):
     # h_S = [(b_H τ + d)/Y_H − c Y_STO τ]·viaH + (b_STO τ + d) K_STO (b_H τ + d) = Y_STO (κ − c τ)·viaH (SymPy)
     cS = SMAX / (p['KS'] + SMAX) * p['kSTO']
     hS = ((p['bH'] * tau + d) / p['YH'] - cS * p['YSTO'] * tau) * viaH + (p['bSTO'] * tau + d) * p['KSTO'] * (p['bH'] * tau + d)
-    grho = (p['bH'] * tau + d) / (p['muH'] * tau)
-    rho = p['KSTO'] * grho / (1 - grho)
+    # ρ = K_STO g/(1 − g) con g = (b_H τ + d)/(μ_H τ), escrito sin la resta 1 − g (pierde precisión cerca del lavado):
+    rho = p['KSTO'] * (p['bH'] * tau + d) / ((p['muH'] - p['bH']) * tau - d)
     kap = ((p['bH'] * tau + d) / p['YH'] + (p['bSTO'] * tau + d) * rho) / p['YSTO']
     s = kap / (p['kSTO'] * tau)
     S = p['KS'] * s / (1 - s)

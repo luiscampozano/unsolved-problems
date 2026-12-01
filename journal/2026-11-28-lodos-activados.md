@@ -610,3 +610,7 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   a 20 °C con TRS·λ(T), k_H × [1; 4/3] y O_sat(T): quita T pero agrega dos parámetros; (2) una reformulación sin
   cancelación cerca del lavado (como h_S en B8); (3) formas de Taylor de orden 2 para el gradiente.
 - Mientras tanto Oracle sigue con las 32 subcajas de O ≥ 0,6.
+- Prueba (2): ρ = K_STO(b_H τ + d)/((μ_H − b_H)τ − d) en vez de K_STO g/(1 − g). Idéntica en matemática; con bolas
+  mejora algo: subcaja de control 15.060 celdas (antes 16.251) y con 19–20 °C 42.609 (antes 55.103, −23 %); en las
+  hojas de OD bajo, con 0,1 °C pasan 120/150 (antes 93). Se deja en `fase12`. No alcanza: lo que falta es una forma de
+  orden 2 (hessianas) para que el gradiente no se infle; queda como siguiente paso.
