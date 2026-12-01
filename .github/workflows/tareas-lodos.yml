@@ -1,7 +1,7 @@
 # Corredor genérico de pruebas asistidas (lodos activados). Cada trabajo toma 4 líneas consecutivas de la lista
 # (líneas 4·idx a 4·idx+3 de scripts/tareas/<lista>) y las corre en paralelo (una por núcleo). Cada línea es un
 # comando que termina en "DEMOSTRADO" si certifica su subcaja. Se lanza con workflow_dispatch (lista e índices).
-# Regla: como mucho 8 trabajos a la vez (max-parallel) y una sola corrida activa a la vez.
+# Regla acordada con Luis: 10 máquinas en total como máximo, sumando todas las corridas activas (input 'maquinas').
 name: tareas-lodos
 run-name: tareas ${{ inputs.lista }}
 on:
@@ -9,13 +9,14 @@ on:
     inputs:
       lista: {description: 'archivo en scripts/tareas/', required: true}
       idx: {description: 'arreglo JSON de índices de trabajo, p. ej. [0,1,2]', required: true}
+      maquinas: {description: 'máquinas a la vez en esta corrida (la suma de las corridas activas nunca pasa de 10)', required: false, default: '8'}
 jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 8          # tope acordado con Luis: 8 máquinas a la vez
+      max-parallel: ${{ fromJSON(inputs.maquinas) }}   # tope acordado con Luis: 10 máquinas en total entre corridas activas
       matrix:
         idx: ${{ fromJSON(inputs.idx) }}
     steps:
