@@ -86,6 +86,8 @@ def common(O, d, s, T):
     hS5 = viaH * SMAX - p['KS'] * m                       # > 0 ⇔ S* < S_MAX (si viaH > 0)
     return dict(m=m, mA=mA, gO=gO, gA=gA, viaH=viaH, viaA=viaA, hS=hS, hS5=hS5)
 
+NMAXC = float(__import__('os').environ['NMAX']) if __import__('os').environ.get('NMAX') else None
+
 def no_coex(O, d, s, T):
     """True si no puede haber coexistencia (X_A ≥ 0) en la caja: toda raíz de F cumple X_H ≤ X* (cota analítica de
     fase10_monotonia.py) y entonces N_libre ≤ N_max = N_in + S_ND,in + X_ND,in + e b_H X*; X_A ≥ 0 exige N* ≤ N_max,
@@ -100,6 +102,7 @@ def no_coex(O, d, s, T):
     if not a2 > 0: return False
     Xs = (Xsin + c + fb * p['bA'] * (Nin + Dsn + Dxn) / Q) / a2
     Nmax = Nin + Dsn + Dxn + e * p['bH'] * Xs
+    if NMAXC is not None and Nmax.lower() > NMAXC: Nmax = arb(NMAXC)   # enunciado acotado a N* ≤ NMAX (opcional)
     return bool(C['viaA'] < 0 or Nmax * C['viaA'] - p['KNH'] * mA < 0)
 
 def vmin_coex(O, d, s, T):
@@ -114,6 +117,7 @@ def vmin_coex(O, d, s, T):
     if not a2 > 0: return None
     Xs = (Xsin + c + fb * p['bA'] * (Nin + Dsn + Dxn) / Q) / a2
     Nmax = Nin + Dsn + Dxn + e * p['bH'] * Xs
+    if NMAXC is not None and Nmax.lower() > NMAXC: Nmax = arb(NMAXC)   # enunciado acotado a N* ≤ NMAX (opcional)
     return arb((p['KNH'] * mA).lower() / Nmax.upper())
 
 def Fparts(O, d, s, T, t, nitr, vmin=None):

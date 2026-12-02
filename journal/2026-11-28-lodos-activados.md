@@ -636,3 +636,16 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   trabajos cortados a los 355 min: 23 tareas sin terminar, todas con O 0,06–0,3 y T 10–11 °C (el lado frío y OD bajo).
   Igual que en B8, la zona de OD bajo necesita mejor algoritmo (en B9 las fallas vienen del encierro de la raíz) o
   partirse mucho más fino. Al ritmo actual, B9 completo tomaría ~1 semana con 8 máquinas.
+
+### 2 dic, 06:23–09:20: sesión 3 de 3 h — B9 con temperatura en OD bajo
+- **Encierro de la raíz con forma de valor medio** (`Fcen` en `fase13`): para encerrar t en la celda, F(x, t) a t fijo se
+  acota con F(c, t) + Σ ∂F/∂x_i(celda, t)·[−r_i, r_i], intersecado con la evaluación directa (antes solo la directa).
+  Más la partición guiada (ahora sí sirve, porque las fallas pasan a ser de (H), (GA) y (Q)). Resultados: control
+  14–15 °C 3.859 celdas en 178 s (antes 30.699 en 257 s); caja O 1,5–9, TRS 18–30, s 0,25–0,5, 19–20 °C: 62 % del
+  volumen en 276 s contra 1,5 % en 416 s con el código viejo; caja O 0,06–0,3, TRS 16,6–18, s 0,25–0,5, 10–11 °C (cortada
+  en Actions con 20 % en 5,6 h): 14 % en 5 min y 23 % en 42 min. Subido para la cola de b9t_A.
+- **La capa difícil que queda**: O 0,06–0,3, TRS 8,8–11, s 1,2–1,75, 10–11 °C (en Actions: 0,97 % en 5,8 h). A T fijo
+  cierra (4.656 celdas). La condición (Q) es positiva en todo el rango (sondeo en 40 hojas × 21 temperaturas, mínimo
+  > 0) pero cambia órdenes de magnitud cerca de 10 °C: es la capa donde los nitrificantes apenas sobreviven (N* muy
+  alto). Con el enunciado acotado a **N* ≤ 5 mg N/L** (como B10; variable NMAX en `fase13`) esa caja avanza al 83 % en
+  7,5 min. Decisión para Luis: acotar B9 con temperatura a N* ≤ 5 o dejar esa capa como límite.
