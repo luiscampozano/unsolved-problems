@@ -21,7 +21,7 @@ son las del estado sin nitrificantes más N = N*); como ambos cruzan una sola ve
 coexistencia. Entonces: a lo más una coexistencia, a lo más un estado sin nitrificantes, y si hay coexistencia en
 O_c, el estado sin nitrificantes tiene O_h > O_c, g_H(O_h) > 0 y es invadible: sin histéresis.
 Uso: python3 fase10_prueba.py prof O0 O1 TRS0 TRS1 s0 s1"""
-import sys, time, signal, numpy as np
+import os, sys, time, signal, numpy as np
 from flint import arb
 from scipy.optimize import brentq
 from fase10_L24amon import P as P_, INF
@@ -168,6 +168,25 @@ def seedJ(vals, odir):
         out.append(J(x, arb(1) if i == odir else Z, g, [Z] * NV))
     return out
 
+CENTRADO = __import__('os').environ.get('CENTRADO', '1') == '1'
+
+def Fcen(box, t, nitr):
+    """Encierro de F(x, t) para x en la celda, con t fijo: forma de valor medio F(c, t) + Σ ∂F/∂x_i(celda, t)·[−r_i, r_i],
+    intersecada con la evaluación directa. Riguroso (teorema del valor medio en x a t fijo)."""
+    tb = arb(t)
+    direct = Fparts(*box, tb, nitr)['F']
+    if all(b.rad() == 0 for b in box): return direct
+    mids = [arb(b.mid()) for b in box]; rads = [arb(b.rad()) for b in box]
+    try:
+        Fm = Fparts(*mids, tb, nitr)['F']
+        G = Fparts(*seedJ(list(box) + [tb], 0), nitr)['F']
+        acc = Fm
+        for i in range(4): acc = acc + G.g[i] * arb(0, 1) * rads[i]
+    except Exception:
+        return direct
+    if not (acc.is_finite() and direct.is_finite()): return acc if acc.is_finite() else direct
+    return acc.intersection(direct) if acc.overlaps(direct) else acc.union(direct)
+
 def bracket(O, d, s, T, nitr, box):
     """Encierra la raíz t de F (decreciente en t) para toda la caja: F(tl) > 0 y F(tu) < 0 certificados."""
     Om, dm, sm, Tm = (float(b.mid()) for b in box)
@@ -182,7 +201,10 @@ def bracket(O, d, s, T, nitr, box):
     eps = 1e-9
     for _ in range(40):
         tl, tu = max(t0 * (1 - eps), 0.0), t0 * (1 + eps)
-        Fl = Fparts(*box, arb(tl), nitr)['F']; Fu = Fparts(*box, arb(tu), nitr)['F']
+        if CENTRADO:
+            Fl, Fu = Fcen(box, tl, nitr), Fcen(box, tu, nitr)
+        else:
+            Fl = Fparts(*box, arb(tl), nitr)['F']; Fu = Fparts(*box, arb(tu), nitr)['F']
         if Fl < 0 and Fu > 0: return (tl, tu)
         eps *= 3
         if eps > 0.5: return None
@@ -246,6 +268,7 @@ def centered_val(Mm, Mb, key, rads, crit=False, Ob=None, Om=None):
         val = Mm[key].v; grad = Mb[key].g
     acc = val
     for i in range(4): acc = acc + grad[i] * arb(0, 1) * rads[i]
+    _ultimo([grad[i] * rads[i] for i in range(4)])
     if not crit:
         nv = Mb[key].v
         if acc.overlaps(nv): acc = acc.intersection(nv)
@@ -254,13 +277,30 @@ def centered_val(Mm, Mb, key, rads, crit=False, Ob=None, Om=None):
 def centered_deriv(Mm, Mb, key, rads):
     acc = Mm[key].o
     for i in range(4): acc = acc + Mb[key].go[i] * arb(0, 1) * rads[i]
+    _ultimo([Mb[key].go[i] * rads[i] for i in range(4)])
     return acc
+
+# Partición guiada (GUIA=1, por defecto): si la celda falla en un criterio con forma centrada, se parte el eje que más
+# aporta al ancho de su encierro (|∂/∂x_i|·r_i). Solo cambia el orden de partición, no el rigor.
+GUIA = os.environ.get('GUIA', '1') == '1'
+PROG = int(os.environ.get('PROG', '100000'))   # cada cuántas celdas informar el avance
+ULT = None; PISTA = None
+def _ultimo(terms):
+    global ULT
+    try: ULT = [float(abs(x).upper()) for x in terms]
+    except Exception: ULT = None
+def _falla():
+    global PISTA
+    PISTA = ULT
+    return False
 
 class _TO(Exception): pass
 def _alarm(*a): raise _TO()
 signal.signal(signal.SIGALRM, _alarm)
 
 def check(cell):
+    global PISTA, ULT
+    PISTA = None; ULT = None
     signal.setitimer(signal.ITIMER_REAL, 3.0)
     try: return _check(cell)
     except _TO: return False
@@ -280,7 +320,7 @@ def _check(cell):
     Mb = evaluate(box, False); Mm = evaluate(mids, False)
     if Mb is None or Mm is None: return False
     critH = centered_val(Mm, Mb, 'Nq', rads, crit=True, Ob=box[0], Om=mids[0])
-    if not critH > 0: return False                                 # (H)
+    if not critH > 0: return _falla()                              # (H)
     # (GH): g_H' > 0 en los ceros de g_H. h_BH = N_h viaA − K_NH m_A (sin divisiones): si h_BH < 0 no hay cero.
     if not C['viaA'] < 0:
         hBH = centered_val(Mm, Mb, 'hBH', rads)
@@ -294,7 +334,7 @@ def _check(cell):
                 l, u = arb(max(vA.lower(), L)), arb(vA.upper())
                 mNd = p['KNH'] * C['mA'] * p['muA'] * (p['KOA'] / ((p['KOA'] + box[0]) * (p['KOA'] + box[0]))) / ((l * l).union(u * u))
                 Nhd = centered_deriv(Mm, Mb, 'Nh', rads)
-                if not (Nhd + mNd > 0): return False              # (GH)
+                if not (Nhd + mNd > 0): return _falla()           # (GH)
     # --- coexistencia
     if C['viaA'] < 0 or no_coex(*box): return True
     Mb = evaluate(box, True); Mm = evaluate(mids, True)
@@ -304,24 +344,26 @@ def _check(cell):
     XA = centered_val(Mm, Mb, 'XA', rads)
     if not XA > 0:
         XAd = centered_deriv(Mm, Mb, 'XA', rads)
-        if not XAd > 0: return False                               # (GA)
+        if not XAd > 0: return _falla()                            # (GA)
     critQ = centered_val(Mm, Mb, 'Nq', rads, crit=True, Ob=box[0], Om=mids[0])
-    return bool(critQ > 0)                                         # (Q)
+    return True if critQ > 0 else _falla()                         # (Q)
 
 def run(maxdepth, box, verbose=True):
     vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))
     V0 = vol(box); done = 0.0; t0 = time.time(); stack = [(box, 0)]; ok = 0; fails = []; it = 0
     while stack:
         cell, dep = stack.pop(); it += 1
-        if verbose and it % 100000 == 0:
-            print(f"  … {it} celdas, {ok} certificadas, {100*done/V0:.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
+        if verbose and it % PROG == 0:
+            print(f"  … {it} celdas, {ok} certificadas, {(100*done/V0 if V0 else 0):.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
         if check(cell): ok += 1; done += vol(cell); continue
         if dep >= maxdepth:
             fails.append(cell if len(fails) < 100 else None)
             if verbose and len(fails) <= 3: print('  SIN CERTIFICAR:', cell, flush=True)
             continue
         widths = [np.log(b / a) for a, b in cell]; widths[0] *= 2; widths[3] *= TW
-        k = int(np.argmax(widths)); a, b = cell[k]; mm = (a * b) ** 0.5
+        k = int(np.argmax(widths))
+        if GUIA and PISTA is not None and max(PISTA) > 0 and np.isfinite(max(PISTA)): k = int(np.argmax(PISTA))
+        a, b = cell[k]; mm = (a * b) ** 0.5
         stack.append((cell[:k] + [(a, mm)] + cell[k + 1:], dep + 1)); stack.append((cell[:k] + [(mm, b)] + cell[k + 1:], dep + 1))
     return ok, fails, time.time() - t0
 
