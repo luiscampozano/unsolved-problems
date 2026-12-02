@@ -1,0 +1,28 @@
+TEMPC=19:20 CAJA=0.003,0.0577903,9.4868,15,160,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+  … 100000 celdas, 49991 certificadas, 1.742 % del volumen, 521 s
+  … 200000 celdas, 99989 certificadas, 2.027 % del volumen, 1048 s
+  … 300000 celdas, 149988 certificadas, 2.231 % del volumen, 1565 s
+  … 400000 celdas, 199992 certificadas, 2.581 % del volumen, 2069 s
+  … 500000 celdas, 249990 certificadas, 3.081 % del volumen, 2349 s
+  … 600000 celdas, 299993 certificadas, 3.919 % del volumen, 2623 s
+  … 700000 celdas, 349992 certificadas, 4.238 % del volumen, 2898 s
+  … 800000 celdas, 399991 certificadas, 4.517 % del volumen, 3172 s
+  … 900000 celdas, 449992 certificadas, 4.753 % del volumen, 3445 s
+  … 1000000 celdas, 499992 certificadas, 5.098 % del volumen, 3726 s
+  … 1100000 celdas, 549988 certificadas, 7.928 % del volumen, 4012 s
+  … 1200000 celdas, 599994 certificadas, 8.119 % del volumen, 4286 s
+  … 1300000 celdas, 649989 certificadas, 18.490 % del volumen, 4560 s
+  … 1400000 celdas, 699993 certificadas, 19.044 % del volumen, 4834 s
+  … 1500000 celdas, 749992 certificadas, 20.203 % del volumen, 5107 s
+  … 1600000 celdas, 799992 certificadas, 20.823 % del volumen, 5381 s
+  … 1700000 celdas, 849992 certificadas, 21.426 % del volumen, 5671 s
+  … 1800000 celdas, 899993 certificadas, 33.999 % del volumen, 5963 s
+  … 1900000 celdas, 949995 certificadas, 58.083 % del volumen, 6191 s
+  … 2000000 celdas, 999992 certificadas, 63.937 % del volumen, 6456 s
+  … 2100000 celdas, 1049993 certificadas, 65.295 % del volumen, 6729 s
+  … 2200000 celdas, 1099994 certificadas, 79.240 % del volumen, 7003 s
+  … 2300000 celdas, 1149994 certificadas, 92.986 % del volumen, 7273 s
+  … 2400000 celdas, 1199996 certificadas, 112.919 % del volumen, 7487 s
+caja: O ∈ [0.003, 0.0577903], TRS ∈ [9.4868, 15.0000] d, S_S,in ∈ [160.0, 300.0]; cinética: por defecto; T: 19:20
+celdas certificadas: 1213319; sin certificar: 0; 7538 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación

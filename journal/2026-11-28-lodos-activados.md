@@ -628,3 +628,11 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
 - Oracle reiniciado con el código nuevo: `cadena.sh` corre `b8t_oracle.txt` (O ≥ 0,6) y luego `b8t_bajo_inv.txt`
   (OD bajo, de abajo hacia arriba); yo corro `b8t_bajo.txt` de arriba hacia abajo en mis sesiones. Los trozos de O ≥ 0,6
   con el código viejo llevaban 2 h sin cerrar.
+
+### 2 dic, 00:00 (revisión)
+- B8 con temperatura: OD bajo en GitHub 72/292 (2 máquinas, ~8 por hora); Oracle 51/128 trozos de O ≥ 0,6. Todo lo
+  terminado, sin celdas pendientes.
+- **B9 con temperatura es más pesado de lo previsto:** 117/1016 tareas de la tanda A en 11,5 h (media 31 min), y 7
+  trabajos cortados a los 355 min: 23 tareas sin terminar, todas con O 0,06–0,3 y T 10–11 °C (el lado frío y OD bajo).
+  Igual que en B8, la zona de OD bajo necesita mejor algoritmo (en B9 las fallas vienen del encierro de la raíz) o
+  partirse mucho más fino. Al ritmo actual, B9 completo tomaría ~1 semana con 8 máquinas.
