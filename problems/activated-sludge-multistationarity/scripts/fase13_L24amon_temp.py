@@ -86,6 +86,7 @@ def common(O, d, s, T):
     hS5 = viaH * SMAX - p['KS'] * m                       # > 0 ⇔ S* < S_MAX (si viaH > 0)
     return dict(m=m, mA=mA, gO=gO, gA=gA, viaH=viaH, viaA=viaA, hS=hS, hS5=hS5)
 
+VDELEG = float(__import__('os').environ['VDELEG']) if __import__('os').environ.get('VDELEG') else None
 NMAXC = float(__import__('os').environ['NMAX']) if __import__('os').environ.get('NMAX') else None
 
 def no_coex(O, d, s, T):
@@ -150,7 +151,7 @@ def Fparts(O, d, s, T, t, nitr, vmin=None):
     N = p['KNH'] * mA / viaA
     XA = (Nfree - N) / den
     F = Xsin - d * r * XH + fb * (p['bH'] * XH + p['bA'] * XA) - G * XH
-    return dict(F=F, XH=XH, XA=XA, Osat=p['Osat'], Nq=aH * XH + aA * XA + O, hBA=Nfree * viaA - p['KNH'] * mA, den=den)
+    return dict(F=F, XH=XH, XA=XA, Osat=p['Osat'], Nq=aH * XH + aA * XA + O, NqH=aH * XH + O, hBA=Nfree * viaA - p['KNH'] * mA, den=den)
 
 def Ffloat(O, d, s, T, t, nitr):
     p = params_f(T); m = p['bH'] + d; mA = p['bA'] + d; gO = O / (p['KOH'] + O); gA = O / (p['KOA'] + O)
@@ -341,8 +342,17 @@ def _check(cell):
                 if not (Nhd + mNd > 0): return _falla()           # (GH)
     # --- coexistencia
     if C['viaA'] < 0 or no_coex(*box): return True
+    if VDELEG is not None and C['viaA'].upper() <= VDELEG: return True   # capa del umbral: la certifica fase13v_umbral
     Mb = evaluate(box, True); Mm = evaluate(mids, True)
-    if Mb is None or Mm is None: return False
+    if Mb is None or Mm is None:
+        # sin encierro de la raíz con nitrificantes: casi siempre porque N* = K_NH m_A/viaA varía mucho en la celda
+        # (cerca del umbral). Pista: partir el eje que más mueve viaA en términos relativos.
+        try:
+            vJ = common(*seedJ(list(box), 0))['viaA']
+            globals()['ULT'] = [float(abs(vJ.g[i] * rads[i] / vJ.v).upper()) for i in range(4)]
+        except Exception:
+            globals()['ULT'] = None
+        return _falla()
     hBA = centered_val(Mm, Mb, 'hBA', rads)
     if hBA < 0: return True                                        # X_A < 0: sin coexistencia
     XA = centered_val(Mm, Mb, 'XA', rads)
@@ -350,7 +360,19 @@ def _check(cell):
         XAd = centered_deriv(Mm, Mb, 'XA', rads)
         if not XAd > 0: return _falla()                            # (GA)
     critQ = centered_val(Mm, Mb, 'Nq', rads, crit=True, Ob=box[0], Om=mids[0])
-    return True if critQ > 0 else _falla()                         # (Q)
+    if critQ > 0: return True                                      # (Q)
+    pista = ULT
+    # (Q) por partes: N_q = a_H X_H + a_A X_A + O, así que
+    #   crit_Q = [a_H (X_H'(O_sat − O) + X_H) + O_sat] + a_A X_A'(O_sat − O) + a_A X_A.
+    # En una coexistencia X_A ≥ 0; si además X_A' ≥ 0 en la celda, crit_Q ≥ crit_QH (el primer corchete).
+    # Cerca del umbral de los nitrificantes X_A' es enorme y positivo: aquí se descarta en vez de encerrarlo.
+    if box[0].upper() < (Mb['Osat'].v).lower():                   # O_sat − O > 0 en toda la celda
+        critQH = centered_val(Mm, Mb, 'NqH', rads, crit=True, Ob=box[0], Om=mids[0])
+        if critQH > 0:
+            XAd = centered_deriv(Mm, Mb, 'XA', rads)
+            if XAd >= 0: return True
+    globals()['ULT'] = pista
+    return _falla()
 
 def run(maxdepth, box, verbose=True):
     vol = lambda c: float(np.prod([np.log(b / a) for a, b in c]))
