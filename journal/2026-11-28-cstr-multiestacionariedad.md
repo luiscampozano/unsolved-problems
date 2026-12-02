@@ -219,3 +219,16 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 ## Pendiente
  núcleos mínimos y átomos de las 3 nuevas (724, 772, 845); pasar a Lean las pruebas de unicidad (o extraer certificados).
 - Revisión externa con Gemini antes de publicar en Zenodo.
+
+## 2 de diciembre: último intento con las máquinas y la red 1275 a mano
+
+**Último intento con las máquinas.** Lote 12 en GitHub (1148, 1275, 1547; grado 3 y 3, cadenas de 60, la 1547 con los cortes en orden inverso): las tres terminaron sin cadena. En Oracle, 1550 y 1568 terminaron sin resultado con grado 2/3; el último intento (grado 3/3, la 1568 en orden inverso) sigue corriendo. Conclusión: el método de certificados no alcanza en el caso "las tres concentraciones bajan"; más horas no lo arreglan.
+
+**Cambio de método, red 1275** (A ⇌ A+B, 2A ⇌ B, A+B ⇌ 2C). Probada en Lean, `CSTR.Hand1275.atmostone_1275`, solo con los axiomas estándar:
+1. Dos combinaciones constantes de los balances dan B y C como funciones racionales de A. Los estados estacionarios son los ceros admisibles de un polinomio P(A) de grado 6, y los valores admisibles de A forman un intervalo.
+2. En todo estado estacionario positivo, det(−J) > 0. Al eliminar k₀, d₀ y k₄ con los balances, (d₂ + 4k₅z)·det(−J) queda como combinación no negativa de términos positivos. Es un certificado de programación lineal hecho exacto con fracciones.
+3. Por la identidad P′·den − 2k₁P = 2d₂·den²·det(−J), la pendiente de P es positiva en cada cero admisible. Entonces P cruza el cero una sola vez (`CSTR.one_crossing`, argumento de continuidad con ínfimo), y eso prueba la unicidad para todos los patrones de signos a la vez.
+
+Lean se quedaba sin memoria (7 GB). Hubo que partir la prueba en módulos y sacar las dos identidades grandes como lemas aparte. También hubo que reemplazar `set` por variables opacas, porque Lean desplegaba las definiciones al reescribir.
+
+Estado: 558 de 562. Faltan 1148, 1547, 1550 y 1568. La 1547 comparte dos reacciones con la 1275, así que es la siguiente candidata para el mismo método.
