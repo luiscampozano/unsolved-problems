@@ -200,6 +200,8 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 ### Martes 1 de diciembre: Oracle + GitHub con un tope de 3 máquinas
 - El cómputo pasó a la máquina Oracle de Luis (`datalab-robot`, Always Free; se maneja por Run Command) y a GitHub, con un máximo de 3 máquinas a la vez.
 - **Red 342 (dos reacciones, 5 especies):** la cadena de 6 cortes salió en el lote 7, pero GitHub rechazó subir la rama porque su historia incluía un archivo de flujo de otro proyecto. Se corrigió: ahora el resultado se sube como rama huérfana y se guarda también como artefacto. En el lote 8 la red entró en Lean (`KKGQ_342`). **Las redes de dos reacciones quedan completas: 107 de 107.**
+- **Red 1551** entró en Lean desde la máquina Oracle (`KKOR_1551`, cadena de un solo corte). Su prueba falló primero porque faltaba z3 en la máquina; se instaló después de actualizar pip. Run Command devuelve como máximo ~1 KB de salida, así que los resultados se suben de la máquina a un bucket de Object Storage (Always Free) con un enlace preautorizado y se descargan desde aquí. 3 especies: 557 de 562.
+- La red 342 había metido por error los artefactos de compilación (`.lake`) en el repositorio; se quitaron.
 
 ## Lemas de Mathlib usados
 `Real.add_one_lt_exp`, `Real.exp_lt_exp`, `Real.exp_sum`, `Real.exp_log`, `Real.log_pow`, `Real.log_injOn_pos`, `Matrix.eq_zero_of_mulVec_eq_zero`, `Matrix.det_fin_two_of`, `Matrix.det_fin_three`, `Finset.sum_comm`, `positivity`.

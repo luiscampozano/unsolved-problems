@@ -397,3 +397,4 @@ import CSTR.KKGU_24
 import CSTR.KKGV_25
 import CSTR.KKGJ_822
 import CSTR.KKGQ_342
+import CSTR.KKOR_1551
