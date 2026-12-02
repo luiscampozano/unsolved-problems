@@ -189,9 +189,14 @@ def toT(O, d, v):
     x = (v + d) / Kfun(O)
     return 15 + 5 * x.log() / LN53
 
+LAST_V = None   # la coordenada v de la última celda convertida: common() la usa como viaA (evita la cancelación
+                # µ_A(T) g_A − m_A ≈ 0 cerca del umbral, que multiplicaba los anchos ×20)
+
 def VT(box):
     """Celda (O, d, s, v) → (O, d, s, T) en bolas."""
+    global LAST_V
     O, d, s, v = box[:4]
+    LAST_V = v
     return [O, d, s, toT(O, d, v)] + list(box[4:])
 
 def seedJ(vals, odir):
@@ -210,6 +215,8 @@ def seedJ(vals, odir):
         v = J(vals[3], ov.v, v.g, ov.g)
     rest = base[4:]
     if odir == 4 and rest: rest = [J(vals[4], arb(1), rest[0].g, [Z] * NV)]
+    global LAST_V
+    LAST_V = v
     return [O, d, s, toT(O, d, v)] + rest
 
 def _seedJ_viejo(vals, odir):
@@ -370,6 +377,14 @@ def XAd_identidad(box, Mm, Mb, rads):
     XA = centered_val(Mm, Mb, 'XA', rads)
     return Nfd + nN - XA * dend
 
+_common_T = common
+
+def common(O, d, s, T):
+    """Como en fase13, pero viaA = v exactamente (la coordenada), sin recalcularla por diferencia."""
+    C = _common_T(O, d, s, T)
+    if LAST_V is not None: C['viaA'] = LAST_V
+    return C
+
 def _check(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
@@ -401,6 +416,14 @@ def _check(cell):
     critQ = centered_val(Mm, Mb, 'Nq', rads, crit=True, Ob=box[0], Om=mids[0])
     if critQ > 0: return True                                      # (Q)
     pista = ULT
+    # (Q) como suma de cotas: crit_Q = crit_QH + a_A (O_sat − O) X_A' + a_A X_A, con X_A' = (X_A'·den)/den por la identidad
+    if XAden is not None:
+        Os = Mb['Osat'].v
+        if box[0].upper() < Os.lower():
+            pT = params(bT[3]); aA = (arb('4.57') - pT['YA']) / pT['YA'] * C['mA']
+            critQH = centered_val(Mm, Mb, 'NqH', rads, crit=True, Ob=box[0], Om=mids[0])
+            XA = centered_val(Mm, Mb, 'XA', rads)
+            if critQH + aA * (Os - box[0]) * XAden / den + aA * XA > 0: return True
     if box[0].upper() < (Mb['Osat'].v).lower():
         critQH = centered_val(Mm, Mb, 'NqH', rads, crit=True, Ob=box[0], Om=mids[0])
         if critQH > 0:
