@@ -25,6 +25,7 @@ if __name__ == "__main__":
     if all(p != 0 for p in pat):   # m - 1 has a fixed sign when every z_i is on the same side of 1
         same = len(set(pat)) == 1
         cands = [h for h in cands if not (same and sp.expand(h).as_coefficients_dict().get(1, 0) != 0)]
+    if os.environ.get("CAND_ORDER") == "rev": cands = cands[::-1]   # try the split candidates in reverse order
     NG, cells, t0 = [], [], time.time()
     for step in range(maxlen + 1):
         r = leaf(net, pat, [], NG)
