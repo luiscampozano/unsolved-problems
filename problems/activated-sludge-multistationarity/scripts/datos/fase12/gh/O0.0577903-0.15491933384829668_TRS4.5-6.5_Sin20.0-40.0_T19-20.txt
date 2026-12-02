@@ -1,0 +1,12 @@
+TEMPC=19:20 CAJA=0.0577903,0.15491933384829668,4.5,6.5,20,40 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+  … 100000 celdas, 49991 certificadas, 7.594 % del volumen, 380 s
+  … 200000 celdas, 99991 certificadas, 8.758 % del volumen, 749 s
+  … 300000 celdas, 149992 certificadas, 11.369 % del volumen, 1117 s
+  … 400000 celdas, 199993 certificadas, 15.104 % del volumen, 1490 s
+  … 500000 celdas, 249993 certificadas, 16.134 % del volumen, 1713 s
+  … 600000 celdas, 299992 certificadas, 42.060 % del volumen, 1926 s
+  … 700000 celdas, 349996 certificadas, 155.785 % del volumen, 2123 s
+  … 800000 celdas, 399993 certificadas, 300.999 % del volumen, 2312 s
+caja: O ∈ [0.0577903, 0.15491933384829668], TRS ∈ [4.5000, 6.5000] d, S_S,in ∈ [20.0, 40.0]; cinética: por defecto; T: 19:20
+celdas certificadas: 425704; sin certificar: 0; 2399 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación
