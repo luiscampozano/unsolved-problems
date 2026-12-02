@@ -232,3 +232,10 @@ Gemini revisó el repositorio y encontró 9 puntos. Los verifiqué en el código
 Lean se quedaba sin memoria (7 GB). Hubo que partir la prueba en módulos y sacar las dos identidades grandes como lemas aparte. También hubo que reemplazar `set` por variables opacas, porque Lean desplegaba las definiciones al reescribir.
 
 Estado: 558 de 562. Faltan 1148, 1547, 1550 y 1568. La 1547 comparte dos reacciones con la 1275, así que es la siguiente candidata para el mismo método.
+
+**Inicio de la 1547 (misma sesión, 16:00–17:30).** Numéricamente, las 4 redes que faltan (1148, 1547, 1550 y 1568) cumplen det(−J) > 0 en todo estado estacionario muestreado. Son entre 6.500 y 11.000 puntos por red, sin ninguna excepción (`scripts/hand_general/detnum.py`). En la 1547, fA − fB da una relación cuadrática entre A y B, así que B es función creciente de A (con raíz cuadrada) y C sale lineal de fA + fC/2. Numéricamente, los valores admisibles de A forman un intervalo y el polinomio tiene una sola raíz en todos los casos probados (`curve1547.py`). La búsqueda del certificado del determinante (`detlpg.py`, que elimina un parámetro por ecuación y prueba como multiplicadores 1 y la diagonal de −J) recorrió 13 combinaciones sin éxito en 50 minutos. Cada programa lineal tarda entre 4 y 9 minutos y llega a unos 6 GB, al borde de la memoria de esta máquina.
+
+Próxima sesión (1547):
+1. Correr la búsqueda del certificado completa en Oracle (10 GB) cuando termine su último intento, empezando por la combinación análoga a la de la 1275: eliminar d₀ y el k de A+B→2C, con multiplicador d₂ + 4k₅z.
+2. Probar que el conjunto admisible es un intervalo.
+3. Armar la prueba en Lean con la derivada de la raíz cuadrada.
