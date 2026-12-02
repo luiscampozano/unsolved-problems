@@ -1,0 +1,7 @@
+  … 5000 celdas, 2494 certificadas, 4.321 % del volumen, 154 s
+  … 10000 celdas, 4996 certificadas, 8.392 % del volumen, 321 s
+  … 15000 celdas, 7496 certificadas, 12.463 % del volumen, 476 s
+  … 20000 celdas, 9996 certificadas, 16.553 % del volumen, 633 s
+caja: O ∈ [0.28, 0.3], TRS ∈ [8.77496, 11.0] d, intensidad ∈ [1.5, 1.75] × BSM1, viaA ∈ [1e-06, 0.005], T ∈ [10.0, 11.0] °C
+celdas certificadas: 10959; sin certificar: 0; 682 s
+=> DEMOSTRADO (bolas Arb): en la capa del umbral, a lo más una coexistencia y sin histéresis

@@ -670,3 +670,7 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   O 0,28–0,3, s 1,5–1,75: ~11 % del volumen en 16 min; el % subestima porque el DFS empieza por v alto, lo difícil).
   Siguiente sesión: medir el tiempo real de la capa, partir v en tramos y, si da, lanzar las cajas difíciles de B9 como
   pares (fase13 con VDELEG + fase13v_umbral) en GitHub.
+- **Primeros cierres de la capa** (esquina O 0,28–0,3, TRS 8,8–11, s 1,5–1,75, 10–11 °C): v ∈ [10⁻⁶; 0,005] en 682 s;
+  v ∈ [0,005; 0,02] cerrada; v ∈ [10⁻⁶; 0,02] entera también cerrada. Registros en `scripts/datos/fase13v/` (junto con
+  el de fase13 con VDELEG=0,02 sobre toda la caja difícil). Falta la capa en el resto de esa caja (O 0,06–0,28 y s 1,2–1,5)
+  y en las demás cajas difíciles: se reparte en la próxima sesión.
