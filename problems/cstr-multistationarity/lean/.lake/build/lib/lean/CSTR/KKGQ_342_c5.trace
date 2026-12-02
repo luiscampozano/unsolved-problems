@@ -1,0 +1,32 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["88bbeffd822fc008.olean"],
+  "m": false,
+  "i": "693279f77df911a3.ilean",
+  "c": "8b944ca00b62498b.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/CSTR/KKGQ_342_c5.lean -o /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/lib/lean/CSTR/KKGQ_342_c5.olean -i /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/lib/lean/CSTR/KKGQ_342_c5.ilean -c /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/ir/CSTR/KKGQ_342_c5.c --setup /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/ir/CSTR/KKGQ_342_c5.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["cstr/CSTR:extraDep", [["@cstr:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["CSTR.Field transitive imports (legacy)", "ac04702494fb7290"],
+      ["CSTR.Field:importAllArts", "02d46c7fef63b0f6"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "0051240b7c23c453"],
+  ["/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/CSTR/KKGQ_342_c5.lean",
+   "f2faade75348d294"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: CSTR.KKGQ_342_c5", "e6cbf4f00e4add00"],
+  ["Package.id?: (some cstr)", "72144caf2c72f425"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "fb61e5bd9bbad02a"}

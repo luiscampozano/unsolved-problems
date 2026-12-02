@@ -1,0 +1,71 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["51382d3d685073aa.olean"],
+  "m": false,
+  "i": "e61557d953d8084a.ilean",
+  "c": "c3e0f6b1448312b4.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/CSTR/KKGQ_342_l6.lean -o /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/lib/lean/CSTR/KKGQ_342_l6.olean -i /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/lib/lean/CSTR/KKGQ_342_l6.ilean -c /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/ir/CSTR/KKGQ_342_l6.c --setup /home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/.lake/build/ir/CSTR/KKGQ_342_l6.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:92: Variable name `hkp2` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hkp2\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:108: Variable name `hkp3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hkp3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:574: Variable name `hzp2` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hzp2\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:615: Variable name `hN2` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hN2\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:664: Variable name `hU2` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hU2\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:719: Variable name `hzp3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hzp3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:735: Variable name `hs3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hs3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:760: Variable name `hN3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hN3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:811: Variable name `hU3` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hU3\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:910: Variable name `hN4` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hN4\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:961: Variable name `hU4` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hU4\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:1047: Variable name `hn0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hn0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "CSTR/KKGQ_342_l6.lean:7:1101: Variable name `hn2` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hn2\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"}],
+ "inputs":
+ [["deps",
+   [["cstr/CSTR:extraDep", [["@cstr:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["CSTR.Field transitive imports (legacy)", "ac04702494fb7290"],
+      ["CSTR.Field:importAllArts", "02d46c7fef63b0f6"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "0051240b7c23c453"],
+  ["/home/runner/work/unsolved-problems/unsolved-problems/problems/cstr-multistationarity/lean/CSTR/KKGQ_342_l6.lean",
+   "ff71acfe208df30b"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: CSTR.KKGQ_342_l6", "ad6f02da7977cc67"],
+  ["Package.id?: (some cstr)", "72144caf2c72f425"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "6cc220ba3a39c71c"}
