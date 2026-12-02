@@ -649,3 +649,24 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   > 0) pero cambia órdenes de magnitud cerca de 10 °C: es la capa donde los nitrificantes apenas sobreviven (N* muy
   alto). Con el enunciado acotado a **N* ≤ 5 mg N/L** (como B10; variable NMAX en `fase13`) esa caja avanza al 83 % en
   7,5 min. Decisión para Luis: acotar B9 con temperatura a N* ≤ 5 o dejar esa capa como límite.
+
+### 2 dic, 09:51–12:51: sesión 4 de 3 h — la capa del umbral de los nitrificantes en B9 con temperatura
+- Diagnóstico: en la caja O 0,06–0,3, TRS 8,8–11, s 1,2–1,75, 10–11 °C (cortada en Actions con 0,97 % en 5,8 h) las
+  celdas que no cierran están en O ≈ 0,3, TRS ≈ 9–11, sobre la superficie viaA = 0 (frontera de supervivencia de los
+  nitrificantes). Allí N* = K_NH m_A/viaA va de ~5 a >100 mg/L en un pedazo minúsculo de T y O. Sondeo: (Q) positiva
+  con margen (mín. 4,8·10⁴ en 300 puntos), así que es un problema de encierros, no de la matemática.
+- (Q) por partes en `fase13`: N_q = a_H X_H + a_A X_A + O ⇒ crit_Q = crit_QH + a_A(O_sat − O)X_A' + a_A X_A. Correcto
+  pero no bastó con la coordenada T. Pista de partición también en fallas de raíz con nitrificantes.
+- **`fase13v_umbral.py`**: coordenada v = viaA en lugar de T. µ_A y b_A tienen el mismo factor de temperatura en BSM2, así
+  que viaA = f(T)K(O) − d y T = 15 + 5 ln((v + d)/K)/ln(5/3) en forma cerrada. La dirección o es ∂/∂O a T fijo
+  (δv = (v + d)K'/K; comprobado T.o ≈ 1,8·10⁻¹³ en un punto). Con v en escala log, N* varía a lo más un factor acotado
+  por celda. Identidad X_A'·den = N_libre' + (−N*') − X_A den' con −N*' = K_NH m_A f µ_A K_OA/((K_OA+O)² v²) explícito.
+  **Clave**: usar viaA = v exacta en vez de recalcularla como µ_A(T)g_A − m_A (cancelación que inflaba ×20). En una
+  celda de prueba: X_A de ±93 a ±7; crit_Q total 6·10⁴ ± 5,5·10³ (certificado).
+- Unión: `fase13` con VDELEG=v1 omite la coexistencia en celdas con viaA ≤ v1 (la cubre fase13v_umbral para viaA ∈
+  [v0, v1]). **La caja difícil con VDELEG=0,02 cierra en 546 s** (10.747 celdas). Con VDELEG=0,005 no (la zona
+  0,005–0,02 también es difícil en T).
+- Pendiente: la corrida de la capa (v ∈ [10⁻⁶; 0,02], misma caja) avanza pero no terminó en la sesión (esquina
+  O 0,28–0,3, s 1,5–1,75: ~11 % del volumen en 16 min; el % subestima porque el DFS empieza por v alto, lo difícil).
+  Siguiente sesión: medir el tiempo real de la capa, partir v en tramos y, si da, lanzar las cajas difíciles de B9 como
+  pares (fase13 con VDELEG + fase13v_umbral) en GitHub.
