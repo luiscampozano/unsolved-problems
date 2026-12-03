@@ -21,7 +21,12 @@ Retransformación log-normal: THM = exp(f + b + V/2), V = s2_e + var_post(b).
 
 Variante cronológica: se calibra con las primeras k muestras (por período) y se predicen
 las posteriores a la 5.ª, igual para todo k.
-Evaluación: empresas con >= 5 muestras. Para cada muestra de prueba j de una empresa,
+Nivel del factor: PLANTA (ICRPWSID + ICRWTPID). La fórmula general y lambda se ajustan
+siempre sin NINGUNA planta de la empresa evaluada (evita fuga entre plantas hermanas).
+Se reporta también el nivel EMPRESA y variantes de robustez (sin el atípico, NMIN 4 y 6).
+v2 (tras revisión de Gemini Hydrogen): corregido el signo de la varianza del estimador
+ingenuo (V = s2_e - s2_e/k), orden determinista, cambio puntual en vez de media bootstrap.
+Evaluación: unidades (plantas) con >= 5 muestras. Para cada muestra de prueba j de una empresa,
 se calibra con k = 0..4 muestras distintas de la misma empresa (R sorteos al azar), y se
 predice j. Mismo conjunto de prueba para todo k. IC 95 % por bootstrap de empresas.
 """
@@ -35,6 +40,7 @@ IN_DATA = Path("data/icr_sds_clean.csv")
 OUT_JSON = Path("results/07_general_plus_correction.json")
 FEATS = ["ln_TOC", "ln_UV254", "ln_Cl2Dose", "ln_t", "ln_T", "ln_pH", "ln_Br"]
 KMAX, R, NMIN, NBOOT, SEED = 4, 50, 5, 2000, 20261202
+OUTLIER_PWSID = "IL0195300960916082928"  # F ≈ 0,03: THM 1–2 µg/L con TOC 1–2 mg/L y Cl2 ≈ 5 mg/L
 
 
 def load() -> pd.DataFrame:
@@ -68,117 +74,116 @@ def var_components(resid: np.ndarray, groups: np.ndarray) -> tuple[float, float]
     return msw, max((msb - msw) / n0, 1e-6)
 
 
-def main() -> None:
+def run(s: pd.DataFrame, level: str, nmin: int, kmax: int, exclude: tuple = ()) -> dict:
     rng = np.random.default_rng(SEED)
-    s = load()
-    counts = s["ICRPWSID"].value_counts()
-    eval_utils = counts[counts >= NMIN].index.to_list()
+    s = s[~s["ICRPWSID"].isin(exclude)].reset_index(drop=True)
+    unit = (s["ICRPWSID"] + "|" + s["ICRWTPID"].astype(str)) if level == "plant" else s["ICRPWSID"].copy()
+    s = s.assign(UNIT=unit)
+    counts = s.groupby("UNIT").size()
+    eval_units = sorted(counts[counts >= nmin].index.to_list())  # orden determinista
     X, y = s[FEATS].to_numpy(), s["ln_y"].to_numpy()
 
-    rows, factors, lambdas, chrono = [], {}, [], []
-    for u in eval_utils:
-        m = (s["ICRPWSID"] == u).to_numpy()
+    rows, Fs, lambdas, chrono = [], [], [], []
+    for u in eval_units:
+        mu = (s["UNIT"] == u).to_numpy()
+        pws = s.loc[mu, "ICRPWSID"].iloc[0]
+        m = (s["ICRPWSID"] == pws).to_numpy()  # fuera toda la empresa al ajustar
         reg = LinearRegression().fit(X[~m], y[~m])
-        s2e, s2u = var_components(y[~m] - reg.predict(X[~m]), s.loc[~m, "ICRPWSID"].to_numpy())
+        s2e, s2u = var_components(y[~m] - reg.predict(X[~m]), s.loc[~m, "UNIT"].to_numpy())
         lam = s2e / s2u
         lambdas.append(lam)
-        idx = np.flatnonzero(m)
+        sub = s[mu].sort_values(["SAMP_PER", "EVENT_ID"], kind="stable")
+        idx = sub.index.to_numpy()
         f_u, y_u = reg.predict(X[idx]), y[idx]
         r_u = y_u - f_u
-        b_all = r_u.sum() / (len(r_u) + lam)
-        order = np.argsort(s.loc[idx, "SAMP_PER"].to_numpy(), kind="stable")
-        test_c = order[KMAX:]  # mismas muestras de prueba (las posteriores) para todo k
-        for k in range(KMAX + 1):
-            rk = r_u[order[:k]]
+        Fs.append(float(np.exp(r_u.sum() / (len(r_u) + lam))))
+        for k in range(kmax + 1):  # cronológica: primeras k calibran, desde la posición kmax se prueba
+            rk = r_u[:k]
             b = rk.sum() / (k + lam) if k else 0.0
             v = s2e + s2e / (k + lam) if k else s2e + s2u
-            for jpos in test_c:
+            for jpos in range(kmax, len(idx)):
                 chrono.append((u, k, float(np.exp(y_u[jpos])), float(np.exp(f_u[jpos] + b + v / 2))))
-        factors[u] = {"n": int(len(idx)), "F_shrunk_all": float(np.exp(b_all)), "F_naive_all": float(np.exp(r_u.mean()))}
         for jpos in range(len(idx)):
             others = np.delete(np.arange(len(idx)), jpos)
             obs = float(np.exp(y_u[jpos]))
-            for k in range(KMAX + 1):
+            for k in range(kmax + 1):
                 draws = [np.array([], dtype=int)] if k == 0 else [rng.choice(others, k, replace=False) for _ in range(R)]
                 for cal in draws:
                     rk = r_u[cal]
                     b_sh = rk.sum() / (k + lam) if k else 0.0
                     v_sh = s2e + s2e / (k + lam) if k else s2e + s2u
                     b_nv = rk.mean() if k else 0.0
-                    v_nv = s2e + (s2e / k if k else s2u)
-                    rows.append((u, jpos, k, obs,
-                                 float(np.exp(f_u[jpos] + b_sh + v_sh / 2)),
+                    v_nv = s2e - s2e / k if k else s2e + s2u  # E[exp(media)] = exp(u + s2e/2k): se resta
+                    rows.append((u, jpos, k, obs, float(np.exp(f_u[jpos] + b_sh + v_sh / 2)),
                                  float(np.exp(f_u[jpos] + b_nv + v_nv / 2))))
 
-    d = pd.DataFrame(rows, columns=["u", "j", "k", "obs", "pred_shrunk", "pred_naive"])
-    d["se_sh"], d["se_nv"] = (d["pred_shrunk"] - d["obs"]) ** 2, (d["pred_naive"] - d["obs"]) ** 2
-    d["e_sh"], d["e_nv"] = d["pred_shrunk"] - d["obs"], d["pred_naive"] - d["obs"]
-    # promedio sobre sorteos -> una cifra por (empresa, muestra de prueba, k)
+    d = pd.DataFrame(rows, columns=["u", "j", "k", "obs", "psh", "pnv"])
+    d["se_sh"], d["se_nv"] = (d["psh"] - d["obs"]) ** 2, (d["pnv"] - d["obs"]) ** 2
+    d["e_sh"], d["e_nv"] = d["psh"] - d["obs"], d["pnv"] - d["obs"]
     pt = d.groupby(["u", "j", "k"], as_index=False)[["se_sh", "se_nv", "e_sh", "e_nv"]].mean()
+    c = pd.DataFrame(chrono, columns=["u", "k", "obs", "p"])
+    c["se_sh"] = (c["p"] - c["obs"]) ** 2
 
-    def summary(frame: pd.DataFrame) -> dict:
+    def table(frame: pd.DataFrame, cols: list) -> dict:
+        per = frame.groupby(["u", "k"]).agg(n=("se_sh", "size"), **{f"sse_{x}": (f"se_{x}", "sum") for x in cols}).reset_index()
+        w = {k: per[per["k"] == k].set_index("u") for k in range(kmax + 1)}
+        us = np.array(eval_units)
+        rm = lambda ww, x: float(np.sqrt(ww[f"sse_{x}"].sum() / ww["n"].sum()))
         out = {}
-        for k, g in frame.groupby("k"):
-            out[int(k)] = {"rmse_shrunk": float(np.sqrt(g["se_sh"].mean())), "rmse_naive": float(np.sqrt(g["se_nv"].mean())),
-                           "bias_shrunk": float(g["e_sh"].mean()), "bias_naive": float(g["e_nv"].mean())}
+        r0 = rm(w[0], "sh")
+        boot = {k: {x: [] for x in cols} for k in range(1, kmax + 1)}
+        for _ in range(NBOOT):
+            pick = rng.choice(us, len(us), replace=True)
+            b0 = rm(w[0].loc[pick], "sh")
+            for k in range(1, kmax + 1):
+                for x in cols:
+                    boot[k][x].append((rm(w[k].loc[pick], x) - b0) / b0 * 100)
+        for k in range(kmax + 1):
+            row = {"n_test": int(w[k]["n"].sum())}
+            for x in cols:
+                rk = rm(w[k], x)
+                row[f"rmse_{x}"] = rk
+                if k:
+                    row[f"change_{x}_pct"] = (rk - r0) / r0 * 100  # cambio puntual
+                    row[f"change_{x}_ci95"] = [float(np.percentile(boot[k][x], q)) for q in (2.5, 97.5)]
+            out[k] = row
         return out
 
-    res = summary(pt)
-    # bootstrap por empresa: RMSE(k) y cambio relativo vs k=0
-    per_u = pt.groupby(["u", "k"]).agg(sse_sh=("se_sh", "sum"), sse_nv=("se_nv", "sum"), n=("se_sh", "size")).reset_index()
-    wide = {k: per_u[per_u["k"] == k].set_index("u") for k in range(KMAX + 1)}
-    us = np.array(eval_utils)
-    boot = {k: {"rmse_sh": [], "rel_sh": [], "rel_nv": []} for k in range(KMAX + 1)}
-    for _ in range(NBOOT):
-        pick = rng.choice(us, len(us), replace=True)
-        base = wide[0].loc[pick]
-        r0 = np.sqrt(base["sse_sh"].sum() / base["n"].sum())
-        for k in range(KMAX + 1):
-            w = wide[k].loc[pick]
-            rs, rn = np.sqrt(w["sse_sh"].sum() / w["n"].sum()), np.sqrt(w["sse_nv"].sum() / w["n"].sum())
-            boot[k]["rmse_sh"].append(rs)
-            boot[k]["rel_sh"].append((rs - r0) / r0 * 100)
-            boot[k]["rel_nv"].append((rn - r0) / r0 * 100)
-    for k in range(KMAX + 1):
-        res[k]["rmse_shrunk_ci95"] = [float(np.percentile(boot[k]["rmse_sh"], q)) for q in (2.5, 97.5)]
-        res[k]["change_vs_k0_shrunk_pct"] = float(np.mean(boot[k]["rel_sh"]))
-        res[k]["change_vs_k0_shrunk_ci95"] = [float(np.percentile(boot[k]["rel_sh"], q)) for q in (2.5, 97.5)]
-        res[k]["change_vs_k0_naive_ci95"] = [float(np.percentile(boot[k]["rel_nv"], q)) for q in (2.5, 97.5)]
+    rnd = table(pt, ["sh", "nv"])
+    for k, g in pt.groupby("k"):
+        rnd[int(k)]["bias_sh"], rnd[int(k)]["bias_nv"] = float(g["e_sh"].mean()), float(g["e_nv"].mean())
+    Fs = np.array(Fs)
+    return {"level": level, "nmin": nmin, "kmax": kmax, "excluded": list(exclude),
+            "n_units_eval": len(eval_units), "n_utilities_eval": int(s[s["UNIT"].isin(eval_units)]["ICRPWSID"].nunique()),
+            "lambda_range_louo": [float(min(lambdas)), float(max(lambdas))],
+            "random_calibration": rnd, "chronological": table(c, ["sh"]),
+            "F_shrunk_all": {"p10": float(np.percentile(Fs, 10)), "median": float(np.median(Fs)),
+                             "p90": float(np.percentile(Fs, 90)), "min": float(Fs.min()), "max": float(Fs.max())}}
 
-    c = pd.DataFrame(chrono, columns=["u", "k", "obs", "pred"])
-    c["se"] = (c["pred"] - c["obs"]) ** 2
-    chrono_res = {int(k): float(np.sqrt(g["se"].mean())) for k, g in c.groupby("k")}
-    cu = c.groupby(["u", "k"]).agg(sse=("se", "sum"), n=("se", "size")).reset_index()
-    cw = {k: cu[cu["k"] == k].set_index("u") for k in range(KMAX + 1)}
-    chrono_ci = {k: [] for k in range(1, KMAX + 1)}
-    for _ in range(NBOOT):
-        pick = rng.choice(us, len(us), replace=True)
-        r0 = np.sqrt(cw[0].loc[pick, "sse"].sum() / cw[0].loc[pick, "n"].sum())
-        for k in range(1, KMAX + 1):
-            rk_ = np.sqrt(cw[k].loc[pick, "sse"].sum() / cw[k].loc[pick, "n"].sum())
-            chrono_ci[k].append((rk_ - r0) / r0 * 100)
 
+def main() -> None:
+    s = load()
+    X, y = s[FEATS].to_numpy(), s["ln_y"].to_numpy()
     reg_all = LinearRegression().fit(X, y)
-    s2e_all, s2u_all = var_components(y - reg_all.predict(X), s["ICRPWSID"].to_numpy())
-    Fs = np.array([v["F_shrunk_all"] for v in factors.values()])
+    plant = s["ICRPWSID"] + "|" + s["ICRWTPID"].astype(str)
+    s2e_all, s2u_all = var_components(y - reg_all.predict(X), plant.to_numpy())
+    configs = {
+        "main_plant_nmin5": ("plant", 5, 4, ()),
+        "plant_no_outlier": ("plant", 5, 4, (OUTLIER_PWSID,)),
+        "plant_nmin4": ("plant", 4, 3, ()),
+        "plant_nmin6": ("plant", 6, 4, ()),
+        "utility_nmin5": ("utility", 5, 4, ()),
+        "utility_no_outlier": ("utility", 5, 4, (OUTLIER_PWSID,)),
+    }
     out = {
-        "n_samples_total": int(len(s)), "n_utilities_total": int(s["ICRPWSID"].nunique()),
-        "n_utilities_eval": len(eval_utils), "n_test_samples": int(pt[pt["k"] == 0].shape[0]),
-        "draws_per_k": R, "seed": SEED,
+        "version": 2, "seed": SEED, "draws_per_k": R, "n_boot": NBOOT,
+        "n_samples_total": int(len(s)), "n_utilities_total": int(s["ICRPWSID"].nunique()), "n_plants_total": int(plant.nunique()),
         "general_formula_all_data": {
             "ln_THM = c0 + sum(ci * ln xi)": {"c0": float(reg_all.intercept_), **dict(zip(FEATS, map(float, reg_all.coef_)))},
-            "x_units": "TOC mg/L, UV254 1/cm, dosis Cl2 mg/L, t h, T °C, pH, Br mg/L (+0.01)",
-            "s2_within": s2e_all, "s2_between": s2u_all, "lambda": s2e_all / s2u_all,
+            "x_units": "TOC mg/L, UV254 1/cm, dosis Cl2 mg/L, t h, T °C, pH, Br mg/L (se suma 0,01 mg/L)",
+            "s2_within_plant": s2e_all, "s2_between_plant": s2u_all, "lambda": s2e_all / s2u_all,
         },
-        "chronological_first_k_predict_later": {
-            "n_test_samples": int(c[c["k"] == 0].shape[0]),
-            "rmse_by_k": chrono_res,
-            "change_vs_k0_pct_ci95": {k: [float(np.percentile(v, 2.5)), float(np.mean(v)), float(np.percentile(v, 97.5))] for k, v in chrono_ci.items()},
-        },
-        "lambda_range_louo": [float(min(lambdas)), float(max(lambdas))],
-        "by_k": res,
-        "utility_factor_F_shrunk_all_samples": {"p10": float(np.percentile(Fs, 10)), "median": float(np.median(Fs)), "p90": float(np.percentile(Fs, 90)),
-                                                "min": float(Fs.min()), "max": float(Fs.max())},
+        "runs": {name: run(s, *cfg) for name, cfg in configs.items()},
     }
     OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print(json.dumps(out, indent=2, ensure_ascii=False))
