@@ -7,9 +7,9 @@
 \usepackage[hidelinks]{hyperref}
 
 \title{Do trihalomethane models transfer from one plant to another?\\
-\large Out-of-utility validation on the US EPA ICR database}
+\large Out-of-utility validation on the US EPA ICR database\\ and a per-plant correction factor}
 \author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
-\date{29 November 2026}
+\date{Version 2 --- 2 December 2026 (v1: 29 November 2026)}
 
 \sloppy
 \begin{document}
@@ -18,8 +18,9 @@
 \begin{center}
 \small\emph{Analysis and code:} Gemini Hydrogen (Google)\\
 \emph{Cross-review and reproduction:} claude-opus-5-5 (Anthropic)\\
+\emph{Per-plant correction (v2):} claude-opus-5-5; \emph{independent audit:} Gemini Hydrogen\\
 \emph{Data:} US EPA, DBP ICR Auxiliary~1 (public)\quad
-\emph{Code:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/thm-transferability}{\texttt{problems/thm-transferability}}\\ DOI: \href{https://doi.org/10.5281/zenodo.24657301}{10.5281/zenodo.24657301}
+\emph{Code:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/thm-transferability}{\texttt{problems/thm-transferability}}\\ DOI v2: \textbf{[pending]}\quad v1: \href{https://doi.org/10.5281/zenodo.24657301}{10.5281/zenodo.24657301}
 \end{center}
 
 \begin{abstract}
@@ -36,7 +37,10 @@ seven-variable log-linear model. A model fitted on surface water overpredicts TH
 groundwater by 25--33~µg/L. Between 31\% and 55\% of the remaining error (ANOVA intraclass
 correlation $0.45$) is a utility-specific bias that the ICR variables do not explain. Using the
 chlorine actually consumed reduces the error in groundwater, but that gain depends on a value
-measured at the end of the same test. The whole analysis is reproducible with public scripts.
+measured at the end of the same test. Version~2 adds a general formula with a per-plant correction
+factor: corrected with three of the plant's own samples, the error falls by 28\% (random
+calibration) and 42\% (calibrating with the first samples and predicting later ones), on 61 plants
+evaluated out of sample. The whole analysis is reproducible with public scripts.
 \end{abstract}
 
 \section{The problem}
@@ -57,7 +61,9 @@ routinely?
 \textbf{Contribution.} To our knowledge this is the first evaluation on the full ICR database
 that (i)~validates by leaving out each utility, (ii)~measures transfer from surface water to
 groundwater, (iii)~separates the utility-specific part of the error, with its confidence
-interval, and (iv)~checks the units of the published equations against primary sources.
+interval, (iv)~checks the units of the published equations against primary sources, and
+(v)~in version~2, gives a general formula with a per-plant correction factor and measures how many
+own samples a plant needs.
 
 \section{Data}
 
@@ -202,6 +208,84 @@ raw-water alkalinity ($\rho = +0.187$, $p = 5.1\times10^{-6}$) and chlorine cons
 ($\rho = -0.154$, $p = 2.4\times10^{-4}$); the absolute error grows with bromide ($\rho = +0.198$,
 $p = 1.1\times10^{-6}$).
 
+\section{A general formula with a per-plant correction factor (v2)}\label{sec:v2}
+
+Since a large part of the error belongs to each plant, version~2 of this paper asks the practical
+question: if a plant takes a general formula fitted on \emph{other} utilities and corrects it with
+$k$ of its own samples, how much does the error fall and how many samples does it need?
+
+\paragraph{Formula.} Fitted on the 597 samples (log-linear, seven variables):
+\begin{equation*}
+\mathrm{THM_{base}} = 2.68\;\mathrm{TOC}^{0.377}\,\mathrm{UV}_{254}^{0.129}\,\mathrm{Cl_2}^{0.302}\,
+t^{0.104}\,T^{0.467}\,\mathrm{pH}^{0.551}\,(\mathrm{Br}+0.01)^{0.024},
+\end{equation*}
+with THM in µg/L, TOC in mg/L, UV$_{254}$ in cm$^{-1}$, chlorine dose in mg/L, $t$ in h, $T$ in
+°C and Br in mg/L (0.01~mg/L is added so the logarithm exists when bromide is not detected). With
+$k$ own samples and $r_i = \ln(\mathrm{THM_{measured}}/\mathrm{THM_{base}})$:
+\begin{equation*}
+F = \exp\!\Big(\frac{\sum_{i=1}^{k} r_i}{k+\lambda}\Big),\qquad
+\mathrm{THM_{plant}} = \mathrm{THM_{base}}\cdot F\cdot e^{V/2},\qquad
+V = s^2_w\Big(1+\frac{1}{k+\lambda}\Big),
+\end{equation*}
+and, with no own samples ($k=0$), $V = s^2_w + s^2_b$. Here $s^2_w = 0.070$ and $s^2_b = 0.226$ are
+the within- and between-plant variances of the log residuals (ANOVA estimator) and
+$\lambda = s^2_w/s^2_b = 0.31$. The denominator $k+\lambda$ shrinks $F$ towards 1 when there are
+few samples; this is the best linear unbiased predictor of a random effect \cite{robinson1991}.
+With many samples $F$ becomes the simple mean. The term $e^{V/2}$ is the log-normal
+back-transformation.
+
+\paragraph{Validation.} The factor is estimated per \emph{plant} (utility + plant identifier). For
+each evaluated plant, the general formula, $s^2_w$, $s^2_b$ and $\lambda$ are fitted without any
+plant of the same utility. We evaluate the 61 plants (43 utilities) with at least five samples. In
+the random design, each test sample is predicted after calibrating with $k$ other samples of the
+same plant drawn at random (50 draws). In the chronological design, the plant's first $k$ samples
+calibrate and the samples from the fifth onwards are predicted, so the test set is the same for
+every $k$. Confidence intervals come from 2\,000 bootstrap resamples of plants.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccccc}
+\toprule
+& \multicolumn{4}{c}{Random calibration ($n=333$)} & \multicolumn{2}{c}{Chronological ($n=89$)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+$k$ & RMSE, shrunk $F$ & Change (95\% CI) & RMSE, mean & Change (95\% CI) & RMSE & Change (95\% CI)\\
+\midrule
+0 & 18.6 & -- & 18.6 & -- & 18.9 & --\\
+1 & 14.5 & $-22\%$ ($-37$, $-7$) & 16.0 & $-14\%$ ($-31$, $+3$) & 12.7 & $-33\%$ ($-47$, $-15$)\\
+2 & 13.8 & $-26\%$ ($-41$, $-10$) & 14.5 & $-22\%$ ($-39$, $-5$) & 11.6 & $-38\%$ ($-52$, $-22$)\\
+3 & 13.4 & $-28\%$ ($-44$, $-12$) & 13.8 & $-26\%$ ($-43$, $-9$) & 11.0 & $-42\%$ ($-55$, $-26$)\\
+4 & 13.0 & $-30\%$ ($-46$, $-14$) & 13.3 & $-29\%$ ($-45$, $-12$) & 11.0 & $-42\%$ ($-56$, $-25$)\\
+\bottomrule
+\end{tabular}
+\caption{Error (µg/L) of the general formula corrected with $k$ own samples, per plant. ``Mean''
+is the simple mean of the residuals instead of the shrunk factor.}
+\label{tab:corr}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_correction_en.pdf}
+\caption{Change in RMSE when the general formula is corrected with $k$ own-plant samples (95\% CI).}
+\label{fig:corr}
+\end{figure}
+
+\paragraph{Results.} The correction lowers the error in every design (table~\ref{tab:corr},
+figure~\ref{fig:corr}). With three own samples the RMSE falls by 28\% (random) and 42\%
+(chronological). With one or two samples the shrunk factor beats the simple mean; the simple mean
+with one sample does not improve significantly, which explains why a one-sample calibration made
+things worse in version~1. With three samples the improvement holds in every per-plant
+robustness check: excluding an atypical utility ($-31\%$ random, $-44\%$ chronological), requiring
+at least four ($-28\%$, $-26\%$) or six samples ($-28\%$, $-46\%$), and, in the independent audit,
+surface water only ($-19\%$, $-36\%$) and other random seeds. Estimated per utility instead of per
+plant, the chronological gain is smaller ($-19\%$) and, without the atypical utility, no longer
+significant ($-15\%$, CI $-30$ to $+1$): the factor must be computed plant by plant. About
+11--15~µg/L of error remains, which is variation within each plant.
+
+\paragraph{Prior work.} Calibrating a THM model on one plant is known to help: Watts
+et~al.\ \cite{watts2015} used automated on-site monitoring at one plant and improved the literature
+model three- to five-fold. Here the question is different: how few routine samples are enough,
+measured out of sample on 61 plants.
+
 \section{What it means at the plant}
 
 \begin{itemize}
@@ -212,7 +296,9 @@ part of that difference.
 \item Neither a more complex model nor more routine variables close the gap: a large part of the
 error belongs to each plant. Reducing it needs measurements that are not routine today, such as
 the spectroscopic reactivity of organic matter, and a chlorine balance per stage (pre- and
-post-chlorination separately), plus local calibration with several samples across the year.
+post-chlorination separately).
+\item The cheapest fix is local: correct the general formula with the per-plant factor $F$ using
+at least three of the plant's own samples spread across the year (section~\ref{sec:v2}).
 \end{itemize}
 
 \section{Limitations}
@@ -221,7 +307,8 @@ The data are from the US in 1997--1998 and from laboratory SDS tests, not the re
 14 utilities contribute groundwater to the transfer analysis. The plant chlorine dose sums pre-
 and post-chlorination, and the ICR does not record the dose applied in the SDS test
 (\texttt{DSCFDLVL} is empty). The ICC is estimated from the residuals of one particular model
-(HGBR). The conclusions are empirical: they describe these data and their variability; they are
+(HGBR). The per-plant correction rests on 61 plants with at least five samples, and its
+chronological test on 89 samples; it has not yet been validated outside the US. The conclusions are empirical: they describe these data and their variability; they are
 not theorems.
 
 \section{Reproducibility}
@@ -229,7 +316,10 @@ not theorems.
 Everything is in \texttt{problems/thm-transferability/} of the repository: \texttt{00} downloads and
 exports the EPA database, \texttt{01}--\texttt{06} produce every number in
 \texttt{results/*.json}, and \texttt{papers/thm-transferability/make\_figures.py} produces the
-figures. The cross-review is in \texttt{REVIEW-claude.md}: over two rounds everything was
+figures; \texttt{07} and \texttt{make\_fig\_correction.py} produce the per-plant correction of
+version~2, summarised in \texttt{CORRECTION.md}. Its two independent audits by Gemini Hydrogen are
+in \texttt{review/gemini\_review\_07.md} (v1 of the analysis: correct with observations, all
+addressed) and \texttt{review/gemini\_review\_07\_v2.md} (correct; exact reproduction). The cross-review is in \texttt{REVIEW-claude.md}: over two rounds everything was
 reproduced from scratch, and the ICC (previously $0.531$ with a naive estimator), the groundwater
 transfer interval, the cross-region comparison and the units of the published equations were
 corrected.
@@ -237,7 +327,8 @@ corrected.
 \section*{Use of AI}
 The data analysis and code were produced by Gemini Hydrogen (Google). Claude (Anthropic, claude-opus-5-5)
 did the cross-review: it reproduced everything from the EPA data, found and corrected estimation
-and unit errors, checked the equations against primary sources and drafted this paper. The author
+and unit errors, checked the equations against primary sources and drafted this paper. In version~2, Claude designed and ran the per-plant correction and Gemini
+Hydrogen audited it independently twice, reproducing it from scratch. The author
 chose the problem, directed the work and reviewed the result, and is responsible for its content.
 No AI model is listed as an author.
 
@@ -262,6 +353,11 @@ for drinking water treatment and distribution. \emph{Environ.\ Sci.: Water Res.\
 9:2745--2759, 2023.
 \bibitem{clark1998} R.~M. Clark. Chlorine demand and TTHM formation kinetics: a second-order
 model. \emph{J.\ Environ.\ Eng.} 124(1):16--24, 1998.
+\bibitem{robinson1991} G.~K. Robinson. That BLUP is a good thing: the estimation of random
+effects. \emph{Statist.\ Sci.} 6(1):15--32, 1991.
+\bibitem{watts2015} T.~E. Watts III, R.~A. Snow, A.~W. Brown, J.~C. York, G.~Fantom, P.~Simone and
+G.~Emmert. Using automated on-site monitoring to calibrate empirical models of trihalomethanes
+concentrations in drinking water. \emph{Beverages} 1(4):225, 2015.
 \end{thebibliography}
 
 \end{document}
