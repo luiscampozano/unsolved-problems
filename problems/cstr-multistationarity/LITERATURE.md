@@ -15,6 +15,9 @@ Search done on 2026-12-02. "Fully open CSTR" = every species has inflow and outf
 | Banaji & Boros, *The smallest bimolecular mass action reaction networks admitting Andronov–Hopf bifurcation*, Nonlinearity 36 (2023) 1398, doi:10.1088/1361-6544/acb0a8 | Three species, four irreversible bimolecular reactions | Full classification for Hopf bifurcation (not multistationarity) | Theory plus computation |
 | Yao, Sadeghimanesh & England, *Understanding multistationarity of fully open reaction networks*, [arXiv:2407.01760](https://arxiv.org/abs/2407.01760) (2025) | Fully open; uses the one-reaction and two-reaction classifications above | No new classification; a dataset and a graph neural network (72% accuracy) | Inheritance, CAD (ran out of memory), feedback loops |
 | Peng, *Bistability with equal and independent removal in small bimolecular networks*, [arXiv:2610.32739](https://arxiv.org/abs/2610.32739) (Oct 2026) | **Two** species, up to three internal **directed** reactions, inflow and linear removal | 681 representatives, 27 bistable | Symbolic sign tests, resultants, flux cones, rational-arithmetic checker (Codex-assisted) |
+| Pantea & Voitiuk, *Classification of multistationarity for mass action networks with one-dimensional stoichiometric subspace*, [arXiv:2208.06310](https://arxiv.org/abs/2208.06310) | Networks with one-dimensional stoichiometric subspace (one irreversible + one reversible, or two reversible reactions) | Nondegenerate multistationarity characterized | Sign conditions |
+| Jiao, Tang & Zeng, *Multistability of small zero-one reaction networks*, J. Math. Biol. 91 (2025) 82, doi:10.1007/s00285-025-02306-w | Zero-one networks (stoichiometric coefficients 0 or 1) | Smallest multistable ones have 3 species and 5–6 reactions | Real algebraic geometry |
+| Tang, Wang & Zhang, *Degeneracy of two-dimensional zero-one reaction networks with up to three species*, J. Syst. Sci. Complex. 39 (2026) 1881–1900, doi:10.1007/s11424-026-5441-z | Two-dimensional zero-one networks, up to 3 species | Degeneracy | Symbolic computation |
 | Chen & Huang, *Ripple: an open, AI-formalized Lean 4 framework for computing with CRNs*, [arXiv:2607.13531](https://arxiv.org/abs/2607.13531) | CRN computation (not steady states) | Lean 4 formalization | Lean |
 
 ## What this repository adds
@@ -26,6 +29,6 @@ Search done on 2026-12-02. "Fully open CSTR" = every species has inflow and outf
 
 ## Still to check before submission
 
-- Whether three-reaction classifications exist in theses or conference papers not indexed on arXiv (search Google Scholar for "three reactions" CFSTR atoms).
-- The exact count convention of Joshi & Shiu (networks up to relabeling) against ours, before stating the 385 vs 386 correction in the paper.
+- A second web search (2 Dec 2026, theses and journals outside arXiv) found no classification of fully open networks with three reversible bimolecular reactions on three species; the closest recent work treats zero-one networks, one-dimensional stoichiometric subspaces or two species. Google Scholar itself was not queried directly.
+- The count convention was confirmed by the outside review (Gemini, `review/gemini_review_cstr.md`): 385 two-reaction networks.
 - Contact the authors (Joshi, Shiu) about the 386th network before publishing the correction.
