@@ -405,3 +405,5 @@ import CSTR.Hand1568
 import CSTR.Hand1148
 import CSTR.Cert3_1
 import CSTR.Catalog3ThreeLast
+import CSTR.NondegBridge
+import CSTR.NondegBridge2

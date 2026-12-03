@@ -285,3 +285,13 @@ El prompt para Gemini quedó en el proyecto, en `claude/prompt-gemini-revision-c
 2. Las redes 911 y 1103 seguían siendo multiestacionarias solo por herencia, sin testigo en Lean. Los testigos se encontraron con un LP en (k, u, d) para dos puntos fijos y se dejaron exactos en ℚ.
 
 Ahora cada una de las 1.863 redes tiene su teorema en un módulo importado. La respuesta está en `review/respuesta_gemini_review_cstr.md`.
+
+## 2 de diciembre, noche: puente de `jac`/`detL` a Mathlib (punto 4)
+
+Se cerró la observación de prioridad baja de la revisión de Gemini. `jac` y `detL` eran fórmulas sobre listas; ahora hay pruebas de que son lo que dicen ser:
+
+- `CSTR.detL_eq_det` (`NondegBridge.lean`): `detL n M = Matrix.det (toMat n M)`, por expansión de Laplace (`Matrix.det_succ_row_zero`).
+- `CSTR.jac_is_jacobian` (`NondegBridge2.lean`): con los datos racionales llevados a ℝ, la entrada (i, j) de `jac` es la derivada parcial (`HasDerivAt`) de la especie i del campo de acción de masas real respecto a la coordenada j, y el `Matrix.det` real de esa matriz es el `detL` llevado a ℝ.
+- `CSTR.NondegMultistationary.real`: cada testigo no degenerado da dos estados estacionarios positivos distintos del campo real con determinante jacobiano (de Mathlib) distinto de cero.
+
+Axiomas: propext, Classical.choice, Quot.sound. Ambos módulos se importan desde `CSTR.lean`.
