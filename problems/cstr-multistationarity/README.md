@@ -163,6 +163,7 @@ No classification of fully open networks with three non-flow reactions was found
 - `scripts/enumerate.py`, `scripts/enumerate_r.py` — enumeration
 - `scripts/classify.py`, `scripts/retry_undecided.py`, `scripts/classify_r.py`, `scripts/inherit_r3.py` — Jacobian criterion, witness search, inheritance
 - `scripts/gen_lean.py`, `scripts/gen_lean_inj.py` — write the Lean files
+- `catalog/final_classification.json` — **the final result**: all 2,399 networks of the three families (385 + 151 + 1,863), each with its status, method and the Lean theorem that proves it (`scripts/final_catalog.py` builds it and checks that every theorem exists). The other `catalog/` files are pipeline intermediates (there `undecided` means "not settled by the Jacobian criterion or a witness search")
 - `catalog/` — every network with its class and witness (JSON); [`multistationary.md`](catalog/multistationary.md) lists the 35
 - `lean/` — Lake project (Lean v4.33.1, Mathlib pinned). Build: `cd lean && lake exe cache get && lake build`. Large catalogs are split into files of about 150 theorems so that a 7 GB machine can check them.
 
