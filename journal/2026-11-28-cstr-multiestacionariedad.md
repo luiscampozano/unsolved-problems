@@ -263,3 +263,10 @@ Para cerrarla en Lean hace falta una versión de `one_crossing` sobre una curva 
 4. Por la identidad Ψ′·D = −det(−J), con D > 0, Ψ cruza el cero una sola vez.
 
 Solo falta la 1148. Su certificado del determinante sigue buscándose en Oracle.
+
+**Red 1148 cerrada: 562 de 562.** Con B como parámetro, C sale de fB − fC y A de fB + fC, las dos como raíces positivas, y los B admisibles forman un intervalo. Todos los términos negativos del determinante llevan k₀, la constante de la autocatálisis A → 2A. El certificado de un solo bloque no existía, así que separé por los signos de tres cantidades:
+- el flujo neto de 2A ⇌ B+C;
+- la diferencia k₃W − P entre dos bloques del determinante;
+- la diferencia 2k₄B² − 2k₅C².
+
+Cada uno de los 5 casos tiene certificado exacto, con multiplicador A y los caudales de entrada como generadores. Así las 5 redes que la búsqueda de certificados no pudo cerrar (1148, 1275, 1547, 1550 y 1568) quedan probadas en Lean, todas con el mismo método: reducción a una variable, determinante positivo en los estados estacionarios y continuidad. La clasificación de 3 especies está completa y verificada en Lean, sin nada pendiente.
