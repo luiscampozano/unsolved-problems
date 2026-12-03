@@ -1,7 +1,7 @@
 # Fórmula general + factor de corrección por planta (v2)
 
 Script: `scripts/07_general_plus_correction.py` · Resultados: `results/07_general_plus_correction.json`
-Revisión independiente: `review/gemini_review_07.md` (Gemini Hydrogen, veredicto de v1: CORRECTO CON OBSERVACIONES)
+Revisión independiente (Gemini Hydrogen): v1 `review/gemini_review_07.md` (CORRECTO CON OBSERVACIONES), v2 `review/gemini_review_07_v2.md` (CORRECTO, reproducción exacta)
 Fecha: 2 dic. 2026 · Autor: Ing. Luis Campozano, MBA · Análisis: claude-opus-5-5
 
 ## Pregunta
@@ -45,7 +45,7 @@ Los IC 95 % salen de un bootstrap de plantas (2 000 réplicas); los cambios porc
 | --- | --- | --- | --- | --- |
 | 0 | 18,6 | — | 18,6 | — |
 | 1 | 14,5 | −22 % (−37 a −7) | 16,0 | −14 % (−31 a +3) |
-| 2 | 13,8 | −26 % (−41 a −10) | 14,5 | −22 % (−39 a −6) |
+| 2 | 13,8 | −26 % (−41 a −10) | 14,5 | −22 % (−39 a −5) |
 | 3 | 13,4 | −28 % (−44 a −12) | 13,8 | −26 % (−43 a −9) |
 | 4 | 13,0 | −30 % (−46 a −14) | 13,3 | −29 % (−45 a −12) |
 
@@ -55,9 +55,9 @@ Los IC 95 % salen de un bootstrap de plantas (2 000 réplicas); los cambios porc
 | --- | --- | --- |
 | 0 | 18,9 | — |
 | 1 | 12,7 | −33 % (−47 a −15) |
-| 2 | 11,6 | −39 % (−52 a −22) |
+| 2 | 11,6 | −38 % (−52 a −22) |
 | 3 | 11,0 | −42 % (−55 a −26) |
-| 4 | 11,0 | −42 % (−56 a −26) |
+| 4 | 11,0 | −42 % (−56 a −25) |
 
 **C. Robustez** (cambio de RMSE con el factor encogido, k = 3):
 
@@ -65,7 +65,7 @@ Los IC 95 % salen de un bootstrap de plantas (2 000 réplicas); los cambios porc
 | --- | --- | --- | --- |
 | Principal (planta, NMIN 5) | 61 plantas | −28 % (−44 a −12) | −42 % (−55 a −26) |
 | Planta, sin la empresa atípica | 61 plantas | −31 % (−48 a −10) | −44 % (−57 a −24) |
-| Planta, NMIN 4 (KMAX 3) | 90 plantas | −28 % (−41 a −16) | −26 % (−45 a −5) |
+| Planta, NMIN 4 (KMAX 3) | 90 plantas | −28 % (−41 a −15) | −26 % (−45 a −5) |
 | Planta, NMIN 6 | 28 plantas | −28 % (−54 a −3) | −46 % (−59 a −27) |
 | Empresa, NMIN 5 (como v1) | 60 empresas | −31 % (−44 a −16) | −19 % (−33 a −3) |
 | Empresa, sin la empresa atípica | 59 empresas | −27 % (−40 a −13) | −15 % (−30 a +1) |
@@ -79,6 +79,8 @@ Los IC 95 % salen de un bootstrap de plantas (2 000 réplicas); los cambios porc
   significativa (su IC cruza cero), lo que explica lo observado en el paper v1.
 - Recomendación práctica: **3 muestras por planta, repartidas en el año**. Con NMIN 4, una sola muestra cronológica
   no basta con seguridad estadística (−14 %, IC −33 a +5).
+- En la revisión v2, Gemini probó solo agua superficial (55 plantas): con k = 3 el error baja 19 % al azar (IC −32 a −8)
+  y 36 % en la variante cronológica (IC −47 a −22). También probó otras semillas, y el resultado se mantuvo.
 - Queda un error de unos 11–15 µg/L que ninguna corrección quita: es la variación dentro de cada planta.
 
 ## Respuesta a la revisión de Gemini Hydrogen (v1 → v2)
