@@ -13,7 +13,7 @@
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
 | 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to all 243 injective two-reaction networks (id 384 by splitting into two 4-species blocks); the other 107 unique, first by Z3 and then all in Lean (certificates, see "Status of the Lean proofs") |
 | 4 | Three-reaction networks on two and three species | ✅ two species complete (151 networks); three species: all 1,863 decided, every one in Lean; 394 atoms, multistationarity and minimality both in Lean |
-| 5 | Write-up and outside review | in progress: literature in `LITERATURE.md`; outside review by Gemini done and answered (`review/`); paper to write |
+| 5 | Write-up and outside review | literature in `LITERATURE.md`; outside review by Gemini done and answered (`review/`); paper drafted (`paper/main.tex`, `paper/main.pdf`, Zenodo metadata in `paper/zenodo.json`); final full Lean rebuild in progress |
 
 ## Results
 
