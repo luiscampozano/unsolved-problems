@@ -11,9 +11,9 @@
 | 0 | Repo, Python and Lean set up | ✅ done |
 | 1 | Reproduce the catalog of bimolecular reversible two-reaction networks of [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238): 386 networks, 35 multistationary | ✅ reproduced (385 found, see below) |
 | 2 | Prove each of the 35 multistationary networks in Lean | ✅ 35/35 |
-| 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to all 243 injective two-reaction networks (id 384 by splitting into two 4-species blocks); the other 107 unique by Z3 |
-| 4 | Three-reaction networks on two and three species | ✅ two species complete (151 networks); three species: all 1,863 decided (Lean for multistationary, Lean/Z3 for unique); 272 atoms (Lean for multistationarity, Z3 for minimality) |
-| 5 | Write-up and outside review | in progress: literature in `LITERATURE.md`, review prompt for Gemini ready |
+| 3 | Formalize the injectivity criterion of Craciun and Feinberg in Lean and settle the negative cases | ✅ general theorem proved; applied to all 243 injective two-reaction networks (id 384 by splitting into two 4-species blocks); the other 107 unique, first by Z3 and then all in Lean (certificates, see "Status of the Lean proofs") |
+| 4 | Three-reaction networks on two and three species | ✅ two species complete (151 networks); three species: all 1,863 decided, every one in Lean; 394 atoms, multistationarity and minimality both in Lean |
+| 5 | Write-up and outside review | in progress: literature in `LITERATURE.md`; outside review by Gemini done and answered (`review/`); paper to write |
 
 ## Results
 
@@ -26,9 +26,7 @@ All counts are networks up to relabeling of species. "Lean" means a theorem chec
 | Networks | 385 | 386 | `scripts/enumerate.py` |
 | At most one steady state (injective) | 243 | 244 | **Lean** for all 243 (`Unique2*.lean`; id 384, 8 species, two decoupled reactions, in `Unique384.lean` by splitting into two 4-species blocks) |
 | Multistationary | **35** | 35 | **Lean**, explicit witness each (`Catalog2.lean`) |
-| Not multistationary by deficiency theory in the paper | 107 undecided here | 107 | not yet proved here |
-
-Open discrepancy: one network of total molecularity 7 is in the paper's count but not ours; by the totals it is an injective one.
+| Not injective, at most one steady state (deficiency theory in the paper) | 107 | 107 | **Lean** for all 107 (certificates; see "Status of the Lean proofs") |
 
 
 **The 386th network does not exist.** Comparing counts by total-molecularity partition with Table 2 of Joshi & Shiu, all partitions agree except (2,1,1,1,1,1) at m = 7, where the paper lists 7 networks and we find 6. An exhaustive enumeration of that partition, allowing even trivial, repeated and flow reactions, gives exactly these 6: `A ⇄ A+B ; C+D ⇄ E+F`, `A ⇄ 2B ; C+D ⇄ E+F`, `A ⇄ B+C ; A+D ⇄ E+F`, `A ⇄ B+C ; B+D ⇄ E+F`, `A ⇄ B+C ; 2D ⇄ E+F`, `A ⇄ B+C ; D+E ⇄ D+F`. So the true total is **385** (the paper most likely counted one network twice); since all parts of that partition are ≤ 2, these networks pass the Jacobian criterion, which also explains our 243 injective versus the paper's 244. The per-partition counts also show that the paper's totals include decoupled networks (networks whose two reactions share no species), although its Algorithm 6.4 says they are removed; 385 is therefore the total *including* decoupled networks, as in the paper's Table 2. Of the 6 networks in the disputed partition, 4 are decoupled.
@@ -42,7 +40,7 @@ Open discrepancy: one network of total molecularity 7 is in the paper's count bu
 | At most one steady state | 13 | **Lean** (`Unique3Two.lean`) |
 | Multistationary, inherited from a two-reaction network | 77 | **Lean** witness each (`Catalog3Two.lean`) |
 | Multistationary, **not** inherited from any smaller reversible network | **4** | **Lean** witness each (`Catalog3Two.lean`, marked "New") |
-| Undecided | 57 | — |
+| At most one steady state, not injective | 57 | **Lean** (`Cert2_1..8.lean`; first decided by Z3, see below) |
 
 The four: `A ⇄ 2A ; A ⇄ B ; 2A ⇄ A + B` · `A ⇄ 2A ; A ⇄ B ; 2A ⇄ 2B` · `A ⇄ 2A ; A ⇄ B ; A + B ⇄ 2B` · `A ⇄ 2A ; A ⇄ A + B ; A + B ⇄ B`. Their one-species restrictions are reversible and bimolecular, so each has a unique steady state; none of their two-reaction subnetworks is in the multistationary list. In each witness both steady states are nondegenerate.
 
@@ -55,7 +53,7 @@ Minimal multistationary sub-CFSTRs (`scripts/minimal_subcfstr.py`: every subset 
 | `A ⇄ 2A ; A ⇄ B ; A + B ⇄ 2B` | `A → 2A ; A → B ; 2B → A + B` |
 | `A ⇄ 2A ; A ⇄ A + B ; A + B ⇄ B` | `A → 2A ; A + B → A ; A + B → B` |
 
-A wider witness search (2,000 more trials each, concentrations from 1/1000 to 1000) found no witness among the 57 undecided two-species networks.
+A wider witness search (2,000 more trials each, concentrations from 1/1000 to 1000) found no witness among the 57 undecided two-species networks; all 57 were later proved unique (below).
 
 ### Three reactions on three species (new)
 
@@ -67,7 +65,7 @@ A wider witness search (2,000 more trials each, concentrations from 1/1000 to 10
 | Multistationary, not inherited from any smaller reversible network in the catalogs | **261** | **Lean** witness each |
 | Undecided after the Jacobian criterion and witnesses | 565 | all decided later: 3 multistationary, 562 unique (see below) |
 
-"Not inherited" is relative to the reversible catalogs here: Joshi & Shiu's atoms also use irreversible subnetworks, so these 261 are candidates, not yet atoms.
+"Not inherited" is relative to the reversible catalogs here: Joshi & Shiu's atoms also use irreversible subnetworks, so these 261 were candidates; the complete list of atoms is under "Complete list of atoms (step 4.9)".
 
 ### Minimal cores (step 4.4)
 
@@ -145,10 +143,10 @@ To remove the dependence on SMT solvers for the "at most one steady state" claim
 ### Complete list of atoms (step 4.9)
 
 `scripts/atoms_complete.py` searches **all** 1,138 multistationary networks of the catalogs (35 two-reaction, 81 two-species, 1,022 three-species), not only the non-inherited ones, for minimal multistationary sub-networks (deleting directed reactions or species), with shared memoisation (`catalog/atoms_memo.json`). Result (`catalog/atoms_complete.json`): **394 atoms** (347 on three species with 3 directed reactions, 25 with 4, 5 with 5; 8 on two species with 2 and 8 with 3 directed reactions; 1 on three species with 2). All 272 atoms listed before are among them; **122 are new**, confirming Gemini's point that the earlier list was incomplete.
-- Every atom is multistationary, proved in Lean with a nondegenerate witness for all 394 (`AtomsAll1..3`, `NondegAtomsAll1..3`), and minimal: every one-reaction and one-species deletion is unique by Z3 (Lean proofs of minimality in progress, below).
-- **The 57 sub-networks the search left undecided (29 Nov).** All 57 have exact certificates in every sign case except 7 cases, and none of them is multistationary as far as checked: 46 by the standard certificates, the rest by flux certificates (`atoms_certify.py`) and, for the hardest 11 cases, by the two-pair flux procedure (Fourier–Motzkin + Yices, `atoms_flux_decide.py`: 8 unsat) or by tree certificates (`cert_tree.py`: 4 so far). A numerical search (200,000 random points in the sign region, each an LP in the rate constants) found no witness in the 3 cases the solvers could not decide; all 3 now have tree certificates. **all 57 are proved in Lean** (`lean/CSTR/AtomsUnd_*.lean`, `KKGU_*`, `KKGV_25`). Still open: 7 sign cases (in 7 networks) without an exact certificate; they are decided as unique only by Fourier–Motzkin + Yices.
+- Every atom is multistationary, proved in Lean with a nondegenerate witness for all 394 (`AtomsAll1..3`, `NondegAtomsAll1..3`), and minimal: every one-reaction and one-species deletion is unique by Z3 (minimality also proved in Lean, below).
+- **The 57 sub-networks the search left undecided (29 Nov).** All 57 have exact certificates in every sign case except 7 cases, and none of them is multistationary as far as checked: 46 by the standard certificates, the rest by flux certificates (`atoms_certify.py`) and, for the hardest 11 cases, by the two-pair flux procedure (Fourier–Motzkin + Yices, `atoms_flux_decide.py`: 8 unsat) or by tree certificates (`cert_tree.py`: 4 so far). A numerical search (200,000 random points in the sign region, each an LP in the rate constants) found no witness in the 3 cases the solvers could not decide; all 3 now have tree certificates. **all 57 are proved in Lean** (`lean/CSTR/AtomsUnd_*.lean`, `KKGU_*`, `KKGV_25`).
 - **Minimality of the atoms.** Deleting one directed reaction or one species of the 394 atoms gives only **811 distinct sub-networks** (13 on one species, 465 on two, 333 on three; `catalog/atoms_deletions_class.json`, irreversible reactions under the key `directed`). All are unique by the solvers, and **all 811 are proved in Lean** (`Del2S_*`, `Del23_*`, `KKDel_*`, `KKGD_*`): the minimality of every atom is formally verified. An earlier run stored these irreversible reactions where the scripts read reversible pairs, which would have proved the wrong statement; it was caught before merging, `classify.directed` now honours `directed`, and the earlier branches `cstr-del-small`, `cstr-del-3` are discarded.
-- Cross-check still to do: the two-reaction atoms found here (9 with 2 directed reactions, 8 two-species with 3) should be compared with the 11 CFSTR atoms of Joshi & Shiu's Figure 3.
+- **Cross-check with Joshi & Shiu (2013).** Exactly **11** of the 394 atoms live inside two reversible reactions (their directed reactions use at most two reaction pairs), the same number as the 11 CFSTR atoms of Joshi & Shiu: `A + B → 0 ; A → 2A`, `A → 2B ; 2B → 2A`, `A → 2B ; 2B → A + B`, `A → 2B ; A + B → 2A`, `A → A + B ; 2B → 2A`, `A → A + B ; 2B → A`, `A → A + B ; 2B → A + B`, `A → A + B ; A + B → 2A`, `A → B + C ; B + C → 2A`, `A → 2A ; A → 2B ; 2B → A`, `A → 2A ; A → B + C ; B + C → A`. The two atoms named in the text of their paper (`2B → A → A + B` and `A → A + B → 2A`) are among them; their full list is only in Figure 3 (an image), so the other nine were not compared one by one.
 
 ### Literature check (step 4.1)
 
