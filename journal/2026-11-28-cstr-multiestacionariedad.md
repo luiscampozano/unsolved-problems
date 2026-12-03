@@ -239,3 +239,11 @@ Próxima sesión (1547):
 1. Correr la búsqueda del certificado completa en Oracle (10 GB) cuando termine su último intento, empezando por la combinación análoga a la de la 1275: eliminar d₀ y el k de A+B→2C, con multiplicador d₂ + 4k₅z.
 2. Probar que el conjunto admisible es un intervalo.
 3. Armar la prueba en Lean con la derivada de la raíz cuadrada.
+
+**Sesión 17:30–20:30: red 1550 cerrada (559 de 562).** Luis pidió usar Oracle y dejar GitHub fuera hasta nuevo aviso. Para dejar espacio en Oracle detuve la búsqueda vieja de la 1568 y puse ahí la búsqueda del certificado de la 1547. La 1550 (A ⇌ 2B, 2A ⇌ C, A+C ⇌ B) salió por el mismo camino de la 1275, con una variante:
+1. C se despeja de fC.
+2. (d₂+k₃+k₄A)·fB + k₄A·fC es una cuadrática en B con los tres coeficientes positivos para todo A > 0. Así B es la raíz positiva y no hace falta demostrar que el conjunto admisible es un intervalo.
+3. Las derivadas de B y C salen de derivar las dos relaciones que las definen (por unicidad de la derivada), sin manipular la raíz cuadrada.
+4. El certificado del determinante es más simple que el de la 1275: x·z·det(−J) es combinación positiva de los caudales de entrada u₀, u₁ y u₂.
+
+Para la 1547 y la 1568, el certificado con productos de caudales y multiplicadores hasta x·y·z·(diagonal) dio infactible. La 1547 tiene un solo término negativo en el determinante, −3k₀k₃(d₂+4k₅z). Con fA y fB multiplicados se cubre una parte, pero quedan términos de la reacción A+B ⇌ 2C. Para la 1148 también fue infactible.
