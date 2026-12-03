@@ -270,3 +270,12 @@ Solo falta la 1148. Su certificado del determinante sigue buscándose en Oracle.
 - la diferencia 2k₄B² − 2k₅C².
 
 Cada uno de los 5 casos tiene certificado exacto, con multiplicador A y los caudales de entrada como generadores. Así las 5 redes que la búsqueda de certificados no pudo cerrar (1148, 1275, 1547, 1550 y 1568) quedan probadas en Lean, todas con el mismo método: reducción a una variable, determinante positivo en los estados estacionarios y continuidad. La clasificación de 3 especies está completa y verificada en Lean, sin nada pendiente.
+
+**Búsqueda bibliográfica (2 dic, 21:50).** El resumen está en `LITERATURE.md`. No encontramos una clasificación previa de las redes totalmente abiertas con tres reacciones reversibles sobre tres especies:
+- Lo publicado llega a una reacción (Joshi 2013) y a dos reacciones bimoleculares (Joshi y Shiu 2013).
+- Yao, Sadeghimanesh y England (2025) todavía usan esos catálogos.
+- Peng (octubre de 2026) clasifica solo dos especies, con otro modelo de salida.
+
+Tampoco encontramos verificaciones formales de multiestacionariedad: lo hecho en Lean sobre redes químicas trata de cómputo con CRN (Ripple). Nuestro método de reducción a una variable es una versión verificable en Lean del criterio del signo del determinante de Conradi, Feliu, Mincheva y Wiuf (2017), que ellos prueban con grado de Brouwer.
+
+El prompt para Gemini quedó en el proyecto, en `claude/prompt-gemini-revision-cstr.md`.
