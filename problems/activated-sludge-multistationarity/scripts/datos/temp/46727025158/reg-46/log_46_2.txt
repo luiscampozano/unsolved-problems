@@ -1,0 +1,28 @@
+TEMPC=19:20 CAJA=0.0577903,0.15491933384829668,6.5,9.4868,80,160 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+  … 100000 celdas, 49992 certificadas, 5.614 % del volumen, 700 s
+  … 200000 celdas, 99993 certificadas, 14.582 % del volumen, 1406 s
+  … 300000 celdas, 149990 certificadas, 15.356 % del volumen, 2116 s
+  … 400000 celdas, 199992 certificadas, 16.680 % del volumen, 2663 s
+  … 500000 celdas, 249991 certificadas, 18.660 % del volumen, 3238 s
+  … 600000 celdas, 299994 certificadas, 20.303 % del volumen, 3932 s
+  … 700000 celdas, 349993 certificadas, 22.737 % del volumen, 4544 s
+  … 800000 celdas, 399995 certificadas, 23.758 % del volumen, 5016 s
+  … 900000 celdas, 449993 certificadas, 24.735 % del volumen, 5600 s
+  … 1000000 celdas, 499992 certificadas, 30.024 % del volumen, 6294 s
+  … 1100000 celdas, 549991 certificadas, 32.005 % del volumen, 6819 s
+  … 1200000 celdas, 599991 certificadas, 48.224 % del volumen, 7366 s
+  … 1300000 celdas, 649993 certificadas, 54.126 % del volumen, 7778 s
+  … 1400000 celdas, 699995 certificadas, 62.327 % del volumen, 8199 s
+  … 1500000 celdas, 749991 certificadas, 72.044 % del volumen, 8684 s
+  … 1600000 celdas, 799991 certificadas, 73.032 % del volumen, 9129 s
+  … 1700000 celdas, 849993 certificadas, 74.056 % del volumen, 9509 s
+  … 1800000 celdas, 899994 certificadas, 76.130 % del volumen, 9961 s
+  … 1900000 celdas, 949993 certificadas, 77.876 % del volumen, 10645 s
+  … 2000000 celdas, 999991 certificadas, 80.392 % del volumen, 11141 s
+  … 2100000 celdas, 1049994 certificadas, 81.446 % del volumen, 11662 s
+  … 2200000 celdas, 1099995 certificadas, 82.930 % del volumen, 12291 s
+  … 2300000 celdas, 1149993 certificadas, 110.870 % del volumen, 12735 s
+  … 2400000 celdas, 1199993 certificadas, 147.704 % del volumen, 13085 s
+caja: O ∈ [0.0577903, 0.15491933384829668], TRS ∈ [6.5000, 9.4868] d, S_S,in ∈ [80.0, 160.0]; cinética: por defecto; T: 19:20
+celdas certificadas: 1241585; sin certificar: 0; 13372 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación
