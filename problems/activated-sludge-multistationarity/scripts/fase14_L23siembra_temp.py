@@ -216,6 +216,7 @@ def cder(Mm, Mb, key, rads):
 # Partición guiada (GUIA=1, por defecto): si la celda falla en (GH), (GA) o (G), se parte el eje que más aporta al
 # ancho del encierro de esa derivada (|∂/∂x_i|·r_i). Solo cambia el orden de partición, no el rigor.
 GUIA = os.environ.get('GUIA', '1') == '1'
+PROG = int(os.environ.get('PROG', '100000'))   # cada cuántas celdas informar el avance
 ULT = None; PISTA = None
 def _ultimo(terms):
     global ULT
@@ -323,8 +324,8 @@ def run(maxdepth, box, verbose=True):
     V0 = vol(box); done = 0.0; t0 = time.time(); stack = [(box, 0)]; ok = 0; fails = []; it = 0
     while stack:
         cell, dep = stack.pop(); it += 1
-        if verbose and it % 100000 == 0:
-            print(f"  … {it} celdas, {ok} certificadas, {100*done/V0:.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
+        if verbose and it % PROG == 0:
+            print(f"  … {it} celdas, {ok} certificadas, {(100*done/V0 if V0 else 0):.3f} % del volumen, {time.time()-t0:.0f} s", flush=True)
         if check(cell): ok += 1; done += vol(cell); continue
         if dep >= maxdepth:
             fails.append(cell if len(fails) < 100 else None)
