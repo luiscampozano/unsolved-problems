@@ -8,6 +8,9 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℚ}{{$\mathbb{Q}$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {κ}{{$\kappa$}}1 {δ}{{$\delta$}}1 {ρ}{{$\rho$}}1 {ᵢ}{{$_i$}}1 {∏}{{$\prod$}}1}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -28,6 +31,7 @@
 \date{December 2026}
 
 \begin{document}
+\sloppy
 \maketitle
 
 \begin{abstract}
@@ -112,6 +116,34 @@ at every zero, with $D(t) > 0$ and a constant $c$ of fixed sign. Finally, $\det(
 \subsection{Atoms}
 Starting from all 1,138 multistationary networks of the three families, we search for minimal multistationary sub-networks by deleting directed reactions or species, with shared memoization. Each atom is certified multistationary (with a nondegenerate witness) in Lean. Its minimality amounts to the uniqueness of each of its one-reaction and one-species deletions, 811 distinct networks in total; each of these is proved to have at most one positive steady state in Lean, by the same certificates.
 
+
+\section{Worked examples}\label{sec:examples}
+
+\paragraph{A witness (network 724).} The network $A \rightleftharpoons A+B;\ A \rightleftharpoons B;\ A \rightleftharpoons 2C$ has directed reactions $A \to A+B$, $A+B \to A$, $A \to B$, $B \to A$, $A \to 2C$, $2C \to A$ with rate constants $k_1, \dots, k_6$. The field \eqref{eq:field} is
+\begin{align*}
+f_A &= u_A - d_A a - k_3 a + k_4 b - k_5 a + k_6 c^2,\\
+f_B &= u_B - d_B b + k_1 a - k_2 ab + k_3 a - k_4 b,\\
+f_C &= u_C - d_C c + 2k_5 a - 2k_6 c^2 .
+\end{align*}
+The Lean witness \lean{CSTR.Catalog3ThreeZ3.net\_724} takes
+\[
+k = \Big(\tfrac{57740689}{28656},\ \tfrac{1831}{1791},\ \tfrac{95}{16},\ 16,\ \tfrac{387}{16},\ \tfrac{113}{8}\Big),\quad
+u = (1, 1, 1),\quad d = \Big(1,\ \tfrac{16039}{8},\ \tfrac{169}{8}\Big),
+\]
+and the two steady states $x = (1, 1, 1)$ and $y = \big(\tfrac18, \tfrac{257}{2048}, \tfrac14\big)$. Both satisfy $f = 0$ exactly. The determinant of the Jacobian is $\tfrac{39403664873}{101888} > 0$ at $x$ and $-\tfrac{39447942115}{101888} < 0$ at $y$ (opposite signs), so both steady states are nondegenerate. The kernel checks the two evaluations of $f$ by computation in $\Q$. Random sampling (20,000 steady-state samples per network) never found this region; Z3 did.
+
+\paragraph{An injective network (network 0 on two species).} For $0 \rightleftharpoons 2A;\ 0 \rightleftharpoons A+B;\ 0 \rightleftharpoons 2B$ the matrix of the criterion is
+\[
+M(\kappa, \delta) = \begin{pmatrix} -\delta_1 - 4\kappa_2 - \kappa_4 & -\kappa_4\\ -\kappa_4 & -\delta_2 - \kappa_4 - 4\kappa_6 \end{pmatrix},
+\]
+and
+\[
+\det M = 4\kappa_2\kappa_4 + 16\kappa_2\kappa_6 + 4\kappa_2\delta_2 + 4\kappa_4\kappa_6 + \kappa_4\delta_1 + \kappa_4\delta_2 + 4\kappa_6\delta_1 + \delta_1\delta_2,
+\]
+a polynomial with positive coefficients, hence nonzero for positive $\kappa, \delta$. In Lean (\lean{CSTR.Unique3Two.det\_0}) the matrix is computed entry by entry by \lean{simp}, the determinant by \lean{Matrix.det\_fin\_two\_of} and \lean{ring}, and the sign by \lean{positivity}; \lean{CSTR.Unique3Two.unique\_0} then applies the formalized injectivity theorem.
+
+\paragraph{How a certificate reads.} In a sign case, say $z_A > 1$, $z_B < 1$, $z_C < 1$ for $z = y/x$, the rows $N_A > 0$, $-N_B > 0$, $-N_C > 0$, $U_A > 0$, $-U_B > 0$, $-U_C > 0$ are linear forms in the scaled rate constants $\kappa_j = k_j x^{a_j}$ with coefficients that are monomials in $z$. A certificate is a choice of nonnegative rational multipliers, each multiplied by a monomial in $z$ and in $z_i - 1$ of the right sign, such that the weighted sum of the rows, plus nonnegative multiples of the $\kappa_j$, is the zero polynomial. Since every summand is nonnegative and at least one is positive, the case cannot occur. The 557 three-species networks closed this way needed 12,493 certificate entries in total (cases and cells of splits).
+
 \section{Results}\label{sec:results}
 
 \subsection{Two reactions}\label{sec:two}
@@ -149,7 +181,39 @@ In each of these three witnesses the Jacobian determinant has opposite signs at 
 The search yields 394 atoms: 347 on three species with three directed reactions, 25 with four and 5 with five; 8 on two species with two directed reactions and 8 with three; and 1 on three species with two directed reactions. Exactly 11 of them use at most two reversible pairs, the number of CFSTR atoms found by Joshi and Shiu; the two atoms named in the text of \cite{JoshiShiuAtoms} ($2B \to A \to A+B$ and $A \to A+B \to 2A$) are among them. Their complete list appears only as a figure, and we have not compared the other nine one by one.
 
 \section{The formal development}
-The Lean project (Lean v4.33.1, Mathlib pinned) is generated from the catalogs by scripts and split into modules small enough to be checked on a machine with 7~GB of memory. The full development comprises about ten thousand modules. On 30 November 2026 every module then imported by the root file was rebuilt and the axioms of about 24,000 theorems were printed, with no build error and no axiom beyond the three standard ones; the final rebuild including the five reduction proofs and the Jacobian bridge is \pending{in progress at the time of writing; result to be added}. The file \texttt{catalog/final\_classification.json} gives, for each of the 2,399 networks, its status and the fully qualified name of the Lean theorem that proves it; the script that writes it checks that each named theorem exists.
+The core definitions are short. Concentrations and parameters are lists of rationals; a reaction is a pair of lists of stoichiometric coefficients.
+\begin{lstlisting}
+def mono (x : List ℚ) (a : List ℕ) : ℚ := (List.zipWith (fun xi ai => xi ^ ai) x a).prod
+
+def rate (x : List ℚ) (i : ℕ) : List ((List ℕ × List ℕ) × ℚ) → ℚ
+  | [] => 0
+  | ((a, b), k) :: rs => k * mono x a * ((b.getD i 0 : ℚ) - (a.getD i 0 : ℚ)) + rate x i rs
+
+def rhs (n : ℕ) (rx : List (List ℕ × List ℕ)) (k u d x : List ℚ) : List ℚ :=
+  (List.range n).map fun i => u.getD i 0 - d.getD i 0 * x.getD i 0 + rate x i (rx.zip k)
+
+def Multistationary (n : ℕ) (rx : List (List ℕ × List ℕ)) : Prop :=
+  ∃ k u d x y : List ℚ, Pos rx.length k ∧ Pos n u ∧ Pos n d ∧ Pos n x ∧ Pos n y ∧ x ≠ y ∧
+    rhs n rx k u d x = List.replicate n 0 ∧ rhs n rx k u d y = List.replicate n 0
+\end{lstlisting}
+Uniqueness statements use the real field \lean{CSTR.F.field} on $\R^n$, equal by \lean{rfl} to the field of the injectivity development, and read: for all positive $k, u, d$ and all positive $x, y$ with $f(x) = f(y) = 0$, $x = y$. The rational field above agrees with the real one at rational points (\lean{CSTR.rhsG\_cast}), so the two halves of the classification speak about the same system.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Lean source files (modules of the project) & 1,361\\
+Lines of Lean (mostly generated) & about 930,000\\
+Theorems and lemmas & 24,530\\
+\quad of which classification theorems (\lean{net\_}, \lean{unique\_}, \lean{atmostone\_}, \lean{atom\_}) & 5,736\\
+Python scripts (enumeration, search, certificates, generators) & 122 (about 7,200 lines)\\
+Networks with a Lean theorem in \texttt{final\_classification.json} & 2,399\\
+\bottomrule
+\end{tabular}
+\caption{Size of the development.}
+\end{table}
+
+The Lean project (Lean v4.33.1, Mathlib pinned) is generated from the catalogs by scripts and split into modules small enough to be checked on a machine with 7~GB of memory; a few certificate modules need more, up to about 16~GB. On 30 November 2026 every module then imported by the root file was rebuilt and the axioms of about 24,000 theorems were printed, with no build error and no axiom beyond the three standard ones; the final rebuild including the five reduction proofs and the Jacobian bridge is \pending{in progress at the time of writing; result to be added}. The file \texttt{catalog/final\_classification.json} gives, for each of the 2,399 networks, its status and the fully qualified name of the Lean theorem that proves it; the script that writes it checks that each named theorem exists.
 
 The reaction lists inside the Lean statements are generated by the same scripts, from the same canonical representation, that produce the catalogs; for the five hand-written proofs the statements were compared against the catalog entries.
 
@@ -167,6 +231,16 @@ Natural next steps are three reversible reactions on four or more species, where
 
 \section*{Data and code availability}
 All code, catalogs, Lean sources and the review are at \repo.
+
+
+\appendix
+\section{Multistationary networks that do not inherit}\label{app:nonherited}
+The 268 multistationary networks (4 on two species, 264 on three) that do not contain a smaller multistationary network from the catalogs, with the Lean theorem holding the witness. Identifiers refer to \texttt{catalog/classification\_r3\_n2.json} and \texttt{classification\_r3\_n3.json}.
+{\small\input{app_nonherited.tex}}
+
+\section{The 394 atoms}\label{app:atoms}
+Each atom is listed by its directed reactions (inflows and outflows of every species are implicit), with the Lean theorem proving it multistationary. Nondegenerate versions are in \lean{CSTR.NondegAtomsAll1..3}; minimality (all one-reaction and one-species deletions have at most one positive steady state) is proved in the modules \lean{Del2S\_*}, \lean{Del23\_*}, \lean{KKDel\_*} and \lean{KKGD\_*}.
+{\small\input{app_atoms.tex}}
 
 \begin{thebibliography}{99}\small
 
