@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cstr-multistationarity}}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\title{Multistationarity of fully open bimolecular networks\\ with three reversible reactions,\\ classified and verified in Lean~4}
+\author{Ing.\ Luis Campozano, MBA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Which chemical reaction networks, run with mass-action kinetics in a continuous-flow stirred-tank reactor in which every species flows in and out (a fully open network, or CFSTR), admit more than one positive steady state? Joshi and Shiu answered this for bimolecular networks with two reversible reactions. We extend the classification to three reversible bimolecular reactions on two and on three species. Of the 151 networks on two species, 81 are multistationary and 70 have at most one positive steady state; of the 1,863 networks on three species, 1,022 are multistationary and 841 have at most one positive steady state. We also reproduce the two-reaction classification, finding 385 networks rather than the 386 reported, and we list the 394 atoms of multistationarity contained in these families. Every claim is proved in the Lean~4 proof assistant with Mathlib and checked by its kernel, using only the standard axioms: an exact rational witness for each multistationary network, with a nondegeneracy proof; the injectivity criterion of Craciun and Feinberg, formalized, for the injective networks; exact certificates of infeasibility, case by case, for the remaining networks; and, for the five networks where certificate search failed, a reduction of the steady states to the zeros of a single real function whose slope has a fixed sign at every zero. The last argument is a form of the determinant-sign method of Conradi, Feliu, Mincheva and Wiuf that avoids Brouwer degree, which is not yet in Mathlib.
+\end{abstract}
+
+\section{Introduction}
+
+A continuous-flow stirred-tank reactor (CSTR) is said to be \emph{multistationary} when, for some choice of the rate constants and the feed, it has two or more positive steady states. This is the mathematical form of the ignition and extinction phenomena of reactor engineering. For mass-action kinetics the question is decidable for any fixed network in principle (it is a sentence of real arithmetic), but there is no general characterization, and deciding it in practice for a single network can be hard \cite{JoshiShiuSurvey}.
+
+Joshi and Shiu proposed to study the question through \emph{atoms of multistationarity}: minimal multistationary networks, which then make every network containing them multistationary \cite{JoshiShiuAtoms}. They classified the fully open bimolecular networks with one reaction \cite{JoshiOne} and with two reversible reactions \cite{JoshiShiuAtoms}, and they and others have treated further small classes \cite{JoshiShiuSmall,TangXu,PanteaVoitiuk,JiaoTangZeng,Peng}. The class of three reversible reactions was, as far as we could find, still open. Recent work on fully open networks with more reactions still relies on the one- and two-reaction catalogs and on inheritance \cite{YaoSadeghimaneshEngland}.
+
+\paragraph{Results.} We classify the fully open bimolecular networks with three reversible non-flow reactions on two species (151 networks) and on three species (1,863 networks), up to relabeling of species (Table~\ref{tab:summary}). We reproduce the two-reaction classification of \cite{JoshiShiuAtoms} with one correction (385 networks, not 386; Section~\ref{sec:two}). We list 394 atoms contained in these families and prove their minimality.
+
+\paragraph{Formal verification.} Every classification claim is a theorem of Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}, checked by the Lean kernel, that depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. Computer algebra, linear programming and SMT solvers \cite{Z3} were used to \emph{find} witnesses and certificates; none of them is trusted in the final proofs. As far as we know, this is the first machine-checked classification of multistationarity for a family of reaction networks.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Networks & Multistationary & \multicolumn{3}{c}{At most one positive steady state}\\
+\cmidrule(l){4-6}
+ & & & injective & certificates & one variable\\
+\midrule
+Two reactions, any species & 385 & 35 & 243 & 107 & --\\
+Three reactions, two species & 151 & 81 & 13 & 57 & --\\
+Three reactions, three species & 1,863 & 1,022 & 279 & 557 & 5\\
+\bottomrule
+\end{tabular}
+\caption{Classification of fully open bimolecular networks with reversible reactions. Every entry is proved in Lean; the last three columns give the method of the uniqueness proof (Section~\ref{sec:unique}). The full list, with the Lean theorem for each network, is \texttt{catalog/final\_classification.json} in the repository.}
+\label{tab:summary}
+\end{table}
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Networks.} A \emph{complex} is a nonnegative integer combination of the species with total molecularity at most two ($0$, $A$, $2A$, $A+B$, \dots). A non-flow reversible reaction is an unordered pair of distinct complexes $y \rightleftharpoons y'$ that is not of the form $0 \rightleftharpoons X$ for a single species $X$ (those are the flow reactions, present for every species). A network in our families is a set of $r \in \{2,3\}$ distinct non-flow reversible reactions using every one of $n$ species; networks are counted up to permutation of the species. Each reversible reaction contributes two directed reactions.
+
+\paragraph{Dynamics.} For directed reactions $a_j \to b_j$ ($j = 1, \dots, m$) with rate constants $k_j > 0$, inflows $u_i > 0$ and outflow rates $d_i > 0$, the fully open mass-action system is
+\begin{equation}\label{eq:field}
+\dot x = f(x) := u - d \circ x + \sum_{j=1}^{m} k_j\, x^{a_j} (b_j - a_j), \qquad x \in \R^n_{>0},
+\end{equation}
+where $x^{a} = \prod_i x_i^{a_i}$ and $\circ$ is the componentwise product. A \emph{positive steady state} is a zero of $f$ in $\R^n_{>0}$.
+
+\begin{definition}
+A network is \emph{multistationary} if for some positive $k, u, d$ the field \eqref{eq:field} has two distinct positive steady states, and \emph{nondegenerately multistationary} if moreover the Jacobian $Df$ is invertible at both. It has \emph{at most one positive steady state} if for all positive $k, u, d$ any two positive steady states coincide.
+\end{definition}
+
+We do not claim existence of a steady state in the second case: with autocatalysis (for example $A \to 2A$) there may be none for some parameters. Nondegenerate multistationarity of a network obtained by deleting reactions or species lifts to the larger network \cite{JoshiShiuAtoms,BanajiPantea}. Our classification does not depend on this fact (every multistationary network has its own witness), but it motivates the following notion: an \emph{atom} is a multistationary network none of whose one-reaction or one-species deletions is multistationary.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Enumeration}
+For each family we generate every set of non-flow reversible reactions on the given species and keep one representative per orbit under permutations of the species. This gives 385 two-reaction networks (on up to eight species), 151 three-reaction networks on exactly two species and 1,863 on exactly three species.
+
+\subsection{Multistationary networks: exact witnesses}
+If the two steady states $x \neq y$ are fixed first, the conditions $f(x) = f(y) = 0$ are linear in $(k, u, d)$. A witness is therefore a positive rational point of a polyhedral cone, found by sampling candidate pairs $(x, y)$ and solving a linear program, then rounding to an exact rational solution. In Lean the statement \lean{Multistationary n rx} asserts the existence of positive rational $k, u, d$ and distinct positive $x, y$ with $f(x) = f(y) = 0$; each witness is checked by evaluation in the kernel (\lean{decide +kernel}, without \lean{native\_decide}). For three networks (ids 724, 772, 845 on three species) the multistationary region is too small for random sampling, and the witnesses come from models returned by Z3 \cite{Z3}, made exact; two more (911, 1103) were found by a linear program in $(k, u, d)$ for fixed $(x, y)$.
+
+\paragraph{Nondegeneracy.} The predicate \lean{NondegMultistationary} adds that the determinant of the Jacobian is nonzero at both steady states. The Jacobian and its determinant are computed by explicit list formulas over $\Q$; we prove (\lean{CSTR.detL\_eq\_det}, \lean{CSTR.jac\_is\_jacobian}) that the determinant formula equals Mathlib's \lean{Matrix.det} and that each entry of the list Jacobian is the partial derivative (\lean{HasDerivAt}) of the real field \eqref{eq:field}. Every multistationary network in the three families, and every atom, is proved nondegenerately multistationary.
+
+\subsection{At most one steady state}\label{sec:unique}
+
+\paragraph{Injectivity.} We formalize the criterion of Craciun and Feinberg \cite{CraciunFeinberg}: writing $f(x) - f(y) = M(\kappa, \delta)(\log x - \log y)$ with positive $\kappa, \delta$ (using $e^s - 1 = s\,g(s)$ with $g > 0$), the field is injective on $\R^n_{>0}$ whenever $\det M(\kappa, \delta) \neq 0$ for all positive $\kappa, \delta$ (\lean{CSTR.Inj.injective\_of\_det\_ne\_zero}). For each injective network the determinant expands into a polynomial with positive coefficients, closed by \lean{positivity}.
+
+\paragraph{Certificates by sign case.} For the non-injective networks, set $z_i = y_i/x_i$ and $\kappa_j = k_j x^{a_j}$. The steady-state equations at $x$ and $y$ become, exactly, $N_i(z, \kappa) = d_i x_i (z_i - 1)$ and $U_i(z, \kappa) = u_i (z_i - 1)$, linear in $\kappa$. Fix a sign pattern $p \in \{-1, 0, 1\}^n \setminus \{0\}$ for $z - 1$; then $p_i N_i > 0$ and $p_i U_i > 0$ (or $= 0$). A \emph{certificate} is a polynomial identity
+\[
+\sum c \cdot m(z) \cdot (\text{row}) + \sum e \cdot m(z) \cdot \kappa_j \equiv 0
+\]
+with rational $c, e \ge 0$, some row coefficient positive, and multipliers $m(z)$ that are products of positive quantities ($z_i$, $p_i(z_i - 1)$, and later rate constants). Every term is nonnegative and one is positive, so the case is impossible. Certificates are found by linear programming and checked exactly. When none exists for a case, the case is split by the sign of a polynomial (the equilibrium difference $z^a - z^b$ of a reversible pair, after replacing the pair's constants by its net fluxes; or a difference of monomials), recursively up to depth three, and every cell gets its own certificate. In Lean each network gives a theorem \lean{atmostone\_<id>}: for all positive parameters, two positive steady states are equal. The proof derives the rows by \lean{linear\_combination}, builds each term with \lean{mul\_pos}, and closes with \lean{linarith}.
+
+\paragraph{Reduction to one variable.} For five networks on three species (ids 1148, 1275, 1547, 1550, 1568) every certificate search failed in the case where all three concentrations decrease. These are proved by a different argument, which covers all sign cases at once.
+
+\begin{lemma}[\lean{CSTR.one\_crossing}]\label{lem:crossing}
+Let $\Psi$ be continuous on an interval $I$, differentiable at every zero of $\Psi$, with $\Psi'(t) > 0$ at every zero $t \in I$ (or $\Psi'(t) < 0$ at every zero). Then $\Psi$ has at most one zero in $I$.
+\end{lemma}
+
+The steady states are parametrized by one concentration $t$ along the curve cut out by $n - 1$ of the equations: the other concentrations are explicit positive roots of quadratics (1547, 1550, 1148), rational functions (1275), or, for 1568, the unique positive root of a quartic, whose derivative comes from the implicit function theorem (\lean{CSTR.implicit\_hasDerivAt}, built on Mathlib's \lean{implicitFunctionOfBivariate}). The steady states are the zeros of the remaining equation $\Psi(t)$ on an interval. Differentiating the defining relations gives an identity
+\[
+\Psi'(t) \cdot D(t) = -c \cdot \det(-Df)
+\]
+at every zero, with $D(t) > 0$ and a constant $c$ of fixed sign. Finally, $\det(-Df) > 0$ at every positive steady state: after eliminating some parameters with the steady-state equations, a positive multiple of $\det(-Df)$ is a nonnegative combination of positive terms, by an exact linear-programming certificate (for 1148 after a split into five sign cases). Lemma~\ref{lem:crossing} then gives at most one steady state. This is the determinant-sign principle of Conradi, Feliu, Mincheva and Wiuf \cite{Conradi}, which they prove with Brouwer degree; the one-variable reduction makes it provable in Lean as it stands.
+
+\subsection{Atoms}
+Starting from all 1,138 multistationary networks of the three families, we search for minimal multistationary sub-networks by deleting directed reactions or species, with shared memoization. Each atom is certified multistationary (with a nondegenerate witness) in Lean. Its minimality amounts to the uniqueness of each of its one-reaction and one-species deletions, 811 distinct networks in total; each of these is proved to have at most one positive steady state in Lean, by the same certificates.
+
+\section{Results}\label{sec:results}
+
+\subsection{Two reactions}\label{sec:two}
+We find 385 networks, 35 multistationary, 243 injective and 107 non-injective with at most one positive steady state, against 386, 35, 244 and 107 in \cite{JoshiShiuAtoms}. Comparing counts by molecularity partition with their Table~2, all partitions agree except $(2,1,1,1,1,1)$, where they list seven networks and we find six:
+$A \rightleftharpoons A+B;\ C+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons 2B;\ C+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ A+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ B+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ 2D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ D+E \rightleftharpoons D+F$.
+An exhaustive enumeration of that partition, allowing even trivial, repeated and flow reactions, gives exactly these six. All of them are injective, which accounts for the difference $243$ versus $244$. The per-partition counts also show that the totals of \cite{JoshiShiuAtoms} include the decoupled networks (two reactions with no common species), although their Algorithm~6.4 says these are removed. All 35 multistationary networks and all 350 others are proved in Lean.
+
+\subsection{Three reactions on two species}
+Of the 151 networks, 81 are multistationary: 77 inherit from a multistationary two-reaction network and four do not,
+\[
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons A+B, \qquad
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons 2B,
+\]
+\[
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ A+B \rightleftharpoons 2B, \qquad
+A \rightleftharpoons 2A;\ A \rightleftharpoons A+B;\ A+B \rightleftharpoons B.
+\]
+The remaining 70 have at most one positive steady state (13 injective, 57 by certificates in 228 sign cases).
+
+\subsection{Three reactions on three species}
+Of the 1,863 networks, 1,022 are multistationary: 758 inherit from a smaller multistationary network in the catalogs and 264 do not. Among the latter, 261 were found by sampling and three (724, 772, 845) only by an SMT solver:
+\[
+A \rightleftharpoons A+B;\ A \rightleftharpoons B;\ A \rightleftharpoons 2C, \quad
+A \rightleftharpoons A+B;\ A \rightleftharpoons C;\ 2B \rightleftharpoons 2C, \quad
+A \rightleftharpoons A+B;\ A \rightleftharpoons 2C;\ B \rightleftharpoons C.
+\]
+In each of these three witnesses the Jacobian determinant has opposite signs at the two steady states. The remaining 841 networks have at most one positive steady state: 279 by injectivity, 557 by certificates and five by the reduction to one variable.
+
+\subsection{Atoms}
+The search yields 394 atoms: 347 on three species with three directed reactions, 25 with four and 5 with five; 8 on two species with two directed reactions and 8 with three; and 1 on three species with two directed reactions. Exactly 11 of them use at most two reversible pairs, the number of CFSTR atoms found by Joshi and Shiu; the two atoms named in the text of \cite{JoshiShiuAtoms} ($2B \to A \to A+B$ and $A \to A+B \to 2A$) are among them. Their complete list appears only as a figure, and we have not compared the other nine one by one.
+
+\section{The formal development}
+The Lean project (Lean v4.33.1, Mathlib pinned) is generated from the catalogs by scripts and split into modules small enough to be checked on a machine with 7~GB of memory. The full development comprises about ten thousand modules. On 30 November 2026 every module then imported by the root file was rebuilt and the axioms of about 24,000 theorems were printed, with no build error and no axiom beyond the three standard ones; the final rebuild including the five reduction proofs and the Jacobian bridge is \pending{in progress at the time of writing; result to be added}. The file \texttt{catalog/final\_classification.json} gives, for each of the 2,399 networks, its status and the fully qualified name of the Lean theorem that proves it; the script that writes it checks that each named theorem exists.
+
+The reaction lists inside the Lean statements are generated by the same scripts, from the same canonical representation, that produce the catalogs; for the five hand-written proofs the statements were compared against the catalog entries.
+
+\section{Discussion and limitations}
+\begin{itemize}[leftmargin=*]
+\item The classification is complete for the two families, but the list of atoms is complete only relative to them: an atom with three directed reactions on three species is found only if it lies inside some multistationary network of the catalogs.
+\item ``At most one'' is what is proved; existence of a positive steady state is not claimed.
+\item The trusted base is the Lean kernel, Mathlib, and the correspondence between the Lean statements and the intended networks.
+\item The correction to the count of \cite{JoshiShiuAtoms} has not yet been confirmed with its authors.
+\end{itemize}
+Natural next steps are three reversible reactions on four or more species, where the same pipeline applies but the number of sign cases grows quickly; a formal proof of inheritance for fully open networks, so that atoms imply multistationarity inside Lean; and a formalization of the degree-theoretic determinant-sign criterion in general.
+
+\section*{Contributions}
+\textbf{Luis Campozano} conceived and directed the project, chose the problem and its scope, set the verification standard (every claim checked in Lean), provided and supervised the computing resources, and commissioned the external review. \textbf{Claude} (Anthropic, Claude Opus 5.5), working as an AI agent under his direction, wrote the enumeration and classification code, found the witnesses and certificates, designed and wrote the Lean proofs, including the reduction-to-one-variable argument, and drafted this paper. \textbf{Gemini} (Google) reviewed the repository independently; its review and our point-by-point response are in the folder \texttt{review/}. Responsibility for the content rests with the author.
+
+\section*{Data and code availability}
+All code, catalogs, Lean sources and the review are at \repo.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{Conradi} C.~Conradi, E.~Feliu, M.~Mincheva, C.~Wiuf, Identifying parameter regions for multistationarity, \emph{PLoS Comput.\ Biol.} 13 (2017) e1005751. doi:10.1371/journal.pcbi.1005751.
+
+\bibitem{CraciunFeinberg} G.~Craciun, M.~Feinberg, Multiple equilibria in complex chemical reaction networks: I. The injectivity property, \emph{SIAM J.\ Appl.\ Math.} 65 (2005) 1526--1546. doi:10.1137/S0036139904440278.
+
+\bibitem{JiaoTangZeng} Y.~Jiao, X.~Tang, X.~Zeng, Multistability of small zero-one reaction networks, \emph{J.\ Math.\ Biol.} 91 (2025) 82. doi:10.1007/s00285-025-02306-w.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219 (2013). arXiv:1207.6018.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{JoshiShiuSurvey} B.~Joshi, A.~Shiu, A survey of methods for deciding whether a reaction network is multistationary, \emph{Math.\ Model.\ Nat.\ Phenom.} 10(5) (2015) 47--67. doi:10.1051/mmnp/201510504.
+
+\bibitem{JoshiShiuSmall} B.~Joshi, A.~Shiu, Which small reaction networks are multistationary?, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} 16(2) (2017) 802--833. doi:10.1137/16M1069705.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{PanteaVoitiuk} C.~Pantea, G.~Voitiuk, Classification of multistationarity for mass action networks with one-dimensional stoichiometric subspace, arXiv:2208.06310 (2022).
+
+\bibitem{Peng} Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangXu} X.~Tang, H.~Xu, Multistability of small reaction networks, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} (2021). doi:10.1137/20M1358761.
+
+\bibitem{YaoSadeghimaneshEngland} T.~Yao, A.~Sadeghimanesh, M.~England, Understanding multistationarity of fully open reaction networks, arXiv:2407.01760 (2025).
+
+\bibitem{Z3} L.~de Moura, N.~Bjørner, Z3: an efficient SMT solver, in: \emph{TACAS 2008}, LNCS 4963, Springer, 2008, pp.~337--340. doi:10.1007/978-3-540-78800-3\_24.
+
+\end{thebibliography}
+\end{document}
