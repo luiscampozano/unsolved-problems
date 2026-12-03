@@ -1,0 +1,45 @@
+TEMPC=19:20 CAJA=0.0577903,0.15491933384829668,9.4868,15,160,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+  … 100000 celdas, 49994 certificadas, 57.927 % del volumen, 395 s
+  … 200000 celdas, 99992 certificadas, 58.637 % del volumen, 787 s
+  … 300000 celdas, 149995 certificadas, 59.343 % del volumen, 1180 s
+  … 400000 celdas, 199993 certificadas, 59.942 % del volumen, 1576 s
+  … 500000 celdas, 249991 certificadas, 62.019 % del volumen, 1969 s
+  … 600000 celdas, 299991 certificadas, 62.829 % del volumen, 2365 s
+  … 700000 celdas, 349992 certificadas, 79.847 % del volumen, 2762 s
+  … 800000 celdas, 399992 certificadas, 80.474 % del volumen, 3156 s
+  … 900000 celdas, 449991 certificadas, 80.893 % del volumen, 3548 s
+  … 1000000 celdas, 499993 certificadas, 81.604 % del volumen, 3937 s
+  … 1100000 celdas, 549992 certificadas, 82.318 % del volumen, 4330 s
+  … 1200000 celdas, 599993 certificadas, 83.058 % del volumen, 4720 s
+  … 1300000 celdas, 649993 certificadas, 83.857 % del volumen, 5112 s
+  … 1400000 celdas, 699993 certificadas, 84.996 % del volumen, 5507 s
+  … 1500000 celdas, 749994 certificadas, 86.723 % del volumen, 5905 s
+  … 1600000 celdas, 799991 certificadas, 87.924 % del volumen, 6303 s
+  … 1700000 celdas, 849992 certificadas, 88.550 % del volumen, 6697 s
+  … 1800000 celdas, 899993 certificadas, 89.221 % del volumen, 7093 s
+  … 1900000 celdas, 949994 certificadas, 91.304 % del volumen, 7489 s
+  … 2000000 celdas, 999992 certificadas, 92.666 % del volumen, 7881 s
+  … 2100000 celdas, 1049992 certificadas, 96.293 % del volumen, 8278 s
+  … 2200000 celdas, 1099992 certificadas, 96.955 % del volumen, 8674 s
+  … 2300000 celdas, 1149993 certificadas, 97.358 % del volumen, 9069 s
+  … 2400000 celdas, 1199993 certificadas, 98.110 % del volumen, 9460 s
+  … 2500000 celdas, 1249992 certificadas, 98.753 % del volumen, 9852 s
+  … 2600000 celdas, 1299993 certificadas, 99.492 % del volumen, 10245 s
+  … 2700000 celdas, 1349995 certificadas, 100.224 % del volumen, 10594 s
+  … 2800000 celdas, 1399994 certificadas, 101.423 % del volumen, 10839 s
+  … 2900000 celdas, 1449993 certificadas, 109.548 % del volumen, 11079 s
+  … 3000000 celdas, 1499992 certificadas, 110.867 % del volumen, 11319 s
+  … 3100000 celdas, 1549993 certificadas, 111.526 % del volumen, 11565 s
+  … 3200000 celdas, 1599996 certificadas, 112.202 % del volumen, 11810 s
+  … 3300000 celdas, 1649995 certificadas, 114.440 % del volumen, 12055 s
+  … 3400000 celdas, 1699992 certificadas, 176.225 % del volumen, 12297 s
+  … 3500000 celdas, 1749993 certificadas, 178.586 % del volumen, 12537 s
+  … 3600000 celdas, 1799992 certificadas, 198.278 % del volumen, 12779 s
+  … 3700000 celdas, 1849992 certificadas, 202.451 % del volumen, 13022 s
+  … 3800000 celdas, 1899994 certificadas, 205.090 % del volumen, 13268 s
+  … 3900000 celdas, 1949994 certificadas, 211.719 % del volumen, 13513 s
+  … 4000000 celdas, 1999994 certificadas, 222.384 % del volumen, 13759 s
+  … 4100000 celdas, 2049993 certificadas, 226.116 % del volumen, 13999 s
+caja: O ∈ [0.0577903, 0.15491933384829668], TRS ∈ [9.4868, 15.0000] d, S_S,in ∈ [160.0, 300.0]; cinética: por defecto; T: 19:20
+celdas certificadas: 2056014; sin certificar: 0; 14027 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación

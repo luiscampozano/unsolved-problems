@@ -1,0 +1,29 @@
+TEMPC=13:14 CAJA=0.15491933384829668,0.6,3,4.5,20,40 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+  … 100000 celdas, 49994 certificadas, 20.726 % del volumen, 519 s
+  … 200000 celdas, 99995 certificadas, 65.503 % del volumen, 1067 s
+  … 300000 celdas, 149991 certificadas, 98.545 % del volumen, 1714 s
+  … 400000 celdas, 199994 certificadas, 113.779 % del volumen, 2325 s
+  … 500000 celdas, 249995 certificadas, 127.617 % del volumen, 2896 s
+  … 600000 celdas, 299994 certificadas, 141.855 % del volumen, 3465 s
+  … 700000 celdas, 349992 certificadas, 154.503 % del volumen, 4071 s
+  … 800000 celdas, 399994 certificadas, 164.658 % del volumen, 4663 s
+  … 900000 celdas, 449996 certificadas, 174.839 % del volumen, 5206 s
+  … 1000000 celdas, 499994 certificadas, 194.484 % del volumen, 5769 s
+  … 1100000 celdas, 549995 certificadas, 243.576 % del volumen, 6433 s
+  … 1200000 celdas, 599994 certificadas, 283.972 % del volumen, 7093 s
+  … 1300000 celdas, 649994 certificadas, 293.802 % del volumen, 7693 s
+  … 1400000 celdas, 699995 certificadas, 303.807 % del volumen, 8308 s
+  … 1500000 celdas, 749992 certificadas, 312.263 % del volumen, 8877 s
+  … 1600000 celdas, 799994 certificadas, 319.882 % del volumen, 9430 s
+  … 1700000 celdas, 849996 certificadas, 326.479 % del volumen, 9983 s
+  … 1800000 celdas, 899996 certificadas, 334.587 % del volumen, 10570 s
+  … 1900000 celdas, 949995 certificadas, 341.512 % del volumen, 11156 s
+  … 2000000 celdas, 999994 certificadas, 348.580 % del volumen, 11741 s
+  … 2100000 celdas, 1049995 certificadas, 354.886 % del volumen, 12332 s
+  … 2200000 celdas, 1099993 certificadas, 361.013 % del volumen, 12877 s
+  … 2300000 celdas, 1149996 certificadas, 366.840 % del volumen, 13438 s
+  … 2400000 celdas, 1199995 certificadas, 372.744 % del volumen, 13992 s
+  … 2500000 celdas, 1249995 certificadas, 377.271 % del volumen, 14302 s
+caja: O ∈ [0.15491933384829668, 0.6], TRS ∈ [3.0000, 4.5000] d, S_S,in ∈ [20.0, 40.0]; cinética: por defecto; T: 13:14
+celdas certificadas: 1274887; sin certificar: 0; 14459 s
+=> DEMOSTRADO (bolas Arb): en toda la caja, a lo más una coexistencia y sin histéresis de nitrificación
