@@ -255,3 +255,11 @@ Para la 1547 y la 1568, el certificado con productos de caudales y multiplicador
 - Lo mismo pasa con B o con C como parámetro.
 
 Para cerrarla en Lean hace falta una versión de `one_crossing` sobre una curva definida implícitamente, con la raíz única dada por monotonía y continuidad, en lugar de una fórmula. Es lo siguiente por hacer, y con la misma herramienta saldría la 1148. La búsqueda del certificado de la 1148 sigue corriendo en Oracle.
+
+**Sesión 20:25: red 1568 cerrada (561 de 562).** La pieza nueva es `CSTR.implicit_hasDerivAt`, un lema de función implícita de una variable sobre `implicitFunctionOfBivariate` de Mathlib. Si `Y x` es la única raíz positiva de `F x · = 0` cerca de x₀ y ∂F/∂y ≠ 0, entonces Y es derivable, aunque no tenga fórmula. Con eso la 1568 sigue el esquema de las anteriores:
+1. C es la raíz positiva de fC.
+2. F(A, B) = fB(A, B, C(A, B)) tiene exactamente un cero positivo para cada A > 0. La existencia sale del teorema del valor intermedio y la unicidad de un argumento algebraico con las dos relaciones.
+3. Las derivadas de B y C salen de derivar fB = 0 y fC = 0 a lo largo de la curva.
+4. Por la identidad Ψ′·D = −det(−J), con D > 0, Ψ cruza el cero una sola vez.
+
+Solo falta la 1148. Su certificado del determinante sigue buscándose en Oracle.
