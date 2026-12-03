@@ -63,7 +63,7 @@ A wider witness search (2,000 more trials each, concentrations from 1/1000 to 10
 |---|---|---|
 | Networks | 1,863 | `scripts/enumerate_r.py` |
 | At most one steady state | 279 | **Lean** (`Unique3Three.lean`) |
-| Multistationary, inherited from a smaller network in the catalogs above | 747 with witness, plus 11 by inheritance only | **Lean** witness for the 747 (`Catalog3Three1..7.lean`) |
+| Multistationary, inherited from a smaller network in the catalogs above | 758 | **Lean** witness each (`Catalog3Three1..7.lean`, `Catalog3ThreeExtra.lean`, `Catalog3ThreeZ3.lean`, and `Catalog3ThreeLast.lean` for 911 and 1103) |
 | Multistationary, not inherited from any smaller reversible network in the catalogs | **261** | **Lean** witness each |
 | Undecided after the Jacobian criterion and witnesses | 565 | all decided later: 3 multistationary, 562 unique (see below) |
 

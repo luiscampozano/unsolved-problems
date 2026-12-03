@@ -279,3 +279,9 @@ Cada uno de los 5 casos tiene certificado exacto, con multiplicador A y los caud
 Tampoco encontramos verificaciones formales de multiestacionariedad: lo hecho en Lean sobre redes químicas trata de cómputo con CRN (Ripple). Nuestro método de reducción a una variable es una versión verificable en Lean del criterio del signo del determinante de Conradi, Feliu, Mincheva y Wiuf (2017), que ellos prueban con grado de Brouwer.
 
 El prompt para Gemini quedó en el proyecto, en `claude/prompt-gemini-revision-cstr.md`.
+
+**Revisión de Gemini (22:00): CORRECTO CON OBSERVACIONES.** La revisión confirma el modelo, la enumeración (incluida la corrección 385 en vez de 386), la correspondencia entre redes y teoremas y las 5 pruebas por reducción. Encontró dos huecos reales, ya corregidos:
+1. `Cert3_1.lean`, con 10 redes únicas, no estaba importado en `CSTR.lean`.
+2. Las redes 911 y 1103 seguían siendo multiestacionarias solo por herencia, sin testigo en Lean. Los testigos se encontraron con un LP en (k, u, d) para dos puntos fijos y se dejaron exactos en ℚ.
+
+Ahora cada una de las 1.863 redes tiene su teorema en un módulo importado. La respuesta está en `review/respuesta_gemini_review_cstr.md`.
