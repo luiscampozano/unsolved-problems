@@ -1,0 +1,4 @@
+python3 -u -W ignore fase13_monotonia_temp.py 50 0.06 0.3 7 11 0.8 1.2 10 20
+caja: O ∈ [0.06, 0.3], TRS ∈ [7.0, 11.0] d, intensidad ∈ [0.8, 1.2], T ∈ [10.0, 20.0] °C
+u chico (cota analítica): 18 celdas, sin certificar 0; F_u > 0 o sin raíz: 198352 celdas, sin certificar 0; 560 s
+=> DEMOSTRADO: a O fijo, F tiene a lo más una raíz (coexistencia única a O fijo)
