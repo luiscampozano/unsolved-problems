@@ -247,3 +247,5 @@ Próxima sesión (1547):
 4. El certificado del determinante es más simple que el de la 1275: x·z·det(−J) es combinación positiva de los caudales de entrada u₀, u₁ y u₂.
 
 Para la 1547 y la 1568, el certificado con productos de caudales y multiplicadores hasta x·y·z·(diagonal) dio infactible. La 1547 tiene un solo término negativo en el determinante, −3k₀k₃(d₂+4k₅z). Con fA y fB multiplicados se cubre una parte, pero quedan términos de la reacción A+B ⇌ 2C. Para la 1148 también fue infactible.
+
+**Red 1547 cerrada (560 de 562).** Oracle encontró el certificado del determinante: elimina d₀, k₀ y k₄, con multiplicador d₂ + 4k₅z. El LP tardó unos 40 minutos en la VM, con 10 GB. B y C salen como raíces positivas de dos cuadráticas. Las derivadas se obtienen derivando las relaciones, igual que en la 1550, y la identidad de la pendiente no necesita siquiera las relaciones cuadráticas. Faltan 1148 y 1568.
