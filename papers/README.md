@@ -10,6 +10,6 @@ código LaTeX, el PDF, los scripts que cita y una auditoría ciega del enunciado
 |---|---|---|---|---|
 | pequalnp L-meta-24145: a 9-gate fan-in-two circuit | [PDF](pequalnp-L-meta-24145/paper.pdf) | [PDF](pequalnp-L-meta-24145/paper.es.pdf) | [FAITHFUL (Gemini Hydrogen)](pequalnp-L-meta-24145/audit.md) | [10.5281/zenodo.24630581](https://doi.org/10.5281/zenodo.24630581) |
 | OEIS A085265: formal reduction R1 | [PDF](oeis-a085265-R1/paper.pdf) | [PDF](oeis-a085265-R1/paper.es.pdf) | [FAITHFUL (Gemini Hydrogen)](oeis-a085265-R1/audit.md) | [10.5281/zenodo.24630762](https://doi.org/10.5281/zenodo.24630762) |
-| THM model transferability (EPA ICR) | [PDF](thm-transferability/paper.pdf) | [PDF](thm-transferability/paper.es.pdf) | [Cross-review (Claude)](../problems/thm-transferability/REVIEW-claude.md) | [10.5281/zenodo.24657301](https://doi.org/10.5281/zenodo.24657301) |
+| THM model transferability (EPA ICR), v2 with per-plant correction | [PDF](thm-transferability/paper.pdf) | [PDF](thm-transferability/paper.es.pdf) | [Cross-review (Claude)](../problems/thm-transferability/REVIEW-claude.md) · v2: [Gemini Hydrogen 1](../problems/thm-transferability/review/gemini_review_07.md), [2 — CORRECT](../problems/thm-transferability/review/gemini_review_07_v2.md) | v2 [10.5281/zenodo.24767257](https://doi.org/10.5281/zenodo.24767257) · v1 [10.5281/zenodo.24657301](https://doi.org/10.5281/zenodo.24657301) |
 
 Build / Compilar: `latexmk -pdf paper.tex` and `latexmk -pdf paper.es.tex`.
