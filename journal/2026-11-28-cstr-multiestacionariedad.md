@@ -249,3 +249,9 @@ Próxima sesión (1547):
 Para la 1547 y la 1568, el certificado con productos de caudales y multiplicadores hasta x·y·z·(diagonal) dio infactible. La 1547 tiene un solo término negativo en el determinante, −3k₀k₃(d₂+4k₅z). Con fA y fB multiplicados se cubre una parte, pero quedan términos de la reacción A+B ⇌ 2C. Para la 1148 también fue infactible.
 
 **Red 1547 cerrada (560 de 562).** Oracle encontró el certificado del determinante: elimina d₀, k₀ y k₄, con multiplicador d₂ + 4k₅z. El LP tardó unos 40 minutos en la VM, con 10 GB. B y C salen como raíces positivas de dos cuadráticas. Las derivadas se obtienen derivando las relaciones, igual que en la 1550, y la identidad de la pendiente no necesita siquiera las relaciones cuadráticas. Faltan 1148 y 1568.
+
+**1568 y 1148 (cierre de la sesión, 19:45).** Oracle ya encontró el certificado exacto del determinante de la 1568: elimina d₀, d₁ y k₄, sin multiplicador, y en el denominador queda 2xy. Está guardado en `scripts/hand1568/`. Lo que falta es otra cosa: la reducción a una variable. En la 1568 ninguna combinación de los balances deja una variable como raíz explícita de una cuadrática.
+- Con A fija, fA da C como función decreciente de B, y fB queda estrictamente creciente en B: hay una sola raíz, pero es de grado 4.
+- Lo mismo pasa con B o con C como parámetro.
+
+Para cerrarla en Lean hace falta una versión de `one_crossing` sobre una curva definida implícitamente, con la raíz única dada por monotonía y continuidad, en lugar de una fórmula. Es lo siguiente por hacer, y con la misma herramienta saldría la 1148. La búsqueda del certificado de la 1148 sigue corriendo en Oracle.
