@@ -674,3 +674,14 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
   v ∈ [0,005; 0,02] cerrada; v ∈ [10⁻⁶; 0,02] entera también cerrada. Registros en `scripts/datos/fase13v/` (junto con
   el de fase13 con VDELEG=0,02 sobre toda la caja difícil). Falta la capa en el resto de esa caja (O 0,06–0,28 y s 1,2–1,5)
   y en las demás cajas difíciles: se reparte en la próxima sesión.
+
+### 2 dic, 22:30–00:30: sesión 5 — tramo alto de la capa y B10 en frío
+- Con permiso de Luis se canceló la cola de `b9t_umbral` y se lanzó `b9t_umbral3.txt` (234 trabajos, 3 máquinas): los
+  tramos v 0,005–0,02 van partidos en 8 (v×4, O 0,06–0,2 / 0,2–0,3). Ya certificados en la corrida cancelada: 9
+  tareas (todas las VDELEG y los tramos bajos que terminaron).
+- El tramo alto es lento por margen chico, no por un problema: en O 0,27–0,3, TRS 10,6–12, s 0,7–0,8, v 0,017–0,02,
+  10–11 °C, crit_Q ≈ 3.100 (mín. en 181 puntos), con crit_QH ≈ 160 y X_A ≈ 45; las celdas cierran a profundidad ~19–21.
+  Los trozos más pesados de la partición en 8 avanzan ~1 % del volumen por minuto: caben en el límite de 6 h.
+- B10 con temperatura a 10–11 °C (antes de lanzarlo): la caja del punto triple (O 0,06–0,3, TRS 18–30, κ 26,5–27,1,
+  s 1,45–1,75) cierra en 383 s; O 1,5–7,99, TRS 18–30, κ 10–40: 50 % en 9 min; O 0,3–1,5, TRS 11–18, κ 40–120: 17 % en
+  9 min. No aparece una zona trabada como la de B9. (`fase14` ahora acepta PROG.)
