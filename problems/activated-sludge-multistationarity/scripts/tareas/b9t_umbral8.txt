@@ -1,0 +1,150 @@
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 3 4.5 0.8 1.2 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 0.8 1.2 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 0.8 1.2 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 0.8 1.2 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 0.8 1.2 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 0.8 1.2 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 3 4.5 1.2 1.75 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 1.2 1.75 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 1.2 1.75 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 1.2 1.75 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 1.2 1.75 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 3 4.5 1.2 1.75 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 12.1386 13.3951 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 12.1386 13.3951 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 12.1386 13.3951 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 12.1386 13.3951 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 12.1386 13.3951 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 12.1386 13.3951 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 13.3951 14.7816 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 13.3951 14.7816 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 13.3951 14.7816 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 13.3951 14.7816 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 13.3951 14.7816 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 13.3951 14.7816 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 14.7816 16.3116 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.7816 16.3116 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.7816 16.3116 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.7816 16.3116 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.7816 16.3116 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.7816 16.3116 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 16.3116 18 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 16.3116 18 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 16.3116 18 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 16.3116 18 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 16.3116 18 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 16.3116 18 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 14.0712 18 0.5 0.8 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.0712 18 0.5 0.8 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.0712 18 0.5 0.8 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.0712 18 0.5 0.8 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.0712 18 0.5 0.8 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 14.0712 18 0.5 0.8 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 15.2749 18 0.8 1.2 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 0.8 1.2 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 0.8 1.2 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 0.8 1.2 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 0.8 1.2 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 0.8 1.2 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 15.2749 18 1.2 1.75 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 1.2 1.75 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 1.2 1.75 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 1.2 1.75 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 1.2 1.75 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 15.2749 18 1.2 1.75 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 18 20.4519 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 20.4519 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 20.4519 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 20.4519 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 20.4519 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 20.4519 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 20.4519 23.2379 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 20.4519 23.2379 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 20.4519 23.2379 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 20.4519 23.2379 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 20.4519 23.2379 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 20.4519 23.2379 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 23.2379 26.4034 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 26.4034 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 26.4034 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 26.4034 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 26.4034 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 26.4034 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 26.4034 30 0.25 0.5 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 26.4034 30 0.25 0.5 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 26.4034 30 0.25 0.5 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 26.4034 30 0.25 0.5 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 26.4034 30 0.25 0.5 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 26.4034 30 0.25 0.5 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 18 23.2379 0.5 0.8 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 23.2379 0.5 0.8 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 23.2379 0.5 0.8 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 23.2379 0.5 0.8 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 23.2379 0.5 0.8 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 23.2379 0.5 0.8 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 23.2379 30 0.5 0.8 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 30 0.5 0.8 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 30 0.5 0.8 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 30 0.5 0.8 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 30 0.5 0.8 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 23.2379 30 0.5 0.8 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 18 21.3414 0.8 1.2 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 0.8 1.2 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 0.8 1.2 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 0.8 1.2 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 0.8 1.2 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 0.8 1.2 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 21.3414 25.303 0.8 1.2 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 0.8 1.2 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 0.8 1.2 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 0.8 1.2 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 0.8 1.2 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 0.8 1.2 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 25.303 30 0.8 1.2 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 0.8 1.2 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 0.8 1.2 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 0.8 1.2 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 0.8 1.2 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 0.8 1.2 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 18 21.3414 1.2 1.75 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 1.2 1.75 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 1.2 1.75 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 1.2 1.75 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 1.2 1.75 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 18 21.3414 1.2 1.75 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 21.3414 25.303 1.2 1.75 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 1.2 1.75 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 1.2 1.75 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 1.2 1.75 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 1.2 1.75 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 21.3414 25.303 1.2 1.75 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 25.303 30 1.2 1.75 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 1.2 1.75 0.000001 0.005 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 1.2 1.75 0.005 0.00707107 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 1.2 1.75 0.00707107 0.01 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 1.2 1.75 0.01 0.0141421 12 13
+python3 -u -W ignore fase13v_umbral.py 50 1.5 9.0 25.303 30 1.2 1.75 0.0141421 0.02 12 13
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.06 0.3 7 8.13822 0.25 0.5 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 8.13822 0.25 0.5 0.000001 0.005 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 8.13822 0.25 0.5 0.005 0.00707107 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 8.13822 0.25 0.5 0.00707107 0.01 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 8.13822 0.25 0.5 0.01 0.0141421 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 8.13822 0.25 0.5 0.0141421 0.02 13 14
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.06 0.3 8.13822 9.46152 0.25 0.5 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 8.13822 9.46152 0.25 0.5 0.000001 0.005 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 8.13822 9.46152 0.25 0.5 0.005 0.00707107 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 8.13822 9.46152 0.25 0.5 0.00707107 0.01 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 8.13822 9.46152 0.25 0.5 0.01 0.0141421 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 8.13822 9.46152 0.25 0.5 0.0141421 0.02 13 14
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.06 0.3 9.46152 11 0.25 0.5 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 9.46152 11 0.25 0.5 0.000001 0.005 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 9.46152 11 0.25 0.5 0.005 0.00707107 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 9.46152 11 0.25 0.5 0.00707107 0.01 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 9.46152 11 0.25 0.5 0.01 0.0141421 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 9.46152 11 0.25 0.5 0.0141421 0.02 13 14
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.06 0.3 7 11 0.5 0.8 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 11 0.5 0.8 0.000001 0.005 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 11 0.5 0.8 0.005 0.00707107 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 11 0.5 0.8 0.00707107 0.01 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 11 0.5 0.8 0.01 0.0141421 13 14
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 7 11 0.5 0.8 0.0141421 0.02 13 14

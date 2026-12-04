@@ -1,0 +1,21 @@
+TEMPC=15:16 CAJA=0.15491933384829668,0.6,4.5,6.5,160,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+  … 100000 celdas, 49993 certificadas, 19.871 % del volumen, 736 s
+  … 200000 celdas, 99992 certificadas, 24.558 % del volumen, 1476 s
+  … 300000 celdas, 149991 certificadas, 26.413 % del volumen, 2212 s
+  … 400000 celdas, 199994 certificadas, 27.963 % del volumen, 2952 s
+  … 500000 celdas, 249994 certificadas, 36.806 % del volumen, 3687 s
+  … 600000 celdas, 299993 certificadas, 61.602 % del volumen, 4424 s
+  … 700000 celdas, 349992 certificadas, 77.513 % del volumen, 5162 s
+  … 800000 celdas, 399993 certificadas, 78.704 % del volumen, 5898 s
+  … 900000 celdas, 449991 certificadas, 80.772 % del volumen, 6634 s
+  … 1000000 celdas, 499993 certificadas, 81.838 % del volumen, 7368 s
+  … 1100000 celdas, 549993 certificadas, 86.075 % del volumen, 8103 s
+  … 1200000 celdas, 599991 certificadas, 88.605 % del volumen, 8838 s
+  … 1300000 celdas, 649992 certificadas, 90.399 % del volumen, 9574 s
+  … 1400000 celdas, 699994 certificadas, 93.492 % del volumen, 10311 s
+  … 1500000 celdas, 749991 certificadas, 100.031 % del volumen, 11046 s
+  … 1600000 celdas, 799994 certificadas, 103.724 % del volumen, 11780 s
+  … 1700000 celdas, 849993 certificadas, 122.536 % del volumen, 12519 s
+  … 1800000 celdas, 899991 certificadas, 138.312 % del volumen, 13260 s
+  … 1900000 celdas, 949993 certificadas, 143.604 % del volumen, 13998 s
+  … 2000000 celdas, 999996 certificadas, 154.873 % del volumen, 14736 s
