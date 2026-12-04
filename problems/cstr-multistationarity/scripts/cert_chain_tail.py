@@ -1,0 +1,42 @@
+"""Redo the tail of an existing chain certificate with smaller leaves.
+
+Keeps cells 0..k-1 of <chain.json>, and from the generator set NG of cell k on searches the chain
+again (same procedure as cert_chain_kk.py) with leaves of degree at most MAXD (default 2). Used for
+cells whose degree-3 certificate is too big for Lean on a 12 GB machine (KKGI_1549, KKGU_21).
+Usage: cert_chain_tail.py <classification.json> <id> <pattern> <chain.json> <k> <out.json> [maxlen]"""
+import json, os, sys, time
+os.environ.setdefault("MAXD", "2")
+import sympy as sp
+sys.path.insert(0, "scripts")
+import cert_chain_kk as CH, cert_fluxm as CM, classify as C
+
+src, nid, pat, chain_in, k, out = sys.argv[1], sys.argv[2], tuple(eval(sys.argv[3])), sys.argv[4], int(sys.argv[5]), sys.argv[6]
+maxlen = int(sys.argv[7]) if len(sys.argv) > 7 else 12
+net = {str(e["id"]): e for e in json.load(open(src))}[nid]
+old = json.load(open(chain_in))["cells"]
+n = len(pat); Y = sp.symbols(f"y0:{n}", positive=True); loc = {str(y): y for y in Y}
+cells = old[:k]
+NG = [sp.sympify(g, locals=loc) for g in old[k]["NG"]]
+dnet = {"n": n, "directed": C.directed(net), "reactions": []}
+cands = [h for h in CM.split_candidates(dnet) if not h.is_number] + [Y[i] - Y[j] for i in range(n) for j in range(i + 1, n)]
+cands += [-h for h in cands]
+if all(p != 0 for p in pat):
+    same = len(set(pat)) == 1
+    cands = [h for h in cands if not (same and sp.expand(h).as_coefficients_dict().get(1, 0) != 0)]
+t0 = time.time()
+for step in range(maxlen + 1):
+    r = CH.leaf(net, pat, [], NG)
+    if r:
+        cells.append({"HG": [], "NG": [str(g) for g in NG], "cert": r})
+        print(nid, "closed after", step, "extra splits", f"{time.time()-t0:.0f}s", flush=True)
+        json.dump({"method": "kkchain", "cells": cells}, open(out, "w")); break
+    if step == maxlen: print(nid, "FAIL", flush=True); break
+    found = None
+    for h in cands:
+        if any(sp.expand(h + g) == 0 or sp.expand(h - g) == 0 for g in NG): continue
+        r = CH.leaf(net, pat, [h], NG)
+        if r: found = (h, r); break
+    if not found: print(nid, "FAIL no split at step", step, flush=True); break
+    h, r = found
+    print(nid, "step", step, "cell", h, "> 0 closed, terms", len(r["terms"]), f"{time.time()-t0:.0f}s", flush=True)
+    cells.append({"HG": [str(h)], "NG": [str(g) for g in NG], "cert": r}); NG = NG + [-h]
