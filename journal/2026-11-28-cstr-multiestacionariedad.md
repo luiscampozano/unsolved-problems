@@ -295,3 +295,7 @@ Se cerró la observación de prioridad baja de la revisión de Gemini. `jac` y `
 - `CSTR.NondegMultistationary.real`: cada testigo no degenerado da dos estados estacionarios positivos distintos del campo real con determinante jacobiano (de Mathlib) distinto de cero.
 
 Axiomas: propext, Classical.choice, Quot.sound. Ambos módulos se importan desde `CSTR.lean`.
+
+## 3 de diciembre, noche: los 11 átomos coinciden con Joshi & Shiu
+
+Luis mandó una captura de la Figura 3 de Joshi & Shiu (2013, arXiv:1108.5238). Sus 11 átomos (en rojo) coinciden uno por uno con nuestros átomos 1–9, 90 y 91, salvo el nombre de las especies. Queda reproducido su resultado de dos reacciones; anotado en el README y en el paper.
