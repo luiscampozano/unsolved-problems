@@ -76,6 +76,9 @@ def trozos(cmd):
     if 'monotonia' in pre:   # prof O0 O1 TRS0 TRS1 s0 s1 T0 T1 → parte T
         T = np.linspace(float(a[7]), float(a[8]), 5)
         return [f"{pre}.py {' '.join(a[:7])} {T[i]:.6g} {T[i+1]:.6g}" for i in range(4)]
+    if 'fase13v' in pre:     # prof O0 O1 TRS0 TRS1 s0 s1 v0 v1 T0 T1 → parte v (geométrico) y T (mitad)
+        v = np.geomspace(float(a[7]), float(a[8]), 3); T0, T1 = float(a[9]), float(a[10]); Tm = (T0 + T1) / 2
+        return [f"{pre}.py {' '.join(a[:7])} {v[i]:.6g} {v[i+1]:.6g} {b:.6g} {e:.6g}" for i in range(2) for b, e in ((T0, Tm), (Tm, T1))]
     if 'fase13' in pre:      # prof O0 O1 TRS0 TRS1 s0 s1 T0 T1 → parte TRS
         g = np.geomspace(float(a[3]), float(a[4]), 5)
         return [f"{pre}.py {' '.join(a[:3])} {g[i]:.6g} {g[i+1]:.6g} {' '.join(a[5:])}" for i in range(4)]
