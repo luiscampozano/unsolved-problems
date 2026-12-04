@@ -58,13 +58,14 @@ theorem case_1549_cmmz (k : Fin 6 → ℝ) (u d x y : Fin 3 → ℝ) (hk : ∀ q
     have q11 := mul_eq_zero_of_right ((k 1*x 1^2) : ℝ) hh0
     have q12 := mul_eq_zero_of_right ((k 2*x 0^2) : ℝ) hh0
     have q13 := mul_eq_zero_of_right ((k 3*x 1) : ℝ) hh0
-    have q17 := mul_eq_zero_of_right ((k 1*x 1^2*z1^2) : ℝ) hh0
-    have q23 := mul_eq_zero_of_right ((-k 1*x 1^2*z0 + k 1*x 1^2) : ℝ) hh0
-    have q25 := mul_eq_zero_of_right ((-k 3*x 1*z0 + k 3*x 1) : ℝ) hh0
-    have q27 := mul_eq_zero_of_right ((-k 5*x 2^2*z0 + k 5*x 2^2) : ℝ) hh0
-    have q30 := mul_eq_zero_of_right ((-k 2*x 0^2*z0^2 + k 2*x 0^2*z0) : ℝ) hh0
-    have q55 := mul_eq_zero_of_right ((k 3*x 1*z1) : ℝ) hh0
-    have key : (0:ℝ) < 0 := by linear_combination (1/4 : ℝ) * t0 + (1/4 : ℝ) * t1 + (1/4 : ℝ) * t2 + (1/8 : ℝ) * t3 + (1/8 : ℝ) * t4 + (1/8 : ℝ) * t5 + (3/8 : ℝ) * t6 + (1/4 : ℝ) * t7 + (1/4 : ℝ) * q10 + (-1/2 : ℝ) * q11 + (1/8 : ℝ) * q12 + (-1 : ℝ) * q13 + (1/4 : ℝ) * q17 + (1/4 : ℝ) * q23 + (1/2 : ℝ) * q25 + (1/4 : ℝ) * q27 + (1/2 : ℝ) * q30 + (1/2 : ℝ) * q55
+    have q15 := mul_eq_zero_of_right ((k 5*x 2^2) : ℝ) hh0
+    have q18 := mul_eq_zero_of_right ((-k 2*x 0^2*z0^2 + k 2*x 0^2*z0) : ℝ) hh0
+    have q29 := mul_eq_zero_of_right ((k 1*x 1^2*z0) : ℝ) hh0
+    have q31 := mul_eq_zero_of_right ((k 3*x 1*z0) : ℝ) hh0
+    have q33 := mul_eq_zero_of_right ((k 5*x 2^2*z0) : ℝ) hh0
+    have q43 := mul_eq_zero_of_right ((k 3*x 1*z1) : ℝ) hh0
+    have q53 := mul_eq_zero_of_right ((k 1*x 1^2*z1^2) : ℝ) hh0
+    have key : (0:ℝ) < 0 := by linear_combination (1/4 : ℝ) * t0 + (1/4 : ℝ) * t1 + (1/4 : ℝ) * t2 + (1/8 : ℝ) * t3 + (1/8 : ℝ) * t4 + (1/8 : ℝ) * t5 + (3/8 : ℝ) * t6 + (1/4 : ℝ) * t7 + (1/4 : ℝ) * q10 + (-1/4 : ℝ) * q11 + (1/8 : ℝ) * q12 + (-1/2 : ℝ) * q13 + (1/4 : ℝ) * q15 + (1/2 : ℝ) * q18 + (-1/4 : ℝ) * q29 + (-1/2 : ℝ) * q31 + (-1/4 : ℝ) * q33 + (1/2 : ℝ) * q43 + (1/4 : ℝ) * q53
     exact absurd key (lt_irrefl 0)
   · have hhs0 : 0 < ((-z0 + z1) : ℝ) := by linarith
     have t0 := (mul_pos hhs0 hN0)
@@ -86,8 +87,13 @@ theorem case_1549_cmmz (k : Fin 6 → ℝ) (u d x y : Fin 3 → ℝ) (hk : ∀ q
     have t16 := (mul_pos (mul_pos (mul_pos hs0 hzp1) hs1) hkp2)
     have t17 := (mul_pos (mul_pos (mul_pos hs0 hhs0) hhs0) hkp2)
     have t18 := (mul_pos (mul_pos hs0 hs1) hkp5)
-    have q1 := mul_eq_zero_of_right ((-z0 + z1) : ℝ) zN2
-    have key : (0:ℝ) < 0 := by linear_combination (1/8 : ℝ) * t0 + (1/8 : ℝ) * t1 + (1/16 : ℝ) * t2 + (1/16 : ℝ) * t3 + (1/16 : ℝ) * t4 + (1/16 : ℝ) * t5 + (1/16 : ℝ) * t6 + (1/16 : ℝ) * t7 + (1/32 : ℝ) * t8 + (3/32 : ℝ) * t9 + (1/32 : ℝ) * t10 + (1/16 : ℝ) * t11 + (3/16 : ℝ) * t12 + (1/16 : ℝ) * t13 + (1/8 : ℝ) * t14 + (3/8 : ℝ) * t15 + (3/16 : ℝ) * t16 + (3/16 : ℝ) * t17 + (1/8 : ℝ) * t18 + (1/8 : ℝ) * q1
+    have q1 := mul_eq_zero_of_right ((z0^3 - z0^2*z1 - z0^2 + z0*z1) : ℝ) zN2
+    have q2 := mul_eq_zero_of_right ((z0^2*z1 - z0^2 - z0*z1 + z0) : ℝ) zN2
+    have q4 := mul_eq_zero_of_right ((-z0^3 + z0^2) : ℝ) zN2
+    have q5 := mul_eq_zero_of_right ((-z0^2*z1 + z0^2) : ℝ) zN2
+    have q6 := mul_eq_zero_of_right ((z0*z1^2 - z0*z1 - z1^2 + z1) : ℝ) zN2
+    have q13 := mul_eq_zero_of_right ((-z0^3 + 2*z0^2*z1 + z0^2 - z0*z1^2 - 2*z0*z1 + z1^2) : ℝ) zN2
+    have key : (0:ℝ) < 0 := by linear_combination (1/8 : ℝ) * t0 + (1/8 : ℝ) * t1 + (1/16 : ℝ) * t2 + (1/16 : ℝ) * t3 + (1/16 : ℝ) * t4 + (1/16 : ℝ) * t5 + (1/16 : ℝ) * t6 + (1/16 : ℝ) * t7 + (1/32 : ℝ) * t8 + (3/32 : ℝ) * t9 + (1/32 : ℝ) * t10 + (1/16 : ℝ) * t11 + (3/16 : ℝ) * t12 + (1/16 : ℝ) * t13 + (1/8 : ℝ) * t14 + (3/8 : ℝ) * t15 + (3/16 : ℝ) * t16 + (3/16 : ℝ) * t17 + (1/8 : ℝ) * t18 + (1/4 : ℝ) * q1 + (-1/8 : ℝ) * q2 + (1/8 : ℝ) * q4 + (-1/8 : ℝ) * q5 + (1/8 : ℝ) * q6 + (1/8 : ℝ) * q13
     exact absurd key (lt_irrefl 0)
 
 end CSTR.KKGI_1549
