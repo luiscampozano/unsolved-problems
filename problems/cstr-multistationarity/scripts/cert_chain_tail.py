@@ -8,7 +8,16 @@ import json, os, sys, time
 os.environ.setdefault("MAXD", "2")
 import sympy as sp
 sys.path.insert(0, "scripts")
-import cert_chain_kk as CH, cert_fluxm as CM, classify as C
+import cert_chain_kk as CH, cert_fluxm as CM, cert_kk2 as KK, classify as C
+
+# leaves: smallest degree first, and reject certificates too big for Lean on 12 GB
+CAP = {1: 10**9, 2: int(os.environ.get("CAP2", "1100")), 3: int(os.environ.get("CAP3", "500"))}
+def leaf(net, pat, HG, NG):
+    for D in range(1, int(os.environ.get("MAXD", "2")) + 1):
+        r = KK.find(net, pat, D, int(os.environ.get("KD", "2")), HG=tuple(HG), NG=tuple(NG))
+        if r and len(r["terms"]) <= CAP[D]: return r
+    return None
+CH.leaf = leaf
 
 src, nid, pat, chain_in, k, out = sys.argv[1], sys.argv[2], tuple(eval(sys.argv[3])), sys.argv[4], int(sys.argv[5]), sys.argv[6]
 maxlen = int(sys.argv[7]) if len(sys.argv) > 7 else 12
