@@ -20,7 +20,7 @@ def pruned(NG):
     key = tuple(str(g) for g in NG)
     if key not in _PR:
         import ng_prune
-        _PR[key] = ng_prune.prune(NG, Y)
+        _PR[key] = ng_prune.prune(NG, Y, pat)
     return _PR[key]
 def kfind(net, pat, D, HG, NG):
     S = pruned(NG)
@@ -55,6 +55,11 @@ cands = [h for h in CM.split_candidates(dnet) if not h.is_number] + [Y[i] - Y[j]
 if os.environ.get("EXTRA"):
     cands += [Y[i]*Y[j] - 1 for i in range(n) for j in range(i, n)]
     cands += [Y[i]*Y[j] - Y[k] for i in range(n) for j in range(i, n) for k in range(n) if k not in (i, j)]
+if os.environ.get("BOX"):  # cuts at constant levels, inside the pattern's range of each variable
+    lv = {-1: [sp.Rational(1, 4), sp.Rational(1, 2), sp.Rational(3, 4)], 1: [sp.Rational(3, 2), 2, 4]}
+    if os.environ.get("BOX") == "2":
+        lv = {-1: [sp.Rational(k, 8) for k in range(1, 8)], 1: [sp.Rational(5, 4), sp.Rational(3, 2), sp.Rational(7, 4), 2]}
+    cands = [Y[i] - c for i in range(n) for c in lv.get(pat[i], [])] + cands
 cands += [-h for h in cands]
 if all(p != 0 for p in pat):
     same = len(set(pat)) == 1
@@ -75,6 +80,18 @@ for step in range(maxlen + 1):
     if step == maxlen: print(nid, "FAIL", flush=True); break
     found = None
     ok = [h for h in cands if not any(sp.expand(h + g) == 0 or sp.expand(h - g) == 0 for g in NG)]
+    if os.environ.get("BAL"):  # only cuts that really split the current region, most balanced first
+        import random as _r
+        rr = _r.Random(step); fn = [sp.lambdify(Y, g) for g in NG]; pts = []
+        while len(pts) < 1500:
+            p_ = [rr.uniform(0, 1) if s < 0 else (10 ** rr.uniform(0, 2) if s > 0 else 10 ** rr.uniform(-2, 2)) for s in pat]
+            if all(f(*p_) >= -1e-12 for f in fn): pts.append(p_)
+        sc = []
+        for h in ok:
+            f = sp.lambdify(Y, h); fr = sum(1 for p_ in pts if f(*p_) > 0) / len(pts)
+            if 0.03 < fr < 0.97: sc.append((abs(fr - 0.5), str(h), h))
+        sc.sort(key=lambda t: (t[0], t[1])); ok = [t[2] for t in sc]
+        print("  step", step, "splitting candidates", len(ok), flush=True)
     if os.environ.get("TWOPASS"):  # degree 1 for every candidate first (fast), then the full leaf
         for h in ok:
             r = kfind(net, pat, 1, [h], NG)
