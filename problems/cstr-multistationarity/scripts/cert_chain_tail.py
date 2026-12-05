@@ -13,7 +13,8 @@ import cert_chain_kk as CH, cert_fluxm as CM, cert_kk2 as KK, classify as C
 # leaves: smallest degree first, and reject certificates too big for Lean on 12 GB
 CAP = {1: 10**9, 2: int(os.environ.get("CAP2", "1100")), 3: int(os.environ.get("CAP3", "500"))}
 def leaf(net, pat, HG, NG):
-    for D in range(1, int(os.environ.get("MAXD", "2")) + 1):
+    md = int(os.environ.get("MAXD", "2")) if HG else int(os.environ.get("CLOSED", os.environ.get("MAXD", "2")))
+    for D in range(1, md + 1):
         r = KK.find(net, pat, D, int(os.environ.get("KD", "2")), HG=tuple(HG), NG=tuple(NG))
         if r and len(r["terms"]) <= CAP[D]: return r
     return None
@@ -26,12 +27,20 @@ old = json.load(open(chain_in))["cells"]
 n = len(pat); Y = sp.symbols(f"y0:{n}", positive=True); loc = {str(y): y for y in Y}
 cells = old[:k]
 NG = [sp.sympify(g, locals=loc) for g in old[k]["NG"]]
+resume = os.environ.get("RESUME")
+if resume and os.path.exists(resume):
+    cells = json.load(open(resume))["cells"]
+    NG = [sp.sympify(g, locals=loc) for g in cells[-1]["NG"]] + [-sp.sympify(cells[-1]["HG"][0], locals=loc)]
+    print("resumed with", len(cells), "cells", flush=True)
 dnet = {"n": n, "directed": C.directed(net), "reactions": []}
 cands = [h for h in CM.split_candidates(dnet) if not h.is_number] + [Y[i] - Y[j] for i in range(n) for j in range(i + 1, n)]
 cands += [-h for h in cands]
 if all(p != 0 for p in pat):
     same = len(set(pat)) == 1
     cands = [h for h in cands if not (same and sp.expand(h).as_coefficients_dict().get(1, 0) != 0)]
+if os.environ.get("REV"): cands = cands[::-1]
+if os.environ.get("SEED"):
+    import random; random.Random(int(os.environ["SEED"])).shuffle(cands)
 t0 = time.time()
 for step in range(maxlen + 1):
     r = CH.leaf(net, pat, [], NG)
@@ -49,3 +58,4 @@ for step in range(maxlen + 1):
     h, r = found
     print(nid, "step", step, "cell", h, "> 0 closed, terms", len(r["terms"]), f"{time.time()-t0:.0f}s", flush=True)
     cells.append({"HG": [str(h)], "NG": [str(g) for g in NG], "cert": r}); NG = NG + [-h]
+    json.dump({"method": "kkchain", "cells": cells}, open(out + ".partial", "w"))
