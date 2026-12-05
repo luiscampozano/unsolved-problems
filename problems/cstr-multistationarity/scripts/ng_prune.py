@@ -1,24 +1,31 @@
-import json, sys, random, time
-sys.path.insert(0,'scripts')
+"""Pick the constraints g >= 0 (from a chain's NG list) that actually cut the region, by sampling.
+Used only to make the LP smaller; a certificate that uses fewer true hypotheses is still valid."""
+import os, random
 import sympy as sp
-def prune(NG, Y, n=4000, keep_min=0.002, seed=1):
-    """Indices of NG worth keeping: dropping g lets in at least keep_min of extra sample points."""
-    fn=[sp.lambdify(Y,g) for g in NG]; rnd=random.Random(seed)
-    pts=[[10**rnd.uniform(-2,2) for _ in Y] for _ in range(60000)]
-    vals=[[f(*p)<=1e-12 for f in fn] for p in pts]
-    S=list(range(len(NG)))
-    changed=True
+
+def prune(NG, Y, pat=None, n=60000, seed=1):
+    fn = [sp.lambdify(Y, g) for g in NG]; rnd = random.Random(seed)
+    pat = pat or tuple(int(x) for x in os.environ.get("PAT", "0,0,0").split(","))
+    def draw():
+        p = []
+        for s in pat:
+            if s < 0: p.append(rnd.uniform(0, 1))
+            elif s > 0: p.append(10 ** rnd.uniform(0, 2))
+            else: p.append(10 ** rnd.uniform(-2, 2))
+        return p
+    pts = [draw() for _ in range(n)]
+    vals = [[f(*p) >= -1e-12 for f in fn] for p in pts]
+    S = list(range(len(NG)))
+    changed = True
     while changed:
-        changed=False
+        changed = False
+        base = sum(1 for v in vals if all(v[j] for j in S))
         for i in sorted(S, key=lambda i: -sum(1 for v in vals if not v[i])):
-            rest=[j for j in S if j!=i]
-            base=sum(1 for v in vals if all(v[j] for j in S))
-            wo=sum(1 for v in vals if all(v[j] for j in rest))
-            if wo-base <= keep_min*len(pts)*0 + 0:  # removing i adds no sampled point
-                S=rest; changed=True; break
+            rest = [j for j in S if j != i]
+            if sum(1 for v in vals if all(v[j] for j in rest)) == base:
+                S = rest; changed = True; break
+    k = int(os.environ.get("PRUNEK", "0"))
+    if k:  # add back the k constraints that cut the most sample points on their own
+        extra = sorted((i for i in range(len(NG)) if i not in S), key=lambda i: -sum(1 for v in vals if not v[i]))[:k]
+        S = sorted(S + extra)
     return S
-if __name__=="__main__":
-    d=json.load(open(sys.argv[1])); c=d['cells'][-1]
-    Y=sp.symbols('y0:3',positive=True); loc={str(y):y for y in Y}
-    NG=[sp.sympify(g,locals=loc) for g in c['NG']]+[-sp.sympify(c['HG'][0],locals=loc)]
-    t=time.time(); S=prune(NG,Y); print(len(NG),"->",len(S),[str(NG[i]) for i in S], f"{time.time()-t:.0f}s")
