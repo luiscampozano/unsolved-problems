@@ -60,7 +60,8 @@ def registros():
 def listas():
     out = {}
     for f in sorted(glob.glob(os.path.join(TAREAS, '*.txt'))):
-        out[os.path.basename(f)] = [l.strip() for l in open(f) if l.strip()]
+        o = os.path.join(TAREAS, 'orig', os.path.basename(f))   # lista original si se editó la cola en marcha
+        out[os.path.basename(f)] = [l.strip() for l in open(o if os.path.exists(o) else f) if l.strip()]
     return out
 
 
