@@ -34,10 +34,16 @@ if resume and os.path.exists(resume):
     print("resumed with", len(cells), "cells", flush=True)
 dnet = {"n": n, "directed": C.directed(net), "reactions": []}
 cands = [h for h in CM.split_candidates(dnet) if not h.is_number] + [Y[i] - Y[j] for i in range(n) for j in range(i + 1, n)]
+if os.environ.get("EXTRA"):
+    cands += [Y[i]*Y[j] - 1 for i in range(n) for j in range(i, n)]
+    cands += [Y[i]*Y[j] - Y[k] for i in range(n) for j in range(i, n) for k in range(n) if k not in (i, j)]
 cands += [-h for h in cands]
 if all(p != 0 for p in pat):
     same = len(set(pat)) == 1
     cands = [h for h in cands if not (same and sp.expand(h).as_coefficients_dict().get(1, 0) != 0)]
+if os.environ.get("EXTRA"):
+    ex = [h for h in cands if len(sp.Add.make_args(sp.expand(h))) == 2 and sp.Poly(h, *Y).total_degree() == 2]
+    cands = ex + [h for h in cands if h not in ex]
 if os.environ.get("REV"): cands = cands[::-1]
 if os.environ.get("SEED"):
     import random; random.Random(int(os.environ["SEED"])).shuffle(cands)
@@ -50,10 +56,15 @@ for step in range(maxlen + 1):
         json.dump({"method": "kkchain", "cells": cells}, open(out, "w")); break
     if step == maxlen: print(nid, "FAIL", flush=True); break
     found = None
-    for h in cands:
-        if any(sp.expand(h + g) == 0 or sp.expand(h - g) == 0 for g in NG): continue
-        r = CH.leaf(net, pat, [h], NG)
-        if r: found = (h, r); break
+    ok = [h for h in cands if not any(sp.expand(h + g) == 0 or sp.expand(h - g) == 0 for g in NG)]
+    if os.environ.get("TWOPASS"):  # degree 1 for every candidate first (fast), then the full leaf
+        for h in ok:
+            r = KK.find(net, pat, 1, int(os.environ.get("KD", "2")), HG=(h,), NG=tuple(NG))
+            if r: found = (h, r); break
+    if not found:
+        for h in ok:
+            r = CH.leaf(net, pat, [h], NG)
+            if r: found = (h, r); break
     if not found: print(nid, "FAIL no split at step", step, flush=True); break
     h, r = found
     print(nid, "step", step, "cell", h, "> 0 closed, terms", len(r["terms"]), f"{time.time()-t0:.0f}s", flush=True)
