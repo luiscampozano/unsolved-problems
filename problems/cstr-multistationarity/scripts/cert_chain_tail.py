@@ -12,10 +12,28 @@ import cert_chain_kk as CH, cert_fluxm as CM, cert_kk2 as KK, classify as C
 
 # leaves: smallest degree first, and reject certificates too big for Lean on 12 GB
 CAP = {1: 10**9, 2: int(os.environ.get("CAP2", "1100")), 3: int(os.environ.get("CAP3", "500"))}
+_PR = {}
+def pruned(NG):
+    """Search with the constraints that actually cut the region (by sampling); the certificate is then
+    re-indexed to the full NG list (unused hypotheses are simply not used)."""
+    if not os.environ.get("PRUNE"): return list(range(len(NG)))
+    key = tuple(str(g) for g in NG)
+    if key not in _PR:
+        import ng_prune
+        _PR[key] = ng_prune.prune(NG, Y)
+    return _PR[key]
+def kfind(net, pat, D, HG, NG):
+    S = pruned(NG)
+    r = KK.find(net, pat, D, int(os.environ.get("KD", "2")), HG=tuple(HG), NG=tuple(NG[i] for i in S))
+    if r and len(S) < len(NG):
+        base = len(KK.CK.case(net, pat)[4]) + len(HG)
+        for t in r["terms"]:
+            t[2] = [c if c < base else base + S[c - base] for c in t[2]]
+    return r
 def leaf(net, pat, HG, NG):
     md = int(os.environ.get("MAXD", "2")) if HG else int(os.environ.get("CLOSED", os.environ.get("MAXD", "2")))
     for D in range(1, md + 1):
-        r = KK.find(net, pat, D, int(os.environ.get("KD", "2")), HG=tuple(HG), NG=tuple(NG))
+        r = kfind(net, pat, D, HG, NG)
         if r and len(r["terms"]) <= CAP[D]: return r
     return None
 CH.leaf = leaf
@@ -59,7 +77,7 @@ for step in range(maxlen + 1):
     ok = [h for h in cands if not any(sp.expand(h + g) == 0 or sp.expand(h - g) == 0 for g in NG)]
     if os.environ.get("TWOPASS"):  # degree 1 for every candidate first (fast), then the full leaf
         for h in ok:
-            r = KK.find(net, pat, 1, int(os.environ.get("KD", "2")), HG=(h,), NG=tuple(NG))
+            r = kfind(net, pat, 1, [h], NG)
             if r: found = (h, r); break
     if not found:
         for h in ok:
