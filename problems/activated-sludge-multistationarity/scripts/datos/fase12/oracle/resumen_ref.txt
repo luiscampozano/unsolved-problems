@@ -1,4 +1,4 @@
-# Oracle claude-calculo, res/b8t_ref: DEMOSTRADO. Índice (1-based) en tareas/b8t_ref.txt
+# Oracle claude-calculo, res/b8t_ref: DEMOSTRADO (24/24). Índice (1-based) en tareas/b8t_ref.txt
 1	DEMOSTRADO	TEMPC=17:18 CAJA=0.003,0.0577903,15,21.2132,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
 2	DEMOSTRADO	TEMPC=17:18 CAJA=0.003,0.0577903,15,21.2132,219.089,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
 3	DEMOSTRADO	TEMPC=17:18 CAJA=0.003,0.0577903,21.2132,30,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
@@ -16,4 +16,10 @@
 15	DEMOSTRADO	TEMPC=18:19 CAJA=0.0577903,0.154919,7.85266,9.4868,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
 16	DEMOSTRADO	TEMPC=18:19 CAJA=0.0577903,0.154919,7.85266,9.4868,219.089,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
 17	DEMOSTRADO	TEMPC=19:20 CAJA=0.003,0.0577903,15,21.2132,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+18	DEMOSTRADO	TEMPC=19:20 CAJA=0.003,0.0577903,15,21.2132,219.089,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
 19	DEMOSTRADO	TEMPC=19:20 CAJA=0.003,0.0577903,21.2132,30,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+20	DEMOSTRADO	TEMPC=19:20 CAJA=0.003,0.0577903,21.2132,30,219.089,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+21	DEMOSTRADO	TEMPC=19:20 CAJA=0.0577903,0.154919,6.5,7.85266,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+22	DEMOSTRADO	TEMPC=19:20 CAJA=0.0577903,0.154919,6.5,7.85266,219.089,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+23	DEMOSTRADO	TEMPC=19:20 CAJA=0.0577903,0.154919,7.85266,9.4868,160,219.089 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+24	DEMOSTRADO	TEMPC=19:20 CAJA=0.0577903,0.154919,7.85266,9.4868,219.089,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
