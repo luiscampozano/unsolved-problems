@@ -157,7 +157,31 @@ and
 \]
 a polynomial with positive coefficients, hence nonzero for positive $\kappa, \delta$. In Lean (\lean{CSTR.Unique3Two.det\_0}) the matrix is computed entry by entry by \lean{simp}, the determinant by \lean{Matrix.det\_fin\_two\_of} and \lean{ring}, and the sign by \lean{positivity}; \lean{CSTR.Unique3Two.unique\_0} then applies the formalized injectivity theorem.
 
-\paragraph{How a certificate reads.} In a sign case, say $z_A > 1$, $z_B < 1$, $z_C < 1$ for $z = y/x$, the rows $N_A > 0$, $-N_B > 0$, $-N_C > 0$, $U_A > 0$, $-U_B > 0$, $-U_C > 0$ are linear forms in the scaled rate constants $\kappa_j = k_j x^{a_j}$ with coefficients that are monomials in $z$. A certificate is a choice of nonnegative rational multipliers, each multiplied by a monomial in $z$ and in $z_i - 1$ of the right sign, such that the weighted sum of the rows, plus nonnegative multiples of the $\kappa_j$, is the zero polynomial. Since every summand is nonnegative and at least one is positive, the case cannot occur. The 557 three-species networks closed this way needed 12,493 certificate entries in total (cases and cells of splits).
+\paragraph{How a certificate reads.} In a sign case, say $z_A > 1$, $z_B < 1$, $z_C < 1$ for $z = y/x$, the rows $N_A > 0$, $-N_B > 0$, $-N_C > 0$, $U_A > 0$, $-U_B > 0$, $-U_C > 0$ are linear forms in the scaled rate constants $\kappa_j = k_j x^{a_j}$ with coefficients that are monomials in $z$. A certificate is a choice of nonnegative rational multipliers, each multiplied by a monomial in $z$ and in $z_i - 1$ of the right sign, such that the weighted sum of the rows, plus nonnegative multiples of the $\kappa_j$, is the zero polynomial. Since every summand is nonnegative and at least one is positive, the case cannot occur.
+
+\paragraph{A certificate in full (network 17 on two species).} Take $0 \rightleftharpoons 2A;\ A \rightleftharpoons 2A;\ A \rightleftharpoons B$ and the sign case $z_A < 1 < z_B$, i.e.\ at the second steady state $A$ is lower and $B$ is higher than at the first. With $\kappa_5 = k_5 x_A$ for $A \to B$ and $\kappa_6 = k_6 x_B$ for $B \to A$, the balance of $B$ gives exactly
+\[
+N_B = \kappa_5 (z_A - 1) - \kappa_6 (z_B - 1) = d_B x_B (z_B - 1) > 0 .
+\]
+The certificate is
+\[
+N_B + \kappa_5\,(1 - z_A) + \kappa_6\,(z_B - 1) \equiv 0 ,
+\]
+a sum of three positive quantities that vanishes identically, which is impossible. In words: $B$ is made only from $A$ and removed by outflow and by conversion back to $A$; if $A$ went down, $B$ cannot have gone up. Most certificates are of this kind, many as short as this one; the largest single certificate in the development has 1,825 terms (a cell of network 1545).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Family & networks & certificates\\
+\midrule
+Two reactions & 107 & 3,337\\
+Three reactions, two species & 57 & 228\\
+Three reactions, three species & 557 & 10,905\\
+\bottomrule
+\end{tabular}
+\caption{Certificates in the Lean development (one per sign case, or per cell when a case is split), counted from the Lean sources. Many have only a few terms; the largest has 1,825.}
+\end{table}
 
 \section{Results}\label{sec:results}
 
@@ -169,7 +193,7 @@ $A \rightleftharpoons B+C;\ A+D \rightleftharpoons E+F$,\quad
 $A \rightleftharpoons B+C;\ B+D \rightleftharpoons E+F$,\quad
 $A \rightleftharpoons B+C;\ 2D \rightleftharpoons E+F$,\quad
 $A \rightleftharpoons B+C;\ D+E \rightleftharpoons D+F$.
-An exhaustive enumeration of that partition, allowing even trivial, repeated and flow reactions, gives exactly these six. All of them are injective, which accounts for the difference $243$ versus $244$. The per-partition counts also show that the totals of \cite{JoshiShiuAtoms} include the decoupled networks (two reactions with no common species), although their Algorithm~6.4 says these are removed. All 35 multistationary networks and all 350 others are proved in Lean.
+An exhaustive enumeration of that partition, allowing even trivial, repeated and flow reactions, gives exactly these six. All of them are injective, which accounts for the difference $243$ versus $244$. The per-partition counts also show that the totals of \cite{JoshiShiuAtoms} include the decoupled networks (two reactions with no common species), although their Algorithm~6.4 says these are removed. The full per-partition comparison is Appendix~\ref{app:partitions}. All 35 multistationary networks and all 350 others are proved in Lean.
 
 \subsection{Three reactions on two species}
 Of the 151 networks, 81 are multistationary: 77 inherit from a multistationary two-reaction network and four do not,
@@ -249,6 +273,10 @@ All code, catalogs, Lean sources and the review are at \repo.
 
 
 \appendix
+\section{Two-reaction networks by molecularity partition}\label{app:partitions}
+Counts of the two-reaction networks by total molecularity $m$ and by the partition of $m$ given by the number of molecules of each species, compared with Table~2 of \cite{JoshiShiuAtoms} (column JS). They agree except in the partition $(2,1,1,1,1,1)$, shown in bold (Section~\ref{sec:two}). The last three columns give our classification; ``other unique'' are the non-injective networks with at most one positive steady state (certificates).
+{\small\input{app_partitions.tex}}
+
 \section{Multistationary networks that do not inherit}\label{app:nonherited}
 The 268 multistationary networks (4 on two species, 264 on three) that do not contain a smaller multistationary network from the catalogs, with the Lean theorem holding the witness. Identifiers refer to \texttt{catalog/classification\_r3\_n2.json} and \texttt{classification\_r3\_n3.json}.
 {\small\input{app_nonherited.tex}}

@@ -63,3 +63,22 @@ with open("paper/app_atoms.tex", "w") as out:
         out.write(f"{k} & ${tex_arrow(a)}$ & \\texttt{{\\footnotesize {doc[a].replace('_', chr(92)+'_')}}}\\\\\n")
     out.write("\\bottomrule\n\\end{longtable}\n")
 print("atoms:", len(atoms))
+
+# --- two-reaction networks by molecularity partition (Appendix A), compared with Joshi-Shiu Table 2:
+# all partitions agree except (2,1,1,1,1,1), where they list 7 and we find 6 (see README).
+import collections
+d = json.load(open("catalog/classification.json")); d = d if isinstance(d, list) else list(d.values())
+def part(x):
+    c = collections.Counter(s for a, b in x["reactions"] for s in a + b)
+    return tuple(sorted(c.values(), reverse=True))
+T = collections.defaultdict(collections.Counter)
+for x in d: T[(x["m"], part(x))][x["status"]] += 1
+rows = sorted(T.items(), key=lambda kv: (kv[0][0], [-v for v in kv[0][1]]))
+out = ["\\begin{longtable}{@{}rlrrrrr@{}}", "\\toprule", "$m$ & partition & ours & JS & multistat. & injective & other unique\\\\", "\\midrule", "\\endhead"]
+for (m, p), c in rows:
+    tot = sum(c.values()); js = tot + 1 if p == (2, 1, 1, 1, 1, 1) else tot
+    mark = "\\textbf{%d}" % js if js != tot else str(js)
+    out.append(f"{m} & $({','.join(map(str, p))})$ & {tot} & {mark} & {c['multistationary']} & {c['injective']} & {c['undecided']}\\\\")
+out += ["\\midrule", f" & total & {len(d)} & {len(d) + 1} & {sum(c['multistationary'] for c in T.values())} & {sum(c['injective'] for c in T.values())} & {sum(c['undecided'] for c in T.values())}\\\\", "\\bottomrule", "\\end{longtable}"]
+open("paper/app_partitions.tex", "w").write("\n".join(out) + "\n")
+print("partitions:", len(rows))

@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℚ}{{$\mathbb{Q}$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {κ}{{$\kappa$}}1 {δ}{{$\delta$}}1 {ρ}{{$\rho$}}1 {ᵢ}{{$_i$}}1 {∏}{{$\prod$}}1}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cstr-multistationarity}}
+
+\title{Multiestacionariedad de redes bimoleculares completamente abiertas\\ con tres reacciones reversibles,\\ clasificada y verificada en Lean~4}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{Diciembre de 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+¿Qué redes de reacciones químicas, con cinética de acción de masas en un reactor continuo de tanque agitado en el que todas las especies entran y salen (una red completamente abierta, o CFSTR), admiten más de un estado estacionario positivo? Joshi y Shiu respondieron esta pregunta para las redes bimoleculares con dos reacciones reversibles. Aquí extendemos la clasificación a tres reacciones bimoleculares reversibles sobre dos y sobre tres especies. De las 151 redes con dos especies, 81 son multiestacionarias y 70 tienen a lo sumo un estado estacionario positivo; de las 1.863 redes con tres especies, 1.022 son multiestacionarias y 841 tienen a lo sumo un estado estacionario positivo. También reproducimos la clasificación de dos reacciones, con 385 redes en lugar de las 386 reportadas, y listamos los 394 átomos de multiestacionariedad contenidos en estas familias. Cada afirmación está demostrada en el asistente de pruebas Lean~4 con Mathlib y revisada por su núcleo, usando solo los axiomas estándar: un testigo racional exacto para cada red multiestacionaria, con prueba de no degeneración; el criterio de inyectividad de Craciun y Feinberg, formalizado, para las redes inyectivas; certificados exactos de imposibilidad, caso por caso, para las redes restantes; y, para las cinco redes en que falló la búsqueda de certificados, una reducción de los estados estacionarios a los ceros de una sola función real cuya pendiente tiene signo fijo en cada cero. Este último argumento es una forma del método del signo del determinante de Conradi, Feliu, Mincheva y Wiuf que evita el grado de Brouwer, que aún no está en Mathlib.
+\end{abstract}
+
+\section{Introducción}
+
+Un reactor continuo de tanque agitado (CSTR) es \emph{multiestacionario} cuando, para alguna elección de las constantes de velocidad y de la alimentación, tiene dos o más estados estacionarios positivos. Es la forma matemática de los fenómenos de ignición y extinción de la ingeniería de reactores. Con cinética de acción de masas la pregunta es decidible en principio para cada red fija (es un enunciado de la aritmética real), pero no hay una caracterización general, y decidirla en la práctica para una sola red puede ser difícil \cite{JoshiShiuSurvey}.
+
+Joshi y Shiu propusieron estudiar la pregunta mediante los \emph{átomos de multiestacionariedad}: redes multiestacionarias mínimas, que hacen multiestacionaria a toda red que las contenga \cite{JoshiShiuAtoms}. Clasificaron las redes bimoleculares completamente abiertas con una reacción \cite{JoshiOne} y con dos reacciones reversibles \cite{JoshiShiuAtoms}, y ellos y otros autores han tratado otras clases pequeñas \cite{JoshiShiuSmall,TangXu,PanteaVoitiuk,JiaoTangZeng,Peng}. Hasta donde pudimos encontrar, la clase de tres reacciones reversibles seguía abierta. Trabajos recientes sobre redes completamente abiertas con más reacciones todavía se apoyan en los catálogos de una y dos reacciones y en la herencia \cite{YaoSadeghimaneshEngland}.
+
+\paragraph{Resultados.} Clasificamos las redes bimoleculares completamente abiertas con tres reacciones reversibles (sin contar las de flujo) sobre dos especies (151 redes) y sobre tres especies (1.863 redes), salvo renombrar las especies (Tabla~\ref{tab:summary}). Reproducimos la clasificación de dos reacciones de \cite{JoshiShiuAtoms} con una corrección (385 redes, no 386; Sección~\ref{sec:two}). Listamos 394 átomos contenidos en estas familias y demostramos su minimalidad.
+
+\paragraph{Verificación formal.} Cada afirmación de la clasificación es un teorema de Lean~4 \cite{Lean4} con Mathlib \cite{Mathlib}, revisado por el núcleo de Lean, que depende solo de los axiomas \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}. El álgebra computacional, la programación lineal y los resolvedores SMT \cite{Z3} se usaron para \emph{encontrar} testigos y certificados; ninguno de ellos forma parte de la confianza de las pruebas finales. Hasta donde sabemos, esta es la primera clasificación de multiestacionariedad verificada por computadora para una familia de redes de reacciones.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Familia & Redes & Multiestacionarias & \multicolumn{3}{c}{A lo sumo un estado estacionario positivo}\\
+\cmidrule(l){4-6}
+ & & & inyectivas & certificados & una variable\\
+\midrule
+Dos reacciones, cualquier nº de especies & 385 & 35 & 243 & 107 & --\\
+Tres reacciones, dos especies & 151 & 81 & 13 & 57 & --\\
+Tres reacciones, tres especies & 1.863 & 1.022 & 279 & 557 & 5\\
+\bottomrule
+\end{tabular}
+\caption{Clasificación de las redes bimoleculares completamente abiertas con reacciones reversibles. Cada entrada está demostrada en Lean; las tres últimas columnas indican el método de la prueba de unicidad (Sección~\ref{sec:unique}). La lista completa, con el teorema de Lean de cada red, es \texttt{catalog/final\_classification.json} en el repositorio.}
+\label{tab:summary}
+\end{table}
+
+\section{Planteamiento}\label{sec:setting}
+
+\paragraph{Redes.} Un \emph{complejo} es una combinación entera no negativa de las especies con molecularidad total a lo sumo dos ($0$, $A$, $2A$, $A+B$, \dots). Una reacción reversible que no es de flujo es un par no ordenado de complejos distintos $y \rightleftharpoons y'$ que no es de la forma $0 \rightleftharpoons X$ para una sola especie $X$ (esas son las reacciones de flujo, presentes para todas las especies). Una red de nuestras familias es un conjunto de $r \in \{2,3\}$ reacciones reversibles distintas, que no son de flujo, que usan cada una de las $n$ especies; las redes se cuentan salvo permutación de las especies. Cada reacción reversible aporta dos reacciones dirigidas.
+
+\paragraph{Dinámica.} Para reacciones dirigidas $a_j \to b_j$ ($j = 1, \dots, m$) con constantes de velocidad $k_j > 0$, entradas $u_i > 0$ y tasas de salida $d_i > 0$, el sistema de acción de masas completamente abierto es
+\begin{equation}\label{eq:field}
+\dot x = f(x) := u - d \circ x + \sum_{j=1}^{m} k_j\, x^{a_j} (b_j - a_j), \qquad x \in \R^n_{>0},
+\end{equation}
+donde $x^{a} = \prod_i x_i^{a_i}$ y $\circ$ es el producto componente a componente. Un \emph{estado estacionario positivo} es un cero de $f$ en $\R^n_{>0}$.
+
+\begin{definition}
+Una red es \emph{multiestacionaria} si para algunos $k, u, d$ positivos el campo \eqref{eq:field} tiene dos estados estacionarios positivos distintos, y es \emph{multiestacionaria no degenerada} si además el jacobiano $Df$ es invertible en ambos. Tiene \emph{a lo sumo un estado estacionario positivo} si para todos los $k, u, d$ positivos cualesquiera dos estados estacionarios positivos coinciden.
+\end{definition}
+
+En el segundo caso no afirmamos que exista un estado estacionario: con autocatálisis (por ejemplo $A \to 2A$) puede no haber ninguno para algunos parámetros. La multiestacionariedad no degenerada de una red obtenida al quitar reacciones o especies se hereda a la red mayor \cite{JoshiShiuAtoms,BanajiPantea}. Nuestra clasificación no depende de este hecho (cada red multiestacionaria tiene su propio testigo), pero motiva la siguiente noción: un \emph{átomo} es una red multiestacionaria tal que ninguna de las redes que resultan de quitarle una reacción o una especie es multiestacionaria.
+
+\section{Métodos}\label{sec:methods}
+
+\subsection{Enumeración}
+Para cada familia generamos todos los conjuntos de reacciones reversibles (que no son de flujo) sobre las especies dadas y conservamos un representante por cada clase bajo permutaciones de las especies. Así se obtienen 385 redes de dos reacciones (con hasta ocho especies), 151 redes de tres reacciones con exactamente dos especies y 1.863 con exactamente tres especies.
+
+\subsection{Redes multiestacionarias: testigos exactos}
+Si se fijan primero los dos estados estacionarios $x \neq y$, las condiciones $f(x) = f(y) = 0$ son lineales en $(k, u, d)$. Un testigo es entonces un punto racional positivo de un cono poliédrico, que se encuentra probando pares candidatos $(x, y)$ y resolviendo un programa lineal, y luego se redondea a una solución racional exacta. En Lean, el enunciado \lean{Multistationary n rx} afirma que existen $k, u, d$ racionales positivos y $x, y$ positivos distintos con $f(x) = f(y) = 0$; cada testigo se comprueba evaluando en el núcleo (\lean{decide +kernel}, sin \lean{native\_decide}). Para tres redes (724, 772 y 845, con tres especies) la región multiestacionaria es demasiado pequeña para encontrarla al azar, y los testigos vienen de modelos que devolvió Z3 \cite{Z3}, convertidos en exactos; otras dos (911 y 1103) se encontraron con un programa lineal en $(k, u, d)$ para $(x, y)$ fijos.
+
+\paragraph{No degeneración.} El predicado \lean{NondegMultistationary} agrega que el determinante del jacobiano es distinto de cero en ambos estados. El jacobiano y su determinante se calculan con fórmulas explícitas sobre listas en $\Q$; demostramos (\lean{CSTR.detL\_eq\_det}, \lean{CSTR.jac\_is\_jacobian}) que la fórmula del determinante coincide con \lean{Matrix.det} de Mathlib y que cada entrada del jacobiano es la derivada parcial (\lean{HasDerivAt}) del campo real \eqref{eq:field}. Toda red multiestacionaria de las tres familias, y todo átomo, está demostrada multiestacionaria no degenerada.
+
+\subsection{A lo sumo un estado estacionario}\label{sec:unique}
+
+\paragraph{Inyectividad.} Formalizamos el criterio de Craciun y Feinberg \cite{CraciunFeinberg}: escribiendo $f(x) - f(y) = M(\kappa, \delta)(\log x - \log y)$ con $\kappa, \delta$ positivos (usando $e^s - 1 = s\,g(s)$ con $g > 0$), el campo es inyectivo en $\R^n_{>0}$ siempre que $\det M(\kappa, \delta) \neq 0$ para todos los $\kappa, \delta$ positivos (\lean{CSTR.Inj.injective\_of\_det\_ne\_zero}). Para cada red inyectiva el determinante se expande en un polinomio con coeficientes positivos, que se cierra con \lean{positivity}.
+
+\paragraph{Certificados por caso de signo.} Para las redes no inyectivas, sea $z_i = y_i/x_i$ y $\kappa_j = k_j x^{a_j}$. Las ecuaciones de estado estacionario en $x$ y en $y$ se convierten, exactamente, en $N_i(z, \kappa) = d_i x_i (z_i - 1)$ y $U_i(z, \kappa) = u_i (z_i - 1)$, lineales en $\kappa$. Se fija un patrón de signos $p \in \{-1, 0, 1\}^n \setminus \{0\}$ para $z - 1$; entonces $p_i N_i > 0$ y $p_i U_i > 0$ (o $= 0$). Un \emph{certificado} es una identidad polinomial
+\[
+\sum c \cdot m(z) \cdot (\text{fila}) + \sum e \cdot m(z) \cdot \kappa_j \equiv 0
+\]
+con $c, e \ge 0$ racionales, algún coeficiente de fila positivo, y multiplicadores $m(z)$ que son productos de cantidades positivas ($z_i$, $p_i(z_i - 1)$ y, más adelante, constantes de velocidad). Cada término es no negativo y uno es positivo, así que el caso es imposible. Los certificados se encuentran con programación lineal y se comprueban de forma exacta. Cuando no existe para un caso, el caso se divide según el signo de un polinomio (la diferencia de equilibrio $z^a - z^b$ de un par reversible, tras reemplazar las constantes del par por su flujo neto; o una diferencia de monomios), recursivamente hasta profundidad tres, y cada celda recibe su propio certificado. En Lean cada red da un teorema \lean{atmostone\_<id>}: para todos los parámetros positivos, dos estados estacionarios positivos son iguales. La prueba deriva las filas con \lean{linear\_combination}, construye cada término con \lean{mul\_pos} y cierra con \lean{linarith}.
+
+\paragraph{Reducción a una variable.} Para cinco redes con tres especies (1148, 1275, 1547, 1550 y 1568) todas las búsquedas de certificados fallaron en el caso en que las tres concentraciones disminuyen. Se demuestran con otro argumento, que cubre todos los casos de signo a la vez.
+
+\begin{lemma}[\lean{CSTR.one\_crossing}]\label{lem:crossing}
+Sea $\Psi$ continua en un intervalo $I$, derivable en cada cero de $\Psi$, con $\Psi'(t) > 0$ en cada cero $t \in I$ (o $\Psi'(t) < 0$ en cada cero). Entonces $\Psi$ tiene a lo sumo un cero en $I$.
+\end{lemma}
+
+Los estados estacionarios se parametrizan con una concentración $t$ a lo largo de la curva definida por $n - 1$ de las ecuaciones: las otras concentraciones son raíces positivas explícitas de cuadráticas (1547, 1550, 1148), funciones racionales (1275) o, para la 1568, la única raíz positiva de una cuártica, cuya derivada viene del teorema de la función implícita (\lean{CSTR.implicit\_hasDerivAt}, construido sobre \lean{implicitFunctionOfBivariate} de Mathlib). Los estados estacionarios son los ceros de la ecuación restante $\Psi(t)$ en un intervalo. Derivando las relaciones que los definen se obtiene una identidad
+\[
+\Psi'(t) \cdot D(t) = -c \cdot \det(-Df)
+\]
+en cada cero, con $D(t) > 0$ y una constante $c$ de signo fijo. Finalmente, $\det(-Df) > 0$ en cada estado estacionario positivo: tras eliminar algunos parámetros con las ecuaciones de estado estacionario, un múltiplo positivo de $\det(-Df)$ es una combinación no negativa de términos positivos, por un certificado exacto de programación lineal (para la 1148, tras dividir en cinco casos de signo). El Lema~\ref{lem:crossing} da entonces a lo sumo un estado estacionario. Es el principio del signo del determinante de Conradi, Feliu, Mincheva y Wiuf \cite{Conradi}, que ellos demuestran con el grado de Brouwer; la reducción a una variable permite demostrarlo en Lean tal como está.
+
+\subsection{Átomos}
+A partir de las 1.138 redes multiestacionarias de las tres familias, buscamos subredes multiestacionarias mínimas quitando reacciones dirigidas o especies, con memoria compartida. Cada átomo está certificado como multiestacionario (con testigo no degenerado) en Lean. Su minimalidad equivale a que cada una de las redes que resultan de quitarle una reacción o una especie tenga a lo sumo un estado estacionario positivo: 811 redes distintas en total, cada una demostrada en Lean con los mismos certificados.
+
+\section{Las cinco redes demostradas por reducción a una variable}\label{sec:hand}
+Para estas cinco redes la búsqueda de certificados falló en el caso de signo en que las tres concentraciones disminuyen ($z < 1$ en cada componente), incluso con multiplicadores que incluyen constantes de velocidad, cadenas de hasta 60 divisiones de grado 2 a 4 y unas seis horas de búsqueda por red. Cada prueba sigue la Sección~\ref{sec:unique}: parametrizar los estados estacionarios con una concentración, identificar la derivada de la función reducida con $-\det(-Df)$ salvo un factor positivo, y certificar $\det(-Df) > 0$ en los estados estacionarios. Cada teorema final tiene el mismo enunciado que los teoremas por certificados y depende solo de los axiomas estándar. En toda la sección, $a, b, c$ denotan las concentraciones de $A, B, C$.
+
+\paragraph{Red 1275: $A \rightleftharpoons A+B;\ 2A \rightleftharpoons B;\ A+B \rightleftharpoons 2C$} (módulos \lean{Hand1275*}). Dos combinaciones lineales constantes de los tres balances dan $b$ y $c$ como funciones racionales de $a$, así que los estados estacionarios son los ceros admisibles de un polinomio $P(a)$ de grado seis (multiplicado por un denominador para evitar divisiones en Lean). Los valores admisibles de $a$ forman un intervalo. Eliminando tres parámetros con los balances, $(d_C + 4k\,c)\det(-Df)$ es una combinación no negativa de términos positivos (certificado exacto), así que $\det(-Df) > 0$ en los estados estacionarios. La identidad de la función implícita $P'\cdot\mathrm{den} - 2kP = 2d\cdot\mathrm{den}^2\det(-Df)$ da $P' > 0$ en cada cero admisible, y el Lema~\ref{lem:crossing} concluye (\lean{CSTR.Hand1275.atmostone\_1275}).
+
+\paragraph{Red 1550: $A \rightleftharpoons 2B;\ 2A \rightleftharpoons C;\ A+C \rightleftharpoons B$} (módulos \lean{Hand1550*}). El balance de $C$ da $c$ como función racional de $a$ y $b$. Una combinación de los balances de $B$ y $C$ con coeficientes que dependen de $a$ es una cuadrática $q_a b^2 + q_b b = q_c$ con $q_a, q_b, q_c > 0$ para todo $a > 0$, así que $b = b(a)$ es su única raíz positiva. Los estados estacionarios son los ceros de $\Psi(a) = f_A(a, b(a), c(a))$. Las derivadas de $b$ y $c$ salen de derivar sus relaciones (usando la unicidad de la derivada), y sobre la curva $\Psi'(a)\,(2q_a b + q_b) = -\det(-Df)$. En un estado estacionario $a\,c\,\det(-Df)$ es una combinación positiva de las entradas (certificado exacto), así que $\Psi$ tiene pendiente negativa en cada cero (\lean{CSTR.Hand1550.atmostone\_1550}).
+
+\paragraph{Red 1547: $A \rightleftharpoons 2B;\ 2A \rightleftharpoons B;\ A+B \rightleftharpoons 2C$} (módulos \lean{Hand1547*}). La diferencia de los balances de $A$ y $B$ es $3k\,b^2 + (d_B + 3k')\,b = h(a)$ con $h$ creciente, y el balance de $C$ es $2k''c^2 + d_C c = u_C + 2k'''ab$; $b$ y $c$ son las raíces positivas, y los estados estacionarios son los ceros de $\Psi = f_A + f_C/2$ en el intervalo donde $h(a) > 0$. Sobre la curva $\Psi' \cdot (6kb + d_B + 3k')(4k''c + d_C) = -\det(-Df)$, y tras eliminar tres parámetros $(d_C + 4k''c)\det(-Df)$ es una combinación positiva (certificado exacto) (\lean{CSTR.Hand1547.atmostone\_1547}).
+
+\paragraph{Red 1568: $A \rightleftharpoons 2B;\ 2A \rightleftharpoons C;\ B \rightleftharpoons 2C$} (módulos \lean{Hand1568*}, \lean{HandImplicit}). Aquí $b$ no tiene fórmula cerrada a lo largo de la curva: resuelve una cuártica. El balance de $C$ da $c = c(a, b)$ como raíz positiva, y $F(a, b) = f_B(a, b, c(a, b))$ tiene exactamente un cero positivo $b = Y(a)$ para cada $a > 0$: existencia por el teorema del valor intermedio y unicidad por un argumento algebraico. La derivada de $Y$ viene del teorema de la función implícita (\lean{CSTR.implicit\_hasDerivAt}, construido sobre \lean{implicitFunctionOfBivariate} de Mathlib), que es la razón principal por la que esta red necesitó infraestructura nueva. Sobre la curva $\Psi' D = -\det(-Df)$ con $D = \partial(f_B, f_C)/\partial(b, c) > 0$, y $\det(-Df) > 0$ en cada estado estacionario por un certificado exacto tras eliminar tres parámetros (\lean{CSTR.Hand1568.atmostone\_1568}).
+
+\paragraph{Red 1148: $A \rightleftharpoons 2A;\ 2A \rightleftharpoons B+C;\ 2B \rightleftharpoons 2C$} (módulos \lean{Hand1148*}). Aquí el parámetro es $b$. $f_B - f_C = 0$ da $c$ como la raíz positiva de una cuadrática cuyo término constante crece con $b$, y $f_B + f_C = 0$ da $2k\,a^2$ como función creciente de $b$; así que los $b$ admisibles forman un intervalo. Sobre la curva $\Psi' \cdot 4k\,a\,(d_C + 8k'c) = -2\det(-Df)$. Todos los términos negativos de $\det(-Df)$ llevan la constante autocatalítica de $A \to 2A$, y $\det(-Df) > 0$ se demuestra dividiendo según los signos del flujo neto de $2A \rightleftharpoons B+C$, de una diferencia de dos bloques del determinante y del flujo neto de $2B \rightleftharpoons 2C$, con un certificado exacto en cada uno de los cinco casos resultantes (\lean{CSTR.Hand1148.atmostone\_1148}).
+
+En los cinco casos la reducción cubre todos los patrones de signo a la vez, así que estas redes no necesitan análisis por casos de signo.
+
+\section{Ejemplos desarrollados}\label{sec:examples}
+
+\paragraph{Un testigo (red 724).} La red $A \rightleftharpoons A+B;\ A \rightleftharpoons B;\ A \rightleftharpoons 2C$ tiene las reacciones dirigidas $A \to A+B$, $A+B \to A$, $A \to B$, $B \to A$, $A \to 2C$, $2C \to A$ con constantes $k_1, \dots, k_6$. El campo \eqref{eq:field} es
+\begin{align*}
+f_A &= u_A - d_A a - k_3 a + k_4 b - k_5 a + k_6 c^2,\\
+f_B &= u_B - d_B b + k_1 a - k_2 ab + k_3 a - k_4 b,\\
+f_C &= u_C - d_C c + 2k_5 a - 2k_6 c^2 .
+\end{align*}
+El testigo de Lean \lean{CSTR.Catalog3ThreeZ3.net\_724} toma
+\[
+k = \Big(\tfrac{57740689}{28656},\ \tfrac{1831}{1791},\ \tfrac{95}{16},\ 16,\ \tfrac{387}{16},\ \tfrac{113}{8}\Big),\quad
+u = (1, 1, 1),\quad d = \Big(1,\ \tfrac{16039}{8},\ \tfrac{169}{8}\Big),
+\]
+y los dos estados estacionarios $x = (1, 1, 1)$ e $y = \big(\tfrac18, \tfrac{257}{2048}, \tfrac14\big)$. Ambos cumplen $f = 0$ exactamente. El determinante del jacobiano vale $\tfrac{39403664873}{101888} > 0$ en $x$ y $-\tfrac{39447942115}{101888} < 0$ en $y$ (signos opuestos), así que ambos estados son no degenerados. El núcleo comprueba las dos evaluaciones de $f$ calculando en $\Q$. El muestreo al azar (20.000 estados estacionarios por red) nunca encontró esta región; Z3 sí.
+
+\paragraph{Una red inyectiva (red 0 con dos especies).} Para $0 \rightleftharpoons 2A;\ 0 \rightleftharpoons A+B;\ 0 \rightleftharpoons 2B$ la matriz del criterio es
+\[
+M(\kappa, \delta) = \begin{pmatrix} -\delta_1 - 4\kappa_2 - \kappa_4 & -\kappa_4\\ -\kappa_4 & -\delta_2 - \kappa_4 - 4\kappa_6 \end{pmatrix},
+\]
+y
+\[
+\det M = 4\kappa_2\kappa_4 + 16\kappa_2\kappa_6 + 4\kappa_2\delta_2 + 4\kappa_4\kappa_6 + \kappa_4\delta_1 + \kappa_4\delta_2 + 4\kappa_6\delta_1 + \delta_1\delta_2,
+\]
+un polinomio con coeficientes positivos, que por lo tanto no se anula para $\kappa, \delta$ positivos. En Lean (\lean{CSTR.Unique3Two.det\_0}) la matriz se calcula entrada por entrada con \lean{simp}, el determinante con \lean{Matrix.det\_fin\_two\_of} y \lean{ring}, y el signo con \lean{positivity}; \lean{CSTR.Unique3Two.unique\_0} aplica luego el teorema de inyectividad formalizado.
+
+\paragraph{Cómo se lee un certificado.} En un caso de signo, por ejemplo $z_A > 1$, $z_B < 1$, $z_C < 1$ para $z = y/x$, las filas $N_A > 0$, $-N_B > 0$, $-N_C > 0$, $U_A > 0$, $-U_B > 0$, $-U_C > 0$ son formas lineales en las constantes escaladas $\kappa_j = k_j x^{a_j}$, con coeficientes que son monomios en $z$. Un certificado es una elección de multiplicadores racionales no negativos, cada uno multiplicado por un monomio en $z$ y en $z_i - 1$ con el signo adecuado, tal que la suma ponderada de las filas, más múltiplos no negativos de los $\kappa_j$, es el polinomio cero. Como cada sumando es no negativo y al menos uno es positivo, el caso no puede ocurrir.
+
+\paragraph{Un certificado completo (red 17 con dos especies).} Tomemos $0 \rightleftharpoons 2A;\ A \rightleftharpoons 2A;\ A \rightleftharpoons B$ y el caso de signo $z_A < 1 < z_B$, es decir, en el segundo estado estacionario $A$ está más bajo y $B$ más alto que en el primero. Con $\kappa_5 = k_5 x_A$ para $A \to B$ y $\kappa_6 = k_6 x_B$ para $B \to A$, el balance de $B$ da exactamente
+\[
+N_B = \kappa_5 (z_A - 1) - \kappa_6 (z_B - 1) = d_B x_B (z_B - 1) > 0 .
+\]
+El certificado es
+\[
+N_B + \kappa_5\,(1 - z_A) + \kappa_6\,(z_B - 1) \equiv 0 ,
+\]
+una suma de tres cantidades positivas que se anula idénticamente, lo cual es imposible. En palabras: $B$ solo se fabrica a partir de $A$, y se elimina por la salida y al convertirse de nuevo en $A$; si $A$ bajó, $B$ no puede haber subido. La mayoría de los certificados son de este tipo, muchos tan cortos como este; el certificado individual más grande del desarrollo tiene 1.825 términos (una celda de la red 1545).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Familia & redes & certificados\\
+\midrule
+Dos reacciones & 107 & 3.337\\
+Tres reacciones, dos especies & 57 & 228\\
+Tres reacciones, tres especies & 557 & 10.905\\
+\bottomrule
+\end{tabular}
+\caption{Certificados en el desarrollo de Lean (uno por caso de signo, o por celda cuando un caso se divide), contados en los archivos de Lean. Muchos tienen solo unos pocos términos; el más grande tiene 1.825.}
+\end{table}
+
+\section{Resultados}\label{sec:results}
+
+\subsection{Dos reacciones}\label{sec:two}
+Encontramos 385 redes: 35 multiestacionarias, 243 inyectivas y 107 no inyectivas con a lo sumo un estado estacionario positivo, frente a 386, 35, 244 y 107 en \cite{JoshiShiuAtoms}. Comparando los conteos por partición de la molecularidad con su Tabla~2, todas las particiones coinciden salvo $(2,1,1,1,1,1)$, donde ellos listan siete redes y nosotros encontramos seis:
+$A \rightleftharpoons A+B;\ C+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons 2B;\ C+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ A+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ B+D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ 2D \rightleftharpoons E+F$,\quad
+$A \rightleftharpoons B+C;\ D+E \rightleftharpoons D+F$.
+Una enumeración exhaustiva de esa partición, que admite incluso reacciones triviales, repetidas y de flujo, da exactamente estas seis. Todas son inyectivas, lo que explica la diferencia entre 243 y 244. Los conteos por partición también muestran que los totales de \cite{JoshiShiuAtoms} incluyen las redes desacopladas (dos reacciones sin especies en común), aunque su Algoritmo~6.4 dice que se eliminan. La comparación completa por partición está en el Apéndice~\ref{app:partitions}. Las 35 redes multiestacionarias y las 350 restantes están demostradas en Lean.
+
+\subsection{Tres reacciones con dos especies}
+De las 151 redes, 81 son multiestacionarias: 77 heredan de una red multiestacionaria de dos reacciones y cuatro no,
+\[
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons A+B, \qquad
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons 2B,
+\]
+\[
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ A+B \rightleftharpoons 2B, \qquad
+A \rightleftharpoons 2A;\ A \rightleftharpoons A+B;\ A+B \rightleftharpoons B.
+\]
+Las 70 restantes tienen a lo sumo un estado estacionario positivo (13 inyectivas y 57 por certificados en 228 casos de signo).
+
+\subsection{Tres reacciones con tres especies}
+De las 1.863 redes, 1.022 son multiestacionarias: 758 heredan de una red multiestacionaria más pequeña de los catálogos y 264 no. De estas últimas, 261 se encontraron por muestreo y tres (724, 772 y 845) solo con un resolvedor SMT:
+\[
+A \rightleftharpoons A+B;\ A \rightleftharpoons B;\ A \rightleftharpoons 2C, \quad
+A \rightleftharpoons A+B;\ A \rightleftharpoons C;\ 2B \rightleftharpoons 2C, \quad
+A \rightleftharpoons A+B;\ A \rightleftharpoons 2C;\ B \rightleftharpoons C.
+\]
+En cada uno de esos tres testigos el determinante del jacobiano tiene signos opuestos en los dos estados estacionarios. Las 841 redes restantes tienen a lo sumo un estado estacionario positivo: 279 por inyectividad, 557 por certificados y cinco por la reducción a una variable.
+
+\subsection{Átomos}
+La búsqueda da 394 átomos: 347 con tres especies y tres reacciones dirigidas, 25 con cuatro y 5 con cinco; 8 con dos especies y dos reacciones dirigidas y 8 con tres; y 1 con tres especies y dos reacciones dirigidas. Exactamente 11 de ellos usan a lo sumo dos pares reversibles, el mismo número de átomos CFSTR que encontraron Joshi y Shiu; los dos átomos que nombran en el texto de \cite{JoshiShiuAtoms} ($2B \to A \to A+B$ y $A \to A+B \to 2A$) están entre ellos. Comparando con su Figura~3 (donde se marcan los 11 átomos), los 11 coinciden con los nuestros salvo el nombre de las especies: nuestros átomos 1 a 9, 90 y 91 del Apéndice~\ref{app:atoms}.
+
+\section{El desarrollo formal}
+Las definiciones centrales son cortas. Las concentraciones y los parámetros son listas de racionales; una reacción es un par de listas de coeficientes estequiométricos.
+\begin{lstlisting}
+def mono (x : List ℚ) (a : List ℕ) : ℚ := (List.zipWith (fun xi ai => xi ^ ai) x a).prod
+
+def rate (x : List ℚ) (i : ℕ) : List ((List ℕ × List ℕ) × ℚ) → ℚ
+  | [] => 0
+  | ((a, b), k) :: rs => k * mono x a * ((b.getD i 0 : ℚ) - (a.getD i 0 : ℚ)) + rate x i rs
+
+def rhs (n : ℕ) (rx : List (List ℕ × List ℕ)) (k u d x : List ℚ) : List ℚ :=
+  (List.range n).map fun i => u.getD i 0 - d.getD i 0 * x.getD i 0 + rate x i (rx.zip k)
+
+def Multistationary (n : ℕ) (rx : List (List ℕ × List ℕ)) : Prop :=
+  ∃ k u d x y : List ℚ, Pos rx.length k ∧ Pos n u ∧ Pos n d ∧ Pos n x ∧ Pos n y ∧ x ≠ y ∧
+    rhs n rx k u d x = List.replicate n 0 ∧ rhs n rx k u d y = List.replicate n 0
+\end{lstlisting}
+Los enunciados de unicidad usan el campo real \lean{CSTR.F.field} sobre $\R^n$, igual por \lean{rfl} al campo del desarrollo de inyectividad, y dicen: para todos los $k, u, d$ positivos y todos los $x, y$ positivos con $f(x) = f(y) = 0$, se tiene $x = y$. El campo racional de arriba coincide con el real en los puntos racionales (\lean{CSTR.rhsG\_cast}), así que las dos mitades de la clasificación hablan del mismo sistema.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Archivos fuente de Lean (módulos del proyecto) & 1.361\\
+Líneas de Lean (en su mayoría generadas) & unas 930.000\\
+Teoremas y lemas & 24.530\\
+\quad de ellos, teoremas de clasificación (\lean{net\_}, \lean{unique\_}, \lean{atmostone\_}, \lean{atom\_}) & 5.736\\
+Scripts de Python (enumeración, búsqueda, certificados, generadores) & 122 (unas 7.200 líneas)\\
+Redes con teorema de Lean en \texttt{final\_classification.json} & 2.399\\
+\bottomrule
+\end{tabular}
+\caption{Tamaño del desarrollo.}
+\end{table}
+
+El proyecto de Lean (Lean v4.33.1, Mathlib fijado) se genera a partir de los catálogos con scripts y se divide en módulos que pueden comprobarse cada uno en una máquina con 12~GB de memoria. Dos certificados en cadena (la red 1549 y la red de eliminación 21) tenían originalmente una celda de grado 3 demasiado grande para eso, y la parte final de sus cadenas se recalculó con celdas más pequeñas (de grado 2, y una celda de grado 3 con 458 términos), buscando con las condiciones que realmente recortan cada celda. El 5 de diciembre de 2026 el desarrollo completo, incluido el archivo raíz, se recompiló desde cero en una sola máquina virtual de 2 núcleos y 12~GB: \texttt{Build completed successfully (10102 jobs)}, sin errores, sin \texttt{sorry}, y con los teoremas principales dependiendo solo de \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}. Una comprobación completa anterior (30 de noviembre de 2026, unos 24.000 teoremas) había dado lo mismo. El archivo \texttt{catalog/final\_classification.json} da, para cada una de las 2.399 redes, su estado y el nombre completo del teorema de Lean que lo demuestra; el script que lo escribe comprueba que cada teorema nombrado existe.
+
+Las listas de reacciones dentro de los enunciados de Lean las generan los mismos scripts, a partir de la misma representación canónica, que producen los catálogos; para las cinco pruebas escritas a mano, los enunciados se compararon con las entradas del catálogo.
+
+\section{Discusión y limitaciones}
+\begin{itemize}[leftmargin=*]
+\item La clasificación es completa para las dos familias, pero la lista de átomos es completa solo respecto de ellas: un átomo con tres reacciones dirigidas y tres especies solo se encuentra si está dentro de alguna red multiestacionaria de los catálogos.
+\item Lo que se demuestra es ``a lo sumo uno''; no se afirma que exista un estado estacionario positivo.
+\item La base de confianza es el núcleo de Lean, Mathlib y la correspondencia entre los enunciados de Lean y las redes que se quieren describir.
+\item La corrección al conteo de \cite{JoshiShiuAtoms} aún no se ha confirmado con sus autores.
+\end{itemize}
+Los siguientes pasos naturales son tres reacciones reversibles con cuatro o más especies, donde el mismo procedimiento se aplica pero el número de casos de signo crece rápido; una prueba formal de la herencia para redes completamente abiertas, para que los átomos impliquen multiestacionariedad dentro de Lean; y una formalización general del criterio del signo del determinante basado en el grado.
+
+\section*{Contribuciones}
+\textbf{Luis Campozano} concibió y dirigió el proyecto, eligió el problema y su alcance, fijó el estándar de verificación (toda afirmación comprobada en Lean), aportó y supervisó los recursos de cómputo y encargó la revisión externa. \textbf{Claude} (Anthropic, Claude Opus 5.5), trabajando como agente de IA bajo su dirección, escribió el código de enumeración y clasificación, encontró los testigos y certificados, diseñó y escribió las pruebas en Lean, incluido el argumento de reducción a una variable, y redactó este artículo. \textbf{Gemini} (Google) revisó el repositorio de forma independiente; su revisión y nuestra respuesta punto por punto están en la carpeta \texttt{review/}. La responsabilidad del contenido es del autor.
+
+\section*{Disponibilidad de datos y código}
+Todo el código, los catálogos, las fuentes de Lean y la revisión están en \repo.
+
+\appendix
+\section{Redes de dos reacciones por partición de la molecularidad}\label{app:partitions}
+Conteo de las redes de dos reacciones según la molecularidad total $m$ y la partición de $m$ dada por el número de moléculas de cada especie, comparado con la Tabla~2 de \cite{JoshiShiuAtoms} (columna JS). Coinciden salvo en la partición $(2,1,1,1,1,1)$, en negrita (Sección~\ref{sec:two}). Las tres últimas columnas dan nuestra clasificación; ``otras únicas'' son las redes no inyectivas con a lo sumo un estado estacionario positivo (certificados).
+{\small\input{app_partitions_es.tex}}
+
+\section{Redes multiestacionarias que no heredan}\label{app:nonherited}
+Las 268 redes multiestacionarias (4 con dos especies y 264 con tres) que no contienen una red multiestacionaria más pequeña de los catálogos, con el teorema de Lean que contiene el testigo. Los identificadores se refieren a \texttt{catalog/classification\_r3\_n2.json} y \texttt{classification\_r3\_n3.json}.
+{\small\input{app_nonherited_es.tex}}
+
+\section{Los 394 átomos}\label{app:atoms}
+Cada átomo se lista por sus reacciones dirigidas (las entradas y salidas de cada especie están implícitas), con el teorema de Lean que demuestra que es multiestacionario. Las versiones no degeneradas están en \lean{CSTR.NondegAtomsAll1..3}; la minimalidad (todas las redes que resultan de quitar una reacción o una especie tienen a lo sumo un estado estacionario positivo) está demostrada en los módulos \lean{Del2S\_*}, \lean{Del23\_*}, \lean{KKDel\_*} y \lean{KKGD\_*}.
+{\small\input{app_atoms_es.tex}}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{Conradi} C.~Conradi, E.~Feliu, M.~Mincheva, C.~Wiuf, Identifying parameter regions for multistationarity, \emph{PLoS Comput.\ Biol.} 13 (2017) e1005751. doi:10.1371/journal.pcbi.1005751.
+
+\bibitem{CraciunFeinberg} G.~Craciun, M.~Feinberg, Multiple equilibria in complex chemical reaction networks: I. The injectivity property, \emph{SIAM J.\ Appl.\ Math.} 65 (2005) 1526--1546. doi:10.1137/S0036139904440278.
+
+\bibitem{JiaoTangZeng} Y.~Jiao, X.~Tang, X.~Zeng, Multistability of small zero-one reaction networks, \emph{J.\ Math.\ Biol.} 91 (2025) 82. doi:10.1007/s00285-025-02306-w.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219 (2013). arXiv:1207.6018.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{JoshiShiuSurvey} B.~Joshi, A.~Shiu, A survey of methods for deciding whether a reaction network is multistationary, \emph{Math.\ Model.\ Nat.\ Phenom.} 10(5) (2015) 47--67. doi:10.1051/mmnp/201510504.
+
+\bibitem{JoshiShiuSmall} B.~Joshi, A.~Shiu, Which small reaction networks are multistationary?, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} 16(2) (2017) 802--833. doi:10.1137/16M1069705.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, en: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, en: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{PanteaVoitiuk} C.~Pantea, G.~Voitiuk, Classification of multistationarity for mass action networks with one-dimensional stoichiometric subspace, arXiv:2208.06310 (2022).
+
+\bibitem{Peng} Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangXu} X.~Tang, H.~Xu, Multistability of small reaction networks, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} (2021). doi:10.1137/20M1358761.
+
+\bibitem{YaoSadeghimaneshEngland} T.~Yao, A.~Sadeghimanesh, M.~England, Understanding multistationarity of fully open reaction networks, arXiv:2407.01760 (2025).
+
+\bibitem{Z3} L.~de Moura, N.~Bjørner, Z3: an efficient SMT solver, en: \emph{TACAS 2008}, LNCS 4963, Springer, 2008, pp.~337--340. doi:10.1007/978-3-540-78800-3\_24.
+
+\end{thebibliography}
+\end{document}

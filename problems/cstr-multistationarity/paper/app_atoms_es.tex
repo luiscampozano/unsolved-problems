@@ -1,0 +1,401 @@
+\begin{longtable}{@{}rll@{}}
+\toprule
+\# & Átomo (reacciones dirigidas) & Teorema de Lean\\
+\midrule
+\endhead
+1 & $A + B \to 0 ;\  A \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_1}\\
+2 & $A \to 2B ;\  2B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_2}\\
+3 & $A \to 2B ;\  2B \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_3}\\
+4 & $A \to 2B ;\  A + B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_4}\\
+5 & $A \to A + B ;\  2B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_5}\\
+6 & $A \to A + B ;\  2B \to A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_6}\\
+7 & $A \to A + B ;\  2B \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_7}\\
+8 & $A \to A + B ;\  A + B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_8}\\
+9 & $A \to B + C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_9}\\
+10 & $2B \to A ;\  2A \to 2C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_10}\\
+11 & $2B \to A ;\  2A \to A + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_11}\\
+12 & $2B \to A ;\  2A \to B + C ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_12}\\
+13 & $2B \to A ;\  A + B \to A + C ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_13}\\
+14 & $2B \to A ;\  A + B \to B + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_14}\\
+15 & $2B \to A ;\  A \to 2C ;\  2C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_15}\\
+16 & $2B \to A ;\  A \to 2C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_16}\\
+17 & $2B \to A ;\  A \to B + C ;\  2C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_17}\\
+18 & $2B \to A ;\  A \to B + C ;\  2C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_18}\\
+19 & $2B \to A ;\  A \to B + C ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_19}\\
+20 & $2B \to A ;\  A \to B + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_20}\\
+21 & $2B \to A ;\  A \to B + C ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_21}\\
+22 & $2B \to A ;\  A \to B + C ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_22}\\
+23 & $2B \to A ;\  A \to B + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_23}\\
+24 & $2B \to A ;\  C \to A + B ;\  A + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_24}\\
+25 & $A + B \to 0 ;\  2A \to 2C ;\  B + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_25}\\
+26 & $A + B \to 0 ;\  2A \to A + C ;\  B + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_26}\\
+27 & $A + B \to 0 ;\  2A \to B + C ;\  B + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_27}\\
+28 & $A + B \to 0 ;\  2A \to C ;\  B + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_28}\\
+29 & $A + B \to 0 ;\  A + C \to 0 ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_29}\\
+30 & $A + B \to 0 ;\  A + C \to 0 ;\  B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_30}\\
+31 & $A + B \to 0 ;\  A + C \to A + B ;\  C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_31}\\
+32 & $A + B \to 0 ;\  A + C \to A + B ;\  C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_32}\\
+33 & $A + B \to 0 ;\  A + C \to A ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_33}\\
+34 & $A + B \to 0 ;\  A + C \to A ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_34}\\
+35 & $A + B \to 0 ;\  A + C \to A ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_35}\\
+36 & $A + B \to 0 ;\  A + C \to A ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_36}\\
+37 & $A + B \to 0 ;\  A + C \to A ;\  C \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_37}\\
+38 & $A + B \to 0 ;\  A + C \to A ;\  C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_38}\\
+39 & $A + B \to 0 ;\  A + C \to C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_39}\\
+40 & $A + B \to 0 ;\  A \to 2C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_40}\\
+41 & $A + B \to 0 ;\  A \to 2C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_41}\\
+42 & $A + B \to 0 ;\  A \to 2C ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_42}\\
+43 & $A + B \to 0 ;\  A \to 2C ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_43}\\
+44 & $A + B \to 0 ;\  A \to A + C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_44}\\
+45 & $A + B \to 0 ;\  A \to A + C ;\  B + C \to A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_45}\\
+46 & $A + B \to 0 ;\  A \to A + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_46}\\
+47 & $A + B \to 0 ;\  A \to A + C ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_47}\\
+48 & $A + B \to 0 ;\  A \to A + C ;\  C \to A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_48}\\
+49 & $A + B \to 0 ;\  A \to A + C ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_49}\\
+50 & $A + B \to 0 ;\  A \to B + C ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_50}\\
+51 & $A + B \to 0 ;\  A \to C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_51}\\
+52 & $A + B \to 0 ;\  A \to C ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_52}\\
+53 & $A + B \to 0 ;\  A \to C ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_53}\\
+54 & $A + B \to 0 ;\  B + C \to 2A ;\  2A \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_54}\\
+55 & $A + B \to 0 ;\  B + C \to 2A ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_55}\\
+56 & $A + B \to 0 ;\  B + C \to A ;\  2A \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_56}\\
+57 & $A + B \to 0 ;\  B + C \to A ;\  2A \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_57}\\
+58 & $A + B \to 0 ;\  B + C \to A ;\  A \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_58}\\
+59 & $A + B \to 0 ;\  B + C \to A ;\  A \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_59}\\
+60 & $A + B \to 0 ;\  B + C \to A ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_60}\\
+61 & $A + B \to 0 ;\  C \to 2A ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_61}\\
+62 & $A + B \to 0 ;\  C \to A ;\  A \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_62}\\
+63 & $A + B \to A ;\  2C \to 2A ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_63}\\
+64 & $A + B \to A ;\  2C \to 2A ;\  B + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_64}\\
+65 & $A + B \to A ;\  2C \to A + B ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_65}\\
+66 & $A + B \to A ;\  2C \to A + B ;\  B + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_66}\\
+67 & $A + B \to A ;\  2C \to A + C ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_67}\\
+68 & $A + B \to A ;\  2C \to A ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_68}\\
+69 & $A + B \to A ;\  2C \to A ;\  B + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_69}\\
+70 & $A + B \to A ;\  A + C \to 2A ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_70}\\
+71 & $A + B \to A ;\  A + C \to 2A ;\  B + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_71}\\
+72 & $A + B \to A ;\  A + C \to 2B ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_72}\\
+73 & $A + B \to A ;\  A + C \to 2B ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_73}\\
+74 & $A + B \to A ;\  A + C \to 2B ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_74}\\
+75 & $A + B \to A ;\  A + C \to 2C ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_75}\\
+76 & $A + B \to A ;\  A + C \to 2C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_76}\\
+77 & $A + B \to A ;\  A + C \to 2C ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_77}\\
+78 & $A + B \to A ;\  A + C \to 2C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_78}\\
+79 & $A + B \to A ;\  A + C \to B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_79}\\
+80 & $A + B \to A ;\  A + C \to B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_80}\\
+81 & $A + B \to A ;\  A + C \to B ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_81}\\
+82 & $A + B \to A ;\  A + C \to B ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_82}\\
+83 & $A + B \to A ;\  A + C \to B ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_83}\\
+84 & $A + B \to A ;\  A + C \to C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_84}\\
+85 & $A \to 2A ;\  A + B \to 2A ;\  A + B \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_85}\\
+86 & $A \to 2A ;\  A + B \to A ;\  A + B \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_86}\\
+87 & $A \to 2A ;\  A + B \to A ;\  A + B \to B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_87}\\
+88 & $A \to 2A ;\  A + B \to B + C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_88}\\
+89 & $A \to 2A ;\  A + B \to B + C ;\  B + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_89}\\
+90 & $A \to 2A ;\  A \to 2B ;\  2B \to A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_90}\\
+91 & $A \to 2A ;\  A \to B + C ;\  B + C \to A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_91}\\
+92 & $A \to 2A ;\  A \to B + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_92}\\
+93 & $A \to 2A ;\  A \to B ;\  2B \to A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_93}\\
+94 & $A \to 2A ;\  B + C \to 2A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_94}\\
+95 & $A \to 2A ;\  B + C \to A + B ;\  A + C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_95}\\
+96 & $A \to 2A ;\  B + C \to A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_96}\\
+97 & $A \to 2B ;\  2B \to A + C ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_97}\\
+98 & $A \to 2B ;\  2B \to A + C ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_98}\\
+99 & $A \to 2B ;\  2B \to A + C ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_99}\\
+100 & $A \to 2B ;\  2B \to A + C ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_100}\\
+101 & $A \to 2B ;\  2B \to A + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_101}\\
+102 & $A \to 2B ;\  2B \to A + C ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_102}\\
+103 & $A \to 2B ;\  2C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_103}\\
+104 & $A \to 2B ;\  2C \to 2A ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_104}\\
+105 & $A \to 2B ;\  2C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_105}\\
+106 & $A \to 2B ;\  2C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_106}\\
+107 & $A \to 2B ;\  2C \to 2A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_107}\\
+108 & $A \to 2B ;\  2C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_108}\\
+109 & $A \to 2B ;\  2C \to A + B ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_109}\\
+110 & $A \to 2B ;\  2C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_110}\\
+111 & $A \to 2B ;\  2C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_111}\\
+112 & $A \to 2B ;\  2C \to A + B ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_112}\\
+113 & $A \to 2B ;\  2C \to A + C ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_113}\\
+114 & $A \to 2B ;\  2C \to A + C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_114}\\
+115 & $A \to 2B ;\  2C \to A + C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_115}\\
+116 & $A \to 2B ;\  2C \to A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_116}\\
+117 & $A \to 2B ;\  A + B \to 2C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_117}\\
+118 & $A \to 2B ;\  A + B \to A + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_118}\\
+119 & $A \to 2B ;\  A + B \to A + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_119}\\
+120 & $A \to 2B ;\  A + B \to A + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_120}\\
+121 & $A \to 2B ;\  A + B \to B + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_121}\\
+122 & $A \to 2B ;\  A + B \to C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_122}\\
+123 & $A \to 2B ;\  A + C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_123}\\
+124 & $A \to 2B ;\  A + C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_124}\\
+125 & $A \to 2B ;\  A + C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_125}\\
+126 & $A \to 2B ;\  A + C \to 2A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_126}\\
+127 & $A \to 2B ;\  A + C \to 2A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_127}\\
+128 & $A \to 2B ;\  A + C \to A + B ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_128}\\
+129 & $A \to 2B ;\  A \to 2C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_129}\\
+130 & $A \to 2B ;\  A \to 2C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_130}\\
+131 & $A \to 2B ;\  A \to B + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_131}\\
+132 & $A \to 2B ;\  B + C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_132}\\
+133 & $A \to 2B ;\  B + C \to 2A ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_133}\\
+134 & $A \to 2B ;\  B + C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_134}\\
+135 & $A \to 2B ;\  B + C \to 2A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_135}\\
+136 & $A \to 2B ;\  B + C \to 2A ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_136}\\
+137 & $A \to 2B ;\  B + C \to 2A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_137}\\
+138 & $A \to 2B ;\  B + C \to 2A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_138}\\
+139 & $A \to 2B ;\  B + C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_139}\\
+140 & $A \to 2B ;\  B + C \to 2A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll1.atom\_140}\\
+141 & $A \to 2B ;\  B + C \to 2A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_141}\\
+142 & $A \to 2B ;\  B + C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_142}\\
+143 & $A \to 2B ;\  B + C \to A + B ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_143}\\
+144 & $A \to 2B ;\  B + C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_144}\\
+145 & $A \to 2B ;\  B + C \to A + B ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_145}\\
+146 & $A \to 2B ;\  B + C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_146}\\
+147 & $A \to 2B ;\  B + C \to A + B ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_147}\\
+148 & $A \to 2B ;\  B + C \to A + C ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_148}\\
+149 & $A \to 2B ;\  B + C \to A + C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_149}\\
+150 & $A \to 2B ;\  B + C \to A + C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_150}\\
+151 & $A \to 2B ;\  B + C \to A ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_151}\\
+152 & $A \to 2B ;\  B + C \to A ;\  B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_152}\\
+153 & $A \to 2B ;\  B + C \to A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_153}\\
+154 & $A \to 2B ;\  B + C \to A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_154}\\
+155 & $A \to 2B ;\  B \to A + C ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_155}\\
+156 & $A \to 2B ;\  B \to A + C ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_156}\\
+157 & $A \to 2B ;\  B \to A + C ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_157}\\
+158 & $A \to 2B ;\  B \to A + C ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_158}\\
+159 & $A \to 2B ;\  B \to A + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_159}\\
+160 & $A \to 2B ;\  C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_160}\\
+161 & $A \to 2B ;\  C \to 2A ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_161}\\
+162 & $A \to 2B ;\  C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_162}\\
+163 & $A \to 2B ;\  C \to 2A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_163}\\
+164 & $A \to 2B ;\  C \to 2A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_164}\\
+165 & $A \to 2B ;\  C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_165}\\
+166 & $A \to 2B ;\  C \to A + B ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_166}\\
+167 & $A \to 2B ;\  C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_167}\\
+168 & $A \to 2B ;\  C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_168}\\
+169 & $A \to A + B ;\  2C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_169}\\
+170 & $A \to A + B ;\  2C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_170}\\
+171 & $A \to A + B ;\  2C \to 2A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_171}\\
+172 & $A \to A + B ;\  2C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_172}\\
+173 & $A \to A + B ;\  2C \to 2A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_173}\\
+174 & $A \to A + B ;\  2C \to 2A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_174}\\
+175 & $A \to A + B ;\  2C \to 2A ;\  B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_175}\\
+176 & $A \to A + B ;\  2C \to 2A ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_176}\\
+177 & $A \to A + B ;\  2C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_177}\\
+178 & $A \to A + B ;\  2C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_178}\\
+179 & $A \to A + B ;\  2C \to A + B ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_179}\\
+180 & $A \to A + B ;\  2C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_180}\\
+181 & $A \to A + B ;\  2C \to A + B ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_181}\\
+182 & $A \to A + B ;\  2C \to A + B ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_182}\\
+183 & $A \to A + B ;\  2C \to A + B ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_183}\\
+184 & $A \to A + B ;\  2C \to A + C ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_184}\\
+185 & $A \to A + B ;\  2C \to A + C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_185}\\
+186 & $A \to A + B ;\  2C \to A + C ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_186}\\
+187 & $A \to A + B ;\  2C \to A + C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_187}\\
+188 & $A \to A + B ;\  2C \to A + C ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_188}\\
+189 & $A \to A + B ;\  2C \to A + C ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_189}\\
+190 & $A \to A + B ;\  2C \to A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_190}\\
+191 & $A \to A + B ;\  2C \to A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_191}\\
+192 & $A \to A + B ;\  2C \to A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_192}\\
+193 & $A \to A + B ;\  2C \to A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_193}\\
+194 & $A \to A + B ;\  2C \to A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_194}\\
+195 & $A \to A + B ;\  2C \to A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_195}\\
+196 & $A \to A + B ;\  2C \to A ;\  B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_196}\\
+197 & $A \to A + B ;\  2C \to A ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_197}\\
+198 & $A \to A + B ;\  A + B \to 2C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_198}\\
+199 & $A \to A + B ;\  A + B \to A + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_199}\\
+200 & $A \to A + B ;\  A + B \to A + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_200}\\
+201 & $A \to A + B ;\  A + B \to A + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_201}\\
+202 & $A \to A + B ;\  A + B \to A + C ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_202}\\
+203 & $A \to A + B ;\  A + B \to B + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_203}\\
+204 & $A \to A + B ;\  A + B \to B + C ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_204}\\
+205 & $A \to A + B ;\  A + B \to C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_205}\\
+206 & $A \to A + B ;\  A + C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_206}\\
+207 & $A \to A + B ;\  A + C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_207}\\
+208 & $A \to A + B ;\  A + C \to 2A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_208}\\
+209 & $A \to A + B ;\  A + C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_209}\\
+210 & $A \to A + B ;\  A + C \to 2A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_210}\\
+211 & $A \to A + B ;\  A + C \to 2A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_211}\\
+212 & $A \to A + B ;\  A + C \to 2A ;\  B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_212}\\
+213 & $A \to A + B ;\  A + C \to 2A ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_213}\\
+214 & $A \to A + B ;\  A + C \to A + B ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_214}\\
+215 & $A \to A + B ;\  A \to 2C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_215}\\
+216 & $A \to A + B ;\  A \to 2C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_216}\\
+217 & $A \to A + B ;\  A \to 2C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_217}\\
+218 & $A \to A + B ;\  A \to A + C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_218}\\
+219 & $A \to A + B ;\  A \to A + C ;\  B + C \to A$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_219}\\
+220 & $A \to A + B ;\  A \to A + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_220}\\
+221 & $A \to A + B ;\  A \to B + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_221}\\
+222 & $A \to A + B ;\  A \to C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_222}\\
+223 & $A \to A + B ;\  A \to C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_223}\\
+224 & $A \to A + B ;\  B + C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_224}\\
+225 & $A \to A + B ;\  B + C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_225}\\
+226 & $A \to A + B ;\  B + C \to 2A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_226}\\
+227 & $A \to A + B ;\  B + C \to 2A ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_227}\\
+228 & $A \to A + B ;\  B + C \to 2A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_228}\\
+229 & $A \to A + B ;\  B + C \to 2A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_229}\\
+230 & $A \to A + B ;\  B + C \to 2A ;\  A + B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_230}\\
+231 & $A \to A + B ;\  B + C \to 2A ;\  A + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_231}\\
+232 & $A \to A + B ;\  B + C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_232}\\
+233 & $A \to A + B ;\  B + C \to 2A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_233}\\
+234 & $A \to A + B ;\  B + C \to 2A ;\  B \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_234}\\
+235 & $A \to A + B ;\  B + C \to 2A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_235}\\
+236 & $A \to A + B ;\  B + C \to 2A ;\  B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_236}\\
+237 & $A \to A + B ;\  B + C \to 2A ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_237}\\
+238 & $A \to A + B ;\  B + C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_238}\\
+239 & $A \to A + B ;\  B + C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_239}\\
+240 & $A \to A + B ;\  B + C \to A + B ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_240}\\
+241 & $A \to A + B ;\  B + C \to A + B ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_241}\\
+242 & $A \to A + B ;\  B + C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_242}\\
+243 & $A \to A + B ;\  B + C \to A + B ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_243}\\
+244 & $A \to A + B ;\  B + C \to A + B ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_244}\\
+245 & $A \to A + B ;\  B + C \to A + B ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_245}\\
+246 & $A \to A + B ;\  B + C \to A + C ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_246}\\
+247 & $A \to A + B ;\  B + C \to A + C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_247}\\
+248 & $A \to A + B ;\  B + C \to A + C ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_248}\\
+249 & $A \to A + B ;\  B + C \to A + C ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_249}\\
+250 & $A \to A + B ;\  B + C \to A + C ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_250}\\
+251 & $A \to A + B ;\  B + C \to A + C ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_251}\\
+252 & $A \to A + B ;\  B + C \to A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_252}\\
+253 & $A \to A + B ;\  B + C \to A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_253}\\
+254 & $A \to A + B ;\  B + C \to A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_254}\\
+255 & $A \to A + B ;\  B + C \to A ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_255}\\
+256 & $A \to A + B ;\  B + C \to A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_256}\\
+257 & $A \to A + B ;\  B + C \to A ;\  A + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_257}\\
+258 & $A \to A + B ;\  B + C \to A ;\  A \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_258}\\
+259 & $A \to A + B ;\  B + C \to A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_259}\\
+260 & $A \to A + B ;\  B + C \to A ;\  B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_260}\\
+261 & $A \to A + B ;\  B + C \to A ;\  B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_261}\\
+262 & $A \to A + B ;\  B + C \to A ;\  B \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_262}\\
+263 & $A \to A + B ;\  B + C \to A ;\  B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_263}\\
+264 & $A \to A + B ;\  B + C \to A ;\  B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_264}\\
+265 & $A \to A + B ;\  B + C \to A ;\  B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_265}\\
+266 & $A \to A + B ;\  B \to 2A ;\  A + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_266}\\
+267 & $A \to A + B ;\  B \to 2A ;\  A + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_267}\\
+268 & $A \to A + B ;\  B \to A + C ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_268}\\
+269 & $A \to A + B ;\  B \to A + C ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_269}\\
+270 & $A \to A + B ;\  B \to A + C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_270}\\
+271 & $A \to A + B ;\  B \to A + C ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_271}\\
+272 & $A \to A + B ;\  B \to A + C ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_272}\\
+273 & $A \to A + B ;\  B \to A + C ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_273}\\
+274 & $A \to A + B ;\  B \to A ;\  A + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_274}\\
+275 & $A \to A + B ;\  B \to A ;\  A + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_275}\\
+276 & $A \to A + B ;\  C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_276}\\
+277 & $A \to A + B ;\  C \to 2A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_277}\\
+278 & $A \to A + B ;\  C \to 2A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_278}\\
+279 & $A \to A + B ;\  C \to 2A ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_279}\\
+280 & $A \to A + B ;\  C \to 2A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll2.atom\_280}\\
+281 & $A \to A + B ;\  C \to 2A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_281}\\
+282 & $A \to A + B ;\  C \to 2A ;\  A + B \to C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_282}\\
+283 & $A \to A + B ;\  C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_283}\\
+284 & $A \to A + B ;\  C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_284}\\
+285 & $A \to A + B ;\  C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_285}\\
+286 & $A \to A + B ;\  C \to A + B ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_286}\\
+287 & $A \to A + B ;\  C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_287}\\
+288 & $A \to A + B ;\  C \to A + C ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_288}\\
+289 & $A \to A + B ;\  C \to A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_289}\\
+290 & $A \to A + B ;\  C \to A ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_290}\\
+291 & $A \to A + B ;\  C \to A ;\  2B \to C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_291}\\
+292 & $A \to A + B ;\  C \to A ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_292}\\
+293 & $A \to A + B ;\  C \to A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_293}\\
+294 & $A \to A + B ;\  C \to A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_294}\\
+295 & $A \to B + C ;\  2B \to 2A ;\  2C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_295}\\
+296 & $A \to B + C ;\  2B \to 2A ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_296}\\
+297 & $A \to B + C ;\  2B \to 2A ;\  2C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_297}\\
+298 & $A \to B + C ;\  2B \to 2A ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_298}\\
+299 & $A \to B + C ;\  2B \to 2A ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_299}\\
+300 & $A \to B + C ;\  2B \to 2A ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_300}\\
+301 & $A \to B + C ;\  2B \to 2A ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_301}\\
+302 & $A \to B + C ;\  2B \to 2A ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_302}\\
+303 & $A \to B + C ;\  2B \to A + B ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_303}\\
+304 & $A \to B + C ;\  2B \to A + B ;\  2C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_304}\\
+305 & $A \to B + C ;\  2B \to A + B ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_305}\\
+306 & $A \to B + C ;\  2B \to A + B ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_306}\\
+307 & $A \to B + C ;\  2B \to A + B ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_307}\\
+308 & $A \to B + C ;\  2B \to A + B ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_308}\\
+309 & $A \to B + C ;\  2B \to A + B ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_309}\\
+310 & $A \to B + C ;\  2C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_310}\\
+311 & $A \to B + C ;\  2C \to A + B ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_311}\\
+312 & $A \to B + C ;\  2C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_312}\\
+313 & $A \to B + C ;\  2C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_313}\\
+314 & $A \to B + C ;\  A + B \to 2A ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_314}\\
+315 & $A \to B + C ;\  A + B \to 2A ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_315}\\
+316 & $A \to B + C ;\  A + B \to 2A ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_316}\\
+317 & $A \to B + C ;\  A + B \to 2A ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_317}\\
+318 & $A \to B + C ;\  A + B \to 2A ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_318}\\
+319 & $A \to B + C ;\  A + B \to A + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_319}\\
+320 & $A \to B + C ;\  A + B \to A + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_320}\\
+321 & $A \to B + C ;\  B + C \to A + B ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_321}\\
+322 & $A \to B + C ;\  B + C \to A + B ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_322}\\
+323 & $A \to B + C ;\  B + C \to A + B ;\  2B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_323}\\
+324 & $A \to B + C ;\  B + C \to A + B ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_324}\\
+325 & $A \to B + C ;\  B + C \to A + B ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_325}\\
+326 & $A \to B + C ;\  B + C \to A + B ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_326}\\
+327 & $A \to B + C ;\  C \to A + B ;\  2B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_327}\\
+328 & $A \to B ;\  A + B \to 2A ;\  A \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_328}\\
+329 & $A \to B ;\  A + B \to A + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_329}\\
+330 & $A \to B ;\  A \to 2A ;\  2B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_330}\\
+331 & $A \to B ;\  A \to 2C ;\  B + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_331}\\
+332 & $A \to B ;\  A \to 2C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_332}\\
+333 & $A \to B ;\  C \to 2A ;\  2B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_333}\\
+334 & $A \to B ;\  C \to 2A ;\  A + B \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_334}\\
+335 & $A \to B ;\  C \to 2A ;\  A + B \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_335}\\
+336 & $A \to B ;\  C \to 2A ;\  A + B \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_336}\\
+337 & $A \to B ;\  C \to 2A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_337}\\
+338 & $B \to A ;\  2A \to 2C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_338}\\
+339 & $B \to A ;\  2A \to A + B ;\  B \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_339}\\
+340 & $B \to A ;\  2A \to A + C ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_340}\\
+341 & $B \to A ;\  2A \to A + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_341}\\
+342 & $B \to A ;\  2A \to B + C ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_342}\\
+343 & $B \to A ;\  2A \to B + C ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_343}\\
+344 & $B \to A ;\  2A \to B + C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_344}\\
+345 & $B \to A ;\  A \to 2B ;\  A + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_345}\\
+346 & $B \to A ;\  A \to 2C ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_346}\\
+347 & $B \to A ;\  A \to 2C ;\  2C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_347}\\
+348 & $B \to A ;\  A \to 2C ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_348}\\
+349 & $B \to A ;\  A \to 2C ;\  A + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_349}\\
+350 & $B \to A ;\  A \to 2C ;\  A + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_350}\\
+351 & $B \to A ;\  A \to 2C ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_351}\\
+352 & $B \to A ;\  A \to B + C ;\  2C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_352}\\
+353 & $B \to A ;\  A \to B + C ;\  2C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_353}\\
+354 & $B \to A ;\  A \to B + C ;\  2C \to A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_354}\\
+355 & $B \to A ;\  A \to B + C ;\  2C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_355}\\
+356 & $B \to A ;\  A \to B + C ;\  2C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_356}\\
+357 & $B \to A ;\  A \to B + C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_357}\\
+358 & $B \to A ;\  A \to B + C ;\  2C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_358}\\
+359 & $B \to A ;\  A \to B + C ;\  A + C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_359}\\
+360 & $B \to A ;\  A \to B + C ;\  A + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_360}\\
+361 & $B \to A ;\  A \to B + C ;\  A + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_361}\\
+362 & $B \to A ;\  A \to B + C ;\  B + C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_362}\\
+363 & $B \to A ;\  A \to B + C ;\  B + C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_363}\\
+364 & $B \to A ;\  C \to A + B ;\  A + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_364}\\
+365 & $A + B \to 0 ;\  2A \to 2C ;\  2C \to 2A ;\  C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_365}\\
+366 & $A + B \to 0 ;\  A + C \to 2C ;\  2C \to A + C ;\  C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_366}\\
+367 & $A + B \to 0 ;\  A \to 2C ;\  2C \to A ;\  C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_367}\\
+368 & $A + B \to 0 ;\  A \to B + C ;\  B + C \to A ;\  B + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_368}\\
+369 & $A + B \to 0 ;\  A \to B + C ;\  B + C \to A ;\  B + C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_369}\\
+370 & $A + B \to 0 ;\  A \to B + C ;\  B + C \to A ;\  B + C \to C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_370}\\
+371 & $A + B \to 0 ;\  A \to C ;\  C \to A ;\  C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_371}\\
+372 & $A + B \to A ;\  A + B \to C ;\  C \to A + B ;\  B + C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_372}\\
+373 & $A + B \to A ;\  A + C \to B ;\  B \to A + C ;\  A + C \to 2C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_373}\\
+374 & $A + B \to A ;\  A + C \to B ;\  B \to A + C ;\  A + C \to B + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_374}\\
+375 & $A + B \to A ;\  A \to 2C ;\  A + B \to C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_375}\\
+376 & $A + B \to A ;\  A \to A + C ;\  A + B \to C ;\  C \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_376}\\
+377 & $A + B \to A ;\  A \to B + C ;\  B + C \to A ;\  C \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_377}\\
+378 & $A + B \to A ;\  A \to B + C ;\  B + C \to A ;\  C \to A + C$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_378}\\
+379 & $A \to 2A ;\  B + C \to A ;\  2A \to B ;\  B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_379}\\
+380 & $A \to 2B ;\  A \to 2C ;\  2C \to A ;\  B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_380}\\
+381 & $A \to A + B ;\  A \to 2C ;\  2C \to A ;\  B \to 2A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_381}\\
+382 & $A \to A + B ;\  A \to 2C ;\  2C \to A ;\  B \to A + B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_382}\\
+383 & $A \to A + B ;\  B \to 2A ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_383}\\
+384 & $A \to A + B ;\  B \to A ;\  A \to 2C ;\  2C \to A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_384}\\
+385 & $A \to A + B ;\  B \to A ;\  A \to B + C ;\  B + C \to A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_385}\\
+386 & $A \to A + B ;\  B \to A ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_386}\\
+387 & $B \to A ;\  A \to 2B ;\  A \to 2C ;\  2C \to A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_387}\\
+388 & $B \to A ;\  A \to 2B ;\  A \to B + C ;\  B + C \to A$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_388}\\
+389 & $B \to A ;\  A \to 2B ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_389}\\
+390 & $A \to 2A ;\  2A \to 2B ;\  2B \to 2A ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_390}\\
+391 & $A \to 2A ;\  2A \to A + B ;\  A + B \to 2A ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_391}\\
+392 & $A \to 2A ;\  2A \to B + C ;\  B + C \to 2A ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_392}\\
+393 & $A \to 2A ;\  A + B \to B + C ;\  B + C \to A + B ;\  2B \to C ;\  C \to 2B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_393}\\
+394 & $A \to 2A ;\  A \to B ;\  B \to A ;\  B \to 2C ;\  2C \to B$ & \texttt{\footnotesize CSTR.AtomsAll3.atom\_394}\\
+\bottomrule
+\end{longtable}
