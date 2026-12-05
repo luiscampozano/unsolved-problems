@@ -299,3 +299,9 @@ Axiomas: propext, Classical.choice, Quot.sound. Ambos módulos se importan desde
 ## 3 de diciembre, noche: los 11 átomos coinciden con Joshi & Shiu
 
 Luis mandó una captura de la Figura 3 de Joshi & Shiu (2013, arXiv:1108.5238). Sus 11 átomos (en rojo) coinciden uno por uno con nuestros átomos 1–9, 90 y 91, salvo el nombre de las especies. Queda reproducido su resultado de dos reacciones; anotado en el README y en el paper.
+
+## 5 de diciembre: comprobación completa terminada en una sola máquina
+
+- Dos módulos de certificados (`KKGI_1549_l4`, 1.575 términos de grado 3, y `KKGU_21_l4`, 1.463 términos de grado 3) necesitaban más de los 11 GB de la máquina de Oracle; antes se habían compilado en GitHub con 16 GB.
+- Se rehízo la cola de ambas cadenas con piezas más pequeñas (`scripts/cert_chain_tail.py`): la 1549 con 8 divisiones nuevas de grado 2; la 21 con 34 casos (máximo 1.235 términos de grado 2 y un caso final de grado 3 con 458 términos). Para la 21 hizo falta: agregar divisiones del tipo `y1·y2 − 1`, probar primero todas las divisiones con grado 1, buscar con solo las condiciones que de verdad recortan la región (`scripts/ng_prune.py`, reindexando el certificado a la lista completa) y cortes por valores constantes. Todos los certificados se verificaron con aritmética exacta antes de pasarlos a Lean; los enunciados no cambian.
+- **Resultado:** el proyecto completo, incluido el archivo raíz, compiló desde cero en Oracle (2 núcleos, 12 GB): `Build completed successfully (10102 jobs)`, 0 errores, 0 `sorry`.
