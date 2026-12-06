@@ -1,0 +1,2 @@
+NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 18.0 30.0 33.247 35 1.45 1.75 19 20
+NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 18.0 30.0 31.5818 33.247 1.45 1.75 19 20
