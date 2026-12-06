@@ -29,3 +29,9 @@
 28	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.3 1.5 4.5 7.0 2 3 0.25 0.5 19 20
 29	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.3 1.5 11.0 18.0 2 10 0.25 1.75 19 20
 30	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 3.0 4.5 2 10 0.25 1.75 19 20
+# res/b10t_2_inv_b (índices en tareas/b10t_2_inv_b.txt)
+b2	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 18.0 30.0 40 120 0.25 1.75 19 20
+b3	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.3 1.5 3.0 4.5 40 120 0.25 1.75 19 20
+b4	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 18.0 30.0 20.6525 22 1.2 1.45 19 20
+b5	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 18.0 30.0 19.3875 20.6525 1.2 1.45 19 20
+b6	DEMOSTRADO	NMAX=5 python3 -u -W ignore fase14_L23siembra_temp.py 50 0.06 0.3 18.0 30.0 18.2 19.3875 1.2 1.45 19 20

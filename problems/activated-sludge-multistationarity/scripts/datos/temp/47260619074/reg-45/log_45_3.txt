@@ -1,0 +1,4 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.2 24.4558 27.0864 1.2 1.75 0.0141421 0.02 11 12
+  … 100000 celdas, 49992 certificadas, 9.385 % del volumen, 6049 s
+  … 200000 celdas, 99993 certificadas, 29.837 % del volumen, 12183 s
+  … 300000 celdas, 149992 certificadas, 53.614 % del volumen, 18106 s
