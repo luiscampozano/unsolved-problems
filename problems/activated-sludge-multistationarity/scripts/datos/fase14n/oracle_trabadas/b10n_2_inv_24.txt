@@ -1,0 +1,7 @@
+NMAX=5 python3 -u -W ignore fase14n_capa.py 50 1.5 7.99 4.5 7.0 120 400 0.25 1.75 19 20
+(GH) estado sin nitrificantes: celdas certificadas 256; sin certificar: 0; 0 s
+  C … 100000 celdas, 49994 certificadas, 8.461 % del volumen, 223 s
+  C … 200000 celdas, 99996 certificadas, 81.134 % del volumen, 345 s
+caja: O ∈ [1.5, 7.99], TRS ∈ [4.5, 7.0] d, κ ∈ [120.0, 400.0], intensidad ∈ [0.25, 1.75]; N_MAX = 5 mg N/L; T ∈ [19.0, 20.0] °C; NO ∈ [0, 1037]
+celdas certificadas: 108708; sin certificar: 0; 362 s
+=> DEMOSTRADO (bolas Arb, capa de NO): a lo más una coexistencia, un estado sin nitrificantes y sin histéresis

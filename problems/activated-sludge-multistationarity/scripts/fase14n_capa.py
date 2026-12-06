@@ -20,8 +20,23 @@ Uso: python3 fase14n_capa.py prof O0 O1 TRS0 TRS1 κ0 κ1 s0 s1 T0 T1"""
 import os, sys, time, numpy as np
 from flint import arb
 import fase14_L23siembra_temp as F
-from fase14_L23siembra_temp import J, params, IN, g3_, c4_, c1_, q_, ix, YA, S_of_T, NMAX
+from fase14_L23siembra_temp import J, IN, g3_, c4_, c1_, q_, ix, YA, S_of_T, NMAX
 Z = arb(0)
+
+def _osat_rango(T):
+    """O_sat(T) es estrictamente decreciente en T ∈ [0, 30] °C (f' = −0,41022 + 0,015982 T − 0,000233322 T² < 0):
+    su rango exacto sobre una bola T es [O_sat(T_sup), O_sat(T_inf)] (evita la dependencia del cúbico)."""
+    lo = F.params(arb(T.upper()))['Osat']; hi = F.params(arb(T.lower()))['Osat']
+    return arb(lo.lower()).union(arb(hi.upper()))
+
+def params(Tc):
+    p = F.params(Tc)
+    T = Tc.v if isinstance(Tc, J) else Tc
+    if 0 <= T.lower() and T.upper() <= 30:
+        r = _osat_rango(T); o = p['Osat']
+        if isinstance(o, J): p['Osat'] = J(r.intersection(o.v) if r.overlaps(o.v) else r, o.o, o.g, o.go)
+        else: p['Osat'] = r.intersection(o) if r.overlaps(o) else r
+    return p
 
 def seed(vals, odir):
     out = []
@@ -44,10 +59,12 @@ def modelC(O, d, NO, s, Tc, L):
     T = gO + p['etag'] * iO * y
     S = S_of_T(T, Sin, XHin, m, (lambda x: x.sqrt()), p); R = p['YH'] * (Sin - S)
     N = p['KNH'] * mA / viaAc
-    kap = (O + arb('2.86') * NO + g3_ * R + c4_ * (Nin - N) / q_) / (p['Osat'] - O)
+    Num = O + arb('2.86') * NO + g3_ * R + c4_ * (Nin - N) / q_; den = p['Osat'] - O
+    kap = Num / den
     XA = (Nin - N - ix * R) / (q_ * mA)
     G = mA * XA / YA - c1_ * R * (1 - gO / T) - NO
-    return dict(kap=kap, G=G, hXA=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA)
+    return dict(kap=kap, G=G, hXA=(Nin - ix * R) * viaA - p['KNH'] * mA, viaA=viaA,
+                E1=Num - arb(K1) * den, E0=Num - arb(K0) * den)    # κ > κ1 ⇔ E1 > 0, κ < κ0 ⇔ E0 < 0 (den > 0)
 
 KEYS = ('kap', 'G', 'hXA')
 def jets(pt):
@@ -90,6 +107,11 @@ def _check(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
     O, d, NO, s, Tc = box
+    den = params(Tc)['Osat'] - O                                   # κ = Num/den; en la coexistencia (X_A > 0 ⇒ N_in − N* > 0) Num ≥ O, así que κ ≤ κ1 ⇒ den ≥ O/κ1
+    if den.upper() < O.lower() / K1: return True                   # sin equilibrio con κ ≤ κ1 (O ≥ O_sat − O/κ1)
+    if not den > 0:                                                # la celda toca O = O_sat: partir O o T (no NO)
+        F.PISTA = [float(O.rad()), 0.0, 0.0, 0.0, 0.2 * float(Tc.rad())]
+        return False
     # estado sin nitrificantes en (O, d, s, T): rama H de fase14 (no depende de κ; κ ficticio)
     Hb = F.evaluate([O, d, arb(K0), s, Tc], 'H')
     viaA = Hb['viaA'].v
@@ -107,6 +129,7 @@ def _check(cell):
     Am, Bm = jets(mids + [L]); Ab, Bb = jets(box + [L])
     for Q in (Ab['kap'], Ab['hXA'], Ab['G'], Bb['kap']):
         if not (Q.v.is_finite() and Q.o.is_finite()): return False
+    if cenval(Am, Ab, 'E1', rads) > 0 or cenval(Am, Ab, 'E0', rads) < 0: return True   # κ fuera (sin dividir)
     kap = cenval(Am, Ab, 'kap', rads)
     if kap < K0 or kap > K1: return True                           # κ fuera de la caja
     hXA = cenval(Am, Ab, 'hXA', rads)
