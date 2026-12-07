@@ -1,0 +1,4 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.2 0.3 14.7816 16.3116 1.2 1.75 0.0168179 0.02 10 10.5
+caja: O ∈ [0.2, 0.3], TRS ∈ [14.7816, 16.3116] d, intensidad ∈ [1.2, 1.75] × BSM1, viaA ∈ [0.0168179, 0.02], T ∈ [10.0, 10.5] °C
+celdas certificadas: 44695; sin certificar: 0; 456 s
+=> DEMOSTRADO (bolas Arb): en la capa del umbral, a lo más una coexistencia y sin histéresis

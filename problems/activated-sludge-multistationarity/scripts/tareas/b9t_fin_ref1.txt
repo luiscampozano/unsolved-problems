@@ -1,0 +1,4 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 16.5816 18 0.25 0.5 1e-06 7.07107e-05 12 12.5
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 16.5816 18 0.25 0.5 1e-06 7.07107e-05 12.5 13
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 16.5816 18 0.25 0.5 7.07107e-05 0.005 12 12.5
+python3 -u -W ignore fase13v_umbral.py 50 0.06 0.3 16.5816 18 0.25 0.5 7.07107e-05 0.005 12.5 13
