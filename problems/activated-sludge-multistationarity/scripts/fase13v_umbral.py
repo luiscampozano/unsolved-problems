@@ -390,6 +390,10 @@ def _check(cell):
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
     K = Kfun(box[0])
     if K.upper() <= 0: return True                                # µ_A g_A ≤ b_A: viaA < 0 a toda T, sin coexistencia
+    # v = f(T) K − d con f creciente y T ≤ T1 ⇒ K = (v + d)/f(T) ≥ (v0 + d0)/f(T1): si K es menor en toda la celda,
+    # ningún punto de la celda corresponde a una T del rango (incluye las celdas donde K cruza 0, con K ≤ 0 sin coexistencia)
+    fT1 = (LN53 * (arb(TRANGO[1]) - 15) / 5).exp()
+    if K.upper() < ((box[3] + box[1]) / fT1).lower(): return True
     if not K > 0: return False
     Tb = toT(box[0], box[1], box[3])
     if Tb.upper() < TRANGO[0] or Tb.lower() > TRANGO[1]: return True   # fuera del rango de temperatura
