@@ -60,7 +60,19 @@ IN = {k: arb(str(v)) for k, v in INF.items()}
 R10 = dict(muH=3/4, bH=0.2/0.3, muA=0.3/0.5, bA=0.03/0.05, kh=2.5/3, ka=0.04/0.05)
 def _fsat(T): return arb('14.652') - arb('0.41022') * T + arb('0.007991') * T * T - arb('0.000077774') * T * T * T
 _F15 = _fsat(arb(15))
+_PCACHE = {}
 def params(T):
+    """Parámetros a la temperatura T (bola o jet). Memo por identidad (jets) o por valor exacto (bolas): mismo
+    resultado, solo evita recalcular las exponenciales; nadie modifica el dict devuelto."""
+    key = ('a', T.mid().man_exp(), T.rad().man_exp()) if isinstance(T, arb) else ('id', id(T))   # clave exacta
+    hit = _PCACHE.get(key)
+    if hit is not None and (key[0] == 'a' or hit[0] is T): return hit[1]
+    p = _params(T)
+    if len(_PCACHE) > 64: _PCACHE.clear()
+    _PCACHE[key] = (T, p)
+    return p
+
+def _params(T):
     p = dict(P)
     for k, r in R10.items():
         x = (15 - T) * (arb(r).log() / 5)
