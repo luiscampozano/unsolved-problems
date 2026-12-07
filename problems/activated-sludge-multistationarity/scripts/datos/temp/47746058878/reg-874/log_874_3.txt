@@ -1,0 +1,1 @@
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 4.5 5.61249 0.5 0.8 15 16

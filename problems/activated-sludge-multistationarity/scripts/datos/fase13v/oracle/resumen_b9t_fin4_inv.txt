@@ -1,0 +1,35 @@
+# Oracle claude-calculo, res/b9t_fin4_inv: DEMOSTRADO (sin certificar: 0). Índice (1-based) en tareas/b9t_fin4_inv.txt
+2	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 1.2 1.75 0.01 0.0141421 15 16
+3	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 1.2 1.75 0.00707107 0.01 15 16
+4	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 1.2 1.75 0.005 0.00707107 15 16
+5	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 1.2 1.75 0.000001 0.005 15 16
+6	DEMOSTRADO	VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 5.61249 7 1.2 1.75 15 16
+7	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 1.2 1.75 0.0141421 0.02 15 16
+8	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 1.2 1.75 0.01 0.0141421 15 16
+9	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 1.2 1.75 0.00707107 0.01 15 16
+10	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 1.2 1.75 0.005 0.00707107 15 16
+11	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 1.2 1.75 0.000001 0.005 15 16
+12	DEMOSTRADO	VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 4.5 5.61249 1.2 1.75 15 16
+13	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 0.25 0.5 0.0141421 0.02 15 16
+14	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 0.25 0.5 0.01 0.0141421 15 16
+15	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 0.25 0.5 0.00707107 0.01 15 16
+16	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 0.25 0.5 0.005 0.00707107 15 16
+17	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 5.61249 7 0.25 0.5 0.000001 0.005 15 16
+18	DEMOSTRADO	VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 5.61249 7 0.25 0.5 15 16
+19	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 0.25 0.5 0.0141421 0.02 15 16
+20	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 0.25 0.5 0.01 0.0141421 15 16
+21	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 0.25 0.5 0.00707107 0.01 15 16
+22	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 0.25 0.5 0.005 0.00707107 15 16
+23	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 4.5 5.61249 0.25 0.5 0.000001 0.005 15 16
+24	DEMOSTRADO	VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 4.5 5.61249 0.25 0.5 15 16
+25	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3.67423 4.5 1.2 1.75 0.0141421 0.02 15 16
+26	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3.67423 4.5 1.2 1.75 0.01 0.0141421 15 16
+27	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3.67423 4.5 1.2 1.75 0.00707107 0.01 15 16
+28	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3.67423 4.5 1.2 1.75 0.005 0.00707107 15 16
+29	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3.67423 4.5 1.2 1.75 0.000001 0.005 15 16
+30	DEMOSTRADO	VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 3.67423 4.5 1.2 1.75 15 16
+31	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3 3.67423 1.2 1.75 0.0141421 0.02 15 16
+32	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3 3.67423 1.2 1.75 0.01 0.0141421 15 16
+33	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3 3.67423 1.2 1.75 0.00707107 0.01 15 16
+34	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3 3.67423 1.2 1.75 0.005 0.00707107 15 16
+35	DEMOSTRADO	python3 -u -W ignore fase13v_umbral.py 50 0.3 1.5 3 3.67423 1.2 1.75 0.000001 0.005 15 16
