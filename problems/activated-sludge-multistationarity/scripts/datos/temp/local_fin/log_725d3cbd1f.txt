@@ -1,0 +1,5 @@
+VDELEG=0.02 python3 -u -W ignore fase13_L24amon_temp.py 50 1.5 9.0 3 4.5 0.8 1.2 14 15
+  … 100000 celdas, 49995 certificadas, 94.265 % del volumen, 905 s
+caja: O ∈ [1.5, 9.0], TRS ∈ [3.0, 4.5] d, intensidad ∈ [0.8, 1.2] × BSM1, T ∈ [14.0, 15.0] °C
+celdas certificadas: 64599; sin certificar: 0; 1173 s
+=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, a lo más un estado sin nitrificantes, sin histéresis
