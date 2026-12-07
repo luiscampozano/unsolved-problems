@@ -163,7 +163,7 @@ def Fparts(O, d, s, T, t, nitr, vmin=None):
     N = p['KNH'] * mA / viaA
     XA = (Nfree - N) / den
     F = Xsin - d * r * XH + fb * (p['bH'] * XH + p['bA'] * XA) - G * XH
-    return dict(F=F, XH=XH, XA=XA, Osat=p['Osat'], Nq=aH * XH + aA * XA + O, NqH=aH * XH + O, hBA=Nfree * viaA - p['KNH'] * mA, den=den)
+    return dict(F=F, XH=XH, XA=XA, Osat=p['Osat'], Nq=aH * XH + aA * XA + O, NqH=aH * XH + O, hBA=Nfree * viaA - p['KNH'] * mA, den=den, Nfree=Nfree)
 
 def Ffloat(O, d, s, T, t, nitr):
     p = params_f(T); m = p['bH'] + d; mA = p['bA'] + d; gO = O / (p['KOH'] + O); gA = O / (p['KOA'] + O)
@@ -334,6 +334,20 @@ def check(cell):
     except (ZeroDivisionError, ValueError): return False
     finally: signal.setitimer(signal.ITIMER_REAL, 0)
 
+IDENT = __import__('os').environ.get('IDENT', '1') == '1'
+
+def XAd_identidad(box, Mm, Mb, rads, p, C):
+    """Cota de X_A' (∂/∂O a d, s, T fijos) sin encerrar la derivada de N* = K_NH m_A/viaA:
+    X_A = (N_libre − N*)/den ⇒ X_A'·den = N_libre' + (−N*') − X_A·den', con −N*' = K_NH m_A viaA_O/viaA²,
+    viaA_O = µ_A K_OA/(K_OA + O)² (> 0). viaA se encierra con common (en la coexistencia viaA > 0).
+    Devuelve una bola que contiene X_A'·den en la celda (o None)."""
+    O = box[0]; vA = C['viaA']
+    if not vA > 0: return None
+    nN = p['KNH'] * C['mA'] * p['muA'] * p['KOA'] / ((p['KOA'] + O) * (p['KOA'] + O) * vA * vA)
+    Nfd = centered_deriv(Mm, Mb, 'Nfree', rads); dend = centered_deriv(Mm, Mb, 'den', rads)
+    XA = centered_val(Mm, Mb, 'XA', rads)
+    return Nfd + nN - XA * dend
+
 def _check(cell):
     box = [arb((a + b) / 2, (b - a) / 2 * (1 + 1e-12)) for a, b in cell]
     mids = [arb((a + b) / 2) for a, b in cell]; rads = [arb((b - a) / 2) for a, b in cell]
@@ -380,10 +394,23 @@ def _check(cell):
     XA = centered_val(Mm, Mb, 'XA', rads)
     if not XA > 0:
         XAd = centered_deriv(Mm, Mb, 'XA', rads)
-        if not XAd > 0: return _falla()                            # (GA)
+        if not XAd > 0:                                            # (GA)
+            den = Mb['den'].v
+            XAden = XAd_identidad(box, Mm, Mb, rads, pb, C) if (IDENT and den > 0) else None
+            if not (XAden is not None and XAden > 0): return _falla()
     critQ = centered_val(Mm, Mb, 'Nq', rads, crit=True, Ob=box[0], Om=mids[0])
     if critQ > 0: return True                                      # (Q)
     pista = ULT
+    # (Q) por partes con la identidad X_A'·den = N_libre' − N*' − X_A·den' (N*' explícito: ver XAd_identidad)
+    if IDENT:
+        den = Mb['den'].v
+        if den > 0 and box[0].upper() < (Mb['Osat'].v).lower():
+            XAden = XAd_identidad(box, Mm, Mb, rads, pb, C)
+            if XAden is not None:
+                aA = (arb('4.57') - pb['YA']) / pb['YA'] * C['mA']
+                critQH = centered_val(Mm, Mb, 'NqH', rads, crit=True, Ob=box[0], Om=mids[0])
+                XAc = centered_val(Mm, Mb, 'XA', rads)
+                if critQH + aA * (Mb['Osat'].v - box[0]) * XAden / den + aA * XAc > 0: return True
     # (Q) por partes: N_q = a_H X_H + a_A X_A + O, así que
     #   crit_Q = [a_H (X_H'(O_sat − O) + X_H) + O_sat] + a_A X_A'(O_sat − O) + a_A X_A.
     # En una coexistencia X_A ≥ 0; si además X_A' ≥ 0 en la celda, crit_Q ≥ crit_QH (el primer corchete).
