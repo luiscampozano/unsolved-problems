@@ -227,6 +227,7 @@ def _seedJ_viejo(vals, odir):
     return out
 
 CENTRADO = __import__('os').environ.get('CENTRADO', '1') == '1'
+BRACKET2 = __import__('os').environ.get('BRACKET2', '1') == '1'   # arranque estimado del encierro de t (solo velocidad)
 
 def Fcen(box, t, nitr):
     """Encierro de F(x, t) para x en la celda, con t fijo: forma de valor medio F(c, t) + Σ ∂F/∂x_i(celda, t)·[−r_i, r_i],
@@ -256,7 +257,17 @@ def bracket(O, d, s, T, nitr, box):
         t0 = brentq(f, lo, hi, xtol=1e-16, rtol=1e-15)
     except Exception:
         return None
-    eps = 1e-9
+    eps, fac = 1e-9, 3.0
+    if BRACKET2 and CENTRADO and not all(b.rad() == 0 for b in box):
+        # punto de partida estimado (no afecta el rigor: el encierro se sigue certificando con Fcen abajo):
+        # ancho del encierro de F a t = t0 dividido por |F_t| ≈ semiancho necesario del intervalo en t
+        try:
+            W = float(Fcen(box, t0, nitr).rad()); h = t0 * 1e-6
+            Ft = abs(Ffloat(Om, dm, sm, Tm, t0 + h, nitr) - Ffloat(Om, dm, sm, Tm, t0 - h, nitr)) / (2 * h)
+            if Ft > 0 and np.isfinite(W) and W > 0:
+                eps, fac = max(1e-9, min(0.4, 1.2 * W / Ft / t0)), 1.6
+        except Exception:
+            pass
     for _ in range(40):
         tl, tu = max(t0 * (1 - eps), 0.0), t0 * (1 + eps)
         if CENTRADO:
@@ -264,7 +275,7 @@ def bracket(O, d, s, T, nitr, box):
         else:
             Fl = Fparts(*VT(box), arb(tl), nitr)['F']; Fu = Fparts(*VT(box), arb(tu), nitr)['F']
         if Fl < 0 and Fu > 0: return (tl, tu)
-        eps *= 3
+        eps *= fac
         if eps > 0.5: return None
     return None
 
