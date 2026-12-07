@@ -1,0 +1,4 @@
+python3 -u -W ignore fase13_L24amon_temp.py 50 0.3 1.5 23.2379 30 0.8 1.2 17 18
+caja: O ∈ [0.3, 1.5], TRS ∈ [23.2379, 30.0] d, intensidad ∈ [0.8, 1.2] × BSM1, T ∈ [17.0, 18.0] °C
+celdas certificadas: 2829; sin certificar: 0; 59 s
+=> DEMOSTRADO (bolas Arb): a lo más una coexistencia, a lo más un estado sin nitrificantes, sin histéresis
