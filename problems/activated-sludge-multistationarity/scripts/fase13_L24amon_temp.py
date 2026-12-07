@@ -133,6 +133,8 @@ def vmin_coex(O, d, s, T):
     if NMAXC is not None and Nmax.lower() > NMAXC: Nmax = arb(NMAXC)   # enunciado acotado a N* ≤ NMAX (opcional)
     return arb((p['KNH'] * mA).lower() / Nmax.upper())
 
+VMIN_CUR = None   # recorte de viaA activo (ver _check: celdas que cruzan viaA = VDELEG)
+
 def Fparts(O, d, s, T, t, nitr, vmin=None):
     """Ecuaciones a O fijo con la variable t. Devuelve F y las cantidades derivadas."""
     p = params(T); C = common(O, d, s, T)
@@ -153,6 +155,7 @@ def Fparts(O, d, s, T, t, nitr, vmin=None):
     s0 = (Dsn + h * alpha) / (1 + p['ka'] * XH); s1 = h * beta / (1 + p['ka'] * XH)
     den = (p['iXB'] + 1 / p['YA']) * mA - p['ka'] * XH * s1
     Nfree = Nin - p['iXB'] * m * XH + p['ka'] * XH * s0     # X_A = (N_free − N*)/den
+    if vmin is None: vmin = VMIN_CUR
     if vmin is not None:          # recorte: en las raíces con X_A ≥ 0, viaA ≥ vmin (los demás puntos no importan)
         vv = viaA.v if isinstance(viaA, J) else viaA
         if vv.upper() > vmin.lower():
@@ -335,6 +338,7 @@ def check(cell):
     finally: signal.setitimer(signal.ITIMER_REAL, 0)
 
 IDENT = __import__('os').environ.get('IDENT', '1') == '1'
+VCUT = __import__('os').environ.get('VCUT', '1') == '1'
 
 def XAd_identidad(box, Mm, Mb, rads, p, C):
     """Cota de X_A' (∂/∂O a d, s, T fijos) sin encerrar la derivada de N* = K_NH m_A/viaA:
@@ -379,6 +383,18 @@ def _check(cell):
     # --- coexistencia
     if C['viaA'] < 0 or no_coex(*box): return True
     if VDELEG is not None and C['viaA'].upper() <= VDELEG: return True   # capa del umbral: la certifica fase13v_umbral
+    # Si la celda cruza viaA = VDELEG, aquí solo se certifican los puntos con viaA ≥ VDELEG (los de viaA ≤ VDELEG los
+    # certifica fase13v_umbral): se recorta viaA a [VDELEG, viaA_sup] en N* = K_NH m_A/viaA y en la identidad de X_A.
+    global VMIN_CUR
+    VMIN_CUR = arb(VDELEG) if (VCUT and VDELEG is not None and C['viaA'].lower() < VDELEG) else None
+    if VMIN_CUR is not None:
+        C = dict(C); C['viaA'] = arb(VDELEG).union(arb(C['viaA'].upper()))
+    try:
+        return _check_coex(box, mids, rads, pb, C)
+    finally:
+        VMIN_CUR = None
+
+def _check_coex(box, mids, rads, pb, C):
     Mb = evaluate(box, True); Mm = evaluate(mids, True)
     if Mb is None or Mm is None:
         # sin encierro de la raíz con nitrificantes: casi siempre porque N* = K_NH m_A/viaA varía mucho en la celda
