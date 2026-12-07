@@ -1,0 +1,5 @@
+python3 -u -W ignore fase13_L24amon_temp.py 50 0.06 0.3 8.77496 11 1.2 1.75 16 17
+  … 100000 celdas, 49993 certificadas, 30.759 % del volumen, 3994 s
+  … 200000 celdas, 99994 certificadas, 31.441 % del volumen, 8418 s
+  … 300000 celdas, 149991 certificadas, 32.081 % del volumen, 12664 s
+  … 400000 celdas, 199992 certificadas, 33.207 % del volumen, 17044 s

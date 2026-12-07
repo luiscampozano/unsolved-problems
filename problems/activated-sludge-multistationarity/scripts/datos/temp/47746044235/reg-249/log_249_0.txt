@@ -1,0 +1,21 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.3 0.2 15.2749 18 0.8 1.2 0.00707107 0.00840897 10.5 11
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06546654905907895, 0.06546687703356487), (1.1999925757350984, 1.2), (0.008408967220675533, 0.00840897)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.0654662210862361, 0.06546654905907895), (1.1999925757350984, 1.2), (0.008408967220675533, 0.00840897)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06546654905907895, 0.06546687703356487), (1.19998515151613, 1.1999925757350984), (0.008408967220675533, 0.00840897)]
+  … 100000 celdas, 0 certificadas, -0.000 % del volumen, 1248 s
+  … 200000 celdas, 0 certificadas, -0.000 % del volumen, 2498 s
+  … 300000 celdas, 0 certificadas, -0.000 % del volumen, 3745 s
+  … 400000 celdas, 0 certificadas, -0.000 % del volumen, 4992 s
+  … 500000 celdas, 0 certificadas, -0.000 % del volumen, 6238 s
+  … 600000 celdas, 0 certificadas, -0.000 % del volumen, 7488 s
+  … 700000 celdas, 0 certificadas, -0.000 % del volumen, 8735 s
+  … 800000 celdas, 0 certificadas, -0.000 % del volumen, 9979 s
+  … 900000 celdas, 0 certificadas, -0.000 % del volumen, 11225 s
+  … 1000000 celdas, 0 certificadas, -0.000 % del volumen, 12472 s
+  … 1100000 celdas, 0 certificadas, -0.000 % del volumen, 13720 s
+  … 1200000 celdas, 0 certificadas, -0.000 % del volumen, 14977 s
+  … 1300000 celdas, 0 certificadas, -0.000 % del volumen, 16228 s
+  … 1400000 celdas, 0 certificadas, -0.000 % del volumen, 17480 s
+  … 1500000 celdas, 0 certificadas, -0.000 % del volumen, 18729 s
+  … 1600000 celdas, 0 certificadas, -0.000 % del volumen, 19976 s
+  … 1700000 celdas, 0 certificadas, -0.000 % del volumen, 21222 s

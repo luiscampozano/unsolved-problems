@@ -1,0 +1,27 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.3 0.2 15.2749 18 0.8 1.2 0.0141421 0.0168179 10.5 11
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06546654905907895, 0.06546687703356487), (1.1999925757350984, 1.2), (0.016817894441349852, 0.0168179)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.0654662210862361, 0.06546654905907895), (1.1999925757350984, 1.2), (0.016817894441349852, 0.0168179)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06546654905907895, 0.06546687703356487), (1.19998515151613, 1.1999925757350984), (0.016817894441349852, 0.0168179)]
+  … 100000 celdas, 0 certificadas, -0.000 % del volumen, 1172 s
+  … 200000 celdas, 0 certificadas, -0.000 % del volumen, 1980 s
+  … 300000 celdas, 0 certificadas, -0.000 % del volumen, 2892 s
+  … 400000 celdas, 0 certificadas, -0.000 % del volumen, 3674 s
+  … 500000 celdas, 0 certificadas, -0.000 % del volumen, 4652 s
+  … 600000 celdas, 0 certificadas, -0.000 % del volumen, 5659 s
+  … 700000 celdas, 0 certificadas, -0.000 % del volumen, 6858 s
+  … 800000 celdas, 0 certificadas, -0.000 % del volumen, 7886 s
+  … 900000 celdas, 0 certificadas, -0.000 % del volumen, 8935 s
+  … 1000000 celdas, 0 certificadas, -0.000 % del volumen, 9621 s
+  … 1100000 celdas, 0 certificadas, -0.000 % del volumen, 10562 s
+  … 1200000 celdas, 0 certificadas, -0.000 % del volumen, 11552 s
+  … 1300000 celdas, 0 certificadas, -0.000 % del volumen, 12587 s
+  … 1400000 celdas, 0 certificadas, -0.000 % del volumen, 13804 s
+  … 1500000 celdas, 0 certificadas, -0.000 % del volumen, 14769 s
+  … 1600000 celdas, 0 certificadas, -0.000 % del volumen, 15412 s
+  … 1700000 celdas, 0 certificadas, -0.000 % del volumen, 16346 s
+  … 1800000 celdas, 0 certificadas, -0.000 % del volumen, 17239 s
+  … 1900000 celdas, 0 certificadas, -0.000 % del volumen, 17906 s
+  … 2000000 celdas, 0 certificadas, -0.000 % del volumen, 18577 s
+  … 2100000 celdas, 0 certificadas, -0.000 % del volumen, 19401 s
+  … 2200000 celdas, 0 certificadas, -0.000 % del volumen, 20170 s
+  … 2300000 celdas, 0 certificadas, -0.000 % del volumen, 20975 s

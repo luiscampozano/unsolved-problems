@@ -1,0 +1,36 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.3 0.2 15.2749 18 0.8 1.2 0.0118921 0.0141421 10 10.5
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06546654905907895, 0.06546687703356487), (1.1999925757350984, 1.2), (0.014142095325910858, 0.0141421)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.0654662210862361, 0.06546654905907895), (1.1999925757350984, 1.2), (0.014142095325910858, 0.0141421)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06546654905907895, 0.06546687703356487), (1.19998515151613, 1.1999925757350984), (0.014142095325910858, 0.0141421)]
+  … 100000 celdas, 0 certificadas, -0.000 % del volumen, 660 s
+  … 200000 celdas, 0 certificadas, -0.000 % del volumen, 1322 s
+  … 300000 celdas, 0 certificadas, -0.000 % del volumen, 1982 s
+  … 400000 celdas, 0 certificadas, -0.000 % del volumen, 2645 s
+  … 500000 celdas, 0 certificadas, -0.000 % del volumen, 3310 s
+  … 600000 celdas, 0 certificadas, -0.000 % del volumen, 3978 s
+  … 700000 celdas, 0 certificadas, -0.000 % del volumen, 4640 s
+  … 800000 celdas, 0 certificadas, -0.000 % del volumen, 5300 s
+  … 900000 celdas, 0 certificadas, -0.000 % del volumen, 5963 s
+  … 1000000 celdas, 0 certificadas, -0.000 % del volumen, 6624 s
+  … 1100000 celdas, 0 certificadas, -0.000 % del volumen, 7282 s
+  … 1200000 celdas, 0 certificadas, -0.000 % del volumen, 7945 s
+  … 1300000 celdas, 0 certificadas, -0.000 % del volumen, 8606 s
+  … 1400000 celdas, 0 certificadas, -0.000 % del volumen, 9268 s
+  … 1500000 celdas, 0 certificadas, -0.000 % del volumen, 9929 s
+  … 1600000 celdas, 0 certificadas, -0.000 % del volumen, 10593 s
+  … 1700000 celdas, 0 certificadas, -0.000 % del volumen, 11254 s
+  … 1800000 celdas, 0 certificadas, -0.000 % del volumen, 11926 s
+  … 1900000 celdas, 0 certificadas, -0.000 % del volumen, 12591 s
+  … 2000000 celdas, 0 certificadas, -0.000 % del volumen, 13258 s
+  … 2100000 celdas, 0 certificadas, -0.000 % del volumen, 13926 s
+  … 2200000 celdas, 0 certificadas, -0.000 % del volumen, 14591 s
+  … 2300000 celdas, 0 certificadas, -0.000 % del volumen, 15248 s
+  … 2400000 celdas, 0 certificadas, -0.000 % del volumen, 15911 s
+  … 2500000 celdas, 0 certificadas, -0.000 % del volumen, 16571 s
+  … 2600000 celdas, 0 certificadas, -0.000 % del volumen, 17233 s
+  … 2700000 celdas, 0 certificadas, -0.000 % del volumen, 17898 s
+  … 2800000 celdas, 0 certificadas, -0.000 % del volumen, 18561 s
+  … 2900000 celdas, 0 certificadas, -0.000 % del volumen, 19228 s
+  … 3000000 celdas, 0 certificadas, -0.000 % del volumen, 19894 s
+  … 3100000 celdas, 0 certificadas, -0.000 % del volumen, 20558 s
+  … 3200000 celdas, 0 certificadas, -0.000 % del volumen, 21223 s
