@@ -685,3 +685,35 @@ Pedido de Luis: no mandar nada a Gemini hasta cerrar también B8–B10 con la ci
 - B10 con temperatura a 10–11 °C (antes de lanzarlo): la caja del punto triple (O 0,06–0,3, TRS 18–30, κ 26,5–27,1,
   s 1,45–1,75) cierra en 383 s; O 1,5–7,99, TRS 18–30, κ 10–40: 50 % en 9 min; O 0,3–1,5, TRS 11–18, κ 40–120: 17 % en
   9 min. No aparece una zona trabada como la de B9. (`fase14` ahora acepta PROG.)
+
+### 3–7 dic: cierre de B8 y B10 con temperatura, y la versión rápida de B9
+Esquema de cómputo: GitHub Actions (tope acordado con Luis: 16 máquinas desde el 3 dic), Oracle `claude-calculo`
+(2 núcleos, Always Free) y sesiones de Claude (2 núcleos). Revisiones programadas cada ~8 h. Horas de Ecuador.
+- **B8 con temperatura COMPLETO (5 dic):** OD bajo 292/292 (GitHub + Oracle, con refuerzo `b8t_ref` 24/24) y
+  O ≥ 0,6 128/128 (Oracle). Resúmenes de Oracle en `scripts/datos/fase12/oracle/`.
+- **B10 con temperatura COMPLETO (6 dic):** dos cajas de b10t_2 (O 0,06–0,3, TRS 18–30, κ 30–35, s 1,45–1,75,
+  19–20 °C) se estancaban en ~54 % durante >10 h: con carga alta NO es el residuo pequeño de términos grandes y
+  cerca de NO = 0 las celdas solo cierran diminutas. Nuevo `fase14n_capa.py`: NO como coordenada y κ despejado
+  (κ es lineal en Ψ), sin raíz; derivadas a κ fijo con δNO = −κ_O/κ_NO. Validado (κ reconstruido exacto, D G y
+  D h_XA = diferencias finitas, sabotaje del criterio G falla, coincide con fase14 en cajas ya demostradas; guardas
+  de NaN). Segundo ajuste: O_sat(T) por monotonía (rango exacto) y descarte de κ sin dividir (Num − κ1·den),
+  porque cerca de O ≈ O_sat la resta O_sat − O se encerraba con un ancho que incluía 0. ~50× más rápido que fase14:
+  b10n_0/1/2 = 2060/2060 DEMOSTRADO (1320 local, 740 Oracle). Resúmenes en `scripts/datos/fase14/oracle/`.
+- **B9: tanda A cancelada (5 dic, con permiso de Luis):** ~60 % de sus tareas a 10–14 °C se cortaban a las 6 h; lo
+  pendiente pasó a formato capa (VDELEG = 0,02 + 5 tramos de fase13v), `b9t_umbralA`. Lección: editar una lista no
+  cambia una corrida ya lanzada (usa el commit del lanzamiento).
+- **Errores encontrados:** (i) 252 líneas de `b9t_umbral3` (y derivadas) tenían O0 > O1: nunca certificaban (la
+  partición usa log(b/a) < 0); corregido en todas las listas. (ii) Fallo de bracket en fase13v donde K(O) cruza 0:
+  descarte exacto K(O) < (v + d)/f(T1).
+- **Versión rápida de B9 (6–7 dic), sin tocar lo que se certifica:** (a) arranque estimado del encierro de t en
+  bracket (ancho de Fcen en t0 / |F_t|): el 84 % del tiempo se iba ahí; 2–6×. (b) memo exacto de params(T). (c) en
+  fase13, (GA) y (Q) por partes con la identidad X_A'·den = N_libre' − N*' − X_A·den' (como en fase13v). (d) **el
+  peso de partición TW = 20 de fase13 se había copiado a fase13v, donde el eje 3 es v (no T): partía v sin fin;
+  con TW = 1 los tramos de la capa van 10–200× más rápido.** (e) con VDELEG, las celdas que cruzan viaA = VDELEG
+  solo certifican los puntos con viaA ≥ VDELEG (recorte de viaA en N* y en la identidad); los demás los certifica la
+  capa. Cada cambio se validó con un sabotaje del criterio nuevo (debe fallar) y con tareas ya demostradas (siguen
+  DEMOSTRADO). En B9 no ha aparecido ninguna celda sin certificar.
+- Con permiso de Luis se relanzó lo pendiente varias veces con cada versión; la última, `b9t_fin6.txt` (1815
+  tareas, 4 corridas de 4 máquinas, 7 dic 16:40), avanza a ~200 trabajos por hora.
+- `scripts/verificar_b9t.py`: verificación de cobertura de B9 desde los registros DEMOSTRADO (monotonía, principal,
+  y por cada caja con VDELEG la capa v ∈ [10⁻⁶, δ]); termina en "COBERTURA COMPLETA" cuando no falta nada.
