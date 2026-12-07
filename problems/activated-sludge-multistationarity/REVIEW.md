@@ -120,7 +120,13 @@ Propuesta para probar la teoría en reactores reales: `PROPUESTA-EXPERIMENTAL.md
 9. **Reducción de F6** (`fase6_asm3_kla.py`): el balance de N no incluye i_N,SS ni i_N,XS; por eso el contraejemplo
    se demuestra en ASM3 completo con esos valores (B6).
 10. **Con temperatura (B8-T, B9-T, B10-T).** Revisa: (a) los coeficientes de corrección de BSM2 (μ_H 4→3, b_H 0,3→0,2,
-   μ_A 0,5→0,3, b_A 0,05→0,03, k_h 3→2,5, k_a 0,05→0,04 de 15 a 10 °C, exponenciales; K constantes) contra la fuente;
+   μ_A 0,5→0,3, b_A 0,05→0,03, k_h 3→2,5, k_a 0,05→0,04 de 15 a 10 °C, exponenciales; K constantes). Claude ya los
+   comparó con la fuente: coinciden con las ecuaciones 2–13 del informe técnico n.º 3 de BSM2 (Alex et al.), y los de
+   ASM3 (valores a 10 y 20 °C) con Gujer et al. (1999) y la implementación de Lund (LTH-IEA-7258). Dos diferencias que
+   conviene juzgar: O_sat(T) sale del polinomio de solubilidad de APHA 4500-O escalado a 8 mg/L a 15 °C, no de la
+   fórmula de BSM2 (ec. 70–71); difieren en menos de 0,9 % entre 10 y 20 °C. Y BSM2 corrige además kLa con
+   1,024^(T−15) (ec. 69): aquí kLa (o κ) es el parámetro fijo del enunciado, así que eso solo cambia qué kLa le toca a
+   cada planta, no la afirmación, siempre que caiga dentro del rango cubierto;
    (b) en `fase13v_umbral.py`, el cambio de coordenadas T ↔ v = viaA (T = 15 + 5 ln((v + d)/K(O))/ln(5/3)), la
    dirección o a T fijo (δv = (v + d)K'/K), el descarte K(O) < (v + d)/f(T1) y que la unión con la parte principal
    (VDELEG) cubra todo (`verificar_b9t.py`); (c) en `fase13_L24amon_temp.py`, la identidad
