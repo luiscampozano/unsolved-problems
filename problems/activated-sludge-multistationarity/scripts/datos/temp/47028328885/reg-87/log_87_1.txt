@@ -1,0 +1,12 @@
+python3 -u -W ignore fase13v_umbral.py 50 0.3 0.2 14.7816 16.3116 1.2 1.75 0.0141421 0.02 10 11
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06765126836480762, 0.06765167505547438), (1.7499899251860975, 1.75), (0.019999993389586412, 0.02)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.06765126836480762, 0.06765167505547438), (1.7499798504301962, 1.7499899251860975), (0.019999993389586412, 0.02)]
+  SIN CERTIFICAR: [(0.3, 0.2), (0.0676508616765857, 0.06765126836480762), (1.7499899251860975, 1.75), (0.019999993389586412, 0.02)]
+  … 100000 celdas, 0 certificadas, -0.000 % del volumen, 2980 s
+  … 200000 celdas, 0 certificadas, -0.000 % del volumen, 5352 s
+  … 300000 celdas, 0 certificadas, -0.000 % del volumen, 7735 s
+  … 400000 celdas, 0 certificadas, -0.000 % del volumen, 10099 s
+  … 500000 celdas, 0 certificadas, -0.000 % del volumen, 12489 s
+  … 600000 celdas, 0 certificadas, -0.000 % del volumen, 14876 s
+  … 700000 celdas, 0 certificadas, -0.000 % del volumen, 17291 s
+  … 800000 celdas, 0 certificadas, -0.000 % del volumen, 19666 s
