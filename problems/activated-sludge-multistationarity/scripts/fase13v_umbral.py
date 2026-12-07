@@ -99,7 +99,7 @@ def params_f(T):
     for k, r in R10.items(): p[k] = P_[k] * math.exp((15 - T) * math.log(r) / 5)
     p['Osat'] = P_['Osat'] * float((_fsat(arb(T)) / _F15).mid())
     return p
-TW = float(__import__('os').environ.get('TW', '20'))   # peso de T al elegir qué eje partir
+TW = float(__import__('os').environ.get('TW', '1'))    # peso del eje 3 (aquí v, en escala log) al partir: 1. (El 20 venía de fase13, donde el eje 3 es T; con v hacía partir v sin fin: 10–200× más lento)
 SMAX = arb(5)      # enunciado para los equilibrios con S_S efluente ≤ 5 mg DQO/L (la planta trata)
 
 def common(O, d, s, T):
