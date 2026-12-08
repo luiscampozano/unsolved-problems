@@ -739,3 +739,9 @@ Esquema de cómputo: GitHub Actions (tope acordado con Luis: 16 máquinas desde 
   certificar. Se corrió `tareas/b8t_rebanada.txt` (O ∈ [0,154918; 0,1549195], 3 tareas): DEMOSTRADO. Con eso
   `verificar_b8t_b10t.py` da COBERTURA COMPLETA para B8-T y B10-T. Lección: el conteo "N/N tareas" no basta; hace
   falta verificar la cobertura con los bordes exactos. Ambos verificadores quedan en `reproducir.sh`.
+- **Revisión de Gemini (7 dic, recibida 20:50):** tres rondas; `reproducir.sh` TODO OK en los scripts (Lean no lo
+  pudo compilar por falta de disco; Claude lo compiló desde cero a las 19:46). Veredicto: 29 correctas, 1 dudosa
+  (B6), 0 incorrectas; sabotajes en B8, B9, B10 y B8-T fallan como deben. B6: el chequeo de signos no entraba en la
+  decisión; corregido con Krawczyk reducido en las coordenadas nulas (ver `REVISION-GEMINI.md`, sección 5). Se
+  agregaron al README las advertencias de planta (alcalinidad, sedimentador real, FA/FNA) y se verificaron sus 10
+  referencias (3 correcciones de año/revista/DOI). Siguiente paso: Zenodo.

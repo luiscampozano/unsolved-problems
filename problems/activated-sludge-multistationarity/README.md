@@ -112,6 +112,15 @@ en la fase 3.
    los nitrificantes no entran. Con el mismo kLa, el tanque puede quedarse ahí o en el estado que nitrifica.
    Solo aparece con lodo irreal (X_S de ~20 g/L), pero el mecanismo (demanda heterótrofa que *baja* al subir el OD)
    es el que habría que vigilar en plantas con afluente muy particulado y aireación limitada.
+7. **Lo que estos modelos no ven (sugerido en la revisión de Gemini).** Tres causas reales de "dos estados" o de
+   nitrificación que no vuelve, fuera de ASM1/ASM3 tal como se usan aquí:
+   - **Alcalinidad y pH:** la nitrificación consume ~7,1 g CaCO₃ por g de N-NH₄⁺ nitrificado. Si la alcalinidad se
+     agota, el pH baja y frena la nitrificación, lo que puede parecer histéresis. Medir alcalinidad y pH antes de
+     buscar otra explicación.
+   - **Sedimentador real:** aquí el sedimentador es ideal (TRS fija). Con uno real, la pérdida de sólidos o la
+     compactación hacen que la TRS dependa del estado, y el clarificador puede tener su propia multiplicidad.
+   - **Amonio libre (FA) y ácido nitroso libre (FNA):** inhiben a los nitrificantes en corrientes concentradas
+     (retornos de digestión, nitrificación en dos pasos); ASM1/ASM3 no los incluyen.
 
 ## Siembra: qué está demostrado
 Con parámetros realistas, todos los casos de multiestacionariedad encontrados (L1.3 b, ASM3 b, L2.3 i y ii, ASM3 completo particulado) **desaparecen cuando el afluente trae heterótrofos activos** (X_H,in ≳ 1 mg/L). La forma universal es **falsa**: con heterótrofos casi al límite de viabilidad (μ_H 1,61 contra b_H 1,23) y afluente muy particulado, la biestabilidad aguanta hasta X_H,in ≈ 19 mg/L (`scripts/fase5_siembra_caso.py`). Conjetura corregida: el umbral de siembra crece cuando μ_H se acerca a b_H + 1/TRS; con cinética realista es de milésimas a décimas de mg/L. **Demostrado en Lean:** si el S_S del afluente alcanza (μ(S_in) ≥ b + 1/TRS), cualquier siembra X_H,in > 0 da unicidad: núcleo heterótrofo (L1.3 e), con nitrificantes y N a OD fijo (L2.1 s), y con kLa fijo (L2.4 s, sin histéresis de nitrificación: L2.4 sb). Todos los casos multiestables con siembra tenían S_in ≪ S*.

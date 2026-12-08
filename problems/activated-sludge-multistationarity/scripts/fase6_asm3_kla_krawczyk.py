@@ -109,10 +109,36 @@ if __name__ == '__main__':
         boxes.append((ok, X, st_ok, unst))
         print(f"  O={float(x[0]):.5f} X_S={float(x[6]):.0f} X_H={float(x[7]):.1f} X_A={float(x[9]):.3f} | Krawczyk {'OK' if ok else 'FALLA'}"
               f" | estable (Hurwitz) {st_ok} | inestable (p(0) < 0) {unst}")
-    nonneg = all(X[i].a >= 0 or i == 9 and X[i].a > -mpmath.mpf(10) ** -30 for _, X, _, _ in boxes for i in range(n))
+    # Signo de cada equilibrio (revisión de Gemini, B6). Las cajas de Krawczyk de las coordenadas que valen 0 (S_I
+    # siempre; X_A en los estados sin nitrificantes) cruzan 0, así que el cero único de la caja podría tener una
+    # coordenada negativa. Se cierra así: esas coordenadas forman un subespacio invariante (se comprueba que cada f_i,
+    # i en ellas, se anula idénticamente al poner TODAS esas coordenadas en 0; p. ej. S_NOX = 0 cuando X_A = 0), y un Krawczyk en las demás variables con esas coordenadas FIJAS en 0 prueba que hay
+    # un cero con y_i = 0 exacto dentro de la caja; por la unicidad del Krawczyk completo, es el mismo equilibrio. Las
+    # demás coordenadas deben tener cota inferior > 0.
+    def signos(xt, X):
+        Z = [i for i in range(n) if 0 in X[i]]
+        if any(sp.simplify(f[i].subs({y[k]: 0 for k in Z})) != 0 for i in Z): return False
+        L = [i for i in range(n) if i not in Z]
+        if not all(X[i].a > 0 for i in L): return False
+        sub = {y[i]: 0 for i in Z}; yl = [y[i] for i in L]
+        fr = sp.Matrix([f[i].subs(sub) for i in L]); Jr = fr.jacobian(yl)
+        fr_iv = sp.lambdify(yl, list(fr), modules=[{'mpf': iv.mpf}, 'mpmath'])
+        Jr_iv = sp.lambdify(yl, Jr.tolist(), modules=[{'mpf': iv.mpf}, 'mpmath'])
+        Jr_mp = sp.lambdify(yl, Jr.tolist(), 'mpmath')
+        m = len(L); xr = [xt[i] for i in L]; XR = [X[i] for i in L]
+        Y = mpmath.inverse(mpmath.matrix(Jr_mp(*xr))); fx = fr_iv(*[iv.mpf(v) for v in xr]); JX = Jr_iv(*XR)
+        for a in range(m):
+            acc = iv.mpf(xr[a]) - sum((iv.mpf(Y[a, b]) * fx[b] for b in range(m)), iv.mpf(0))
+            for b in range(m):
+                mab = (iv.mpf(1) if a == b else iv.mpf(0)) - sum((iv.mpf(Y[a, k]) * JX[k][b] for k in range(m)), iv.mpf(0))
+                acc += mab * (XR[b] - iv.mpf(xr[b]))
+            if not (acc.a > XR[a].a and acc.b < XR[a].b): return False
+        print(f"  signos: coordenadas en 0 exacto {[str(y[i]) for i in Z]}, las otras {m} > 0 (Krawczyk reducido OK)")
+        return True
+    nonneg = all(signos(mpmath.matrix([X[i].mid for i in range(n)]), X) for _, X, _, _ in boxes)
     disj = all(any(boxes[i][1][k].b < boxes[j][1][k].a or boxes[j][1][k].b < boxes[i][1][k].a for k in range(n))
                for i in range(3) for j in range(i + 1, 3))
-    if all(b[0] for b in boxes) and disj and sum(b[2] for b in boxes) == 2 and boxes[2][3]:
+    if all(b[0] for b in boxes) and nonneg and disj and sum(b[2] for b in boxes) == 2 and boxes[2][3]:
         print("=> DEMOSTRADO (intervalos): ASM3 completo con kLa fijo tiene 3 equilibrios distintos: 2 estables y 1 inestable")
     else:
         print("=> no concluyente", disj, nonneg)
