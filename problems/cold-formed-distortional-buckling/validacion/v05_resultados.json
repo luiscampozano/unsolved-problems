@@ -1,0 +1,292 @@
+{
+ "detalle": [
+  {
+   "especimen": "100x70G-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 295.7086659872055,
+   "L0_mm": 331.0,
+   "PcrD_SS_kN": 253.0089958138762,
+   "PcrD_ANSYS_kN": 321.3,
+   "Pnd_SS_kN": 177.65748072811854,
+   "PnD_tesis_kN": 193.8,
+   "Pu_kN": 162.6
+  },
+  {
+   "especimen": "100x70C-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 311.96272187289003,
+   "L0_mm": 329.0,
+   "PcrD_SS_kN": 261.3139608069257,
+   "PcrD_ANSYS_kN": 331.7,
+   "Pnd_SS_kN": 200.08222782630958,
+   "PnD_tesis_kN": 219.3,
+   "Pu_kN": 184.2
+  },
+  {
+   "especimen": "100x100C-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 383.00001365783714,
+   "L0_mm": 380.0,
+   "PcrD_SS_kN": 146.45694701285137,
+   "PcrD_ANSYS_kN": 199.7,
+   "Pnd_SS_kN": 168.7049803534422,
+   "PnD_tesis_kN": 195.6,
+   "Pu_kN": 163.0
+  },
+  {
+   "especimen": "130x91G-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 365.1892147903594,
+   "L0_mm": 381.0,
+   "PcrD_SS_kN": 185.1566656916567,
+   "PcrD_ANSYS_kN": 231.8,
+   "Pnd_SS_kN": 180.30219664804642,
+   "PnD_tesis_kN": 199.4,
+   "Pu_kN": 161.5
+  },
+  {
+   "especimen": "130x91C-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 403.00879803496423,
+   "L0_mm": 329.0,
+   "PcrD_SS_kN": 205.71245644249578,
+   "PcrD_ANSYS_kN": 257.9,
+   "Pnd_SS_kN": 210.21308680178075,
+   "PnD_tesis_kN": 233.0,
+   "Pu_kN": 192.2
+  },
+  {
+   "especimen": "130x130C-PB",
+   "extremo": "PB",
+   "Lcr_mano_mm": 485.30502214185213,
+   "L0_mm": 479.0,
+   "PcrD_SS_kN": 116.87946955739328,
+   "PcrD_ANSYS_kN": 143.1,
+   "Pnd_SS_kN": 172.8978811052235,
+   "PnD_tesis_kN": 192.1,
+   "Pu_kN": 106.5
+  },
+  {
+   "especimen": "150x105G-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 422.1746668295389,
+   "L0_mm": 430.0,
+   "PcrD_SS_kN": 153.5286180541121,
+   "PcrD_ANSYS_kN": 189.5,
+   "Pnd_SS_kN": 175.90544828109407,
+   "PnD_tesis_kN": 194.5,
+   "Pu_kN": 151.4
+  },
+  {
+   "especimen": "150x105C-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 450.1658795523522,
+   "L0_mm": 429.0,
+   "PcrD_SS_kN": 153.32705870987098,
+   "PcrD_ANSYS_kN": 199.3,
+   "Pnd_SS_kN": 191.09479702546193,
+   "PnD_tesis_kN": 217.5,
+   "Pu_kN": 160.5
+  },
+  {
+   "especimen": "150x150C-PB",
+   "extremo": "PB",
+   "Lcr_mano_mm": 594.2433433590858,
+   "L0_mm": 479.0,
+   "PcrD_SS_kN": 106.15825027064115,
+   "PcrD_ANSYS_kN": 127.8,
+   "Pnd_SS_kN": 174.1640445754169,
+   "PnD_tesis_kN": 192.2,
+   "Pu_kN": 101.7
+  },
+  {
+   "especimen": "180x126C-PF",
+   "extremo": "PF",
+   "Lcr_mano_mm": 500.4621647315385,
+   "L0_mm": 480.0,
+   "PcrD_SS_kN": 115.87813851749833,
+   "PcrD_ANSYS_kN": 141.5,
+   "Pnd_SS_kN": 181.31156778312925,
+   "PnD_tesis_kN": 201.3,
+   "Pu_kN": 152.6
+  },
+  {
+   "especimen": "180x180C-PB",
+   "extremo": "PB",
+   "Lcr_mano_mm": 654.8462392258504,
+   "L0_mm": 630.0,
+   "PcrD_SS_kN": 76.11252946715517,
+   "PcrD_ANSYS_kN": 92.2,
+   "Pnd_SS_kN": 157.44816319225032,
+   "PnD_tesis_kN": 175.0,
+   "Pu_kN": 90.8
+  },
+  {
+   "especimen": "200x140C-PB",
+   "extremo": "PB",
+   "Lcr_mano_mm": 581.2830423030101,
+   "L0_mm": 527.0,
+   "PcrD_SS_kN": 102.78451405681592,
+   "PcrD_ANSYS_kN": 122.6,
+   "Pnd_SS_kN": 175.748129469395,
+   "PnD_tesis_kN": 193.2,
+   "Pu_kN": 121.0
+  },
+  {
+   "especimen": "200x200C-PB",
+   "extremo": "PB",
+   "Lcr_mano_mm": 701.9009655408943,
+   "L0_mm": 681.0,
+   "PcrD_SS_kN": 67.6094902608642,
+   "PcrD_ANSYS_kN": 82.4,
+   "Pnd_SS_kN": 155.0212120027387,
+   "PnD_tesis_kN": 173.2,
+   "Pu_kN": 86.0
+  },
+  {
+   "especimen": "100x70C-PFF",
+   "extremo": "PFF",
+   "Lcr_mano_mm": 314.84307749379786,
+   "L0_mm": 295.0,
+   "PcrD_SS_kN": 220.42967851108776,
+   "PcrD_ANSYS_kN": 303.1,
+   "Pnd_SS_kN": 180.6716320015266,
+   "PnD_tesis_kN": 205.2,
+   "Pu_kN": 167.0
+  },
+  {
+   "especimen": "100x100C-PFF",
+   "extremo": "PFF",
+   "Lcr_mano_mm": 391.0154116287323,
+   "L0_mm": 345.0,
+   "PcrD_SS_kN": 143.58015553063362,
+   "PcrD_ANSYS_kN": 204.2,
+   "Pnd_SS_kN": 165.63540507187804,
+   "PnD_tesis_kN": 195.8,
+   "Pu_kN": 144.2
+  },
+  {
+   "especimen": "130x91C-PFF",
+   "extremo": "PFF",
+   "Lcr_mano_mm": 394.0222274043218,
+   "L0_mm": 260.0,
+   "PcrD_SS_kN": 180.34474983185396,
+   "PcrD_ANSYS_kN": 273.0,
+   "Pnd_SS_kN": 194.18799387985584,
+   "PnD_tesis_kN": 234.6,
+   "Pu_kN": 183.0
+  },
+  {
+   "especimen": "130x130C-PFF",
+   "extremo": "PFF",
+   "Lcr_mano_mm": 507.48827849864483,
+   "L0_mm": 443.0,
+   "PcrD_SS_kN": 115.01067369433845,
+   "PcrD_ANSYS_kN": 163.6,
+   "Pnd_SS_kN": 168.8694547410947,
+   "PnD_tesis_kN": 202.4,
+   "Pu_kN": 134.0
+  },
+  {
+   "especimen": "150x105C-PFF",
+   "extremo": "PFF",
+   "Lcr_mano_mm": 457.7282498348826,
+   "L0_mm": 392.0,
+   "PcrD_SS_kN": 165.2386788400679,
+   "PcrD_ANSYS_kN": 227.8,
+   "Pnd_SS_kN": 200.45043759501777,
+   "PnD_tesis_kN": 234.4,
+   "Pu_kN": 176.7
+  },
+  {
+   "especimen": "150x150C-PFB",
+   "extremo": "PFB",
+   "Lcr_mano_mm": 567.8844114339995,
+   "L0_mm": 446.0,
+   "PcrD_SS_kN": 104.56632456987684,
+   "PcrD_ANSYS_kN": 152.9,
+   "Pnd_SS_kN": 174.89171029328764,
+   "PnD_tesis_kN": 213.7,
+   "Pu_kN": 116.2
+  },
+  {
+   "especimen": "180x126C-PFF",
+   "extremo": "PFF",
+   "Lcr_mano_mm": 530.6979720082323,
+   "L0_mm": 445.0,
+   "PcrD_SS_kN": 116.01929433338965,
+   "PcrD_ANSYS_kN": 159.8,
+   "Pnd_SS_kN": 178.72738949971267,
+   "PnD_tesis_kN": 210.8,
+   "Pu_kN": 144.0
+  },
+  {
+   "especimen": "180x180C-PFB",
+   "extremo": "PFB",
+   "Lcr_mano_mm": 645.7354112066093,
+   "L0_mm": 594.0,
+   "PcrD_SS_kN": 80.82728644425426,
+   "PcrD_ANSYS_kN": 111.3,
+   "Pnd_SS_kN": 164.82262852079225,
+   "PnD_tesis_kN": 196.3,
+   "Pu_kN": 119.0
+  },
+  {
+   "especimen": "200x140C-PFB",
+   "extremo": "PFB",
+   "Lcr_mano_mm": 578.7145498164076,
+   "L0_mm": 497.0,
+   "PcrD_SS_kN": 108.0776384901802,
+   "PcrD_ANSYS_kN": 146.5,
+   "Pnd_SS_kN": 181.7685181172562,
+   "PnD_tesis_kN": 213.3,
+   "Pu_kN": 125.7
+  },
+  {
+   "especimen": "200x200C-PFB",
+   "extremo": "PFB",
+   "Lcr_mano_mm": 712.8768618096611,
+   "L0_mm": 645.0,
+   "PcrD_SS_kN": 69.86318528629653,
+   "PcrD_ANSYS_kN": 96.3,
+   "Pnd_SS_kN": 158.27056394884164,
+   "PnD_tesis_kN": 188.9,
+   "Pu_kN": 99.0
+  }
+ ],
+ "PcrD_SS_sobre_ANSYS": {
+  "n": 23,
+  "media": 0.7632174576721996,
+  "desv": 0.05296511991651188,
+  "min": 0.6606034792375602,
+  "max": 0.838372871589037
+ },
+ "Pu_sobre_Pnd_SS_todos": {
+  "n": 23,
+  "media": 0.786766656548647,
+  "desv": 0.13446264738808078,
+  "min": 0.5547627894850975,
+  "max": 0.9661836873962458
+ },
+ "Pu_sobre_Pnd_SS_friccion": {
+  "n": 14,
+  "media": 0.8837382224060092,
+  "desv": 0.051103075882924655,
+  "min": 0.7935123625847229,
+  "max": 0.9661836873962458
+ },
+ "Pu_sobre_Pnd_SS_aplastamiento": {
+  "n": 9,
+  "media": 0.6359219985483058,
+  "desv": 0.05850093950489292,
+  "min": 0.5547627894850975,
+  "max": 0.721988243167644
+ },
+ "Pu_sobre_PnD_tesis_todos": {
+  "n": 23,
+  "media": 0.6886726804003948,
+  "desv": 0.12138239127387958,
+  "min": 0.4965357967667437,
+  "max": 0.8399452804377564
+ }
+}

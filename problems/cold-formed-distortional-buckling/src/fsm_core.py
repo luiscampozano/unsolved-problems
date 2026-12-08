@@ -264,3 +264,21 @@ def nodos_g(h, b, c, t, R, d_ala_grados=0.0, d_labio_grados=0.0):
     coords = [lab_inf, f_inf, np.array([0.0, 0.0]), np.array([0.0, hw]), espejo(f_inf), espejo(lab_inf)]
     return np.asarray(mesh_nodes(centerline_coords=np.array(coords), corner_radius=R + t / 2,
                                  mesh_corner_deg=22.5, mesh_side_len=min(h, b) / 8))
+
+
+def parche_modos_multiples_m():
+    """pyCUFSM 0.2.0: con varios términos longitudinales m (p. ej. extremos C-C), `strip` reserva
+    los modos con tamaño 4*N y falla al copiar vectores de tamaño 4*N*M. Se reescribe SOLO esa
+    reserva de memoria (mismo cálculo) usando el tamaño real de cada vector."""
+    import inspect
+    import textwrap
+    from pycufsm import fsm as _fsm
+    src = textwrap.dedent(inspect.getsource(_fsm.strip))
+    viejo = "uniform_shapes = np.full((len(lengths), max_n_modes, 4 * len(nodes)), 0.0)"
+    nuevo = "uniform_shapes = np.full((len(lengths), max_n_modes, max(s.shape[0] for s in shapes)), 0.0)"
+    assert viejo in src
+    src = src.replace(viejo, nuevo).replace("uniform_shapes[i, :max_n_modes, :] = shapes[i].T",
+                                            "uniform_shapes[i, :max_n_modes, :shapes[i].shape[0]] = shapes[i].T")
+    ns = {}
+    exec(compile(src, _fsm.__file__, "exec"), _fsm.__dict__, ns)
+    _fsm.strip = ns["strip"]

@@ -181,3 +181,43 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
   - la pestaña sola nunca supera 5 % dentro de ±1,5 mm (admisible mínimo 1,55 mm);
   - el espesor solo supera 5 % a partir de −3,1 % a −5,0 %, según el perfil.
 - `scripts/f4_evaluar_lote.py`: el auditor ingresa las medidas promedio de un lote (§6.1.14) y obtiene Pnd medido / Pnd nominal. **No guarda las medidas**, porque pueden ser privadas.
+
+### F5 — validación externa con ensayos (`validacion/v04`, `v05`; `data/ensayos_santos2017.csv`)
+**Fuente abierta:** W. S. Santos (2017), tesis doctoral COPPE/UFRJ. Son 23 columnas C con labios, **todas con falla distorsional**, con extremos empernados. La tesis publica las medidas, Pu, Pcr.D de ANSYS (cáscaras) y Pn.D por DSM.
+- **Elástico — "encuadre":**
+  - nuestro FSM con apoyos simples (método de F2): **0,763 × ANSYS** (desviación 0,053; rango 0,66 a 0,84);
+  - con extremos empotrados (C-C, L0, m = 1..12): **1,43 × ANSYS** (rango 1,23 a 1,78).
+  - Los extremos empernados reales quedan, como deben, **entre las dos idealizaciones**. No es una validación punto a punto, porque la condición de borde de los ensayos no es ninguna de las dos.
+  - Para C-C hubo que corregir otro error de pyCUFSM con varios términos m (`fsm_core.parche_modos_multiples_m`).
+- **Resistencia:**
+  - Pu / Pnd(DSM, apoyos simples) = **0,79** de media; 0,88 en los ensayos por fricción y 0,64 en los de aplastamiento;
+  - con el Pn.D de la propia tesis: 0,69.
+  - **El DSM sobrestima** estas columnas, como concluye la tesis. Son geometrías de labio muy corto (c/b de 0,06 a 0,16), más extremas que las G de la INEN (c/b de 0,22 a 0,6).
+- **Consecuencia para este trabajo:** los resultados de F2 y F3 se presentan como **cambios relativos** de la capacidad DSM. No se afirma que el valor absoluto del DSM sea seguro para todos los perfiles G: eso necesitaría ensayos de perfiles nacionales.
+
+### F5 — Monte Carlo sobre el modelo lineal (`scripts/f5_montecarlo_lineal.py`; exploratorio)
+**Supuesto no medido:** cada dimensión sigue una normal centrada en el nominal, truncada a la tolerancia, con σ = tol/k. Variables independientes.
+
+**Resultados en los 68 perfiles donde controla el distorsional:**
+
+| k | CV de Pnd (mín–máx; mediana) | Percentil 5 % (mediana; mínimo) |
+|---|---|---|
+| 2 | 0,024–0,042; 0,034 | 0,940; **0,927** |
+| 3 | 0,019–0,032; 0,026 | 0,952; 0,943 |
+
+- **Esto NO apoya la conjetura de F3.** Si la producción está **centrada** en el nominal, la variabilidad por tolerancias (CV ≤ 0,042) queda **dentro** del CV 0,05 que supone la AISI.
+- La pérdida grande de F3 (8–16 %) solo aparece si el lote está **sesgado hacia el lado malo en todas las dimensiones a la vez**. El caso más plausible es el espesor sistemáticamente bajo, como el escenario "95 % del espesor" de Fischer & Schafer.
+- **Conclusión de trabajo:** el riesgo no es la amplitud de la caja INEN, sino el **sesgo sistemático** (sobre todo del espesor). Eso es justo lo que una auditoría por promedios (§6.1.14) puede detectar con la tabla de F4.
+
+### Estado al cierre de esta sesión (tope de 3 h)
+- **Demostrado o verificado con script:**
+  - solución a mano verificada (14/14 valores publicados);
+  - FSM validado contra la guía DSM y contra Euler;
+  - sensibilidades, peor esquina y superposición lineal;
+  - encuadre contra ensayos.
+- **Conjetura:** que el sesgo de espesor sea el riesgo dominante en la práctica. Hacen falta datos de lotes, que por ahora son privados.
+- **Pendiente:**
+  - redacción (F6) y auditoría de Gemini;
+  - decidir con Luis si algún dato de auditoría puede publicarse de forma agregada y anónima;
+  - flexión (correas de techo), que **no** se ha estudiado: todo esto es compresión pura.
+- **Cómputo usado hoy:** 4 runs de Actions con 8 máquinas cada uno, de unos 3 a 12 minutos.
