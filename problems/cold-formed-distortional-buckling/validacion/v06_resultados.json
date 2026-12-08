@@ -1,0 +1,64 @@
+{
+ "a": {
+  "8.1-1": 93.00848510704148,
+  "8.2-1": 103.05043061642806
+ },
+ "a_ok": true,
+ "b": {
+  "Lcr": {
+   "publicado": 25.783,
+   "nuestro": 25.782998712216344,
+   "coincide": true
+  },
+  "kphife": {
+   "publicado": 0.223,
+   "nuestro": 0.2225222213721746,
+   "coincide": true
+  },
+  "kphifg": {
+   "publicado": 0.008658,
+   "nuestro": 0.008658032339062358,
+   "coincide": true
+  },
+  "kphiwe": {
+   "publicado": 0.21,
+   "nuestro": 0.20984861345451875,
+   "coincide": true
+  },
+  "kphiwg": {
+   "publicado": 0.001783,
+   "nuestro": 0.001783110059898707,
+   "coincide": true
+  },
+  "fcrd": {
+   "publicado": 41.41,
+   "nuestro": 41.41029959228561,
+   "coincide": true
+  },
+  "Mcrd": {
+   "publicado": 94.784,
+   "nuestro": 94.78817576674177,
+   "coincide": true
+  }
+ },
+ "b_ok": true,
+ "c": {
+  "minimos": [
+   [
+    4.780313485272766,
+    0.6678979032973059,
+    "L"
+   ],
+   [
+    24.886604777844575,
+    0.8510174628740214,
+    "D"
+   ]
+  ],
+  "Mcrd_My_en_Lmano": 0.8507113588107036,
+  "publicado_Mcrd_My": 0.85,
+  "publicado_Mcrl_My": 0.67,
+  "A_modelo_in2": 0.8807937245687195
+ },
+ "c_ok": true
+}

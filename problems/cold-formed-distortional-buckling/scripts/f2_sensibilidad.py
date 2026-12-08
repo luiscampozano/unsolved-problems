@@ -31,6 +31,8 @@ import mano_distorsional as m  # noqa: E402
 from pycufsm.fsm import strip_new  # noqa: E402
 
 E, NU, FY = 200000.0, 0.3, 250.0
+CARGA = "P"      # "P" compresión pura; "M" flexión alrededor del eje fuerte (ver f2m_flexion.py)
+SALIDA = "f2"
 
 
 def variantes(h, b, c, e, R):
@@ -48,7 +50,8 @@ def resolver(nodes, t, L, n_eigs=1):
     sig, curve, shapes, ns, L = strip_new(
         props={"acero": {"E": E, "nu": NU}}, nodes=nodes,
         elements=[{"nodes": "all", "t": t, "mat": "acero"}], lengths=np.atleast_1d(L),
-        yield_force={"force": "P", "direction": "+", "f_y": FY, "restrain": False, "offset": [0, 0]},
+        yield_force={"force": "P" if CARGA == "P" else "Mxx", "direction": "+", "f_y": FY, "restrain": False,
+                     "offset": [0, 0]},
         analysis_config={"B_C": "S-S", "n_eigs": n_eigs})
     return np.asarray(L), np.asarray(sig, float), np.asarray(shapes)
 
@@ -56,12 +59,21 @@ def resolver(nodes, t, L, n_eigs=1):
 def caso(h, b, c, e, R, aa=0.0, al=0.0, n=60):
     nodes = f.nodos_g(h, b, c, e, R, aa, al)
     pr = f.props_pared_delgada(nodes, e)
-    Py = pr["A"] * FY
-    mano = m.distorsional_columna(h - e, b - e, c - e / 2, e, E, NU)
+    if CARGA == "P":
+        Py = pr["A"] * FY
+        mano = m.distorsional_columna(h - e, b - e, c - e / 2, e, E, NU)
+        ref_mano = mano["fcrd"] * pr["A"]
+        dsm = f.dsm_dist
+    else:  # flexión: Py representa My = Sx * fy (Sx a la fibra extrema de la línea media)
+        ymax = max(abs(nodes[:, 1] - pr["yc"])) + e / 2
+        Py = pr["Ixx"] / ymax * FY
+        mano = m.distorsional_viga(h - e, b - e, c - e / 2, e, E, NU)
+        ref_mano = mano["fcrd"] / FY * Py
+        dsm = f.dsm_dist_viga
     _, lfh, _ = resolver(nodes, e, np.array([mano["Lcr"]]))
     out = {"A_mm2": pr["A"], "Py_N": Py, "Lcr_mano_mm": mano["Lcr"],
-           "PcrD_mano_N": mano["fcrd"] * pr["A"], "PcrD_Lmano_N": lfh[0] * Py}
-    out["Pnd_Lmano_N"] = f.dsm_dist(out["PcrD_Lmano_N"], Py)
+           "PcrD_mano_N": ref_mano, "PcrD_Lmano_N": lfh[0] * Py}
+    out["Pnd_Lmano_N"] = dsm(out["PcrD_Lmano_N"], Py)
     L = np.logspace(np.log10(0.2 * min(b, h)), np.log10(30 * h), n)
     L, lf, shapes = resolver(nodes, e, L)
     idx = f.nodos_principales(nodes)
@@ -72,7 +84,7 @@ def caso(h, b, c, e, R, aa=0.0, al=0.0, n=60):
     out["minimos"] = ";".join(f"{L[i]:.4g}:{lf[i]:.4g}:{tp}" for i, tp in zip(mins, tipos))
     if iD:
         j = min(iD, key=lambda k: lf[k])
-        out.update(LcrD_min_mm=L[j], PcrD_min_N=lf[j] * Py, Pnd_min_N=f.dsm_dist(lf[j] * Py, Py))
+        out.update(LcrD_min_mm=L[j], PcrD_min_N=lf[j] * Py, Pnd_min_N=dsm(lf[j] * Py, Py))
     if iL:
         i = min(iL, key=lambda k: lf[k])
         out.update(PcrL_N=lf[i] * Py)
@@ -94,7 +106,7 @@ def main():
     if a.solo:
         filas = [r for r in filas if r["designacion"] == a.solo]
     mias = filas[a.shard::a.nshards]
-    outdir = os.path.join(AQUI, "..", "results", "f2")
+    outdir = os.path.join(AQUI, "..", "results", SALIDA)
     os.makedirs(outdir, exist_ok=True)
     out = os.path.join(outdir, f"sens_shard{a.shard}.csv" if not a.solo else f"prueba_{a.solo}.csv")
     with open(out, "w", newline="", encoding="utf-8") as fh:

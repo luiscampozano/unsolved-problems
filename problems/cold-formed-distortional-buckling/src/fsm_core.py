@@ -282,3 +282,13 @@ def parche_modos_multiples_m():
     ns = {}
     exec(compile(src, _fsm.__file__, "exec"), _fsm.__dict__, ns)
     _fsm.strip = ns["strip"]
+
+
+def dsm_dist_viga(Mcrd, My):
+    """AISI S100 / DSM, resistencia nominal distorsional en flexión (verificada en v06 con los
+    ejemplos 8.1-1 y 8.2-1 de la DSM Design Guide)."""
+    lam = np.sqrt(My / Mcrd)
+    if lam <= 0.673:
+        return My
+    r = (Mcrd / My) ** 0.5
+    return (1 - 0.22 * r) * r * My

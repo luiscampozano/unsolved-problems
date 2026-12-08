@@ -37,3 +37,26 @@ def distorsional_columna(ho, b, d, t, E, nu, Lm=None):
     kwg = (np.pi / L) ** 2 * t * ho ** 3 / 60
     fcrd = (kfe + kwe) / (kfg + kwg)
     return dict(p, Lcr=Lcr, L=L, kphife=kfe, kphifg=kfg, kphiwe=kwe, kphiwg=kwg, fcrd=fcrd)
+
+
+def distorsional_viga(ho, b, d, t, E, nu, xi_web=2.0, beta=1.0, Lm=None):
+    """Solución a mano para flexión alrededor del eje fuerte (C/G con labios; Schafer; AISI DSM
+    Design Guide cap. 9). xi_web = (f1 - f2)/f1 (=2 en flexión pura de sección simétrica).
+    Devuelve fcrd (esfuerzo en la fibra extrema del ala comprimida). Verificada en v06."""
+    p = props_ala(b, d, t)
+    G = E / (2 * (1 + nu))
+    dx = p["xof"] - p["hxf"]
+    term = p["Ixf"] * dx ** 2 + p["Cwf"] - p["Ixyf"] ** 2 / p["Iyf"] * dx ** 2
+    Lcr = (4 * np.pi ** 4 * ho * (1 - nu ** 2) / t ** 3 * term + np.pi ** 4 * ho ** 4 / 720) ** 0.25
+    L = Lcr if Lm is None else min(Lcr, Lm)
+    kfe = (np.pi / L) ** 4 * E * term + (np.pi / L) ** 2 * G * p["Jf"]
+    r = p["Ixyf"] / p["Iyf"]
+    kfg = (np.pi / L) ** 2 * (p["Af"] * (dx ** 2 * r ** 2 - 2 * p["yof"] * dx * r + p["hxf"] ** 2 + p["yof"] ** 2)
+                              + p["Ixf"] + p["Iyf"])
+    kwe = E * t ** 3 / (12 * (1 - nu ** 2)) * (3 / ho + (np.pi / L) ** 2 * 19 * ho / 60 + (np.pi / L) ** 4 * ho ** 3 / 240)
+    q = L / ho
+    kwg = ho * t * np.pi ** 2 / 13440 * (((45360 * (1 - xi_web) + 62160) * q ** 2 + 448 * np.pi ** 2
+                                          + (1 / q) ** 2 * (53 + 3 * (1 - xi_web)) * np.pi ** 4)
+                                         / (np.pi ** 4 + 28 * np.pi ** 2 * q ** 2 + 420 * q ** 4))
+    fcrd = beta * (kfe + kwe) / (kfg + kwg)
+    return dict(p, Lcr=Lcr, L=L, kphife=kfe, kphifg=kfg, kphiwe=kwe, kphiwg=kwg, fcrd=fcrd)

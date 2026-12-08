@@ -19,7 +19,10 @@ warnings.filterwarnings("ignore")
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 sys.path.insert(0, os.path.join(AQUI, "..", "src"))
+import f2_sensibilidad as f2mod  # noqa: E402
 from f2_sensibilidad import caso, variantes  # noqa: E402
+
+ENTRADA, SALIDA = "f2", "f3"
 
 PARES = [("c-", "c+", "c"), ("b-", "b+", "b"), ("h-", "h+", "h"), ("e-5%", "e+5%", "e"),
          ("R=1e", "R=3e", "R"), ("ala+2", "ala-2", "aa"), ("labio+2", "labio-2", "al")]
@@ -31,12 +34,12 @@ def main():
     ap.add_argument("--nshards", type=int, default=1)
     a = ap.parse_args()
     f2 = {}
-    for fn in sorted(glob.glob(os.path.join(AQUI, "..", "results", "f2", "actions", "sens_shard*.csv"))):
+    for fn in sorted(glob.glob(os.path.join(AQUI, "..", "results", ENTRADA, "actions", "sens_shard*.csv"))):
         for r in csv.DictReader(open(fn, encoding="utf-8")):
             f2.setdefault(r["designacion"], {})[r["variante"]] = r
     cat = list(csv.DictReader(open(os.path.join(AQUI, "..", "data", "catalogo_inen1623_G.csv"), encoding="utf-8")))
     mias = cat[a.shard::a.nshards]
-    outdir = os.path.join(AQUI, "..", "results", "f3")
+    outdir = os.path.join(AQUI, "..", "results", SALIDA)
     os.makedirs(outdir, exist_ok=True)
     campos = ["designacion", "esquina", "Pnd_nom_N", "Pnd_esq_N", "Pnd_esq_rel", "Pnd_lineal_rel",
               "PcrD_esq_rel", "Py_esq_rel", "minimos_esq"]
