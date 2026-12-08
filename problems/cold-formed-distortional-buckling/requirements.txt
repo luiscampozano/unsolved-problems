@@ -1,0 +1,5 @@
+# pyCUFSM 0.2.0 no funciona con NumPy 2 (fallos de conversión a escalar en su código compilado).
+numpy<2
+scipy<1.14
+pycufsm==0.2.0
+matplotlib

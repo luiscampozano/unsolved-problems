@@ -1,0 +1,54 @@
+name: pandeo distorsional (FSM/DSM)
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'script en problems/cold-formed-distortional-buckling/scripts'
+        default: 'f0_nominal.py'
+      salida:
+        description: 'subcarpeta de results'
+        default: 'f0'
+permissions:
+  contents: write
+concurrency:
+  group: pandeo-distorsional
+  cancel-in-progress: false
+jobs:
+  calc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8   # tope acordado con Luis: 8 máquinas para este problema
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r problems/cold-formed-distortional-buckling/requirements.txt
+      - name: calcular
+        working-directory: problems/cold-formed-distortional-buckling
+        run: python scripts/${{ inputs.script }} --shard ${{ matrix.shard }} --nshards 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: problems/cold-formed-distortional-buckling/results/${{ inputs.salida }}/
+  reunir:
+    needs: calc
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: shards}
+      - name: reunir y commit
+        run: |
+          D=problems/cold-formed-distortional-buckling/results/${{ inputs.salida }}/actions
+          mkdir -p $D
+          cp shards/*/*.csv $D/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -m "pandeo distorsional: resultados de Actions (${{ inputs.script }}, run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done
