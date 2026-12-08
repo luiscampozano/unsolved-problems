@@ -299,3 +299,7 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 - Prompt de auditoría para Gemini guardado en el proyecto de Claude: `claude/prompt-gemini-auditoria-pandeo.md`.
 
 **Cierre de la sesión de 3 h (15:50 a 17:40, hora de Ecuador).** Cómputo de esta sesión: 5 runs de Actions con 8 máquinas cada uno (f2, f3, f2m, f3m y f2_fy340), nunca simultáneos.
+
+### Decisión de Luis (17:48)
+- **No se usarán datos de auditoría**, ni siquiera agregados o anónimos. El paper se basa solo en la norma pública y en cálculo. La conclusión B7 (el riesgo es el sesgo sistemático) queda como **conjetura**, con la herramienta lista para que otros la comprueben.
+- **Límite de aceptación:** Luis observa que un límite así debe sustentarse con ensayos mecánicos de perfiles con esas variaciones. El paper presentará el cálculo como evidencia para revisar las tolerancias, al estilo de las "tolerancias esenciales" de EN 1090-2, y **propondrá ensayos** de columna corta (stub column) como confirmación. No fijará un límite propio.
