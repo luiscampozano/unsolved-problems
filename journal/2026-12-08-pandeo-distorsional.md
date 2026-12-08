@@ -108,3 +108,76 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 - **Pendiente principal para F2:** un método validado de Pcrd para los 23 perfiles sin mínimo D nítido (cFSM propio, GBTul o CUFSM en Octave).
 
 **Uso de cómputo en esta sesión:** 2 runs de 8 máquinas, unos 3 minutos cada uno.
+
+---
+
+## Fases F2 y F3, y parte de F4 (sesión de las 15:50; tope de 3 h y 8 máquinas)
+
+### F2a — Pcrd cuando no hay un mínimo distorsional nítido (cierra el hueco de F0)
+- **Solución a mano de Schafer** (forma de la AISI DSM Design Guide CF06-1, cap. 9) en `src/mano_distorsional.py`.
+- **Verificación** (`validacion/v02_mano.py`): los **14 valores** del ejemplo publicado de la 9CS2.5x059 coinciden al redondear a las cifras publicadas.
+  - Valores comparados: Af, Jf, Ixf, Iyf, Ixyf, xof, hxf, Lcr = 28,52 in, las cuatro rigideces k_φ, fcrd = 17,83 ksi y Pcrd = 16,1 kip.
+  - Con esto las ecuaciones quedan confirmadas contra la fuente, no tomadas de memoria.
+- **Método de la guía (sec. 3.3.2) para modo no nítido:** el primer modo FSM evaluado en la media onda Lcr de la solución a mano. Da **Pcrd/Py = 0,2745**, que redondea al **0,27 publicado** ✅.
+- **Controles** (`validacion/v03_controles_f2.py`):
+  - En L = Lcr_mano, el modo FSM se clasifica como **D en los 88/88 perfiles**.
+  - **Malla:** con el doble de nodos, Pcrd cambia **≤ 0,1 %** en 6 perfiles de prueba.
+  - En los 65 perfiles con mínimo nítido, Pcrd(Lcr_mano) / Pcrd(mínimo) = **1,0015** de media, en un rango de 0,998 a 1,012. Los dos métodos coinciden.
+  - **Fórmula a mano / FSM = 1,079 de media**, con rango 0,975 a 1,271, en los 88 perfiles. Es consistente con la relación verdadero/predicho de 0,93 que da RP01-1 (1/0,93 = 1,075).
+- **Corrección importante:** `pyCUFSM.c_section` (v0.2.0) deja el **labio superior más corto que el inferior en t**. Desde ahora se usa una geometría propia y simétrica, `fsm_core.nodos_g`, que además admite desvíos angulares. **F0 se recalculó:** la G203x89x20x2 pasa de Pnd/Py 0,64 a 0,65. Los CSV de `results/f0/actions/` de las corridas 48155946609 y 48157283843 **son de la geometría vieja (obsoletos)**.
+
+### F2b — sensibilidad, una tolerancia a la vez (run 48159084997, 8 máquinas; `results/f2/actions/`)
+- 88 perfiles × 15 variantes. **En 68 perfiles el distorsional controla** (Pnd < Py nominal).
+- Cambio de Pnd en esos 68, con cada tolerancia en su límite INEN (mínimo / mediana / máximo):
+
+| Variable | Peor lado | Pnd relativo (mín / mediana / máx) |
+|---|---|---|
+| Espesor −5 % | — | 0,920 / 0,931 / 0,949 (incluye ≈ 5 % de área) |
+| Pestaña −1,5 mm | — | 0,951 / 0,971 / 0,989 |
+| R = 3e | — | 0,965 / 0,984 / 1,000 |
+| Ala −1,5 mm | — | 0,977 / 0,988 / 0,999 |
+| Ángulo labio-ala +2° (abre) | — | 0,992 / 0,995 / 0,999 |
+| Altura ±tol. | — | entre 0,989 y 1,011 |
+| Ángulo ala-alma ±2° | — | entre 0,998 y 1,002 (despreciable) |
+
+- **Sensibilidad cerrada** (lema 1 del plan): derivada simbólica en SymPy de ln fcrd de la fórmula a mano respecto del labio, comparada con la pendiente FSM.
+  - **Sobrestima la sensibilidad en 1,53× de media** (rango 1,13 a 4,3, n = 68).
+  - **No cumple** el criterio de F2 (error ≤ 10 % en ≥ 90 % de los perfiles).
+  - Según el plan B, **el resultado principal son las sensibilidades FSM**. La fórmula a mano sirve para el orden de magnitud, no para auditar.
+  - La SymPy coincide con la implementación numérica: 120,881 frente a 17,83 × 200 000 / 29 500 = 120,881.
+
+### F3 — peor esquina de la caja de tolerancias (run 48163104970; `results/f3/actions/`)
+**Qué se hizo:** para cada perfil, todas las variables en el lado que reduce Pnd (signos tomados de F2) y cálculo directo con el mismo modelo.
+
+**En los 68 perfiles donde controla el distorsional:**
+- **Pnd(esquina) / Pnd(nominal):**
+  - media **0,873**; rango **0,841 a 0,920**;
+  - **66 de 68** pierden más del 10 %; **45** pierden más del 12 %.
+- **Separación de efectos:**
+  - área (Py): 0,916 de media, mínimo 0,880;
+  - pandeo (Pnd/Py relativo): 0,954 de media, mínimo **0,903**.
+- **Los peores:**
+
+  | Perfil | Pnd(esquina) / Pnd(nominal) |
+  |---|---|
+  | G200x50x15x2 | 0,841 |
+  | G175x50x15x2 | 0,845 |
+  | G152x38x12.5x1.6 | 0,846 |
+  | G203x51x12.5x1.9 | 0,848 |
+  | G200x50x15x1.8 | 0,849 |
+
+- **La esquina típica:** pestaña −, ala −, espesor −5 %, R = 3e, labio abierto +2°. La altura y el ángulo del ala cambian de signo según el perfil.
+- **Superposición lineal comprobada:** el producto de los efectos individuales predice la esquina con error de **−1,5 % a +0,5 %** (media +0,1 %). Esto **justifica la tabla lineal de F4** dentro de la caja de tolerancias INEN.
+
+**Interpretación (cuidado):**
+- Es un **extremo determinista** que la norma acepta, no un valor esperado.
+- La AISI S100 cubre la variabilidad de fabricación con un factor de fabricación de media 1,00 y coeficiente de variación 0,05, en la calibración de φ. Una pérdida de 13–16 % equivale a unas 2,5–3 desviaciones típicas de ese supuesto.
+- **Conjetura (por probar en F5 con distribuciones):** la caja INEN 1623 admite lotes cuya capacidad distorsional queda fuera de lo que cubre ese factor, sobre todo en perfiles de alma esbelta con labio de 12,5–15 mm.
+- En la práctica, la fluencia real del acero suele superar el mínimo y compensa una parte. **Ese efecto no se incluye.**
+
+### F4 (parte 1) — herramientas para auditoría
+- `results/f4/sensibilidades_auditoria.csv`: por perfil, la pendiente de Pnd en %/mm (pestaña, ala, altura), %/1 % (espesor) y %/grado (ángulos), más el efecto del radio. Datos: **pestaña 0,6–3,2 %/mm** (mediana 1,9 %/mm) y **espesor 1,0–1,6 % por cada 1 %**.
+- Columnas "admisibles" para ≤ 5 % de pérdida con una sola variable:
+  - la pestaña sola nunca supera 5 % dentro de ±1,5 mm (admisible mínimo 1,55 mm);
+  - el espesor solo supera 5 % a partir de −3,1 % a −5,0 %, según el perfil.
+- `scripts/f4_evaluar_lote.py`: el auditor ingresa las medidas promedio de un lote (§6.1.14) y obtiene Pnd medido / Pnd nominal. **No guarda las medidas**, porque pueden ser privadas.

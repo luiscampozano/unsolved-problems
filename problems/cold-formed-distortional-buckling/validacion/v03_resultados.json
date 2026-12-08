@@ -1,0 +1,635 @@
+{
+ "modo_en_Lmano": {
+  "G60x30x10x1.2": "D",
+  "G60x30x10x1.5": "D",
+  "G60x30x10x1.6": "D",
+  "G60x30x10x1.8": "D",
+  "G60x30x10x1.9": "D",
+  "G76x38x12.5x1.2": "D",
+  "G76x38x12.5x1.5": "D",
+  "G76x38x12.5x1.6": "D",
+  "G76x38x12.5x1.9": "D",
+  "G80x40x15x1.5": "D",
+  "G80x40x15x1.8": "D",
+  "G90x40x15x1.5": "D",
+  "G90x40x15x1.8": "D",
+  "G100x50x15x1.8": "D",
+  "G102x38x12.5x1.2": "D",
+  "G102x38x12.5x1.6": "D",
+  "G102x38x12.5x1.9": "D",
+  "G102x51x12.5x1.9": "D",
+  "G125x50x15x1.8": "D",
+  "G127x38x12.5x1.6": "D",
+  "G127x51x12.5x1.9": "D",
+  "G150x50x15x1.8": "D",
+  "G152x38x12.5x1.6": "D",
+  "G152x38x12.5x1.9": "D",
+  "G200x50x15x1.8": "D",
+  "G203x51x12.5x1.9": "D",
+  "G60x30x10x2": "D",
+  "G80x40x15x2": "D",
+  "G80x40x15x3": "D",
+  "G80x50x15x2": "D",
+  "G100x50x15x2": "D",
+  "G100x50x15x3": "D",
+  "G100x50x15x4": "D",
+  "G100x50x20x4": "D",
+  "G100x50x25x5": "D",
+  "G125x50x15x2": "D",
+  "G125x50x15x3": "D",
+  "G125x50x15x4": "D",
+  "G125x50x15x5": "D",
+  "G125x50x20x4": "D",
+  "G125x50x25x5": "D",
+  "G125x50x30x6": "D",
+  "G150x50x15x2": "D",
+  "G150x50x15x3": "D",
+  "G150x50x15x4": "D",
+  "G150x50x15x5": "D",
+  "G150x50x20x4": "D",
+  "G150x75x25x5": "D",
+  "G150x75x30x6": "D",
+  "G152x64x20x2": "D",
+  "G152x64x20x2.5": "D",
+  "G152x89x20x2": "D",
+  "G152x89x20x2.5": "D",
+  "G175x50x15x2": "D",
+  "G175x50x15x3": "D",
+  "G175x50x15x4": "D",
+  "G175x50x15x5": "D",
+  "G175x75x25x4": "D",
+  "G175x75x25x5": "D",
+  "G175x75x30x6": "D",
+  "G200x50x15x2": "D",
+  "G200x50x15x3": "D",
+  "G200x50x15x4": "D",
+  "G200x50x15x5": "D",
+  "G200x75x25x4": "D",
+  "G200x75x25x5": "D",
+  "G200x75x30x6": "D",
+  "G203x64x20x2": "D",
+  "G203x64x20x2.5": "D",
+  "G203x64x20x3": "D",
+  "G203x89x20x2": "D",
+  "G203x89x20x2.5": "D",
+  "G203x89x20x3": "D",
+  "G250x75x25x4": "D",
+  "G254x64x20x2": "D",
+  "G254x64x20x2.5": "D",
+  "G254x64x20x3": "D",
+  "G254x89x20x2": "D",
+  "G254x89x20x2.5": "D",
+  "G254x89x20x3": "D",
+  "G250x100x25x5": "D",
+  "G250x100x30x6": "D",
+  "G300x100x30x4": "D",
+  "G300x100x35x5": "D",
+  "G300x100x35x6": "D",
+  "G305x89x20x2": "D",
+  "G305x89x20x2.5": "D",
+  "G305x89x20x3": "D"
+ },
+ "modo_en_Lmano_conteo": {
+  "L": 0,
+  "D": 88,
+  "G": 0
+ },
+ "convergencia_malla": [
+  {
+   "perfil": "G203x89x20x2",
+   "nodos": [
+    55,
+    104
+   ],
+   "PcrD_Lmano_rel_fino": 0.9992388549554218
+  },
+  {
+   "perfil": "G150x50x15x1.8",
+   "nodos": [
+    55,
+    107
+   ],
+   "PcrD_Lmano_rel_fino": 1.0004223374992047
+  },
+  {
+   "perfil": "G125x50x15x2",
+   "nodos": [
+    54,
+    105
+   ],
+   "PcrD_Lmano_rel_fino": 0.9996787100581013
+  },
+  {
+   "perfil": "G305x89x20x2",
+   "nodos": [
+    64,
+    123
+   ],
+   "PcrD_Lmano_rel_fino": 0.9995891603636641
+  },
+  {
+   "perfil": "G60x30x10x1.2",
+   "nodos": [
+    47,
+    88
+   ],
+   "PcrD_Lmano_rel_fino": 1.0009129509251113
+  },
+  {
+   "perfil": "G100x50x25x5",
+   "nodos": [
+    41,
+    81
+   ],
+   "PcrD_Lmano_rel_fino": 1.0007190053819588
+  }
+ ],
+ "sympy_vs_numerico_fcrd_9CS": {
+  "sympy_fcrd_con_E200000": 120.8811832488143,
+  "esperado_17.83ksi_x_200000/29500": 120.88135593220338
+ },
+ "sensibilidad_pestana_mano_vs_FSM": {
+  "n": 68,
+  "media": 1.5301166441769527,
+  "min": 1.1250541109682475,
+  "max": 4.281001287466059
+ },
+ "sensibilidad_detalle": [
+  {
+   "perfil": "G60x30x10x1.2",
+   "dlnfcrd_dd_mano_por_mm": 0.06408629735069363,
+   "dlnfcrd_dt_mano_por_mm": 0.9529846897084152,
+   "dlnfcr_dd_FSM_por_mm": 0.044123502565673135,
+   "cociente_mano_FSM_pestana": 1.4524299664404021
+  },
+  {
+   "perfil": "G60x30x10x1.5",
+   "dlnfcrd_dd_mano_por_mm": 0.06088111684781602,
+   "dlnfcrd_dt_mano_por_mm": 0.7878459674987376,
+   "dlnfcr_dd_FSM_por_mm": 0.038777628270874054,
+   "cociente_mano_FSM_pestana": 1.5700062010637184
+  },
+  {
+   "perfil": "G60x30x10x1.6",
+   "dlnfcrd_dd_mano_por_mm": 0.059760612685986585,
+   "dlnfcrd_dt_mano_por_mm": 0.7466487295788465,
+   "dlnfcr_dd_FSM_por_mm": 0.035274932490973576,
+   "cociente_mano_FSM_pestana": 1.6941382581321338
+  },
+  {
+   "perfil": "G76x38x12.5x1.2",
+   "dlnfcrd_dd_mano_por_mm": 0.05391136029627209,
+   "dlnfcrd_dt_mano_por_mm": 0.9281603668655595,
+   "dlnfcr_dd_FSM_por_mm": 0.04012192207027798,
+   "cociente_mano_FSM_pestana": 1.34368837569248
+  },
+  {
+   "perfil": "G76x38x12.5x1.5",
+   "dlnfcrd_dd_mano_por_mm": 0.05199499626593516,
+   "dlnfcrd_dt_mano_por_mm": 0.7625832700982746,
+   "dlnfcr_dd_FSM_por_mm": 0.03646521358031052,
+   "cociente_mano_FSM_pestana": 1.4258793836877452
+  },
+  {
+   "perfil": "G76x38x12.5x1.6",
+   "dlnfcrd_dd_mano_por_mm": 0.05132787110481091,
+   "dlnfcrd_dt_mano_por_mm": 0.7212612188212353,
+   "dlnfcr_dd_FSM_por_mm": 0.03473485445281366,
+   "cociente_mano_FSM_pestana": 1.4777050865302575
+  },
+  {
+   "perfil": "G76x38x12.5x1.9",
+   "dlnfcrd_dd_mano_por_mm": 0.04924410222217035,
+   "dlnfcrd_dt_mano_por_mm": 0.623550960822739,
+   "dlnfcr_dd_FSM_por_mm": 0.030646444686462715,
+   "cociente_mano_FSM_pestana": 1.606845515882065
+  },
+  {
+   "perfil": "G80x40x15x1.5",
+   "dlnfcrd_dd_mano_por_mm": 0.038102394298509465,
+   "dlnfcrd_dt_mano_por_mm": 0.7444885577840048,
+   "dlnfcr_dd_FSM_por_mm": 0.024494786235688792,
+   "cociente_mano_FSM_pestana": 1.5555307946714982
+  },
+  {
+   "perfil": "G80x40x15x1.8",
+   "dlnfcrd_dd_mano_por_mm": 0.03678600163154399,
+   "dlnfcrd_dt_mano_por_mm": 0.6340211061243892,
+   "dlnfcr_dd_FSM_por_mm": 0.022221389981043355,
+   "cociente_mano_FSM_pestana": 1.6554320707626944
+  },
+  {
+   "perfil": "G90x40x15x1.5",
+   "dlnfcrd_dd_mano_por_mm": 0.04058346849625732,
+   "dlnfcrd_dt_mano_por_mm": 0.7482958044131227,
+   "dlnfcr_dd_FSM_por_mm": 0.026398786573530824,
+   "cociente_mano_FSM_pestana": 1.5373232547343292
+  },
+  {
+   "perfil": "G90x40x15x1.8",
+   "dlnfcrd_dd_mano_por_mm": 0.03925711403132147,
+   "dlnfcrd_dt_mano_por_mm": 0.6376888911526444,
+   "dlnfcr_dd_FSM_por_mm": 0.02401382402431403,
+   "cociente_mano_FSM_pestana": 1.6347714546243692
+  },
+  {
+   "perfil": "G100x50x15x1.8",
+   "dlnfcrd_dd_mano_por_mm": 0.047220204712840594,
+   "dlnfcrd_dt_mano_por_mm": 0.6367124256794282,
+   "dlnfcr_dd_FSM_por_mm": 0.03589101702658374,
+   "cociente_mano_FSM_pestana": 1.3156552425880146
+  },
+  {
+   "perfil": "G102x38x12.5x1.2",
+   "dlnfcrd_dd_mano_por_mm": 0.06185507221043596,
+   "dlnfcrd_dt_mano_por_mm": 0.9401047086608585,
+   "dlnfcr_dd_FSM_por_mm": 0.046501343667949335,
+   "cociente_mano_FSM_pestana": 1.3301781697346748
+  },
+  {
+   "perfil": "G102x38x12.5x1.6",
+   "dlnfcrd_dd_mano_por_mm": 0.05917406101115981,
+   "dlnfcrd_dt_mano_por_mm": 0.7324423575420241,
+   "dlnfcr_dd_FSM_por_mm": 0.04055968031833057,
+   "cociente_mano_FSM_pestana": 1.458938052438659
+  },
+  {
+   "perfil": "G102x38x12.5x1.9",
+   "dlnfcrd_dd_mano_por_mm": 0.05705368074908719,
+   "dlnfcrd_dt_mano_por_mm": 0.6341644299034874,
+   "dlnfcr_dd_FSM_por_mm": 0.036100072343503285,
+   "cociente_mano_FSM_pestana": 1.580431202635936
+  },
+  {
+   "perfil": "G102x51x12.5x1.9",
+   "dlnfcrd_dd_mano_por_mm": 0.06182133645427267,
+   "dlnfcrd_dt_mano_por_mm": 0.6293942552701254,
+   "dlnfcr_dd_FSM_por_mm": 0.04792864117147063,
+   "cociente_mano_FSM_pestana": 1.2898620729325334
+  },
+  {
+   "perfil": "G125x50x15x1.8",
+   "dlnfcrd_dd_mano_por_mm": 0.0514918341970178,
+   "dlnfcrd_dt_mano_por_mm": 0.6438269706333545,
+   "dlnfcr_dd_FSM_por_mm": 0.038608370245796074,
+   "cociente_mano_FSM_pestana": 1.333696135558184
+  },
+  {
+   "perfil": "G127x38x12.5x1.6",
+   "dlnfcrd_dd_mano_por_mm": 0.06711315554428529,
+   "dlnfcrd_dt_mano_por_mm": 0.7415367939176075,
+   "dlnfcr_dd_FSM_por_mm": 0.0469273071133666,
+   "cociente_mano_FSM_pestana": 1.4301514336237935
+  },
+  {
+   "perfil": "G127x51x12.5x1.9",
+   "dlnfcrd_dd_mano_por_mm": 0.06578552140772218,
+   "dlnfcrd_dt_mano_por_mm": 0.6372502572152834,
+   "dlnfcr_dd_FSM_por_mm": 0.04959690384776749,
+   "cociente_mano_FSM_pestana": 1.326403793463478
+  },
+  {
+   "perfil": "G150x50x15x1.8",
+   "dlnfcrd_dd_mano_por_mm": 0.05615686999028965,
+   "dlnfcrd_dt_mano_por_mm": 0.6500731651797409,
+   "dlnfcr_dd_FSM_por_mm": 0.042315360641482926,
+   "cociente_mano_FSM_pestana": 1.3271036602069628
+  },
+  {
+   "perfil": "G152x38x12.5x1.6",
+   "dlnfcrd_dd_mano_por_mm": 0.0736918282650806,
+   "dlnfcrd_dt_mano_por_mm": 0.7494900072185525,
+   "dlnfcr_dd_FSM_por_mm": 0.05053710047560885,
+   "cociente_mano_FSM_pestana": 1.458172858584301
+  },
+  {
+   "perfil": "G152x38x12.5x1.9",
+   "dlnfcrd_dd_mano_por_mm": 0.07144014503855425,
+   "dlnfcrd_dt_mano_por_mm": 0.6501948320450487,
+   "dlnfcr_dd_FSM_por_mm": 0.04490563716931225,
+   "cociente_mano_FSM_pestana": 1.5908948083554917
+  },
+  {
+   "perfil": "G200x50x15x1.8",
+   "dlnfcrd_dd_mano_por_mm": 0.06402357455141904,
+   "dlnfcrd_dt_mano_por_mm": 0.6607479987879586,
+   "dlnfcr_dd_FSM_por_mm": 0.046769846010712435,
+   "cociente_mano_FSM_pestana": 1.3689071060177258
+  },
+  {
+   "perfil": "G203x51x12.5x1.9",
+   "dlnfcrd_dd_mano_por_mm": 0.07706433295164158,
+   "dlnfcrd_dt_mano_por_mm": 0.6559623028608841,
+   "dlnfcr_dd_FSM_por_mm": 0.05310613845128417,
+   "cociente_mano_FSM_pestana": 1.4511379512621687
+  },
+  {
+   "perfil": "G80x40x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.035871092535979664,
+   "dlnfcrd_dt_mano_por_mm": 0.5788703728668408,
+   "dlnfcr_dd_FSM_por_mm": 0.021637369369601405,
+   "cociente_mano_FSM_pestana": 1.657830576501383
+  },
+  {
+   "perfil": "G80x50x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.04379406424992599,
+   "dlnfcrd_dt_mano_por_mm": 0.5752905583532352,
+   "dlnfcr_dd_FSM_por_mm": 0.035093082090180694,
+   "cociente_mano_FSM_pestana": 1.2479400964949698
+  },
+  {
+   "perfil": "G100x50x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.0462606109097682,
+   "dlnfcrd_dt_mano_por_mm": 0.5816805743682377,
+   "dlnfcr_dd_FSM_por_mm": 0.035280954618914485,
+   "cociente_mano_FSM_pestana": 1.3112063267405867
+  },
+  {
+   "perfil": "G125x50x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.05050169387813184,
+   "dlnfcrd_dt_mano_por_mm": 0.5885937346273056,
+   "dlnfcr_dd_FSM_por_mm": 0.03761204030789441,
+   "cociente_mano_FSM_pestana": 1.3427001955948668
+  },
+  {
+   "perfil": "G125x50x15x3",
+   "dlnfcrd_dd_mano_por_mm": 0.045159171446926535,
+   "dlnfcrd_dt_mano_por_mm": 0.4231486309130771,
+   "dlnfcr_dd_FSM_por_mm": 0.028705134560781904,
+   "cociente_mano_FSM_pestana": 1.5732088400876125
+  },
+  {
+   "perfil": "G150x50x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.05514011516607506,
+   "dlnfcrd_dt_mano_por_mm": 0.5946452529655926,
+   "dlnfcr_dd_FSM_por_mm": 0.040990498477739834,
+   "cociente_mano_FSM_pestana": 1.3451925986218312
+  },
+  {
+   "perfil": "G150x50x15x3",
+   "dlnfcrd_dd_mano_por_mm": 0.049746496365786694,
+   "dlnfcrd_dt_mano_por_mm": 0.42826156735185766,
+   "dlnfcr_dd_FSM_por_mm": 0.031141275374349853,
+   "cociente_mano_FSM_pestana": 1.5974456976402904
+  },
+  {
+   "perfil": "G150x50x15x4",
+   "dlnfcrd_dd_mano_por_mm": 0.043957127652357854,
+   "dlnfcrd_dt_mano_por_mm": 0.3445585683552304,
+   "dlnfcr_dd_FSM_por_mm": 0.02147534101059989,
+   "cociente_mano_FSM_pestana": 2.0468651757688647
+  },
+  {
+   "perfil": "G152x64x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.037658945189991744,
+   "dlnfcrd_dt_mano_por_mm": 0.5640815685947232,
+   "dlnfcr_dd_FSM_por_mm": 0.028624035528841258,
+   "cociente_mano_FSM_pestana": 1.3156406668111844
+  },
+  {
+   "perfil": "G152x64x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.036342561105009046,
+   "dlnfcrd_dt_mano_por_mm": 0.4646113324670044,
+   "dlnfcr_dd_FSM_por_mm": 0.026869532366815402,
+   "cociente_mano_FSM_pestana": 1.352556516759223
+  },
+  {
+   "perfil": "G152x89x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.04239689178996088,
+   "dlnfcrd_dt_mano_por_mm": 0.5600093257236596,
+   "dlnfcr_dd_FSM_por_mm": 0.037684313471352184,
+   "cociente_mano_FSM_pestana": 1.1250541109682475
+  },
+  {
+   "perfil": "G152x89x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.040983018492598534,
+   "dlnfcrd_dt_mano_por_mm": 0.4612130351665798,
+   "dlnfcr_dd_FSM_por_mm": 0.03595506293627704,
+   "cociente_mano_FSM_pestana": 1.1398399876321317
+  },
+  {
+   "perfil": "G175x50x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.05940985957684372,
+   "dlnfcrd_dt_mano_por_mm": 0.6000503254920029,
+   "dlnfcr_dd_FSM_por_mm": 0.0436099939685457,
+   "cociente_mano_FSM_pestana": 1.362299192696378
+  },
+  {
+   "perfil": "G175x50x15x3",
+   "dlnfcrd_dd_mano_por_mm": 0.05391920208931609,
+   "dlnfcrd_dt_mano_por_mm": 0.4327722098861546,
+   "dlnfcr_dd_FSM_por_mm": 0.032642565135744483,
+   "cociente_mano_FSM_pestana": 1.6518065251640754
+  },
+  {
+   "perfil": "G175x50x15x4",
+   "dlnfcrd_dd_mano_por_mm": 0.04814436698739304,
+   "dlnfcrd_dt_mano_por_mm": 0.34826619378752816,
+   "dlnfcr_dd_FSM_por_mm": 0.02215415953351189,
+   "cociente_mano_FSM_pestana": 2.1731524915024014
+  },
+  {
+   "perfil": "G175x50x15x5",
+   "dlnfcrd_dd_mano_por_mm": 0.04226854887103603,
+   "dlnfcrd_dt_mano_por_mm": 0.2964942515464693,
+   "dlnfcr_dd_FSM_por_mm": 0.011941846513559895,
+   "cociente_mano_FSM_pestana": 3.5395320835048705
+  },
+  {
+   "perfil": "G175x75x25x4",
+   "dlnfcrd_dd_mano_por_mm": 0.025712117355395827,
+   "dlnfcrd_dt_mano_por_mm": 0.3013299964414005,
+   "dlnfcr_dd_FSM_por_mm": 0.016794464112076152,
+   "cociente_mano_FSM_pestana": 1.5309876625898047
+  },
+  {
+   "perfil": "G200x50x15x2",
+   "dlnfcrd_dd_mano_por_mm": 0.0629314679495351,
+   "dlnfcrd_dt_mano_por_mm": 0.6049480821405105,
+   "dlnfcr_dd_FSM_por_mm": 0.04480102113946316,
+   "cociente_mano_FSM_pestana": 1.4046882492618378
+  },
+  {
+   "perfil": "G200x50x15x3",
+   "dlnfcrd_dd_mano_por_mm": 0.05729776868153686,
+   "dlnfcrd_dt_mano_por_mm": 0.4368133042615262,
+   "dlnfcr_dd_FSM_por_mm": 0.032622843963552306,
+   "cociente_mano_FSM_pestana": 1.7563695165741062
+  },
+  {
+   "perfil": "G200x50x15x4",
+   "dlnfcrd_dd_mano_por_mm": 0.05147786239803543,
+   "dlnfcrd_dt_mano_por_mm": 0.35155425958243647,
+   "dlnfcr_dd_FSM_por_mm": 0.021253409173574173,
+   "cociente_mano_FSM_pestana": 2.422099060796392
+  },
+  {
+   "perfil": "G200x50x15x5",
+   "dlnfcrd_dd_mano_por_mm": 0.04563769301236918,
+   "dlnfcrd_dt_mano_por_mm": 0.29913560333763195,
+   "dlnfcr_dd_FSM_por_mm": 0.010660518403950844,
+   "cociente_mano_FSM_pestana": 4.281001287466059
+  },
+  {
+   "perfil": "G200x75x25x4",
+   "dlnfcrd_dd_mano_por_mm": 0.027750490471904393,
+   "dlnfcrd_dt_mano_por_mm": 0.30375151647668236,
+   "dlnfcr_dd_FSM_por_mm": 0.018191936895909144,
+   "cociente_mano_FSM_pestana": 1.5254280305988033
+  },
+  {
+   "perfil": "G200x75x25x5",
+   "dlnfcrd_dd_mano_por_mm": 0.025877850024343264,
+   "dlnfcrd_dt_mano_por_mm": 0.2539665078006926,
+   "dlnfcr_dd_FSM_por_mm": 0.014979774887817321,
+   "cociente_mano_FSM_pestana": 1.7275192863805369
+  },
+  {
+   "perfil": "G203x64x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.04348018353896106,
+   "dlnfcrd_dt_mano_por_mm": 0.5718593723662854,
+   "dlnfcr_dd_FSM_por_mm": 0.03362474863907009,
+   "cociente_mano_FSM_pestana": 1.2931006267341878
+  },
+  {
+   "perfil": "G203x64x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.0420991311777733,
+   "dlnfcrd_dt_mano_por_mm": 0.47195553913848737,
+   "dlnfcr_dd_FSM_por_mm": 0.03126866876622625,
+   "cociente_mano_FSM_pestana": 1.3463678768200453
+  },
+  {
+   "perfil": "G203x64x20x3",
+   "dlnfcrd_dd_mano_por_mm": 0.04066472638811915,
+   "dlnfcrd_dt_mano_por_mm": 0.4053317131372351,
+   "dlnfcr_dd_FSM_por_mm": 0.028541684196121093,
+   "cociente_mano_FSM_pestana": 1.4247486626470915
+  },
+  {
+   "perfil": "G203x89x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.044858960189120375,
+   "dlnfcrd_dt_mano_por_mm": 0.5670457580075364,
+   "dlnfcr_dd_FSM_por_mm": 0.03847263439537052,
+   "cociente_mano_FSM_pestana": 1.1659965815732736
+  },
+  {
+   "perfil": "G203x89x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.04332892485675651,
+   "dlnfcrd_dt_mano_por_mm": 0.46787204954700495,
+   "dlnfcr_dd_FSM_por_mm": 0.036283067682030413,
+   "cociente_mano_FSM_pestana": 1.1941913301398062
+  },
+  {
+   "perfil": "G203x89x20x3",
+   "dlnfcrd_dd_mano_por_mm": 0.04170094788529557,
+   "dlnfcrd_dt_mano_por_mm": 0.4019419499958166,
+   "dlnfcr_dd_FSM_por_mm": 0.03316461501163589,
+   "cociente_mano_FSM_pestana": 1.2573927926093726
+  },
+  {
+   "perfil": "G250x75x25x4",
+   "dlnfcrd_dd_mano_por_mm": 0.031818175680820515,
+   "dlnfcrd_dt_mano_por_mm": 0.3080241514254906,
+   "dlnfcr_dd_FSM_por_mm": 0.020975794717535006,
+   "cociente_mano_FSM_pestana": 1.516899650730357
+  },
+  {
+   "perfil": "G254x64x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.04840590816441097,
+   "dlnfcrd_dt_mano_por_mm": 0.5784732468721241,
+   "dlnfcr_dd_FSM_por_mm": 0.036927189891679646,
+   "cociente_mano_FSM_pestana": 1.3108473270346976
+  },
+  {
+   "perfil": "G254x64x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.04693249167352587,
+   "dlnfcrd_dt_mano_por_mm": 0.47815153393205256,
+   "dlnfcr_dd_FSM_por_mm": 0.033877983492684415,
+   "cociente_mano_FSM_pestana": 1.385338997040967
+  },
+  {
+   "perfil": "G254x64x20x3",
+   "dlnfcrd_dd_mano_por_mm": 0.04542474183601018,
+   "dlnfcrd_dt_mano_por_mm": 0.4111246916276074,
+   "dlnfcr_dd_FSM_por_mm": 0.030553009295815947,
+   "cociente_mano_FSM_pestana": 1.4867518088383795
+  },
+  {
+   "perfil": "G254x89x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.047828939584459385,
+   "dlnfcrd_dt_mano_por_mm": 0.573052559219613,
+   "dlnfcr_dd_FSM_por_mm": 0.040555806850377074,
+   "cociente_mano_FSM_pestana": 1.1793364082464233
+  },
+  {
+   "perfil": "G254x89x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.0462073369723104,
+   "dlnfcrd_dt_mano_por_mm": 0.473516846958845,
+   "dlnfcr_dd_FSM_por_mm": 0.0379026030896803,
+   "cociente_mano_FSM_pestana": 1.2191072170684558
+  },
+  {
+   "perfil": "G254x89x20x3",
+   "dlnfcrd_dd_mano_por_mm": 0.044507394233441785,
+   "dlnfcrd_dt_mano_por_mm": 0.40723015837819887,
+   "dlnfcr_dd_FSM_por_mm": 0.034520891937473173,
+   "cociente_mano_FSM_pestana": 1.2892886520445912
+  },
+  {
+   "perfil": "G250x100x25x5",
+   "dlnfcrd_dd_mano_por_mm": 0.03006842894875969,
+   "dlnfcrd_dt_mano_por_mm": 0.255926691584276,
+   "dlnfcr_dd_FSM_por_mm": 0.021285302391961913,
+   "cociente_mano_FSM_pestana": 1.4126380915365617
+  },
+  {
+   "perfil": "G250x100x30x6",
+   "dlnfcrd_dd_mano_por_mm": 0.022579585723463264,
+   "dlnfcrd_dt_mano_por_mm": 0.21157431545653854,
+   "dlnfcr_dd_FSM_por_mm": 0.01387853841586284,
+   "cociente_mano_FSM_pestana": 1.6269426251438217
+  },
+  {
+   "perfil": "G300x100x30x4",
+   "dlnfcrd_dd_mano_por_mm": 0.027570057583037523,
+   "dlnfcrd_dt_mano_por_mm": 0.2973226264827964,
+   "dlnfcr_dd_FSM_por_mm": 0.02046113103301946,
+   "cociente_mano_FSM_pestana": 1.3474356592773844
+  },
+  {
+   "perfil": "G300x100x35x5",
+   "dlnfcrd_dd_mano_por_mm": 0.021086597849651882,
+   "dlnfcrd_dt_mano_por_mm": 0.23968980991412508,
+   "dlnfcr_dd_FSM_por_mm": 0.014104743074313161,
+   "cociente_mano_FSM_pestana": 1.495000492994
+  },
+  {
+   "perfil": "G300x100x35x6",
+   "dlnfcrd_dd_mano_por_mm": 0.020184121328725883,
+   "dlnfcrd_dt_mano_por_mm": 0.2063770755549127,
+   "dlnfcr_dd_FSM_por_mm": 0.012121967306157888,
+   "cociente_mano_FSM_pestana": 1.665086270152904
+  },
+  {
+   "perfil": "G305x89x20x2",
+   "dlnfcrd_dd_mano_por_mm": 0.05055626118645346,
+   "dlnfcrd_dt_mano_por_mm": 0.5783356822483624,
+   "dlnfcr_dd_FSM_por_mm": 0.04214865456649056,
+   "cociente_mano_FSM_pestana": 1.1994750889782184
+  },
+  {
+   "perfil": "G305x89x20x2.5",
+   "dlnfcrd_dd_mano_por_mm": 0.048845251869473166,
+   "dlnfcrd_dt_mano_por_mm": 0.4784514154631669,
+   "dlnfcr_dd_FSM_por_mm": 0.039001316454312374,
+   "cociente_mano_FSM_pestana": 1.252400080563751
+  },
+  {
+   "perfil": "G305x89x20x3",
+   "dlnfcrd_dd_mano_por_mm": 0.047073644655970616,
+   "dlnfcrd_dt_mano_por_mm": 0.411826220329806,
+   "dlnfcr_dd_FSM_por_mm": 0.03528921559143298,
+   "cociente_mano_FSM_pestana": 1.3339385380784292
+  }
+ ]
+}
