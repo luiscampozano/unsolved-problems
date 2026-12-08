@@ -9,14 +9,14 @@ Los perfiles G (canal con labios) conformados en frío se fabrican y certifican 
 Para los 88 perfiles G del Anexo A calculamos el efecto de cada tolerancia en la resistencia nominal al pandeo distorsional, según el Método de Resistencia Directa (DSM) de AISI S100. Las cargas críticas elásticas se obtuvieron por franjas finitas (pyCUFSM) y el método se validó contra los ejemplos publicados de la AISI DSM Design Guide.
 
 **Compresión pura:**
-- El pandeo distorsional controla en 68 de 88 perfiles.
+- El pandeo distorsional controla en 69 de 88 perfiles.
 - La combinación más desfavorable de tolerancias que la norma acepta reduce la resistencia entre 8 y 16 % (media 12,7 %).
 
 **Flexión:**
 - Controla en 17 perfiles, con reducciones de 13 a 15 %.
 
 **Hallazgos generales:**
-- Los efectos de cada tolerancia se combinan casi linealmente (error ≤ 1,5 %). Eso permite un criterio de auditoría simple, basado en las medidas promedio del lote.
+- Los efectos de cada tolerancia se combinan casi linealmente: el error (lineal − real)/real va de −1,5 % a +0,5 %. Eso permite un criterio de auditoría simple, basado en las medidas promedio del lote.
 - Si la producción está centrada en el nominal, la variabilidad por tolerancias (coeficiente de variación de 0,02 a 0,04) queda dentro del 0,05 que supone la AISI. **El riesgo está en el sesgo sistemático**, sobre todo del espesor, no en la amplitud de las tolerancias.
 
 ## 1. Introducción
@@ -37,7 +37,7 @@ Para los 88 perfiles G del Anexo A calculamos el efecto de cada tolerancia en la
 - **Geometría:** línea media con radios interiores y desvíos angulares simétricos (`nodos_g`). Se corrigió un defecto de pyCUFSM 0.2.0 que acortaba el labio superior.
 - **Carga crítica distorsional:** primer modo de franjas finitas evaluado en la media onda Lcr de la solución a mano de Schafer, el método recomendado por la DSM Design Guide para modos no nítidos.
   - La solución a mano se verificó contra los 21 valores intermedios publicados.
-  - En los 65 perfiles con mínimo nítido, los dos métodos coinciden en 0,15 % de media.
+  - En los 65 perfiles con mínimo nítido, los dos métodos coinciden en 0,15 % de media. Los otros 23 no tienen mínimo nítido, y por eso se usa Lcr_mano.
 - **Resistencia:** curvas DSM de columna y viga (AISI S100), verificadas con los ejemplos 8.1-1, 8.1-4 y 8.2-1. Material: E = 200 GPa, ν = 0,3, fy = 250 MPa; control adicional con 340 MPa.
 - **Variantes:** cada tolerancia de la §6.1 en su límite (15 variantes por perfil) y la esquina más desfavorable. Cálculo en GitHub Actions; reproducible con los scripts del repositorio.
 
@@ -55,10 +55,10 @@ Para los 88 perfiles G del Anexo A calculamos el efecto de cada tolerancia en la
 ## 4. Resultados
 ![Peor esquina](fig_esquina_es.png)
 
-**Una tolerancia a la vez, compresión (68 perfiles):**
-- espesor −5 %: 0,920 a 0,949;
+**Una tolerancia a la vez, compresión (69 perfiles):**
+- espesor −5 %: 0,920 a 0,950;
 - pestaña −1,5 mm: 0,951 a 0,989;
-- R = 3e: hasta 0,965;
+- R = 3e: hasta 0,960;
 - ala −1,5 mm: hasta 0,977;
 - ángulos ala-alma ±2°: despreciables.
 
@@ -81,7 +81,7 @@ Para los 88 perfiles G del Anexo A calculamos el efecto de cada tolerancia en la
   3. relacionar las tolerancias con la resistencia, como las "tolerancias esenciales" de EN 1090-2.
 
 ## 6. Limitaciones
-- Solo compresión pura y flexión pura, con apoyos simples.
+- Solo compresión pura y flexión pura, con apoyos simples. No se modelaron el paralelismo asimétrico entre alas (§6.1.9) ni las flechas o el torcimiento (§6.1.11–6.1.13).
 - La plancha de techo se modeló solo con cotas (exploratorio).
 - Las distribuciones de fabricación son supuestas.
 - No hay ensayos de perfiles nacionales.
@@ -97,4 +97,4 @@ El planteamiento, el código, los cálculos y este borrador se hicieron con Clau
 github.com/luiscampozano/unsolved-problems, carpeta `problems/cold-formed-distortional-buckling/`. Los informes de auditoría de empresas **no** se incluyen.
 
 ## Referencias (DOI verificados en Crossref; ver diario del 2026-12-03)
-[Lista completa en `journal/2026-12-03-pandeo-distorsional.md`. Agregar: Fischer & Schafer 2016 (SSRC); Santos 2017 (tesis COPPE/UFRJ); AISI DSM Design Guide CF06-1 (2006); NTE INEN 1623:2015.]
+[Lista completa en `journal/2026-12-03-pandeo-distorsional.md`. Agregar: Fischer & Schafer 2016 (SSRC); Santos 2017 (tesis COPPE/UFRJ); AISI DSM Design Guide CF06-1 (2006); NTE INEN 1623:2015; AISI S100 (2016); AISI S240 y ASTM C955; EN 1090-2; Zhao & Schafer 2016 (CCFSS) y 2017 (SSRC), con título y URL; Zeinoddini & Schafer; Sadovský & Kriváček 2017 (10.1016/j.jcsr.2016.10.006); Aktepe & Guldur Erkal 2023 (10.1016/j.jcsr.2023.107942).]

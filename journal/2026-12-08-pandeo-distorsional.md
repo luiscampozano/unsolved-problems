@@ -337,3 +337,13 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 - La variable que más daña, el **espesor**, **no** aparece en esas mediciones públicas. Por eso el riesgo práctico se concentra en un posible **sesgo del espesor**, que se controla midiendo el espesor del metal base (BMT) por lote.
 - Esto sigue siendo conjetura (sin datos de espesor), pero ahora es más precisa.
 - El mecanismo que describe la colega de Luis (desgaste de rodillos) afecta sobre todo a radios, ángulos y anchos. Según F7, sus efectos son moderados y a veces favorables.
+
+### Auditoría de Gemini (18:35) y respuesta
+- **Veredicto:** 14 correctas, 7 dudosas y 1 incorrecta, de 22 afirmaciones.
+  - **Incorrecta (B1):** el conteo era 69/88, no 68. Un filtro Pnd/Py < 0,999 excluía G150x50x20x4.
+  - **Confirmado por Gemini:** novedad (no existe un estudio equivalente) y privacidad (ningún dato de empresa en el repo). Reprodujo las validaciones y una corrida de F2 dígito a dígito.
+- **Respuesta:**
+  - todo aceptado (`RESPUESTA-AUDITORIA.md`);
+  - las cifras resumen se recalculan con un solo criterio en `scripts/resumen_estadisticas.py` → `results/resumen.json`;
+  - `REVIEW.md`, el borrador y la figura quedaron corregidos.
+- **Cambios de números:** 68 → 69 perfiles; R = 3e hasta 0,960; 67/69 pierden más del 10 %. La esquina (0,841–0,920; media 0,873) y el Monte Carlo no cambian.

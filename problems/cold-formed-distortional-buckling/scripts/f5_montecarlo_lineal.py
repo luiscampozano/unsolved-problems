@@ -7,7 +7,8 @@ k = 3 (fabricación "centrada"). Variables independientes. El radio se toma unif
 alrededor del valor de catálogo (lineal entre R=1e y R=3e). Ángulos: ±2°.
 Resultado por perfil: media y coeficiente de variación de Pnd/Pnd_nom, y percentil 5 %.
 Comparación de referencia: la AISI S100 usa un factor de fabricación de media 1,00 y CV 0,05.
-Salida: results/f5/montecarlo_lineal.csv
+Salida: results/f5/montecarlo_lineal.csv, con los 88 perfiles. Los resúmenes citados filtran Pnd < Py
+(n = 69) en scripts/resumen_estadisticas.py, como pidió la auditoría de Gemini (B6).
 """
 import csv
 import os

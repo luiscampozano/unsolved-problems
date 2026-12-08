@@ -19,15 +19,15 @@ def datos(esq, sens):
     s = pd.concat([pd.read_csv(f) for f in glob.glob(os.path.join(R, sens, "actions", "sens_shard*.csv"))])
     n = s[s.variante == "nominal"].set_index("designacion")
     e = e.join((n.Pnd_Lmano_N / n.Py_N).rename("r"), on="designacion")
-    return e[e.r < 0.999].sort_values("Pnd_esq_rel")
+    return e[e.r < 1.0].sort_values("Pnd_esq_rel")  # mismo criterio que resumen_estadisticas.py
 
 
 AZUL, TXT, TXT2 = "#257de0", "#191919", "#666666"
 for idioma in ("es", "en"):
-    t = {"es": ("Compresión pura (68 perfiles)", "Flexión, eje fuerte (17 perfiles)",
+    t = {"es": ("Compresión pura ({n} perfiles)", "Flexión, eje fuerte ({n} perfiles)",
                 "Resistencia DSM distorsional en la peor esquina / nominal",
                 "Perfiles G de la NTE INEN 1623 donde controla el pandeo distorsional"),
-         "en": ("Pure compression (68 sections)", "Major-axis bending (17 sections)",
+         "en": ("Pure compression ({n} sections)", "Major-axis bending ({n} sections)",
                 "DSM distortional strength at the worst tolerance corner / nominal",
                 "NTE INEN 1623 G sections governed by distortional buckling")}[idioma]
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
@@ -37,7 +37,7 @@ for idioma in ("es", "en"):
         ax.plot(x, d.Pnd_esq_rel, "o", color=AZUL, ms=5, mec="white", mew=0.8)
         ax.annotate(f"{d.designacion.iloc[0]}: {d.Pnd_esq_rel.iloc[0]:.3f}", (0, d.Pnd_esq_rel.iloc[0]),
                     xytext=(8, -14), textcoords="offset points", fontsize=8, color=TXT2)
-        ax.set_title(tit, fontsize=10, color=TXT)
+        ax.set_title(tit.format(n=len(d)), fontsize=10, color=TXT)
         ax.set_xticks([])
         ax.set_xlabel({"es": "perfiles ordenados de peor a mejor", "en": "sections sorted worst to best"}[idioma], fontsize=8, color=TXT2)
         ax.set_ylim(0.8, 1.0)
