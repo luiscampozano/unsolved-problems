@@ -9,7 +9,7 @@ Tipos: **V** = verificado contra una fuente publicada o una solución analítica
 | A1 | Las curvas DSM distorsionales (columna y viga) reproducen los ejemplos de la AISI DSM Design Guide CF06-1 (Pnd 19,6 kip; Mnd 93 y 103 kip-in) | V | `validacion/v01`, `v06` |
 | A2 | La solución a mano de Schafer (columna y viga) reproduce los 21 valores intermedios publicados (9CS2.5x059) | V | `v02`, `v06` |
 | A3 | El FSM (pyCUFSM 0.2.0 con dos parches) reproduce Pcrl/Py = 0,12, Pcrd/Py = 0,27 (en Lcr_mano), Mcrd/My = 0,85, Mcrl/My = 0,67 y Euler global (error ≤ 0,13 % para L ≥ 400 in) | V | `v01`, `v02`, `v06` |
-| A4 | pyCUFSM 0.2.0 tiene tres defectos, documentados y corregidos: no funciona con NumPy 2; `c_section` deja el labio superior más corto en t; `strip` falla con varios términos m | V | `src/fsm_core.py` (comentarios) |
+| A4 | pyCUFSM 0.2.0 tiene cuatro defectos, documentados y corregidos: no funciona con NumPy 2; `c_section` deja el labio superior más corto en t; `strip` falla con varios términos m | V | `src/fsm_core.py` (comentarios) |
 | A5 | Malla: con el doble de nodos, Pcrd cambia ≤ 0,1 % | C | `v03` |
 | A6 | En L = Lcr_mano, el modo FSM es distorsional en los 88/88 perfiles. Pcrd(Lcr_mano) / Pcrd(mínimo) = 1,0015 de media (0,998 a 1,012) | C | `v03`, `results/f2` |
 | A7 | Propiedades de sección: el método de pared delgada y el polígono real coinciden (Sx con diferencia ≤ 0,4 %; el cociente entre esquina y nominal coincide en 4 cifras) | V | `v07` |
@@ -23,6 +23,7 @@ Tipos: **V** = verificado contra una fuente publicada o una solución analítica
 | B4 | La superposición lineal de efectos predice la esquina con error de −1,5 % a +0,5 % | C | `results/f3/actions` |
 | B5 | La fórmula a mano sobrestima la sensibilidad al labio en 1,53× de media (1,13 a 4,3); no sirve para auditar | C | `v03` |
 | B6 | Con dimensiones normales, centradas y truncadas (σ = tol/2 o tol/3), el CV de Pnd es 0,019–0,042, dentro del CV 0,05 que supone la AISI | X | `scripts/f5_montecarlo_lineal.py` |
+| B8 | Con Grado 340, el distorsional controla en 79/88 y la peor esquina (por superposición lineal) queda en 0,839–0,907: las conclusiones no dependen del grado | C | `results/f2_fy340`, `scripts/f3_lineal_fy340.py` |
 | B7 | El riesgo práctico dominante es el sesgo sistemático (sobre todo del espesor), no el ancho de la caja | H | B3 + B6 |
 
 ## C. Flexión, eje fuerte (correas sin restricción del panel)
@@ -31,6 +32,8 @@ Tipos: **V** = verificado contra una fuente publicada o una solución analítica
 | C1 | El distorsional controla en 17/88 perfiles (series ×89×20, almas de 254–305 mm) | C | `results/f2m/actions` |
 | C2 | La peor esquina reduce Mnd a 0,850–0,870 en esos 17 | C | `results/f3m/actions` |
 | C3 | En perfiles pequeños y gruesos, la misma esquina reduce My hasta 23 % (G100x50x25x5: 0,773) por las tolerancias absolutas de altura y ala y por R = 3e | V (sección) | `v07`, `results/f3m` |
+
+| C4 | La plancha unida al ala traccionada (lateral y giro: cotas k_φ = 0 e ∞) cambia Mcrd del ala libre comprimida solo 1–5 %, y la pérdida relativa por tolerancias casi nada | X | `scripts/f6x_restriccion_panel.py` |
 
 ## D. Contraste con ensayos (Santos 2017, COPPE/UFRJ; 23 columnas, falla D, extremos empernados)
 | # | Afirmación | Tipo | Evidencia |

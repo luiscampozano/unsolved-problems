@@ -275,3 +275,20 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
   - área: −3,3 % a +0,6 %;
   - Ix: −8,5 % a +0,8 %, con las mayores diferencias en la tabla A.5 (≈ −6 % sistemático).
   - La norma no dice con qué modelo calcula esas propiedades: radio, línea media o esquinas. **Nuestros resultados son relativos y no dependen de esos valores tabulados.**
+
+### Robustez frente al grado del acero (run 48174225111; `results/f2_fy340/actions`)
+- Con **Grado 340** (fy = 340 MPa) el distorsional controla en **79/88** perfiles, frente a 68 con Grado 250. Es lo esperado: más fluencia vuelve más esbelta la relación con el pandeo.
+- Una tolerancia a la vez:
+  - espesor −5 %: 0,919 a 0,950;
+  - pestaña −1,5 mm: 0,949 a 0,989;
+  - R = 3e: hasta 0,956.
+- **Peor esquina por superposición lineal** (`scripts/f3_lineal_fy340.py`): 0,839 a 0,907, media 0,869.
+- **Las conclusiones de F2 y F3 no dependen del grado del acero.**
+
+### Exploratorio: plancha de techo en el ala no comprimida (`scripts/f6x_restriccion_panel.py`)
+- **Caso:** succión del viento. El ala inferior está libre y comprimida; el ala superior está unida a la plancha, que impide su desplazamiento lateral, y se prueba con y sin giro impedido.
+- **Otro defecto de pyCUFSM 0.2.0:** sus resortes fallan, por un error de formato y otro en el código compilado. Por eso se usan solo las dos cotas: k_φ = 0 y k_φ = ∞.
+- **Resultados en 4 perfiles:**
+  - la plancha en el ala **traccionada** sube Mcrd apenas un 1 a 5 %;
+  - la pérdida relativa en la peor esquina de tolerancias no cambia: 0,842 a 0,860 en los tres casos.
+- **Lectura:** para el ala libre comprimida, lo que cuenta es su propia rigidez (labio, espesor). Por eso las conclusiones de flexión de C1–C3 aplican también a correas con plancha bajo succión. **Exploratorio**: no se modeló el panel con sus rigideces reales.

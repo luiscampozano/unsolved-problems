@@ -292,3 +292,23 @@ def dsm_dist_viga(Mcrd, My):
         return My
     r = (Mcrd / My) ** 0.5
     return (1 - 0.22 * r) * r * My
+
+
+def parche_resortes():
+    """pyCUFSM 0.2.0: `helpers.inputs_new_to_old` convierte cada resorte a 9 columnas, pero `strip`
+    espera 10 ([n.º de resorte, nodo_i, nodo_j, ku, kv, kw, kq, tipo, discreto, y]). Se antepone el
+    número de resorte; el resto del cálculo no cambia."""
+    import inspect
+    import textwrap
+    from pycufsm import fsm as _fsm
+    from pycufsm import helpers as _h
+    src = textwrap.dedent(inspect.getsource(_h.inputs_new_to_old))
+    viejo = '    for spring in springs:\n        springs_old.append(\n            [\n                spring["node"],'
+    nuevo = '    for i_s, spring in enumerate(springs):\n        springs_old.append(\n            [\n                i_s,\n                spring["node"],'
+    assert viejo in src
+    src = src.replace(viejo, nuevo)
+    ns = {}
+    exec(compile(src, _h.__file__, "exec"), _h.__dict__, ns)
+    _h.inputs_new_to_old = ns["inputs_new_to_old"]
+    if hasattr(_fsm, "inputs_new_to_old"):
+        _fsm.inputs_new_to_old = ns["inputs_new_to_old"]
