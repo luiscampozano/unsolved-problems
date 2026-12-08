@@ -717,3 +717,15 @@ Esquema de cómputo: GitHub Actions (tope acordado con Luis: 16 máquinas desde 
   tareas, 4 corridas de 4 máquinas, 7 dic 16:40), avanza a ~200 trabajos por hora.
 - `scripts/verificar_b9t.py`: verificación de cobertura de B9 desde los registros DEMOSTRADO (monotonía, principal,
   y por cada caja con VDELEG la capa v ∈ [10⁻⁶, δ]); termina en "COBERTURA COMPLETA" cuando no falta nada.
+- **B9 con temperatura COMPLETO (7 dic, 19:20):** el verificador encontró a las 18:40 los últimos huecos (27 cajas
+  principales de b9t_A/B que nunca pasaron a formato capa, 11 capas incompletas y 1 tarea cortada): `b9t_huecos.txt`
+  (GitHub, 47 trabajos) y su versión invertida en Oracle. Con eso `verificar_b9t.py` da monotonía 80/80, principal
+  1674 cajas (rejilla de 6720 celdas cubierta) y capa 961/961 cajas con VDELEG: **COBERTURA COMPLETA**, 0 celdas
+  sin certificar en todo B9-T. Salida guardada en `scripts/datos/temp/verificar_b9t_salida.txt`.
+- **Coeficientes de temperatura contra la fuente (7 dic):** los de BSM1/BSM2 (valores a 10 °C: μ_H 3, b_H 0,2,
+  μ_A 0,3, b_A 0,03, k_h 2,5, k_a 0,04; exponencial desde 15 °C) coinciden con las ec. 2–13 del informe técnico
+  n.º 3 de BSM2; los de ASM3 (10 y 20 °C) con Gujer et al. (1999) y la implementación de Lund (LTH-IEA-7258).
+  Diferencia anotada para Gemini: O_sat(T) usa el polinomio de APHA 4500-O, no la ec. 70–71 de BSM2 (< 0,9 % entre
+  10 y 20 °C). La corrección de kLa de BSM2 (1,024^(T−15)) no cambia la afirmación: kLa/κ es el parámetro fijo.
+- Documentación: filas B8-T, B9-T y B10-T en REVIEW.md (sección 4B y punto 10 de la sección 5) y en el README de
+  la carpeta; prompt de Gemini actualizado en el Proyecto.
