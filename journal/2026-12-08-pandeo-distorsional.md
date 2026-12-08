@@ -259,3 +259,19 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 ### Pendientes nuevos
 - **Restricción del panel de techo** (k_φ, Gao & Moen 2012): las correas reales tienen un ala atornillada a la plancha. Esto es la flexión **sin** esa ayuda, que es el caso de succión del viento sobre el ala libre, aunque sin el efecto de la plancha sobre el resto de la sección.
 - Verificar el hallazgo de My con un programa independiente (por ejemplo, propiedades de sección en CUFSM/Octave).
+
+### Controles adicionales de geometría
+- **`validacion/v07_My_poligono.py`:** el hallazgo lateral de My se confirma con un método **independiente**, el polígono real de la sección con fórmulas de Green. Cociente de Sx entre la esquina y el nominal:
+
+  | Perfil | Polígono | Pared delgada |
+  |---|---|---|
+  | G60x30x10x2 | 0,7812 | 0,7813 |
+  | G100x50x25x5 | 0,7731 | 0,7731 |
+  | G80x40x15x3 | 0,7912 | 0,7913 |
+  | G125x50x15x2 | 0,8525 | 0,8525 |
+
+  El hallazgo queda **confirmado** en cuanto a las propiedades de sección.
+- **Comparación con las propiedades "referenciales" de las tablas A.5 y A.6 de la INEN 1623** (12 perfiles):
+  - área: −3,3 % a +0,6 %;
+  - Ix: −8,5 % a +0,8 %, con las mayores diferencias en la tabla A.5 (≈ −6 % sistemático).
+  - La norma no dice con qué modelo calcula esas propiedades: radio, línea media o esquinas. **Nuestros resultados son relativos y no dependen de esos valores tabulados.**

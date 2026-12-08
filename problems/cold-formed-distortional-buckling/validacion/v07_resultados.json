@@ -1,0 +1,66 @@
+{
+ "G60x30x10x2": {
+  "nominal": {
+   "Sx_poligono": 4544.94447512123,
+   "Sx_pared_delgada": 4538.696148214768,
+   "A_poligono": 249.94312243612882,
+   "A_pared": 249.94312243612882
+  },
+  "esquina": {
+   "Sx_poligono": 3550.512001898568,
+   "Sx_pared_delgada": 3545.964338079427,
+   "A_poligono": 214.66098872778576,
+   "A_pared": 214.66098872778562
+  },
+  "cociente_Sx_poligono": 0.7812003031794713,
+  "cociente_Sx_pared_delgada": 0.7812737892740808
+ },
+ "G100x50x25x5": {
+  "nominal": {
+   "Sx_poligono": 29390.148859662262,
+   "Sx_pared_delgada": 29296.477985020265,
+   "A_poligono": 1062.1445152258052,
+   "A_pared": 1062.1445152258052
+  },
+  "esquina": {
+   "Sx_poligono": 22722.587413183155,
+   "Sx_pared_delgada": 22650.077960308176,
+   "A_poligono": 919.56699545111,
+   "A_pared": 919.5669954511097
+  },
+  "cociente_Sx_poligono": 0.7731361798024003,
+  "cociente_Sx_pared_delgada": 0.7731331381161075
+ },
+ "G80x40x15x3": {
+  "nominal": {
+   "Sx_poligono": 11935.993709220764,
+   "Sx_pared_delgada": 11915.119404508121,
+   "A_poligono": 502.3720254812895,
+   "A_pared": 502.3720254812899
+  },
+  "esquina": {
+   "Sx_poligono": 9444.353671512605,
+   "Sx_pared_delgada": 9428.680349612698,
+   "A_poligono": 436.43875418974346,
+   "A_pared": 436.438754189744
+  },
+  "cociente_Sx_poligono": 0.7912498868206236,
+  "cociente_Sx_pared_delgada": 0.7913206766560248
+ },
+ "G125x50x15x2": {
+  "nominal": {
+   "Sx_poligono": 18393.021426986612,
+   "Sx_pared_delgada": 18386.776240180294,
+   "A_poligono": 479.94312243612853,
+   "A_pared": 479.9431224361288
+  },
+  "esquina": {
+   "Sx_poligono": 15679.277995376795,
+   "Sx_pared_delgada": 15674.78126683231,
+   "A_poligono": 432.81893236949605,
+   "A_pared": 432.8189323694949
+  },
+  "cociente_Sx_poligono": 0.8524579856342603,
+  "cociente_Sx_pared_delgada": 0.8525029652875467
+ }
+}
