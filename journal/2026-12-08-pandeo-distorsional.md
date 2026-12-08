@@ -303,3 +303,15 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 ### Decisión de Luis (17:48)
 - **No se usarán datos de auditoría**, ni siquiera agregados o anónimos. El paper se basa solo en la norma pública y en cálculo. La conclusión B7 (el riesgo es el sesgo sistemático) queda como **conjetura**, con la herramienta lista para que otros la comprueben.
 - **Límite de aceptación:** Luis observa que un límite así debe sustentarse con ensayos mecánicos de perfiles con esas variaciones. El paper presentará el cálculo como evidencia para revisar las tolerancias, al estilo de las "tolerancias esenciales" de EN 1090-2, y **propondrá ensayos** de columna corta (stub column) como confirmación. No fijará un límite propio.
+
+### Mediciones publicadas de perfiles reales (evidencia pública del "sesgo"; 17:55)
+- **Zhao & Schafer** (CCFSS 2016, core.ac.uk/download/229107251.pdf; y SSRC 2017, aisc.org) escanearon con láser C de EE. UU. (362S162-68 y 600S137-54; 14 de cada uno en SSRC 2017). Las medias **se apartan del nominal de forma sistemática**:
+  - radios de esquina **+29 % a +95 %**;
+  - ángulos ala-labio **≈ 10–16° por debajo de 90°**, mucho más que los ±2° de la INEN;
+  - en el 600S, alas **−4 % a −7 %** y labios **+3 % a +7 %**;
+  - en el 362S, alma **+2,5 %**.
+  - El espesor no se midió.
+- **Zeinoddini & Schafer** (revista; ficha en structurae.net) midieron variaciones dimensionales e imperfecciones globales, y sus datos se usaron para endurecer tolerancias en EE. UU. (pendiente leer el texto completo).
+- **Lectura:** el sesgo sistemático existe en la producción real, al menos en EE. UU., aunque no siempre en la dirección desfavorable (labios largos ayudan; radios grandes perjudican).
+- **Colega de Luis:** en las plantas, los rodillos se ajustan por prueba y error, y su desgaste hace derivar las medidas hasta el mantenimiento. Es un **mecanismo concreto de sesgo** que avanza en una sola dirección, coherente con la hipótesis B7.
+- **Siguiente paso posible:** un escenario con los sesgos publicados (radio +60 %, labio cerrado 10°, ala −6 %, labio +5 %) aplicado al catálogo INEN con el modelo de F2.
