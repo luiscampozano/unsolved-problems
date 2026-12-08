@@ -1,0 +1,21 @@
+\section{Errors found and corrected}\label{app:errors}
+
+We list the errors that reached code or statements, in the order they were found, with how they were caught. None survives in the final results; several would have invalidated a claim if they had not been caught.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Mixing two meanings of $b_H$.} The decay constant of ASM1's death--regeneration is not the endogenous decay of simple models (equivalent $\approx b_H(1 - Y_H(1-f_P))$). An early parameter box mixed them; caught when results disagreed with simulations of the full model.
+\item \textbf{The uniqueness conjecture for simultaneous denitrification was false.} An adversarial search refuted it (B4); a refined conjecture was also false (B5); both refutations were proved with intervals.
+\item \textbf{Two simulated hysteresis loops were slow transients} (C8), caught by longer integration and by computing the invasion rate.
+\item \textbf{A ball squared loses its sign.} In Arb, $x\cdot x$ is computed as a product of independent balls; for a ball whose radius is comparable to its centre this includes negative values. Replaced by $[\mathrm{lo}^2,\mathrm{hi}^2]$ (B8).
+\item \textbf{The reduction of F6 omitted the oxygen leaving with the effluent} ($D\,O$). Found by comparing with the full ASM3 (a difference of 3.80 against 3.16 in $O$); with the term included, the argument holds for the exact model.
+\item \textbf{B9: requiring a certified $h_{S5}>0$} made the boundary $S^* = 5$ refine without end; corrected so that cells crossing the boundary must satisfy the criteria.
+\item \textbf{B10: an invalid ``centred'' partition} that omitted the variation of $N^*$ was written and reverted before it was used.
+\item \textbf{The BSM2 temperature coefficients} were first taken from memory; they were later checked against the BSM2 technical report (equations 2--13) and found identical.
+\item \textbf{252 task lines with $O_0>O_1$} (inverted boxes) never certified, because the splitting uses $\log(b/a)<0$. Found when they failed repeatedly; corrected in all lists.
+\item \textbf{Editing a task list does not change a run already launched} (runs use the commit of their launch). Queued jobs kept running old lists; the runs were cancelled with the author's approval and relaunched.
+\item \textbf{A split weight copied to the wrong program.} The temperature axis had weight 20 in the main B9-T program; the weight was copied to the layer program, where that axis is $v$, not $T$, so $v$ was split endlessly. With weight 1 the layer ran 10--200 times faster. It did not affect correctness, only time.
+\item \textbf{A corrupted summary of Oracle results} (B8-T): entries 52--58 missing and others duplicated. Found by the coverage verifier; the seven results were still on the machine, all proved; the summary was rebuilt.
+\item \textbf{A real uncovered slice in B8-T.} A refinement split $O\in[0.0577903, 0.15491933]$ with the endpoint rounded to 0.154919, leaving $O\in[0.154919, 0.15491933]\times\SRT\in[6.5,9.4868]\times S_{S,\mathrm{in}}\in[160,300]\times T\in[17,20]$ uncovered. Found by the coverage verifier; three sub-boxes over $O\in[0.154918,0.1549195]$ were run and proved.
+\item \textbf{B6: the sign check was not used in the decision} (found by the external review); corrected with a reduced Krawczyk test on the zero coordinates (Section~\ref{sec:B6}).
+\end{enumerate}
+\paragraph{Lessons.} Proofs by subdivision fail at the edges: at boundaries of viability (where quotients cancel), at boundaries between sub-boxes (where rounding leaves gaps), and in bookkeeping (where a task count hides a missing piece). Independent coverage verification from the stored logs, sabotage tests for every new criterion, and an external review each caught errors the others did not.

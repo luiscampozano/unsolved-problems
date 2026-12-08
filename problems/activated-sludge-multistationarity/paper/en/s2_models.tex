@@ -1,0 +1,69 @@
+\section{Models and definitions}\label{sec:models}
+
+\subsection{The tank and the settler}
+All models describe one completely mixed aerated tank followed by an ideal settler with sludge recycle and wastage. In such a configuration soluble components leave with the hydraulic rate $D = 1/\HRT$ (hydraulic retention time) and particulate components with the sludge wastage rate $d = 1/\SRT$ (sludge retention time, or sludge age), $d \le D$. Concentrations are in g COD/m$^3$ (= mg/L) for organic matter and biomass, g N/m$^3$ for nitrogen, g O$_2$/m$^3$ for oxygen; time is in days. Influent concentrations carry the subscript ``in''. The ideal settler is the main structural simplification: with a real settler $d$ depends on the state (Section~\ref{sec:plant}).
+
+\subsection{The heterotrophic core of ASM1 (model L1.3)}
+With dissolved oxygen fixed (its factor absorbed in the rate constants), readily biodegradable substrate $S$, slowly biodegradable substrate $X_S$ and active heterotrophs $X$ obey
+\begin{align}
+\dot S &= D(\Sin - S) - \mu(S)\,X/Y + h(X_S,X), \notag\\
+\dot X_S &= D X_{S,\mathrm{in}} - d X_S + (1-f_P)\,b\,X - h(X_S,X), \label{eq:L13}\\
+\dot X &= (\mu(S) - b - d)\,X, \notag
+\end{align}
+with Monod growth $\mu(S) = \mu_m S/(K_S+S)$, ASM1's death--regeneration (decayed biomass returns as $X_S$, a fraction $f_P$ becomes inert) and ASM1's hydrolysis $h(X_S,X) = k_h X_S X/(K_X X + X_S)$, which depends on the ratio $X_S/X$ (Contois form). An \emph{equilibrium with biomass} is a zero of the right-hand side with $X>0$, $S, X_S \ge 0$. The condition
+\begin{equation}\label{eq:sustain}
+\mu(\Sin) > b + d
+\end{equation}
+means that the readily biodegradable substrate of the influent alone can sustain the heterotrophs (equivalently $\Sin > S^*$, where $S^*$ solves $\mu(S^*) = b+d$).
+
+\subsection{Nitrifiers and nitrogen at fixed dissolved oxygen (L2.1)}
+Adding autotrophic nitrifiers $\XA$ and ammonium $N$, with instantaneous ammonification (organic nitrogen released by decay goes directly to ammonium) and the oxygen factors absorbed in the rates, the coexistence equilibria satisfy $\mu_H(S) = m_H := b_H + d$, $\mu_A(N) = m_A := b_A + d$ and
+\begin{align*}
+&D(\Sin - S) - m_H \XH/Y_H + H = 0,\qquad
+D X_{S,\mathrm{in}} - d X_S + (1-f_P)(b_H\XH + b_A\XA) - H = 0,\\
+&D(N_{\mathrm{in}} - N) - i_{XB} m_H \XH - (i_{XB} + 1/Y_A)\, m_A \XA + e\,(b_H\XH + b_A\XA) = 0,
+\end{align*}
+with $H = k_h X_S\XH/(K_X\XH + X_S)$ and $e = i_{XB} - f_P i_{XP}$. Decay of nitrifiers feeds the heterotrophs through $X_S$, and heterotrophs take nitrogen from the nitrifiers.
+
+\subsection{Exact ammonification (L2.1 with the ASM1 nitrogen chain)}
+In ASM1 organic nitrogen is not mineralised instantly: particulate organic nitrogen $X_{ND}$ is hydrolysed to soluble organic nitrogen $S_{ND}$ at the rate of $X_S$ hydrolysis, and $S_{ND}$ is ammonified at rate $k_a S_{ND}\XH$. We include this chain exactly in claim A9 and in the computer-assisted proof B9.
+
+\subsection{Oxygen as a state: fixed $\kLa$ (L2.2, L2.4)}
+When the blower delivers a fixed air flow, the oxygen transfer coefficient $\kLa$ is fixed and dissolved oxygen $O$ becomes a state, with balance
+\begin{equation}\label{eq:Obal}
+\kLa(\Osat - O) = a_H\XH + a_A\XA \quad(+\;D\,O),\qquad a_H = \frac{1-Y_H}{Y_H}m_H,\quad a_A = \frac{4.57 - Y_A}{Y_A}m_A,
+\end{equation}
+and double-Monod growth $\mu_H(S,O) = \mu_{H}^{\max}\frac{S}{K_S+S}\frac{O}{K_{OH}+O}$, $\mu_A(N,O) = \mu_A^{\max}\frac{N}{K_{NH}+N}\frac{O}{K_{OA}+O}$. The term $D\,O$ (oxygen leaving with the effluent) is omitted in the Lean models, where it can be absorbed in $\kLa$ and $\Osat$ at fixed $D$ and $\kLa$, and included in every computer-assisted proof. Model L2.2 uses simple (endogenous) decay; model L2.4 keeps death--regeneration and hydrolysis. With $\kappa = \kLa\cdot\HRT$, model L2.2 reduces to
+\[
+\kappa(\Osat - O_c) = \gamma(\Sin - S_c) + \beta(N_{\mathrm{in}} - N_c),\qquad
+\gamma = (1-Y_H) - \beta\, i_{XB}Y_H,\quad \beta = \frac{4.57 - Y_A}{1 + i_{XB}Y_A}.
+\]
+With default ASM1 values $\gamma = 0.086 > 0$; $\gamma<0$ only if $i_{XB} > 0.117$~g N/g COD, outside the usual range 0.068--0.086. For L2.4 the analogous quantity is $\Gamma = \mathrm{den}\cdot a_H - a_A\,\delta$, where $\mathrm{den}$ and $\delta$ are the coefficients of the linear relation of L2.1 (defined in \file{lean/Sludge/L24.lean}); with BSM1 values $\Gamma$ decreases from 1.31 (SRT 1~d) to 0.03 (SRT $\to\infty$) and stays positive.
+
+\subsection{Simultaneous denitrification in one tank (L2.3)}
+With low dissolved oxygen, heterotrophs also grow anoxically on nitrate $NO$ at a reduced rate $\eta_g\,\mu_H\,\frac{K_{OH}}{K_{OH}+O}\frac{NO}{K_{NO}+NO}$, in the same tank where nitrifiers produce nitrate. Oxygen, nitrate and ammonium are then coupled in both directions. This is the model in which we find genuine multiplicity (claims B4, B5, B7) and the one for which seeding alone does not guarantee uniqueness.
+
+\subsection{ASM3}
+In ASM3 \cite{ASM3} heterotrophs first store readily biodegradable substrate as $X_{STO}$ and grow on the storage; decay is replaced by endogenous respiration, with no return to $X_S$. The aerobic heterotrophic core at fixed oxygen is
+\begin{align*}
+&D(\Sin - S) + H - k_{STO}\,s(S)\,\XH = 0,\qquad D X_{S,\mathrm{in}} - dX_S - H = 0,\\
+&Y_{STO}k_{STO}\,s(S)\,\XH - \mu_H\, g\,\XH/Y_H - (b_{STO}+d)X_{STO} = 0,\qquad (\mu_H g - b_H - d)\XH = 0,
+\end{align*}
+with $s(S) = S/(K_S+S)$, $g = X_{STO}/(K_{STO}\XH + X_{STO})$ and $H$ the hydrolysis. We also use the full twelve-process ASM3 with nitrifiers, anoxic processes and the nitrogen content of $S_S$ and $X_S$ (claim B6), and a reduced aerobic ASM3 with nitrifiers, nitrogen and fixed $\kLa$ (model F6, claims B8, B8-T), in which for each $O$ the heterotrophic core is in closed form and coexistence equilibria are the roots of $\kLa = D\,q(O)$, $q(O) = (\text{oxygen demand})/(\Osat - O)$.
+
+\subsection{Seeding}
+Real influent carries active heterotrophs, $X_{H,\mathrm{in}} > 0$. We call this \emph{seeding}; it removes the washout state and, as we prove, restores uniqueness when the influent readily biodegradable substrate is sufficient.
+
+\subsection{What we mean by uniqueness and by nitrification hysteresis}
+\begin{definition}
+A \emph{coexistence state} is an equilibrium with $\XH>0$ and $\XA>0$; a \emph{non-nitrifying state} has $\XH>0$, $\XA=0$. The model has \emph{nitrification hysteresis} at given operating conditions if a coexistence state exists together with a non-nitrifying state that is not invadable by nitrifiers (the nitrifier growth rate at that state does not exceed $b_A + d$). \emph{No nitrification hysteresis} means: whenever the coexistence state exists, every non-nitrifying state is invadable, so a small nitrifier population grows back.
+\end{definition}
+Invadability is the property that matters for operators: it says that the non-nitrifying state cannot persist once nitrifiers are present, although regrowth may be slow (Section~\ref{sec:plant}).
+
+\subsection{Parameter sets and temperature}\label{sec:params}
+Three parameter sets are used (values in Appendix~\ref{app:params}): ASM1 defaults at 20\,$^\circ$C \cite{ASM1}, the BSM1 set at 15\,$^\circ$C \cite{BSM1report,Gernaey2014}, and ASM3 defaults at 20\,$^\circ$C \cite{ASM3}.
+\paragraph{Temperature corrections.} For ASM3 we use the published values at 10 and 20\,$^\circ$C of $k_H$, $k_{STO}$, $\mu_H$, $b_H$, $b_{STO}$, $\mu_A$, $b_A$ \cite{ASM3}, interpolated exponentially, $p(T) = p_{20}\exp\!\big(\ln(p_{10}/p_{20})\,(20-T)/10\big)$, with the half-saturation constants fixed. For the BSM1 kinetics we use the correction of BSM2 \cite{BSM2report}: $\mu_H$, $b_H$, $\mu_A$, $b_A$, $k_h$, $k_a$ are exponential from 15\,$^\circ$C,
+\[
+p(T) = p_{15}\exp\!\Big(\frac{\ln(p_{15}/p_{10})}{5}\,(T-15)\Big),
+\]
+with 10\,$^\circ$C values 3, 0.2, 0.3, 0.03, 2.5 and 0.04 (against 4, 0.3, 0.5, 0.05, 3 and 0.05 at 15\,$^\circ$C), and constant half-saturation constants. We checked these coefficients against the source: they coincide with equations 2--13 of the BSM2 technical report and with the ASM3 values (and the Lund implementation of ASM3 with temperature). Oxygen saturation is $\Osat(T) = 8\,f(T)/f(T_{\mathrm{ref}})$~mg/L, where $f$ is the fresh-water solubility polynomial of Standard Methods 4500-O \cite{APHA} and $T_{\mathrm{ref}}$ is 20\,$^\circ$C for ASM3 and 15\,$^\circ$C for BSM1. This differs from the BSM2 formula by less than 0.9\% between 10 and 20\,$^\circ$C. BSM2 also corrects $\kLa$ by $1.024^{T-15}$; since $\kLa$ (or $\kappa = \kLa\cdot\HRT$) is the free parameter of our statements, that correction only changes which $\kLa$ a given plant has, not the claims, as long as it lies in the range covered.

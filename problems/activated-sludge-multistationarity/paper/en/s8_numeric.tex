@@ -1,0 +1,23 @@
+\section{Numerical evidence (C1--C11, not proofs)}\label{sec:numeric}
+
+The following results come from simulation, sampling and adversarial search. They guided the work and delimit where multiplicity seems absent, but they are not proofs.
+
+{\small\begin{longtable}{@{}L{0.06\textwidth}L{0.62\textwidth}L{0.27\textwidth}@{}}
+\toprule
+\# & Observation & Scripts\\
+\midrule\endhead
+C1 & Full ASM1, one tank, BSM1 influent: 300 combinations (fixed $\kLa$ and fixed oxygen), one steady state in all, from 6 random initial states each. & \file{fase3\_random\_starts.py}, \file{fase3\_do\_fijo.py}\\
+C2 & Complete BSM1 plant (two anoxic and three aerobic tanks, internal and sludge recycle, ideal settler): 120 combinations (SRT 2.7--25~d, internal recycle 0--5 times the influent, air $\times0.15$--1.5), 5 random starts: always one steady state. Reproduces the BSM1 reference state in tank 5. & \file{fase3\_bsm1\_*.py}\\
+C3 & Full ASM3 (12 processes), one tank with fixed $\kLa$: typical influent, 30/30 one state; sterile particulate influent, bistable (heterotrophs only / nitrifiers only). & \file{fase4\_asm3\_full.py}\\
+C4 & L2.1 with exact nitrogen outside the condition of A9 (about 5\% of a box $\times e^{\pm0.5}$): no multiplicity in 17,791 cases and in adversarial search. With fixed $\kLa$: proved for BSM1 kinetics (B9); with varying kinetics only C1, C2. & \file{fase2\_L21\_Nexacto.py}, \file{fase2\_L21\_adversarial.py}\\
+C5 & L2.3 in a realistic box (endogenous $b_H\le0.6$): adversarial search does not break the monotonicity of $G$. & \file{fase2\_L23\_adversarial.py}\\
+C6 & L2.3 with realistic seeding ($X_{H,\mathrm{in}}$ 0.5--60~mg/L): no multiplicity in 6,000 cases of the wide box nor in adversarial search; without seeding the same box has it. Threshold of the B5 case $\approx0.073$~mg/L. Proved for BSM1 kinetics (B10). & \file{fase5\_siembra\_L23.py}\\
+C7 & Seeding is not always enough without sufficient influent $S_S$: an extreme case is bistable up to $X_{H,\mathrm{in}}\approx19$~mg/L (heterotrophs barely viable, $\mu_H = 1.61$ against $b_H = 1.23$). & \file{fase5\_siembra\_caso.py}\\
+C8 & Two numerical ``hysteresis'' loops were slow transients near the nitrification threshold (invasion rate $\sim0.001$--$0.002$~d$^{-1}$). & \file{fase3\_diag.py}, \file{fase3\_do\_diag.py}\\
+C9 & The B6 counterexample disappears with $X_{H,\mathrm{in}} = 10$~mg/L (not with 1). & \file{fase6\_asm3\_kla\_full.py}\\
+C10 & Model F6 in a plausible box (parameters $\times e^{\pm0.5}$, SRT 3--30~d, solids $\le8$~g/L): 1,366 cases without bistability for $\kLa$ 5--400~d$^{-1}$; three adversarial searches: $q(O)$ always increasing (minimum log-log slope $+0.025$). In a wide box: 2 of 1,308 bistable, both with solids $>12$~g/L. & \file{fase6\_asm3\_kla\_estados.py}, \file{\_plaus.py}, \file{\_q.py}\\
+C11 & ASM3 with nitrifiers, fixed $\kLa$, default kinetics, SRT 3--30~d, $S_{S,\mathrm{in}}$ 20--400, $X_{S,\mathrm{in}}$ 20--600, $N_{\mathrm{in}}$ 10--60: $q$ and $q_H$ always increasing (minimum log-log slopes $+0.05$ and $+0.08$) and $\XA$ crosses zero once, in 3,000 cases. Now proved in a slightly smaller box (B8). & \file{fase9\_asm3\_defecto\_muestreo.py}\\
+\bottomrule
+\end{longtable}}
+
+C8 deserves emphasis, because it is the numerical counterpart of the operator's story of Section~\ref{sec:intro}: two simulated ``hysteresis'' loops, in which the nitrifying state seemed not to return after restoring the air, turned out to be transients with an invasion rate of the order of $10^{-3}$~d$^{-1}$, which take years of simulated time to settle. A finite simulation horizon can make a slow return look like a second steady state.

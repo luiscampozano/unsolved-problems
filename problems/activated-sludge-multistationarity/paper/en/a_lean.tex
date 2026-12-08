@@ -1,0 +1,31 @@
+\section{Index of the Lean theorems}\label{app:lean}
+
+Lean~4 (v4.33.1) with Mathlib (revision pinned in \file{lean/lakefile.toml}). Build: \texttt{lake exe cache get \&\& lake build}. All theorems depend only on \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}.
+
+{\footnotesize\begin{longtable}{@{}L{0.33\textwidth}L{0.13\textwidth}L{0.30\textwidth}L{0.18\textwidth}@{}}
+\toprule
+Theorem & File & Statement (plant language) & Key hypotheses\\
+\midrule\endhead
+\lean{L13\_unique} & L13Unique & Heterotrophs, death--regeneration, hydrolysis, fixed O$_2$: one state with biomass & $\mu(\Sin)>b+d$\\
+\lean{two\_equilibria} & L13Witness & Default ASM1, influent without $S_S$: two states with biomass & exact rational witness\\
+\lean{L13\_at\_most\_two} & L13AtMostTwo & Never more than two states with biomass & $Y\le1$, $0\le f_P\le1$\\
+\lean{eq\_scale\_D} & L13Scaling & Changing HRT (same SRT) only scales biomass & $\lambda>0$\\
+\lean{L13\_seed\_unique} & L13Seed & With influent heterotrophs, one state & $X_{H,\mathrm{in}}>0$, $\mu(\Sin)\ge b+d$\\
+\lean{haldane\_two\_equilibria} & L12Haldane & Positive control: Haldane with two states & witness\\
+\lean{L21\_unique} & L21 & Fixed O$_2$ with nitrifiers and N: one coexistence & $\mu_H(\Sin)>b_H+d$; instantaneous ammonification\\
+\lean{L21\_seed\_unique} & L21Seed & Same with seeding & $X_{H,\mathrm{in}}>0$, $\mu_H(\Sin)\ge b_H+d$\\
+\lean{L22\_unique\_coexistence} & L22 & Fixed $\kLa$, simple decay: one coexistence & $\gamma\ge0$\\
+\lean{L22\_no\_nitrification\_hysteresis} & L22 & No ``nitrifies / does not'' hysteresis & $\gamma\ge0$\\
+\lean{L24\_unique} & L24 & Fixed $\kLa$ + death--regeneration + hydrolysis + N: one coexistence & $\Gamma\ge0$, $S<\Sin$\\
+\lean{L24\_no\_nitrification\_hysteresis} & L24B & No nitrification hysteresis in that model & $\Gamma\ge0$, $\XA>0$\\
+\lean{L24\_seed\_unique} & L24Seed & Most realistic Lean case: the above with seeding & $\Gamma\ge0$, $X_{H,\mathrm{in}}>0$, $S<\Sin$\\
+\lean{L24\_seed\_no\_nitrification\_hysteresis} & L24SeedB & With seeding, no nitrification hysteresis & same\\
+\lean{L21\_amon\_unique} & L21Amon & Fixed O$_2$ with exact N chain: one coexistence & explicit sufficient condition\\
+\lean{asm3\_unique} & ASM3 & ASM3, fixed O$_2$: one state with biomass & some equilibrium with $S<\Sin$\\
+\lean{asm3\_two\_equilibria} & ASM3Witness & Default ASM3, influent without $S_S$: two states & exact rational witness\\
+\lean{asm3\_at\_most\_two} & ASM3AtMostTwo & ASM3: never more than two & $b_{STO}\ge0$\\
+\lean{asm3\_seed\_unique} & ASM3Seed & ASM3 with seeding: one state & $X_{H,\mathrm{in}}>0$, $S<\Sin$\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{Reusable lemmas.} \lean{key\_contra} (L13Unique): two solutions on the line $AX + dX_S = K$ with Contois hydrolysis and $HY = mX - cY$ ($c>0$) cannot have $X_1<X_2$. \lean{XH\_mono}, \lean{XH\_mono\_le} (L24, L24B): if $c$ and $K$ increase, $\XH$ increases. \lean{dmonod\_strict}, \lean{S\_antitone}, \lean{S\_strict\_anti} (L22): monotonicity of double-Monod kinetics. \lean{seed\_XH\_mono} (L24Seed): with seeding, if $(S,O)$ increases, $\XH$ increases. \lean{amon\_partB}, \lean{amon\_final}, \lean{amon\_XA\_bound} (L21Amon): bound on the ammonification jump and total nitrogen balance. \lean{quad\_three} (L13AtMostTwo): a nonzero polynomial of degree $\le2$ has no three roots.

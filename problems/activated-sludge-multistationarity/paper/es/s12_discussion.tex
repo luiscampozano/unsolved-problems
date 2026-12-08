@@ -1,0 +1,26 @@
+\section{Discusión, limitaciones y problemas abiertos}\label{sec:discussion}
+
+\paragraph{Qué está demostrado, y sobre qué.} Cada enunciado es sobre un modelo matemático: un tanque completamente mezclado con sedimentador ideal y la cinética de la IWA. Los teoremas de Lean valen para todos los parámetros que cumplen sus hipótesis; las pruebas con intervalos, para parámetros racionales específicos; las pruebas asistidas, para la cinética publicada fija (a cada temperatura entre 10 y 20\,$^\circ$C) sobre cajas de condiciones de operación. La base de confianza es el núcleo de Lean y Mathlib para A1--A9; la aritmética de intervalos con redondeo hacia afuera (\texttt{mpmath.iv}) para B4--B7; la biblioteca Arb para B8--B10 y sus versiones con temperatura; y, para todas, la correspondencia entre el código y los modelos que se quiere representar, que se revisó a mano, con cálculo simbólico, comparando con simulaciones de las EDO completas y de forma externa.
+
+\paragraph{Limitaciones.}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Simplificaciones de los modelos.} Amonificación instantánea en A5 y A7 (quitada en A9 y B9); decaimiento simple en A6; sin crecimiento anóxico en A5, A7, B8 y B9; sin alcalinidad, pH ni inhibición por amonio libre y ácido nitroso; sedimentador ideal. La reducción del modelo F6 que usa B8 no tiene procesos anóxicos ni el contenido de nitrógeno de $S_S$ y $X_S$ (por eso el contraejemplo B6 se demostró en ASM3 completo).
+\item \textbf{La hipótesis $S<\Sin$} en A7 y A8 es parte de la definición de equilibrio. Es físicamente natural y en ASM3 es necesaria (B2), pero restringe los enunciados.
+\item \textbf{La estabilidad} es exacta para los testigos y con intervalos para L2.3 y B6, pero no está formalizada en Lean; la estabilidad del lavado en L1.3 y ASM3 no se analizó, porque la hidrólisis de Contois no es diferenciable en $X = 0$.
+\item \textbf{Umbrales de los enunciados.} B8--B10 hablan de los estados en que la planta trata ($S_S\le5$~mg DQO/L) y, en B10, nitrifica ($N^*\le5$~mg N/L). Cerca de $N^*\approx9$~mg N/L en B10 hay un punto triple transcrítico que no resolvimos.
+\item \textbf{Cinética.} B8--B10 están demostradas para un juego de parámetros publicado cada una (con su corrección de temperatura). Con todos los parámetros cinéticos variando solo tenemos evidencia numérica (C4, C6, C10); el costo de la fuerza bruta es de al menos $4^{13}$ veces B8. No se cubren temperaturas por encima de 20\,$^\circ$C (climas cálidos, por ejemplo la costa del Ecuador) ni por debajo de 10\,$^\circ$C.
+\item \textbf{Un resultado SMT} (L2.2 con $\gamma<0$, Z3 insatisfacible) no tiene certificado y se lista solo como evidencia.
+\item \textbf{La novedad} se revisó con búsqueda bibliográfica (sección~\ref{sec:intro}) y en la revisión externa; no encontramos una clasificación rigurosa previa de los modelos de la IWA, pero no podemos excluir resultados en informes o tesis no indexados.
+\end{itemize}
+
+\paragraph{Problemas abiertos.}
+\begin{enumerate}[leftmargin=*]
+\item La unicidad de B8--B10 con los parámetros cinéticos variando en rangos realistas. Una vía analítica parece más prometedora que la fuerza bruta: en un cero de $g$ en B8, $N^* = n$ y $-N^{*\prime} = n\mu_A d\tau_A(1-\tau_A)/(O\,m_A\mathrm{via}_A)$, que no depende de $K_{NH}$, así que $K_{NH}$ sale de (G) y $\mu_A$ entra de forma monótona; la condición (Q) sigue dependiendo de todos los parámetros.
+\item Temperaturas por encima de 20\,$^\circ$C, donde las correcciones publicadas son extrapolaciones.
+\item El punto triple cerca de $N^*\approx9$~mg N/L en B10.
+\item Formalizar en Lean los argumentos de aritmética de intervalos y de bolas (o sus certificados) y los criterios de estabilidad de Routh--Hurwitz.
+\item Acoplar el reactor con un modelo de sedimentador real, donde se conoce multiplicidad del propio clarificador \cite{BurgerKarlsenTowers2005,DiehlFaras2013}.
+\item Pruebas experimentales de P1--P5 (sección~\ref{sec:experiment}).
+\end{enumerate}
+
+\paragraph{Conclusión.} En los modelos de lodos activados de la IWA, los estados estacionarios múltiples son posibles pero quedan confinados a rincones: afluente particulado estéril, desnitrificación simultánea con heterótrofos apenas viables y aire muy bajo, y ASM3 con un lodo irreal. Con un afluente común, la siembra y un sustrato fácilmente biodegradable suficiente garantizan un solo estado estacionario (demostrado en Lean para todo valor de los parámetros), y con la cinética publicada y operación realista, entre 10 y 20\,$^\circ$C, hay a lo más un estado que nitrifica y no hay histéresis de nitrificación (demostrado con aritmética de bolas rigurosa). Un operador frente a una planta que no recupera la nitrificación debería, según los modelos, buscar un rebrote lento o mecanismos fuera de los modelos, y resembrar en vez de esperar.

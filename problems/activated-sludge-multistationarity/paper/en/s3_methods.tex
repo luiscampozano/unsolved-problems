@@ -1,0 +1,37 @@
+\section{Methods and levels of verification}\label{sec:methods}
+
+Each claim in this paper carries one of four labels. We describe what each label guarantees and what it does not.
+
+\subsection{Lean 4 theorems}
+The equilibrium conditions are written as algebraic equations over the reals in Lean~4 with Mathlib \cite{Lean4,Mathlib}, and the claims are theorems about all real parameters satisfying explicit hypotheses (positivity of rates and yields, condition~\eqref{eq:sustain}, $\gamma\ge0$ or $\Gamma\ge0$, and so on). The Lean kernel checks every step; \texttt{\#print axioms} reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} for all nineteen main theorems, and the sources contain no \texttt{sorry}. What Lean does \emph{not} check is the derivation of the equations from ASM1 or ASM3: the equilibrium equations were written by hand from the model matrices and cross-checked with SymPy and with numerical simulation of the full ODEs (scripts \file{fase2\_*}, \file{fase4\_*}). Stability is not in Lean.
+
+\subsection{Exact rational witnesses and exact stability}
+For a counterexample with an explicit equilibrium we give rational parameters and an exact (rational or algebraic) equilibrium, checked in Lean, and decide its stability exactly: the characteristic polynomial of the Jacobian is computed in exact arithmetic and the Routh--Hurwitz determinants are evaluated as exact rationals (\file{estabilidad\_exacta.py}).
+
+\subsection{Interval arithmetic: Krawczyk and Hurwitz}
+When equilibria are not available in closed form we prove their existence and uniqueness in a box with the Krawczyk operator \cite{Krawczyk,MooreKearfottCloud}: for a box $X$, a point $\tilde x\in X$ and a matrix $Y\approx J(\tilde x)^{-1}$,
+\[
+K(X) = \tilde x - Y f(\tilde x) + (I - Y J(X))(X - \tilde x) \subset \operatorname{int} X
+\]
+implies that $X$ contains exactly one zero of $f$. All evaluations use outward-rounded intervals (\texttt{mpmath.iv}, 60 to 200 decimal digits). Stability follows from the characteristic polynomial computed in interval arithmetic (Faddeev--LeVerrier) and the Hurwitz determinants evaluated by interval Gaussian elimination with pivoting; instability from $p(0)<0$ (a real positive eigenvalue). Distinct equilibria are certified by disjoint boxes. Coordinates that are exactly zero in an equilibrium (for example $\XA=0$ in a non-nitrifying state) are handled by a reduced Krawczyk test with those coordinates fixed at 0, after checking symbolically that they span an invariant subspace (Section~\ref{sec:B6}).
+
+\subsection{Computer-assisted proofs with ball arithmetic}\label{sec:capmethod}
+For the realistic-range claims we prove, for \emph{every} parameter in a box, inequalities that imply uniqueness. The basic idea, common to B8--B10, is a one-dimensional reduction: for fixed oxygen $O$ (and fixed operating parameters) every equilibrium quantity is either explicit or the unique root of a monotone scalar equation, so steady states correspond to the roots of one function of $O$, and conditions on its derivative at its zeros give uniqueness. We then cover the parameter box by cells and certify the conditions on each cell.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Ball arithmetic.} All quantities are Arb balls \cite{Arb} (python-flint); every operation returns a ball guaranteed to contain the exact result.
+\item \textbf{Second-order jets.} Each quantity is carried as a jet $(v, v_O, \nabla v, \nabla v_O)$: value, derivative along the oxygen direction, gradient with respect to all cell variables, and gradient of the oxygen derivative. This gives the derivative needed by the criteria and, at the same time, a rigorous bound on how fast the criterion varies over the cell.
+\item \textbf{Centred forms.} A criterion $c$ is bounded on a cell $C$ with centre $m$ and half-widths $r$ by $c(m) + \sum_i [\partial_i c](C)\,[-r_i, r_i]$, intersected with the direct ball evaluation. This is much tighter than naive interval evaluation when cells are small.
+\item \textbf{Implicit roots.} Where an equilibrium quantity is the root $t$ of $F(x,t)=0$, it is first bracketed by sign changes of $F$ over the cell (a priori enclosure), then contracted with the mean-value form $t(C)\subset t(m) + \sum_i \nabla t(C\times t_b)\,[-r_i,r_i]$, $\nabla t = -F_x/F_t$, valid when $F_t$ has a fixed sign on $C\times t_b$. Its derivatives come from the implicit function theorem.
+\item \textbf{Adaptive subdivision.} A cell whose criteria are not certified is split, along the axis that contributes most to the width of the failing criterion (``guided splitting''), down to a maximum depth (50). A cell is \emph{discarded} only if it is certified to contain no admissible equilibrium (for example the heterotrophs are certifiably not viable, or the effluent substrate certifiably exceeds the statement threshold). A sub-box is \texttt{DEMOSTRADO} (proved) only if every cell is certified or discarded; the logs record the number of certified cells and the number of uncertified cells, which must be 0.
+\item \textbf{Division-free reformulations.} Near the boundaries of viability (washout of heterotrophs or nitrifiers) quotients of nearly cancelling quantities make balls explode. Each proof replaces the critical conditions by equivalent polynomial inequalities without division (for example $h_S$, $h_B$ in B8; the identity $X_A'\,\mathrm{den} = N'_{\mathrm{free}} - N^{*\prime} - X_A\,\mathrm{den}'$ in B9; solving for $\kappa$ in B10-T), each one checked symbolically.
+\end{itemize}
+These proofs are rigorous in the sense of validated numerics \cite{MooreKearfottCloud}: the only trusted components are the Arb library, the Python code that encodes the model and the logical argument that links the certified inequalities to the claim. That argument is written in the header of each script and was reviewed externally.
+
+\subsection{Coverage verification}
+A computer-assisted proof is only as good as its coverage: every point of the parameter domain must lie in some proved sub-box. The proofs were distributed in thousands of sub-boxes across machines, with refinements, re-runs and different code versions. We therefore verify coverage independently of how the tasks were generated: three scripts (\file{fase11\_cobertura.py}, \file{verificar\_b9t.py}, \file{verificar\_b8t\_b10t.py}) read every stored log, keep only the sub-boxes that report \texttt{DEMOSTRADO} with 0 uncertified cells, form the grid of all box endpoints, and check that the midpoint of every grid cell lies in some proved box (a grid cell whose midpoint lies in a box product lies entirely in it). This check found two real problems that task counts had hidden (Appendix~\ref{app:errors}).
+
+\subsection{Numerical evidence}
+Simulations from random initial states, parameter sampling and adversarial search (differential evolution maximising a multiplicity indicator) are reported as evidence only. They found the counterexamples that were later proved, and they delimit where multiplicity seems absent, but they prove nothing.
+
+\subsection{Computing resources}
+Lean and short computations ran in the agent's sessions (2 cores). The large computer-assisted proofs ran on GitHub Actions (a generic workflow running four tasks per job, with at most 16 simultaneous machines by the author's decision), on one Oracle Cloud ``Always Free'' virtual machine (2 ARM cores, 12~GB), and in the agent's sessions. Appendix~\ref{app:compute} gives the counts.

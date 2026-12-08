@@ -1,0 +1,51 @@
+\section{Where multiplicity does occur (B1--B7)}\label{sec:counter}
+
+The uniqueness theorems have hypotheses, and each hypothesis matters: removing it allows multiple steady states. We prove this with explicit counterexamples. Table~\ref{tab:counter} summarises them; details follow.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+\# & Counterexample & Verification\\
+\midrule
+B1 & ASM1 core, default parameters, influent without readily biodegradable substrate, SRT 10~d, HRT 6~h: two equilibria with biomass ($X\approx1298$ stable, $X\approx5.7$ saddle) plus washout & Lean (exact rationals) + exact Routh--Hurwitz\\
+B2 & ASM3 core, default parameters, influent without readily biodegradable substrate: two equilibria ($\XH\approx907$ stable, $\approx0.48$ saddle) & Lean + exact Routh--Hurwitz\\
+B3 & Haldane kinetics (positive control): two equilibria and stable washout & Lean + exact Routh--Hurwitz\\
+B4 & L2.3 (simultaneous denitrification, fixed $\kLa$): two coexistence states (one stable, one saddle) and a stable state without heterotrophs & Krawczyk + Hurwitz in intervals, 150 digits\\
+B5 & L2.3: three coexistence states, two stable & Krawczyk + Hurwitz in intervals\\
+B6 & Full ASM3 (12 processes) with nitrifiers, fixed $\kLa$: three equilibria, two stable (nitrifying at $O\approx3.3$, non-nitrifying at $O\approx0.02$) & Krawczyk in 10 variables + Hurwitz, 200 digits\\
+B7 & B5 with seeding $X_{H,\mathrm{in}} = 0.05$ (and 0.01) mg/L: still three coexistence states, two stable & Krawczyk + Hurwitz in intervals\\
+\bottomrule
+\end{tabularx}
+\caption{Proved counterexamples to uniqueness.}\label{tab:counter}
+\end{table}
+
+\subsection{Sterile particulate influent (B1, B2)}
+When the influent has no readily biodegradable substrate and no active biomass, heterotrophs must hydrolyse particulate substrate to feed, and hydrolysis is proportional to the heterotrophs themselves. A small population cannot hydrolyse enough to sustain itself, a large one can: this is bistability between washout and normal operation, with a saddle in between. The B1 witness uses the default ASM1 parameters; the equilibria are exact algebraic numbers (roots of the quadratic of Theorem A2) and the Lean theorem checks them with rational arithmetic. Stability is decided exactly. B2 is the same phenomenon in ASM3. Both disappear with seeding (A4, A8): the saddle collides with washout as soon as the influent carries heterotrophs. In simulations 0.1~mg/L of influent heterotrophs suffices for SRT $\ge 10$~d.
+
+The minimum inoculum to start such a reactor follows from the saddle: approximately
+\[
+X_{BH,\min}\approx\frac{(Q/V)\,S^*}{k_h - (b_H + 1/\SRT)/Y_H},
+\]
+about 5.7~mg COD/L with default ASM1 parameters, SRT 10~d and HRT 6~h, 1.4~mg/L with HRT 24~h, and 52~mg/L with SRT 1~d and HRT 6~h (\file{fase1\_L13\_inoculo.py}).
+
+\subsection{Positive control (B3)}
+Haldane (Andrews) kinetics is the classical source of bistability in continuous cultures \cite{Andrews}. We include it to check that the tools detect multiplicity when it is known to exist.
+
+\subsection{Simultaneous denitrification in one tank (B4, B5)}
+In model L2.3 heterotrophs grow aerobically and anoxically in the same tank, at low dissolved oxygen, while nitrifiers produce the nitrate they use. The conjecture that coexistence is unique here was false. We found counterexamples by adversarial search and then proved them with interval arithmetic: a reduced equation $\Psi$ (the oxygen balance plus 2.86 times the nitrate balance, which does not depend on the anoxic fraction) locates the candidates, and Krawczyk's test on the full six-dimensional system proves that each box contains exactly one equilibrium, with relative radius $10^{-75}$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{B4} (parameters ``caja2''): two coexistence states, at $O\approx0.073$ ($\XH\approx46$, $\XA\approx97$; a saddle, $\det J<0$) and $O\approx0.287$ ($\XH\approx190$, $\XA\approx32$; stable by the interval Hurwitz test), plus a stable state without heterotrophs ($O\approx0.051$, $\XA\approx106$). The tank is bistable between a state with both populations and a state in which nitrifiers have taken the oxygen.
+\item \textbf{B5} (parameters ``tri''): three coexistence states at $O\approx0.032$ (stable), $0.047$ (saddle) and $0.41$ (stable, $\XH\approx1151$, $\XA\approx95$): bistability between two states that both contain heterotrophs and nitrifiers.
+\end{itemize}
+These cases require heterotrophs barely viable, a low anoxic growth factor $\eta_g$ and very low aeration; the parameters are physically implausible (endogenous $b_H$ of 1.89 and 2.37~d$^{-1}$, $\mu_A = 3.57$~d$^{-1}$). The mathematics is correct, the plant relevance is low.
+
+\subsection{Seeding is not enough with simultaneous denitrification (B7)}
+Unlike in models without anoxic growth, seeding alone does not restore uniqueness in L2.3: in case B5 with $X_{H,\mathrm{in}} = 0.05$~mg/L (and 0.01) there are still three coexistence states, two of them stable, proved by intervals at 60 digits. By numerical continuation the bistability disappears at $X_{H,\mathrm{in}}\approx0.073$~mg/L. With realistic seeding and the BSM1 kinetics, uniqueness \emph{is} proved (B10, Section~\ref{sec:cap}).
+
+\subsection{Full ASM3 with nitrifiers at fixed aeration (B6)}\label{sec:B6}
+For the reduced aerobic ASM3 with nitrifiers and fixed $\kLa$ (model F6), coexistence equilibria are the roots of $\kLa = D\,q(O)$, and uniqueness holds whenever $q$ is increasing. We found a case in which $q$ is not monotone and proved the resulting multiplicity in the \emph{full} twelve-process ASM3 (with anoxic processes and the nitrogen content of $S_S$ and $X_S$): with $\HRT=6$~h, $\kLa = 92.4$~d$^{-1}$ and the rational parameters of \file{fase6\_asm3\_kla\_krawczyk.py}, there are three equilibria: a nitrifying state ($O\approx3.26$, $\XA\approx40$, stable), a non-nitrifying state ($O\approx0.021$, $\XA=0$, stable) and a non-nitrifying unstable state ($O\approx5.30$). The mechanism is that at very low oxygen heterotrophs decay less, accumulate, hydrolyse more particulate substrate and consume even more oxygen: the heterotrophic demand \emph{decreases} when oxygen increases.
+
+The proof uses Krawczyk's test in ten variables at 200 digits, the interval Hurwitz test for the two stable states and $p(0)<0$ for the unstable one. The external review (Section~\ref{sec:verification}) found that the original script computed a sign check but did not use it in the decision, and that the Krawczyk boxes of the coordinates that are exactly zero ($S_I$ always; $S_{NOX}$ and $\XA$ in the non-nitrifying states) straddle zero, so the unique zero in the box could in principle have a negative coordinate. The corrected proof (i) checks symbolically that those coordinates span an invariant subspace (every corresponding component of the vector field vanishes identically when all of them are set to zero; for example $S_{NOX}=0$ when $\XA = 0$), (ii) runs a reduced Krawczyk test in the remaining variables with those coordinates fixed at exactly zero, which proves a zero with those coordinates null inside the box (by the uniqueness given by the full test, it is the same equilibrium), and (iii) requires a positive lower bound for every other coordinate. All three boxes pass: B6 stands.
+
+This counterexample needs an influent almost entirely particulate ($S_{S,\mathrm{in}}\approx17$, $X_{S,\mathrm{in}}\approx376$~mg COD/L) and about 21~g/L of $X_S$ in the tank, far from any real sludge. In a box of plausible parameters (every parameter within $e^{\pm0.5}$ of its default, solids $\le8$~g/L) $q$ was always increasing (1,366 cases, three adversarial searches, minimum log-log slope $+0.025$; claim C10), and 10~mg/L of influent heterotrophs remove the multiplicity (C9). For the published ASM3 kinetics and realistic operation, uniqueness is proved (B8).

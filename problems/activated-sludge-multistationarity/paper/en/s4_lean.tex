@@ -1,0 +1,81 @@
+\section{Uniqueness theorems verified in Lean (A1--A9)}\label{sec:lean}
+
+All theorems below are in \file{lean/Sludge/}; the exact Lean names and hypotheses are listed in Appendix~\ref{app:lean}. We state them in plant language with the mathematical hypotheses, and sketch the proof idea, which in every case is elementary but delicate (the proofs are a few hundred lines each, mainly bookkeeping of signs).
+
+\subsection{The heterotrophic core: a complete classification (A1--A4)}
+
+\begin{theorem}[A1, \lean{L13\_unique}]\label{thm:L13}
+In model~\eqref{eq:L13} with positive rates and yields, if $\mu(\Sin) > b + d$, any two equilibria with biomass coincide.
+\end{theorem}
+\begin{proof}[Idea]
+At an equilibrium with biomass $\mu(S) = b+d$ fixes $S = S^*$. Adding the balances of $S$ and $X_S$ gives a line $A X + d X_S = K$ with $A,K>0$. If $X_1 < X_2$, the line gives $X_{S,1} > X_{S,2}$, so the hydrolysis per unit biomass, $k_h X_S/(K_X X + X_S)$, is larger in state 1. But the $S$ balance gives $\text{hydrolysis}/X = \mu/Y - D(\Sin - S^*)/X$, which is larger in state 2 because $\Sin - S^* > 0$. Contradiction. (Lemma \lean{key\_contra}.)
+\end{proof}
+
+\begin{theorem}[A2, \lean{L13\_at\_most\_two}]
+For all parameter values with $Y\le1$ and $0\le f_P\le 1$, model~\eqref{eq:L13} has at most two equilibria with biomass.
+\end{theorem}
+\begin{proof}[Idea]
+$S = S^*$ is fixed, and each equilibrium gives a root $r = X_S/X$ of a polynomial $Q(r) = (mK - cYA - cYd\,r)(K_X + r) - k_hYKr$ of degree at most two that is not identically zero; $r$ determines the equilibrium. A nonzero polynomial of degree $\le 2$ has at most two roots (\lean{quad\_three}).
+\end{proof}
+
+\begin{theorem}[B1 witness, \lean{two\_equilibria}]
+With the default ASM1 parameters, no readily biodegradable substrate in the influent, $\SRT = 10$~d and $\HRT = 6$~h, model~\eqref{eq:L13} has two equilibria with biomass (besides washout): $X\approx 1298$ (stable) and $X\approx 5.7$ (saddle).
+\end{theorem}
+Together, A1, A2 and the witness give a complete classification of the ASM1 heterotrophic core: \emph{one} equilibrium with biomass if $\mu(\Sin) > b + 1/\SRT$; \emph{zero or two} (plus washout) otherwise; never more than two. The second case is bistability between washout and operation: start-up needs an inoculum (Section~\ref{sec:plant}).
+
+\begin{theorem}[A3, \lean{eq\_scale\_D}]
+If $(S, X_S, X)$ is an equilibrium with dilution rate $D$, then $(S, cX_S, cX)$ is an equilibrium with dilution rate $cD$ and the same $d$ and influent. Hence, at fixed sludge age, the number of steady states does not depend on the hydraulic retention time; the HRT only scales the biomass.
+\end{theorem}
+
+\begin{theorem}[A4, \lean{L13\_seed\_unique}]
+With seeding, $X_{H,\mathrm{in}}>0$, and $\mu(\Sin)\ge b+d$, model~\eqref{eq:L13} has at most one equilibrium, and the washout state disappears.
+\end{theorem}
+\begin{proof}[Idea]
+With seeding, $\mu X = mX - DX_{H,\mathrm{in}}$ turns the $S$ balance into $HY = mX - c'Y$ with $c' = D(\Sin - S) + DX_{H,\mathrm{in}}/Y$, and the sum of balances into $AX + dX_S = c' + DX_{S,\mathrm{in}}$. If $S_1<S_2$, the $X$ balance gives $X_1<X_2$, while $c'_1 > c'_2 > 0$ and the comparative-statics lemma \lean{XH\_mono} give $X_2 < X_1$.
+\end{proof}
+
+\subsection{Nitrifiers and nitrogen at fixed oxygen (A5)}
+
+\begin{theorem}[A5, \lean{L21\_unique}, \lean{L21\_seed\_unique}]
+In model L2.1 (fixed dissolved oxygen, heterotrophs and nitrifiers with death--regeneration, hydrolysis and nitrogen balance, instantaneous ammonification), if $\mu_H(\Sin) > b_H + d$, the coexistence equilibrium is unique. The same holds with seeding if $\mu_H(\Sin) \ge b_H + d$.
+\end{theorem}
+The novelty with respect to A1 is that nitrifier decay feeds the heterotrophs through $X_S$ and heterotrophs take nitrogen from nitrifiers; the proof combines the line argument of A1 with the nitrogen balance, using that $S^*$ and $N^*$ are fixed by the growth rates at fixed oxygen.
+
+\subsection{Fixed $\kLa$: no nitrification hysteresis (A6, A7)}
+
+\begin{theorem}[A6, \lean{L22\_unique\_coexistence}, \lean{L22\_no\_nitrification\_hysteresis}]
+In model L2.2 (fixed $\kLa$, oxygen as a state, heterotrophs and nitrifiers with simple decay), if $\gamma\ge0$ there is at most one coexistence equilibrium for every $\HRT$, $\SRT$, $\kLa$ and load, and there is no nitrification hysteresis: if the coexistence state exists, the heterotroph-only state is invadable by nitrifiers.
+\end{theorem}
+\begin{proof}[Idea]
+With the identity $\kappa(O_0 - O_c) = -\gamma(S_c - S_0) + \beta(N_0 - N_c)$ between the coexistence state $c$ and the heterotroph-only state $0$, and the strict monotonicity of double-Monod kinetics (\lean{dmonod\_strict}), the non-invadable case forces opposite orderings of $O$ and $N$ that contradict $\gamma\ge0$.
+\end{proof}
+With default ASM1 parameters $\gamma=0.086$, and $\gamma<0$ requires $i_{XB} > 0.117$, outside the usual range. With $\gamma<0$ ($i_{XB} = 0.2$) two coexistence states are still impossible with default ASM1 kinetics according to an SMT solver (Z3, unsatisfiable), but Z3 gives no certificate, so we list that only as evidence.
+
+\begin{theorem}[A7, \lean{L24\_unique}, \lean{L24\_no\_nitrification\_hysteresis}, \lean{L24\_seed\_unique}, \lean{L24\_seed\_no\_nitrification\_hysteresis}]
+In model L2.4 (fixed $\kLa$, death--regeneration, hydrolysis, heterotrophs, nitrifiers and nitrogen with instantaneous ammonification), if $\Gamma\ge0$ the coexistence equilibrium with $S<\Sin$ is unique and there is no nitrification hysteresis. Both statements hold with seeding.
+\end{theorem}
+\begin{proof}[Idea]
+If $O_1<O_2$ then $S_2<S_1$ and $N_2<N_1$; this increases $c = D(\Sin - S)$ and the constant of the L2.1 line, and \lean{XH\_mono} forces $X_{H,2} > X_{H,1}$. Then the oxygen demand increases while the supply $\kLa(\Osat - O)$ decreases: contradiction. With equal $O$, A5 gives the rest. For hysteresis, the coexistence and heterotroph-only states are compared in the same way.
+\end{proof}
+This is the most realistic of the Lean models: fixed air flow, death--regeneration, hydrolysis, nitrification and seeding. $\Gamma>0$ holds for every sludge age with the BSM1 and ASM1 yields. The hypothesis $S<\Sin$ is part of the equilibrium definition; it is physically natural (the tank removes substrate) and necessary in ASM3, where without it the witness B2 is a counterexample.
+
+\subsection{ASM3 (A8)}
+
+\begin{theorem}[A8, \lean{asm3\_unique}, \lean{asm3\_at\_most\_two}, \lean{asm3\_seed\_unique}]
+For the aerobic heterotrophic core of ASM3 at fixed oxygen: if some equilibrium with biomass has $S<\Sin$, the equilibrium with biomass is unique; for all parameters with $b_{STO}\ge 0$ there are at most two; with seeding and $S<\Sin$, the equilibrium is unique.
+\end{theorem}
+With the B2 witness (default ASM3 parameters, no readily biodegradable substrate in the influent: two equilibria, $\XH\approx907$ stable and $\approx0.48$ saddle), ASM3 has exactly the same classification as ASM1.
+
+\subsection{Exact ammonification (A9)}
+
+\begin{theorem}[A9, \lean{L21\_amon\_unique}]
+In model L2.1 with the exact nitrogen chain $X_{ND}\to S_{ND}\to S_{NH}$ at fixed oxygen, the coexistence equilibrium is unique under the explicit condition
+\[
+a\,Q' > (1-f_P)\,b_A\big[k_a(S_{ND,\mathrm{in}} + X_{ND,\mathrm{in}}) + e\,b_H/4 + k_a\,e\,b_A\,\bar X_A\big],
+\]
+where $Q' = (i_{XB} + 1/Y_A)m_A - e\,b_A > 0$, $a = m_H/Y_H - (1-f_P)b_H > 0$, $e\,b_H\le i_{XB}m_H$ and $\bar X_A = (N_{\mathrm{in}} - N^* + S_{ND,\mathrm{in}} + X_{ND,\mathrm{in}})/Q'$.
+\end{theorem}
+The condition does not depend on the HRT. It holds with the BSM1 and ASM1 parameters for every sludge age from 3 to 100~d (\file{fase7\_L21\_amon\_cond.py}), and in 95\% of a box in which every parameter varies by a factor $e^{\pm0.5}$. The idea: if $\XH$ increases, the COD balance forces $\XA$ to increase by at least $a/((1-f_P)b_A)$ per unit of $\XH$, but $\XA$ can only increase as much as ammonification does, and ammonification is bounded by the available organic nitrogen.
+
+\subsection{What the Lean results do not cover}
+Instantaneous ammonification in A5 and A7 (A9 removes it at fixed oxygen; B9 removes it at fixed $\kLa$ for BSM1 kinetics); simple decay in A6; no anoxic growth in A5 and A7 (anoxic growth is where multiplicity appears, Section~\ref{sec:counter}); the ideal settler; and stability, which is outside Lean.

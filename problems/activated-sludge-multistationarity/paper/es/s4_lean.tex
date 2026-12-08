@@ -1,0 +1,81 @@
+\section{Teoremas de unicidad verificados en Lean (A1--A9)}\label{sec:lean}
+
+Todos los teoremas que siguen están en \file{lean/Sludge/}; los nombres exactos en Lean y sus hipótesis están en el apéndice~\ref{app:lean}. Los enunciamos en lenguaje de planta, con las hipótesis matemáticas, y esbozamos la idea de la prueba, que en todos los casos es elemental pero delicada (cada prueba tiene unos cientos de líneas, sobre todo contabilidad de signos).
+
+\subsection{El núcleo heterótrofo: una clasificación completa (A1--A4)}
+
+\begin{theorem}[A1, \lean{L13\_unique}]\label{thm:L13}
+En el modelo~\eqref{eq:L13} con tasas y rendimientos positivos, si $\mu(\Sin) > b + d$, dos equilibrios con biomasa cualesquiera coinciden.
+\end{theorem}
+\begin{proof}
+En un equilibrio con biomasa, $\mu(S) = b+d$ fija $S = S^*$. Sumando los balances de $S$ y $X_S$ sale una recta $A X + d X_S = K$ con $A,K>0$. Si $X_1 < X_2$, la recta da $X_{S,1} > X_{S,2}$, así que la hidrólisis por unidad de biomasa, $k_h X_S/(K_X X + X_S)$, es mayor en el estado 1. Pero el balance de $S$ da $\text{hidrólisis}/X = \mu/Y - D(\Sin - S^*)/X$, que es mayor en el estado 2 porque $\Sin - S^* > 0$. Contradicción. (Lema \lean{key\_contra}.)
+\end{proof}
+
+\begin{theorem}[A2, \lean{L13\_at\_most\_two}]
+Para todo valor de los parámetros con $Y\le1$ y $0\le f_P\le 1$, el modelo~\eqref{eq:L13} tiene a lo más dos equilibrios con biomasa.
+\end{theorem}
+\begin{proof}
+$S = S^*$ queda fijado y cada equilibrio da una raíz $r = X_S/X$ de un polinomio $Q(r) = (mK - cYA - cYd\,r)(K_X + r) - k_hYKr$ de grado a lo más dos que no es idénticamente cero; $r$ determina el equilibrio. Un polinomio no nulo de grado $\le 2$ tiene a lo más dos raíces (\lean{quad\_three}).
+\end{proof}
+
+\begin{theorem}[testigo B1, \lean{two\_equilibria}]
+Con los parámetros por defecto de ASM1, sin sustrato fácilmente biodegradable en el afluente, $\SRT = 10$~d y $\HRT = 6$~h, el modelo~\eqref{eq:L13} tiene dos equilibrios con biomasa (además del lavado): $X\approx 1298$ (estable) y $X\approx 5,7$ (silla).
+\end{theorem}
+Juntos, A1, A2 y el testigo dan una clasificación completa del núcleo heterótrofo de ASM1: \emph{un} equilibrio con biomasa si $\mu(\Sin) > b + 1/\SRT$; \emph{cero o dos} (más el lavado) si no; nunca más de dos. El segundo caso es biestabilidad entre lavado y operación: el arranque necesita inóculo (sección~\ref{sec:plant}).
+
+\begin{theorem}[A3, \lean{eq\_scale\_D}]
+Si $(S, X_S, X)$ es un equilibrio con tasa de dilución $D$, entonces $(S, cX_S, cX)$ es un equilibrio con tasa $cD$ y el mismo $d$ y afluente. Por lo tanto, a edad de lodo fija, el número de estados estacionarios no depende del tiempo de retención hidráulico; el TRH solo escala la biomasa.
+\end{theorem}
+
+\begin{theorem}[A4, \lean{L13\_seed\_unique}]
+Con siembra, $X_{H,\mathrm{in}}>0$, y $\mu(\Sin)\ge b+d$, el modelo~\eqref{eq:L13} tiene a lo más un equilibrio, y el estado de lavado desaparece.
+\end{theorem}
+\begin{proof}
+Con siembra, $\mu X = mX - DX_{H,\mathrm{in}}$ convierte el balance de $S$ en $HY = mX - c'Y$ con $c' = D(\Sin - S) + DX_{H,\mathrm{in}}/Y$, y la suma de balances en $AX + dX_S = c' + DX_{S,\mathrm{in}}$. Si $S_1<S_2$, el balance de $X$ da $X_1<X_2$, mientras que $c'_1 > c'_2 > 0$ y el lema de estática comparativa \lean{XH\_mono} dan $X_2 < X_1$.
+\end{proof}
+
+\subsection{Nitrificantes y nitrógeno con oxígeno fijo (A5)}
+
+\begin{theorem}[A5, \lean{L21\_unique}, \lean{L21\_seed\_unique}]
+En el modelo L2.1 (oxígeno disuelto fijo, heterótrofos y nitrificantes con muerte--regeneración, hidrólisis y balance de nitrógeno, amonificación instantánea), si $\mu_H(\Sin) > b_H + d$, el equilibrio de coexistencia es único. Lo mismo vale con siembra si $\mu_H(\Sin) \ge b_H + d$.
+\end{theorem}
+La novedad respecto de A1 es que el decaimiento de los nitrificantes alimenta a los heterótrofos a través de $X_S$ y que los heterótrofos les quitan nitrógeno a los nitrificantes; la prueba combina el argumento de la recta de A1 con el balance de nitrógeno, usando que $S^*$ y $N^*$ quedan fijados por las tasas de crecimiento con oxígeno fijo.
+
+\subsection{$\kLa$ fijo: sin histéresis de nitrificación (A6, A7)}
+
+\begin{theorem}[A6, \lean{L22\_unique\_coexistence}, \lean{L22\_no\_nitrification\_hysteresis}]
+En el modelo L2.2 ($\kLa$ fijo, oxígeno como estado, heterótrofos y nitrificantes con decaimiento simple), si $\gamma\ge0$ hay a lo más un equilibrio de coexistencia para todo TRH, TRS, $\kLa$ y carga, y no hay histéresis de nitrificación: si existe el estado de coexistencia, el estado solo con heterótrofos es invadible por los nitrificantes.
+\end{theorem}
+\begin{proof}
+Con la identidad $\kappa(O_0 - O_c) = -\gamma(S_c - S_0) + \beta(N_0 - N_c)$ entre el estado de coexistencia $c$ y el estado solo con heterótrofos $0$, y la monotonía estricta de la cinética de doble Monod (\lean{dmonod\_strict}), el caso no invadible obliga a órdenes opuestos de $O$ y $N$ que contradicen $\gamma\ge0$.
+\end{proof}
+Con los parámetros por defecto de ASM1 $\gamma=0,086$, y $\gamma<0$ exige $i_{XB} > 0,117$, fuera del rango usual. Con $\gamma<0$ ($i_{XB} = 0,2$), dos coexistencias siguen siendo imposibles con la cinética por defecto de ASM1 según un resolvedor SMT (Z3, insatisfacible), pero Z3 no entrega certificado, así que lo listamos solo como evidencia.
+
+\begin{theorem}[A7, \lean{L24\_unique}, \lean{L24\_no\_nitrification\_hysteresis}, \lean{L24\_seed\_unique}, \lean{L24\_seed\_no\_nitrification\_hysteresis}]
+En el modelo L2.4 ($\kLa$ fijo, muerte--regeneración, hidrólisis, heterótrofos, nitrificantes y nitrógeno con amonificación instantánea), si $\Gamma\ge0$ el equilibrio de coexistencia con $S<\Sin$ es único y no hay histéresis de nitrificación. Ambos enunciados valen con siembra.
+\end{theorem}
+\begin{proof}
+Si $O_1<O_2$ entonces $S_2<S_1$ y $N_2<N_1$; eso aumenta $c = D(\Sin - S)$ y la constante de la recta de L2.1, y \lean{XH\_mono} obliga a $X_{H,2} > X_{H,1}$. Entonces la demanda de oxígeno sube mientras la oferta $\kLa(\Osat - O)$ baja: contradicción. Con $O$ igual, A5 da el resto. Para la histéresis se comparan del mismo modo el estado de coexistencia y el estado solo con heterótrofos.
+\end{proof}
+Es el más realista de los modelos en Lean: caudal de aire fijo, muerte--regeneración, hidrólisis, nitrificación y siembra. $\Gamma>0$ vale para toda edad de lodo con los rendimientos de BSM1 y ASM1. La hipótesis $S<\Sin$ es parte de la definición de equilibrio; es físicamente natural (el tanque remueve sustrato) y necesaria en ASM3, donde sin ella el testigo B2 es un contraejemplo.
+
+\subsection{ASM3 (A8)}
+
+\begin{theorem}[A8, \lean{asm3\_unique}, \lean{asm3\_at\_most\_two}, \lean{asm3\_seed\_unique}]
+Para el núcleo heterótrofo aerobio de ASM3 con oxígeno fijo: si algún equilibrio con biomasa tiene $S<\Sin$, el equilibrio con biomasa es único; para todos los parámetros con $b_{STO}\ge 0$ hay a lo más dos; con siembra y $S<\Sin$, el equilibrio es único.
+\end{theorem}
+Con el testigo B2 (parámetros por defecto de ASM3, sin sustrato fácilmente biodegradable en el afluente: dos equilibrios, $\XH\approx907$ estable y $\approx0,48$ silla), ASM3 tiene exactamente la misma clasificación que ASM1.
+
+\subsection{Amonificación exacta (A9)}
+
+\begin{theorem}[A9, \lean{L21\_amon\_unique}]
+En el modelo L2.1 con la cadena exacta de nitrógeno $X_{ND}\to S_{ND}\to S_{NH}$ y oxígeno fijo, el equilibrio de coexistencia es único bajo la condición explícita
+\[
+a\,Q' > (1-f_P)\,b_A\big[k_a(S_{ND,\mathrm{in}} + X_{ND,\mathrm{in}}) + e\,b_H/4 + k_a\,e\,b_A\,\bar X_A\big],
+\]
+donde $Q' = (i_{XB} + 1/Y_A)m_A - e\,b_A > 0$, $a = m_H/Y_H - (1-f_P)b_H > 0$, $e\,b_H\le i_{XB}m_H$ y $\bar X_A = (N_{\mathrm{in}} - N^* + S_{ND,\mathrm{in}} + X_{ND,\mathrm{in}})/Q'$.
+\end{theorem}
+La condición no depende del TRH. Se cumple con los parámetros de BSM1 y ASM1 para toda edad de lodo de 3 a 100~d (\file{fase7\_L21\_amon\_cond.py}) y en el 95~\% de una caja en la que cada parámetro varía en un factor $e^{\pm0,5}$. La idea: si $\XH$ crece, el balance de DQO obliga a que $\XA$ crezca al menos $a/((1-f_P)b_A)$ por unidad de $\XH$, pero $\XA$ solo puede crecer tanto como crezca la amonificación, y esta está acotada por el nitrógeno orgánico disponible.
+
+\subsection{Lo que no cubren los resultados en Lean}
+La amonificación instantánea en A5 y A7 (A9 la quita con oxígeno fijo; B9 la quita con $\kLa$ fijo para la cinética BSM1); el decaimiento simple en A6; la ausencia de crecimiento anóxico en A5 y A7 (el crecimiento anóxico es justo donde aparece la multiplicidad, sección~\ref{sec:counter}); el sedimentador ideal; y la estabilidad, que está fuera de Lean.

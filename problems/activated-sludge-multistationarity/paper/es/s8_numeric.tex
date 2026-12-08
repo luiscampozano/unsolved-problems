@@ -1,0 +1,23 @@
+\section{Evidencia numérica (C1--C11, no son pruebas)}\label{sec:numeric}
+
+Los resultados siguientes vienen de simulación, muestreo y búsqueda adversarial. Guiaron el trabajo y delimitan dónde la multiplicidad parece ausente, pero no son pruebas.
+
+{\small\begin{longtable}{@{}L{0.06\textwidth}L{0.62\textwidth}L{0.27\textwidth}@{}}
+\toprule
+\# & Observación & Scripts\\
+\midrule\endhead
+C1 & ASM1 completo, un tanque, afluente BSM1: 300 combinaciones ($\kLa$ fijo y oxígeno fijo), un solo estado estacionario en todas, con 6 estados iniciales aleatorios cada una. & \file{fase3\_random\_starts.py}, \file{fase3\_do\_fijo.py}\\
+C2 & Planta BSM1 completa (dos tanques anóxicos y tres aerobios, recirculación interna y de lodos, sedimentador ideal): 120 combinaciones (TRS 2,7--25~d, recirculación interna de 0 a 5 veces el afluente, aire $\times0,15$--1,5), 5 arranques aleatorios: siempre un solo estado. Reproduce el estado de referencia de BSM1 en el tanque 5. & \file{fase3\_bsm1\_*.py}\\
+C3 & ASM3 completo (12 procesos), un tanque con $\kLa$ fijo: afluente típico, 30/30 un solo estado; afluente particulado estéril, biestable (solo heterótrofos / solo nitrificantes). & \file{fase4\_asm3\_full.py}\\
+C4 & L2.1 con nitrógeno exacto fuera de la condición de A9 (cerca del 5~\% de una caja $\times e^{\pm0,5}$): sin multiplicidad en 17\,791 casos ni en la búsqueda adversarial. Con $\kLa$ fijo: demostrado para la cinética BSM1 (B9); con la cinética variando, solo C1 y C2. & \file{fase2\_L21\_Nexacto.py}, \file{fase2\_L21\_adversarial.py}\\
+C5 & L2.3 en una caja realista ($b_H$ endógeno $\le0,6$): la búsqueda adversarial no logra romper la monotonía de $G$. & \file{fase2\_L23\_adversarial.py}\\
+C6 & L2.3 con siembra realista ($X_{H,\mathrm{in}}$ 0,5--60~mg/L): sin multiplicidad en 6000 casos de la caja amplia ni en la búsqueda adversarial; sin siembra, la misma caja sí la tiene. Umbral del caso B5 $\approx0,073$~mg/L. Demostrado para la cinética BSM1 (B10). & \file{fase5\_siembra\_L23.py}\\
+C7 & La siembra no siempre basta sin $S_S$ suficiente en el afluente: un caso extremo es biestable hasta $X_{H,\mathrm{in}}\approx19$~mg/L (heterótrofos apenas viables, $\mu_H = 1,61$ frente a $b_H = 1,23$). & \file{fase5\_siembra\_caso.py}\\
+C8 & Dos ``histéresis'' numéricas eran transitorios lentos cerca del umbral de nitrificación (tasa de invasión $\sim0,001$--$0,002$~d$^{-1}$). & \file{fase3\_diag.py}, \file{fase3\_do\_diag.py}\\
+C9 & El contraejemplo B6 desaparece con $X_{H,\mathrm{in}} = 10$~mg/L (con 1 no). & \file{fase6\_asm3\_kla\_full.py}\\
+C10 & Modelo F6 en una caja plausible (parámetros $\times e^{\pm0,5}$, TRS 3--30~d, sólidos $\le8$~g/L): 1366 casos sin biestabilidad para $\kLa$ de 5 a 400~d$^{-1}$; tres búsquedas adversariales: $q(O)$ siempre creciente (pendiente log-log mínima $+0,025$). En una caja amplia: 2 de 1308 biestables, ambos con sólidos $>12$~g/L. & \file{fase6\_asm3\_kla\_estados.py}, \file{\_plaus.py}, \file{\_q.py}\\
+C11 & ASM3 con nitrificantes, $\kLa$ fijo, cinética por defecto, TRS 3--30~d, $S_{S,\mathrm{in}}$ 20--400, $X_{S,\mathrm{in}}$ 20--600, $N_{\mathrm{in}}$ 10--60: $q$ y $q_H$ siempre crecientes (pendientes log-log mínimas $+0,05$ y $+0,08$) y $\XA$ cruza el cero una vez, en 3000 casos. Ahora demostrado en una caja algo menor (B8). & \file{fase9\_asm3\_defecto\_muestreo.py}\\
+\bottomrule
+\end{longtable}}
+
+C8 merece énfasis, porque es la contraparte numérica de la historia del operador de la sección~\ref{sec:intro}: dos lazos de ``histéresis'' simulados, en los que el estado que nitrifica parecía no volver después de restablecer el aire, resultaron ser transitorios con una tasa de invasión del orden de $10^{-3}$~d$^{-1}$, que tardan años de tiempo simulado en asentarse. Un horizonte de simulación finito puede hacer que un regreso lento parezca un segundo estado estacionario.

@@ -1,0 +1,20 @@
+\section{Reproducibility and external review}\label{sec:verification}
+
+\subsection{Reproducing the results}
+\begin{lstlisting}
+cd problems/activated-sludge-multistationarity
+pip install -r requirements.txt
+./reproducir.sh      # Lean from scratch + key scripts + coverage verifiers
+\end{lstlisting}
+\file{reproducir.sh} rebuilds the Lean development from scratch (\texttt{lake build}, Lean v4.33.1 with Mathlib pinned in \file{lean/lakefile.toml}), prints the axioms of the nineteen main theorems, checks the absence of \texttt{sorry}, reruns the exact witnesses and stability, the reductions against simulation, the interval proofs B4--B7, a sample sub-box of B8, and the three coverage verifiers, and ends with \texttt{TODO OK}. On 7 December 2026 the full script was run from scratch on a 2-core virtual machine: \texttt{TODO OK}, with 19 theorems depending only on the standard axioms and no \texttt{sorry}. The complete computer-assisted proofs take hours (B8--B10) to days (B8-T--B10-T) of machine time; any sub-box can be rerun from the task lists in \file{scripts/tareas/}, and its result compared with its stored log.
+
+\subsection{External review}
+An independent review was commissioned from Gemini (Google), with the instruction to look for errors rather than confirm, in three rounds: (1) \file{reproducir.sh}, the Lean models (fidelity of the equations to ASM1 and ASM3, hypotheses) and the counterexamples; (2) B8--B10, with sabotage tests and random sub-boxes; (3) B8-T--B10-T, the coverage verifiers, novelty and the plant reading.
+
+\paragraph{Findings.} 29 claims correct (A1--A9, B1--B5, B7--B10, B8-T--B10-T, C1--C11), one doubtful (B6), none incorrect. The reviewer ran every Python check of \file{reproducir.sh} (all OK, including the three coverage verifiers), audited the Lean sources by hand (its machine lacked the disk space to build Mathlib; the build was run separately, see above), proved additional sub-boxes inside the coexistence region for B8, B9, B10, B8-T, B9-T and B10-T, and sabotaged the main criteria of B8, B9, B10 and B8-T, which then failed to certify, as they must. It confirmed the temperature coefficients and judged the cut $N^*\le5$~mg N/L reasonable.
+
+\paragraph{The doubtful claim and its correction.} In B6 the sign check of the interval proof was computed but not used in the decision, and the boxes of the coordinates that are exactly zero straddled zero. The proof was corrected as described in Section~\ref{sec:B6} and passes.
+
+\paragraph{Other suggestions adopted.} Three warnings for operators (alkalinity and pH, real settler, free ammonia and nitrous acid; Section~\ref{sec:plant}); two practical remarks on the experimental proposal (months of stable operation for P1 near the threshold; membrane fouling in P5); and references, which we verified one by one (three needed corrections of year, journal or DOI).
+
+\paragraph{Coverage, a lesson.} Before the review, the author asked whether the reviewer had been told that B8-T and B10-T, unlike B9-T, had no independent coverage verifier. Writing that verifier revealed a corrupted summary file and a real uncovered slice in B8-T (Section~\ref{sec:temp}); both were fixed before the review. Counting ``$N$ of $N$ tasks proved'' is not enough: coverage must be checked with the exact box boundaries.

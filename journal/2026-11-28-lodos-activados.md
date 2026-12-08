@@ -745,3 +745,10 @@ Esquema de cómputo: GitHub Actions (tope acordado con Luis: 16 máquinas desde 
   decisión; corregido con Krawczyk reducido en las coordenadas nulas (ver `REVISION-GEMINI.md`, sección 5). Se
   agregaron al README las advertencias de planta (alcalinidad, sedimentador real, FA/FNA) y se verificaron sus 10
   referencias (3 correcciones de año/revista/DOI). Siguiente paso: Zenodo.
+- **Paper (7 dic, 21:25–22:55):** `paper/` con la versión en inglés (`main.tex`, 31 págs.) y en español (`main_es.tex`,
+  32 págs.), fechadas el 7 de diciembre de 2026. Autor único: Ing. Luis Campozano, MBA; Claude y Gemini en la sección
+  de Contribuciones (pedido de Luis, como en el paper de CSTR). Incluye todo: modelos, A1–A9, B1–B10, B8-T–B10-T,
+  C1–C11, métodos, cobertura, lectura de planta, propuesta experimental, revisión externa, errores y lecciones,
+  apéndices de parámetros, teoremas y cómputo; referencias con DOI verificados. `reproducir.sh` corrido de nuevo desde
+  cero después del arreglo de B6 y del verificador nuevo: TODO OK (22 comprobaciones). `paper/zenodo.json` listo;
+  falta publicar en Zenodo cuando Luis lo apruebe.

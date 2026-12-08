@@ -1,0 +1,40 @@
+\section{An experimental proposal: five falsifiable predictions}\label{sec:experiment}
+
+The proofs say what the \emph{models} do. Whether real plants behave the same way is an experimental question. We turn each result into a prediction that an experiment can refute.
+
+\paragraph{A design rule that cannot be skipped: constant air, not controlled oxygen.} The theorems with fixed $\kLa$ (A6, A7, B4--B10) speak about a blower with fixed air flow. If dissolved oxygen is controlled to a set point, the model is a different one (fixed oxygen: A5). Each run must state which it uses, and $\kLa$ must be measured (clean-water test or off-gas balance).
+
+\paragraph{Recommended reactor.} A membrane bioreactor (MBR) of 5--20~L. The membrane retains all solids, so it resembles the ideal settler of the models, and the sludge age is fixed exactly by wastage ($\SRT = V/Q_{\mathrm{waste}}$). With a real settler, loss of solids with the effluent adds dynamics that the models do not have.
+
+\subsection*{P1. With ordinary wastewater there is no nitrification hysteresis (A5, A7, B8--B10)}
+\textbf{Prediction.} After losing nitrification by lowering the air, returning to the previous air flow recovers it. It may take time, but it ends in the same state as before. The expected recovery rate is $\mu_A n(N)\tau_A(O) - b_A - 1/\SRT$; near the sludge-age threshold it can be 0.001--0.002~d$^{-1}$, that is, months.
+\textbf{Protocol.} (1) Bring the reactor to a steady nitrifying state ($\ge3$ SRT). (2) Lower the air in steps until effluent ammonium rises and stays high $\ge3$ SRT. (3) Return to the original air flow and measure until a new steady state. (4) Repeat with reseeding (nitrifying sludge from another plant) to show that only the speed changes.
+\textbf{What would refute it.} Two distinct steady states ($\ge3$ SRT each) with the \emph{same} air flow, influent and sludge age. If that happens, the cause is outside the models (free ammonia or nitrous acid, floc diffusion, toxics, alkalinity), which is also a publishable result.
+
+\subsection*{P2. Sludge age rules, HRT does not (A3)}
+\textbf{Prediction.} At fixed sludge age, changing the HRT does not change the number of states nor the soluble concentrations; it only scales the biomass, proportionally to the load.
+\textbf{Protocol.} Same SRT, two or three HRT (for example 6, 12 and 24~h) with the same influent; compare effluent $S_S$, ammonium and nitrate and the ratio of volatile solids to load.
+\textbf{What would refute it.} Effluent concentrations that change systematically with HRT at constant SRT beyond measurement error.
+
+\subsection*{P3. Start-up with an influent without biomass needs an inoculum (A2, B1, B2)}
+\textbf{Prediction.} With an almost entirely particulate, sterile influent (no heterotrophs, no $S_S$) the reactor has two stable states, washout and normal operation. The minimum inoculum is $\approx(Q/V)S^*/(k_h - (b_H + 1/\SRT)/Y_H)$, about 5.7~mg COD/L with default ASM1, SRT 10~d and HRT 6~h. Continuous seeding of $\ge1$~mg/L of heterotrophs in the influent removes it.
+\textbf{Protocol.} Synthetic particulate influent (starch or cellulose suspension, sterilised), inocula below and above the predicted minimum, then continuous seeding.
+\textbf{What would refute it.} An inoculum well below the minimum that starts anyway, or one well above that does not.
+
+\subsection*{P4. Simultaneous denitrification at very low air (B4, B5, B7)}
+\textbf{Prediction.} Multiplicity in the model requires heterotrophs near their viability limit, very low $\kLa$ and slow anoxic growth (low $\eta_g$). With heterotrophs in the influent ($\ge0.07$~mg/L in the known case) it disappears. It is not expected under plant conditions.
+\textbf{Protocol.} Two twin reactors with the same low $\kLa$ and influent, one started nitrifying with abundant biomass, the other with fresh sludge. If they end in different states after $\ge3$ SRT, repeat with seeding in the influent.
+\textbf{What would refute it.} Bistability with real domestic influent and measured parameters far from those of the model.
+
+\subsection*{P5. Very particulate influent and tight air in ASM3 (B6)}
+\textbf{Prediction.} In the model, with the same air there is a nitrifying state and one with $O\approx0$ without nitrifiers, but only with unrealistic sludge ($X_S\approx21$~g/L); with solids $\le8$~g/L it did not appear (C10). Falsifiable prediction: in a reactor with mixed-liquor solids $\le8$~g/L it must not appear.
+\textbf{Protocol.} Influent with a high particulate fraction (diluted primary sludge), SRT 15--20~d, constant air near the minimum, starts from a nitrifying state and from a state with $O\approx0$. The external reviewer noted that diluted primary sludge in an MBR carries a high risk of membrane fouling before steady state; a conventional reactor with a well-characterised settler is an alternative.
+\textbf{What would refute it.} A persistent ``$O\approx0$ without nitrification'' state with realistic solids and the same air with which the other reactor nitrifies. It would be the most important finding, because the model says it should not happen.
+
+\paragraph{Minimum measurements.} On line: oxygen, ammonium, nitrate, air flow, temperature, pH. Daily: soluble and total COD of influent and effluent, total and volatile solids of the mixed liquor, wastage (for the real SRT). Influent fractionation ($S_S$, $X_S$, $X_{H,\mathrm{in}}$) by respirometry (for example the STOWA protocol), because the predictions depend on $S_{S,\mathrm{in}}$ and $X_{H,\mathrm{in}}$. $\kLa$ by clean-water test with $\alpha$ correction, or off-gas. Respirometry (OUR) of the sludge to estimate $\mu_H$, $b_H$, $\mu_A$, $b_A$ of the reactor itself; predictions are evaluated with those parameters, not with the defaults.
+
+\paragraph{Criterion for ``two states''.} Two states are distinct if, with the same influent, air and SRT, their mean effluent ammonium (or oxygen) differ by more than three times the day-to-day standard deviation, and each persists for $\ge3$ SRT. A state that keeps drifting does not count: it may be a slow transient (C8).
+
+\paragraph{Plant data without a reactor.} SCADA records serve for P1: look for episodes of blower failure or reduced air followed by recovery, plot effluent ammonium against air flow and look for loops. A loop that closes over time is slow regrowth (compatible with the theory); a loop that does not close with the same air, influent and SRT would be evidence against.
+
+\paragraph{Pre-registration.} Before running, publish the protocol, the measured parameters and the model prediction for those conditions (in the same repository or on OSF), so that the result counts whether it confirms or refutes.

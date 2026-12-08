@@ -1,0 +1,40 @@
+\section{Propuesta experimental: cinco predicciones refutables}\label{sec:experiment}
+
+Las pruebas dicen lo que hacen los \emph{modelos}. Si las plantas reales se comportan igual es una pregunta experimental. Convertimos cada resultado en una predicción que un experimento puede refutar.
+
+\paragraph{Una regla de diseño que no se puede saltar: aire constante, no oxígeno controlado.} Los teoremas con $\kLa$ fijo (A6, A7, B4--B10) hablan de un soplador con caudal de aire fijo. Si el oxígeno disuelto se controla a un punto fijo, el modelo es otro (oxígeno fijo: A5). Cada corrida debe declarar cuál usa, y el $\kLa$ debe medirse (prueba en agua limpia o balance de gases de salida).
+
+\paragraph{Reactor recomendado.} Un biorreactor de membrana (MBR) de 5--20~L. La membrana retiene todos los sólidos, así que se parece al sedimentador ideal de los modelos, y la edad de lodo se fija exactamente con la purga ($\SRT = V/Q_{\mathrm{purga}}$). Con un sedimentador real, la pérdida de sólidos por el efluente agrega una dinámica que los modelos no tienen.
+
+\subsection*{P1. Con agua residual común no hay histéresis de nitrificación (A5, A7, B8--B10)}
+\textbf{Predicción.} Después de perder la nitrificación bajando el aire, volver al caudal de aire anterior la recupera. Puede tardar, pero termina en el mismo estado que antes. La tasa de recuperación esperada es $\mu_A n(N)\tau_A(O) - b_A - 1/\SRT$; cerca del umbral de edad de lodo puede ser de 0,001--0,002~d$^{-1}$, es decir, meses.
+\textbf{Protocolo.} (1) Llevar el reactor a un estado estable nitrificando ($\ge3$ TRS). (2) Bajar el aire en escalones hasta que el amonio efluente suba y quede alto $\ge3$ TRS. (3) Volver al caudal original y medir hasta un nuevo estado estable. (4) Repetir con resiembra (lodo nitrificante de otra planta) para mostrar que solo cambia la velocidad.
+\textbf{Lo que la refutaría.} Dos estados estacionarios distintos ($\ge3$ TRS cada uno) con el \emph{mismo} caudal de aire, afluente y edad de lodo. Si pasa, la causa está fuera de los modelos (amonio libre o ácido nitroso, difusión en el flóculo, tóxicos, alcalinidad), y eso también es un resultado publicable.
+
+\subsection*{P2. La edad de lodo manda, el TRH no (A3)}
+\textbf{Predicción.} A edad de lodo fija, cambiar el TRH no cambia el número de estados ni las concentraciones solubles; solo escala la biomasa, en proporción a la carga.
+\textbf{Protocolo.} Misma TRS, dos o tres TRH (por ejemplo 6, 12 y 24~h) con el mismo afluente; comparar $S_S$, amonio y nitrato efluentes y la relación entre sólidos volátiles y carga.
+\textbf{Lo que la refutaría.} Concentraciones efluentes que cambien de forma sistemática con el TRH a TRS constante, más allá del error de medición.
+
+\subsection*{P3. El arranque con un afluente sin biomasa necesita inóculo (A2, B1, B2)}
+\textbf{Predicción.} Con un afluente casi todo particulado y estéril (sin heterótrofos ni $S_S$) el reactor tiene dos estados estables, lavado y operación normal. El inóculo mínimo es $\approx(Q/V)S^*/(k_h - (b_H + 1/\SRT)/Y_H)$, unos 5,7~mg DQO/L con ASM1 por defecto, TRS 10~d y TRH 6~h. Una siembra continua de $\ge1$~mg/L de heterótrofos en el afluente la hace desaparecer.
+\textbf{Protocolo.} Afluente sintético particulado (suspensión de almidón o celulosa, esterilizada), inóculos por debajo y por encima del mínimo predicho, y luego siembra continua.
+\textbf{Lo que la refutaría.} Un inóculo muy por debajo del mínimo que arranque igual, o uno muy por encima que no arranque.
+
+\subsection*{P4. Desnitrificación simultánea con aire muy bajo (B4, B5, B7)}
+\textbf{Predicción.} La multiplicidad del modelo exige heterótrofos cerca de su límite de viabilidad, $\kLa$ muy bajo y crecimiento anóxico lento ($\eta_g$ bajo). Con heterótrofos en el afluente ($\ge0,07$~mg/L en el caso conocido) desaparece. No se espera en condiciones de planta.
+\textbf{Protocolo.} Dos reactores gemelos con el mismo $\kLa$ bajo y el mismo afluente, uno arrancado nitrificando con mucha biomasa y el otro con lodo fresco. Si terminan en estados distintos después de $\ge3$ TRS, repetir con siembra en el afluente.
+\textbf{Lo que la refutaría.} Biestabilidad con afluente doméstico real y parámetros medidos lejos de los del modelo.
+
+\subsection*{P5. Afluente muy particulado y aire justo en ASM3 (B6)}
+\textbf{Predicción.} En el modelo, con el mismo aire hay un estado que nitrifica y otro con $O\approx0$ sin nitrificantes, pero solo con un lodo irreal ($X_S\approx21$~g/L); con sólidos $\le8$~g/L no apareció (C10). Predicción refutable: en un reactor con sólidos del licor $\le8$~g/L no debe aparecer.
+\textbf{Protocolo.} Afluente con alta fracción particulada (lodo primario diluido), TRS 15--20~d, aire constante cerca del mínimo, arranques desde un estado que nitrifica y desde uno con $O\approx0$. El revisor externo advirtió que el lodo primario diluido en un MBR tiene un riesgo alto de ensuciar la membrana antes de llegar al estado estacionario; un reactor convencional con un sedimentador bien caracterizado es una alternativa.
+\textbf{Lo que la refutaría.} Un estado ``$O\approx0$ sin nitrificar'' persistente con sólidos realistas y el mismo aire con el que el otro reactor nitrifica. Sería el hallazgo más importante, porque el modelo dice que no debería pasar.
+
+\paragraph{Mediciones mínimas.} En línea: oxígeno, amonio, nitrato, caudal de aire, temperatura, pH. Diarias: DQO soluble y total del afluente y del efluente, sólidos totales y volátiles del licor, purga (para la TRS real). Fraccionamiento del afluente ($S_S$, $X_S$, $X_{H,\mathrm{in}}$) por respirometría (por ejemplo, el protocolo STOWA), porque las predicciones dependen de $S_{S,\mathrm{in}}$ y $X_{H,\mathrm{in}}$. $\kLa$ con prueba en agua limpia y corrección $\alpha$, o gases de salida. Respirometría (OUR) del lodo para estimar $\mu_H$, $b_H$, $\mu_A$ y $b_A$ del propio reactor; las predicciones se evalúan con esos parámetros, no con los valores por defecto.
+
+\paragraph{Criterio de ``dos estados''.} Dos estados son distintos si, con el mismo afluente, aire y TRS, sus medias de amonio efluente (u oxígeno) difieren en más de tres veces la desviación estándar día a día, y cada uno se mantiene $\ge3$ TRS. Un estado que sigue derivando no cuenta: puede ser un transitorio lento (C8).
+
+\paragraph{Datos de planta sin reactor.} Los registros SCADA sirven para P1: buscar episodios de falla de sopladores o de aire reducido seguidos de recuperación, graficar el amonio efluente contra el caudal de aire y buscar lazos. Un lazo que se cierra con el tiempo es rebrote lento (compatible con la teoría); un lazo que no se cierra con el mismo aire, afluente y TRS sería evidencia en contra.
+
+\paragraph{Registro previo.} Antes de correr, publicar el protocolo, los parámetros medidos y la predicción del modelo para esas condiciones (en el mismo repositorio o en OSF), para que el resultado cuente tanto si confirma como si refuta.

@@ -1,0 +1,21 @@
+\section{Registro del cómputo}\label{app:compute}
+
+{\footnotesize\begin{longtable}{@{}L{0.08\textwidth}L{0.32\textwidth}L{0.30\textwidth}L{0.24\textwidth}@{}}
+\toprule
+Afirmación & Programa & Subcajas y celdas & Comprobación de cobertura\\
+\midrule\endhead
+B4, B5 & \file{fase2\_L23\_krawczyk.py} & 2 y 3 cajas de Krawczyk, 150 dígitos & cajas disjuntas\\
+B6 & \file{fase6\_asm3\_kla\_krawczyk.py} & 3 cajas en 10 variables, 200 dígitos; Krawczyk reducido para las coordenadas nulas & cajas disjuntas\\
+B7 & \file{fase8\_L23\_siembra\_krawczyk.py} & 3 cajas, 60 dígitos & cajas disjuntas\\
+B8 & \file{fase9\_asm3\_kla\_prueba.py} & local: 4\,394\,492 celdas; GitHub: 100 subcajas, 4\,826\,518 celdas & dos particiones independientes\\
+B9 & \file{fase10\_prueba.py}, \file{fase10\_monotonia.py} & 80 + 80 subcajas; 8\,258\,355 + 277\,910 celdas & por construcción de las listas\\
+B10 & \file{fase11\_prueba.py} & 261 subcajas; 10\,702\,267 celdas & \file{fase11\_cobertura.py}\\
+B8-T & \file{fase12\_asm3\_kin\_prueba.py} & 1137 cajas demostradas (292 con O bajo + 128 con O alto + refuerzos + 3 rebanadas); $\ge4,5\times10^8$ celdas & \file{verificar\_b8t\_b10t.py}\\
+B9-T & \file{fase13\_L24amon\_temp.py}, \file{fase13v\_umbral.py}, \file{fase13\_monotonia\_temp.py} & 80 de monotonía + 1674 principales + 5767 de la capa; $\ge1,9\times10^8$ celdas & \file{verificar\_b9t.py}\\
+B10-T & \file{fase14\_L23siembra\_temp.py}, \file{fase14n\_capa.py} & 2095 cajas (2060 con la coordenada nueva); $\ge2,9\times10^7$ celdas & \file{verificar\_b8t\_b10t.py}\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{Máquinas.} Máquinas de GitHub Actions (4 núcleos cada una, trabajos de hasta 355 minutos, a lo más 256 trabajos por corrida; como máximo 8 máquinas a la vez hasta el 2 de diciembre y 16 desde el 3 de diciembre, por decisión del autor), una máquina virtual Always Free de Oracle Cloud (VM.Standard.A1.Flex, 2 núcleos ARM, 12~GB, cada núcleo unas 2,2 veces más lento que uno de GitHub) y las sesiones del agente (2 núcleos). Las tareas se repartieron como listas de órdenes (\file{scripts/tareas/}); las corridas, cancelaciones y relanzamientos quedaron registrados en el diario. Los resultados se guardan como un registro por subcaja (\file{scripts/datos/}); los de Oracle se resumen en archivos separados por tabuladores, porque su interfaz de órdenes remotas devuelve solo cerca de 1~KB por llamada.
+
+\paragraph{Cronología.} 28--29 de noviembre: modelos, teoremas en Lean, contraejemplos, búsquedas numéricas, B8. 29--30 de noviembre: B9 y B10. 30 de noviembre--2 de diciembre: versiones con temperatura, partición guiada, encierros contraídos, la capa del umbral de B9-T. 3--7 de diciembre: cierre de B8-T (5 de diciembre), B10-T (6 de diciembre) y B9-T (7 de diciembre), verificadores de cobertura, revisión externa y correcciones.

@@ -3,8 +3,10 @@
 **Pregunta:** ¿qué partes de los modelos de la IWA (ASM1, ASM3) en un tanque con sedimentador, recirculación y
 purga pueden tener más de un estado estacionario, y en qué rangos de TRH, edad de lodo (TRS), carga y oxígeno?
 
-**Estado:** fases 1–6 (sesiones del 28–29 nov 2026). Sin revisión externa todavía (Gemini, ver `REVIEW.md`).
+**Estado:** completo (28 nov–7 dic 2026), con revisión externa de Gemini (29 correctas, 1 dudosa corregida, 0 incorrectas).
 Diario: [`journal/2026-11-28-lodos-activados.md`](../../journal/2026-11-28-lodos-activados.md).
+
+**Paper (7 dic 2026):** [`paper/`](paper/) — inglés (`Campozano_2026_activated_sludge_multistationarity_EN.pdf`) y español (`Campozano_2026_lodos_activados_multiestacionariedad_ES.pdf`); fuentes LaTeX en `paper/main.tex` y `paper/main_es.tex`. Revisión externa: [`REVISION-GEMINI.md`](REVISION-GEMINI.md).
 
 ## Resumen (para leer primero)
 1. **Clasificación completa del núcleo heterótrofo** (ASM1 con muerte–regeneración e hidrólisis; también ASM3):

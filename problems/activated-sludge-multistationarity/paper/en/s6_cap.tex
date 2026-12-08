@@ -1,0 +1,62 @@
+\section{Computer-assisted proofs for realistic operation (B8--B10)}\label{sec:cap}
+
+The counterexamples of Section~\ref{sec:counter} live in corners of parameter space. The question for practice is whether uniqueness holds for the \emph{published} kinetics and \emph{realistic} operation. A Lean proof for all parameters is impossible there (B4--B7 are counterexamples in the same model classes), so we prove the statements for fixed published kinetics over boxes of operating conditions, with the method of Section~\ref{sec:capmethod}. Throughout, ``any HRT'' is possible because, for fixed sludge age and $\kappa=\kLa\cdot\HRT$ (or $\kLa/D$), the equilibrium equations do not depend on $D$ separately (A3); the proofs take $D=1$. All three proofs include the oxygen leaving with the effluent.
+
+\subsection{B8: ASM3 with nitrifiers at fixed aeration, published kinetics}
+
+\begin{claim}[B8]
+Aerobic ASM3 with storage, nitrifiers and nitrogen, fixed $\kLa$, default ASM3 kinetics at 20\,$^\circ$C \cite{ASM3}. For every $\SRT\in[3,30]$~d, $S_{S,\mathrm{in}}\in[20,300]$ and $X_{S,\mathrm{in}}\in[20,500]$~mg COD/L, $N_{\mathrm{in}} = \nu\,(S_{S,\mathrm{in}} + X_{S,\mathrm{in}})$ with $\nu\in[0.06,0.2]$, every HRT and every $\kLa$, among the equilibria with heterotrophs and effluent $S_S\le5$~mg COD/L: there is at most one with nitrifiers, at most one without them, and if the nitrifying one exists, the other is invadable (no nitrification hysteresis).
+\end{claim}
+
+\paragraph{Reduction.} For fixed $O$ the heterotrophic core is in closed form: the ratio $r = X_S/\XH$ is the positive root of $\theta d r^2 + (k_H - \kappa(1-\theta) + \theta d K_X) r - \kappa K_X(1-\theta) = 0$ with $\theta = (\Sin - S)/K$; $S$ decreases with $O$ (a sum and product of positive factors decreasing in the aerobic factor), so the set $\{S\le S_{\max}\}$ is an interval $[O_S, \Osat)$. Coexistence states are the roots of $\kLa = D\,[q(O) + O/(\Osat - O)]$, where $q(O)$ is the oxygen demand divided by $\Osat - O$; heterotroph-only states are the roots of the same equation with $q_H$ (demand of heterotrophs alone). The reduction was checked against the full ASM3 without anoxic processes ($i_{N,SS} = i_{N,XS} = 0$): states agree to $10^{-4}$ and the oxygen demand equals the sum of processes; the effluent term $D\,O$ is increasing and equal for $q$ and $q_H$, so it does not affect the argument.
+
+\paragraph{Certified conditions.} On every cell (oxygen $O$, $d$, $S_{S,\mathrm{in}}$, $X_{S,\mathrm{in}}$, $\nu$) we certify, with second-order jets and centred forms:
+\begin{itemize}[leftmargin=*]
+\item[(Q)] $q$ strictly increasing where coexistence is possible: $\mathrm{Num}'(\Osat - O) + \mathrm{Num} > 0$;
+\item[(H)] $q_H$ strictly increasing where the heterotrophic core exists;
+\item[(G)] $g(O) = N_{\mathrm{in}} - N^*(O) - \beta\XH$ (numerator of $\XA$) crosses zero at most once and upwards: $g'>0$ at the zeros of $g$;
+\item[(P)] $N_h = N_{\mathrm{in}} - \beta\XH > 0$ (ammonium is not exhausted).
+\end{itemize}
+With (Q) and (G) there is at most one coexistence state. With (H), (G), (P) and $q>q_H$ where $\XA>0$ (the ASM3 heterotrophic core does not depend on $\XA$): if coexistence occurs at $O_c$, every heterotroph-only state has $O_h > O_c$, $g(O_h) > 0$, and is invadable. Cells are discarded only if certifiably infeasible.
+
+\paragraph{Obstacles and how they were removed.} (1) $g'$ is nearly zero at high oxygen: (G) is needed only at the zeros of $g$, which raised the certified volume per minute from 0.04\% to 15\%. (2) Near the nitrifier threshold $N^* = K_{NH}m_A/\mathrm{via}_A$ is steep; the exact identity $-N^{*\prime} = K_{NH}\mu_A d\,\tau_A'/\mathrm{via}_A^2>0$ splits the criterion into terms of known sign. A ball $x\cdot x$ loses its sign when the radius is comparable to the centre (Arb multiplies the factors as independent); it was replaced by $[\mathrm{lo}^2,\mathrm{hi}^2]$. (3) At the boundary $N^*\approx N_{\mathrm{in}}$ the division-free polynomial $h_B = (N_{\mathrm{in}} - \beta\XH)\mathrm{via}_A - K_{NH}m_A$ ($h_B\ge0\Leftrightarrow g\ge0$) replaces $g$. (4) At the heterotroph viability threshold the division-free $h_S = Y_{STO}(\kappa - c\tau)\,\mathrm{via}_H$ (identity checked with SymPy) decides viability. (5) The boundary $S = S_{\max}$ is ill-conditioned at very low oxygen; the statement uses $S_{\max}=5$~mg COD/L (``the plant treats''; the B6 states have 2.2 and 0.26), which reduces the derivative by about ten. (6) Below $O = 0.003$~mg/L heterotrophs are not viable for any $\SRT\le30$~d: $(\mu_H - b_H)\tau(0.003) = 0.0266 < 1/30$.
+
+\paragraph{Result.} Run twice on different machines with different partitions: locally, 4,394,492 cells, 0 uncertified, covering $O\in[0.003, 8]\times\SRT\in[3,30]$ with five sub-boxes and a high-SRT branch; and on GitHub Actions, 100 sub-boxes (also split in $S_{S,\mathrm{in}}$), 4,826,518 cells, 100/100 \texttt{DEMOSTRADO}. Logs in \file{scripts/datos/fase9/}.
+
+\subsection{B9: ASM1 with exact ammonification at fixed aeration, BSM1 kinetics}
+
+\begin{claim}[B9]
+Model L2.4 with exact ammonification ($X_{ND}\to S_{ND}\to S_{NH}$) and fixed $\kLa$, BSM1 kinetics at 15\,$^\circ$C (including $k_a = 0.05$), influent with the BSM1 composition scaled by $s\in[0.25,1.75]$, no seeding, $\SRT\in[3,30]$~d, every HRT and every $\kLa$, with the effluent oxygen term: among the equilibria with effluent $S_S\le5$~mg COD/L, there is at most one with nitrifiers, at most one without them, and no nitrification hysteresis.
+\end{claim}
+
+\paragraph{Reduction.} At fixed $O$, $S^*$ and $N^*$ follow from the growth rates and the coexistence state is the root of a scalar equation $F=0$ (exact L2.1). We use $u = m_H/Y_H - G = c/\XH\in(0,m_H/Y_H)$ as the root variable, with $G = k_h r/(K_X + r)$, so that $\XH = c/u$ without cancellation. The reduction was validated against the eight-state ODE with fixed $\kLa$ and effluent oxygen: $q = \kLa/D$ to $10^{-14}$.
+
+\paragraph{Certified conditions.} On every cell $(O, d, s)$, with the root $t(O,d,s)$ of $F=0$ enclosed by sign change and its derivatives from the implicit function theorem:
+(Q) $q(O) = [a_H\XH + a_A\XA + O]/(\Osat - O)$ strictly increasing where $\XA\ge0$;
+(H) $q_H(O) = [a_H X_{H0} + O]/(\Osat - O)$ strictly increasing (heterotroph-only state, L1.3 core);
+(GA) $\XA(O)$ crosses zero at most once and upwards;
+(GH) $g_H(O) = N_h(O) - N^*(O)$ (invasion rate of nitrifiers into the heterotroph-only state) likewise.
+Uniqueness of the root at fixed $O$ is proved separately: for coexistence, $F$ is strictly monotone in $u$ (\file{fase10\_monotonia.py}, cells in $(O,d,s,u)$, with an analytic bound for $u\to0$); for the heterotroph-only core, by the Lean theorem \lean{L13\_unique}. A zero of $\XA$ is a zero of $g_H$ (at $\XA=0$ the coexistence equations are those of the heterotroph-only state plus $N=N^*$); since both cross once and upwards, they coincide and $\{\XA>0\} = \{g_H>0\}$. With $\XH\ge X_{H0}$ (Lean lemma \lean{XH\_mono}: decay of nitrifiers adds substrate) $q > q_H$ at coexistence. Hence at most one coexistence state, at most one heterotroph-only state, and if coexistence holds at $O_c$, the heterotroph-only state has $O_h>O_c$, $g_H(O_h)>0$ and is invadable.
+
+\paragraph{Obstacles.} Cancellation in $\XH = c/(m_Y - G)$ (removed by the variable $u$); the heterotroph threshold with $S^*\to\Sin$ (same cut $S_S\le5$ as B8); the nitrifier threshold $\mathrm{via}_A = 0$, handled by the analytic bound $\XH\le X^*$, which gives $N_{\max}$ and $\mathrm{via}_A\ge K_{NH}m_A/N_{\max}$ at every root with $\XA\ge0$ (a proof of ``no coexistence'' and a clipping of the cell); and memory exhaustion on three runners when the list of failed cells grew without bound (bounded).
+
+\paragraph{Result.} On GitHub Actions: main proof 80/80 sub-boxes, 8,258,355 cells; monotonicity 80/80 sub-boxes, 277,910 cells; 0 uncertified. Logs in \file{scripts/datos/fase10/}. The condition of A9 (uniqueness at fixed oxygen) holds up to $1.75\times$ BSM1 (ratio 1.06), which fixed the range of $s$.
+
+\subsection{B10: simultaneous denitrification with seeding, BSM1 kinetics}
+
+\begin{claim}[B10]
+Model L2.3 with seeding and fixed $\kLa$, BSM1 kinetics with the equivalent simple decay ($b_H = 0.3\,(1 - 0.67\cdot0.92)\approx0.115$), influent of BSM1 type scaled by $s\in[0.25,1.75]$ with its own seeding $X_{H,\mathrm{in}} = 28.17\,s$, $\SRT\in[3,30]$~d, $\kappa = \kLa\cdot\HRT\in[2,400]$, every HRT, with oxygen in the effluent: there is at most one coexistence state with effluent ammonium $N^*\le5$~mg N/L, exactly one state without nitrifiers, and if coexistence holds, that state is invadable (no hysteresis).
+\end{claim}
+
+\paragraph{Reduction.} At fixed $O$, $\Psi(O,S)$ is strictly increasing in $S$, so coexistence has a unique root $S_c(O)$; without nitrifiers $NO = 0$ and $S_H(O)$ is the unique root of the seeding equation. The proof uses $NO$ (nitrate) as the root variable, with $S$ explicit from a quadratic (discriminant clipped at 0) and a single appearance of $NO$ in $y = 1 - K_{NO}/(K_{NO} + NO)$. Validated against the ODE to $10^{-13}$.
+
+\paragraph{Certified conditions.} On every cell $(O,d,\kappa,s)$:
+(G) $G(O) = m_A\XA/Y_A - c_1R(1-\phi) - NO$ has $G'>0$ at its zeros, where $\XA>0$ and $NO\ge0$;
+(GA) $\XA(O)$ along coexistence has $\XA'>0$ at its zeros;
+(GN) $NO(O)$ has $NO'<0$ at its zeros (so $\{NO\ge0\}$ is an interval $O\le O_0$);
+(GH) $g_H(O) = N_{\mathrm{in}} - N^*(O) - i_{XB}Y_H(\Sin - S_H(O))$ has $g_H'>0$ at its zeros.
+With (G), (GA), (GN) there is at most one coexistence state; the state without nitrifiers is unique by an analytic monotonicity argument. Absence of hysteresis is analytic plus (GH): at coexistence $\kappa(\Osat - O_c) - O_c = 2.86\,NO + \frac{1-Y_H}{Y_H}R_c + c_4m_A\XA$, and since $NO\ge0\Leftrightarrow S_c\le S_H(O_c)$, $R_c\ge R_H(O_c)$; so the state without nitrifiers has $O_h>O_c$ and $g_H(O_c)\ge q\,m_A\XA>0$, hence $g_H(O_h)>0$: it is invadable. Since $N^*$ decreases with $O$, $\{N^*\le N_{\max}\}$ is an interval.
+
+\paragraph{The cut $N^*\le5$~mg N/L.} Near $N^*\approx9$~mg N/L there is a transcritical triple point ($\XA = NO = g_H = 0$) where enclosures do not converge. The statement concerns plants that nitrify; BSM1 requires effluent ammonium $\le4$~mg N/L, and a state with 5--10~mg N/L no longer meets that standard. The pieces near the triple point were run with $N_{\max}=5$; the pieces certified with $N_{\max}=10$ imply the statement with 5, so the claim is stated with 5 everywhere. The external reviewer considered this cut reasonable.
+
+\paragraph{Result.} 261 sub-boxes (19 local, 242 on GitHub Actions), 10,702,267 cells, 0 uncertified; \file{fase11\_cobertura.py} verifies that the union covers $O\in[0.003,7.99]\times\SRT\in[3,30]\times\kappa\in[2,400]\times s\in[0.25,1.75]$. With $\kappa\le400$ every equilibrium satisfies $O\le\kappa\Osat/(\kappa+1)\le7.98$, so $O\le7.99$ suffices.

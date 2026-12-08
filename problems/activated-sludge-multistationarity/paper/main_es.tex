@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\setlocalecaption{spanish}{contents}{Índice}
+\usepackage{icomma}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{claim}{Afirmación}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\renewcommand{\proofname}{Idea de la prueba}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareRobustCommand{\lean}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Sin}{S_{\mathrm{in}}}
+\newcommand{\Osat}{O_{\mathrm{sat}}}
+\newcommand{\XH}{X_{H}}
+\newcommand{\XA}{X_{A}}
+\newcommand{\SRT}{\mathrm{TRS}}
+\newcommand{\HRT}{\mathrm{TRH}}
+\newcommand{\kLa}{k_La}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/activated-sludge-multistationarity}}
+
+\title{Varios estados estacionarios en los modelos de lodos activados (ASM1 y ASM3):\\ teoremas de unicidad verificados en Lean~4,\\ contraejemplos con aritmética de intervalos y pruebas asistidas por computadora\\ para operación realista entre 10 y 20\,$^\circ$C}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{7 de diciembre de 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+¿Puede un tanque de lodos activados, con el mismo afluente, el mismo aire y la misma edad de lodo, quedarse en dos estados estacionarios distintos, por ejemplo uno que nitrifica y otro que no? Estudiamos la pregunta para los modelos de la International Water Association (ASM1 y ASM3) en un tanque completamente mezclado con sedimentador ideal, y damos respuestas de tres tipos, cada una con su nivel de verificación. \emph{(i) Teoremas de unicidad en Lean~4.} Diecinueve teoremas, comprobados por el núcleo de Lean con Mathlib y solo los axiomas estándar, clasifican el núcleo heterótrofo de ASM1 y de ASM3 (un estado estacionario con biomasa cuando el sustrato fácilmente biodegradable del afluente alcanza para sostenerla; si no, cero o dos, nunca más de dos), demuestran que la siembra con heterótrofos del afluente restablece la unicidad, y demuestran la unicidad y la ausencia de histéresis de nitrificación con heterótrofos, nitrificantes y nitrógeno, con oxígeno disuelto fijo y con $\kLa$ fijo, bajo condiciones explícitas que se cumplen con los parámetros publicados de ASM1 y BSM1 para toda edad de lodo. \emph{(ii) Contraejemplos.} Testigos racionales exactos con estabilidad de Routh--Hurwitz exacta, y pruebas con aritmética de intervalos (operador de Krawczyk más determinantes de Hurwitz evaluados en intervalos), muestran que la multiplicidad sí ocurre: con afluente particulado estéril (ASM1 y ASM3), con desnitrificación simultánea en un solo tanque (dos y tres estados de coexistencia, dos de ellos estables, que persisten con siembra pequeña) y en ASM3 completo de doce procesos con nitrificantes y $\kLa$ fijo (un estado que nitrifica y otro sin nitrificantes con $O\approx0{,}02$~mg/L, ambos estables). Todos los contraejemplos exigen parámetros implausibles o lodos irreales. \emph{(iii) Pruebas asistidas por computadora para operación realista.} Con aritmética de bolas (Arb), derivación automática de segundo orden, formas centradas y subdivisión adaptativa, demostramos que con la cinética publicada de ASM3 (B8), con ASM1 con amonificación exacta y cinética BSM1 (B9) y con desnitrificación simultánea con siembra y cinética BSM1 (B10), en rangos realistas de edad de lodo, carga, tiempo de retención hidráulico y aireación, hay a lo más un estado estacionario que nitrifica entre los que tratan el agua, y no hay histéresis de nitrificación. Luego extendemos las tres pruebas a toda temperatura entre 10 y 20\,$^\circ$C con las correcciones de temperatura publicadas (B8-T, B9-T, B10-T), con más de $6{,}6\times10^8$ celdas certificadas en GitHub Actions, una máquina virtual en la nube y sesiones locales, y con verificadores de cobertura independientes. Una revisión externa hecha por un segundo sistema de IA encontró 29 afirmaciones correctas, una dudosa (corregida) y ninguna incorrecta. Cerramos con lo que esto significa para los operadores de planta y con cinco predicciones refutables para reactores de laboratorio.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{es/s1_intro}
+\input{es/s2_models}
+\input{es/s3_methods}
+\input{es/s4_lean}
+\input{es/s5_counter}
+\input{es/s6_cap}
+\input{es/s7_temp}
+\input{es/s8_numeric}
+\input{es/s9_plant}
+\input{es/s10_experiment}
+\input{es/s11_verification}
+\input{es/s12_discussion}
+
+\section*{Contribuciones}
+\textbf{Luis Campozano} (ingeniero químico, con experiencia profesional en tratamiento de aguas) concibió y dirigió el proyecto, eligió el problema y su enfoque de planta, decidió su alcance en cada etapa (incluida la extensión a operación realista y a 10--20\,$^\circ$C), fijó el estándar de verificación (toda afirmación demostrada en Lean, demostrada con aritmética rigurosa de intervalos o de bolas, o marcada explícitamente como evidencia numérica), aportó y supervisó los recursos de cómputo (GitHub Actions y una máquina virtual en Oracle Cloud), aprobó toda decisión que cambiara un enunciado o cancelara cómputo, y encargó la revisión externa. \textbf{Claude} (Anthropic, Claude Opus 5.5), trabajando como agente de IA bajo su dirección, dedujo los modelos reducidos, escribió las pruebas en Lean, los programas de aritmética de intervalos y de bolas y los verificadores de cobertura, corrió y supervisó el cómputo distribuido, llevó el diario de investigación y redactó este artículo. \textbf{Gemini} (Google) revisó el repositorio de forma independiente en tres rondas; su revisión y nuestra respuesta punto por punto están en \file{REVISION-GEMINI.md}. Los sistemas de IA no son autores. La responsabilidad por el contenido es del autor.
+
+\section*{Disponibilidad de datos y código}
+Todo el código, las fuentes de Lean, los registros de cada subcaja certificada, las listas de tareas, el diario de investigación (\file{journal/2026-11-28-lodos-activados.md}) y la revisión externa están en \repo. El script \file{reproducir.sh} recompila Lean desde cero, vuelve a correr los cálculos clave y los tres verificadores de cobertura, y termina con \texttt{TODO OK}.
+
+\appendix
+\input{es/a_params}
+\input{es/a_lean}
+\input{es/a_compute}
+\input{es/a_errors}
+
+\input{es/refs}
+\end{document}

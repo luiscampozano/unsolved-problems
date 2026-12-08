@@ -1,0 +1,20 @@
+\section{Reproducibilidad y revisión externa}\label{sec:verification}
+
+\subsection{Cómo reproducir los resultados}
+\begin{lstlisting}
+cd problems/activated-sludge-multistationarity
+pip install -r requirements.txt
+./reproducir.sh      # Lean desde cero + scripts clave + verificadores de cobertura
+\end{lstlisting}
+\file{reproducir.sh} recompila Lean desde cero (\texttt{lake build}, Lean v4.33.1 con Mathlib fijado en \file{lean/lakefile.toml}), imprime los axiomas de los diecinueve teoremas principales, comprueba que no haya \texttt{sorry}, vuelve a correr los testigos exactos y su estabilidad, las reducciones contra simulación, las pruebas con intervalos B4--B7, una subcaja de muestra de B8 y los tres verificadores de cobertura, y termina con \texttt{TODO OK}. El 7 de diciembre de 2026 el script completo se corrió desde cero en una máquina virtual de 2 núcleos: \texttt{TODO OK}, con los 19 teoremas dependiendo solo de los axiomas estándar y sin \texttt{sorry}. Las pruebas asistidas completas toman horas (B8--B10) o días (B8-T--B10-T) de máquina; cualquier subcaja puede volver a correrse desde las listas de tareas de \file{scripts/tareas/} y compararse con su registro guardado.
+
+\subsection{Revisión externa}
+Se encargó una revisión independiente a Gemini (Google), con la instrucción de buscar errores y no de confirmar, en tres rondas: (1) \file{reproducir.sh}, los modelos en Lean (fidelidad de las ecuaciones a ASM1 y ASM3, hipótesis) y los contraejemplos; (2) B8--B10, con pruebas de sabotaje y subcajas al azar; (3) B8-T--B10-T, los verificadores de cobertura, la novedad y la lectura de planta.
+
+\paragraph{Hallazgos.} 29 afirmaciones correctas (A1--A9, B1--B5, B7--B10, B8-T--B10-T, C1--C11), una dudosa (B6) y ninguna incorrecta. El revisor corrió todas las comprobaciones en Python de \file{reproducir.sh} (todas OK, incluidos los tres verificadores de cobertura), auditó a mano las fuentes de Lean (su máquina no tenía espacio en disco para compilar Mathlib; la compilación se hizo aparte, ver arriba), demostró subcajas adicionales dentro de la región de coexistencia para B8, B9, B10, B8-T, B9-T y B10-T, y saboteó los criterios principales de B8, B9, B10 y B8-T, que entonces dejaron de certificar, como debe ser. Confirmó los coeficientes de temperatura y consideró razonable el corte $N^*\le5$~mg N/L.
+
+\paragraph{La afirmación dudosa y su corrección.} En B6, la comprobación de signos de la prueba con intervalos se calculaba pero no entraba en la decisión, y las cajas de las coordenadas que valen exactamente cero cruzaban el cero. La prueba se corrigió como se describe en la sección~\ref{sec:B6} y pasa.
+
+\paragraph{Otras sugerencias adoptadas.} Tres advertencias para operadores (alcalinidad y pH, sedimentador real, amonio libre y ácido nitroso; sección~\ref{sec:plant}); dos observaciones prácticas sobre la propuesta experimental (meses de operación estable en P1 cerca del umbral; ensuciamiento de la membrana en P5); y referencias, que verificamos una por una (tres necesitaron corregir el año, la revista o el DOI).
+
+\paragraph{Cobertura: una lección.} Antes de la revisión, el autor preguntó si al revisor se le había dicho que B8-T y B10-T, a diferencia de B9-T, no tenían un verificador de cobertura independiente. Escribir ese verificador reveló un archivo de resumen dañado y una rebanada realmente sin cubrir en B8-T (sección~\ref{sec:temp}); ambos se corrigieron antes de la revisión. Contar ``$N$ de $N$ tareas demostradas'' no basta: la cobertura hay que comprobarla con los bordes exactos de las cajas.

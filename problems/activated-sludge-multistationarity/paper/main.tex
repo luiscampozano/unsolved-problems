@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareRobustCommand{\lean}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Sin}{S_{\mathrm{in}}}
+\newcommand{\Osat}{O_{\mathrm{sat}}}
+\newcommand{\XH}{X_{H}}
+\newcommand{\XA}{X_{A}}
+\newcommand{\SRT}{\mathrm{SRT}}
+\newcommand{\HRT}{\mathrm{HRT}}
+\newcommand{\kLa}{k_La}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/activated-sludge-multistationarity}}
+
+\title{Multiple steady states in activated sludge models (ASM1 and ASM3):\\ uniqueness theorems verified in Lean~4,\\ interval-arithmetic counterexamples, and computer-assisted proofs\\ for realistic operation between 10 and 20\,$^\circ$C}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{7 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Can an activated sludge tank, with the same influent, the same air supply and the same sludge age, settle in two different steady states, for example one that nitrifies and one that does not? We study this question for the models of the International Water Association (ASM1 and ASM3) in a completely mixed tank with an ideal settler, and give answers of three kinds, each with the level of verification stated. \emph{(i) Uniqueness theorems in Lean~4.} Nineteen theorems, checked by the Lean kernel with Mathlib and only the standard axioms, classify the heterotrophic core of ASM1 and of ASM3 (one steady state with biomass when the influent readily biodegradable substrate can sustain the biomass; otherwise zero or two, never more than two), prove that seeding by influent heterotrophs restores uniqueness, and prove uniqueness and the absence of nitrification hysteresis for heterotrophs, nitrifiers and nitrogen at fixed dissolved oxygen and at fixed $\kLa$, under explicit conditions that hold for the published ASM1 and BSM1 parameter sets at every sludge age. \emph{(ii) Counterexamples.} Exact rational witnesses with exact Routh--Hurwitz stability, and interval-arithmetic proofs (Krawczyk operator plus Hurwitz determinants evaluated in intervals), show that multiplicity does occur: with a sterile particulate influent (ASM1 and ASM3), with simultaneous denitrification in a single tank (two and three coexistence states, two of them stable, persisting under small seeding), and in the full twelve-process ASM3 with nitrifiers at fixed $\kLa$ (a nitrifying state and a non-nitrifying state at $O\approx 0.02$~mg/L, both stable). All counterexamples need implausible parameters or unrealistic sludge. \emph{(iii) Computer-assisted proofs for realistic operation.} Using ball arithmetic (Arb), second-order automatic differentiation, centred forms and adaptive subdivision, we prove that for the published ASM3 kinetics (B8), for ASM1 with exact ammonification and BSM1 kinetics (B9) and for simultaneous denitrification with seeding and BSM1 kinetics (B10), over realistic ranges of sludge age, load, hydraulic retention time and aeration, there is at most one nitrifying steady state among those that treat the water, and no nitrification hysteresis. We then extend the three proofs to every temperature between 10 and 20\,$^\circ$C with the published temperature corrections (B8-T, B9-T, B10-T), certifying more than $6.6\times 10^8$ cells on GitHub Actions, a cloud virtual machine and local sessions, with independent coverage verifiers. An external review by a second AI system found 29 claims correct, one doubtful (fixed) and none incorrect. We close with what this means for plant operators and with five falsifiable predictions for laboratory reactors.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{en/s1_intro}
+\input{en/s2_models}
+\input{en/s3_methods}
+\input{en/s4_lean}
+\input{en/s5_counter}
+\input{en/s6_cap}
+\input{en/s7_temp}
+\input{en/s8_numeric}
+\input{en/s9_plant}
+\input{en/s10_experiment}
+\input{en/s11_verification}
+\input{en/s12_discussion}
+
+\section*{Contributions}
+\textbf{Luis Campozano} (chemical engineer, with professional experience in water treatment) conceived and directed the project, chose the problem and its plant-oriented framing, decided its scope at each stage (including the extension to realistic operation and to 10--20\,$^\circ$C), set the verification standard (every claim either proved in Lean, proved with rigorous interval or ball arithmetic, or explicitly labelled as numerical evidence), provided and supervised the computing resources (GitHub Actions and an Oracle Cloud virtual machine), approved every decision that changed a statement or cancelled computation, and commissioned the external review. \textbf{Claude} (Anthropic, Claude Opus 5.5), working as an AI agent under his direction, derived the reduced models, wrote the Lean proofs, the interval and ball-arithmetic programs and the coverage verifiers, ran and supervised the distributed computation, kept the research diary, and drafted this paper. \textbf{Gemini} (Google) reviewed the repository independently in three rounds; its review and our point-by-point response are in \file{REVISION-GEMINI.md}. The AI systems are not authors. Responsibility for the content rests with the author.
+
+\section*{Data and code availability}
+All code, Lean sources, logs of every certified sub-box, task lists, the research diary (\file{journal/2026-11-28-lodos-activados.md}) and the external review are at \repo. The script \file{reproducir.sh} rebuilds the Lean development from scratch, reruns the key computations and the three coverage verifiers, and ends with \texttt{TODO OK}.
+
+\appendix
+\input{en/a_params}
+\input{en/a_lean}
+\input{en/a_compute}
+\input{en/a_errors}
+
+\input{en/refs}
+\end{document}

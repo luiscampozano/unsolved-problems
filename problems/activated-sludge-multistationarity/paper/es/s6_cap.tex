@@ -1,0 +1,62 @@
+\section{Pruebas asistidas por computadora para operación realista (B8--B10)}\label{sec:cap}
+
+Los contraejemplos de la sección~\ref{sec:counter} viven en rincones del espacio de parámetros. La pregunta para la práctica es si la unicidad vale con la cinética \emph{publicada} y una operación \emph{realista}. Una prueba en Lean para todos los parámetros es imposible ahí (B4--B7 son contraejemplos en las mismas clases de modelos), así que demostramos los enunciados con la cinética publicada fija, sobre cajas de condiciones de operación, con el método de la sección~\ref{sec:capmethod}. En todos, ``cualquier TRH'' es posible porque, a edad de lodo fija y con $\kappa=\kLa\cdot\HRT$ (o $\kLa/D$), las ecuaciones de equilibrio no dependen de $D$ por separado (A3); las pruebas toman $D=1$. Las tres pruebas incluyen el oxígeno que sale con el efluente.
+
+\subsection{B8: ASM3 con nitrificantes y aireación fija, cinética publicada}
+
+\begin{claim}[B8]
+ASM3 aerobio con almacenamiento, nitrificantes y nitrógeno, $\kLa$ fijo, cinética de ASM3 por defecto a 20\,$^\circ$C \cite{ASM3}. Para todo $\SRT\in[3, 30]$~d, $S_{S,\mathrm{in}}\in[20, 300]$ y $X_{S,\mathrm{in}}\in[20, 500]$~mg DQO/L, $N_{\mathrm{in}} = \nu\,(S_{S,\mathrm{in}} + X_{S,\mathrm{in}})$ con $\nu\in[0,06;\,0,2]$, todo TRH y todo $\kLa$, entre los equilibrios con heterótrofos y $S_S$ efluente $\le5$~mg DQO/L: hay a lo más uno con nitrificantes, a lo más uno sin ellos, y si existe el que nitrifica, el otro es invadible (sin histéresis de nitrificación).
+\end{claim}
+
+\paragraph{Reducción.} Con $O$ fijo el núcleo heterótrofo sale en forma cerrada: el cociente $r = X_S/\XH$ es la raíz positiva de $\theta d r^2 + (k_H - \kappa(1-\theta) + \theta d K_X) r - \kappa K_X(1-\theta) = 0$ con $\theta = (\Sin - S)/K$; $S$ decrece con $O$ (es suma y producto de factores positivos que decrecen con el factor aerobio), así que el conjunto $\{S\le S_{\max}\}$ es un intervalo $[O_S, \Osat)$. Los estados de coexistencia son las raíces de $\kLa = D\,[q(O) + O/(\Osat - O)]$, donde $q(O)$ es la demanda de oxígeno dividida entre $\Osat - O$; los estados solo con heterótrofos son las raíces de la misma ecuación con $q_H$ (demanda de los heterótrofos solos). La reducción se comparó con ASM3 completo sin procesos anóxicos ($i_{N,SS} = i_{N,XS} = 0$): los estados coinciden hasta $10^{-4}$ y la demanda de oxígeno es igual a la suma de los procesos; el término del efluente $D\,O$ es creciente e igual para $q$ y $q_H$, así que no afecta el argumento.
+
+\paragraph{Condiciones certificadas.} En cada celda (oxígeno $O$, $d$, $S_{S,\mathrm{in}}$, $X_{S,\mathrm{in}}$, $\nu$) se certifica, con jets de segundo orden y formas centradas:
+\begin{itemize}[leftmargin=*]
+\item[(Q)] $q$ estrictamente creciente donde puede haber coexistencia: $\mathrm{Num}'(\Osat - O) + \mathrm{Num} > 0$;
+\item[(H)] $q_H$ estrictamente creciente donde existe el núcleo heterótrofo;
+\item[(G)] $g(O) = N_{\mathrm{in}} - N^*(O) - \beta\XH$ (numerador de $\XA$) cruza el cero a lo más una vez y hacia arriba: $g'>0$ en los ceros de $g$;
+\item[(P)] $N_h = N_{\mathrm{in}} - \beta\XH > 0$ (el amonio no se agota).
+\end{itemize}
+Con (Q) y (G) hay a lo más un estado de coexistencia. Con (H), (G), (P) y $q>q_H$ donde $\XA>0$ (el núcleo heterótrofo de ASM3 no depende de $\XA$): si hay coexistencia en $O_c$, todo estado solo con heterótrofos tiene $O_h > O_c$, $g(O_h) > 0$ y es invadible. Las celdas se descartan solo si son certificadamente no factibles.
+
+\paragraph{Obstáculos y cómo se quitaron.} (1) $g'$ es casi cero con oxígeno alto: (G) solo hace falta en los ceros de $g$, lo que subió el volumen certificado por minuto de 0,04~\% a 15~\%. (2) Cerca del umbral de los nitrificantes $N^* = K_{NH}m_A/\mathrm{via}_A$ es empinado; la identidad exacta $-N^{*\prime} = K_{NH}\mu_A d\,\tau_A'/\mathrm{via}_A^2>0$ separa el criterio en términos de signo conocido. Una bola $x\cdot x$ pierde el signo cuando el radio es comparable al centro (Arb multiplica los factores como independientes); se reemplazó por $[\mathrm{lo}^2,\mathrm{hi}^2]$. (3) En la frontera $N^*\approx N_{\mathrm{in}}$ el polinomio sin división $h_B = (N_{\mathrm{in}} - \beta\XH)\mathrm{via}_A - K_{NH}m_A$ ($h_B\ge0\Leftrightarrow g\ge0$) reemplaza a $g$. (4) En el umbral de viabilidad de los heterótrofos, el polinomio sin división $h_S = Y_{STO}(\kappa - c\tau)\,\mathrm{via}_H$ (identidad comprobada con SymPy) decide la viabilidad. (5) La frontera $S = S_{\max}$ está mal condicionada con oxígeno muy bajo; el enunciado usa $S_{\max}=5$~mg DQO/L (``la planta trata''; los estados de B6 tienen 2,2 y 0,26), lo que reduce la derivada unas diez veces. (6) Por debajo de $O = 0,003$~mg/L los heterótrofos no son viables para ningún $\SRT\le30$~d: $(\mu_H - b_H)\tau(0,003) = 0,0266 < 1/30$.
+
+\paragraph{Resultado.} Corrida dos veces en máquinas distintas con particiones distintas: en local, 4\,394\,492 celdas, 0 sin certificar, cubriendo $O\in[0,003;\,8]\times\SRT\in[3, 30]$ con cinco subcajas y una rama de TRS alta; y en GitHub Actions, 100 subcajas (partidas también en $S_{S,\mathrm{in}}$), 4\,826\,518 celdas, 100/100 \texttt{DEMOSTRADO}. Registros en \file{scripts/datos/fase9/}.
+
+\subsection{B9: ASM1 con amonificación exacta y aireación fija, cinética BSM1}
+
+\begin{claim}[B9]
+Modelo L2.4 con amonificación exacta ($X_{ND}\to S_{ND}\to S_{NH}$) y $\kLa$ fijo, cinética BSM1 a 15\,$^\circ$C (con $k_a = 0,05$), afluente con la composición de BSM1 escalada por $s\in[0,25;\,1,75]$, sin siembra, $\SRT\in[3, 30]$~d, todo TRH y todo $\kLa$, con el término de oxígeno del efluente: entre los equilibrios con $S_S$ efluente $\le5$~mg DQO/L, hay a lo más uno con nitrificantes, a lo más uno sin ellos, y no hay histéresis de nitrificación.
+\end{claim}
+
+\paragraph{Reducción.} Con $O$ fijo, $S^*$ y $N^*$ salen de las tasas de crecimiento y el estado de coexistencia es la raíz de una ecuación escalar $F=0$ (L2.1 exacto). Usamos $u = m_H/Y_H - G = c/\XH\in(0,m_H/Y_H)$ como variable de la raíz, con $G = k_h r/(K_X + r)$, para que $\XH = c/u$ sin cancelaciones. La reducción se validó contra la EDO de ocho estados con $\kLa$ fijo y oxígeno en el efluente: $q = \kLa/D$ hasta $10^{-14}$.
+
+\paragraph{Condiciones certificadas.} En cada celda $(O, d, s)$, con la raíz $t(O,d,s)$ de $F=0$ encerrada por cambio de signo y sus derivadas por el teorema de la función implícita:
+(Q) $q(O) = [a_H\XH + a_A\XA + O]/(\Osat - O)$ estrictamente creciente donde $\XA\ge0$;
+(H) $q_H(O) = [a_H X_{H0} + O]/(\Osat - O)$ estrictamente creciente (estado solo con heterótrofos, núcleo L1.3);
+(GA) $\XA(O)$ cruza el cero a lo más una vez y hacia arriba;
+(GH) $g_H(O) = N_h(O) - N^*(O)$ (tasa de invasión de los nitrificantes en el estado solo con heterótrofos), igual.
+La unicidad de la raíz a $O$ fijo se demuestra aparte: para la coexistencia, $F$ es estrictamente monótona en $u$ (\file{fase10\_monotonia.py}, celdas en $(O,d,s,u)$, con una cota analítica para $u\to0$); para el núcleo solo con heterótrofos, con el teorema de Lean \lean{L13\_unique}. Un cero de $\XA$ es un cero de $g_H$ (en $\XA=0$ las ecuaciones de coexistencia son las del estado solo con heterótrofos más $N=N^*$); como ambos cruzan una sola vez y hacia arriba, coinciden y $\{\XA>0\} = \{g_H>0\}$. Con $\XH\ge X_{H0}$ (lema de Lean \lean{XH\_mono}: el decaimiento de los nitrificantes agrega sustrato), $q > q_H$ en la coexistencia. Entonces hay a lo más un estado de coexistencia, a lo más uno solo con heterótrofos, y si hay coexistencia en $O_c$, el estado solo con heterótrofos tiene $O_h>O_c$, $g_H(O_h)>0$ y es invadible.
+
+\paragraph{Obstáculos.} La cancelación en $\XH = c/(m_Y - G)$ (quitada con la variable $u$); el umbral de los heterótrofos con $S^*\to\Sin$ (mismo corte $S_S\le5$ que en B8); el umbral de los nitrificantes $\mathrm{via}_A = 0$, tratado con la cota analítica $\XH\le X^*$, que da $N_{\max}$ y $\mathrm{via}_A\ge K_{NH}m_A/N_{\max}$ en toda raíz con $\XA\ge0$ (una prueba de ``no hay coexistencia'' y un recorte de la celda); y la memoria agotada en tres máquinas cuando la lista de celdas fallidas crecía sin tope (se acotó).
+
+\paragraph{Resultado.} En GitHub Actions: prueba principal 80/80 subcajas, 8\,258\,355 celdas; monotonía 80/80 subcajas, 277\,910 celdas; 0 sin certificar. Registros en \file{scripts/datos/fase10/}. La condición de A9 (unicidad con oxígeno fijo) vale hasta $1,75\times$ BSM1 (cociente 1,06), lo que fijó el rango de $s$.
+
+\subsection{B10: desnitrificación simultánea con siembra, cinética BSM1}
+
+\begin{claim}[B10]
+Modelo L2.3 con siembra y $\kLa$ fijo, cinética BSM1 con el decaimiento simple equivalente ($b_H = 0,3\,(1 - 0,67\cdot0,92)\approx0,115$), afluente tipo BSM1 escalado por $s\in[0,25;\,1,75]$ con su propia siembra $X_{H,\mathrm{in}} = 28,17\,s$, $\SRT\in[3, 30]$~d, $\kappa = \kLa\cdot\HRT\in[2, 400]$, todo TRH, con oxígeno en el efluente: hay a lo más un estado de coexistencia con amonio efluente $N^*\le5$~mg N/L, exactamente un estado sin nitrificantes, y si hay coexistencia, ese estado es invadible (sin histéresis).
+\end{claim}
+
+\paragraph{Reducción.} Con $O$ fijo, $\Psi(O,S)$ es estrictamente creciente en $S$, así que la coexistencia tiene una raíz única $S_c(O)$; sin nitrificantes $NO = 0$ y $S_H(O)$ es la raíz única de la ecuación de siembra. La prueba usa $NO$ (nitrato) como variable de la raíz, con $S$ explícita de una cuadrática (discriminante recortado en 0) y una sola aparición de $NO$ en $y = 1 - K_{NO}/(K_{NO} + NO)$. Validada contra la EDO hasta $10^{-13}$.
+
+\paragraph{Condiciones certificadas.} En cada celda $(O,d,\kappa,s)$:
+(G) $G(O) = m_A\XA/Y_A - c_1R(1-\phi) - NO$ tiene $G'>0$ en sus ceros, donde $\XA>0$ y $NO\ge0$;
+(GA) $\XA(O)$ a lo largo de la coexistencia tiene $\XA'>0$ en sus ceros;
+(GN) $NO(O)$ tiene $NO'<0$ en sus ceros (así $\{NO\ge0\}$ es un intervalo $O\le O_0$);
+(GH) $g_H(O) = N_{\mathrm{in}} - N^*(O) - i_{XB}Y_H(\Sin - S_H(O))$ tiene $g_H'>0$ en sus ceros.
+Con (G), (GA), (GN) hay a lo más un estado de coexistencia; el estado sin nitrificantes es único por un argumento analítico de monotonía. La ausencia de histéresis es analítica más (GH): en la coexistencia $\kappa(\Osat - O_c) - O_c = 2,86\,NO + \frac{1-Y_H}{Y_H}R_c + c_4m_A\XA$, y como $NO\ge0\Leftrightarrow S_c\le S_H(O_c)$, $R_c\ge R_H(O_c)$; entonces el estado sin nitrificantes tiene $O_h>O_c$ y $g_H(O_c)\ge q\,m_A\XA>0$, así que $g_H(O_h)>0$: es invadible. Como $N^*$ decrece con $O$, $\{N^*\le N_{\max}\}$ es un intervalo.
+
+\paragraph{El corte $N^*\le5$~mg N/L.} Cerca de $N^*\approx9$~mg N/L hay un punto triple transcrítico ($\XA = NO = g_H = 0$) donde los encierros no convergen. El enunciado trata de plantas que nitrifican; BSM1 exige amonio efluente $\le4$~mg N/L, y un estado con 5--10~mg N/L ya no cumple esa norma. Las piezas cerca del punto triple se corrieron con $N_{\max}=5$; las piezas certificadas con $N_{\max}=10$ implican el enunciado con 5, así que la afirmación se enuncia con 5 en toda la caja. El revisor externo consideró razonable este corte.
+
+\paragraph{Resultado.} 261 subcajas (19 locales, 242 en GitHub Actions), 10\,702\,267 celdas, 0 sin certificar; \file{fase11\_cobertura.py} verifica que la unión cubre $O\in[0,003;\,7,99]\times\SRT\in[3, 30]\times\kappa\in[2, 400]\times s\in[0,25;\,1,75]$. Con $\kappa\le400$ todo equilibrio cumple $O\le\kappa\Osat/(\kappa+1)\le7,98$, así que basta $O\le7,99$.

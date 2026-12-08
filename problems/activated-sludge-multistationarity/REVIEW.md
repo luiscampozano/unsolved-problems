@@ -2,7 +2,7 @@
 
 **Proyecto:** varios estados estacionarios en lodos activados (ASM1 y ASM3).
 **Repositorio:** `luiscampozano/unsolved-problems`, carpeta `problems/activated-sludge-multistationarity/`.
-**Autores previstos del paper:** Ing. Luis Campozano, MBA; Claude; Gemini.
+**Autor del paper:** Ing. Luis Campozano, MBA (Claude y Gemini figuran en la sección de Contribuciones, no como autores).
 **Diario completo** (incluye los errores y cómo se corrigieron): `journal/2026-11-28-lodos-activados.md`.
 
 ## 1. Qué se te pide

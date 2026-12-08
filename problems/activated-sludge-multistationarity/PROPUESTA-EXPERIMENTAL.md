@@ -1,7 +1,7 @@
 # Propuesta experimental: poner a prueba la teoría en reactores reales
 
 **Para:** grupos con reactores de laboratorio o piloto, u operadores con datos históricos de planta.
-**Autores de la teoría:** Ing. Luis Campozano, MBA; Claude; Gemini. Resultados y pruebas en `README.md` y `REVIEW.md`.
+**Autor:** Ing. Luis Campozano, MBA (con Claude y Gemini; ver Contribuciones del paper). Resultados y pruebas en `README.md` y `REVIEW.md`.
 
 Las pruebas de este trabajo dicen qué hace el **modelo** (ASM1/ASM3 con sedimentador ideal). Si una planta real se
 comporta igual es una pregunta experimental. Esta propuesta convierte cada resultado en una predicción que un

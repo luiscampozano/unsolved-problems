@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Multiple steady states in activated sludge models (ASM1 and ASM3): uniqueness theorems verified in Lean 4, interval-arithmetic counterexamples, and computer-assisted proofs for realistic operation between 10 and 20 °C",
+    "creators": [
+      {
+        "name": "Campozano, Luis",
+        "orcid": "0009-0008-4424-9090"
+      }
+    ],
+    "publication_date": "2026-12-07",
+    "description": "<p>Can an activated sludge tank, with the same influent, air supply and sludge age, settle in two different steady states, for example one that nitrifies and one that does not? We study this for the IWA models ASM1 and ASM3 in a completely mixed tank with an ideal settler. (i) Nineteen uniqueness theorems verified in Lean 4 with Mathlib classify the heterotrophic core of ASM1 and ASM3, show that influent heterotrophs restore uniqueness, and prove uniqueness and the absence of nitrification hysteresis at fixed oxygen and at fixed kLa under explicit conditions that hold for the ASM1 and BSM1 parameter sets. (ii) Exact rational witnesses and interval-arithmetic proofs (Krawczyk operator and Hurwitz determinants) show multiplicity with sterile particulate influent, with simultaneous denitrification in one tank, and in the full twelve-process ASM3 with nitrifiers; all require implausible parameters or unrealistic sludge. (iii) Computer-assisted proofs with Arb ball arithmetic show that, for the published ASM3 kinetics, for ASM1 with exact ammonification and BSM1 kinetics, and for simultaneous denitrification with seeding and BSM1 kinetics, over realistic operating ranges, there is at most one nitrifying steady state and no nitrification hysteresis, at every temperature between 10 and 20 °C (more than 6.6×10^8 certified cells, with independent coverage verifiers). The paper is in English and Spanish and includes guidance for plant operators and five falsifiable experimental predictions.</p><p>Author: Ing. Luis Campozano, MBA. The models, proofs, programs and first draft were produced by Claude (Anthropic, Claude Opus 5.5) as an AI agent under the author's direction; Gemini (Google) reviewed the repository independently. See the Contributions section.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "activated sludge",
+      "ASM1",
+      "ASM3",
+      "BSM1",
+      "BSM2",
+      "multiple steady states",
+      "nitrification hysteresis",
+      "wastewater treatment",
+      "formal verification",
+      "Lean 4",
+      "interval arithmetic",
+      "computer-assisted proof",
+      "ball arithmetic"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/luiscampozano/unsolved-problems/tree/main/problems/activated-sludge-multistationarity",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.1016/S0273-1223(98)00785-9",
+        "relation": "cites",
+        "scheme": "doi"
+      }
+    ],
+    "language": "eng"
+  }
+}

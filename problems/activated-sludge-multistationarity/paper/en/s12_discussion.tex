@@ -1,0 +1,26 @@
+\section{Discussion, limitations and open problems}\label{sec:discussion}
+
+\paragraph{What is proved, and about what.} Every statement is about a mathematical model: a completely mixed tank with an ideal settler and the IWA kinetics. The Lean theorems hold for all parameters satisfying their hypotheses; the interval proofs for specific rational parameters; the computer-assisted proofs for fixed published kinetics (at each temperature between 10 and 20\,$^\circ$C) over boxes of operating conditions. The trusted base is the Lean kernel and Mathlib for A1--A9; outward-rounded interval arithmetic (\texttt{mpmath.iv}) for B4--B7; the Arb library for B8--B10 and their temperature versions; and, for all, the correspondence between the code and the intended models, which was reviewed by hand, by symbolic computation, by comparison with simulations of the full ODEs, and externally.
+
+\paragraph{Limitations.}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Model simplifications.} Instantaneous ammonification in A5 and A7 (removed in A9 and B9); simple decay in A6; no anoxic growth in A5, A7, B8 and B9; no alkalinity, pH or inhibition by free ammonia and nitrous acid; ideal settler. The reduction of model F6 used in B8 has no anoxic processes and no nitrogen content of $S_S$ and $X_S$ (the B6 counterexample was therefore proved in the full ASM3).
+\item \textbf{The hypothesis $S<\Sin$} in A7 and A8 is part of the equilibrium definition. It is physically natural, and in ASM3 it is necessary (B2), but it restricts the statements.
+\item \textbf{Stability} is exact for the witnesses and interval-based for L2.3 and B6, but not formalised in Lean; the stability of washout in L1.3 and ASM3 is not analysed, because Contois hydrolysis is not differentiable at $X = 0$.
+\item \textbf{Statement thresholds.} B8--B10 speak about the states in which the plant treats ($S_S\le5$~mg COD/L) and, for B10, nitrifies ($N^*\le5$~mg N/L). Near $N^*\approx9$~mg N/L in B10 there is a transcritical triple point that we did not resolve.
+\item \textbf{Kinetics.} B8--B10 are proved for one published parameter set each (with its temperature correction). With all kinetic parameters varying we have only numerical evidence (C4, C6, C10); the cost of brute force is at least $4^{13}$ times B8. Temperatures above 20\,$^\circ$C (warm climates, for example coastal Ecuador) and below 10\,$^\circ$C are not covered.
+\item \textbf{One SMT result} (L2.2 with $\gamma<0$, Z3 unsatisfiable) has no certificate and is listed only as evidence.
+\item \textbf{Novelty} was checked by literature search (Section~\ref{sec:intro}) and by the external review; we found no previous rigorous classification of the IWA models, but cannot exclude results in reports or theses not indexed.
+\end{itemize}
+
+\paragraph{Open problems.}
+\begin{enumerate}[leftmargin=*]
+\item Uniqueness for B8--B10 with the kinetic parameters varying over realistic ranges. An analytic route looks more promising than brute force: at a zero of $g$ in B8, $N^* = n$ and $-N^{*\prime} = n\mu_A d\tau_A(1-\tau_A)/(O\,m_A\mathrm{via}_A)$, which does not depend on $K_{NH}$, so $K_{NH}$ drops out of (G) and $\mu_A$ enters monotonically; condition (Q) still involves all parameters.
+\item Temperatures above 20\,$^\circ$C, where the published corrections are extrapolations.
+\item The triple point near $N^*\approx9$~mg N/L in B10.
+\item Formalising in Lean the interval and ball-arithmetic arguments (or their certificates), and the Routh--Hurwitz stability criteria.
+\item Coupling the reactor with a real settler model, where multiplicity of the clarifier itself is known \cite{BurgerKarlsenTowers2005,DiehlFaras2013}.
+\item Experimental tests of P1--P5 (Section~\ref{sec:experiment}).
+\end{enumerate}
+
+\paragraph{Conclusion.} For the activated sludge models of the IWA, multiple steady states are possible but confined to corners: sterile particulate influent, simultaneous denitrification with heterotrophs barely viable and very low air, and ASM3 with an unrealistic sludge. For ordinary influent, seeding and sufficient readily biodegradable substrate guarantee one steady state (proved in Lean for every parameter value), and for the published kinetics and realistic operation, between 10 and 20\,$^\circ$C, there is at most one nitrifying state and no nitrification hysteresis (proved with rigorous ball arithmetic). An operator facing a plant that does not recover nitrification should, according to the models, look for slow regrowth or for mechanisms outside the models, and reseed rather than wait.

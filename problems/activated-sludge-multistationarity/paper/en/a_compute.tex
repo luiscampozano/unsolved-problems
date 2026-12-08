@@ -1,0 +1,21 @@
+\section{Computational record}\label{app:compute}
+
+{\footnotesize\begin{longtable}{@{}L{0.08\textwidth}L{0.32\textwidth}L{0.30\textwidth}L{0.24\textwidth}@{}}
+\toprule
+Claim & Program & Sub-boxes and cells & Coverage check\\
+\midrule\endhead
+B4, B5 & \file{fase2\_L23\_krawczyk.py} & 2 and 3 Krawczyk boxes, 150 digits & disjoint boxes\\
+B6 & \file{fase6\_asm3\_kla\_krawczyk.py} & 3 boxes in 10 variables, 200 digits; reduced Krawczyk for zero coordinates & disjoint boxes\\
+B7 & \file{fase8\_L23\_siembra\_krawczyk.py} & 3 boxes, 60 digits & disjoint boxes\\
+B8 & \file{fase9\_asm3\_kla\_prueba.py} & local: 4,394,492 cells; GitHub: 100 sub-boxes, 4,826,518 cells & two independent partitions\\
+B9 & \file{fase10\_prueba.py}, \file{fase10\_monotonia.py} & 80 + 80 sub-boxes; 8,258,355 + 277,910 cells & by construction of the lists\\
+B10 & \file{fase11\_prueba.py} & 261 sub-boxes; 10,702,267 cells & \file{fase11\_cobertura.py}\\
+B8-T & \file{fase12\_asm3\_kin\_prueba.py} & 1,137 proved boxes (292 low-O + 128 high-O + refinements + 3 slices); $\ge4.5\times10^8$ cells & \file{verificar\_b8t\_b10t.py}\\
+B9-T & \file{fase13\_L24amon\_temp.py}, \file{fase13v\_umbral.py}, \file{fase13\_monotonia\_temp.py} & 80 monotonicity + 1,674 main + 5,767 layer boxes; $\ge1.9\times10^8$ cells & \file{verificar\_b9t.py}\\
+B10-T & \file{fase14\_L23siembra\_temp.py}, \file{fase14n\_capa.py} & 2,095 boxes (2,060 with the new coordinate); $\ge2.9\times10^7$ cells & \file{verificar\_b8t\_b10t.py}\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{Machines.} GitHub Actions runners (4 cores each, jobs of up to 355 minutes, at most 256 jobs per run; at most 8 machines at a time until 2 December and 16 from 3 December, by the author's decision), one Oracle Cloud Always Free virtual machine (VM.Standard.A1.Flex, 2 ARM cores, 12~GB, each core about 2.2 times slower than a GitHub core), and the agent's sessions (2 cores). Tasks were distributed as lists of commands (\file{scripts/tareas/}); runs, cancellations and relaunches were recorded in the diary. Results are stored as one log per sub-box (\file{scripts/datos/}); Oracle results are summarised in tab-separated files, because its remote command interface returns only about 1~KB per call.
+
+\paragraph{Timeline.} 28--29 November: models, Lean theorems, counterexamples, numerical searches, B8. 29--30 November: B9 and B10. 30 November--2 December: temperature versions, guided splitting, contracted enclosures, the threshold layer of B9-T. 3--7 December: completion of B8-T (5 December), B10-T (6 December) and B9-T (7 December), coverage verifiers, external review and corrections.

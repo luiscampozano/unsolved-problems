@@ -1,0 +1,55 @@
+\section{Parameter values}\label{app:params}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Parameter & Meaning & ASM1 (20\,$^\circ$C) & BSM1 (15\,$^\circ$C) & BSM1 at 10\,$^\circ$C (BSM2)\\
+\midrule
+$\mu_H$ & max.\ heterotroph growth [d$^{-1}$] & 6.0 & 4.0 & 3.0\\
+$K_S$ & half-saturation, $S_S$ [g COD/m$^3$] & 20 & 10 & 10\\
+$K_{OH}$ & half-saturation, O$_2$ (heterotrophs) & 0.2 & 0.2 & 0.2\\
+$K_{NO}$ & half-saturation, nitrate & 0.5 & 0.5 & 0.5\\
+$b_H$ & heterotroph decay [d$^{-1}$] & 0.62 & 0.3 & 0.2\\
+$\eta_g$ & anoxic growth factor & 0.8 & 0.8 & 0.8\\
+$k_h$ & max.\ hydrolysis [d$^{-1}$] & 3.0 & 3.0 & 2.5\\
+$K_X$ & half-saturation, hydrolysis & 0.03 & 0.1 & 0.1\\
+$\mu_A$ & max.\ nitrifier growth [d$^{-1}$] & 0.8 & 0.5 & 0.3\\
+$K_{NH}$ & half-saturation, ammonium & 1.0 & 1.0 & 1.0\\
+$K_{OA}$ & half-saturation, O$_2$ (nitrifiers) & 0.4 & 0.4 & 0.4\\
+$b_A$ & nitrifier decay [d$^{-1}$] & 0.05$^\ast$ & 0.05 & 0.03\\
+$k_a$ & ammonification [m$^3$/(g COD$\cdot$d)] & 0.08 & 0.05 & 0.04\\
+$Y_H$, $Y_A$ & yields & 0.67, 0.24 & 0.67, 0.24 & same\\
+$f_P$ & inert fraction of decay & 0.08 & 0.08 & same\\
+$i_{XB}$, $i_{XP}$ & N content of biomass, inert & 0.086, 0.06 & 0.08, 0.06 & same\\
+$\Osat$ & O$_2$ saturation [g/m$^3$] & 8 & 8 & 8.99 (APHA scaling)\\
+\bottomrule
+\end{tabular}
+\caption{ASM1 and BSM1 parameters. B10 uses the equivalent simple decay $b_H = 0.3\,(1 - 0.67\,(1-0.08))\approx0.115$~d$^{-1}$. $^\ast$The condition of A9 was also checked with the ASM1 set using $b_A=0.2$ (\file{fase7\_L21\_amon\_cond.py}). B10 lumps readily and slowly biodegradable COD in $\Sin$ and all nitrogen in $N_{\mathrm{in}}$.}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & Meaning & 20\,$^\circ$C & 10\,$^\circ$C\\
+\midrule
+$k_H$ & hydrolysis [d$^{-1}$] & 3.0 & 2.0\\
+$K_X$ & hydrolysis saturation & 1.0 & 1.0\\
+$k_{STO}$ & storage rate [d$^{-1}$] & 5.0 & 2.5\\
+$K_{O2}$, $K_S$, $K_{STO}$ & saturation constants & 0.2, 2.0, 1.0 & same\\
+$\mu_H$ & heterotroph growth [d$^{-1}$] & 2.0 & 1.0\\
+$b_H$, $b_{STO}$ & aerobic endogenous respiration [d$^{-1}$] & 0.2, 0.2 & 0.1, 0.1\\
+$\mu_A$ & nitrifier growth [d$^{-1}$] & 1.0 & 0.35\\
+$K_{A,NH4}$, $K_{A,O2}$ & nitrifier saturation & 1.0, 0.5 & same\\
+$b_A$ & nitrifier respiration [d$^{-1}$] & 0.15 & 0.05\\
+$Y_{STO}$, $Y_H$, $Y_A$ & yields & 0.85, 0.63, 0.24 & same\\
+$f_{XI}$, $i_{N,BM}$, $i_{N,XI}$ & fractions & 0.2, 0.07, 0.02 & same\\
+\bottomrule
+\end{tabular}
+\caption{ASM3 aerobic parameters used in B8 and B8-T \cite{ASM3}. The full ASM3 of B6 also uses the anoxic parameters and $i_{N,SI}=0.01$, $i_{N,SS}=0.03$, $i_{N,XS}=0.04$; B6 changes some kinetic values (rounded rationals in \file{fase6\_asm3\_kla\_krawczyk.py}).}
+\end{table}
+
+\paragraph{BSM1 influent used in B9 (scaled by $s$).} $\Sin = 69.5$, $X_{S,\mathrm{in}} = 202.32$~g COD/m$^3$, $N_{\mathrm{in}} = 31.56$, $S_{ND,\mathrm{in}} = 6.95$, $X_{ND,\mathrm{in}} = 10.59$~g N/m$^3$, no heterotrophs. In B10 the BSM1-type influent is $\Sin = 271.82 = 69.5 + 202.32$ (biodegradable COD lumped, as in the reduced model), $N_{\mathrm{in}} = 49.1$ (total nitrogen) and $X_{H,\mathrm{in}} = 28.17$, all scaled by $s$.
+
+\paragraph{Temperature formulas.} ASM3: $p(T) = p_{20}(p_{10}/p_{20})^{(20-T)/10}$. BSM2: $p(T) = p_{15}\exp(\ln(p_{15}/p_{10})(T-15)/5)$. $\Osat(T) = 8\,f(T)/f(T_{\mathrm{ref}})$ with $f(T) = 14.652 - 0.41022\,T + 0.007991\,T^2 - 0.000077774\,T^3$ (mg/L, fresh water) and $T_{\mathrm{ref}} = 20$\,$^\circ$C (ASM3) or 15\,$^\circ$C (BSM1).

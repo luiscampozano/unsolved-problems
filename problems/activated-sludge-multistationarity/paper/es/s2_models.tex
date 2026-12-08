@@ -1,0 +1,69 @@
+\section{Modelos y definiciones}\label{sec:models}
+
+\subsection{El tanque y el sedimentador}
+Todos los modelos describen un tanque aireado completamente mezclado seguido de un sedimentador ideal con recirculación y purga de lodos. En esa configuración los componentes solubles salen con la tasa hidráulica $D = 1/\HRT$ (tiempo de retención hidráulico) y los particulados con la tasa de purga $d = 1/\SRT$ (tiempo de retención de sólidos, o edad de lodo), $d\le D$. Las concentraciones están en g DQO/m$^3$ (= mg/L) para materia orgánica y biomasa, g N/m$^3$ para nitrógeno y g O$_2$/m$^3$ para oxígeno; el tiempo, en días. Las concentraciones del afluente llevan el subíndice ``in''. El sedimentador ideal es la principal simplificación estructural: con un sedimentador real, $d$ depende del estado (sección~\ref{sec:plant}).
+
+\subsection{El núcleo heterótrofo de ASM1 (modelo L1.3)}
+Con el oxígeno disuelto fijo (su factor absorbido en las constantes), el sustrato fácilmente biodegradable $S$, el sustrato lentamente biodegradable $X_S$ y los heterótrofos activos $X$ cumplen
+\begin{align}
+\dot S &= D(\Sin - S) - \mu(S)\,X/Y + h(X_S,X), \notag\\
+\dot X_S &= D X_{S,\mathrm{in}} - d X_S + (1-f_P)\,b\,X - h(X_S,X), \label{eq:L13}\\
+\dot X &= (\mu(S) - b - d)\,X, \notag
+\end{align}
+con crecimiento de Monod $\mu(S) = \mu_m S/(K_S+S)$, la muerte--regeneración de ASM1 (la biomasa que decae vuelve como $X_S$ y una fracción $f_P$ queda inerte) y la hidrólisis de ASM1 $h(X_S,X) = k_h X_S X/(K_X X + X_S)$, que depende del cociente $X_S/X$ (forma de Contois). Un \emph{equilibrio con biomasa} es un cero del lado derecho con $X>0$ y $S, X_S\ge0$. La condición
+\begin{equation}\label{eq:sustain}
+\mu(\Sin) > b + d
+\end{equation}
+significa que el sustrato fácilmente biodegradable del afluente basta por sí solo para sostener a los heterótrofos (equivale a $\Sin > S^*$, donde $S^*$ cumple $\mu(S^*) = b+d$).
+
+\subsection{Nitrificantes y nitrógeno con oxígeno fijo (L2.1)}
+Al agregar nitrificantes autótrofos $\XA$ y amonio $N$, con amonificación instantánea (el nitrógeno orgánico liberado por el decaimiento pasa directo a amonio) y los factores de oxígeno absorbidos en las tasas, los equilibrios de coexistencia cumplen $\mu_H(S) = m_H := b_H + d$, $\mu_A(N) = m_A := b_A + d$ y
+\begin{align*}
+&D(\Sin - S) - m_H \XH/Y_H + H = 0,\qquad
+D X_{S,\mathrm{in}} - d X_S + (1-f_P)(b_H\XH + b_A\XA) - H = 0,\\
+&D(N_{\mathrm{in}} - N) - i_{XB} m_H \XH - (i_{XB} + 1/Y_A)\, m_A \XA + e\,(b_H\XH + b_A\XA) = 0,
+\end{align*}
+con $H = k_h X_S\XH/(K_X\XH + X_S)$ y $e = i_{XB} - f_P i_{XP}$. El decaimiento de los nitrificantes alimenta a los heterótrofos a través de $X_S$, y los heterótrofos les quitan nitrógeno a los nitrificantes.
+
+\subsection{Amonificación exacta (L2.1 con la cadena de nitrógeno de ASM1)}
+En ASM1 el nitrógeno orgánico no se mineraliza al instante: el nitrógeno orgánico particulado $X_{ND}$ se hidroliza a nitrógeno orgánico soluble $S_{ND}$ al ritmo de la hidrólisis de $X_S$, y $S_{ND}$ se amonifica a tasa $k_a S_{ND}\XH$. Incluimos esta cadena exacta en la afirmación A9 y en la prueba asistida B9.
+
+\subsection{El oxígeno como estado: $\kLa$ fijo (L2.2, L2.4)}
+Cuando el soplador entrega un caudal de aire fijo, el coeficiente de transferencia de oxígeno $\kLa$ es fijo y el oxígeno disuelto $O$ pasa a ser un estado, con balance
+\begin{equation}\label{eq:Obal}
+\kLa(\Osat - O) = a_H\XH + a_A\XA \quad(+\;D\,O),\qquad a_H = \frac{1-Y_H}{Y_H}m_H,\quad a_A = \frac{4,57 - Y_A}{Y_A}m_A,
+\end{equation}
+y crecimiento de doble Monod $\mu_H(S,O) = \mu_{H}^{\max}\frac{S}{K_S+S}\frac{O}{K_{OH}+O}$, $\mu_A(N,O) = \mu_A^{\max}\frac{N}{K_{NH}+N}\frac{O}{K_{OA}+O}$. El término $D\,O$ (oxígeno que sale con el efluente) se omite en los modelos de Lean, donde puede absorberse en $\kLa$ y $\Osat$ a $D$ y $\kLa$ fijos, y se incluye en todas las pruebas asistidas. El modelo L2.2 usa decaimiento simple (endógeno); el modelo L2.4 conserva la muerte--regeneración y la hidrólisis. Con $\kappa = \kLa\cdot\HRT$, el modelo L2.2 se reduce a
+\[
+\kappa(\Osat - O_c) = \gamma(\Sin - S_c) + \beta(N_{\mathrm{in}} - N_c),\qquad
+\gamma = (1-Y_H) - \beta\, i_{XB}Y_H,\quad \beta = \frac{4,57 - Y_A}{1 + i_{XB}Y_A}.
+\]
+Con los valores por defecto de ASM1, $\gamma = 0,086 > 0$; $\gamma<0$ solo si $i_{XB} > 0,117$~g N/g DQO, fuera del rango usual 0,068--0,086. Para L2.4 la cantidad análoga es $\Gamma = \mathrm{den}\cdot a_H - a_A\,\delta$, donde $\mathrm{den}$ y $\delta$ son los coeficientes de la relación lineal de L2.1 (definidos en \file{lean/Sludge/L24.lean}); con los valores de BSM1, $\Gamma$ baja de 1,31 (TRS 1~d) a 0,03 (TRS $\to\infty$) y siempre es positiva.
+
+\subsection{Desnitrificación simultánea en un tanque (L2.3)}
+Con oxígeno disuelto bajo, los heterótrofos también crecen en anoxia sobre el nitrato $NO$ a una tasa reducida $\eta_g\,\mu_H\,\frac{K_{OH}}{K_{OH}+O}\frac{NO}{K_{NO}+NO}$, en el mismo tanque donde los nitrificantes producen el nitrato. Oxígeno, nitrato y amonio quedan acoplados en ambas direcciones. Es el modelo donde encontramos multiplicidad genuina (afirmaciones B4, B5, B7) y el único en que la siembra sola no garantiza la unicidad.
+
+\subsection{ASM3}
+En ASM3 \cite{ASM3} los heterótrofos primero almacenan el sustrato fácilmente biodegradable como $X_{STO}$ y crecen sobre lo almacenado; el decaimiento se reemplaza por respiración endógena, sin retorno a $X_S$. El núcleo heterótrofo aerobio con oxígeno fijo es
+\begin{align*}
+&D(\Sin - S) + H - k_{STO}\,s(S)\,\XH = 0,\qquad D X_{S,\mathrm{in}} - dX_S - H = 0,\\
+&Y_{STO}k_{STO}\,s(S)\,\XH - \mu_H\, g\,\XH/Y_H - (b_{STO}+d)X_{STO} = 0,\qquad (\mu_H g - b_H - d)\XH = 0,
+\end{align*}
+con $s(S) = S/(K_S+S)$, $g = X_{STO}/(K_{STO}\XH + X_{STO})$ y $H$ la hidrólisis. También usamos ASM3 completo de doce procesos con nitrificantes, procesos anóxicos y el contenido de nitrógeno de $S_S$ y $X_S$ (afirmación B6), y un ASM3 aerobio reducido con nitrificantes, nitrógeno y $\kLa$ fijo (modelo F6, afirmaciones B8 y B8-T), en el que para cada $O$ el núcleo heterótrofo sale en forma cerrada y los equilibrios de coexistencia son las raíces de $\kLa = D\,q(O)$, $q(O) = (\text{demanda de oxígeno})/(\Osat - O)$.
+
+\subsection{Siembra}
+El afluente real trae heterótrofos activos, $X_{H,\mathrm{in}} > 0$. A eso lo llamamos \emph{siembra}; elimina el estado de lavado y, como demostramos, restablece la unicidad cuando el sustrato fácilmente biodegradable del afluente es suficiente.
+
+\subsection{Qué entendemos por unicidad y por histéresis de nitrificación}
+\begin{definition}
+Un \emph{estado de coexistencia} es un equilibrio con $\XH>0$ y $\XA>0$; un \emph{estado sin nitrificantes} tiene $\XH>0$ y $\XA=0$. El modelo tiene \emph{histéresis de nitrificación} en unas condiciones de operación dadas si existe un estado de coexistencia junto con un estado sin nitrificantes que los nitrificantes no pueden invadir (la tasa de crecimiento de los nitrificantes en ese estado no supera $b_A + d$). \emph{Sin histéresis de nitrificación} significa: siempre que exista el estado de coexistencia, todo estado sin nitrificantes es invadible, así que una población pequeña de nitrificantes vuelve a crecer.
+\end{definition}
+La invadibilidad es la propiedad que le importa al operador: dice que el estado sin nitrificantes no puede persistir una vez que hay nitrificantes, aunque el rebrote pueda ser lento (sección~\ref{sec:plant}).
+
+\subsection{Juegos de parámetros y temperatura}\label{sec:params}
+Usamos tres juegos de parámetros (valores en el apéndice~\ref{app:params}): ASM1 por defecto a 20\,$^\circ$C \cite{ASM1}, el juego de BSM1 a 15\,$^\circ$C \cite{BSM1report,Gernaey2014} y ASM3 por defecto a 20\,$^\circ$C \cite{ASM3}.
+\paragraph{Correcciones de temperatura.} Para ASM3 usamos los valores publicados a 10 y 20\,$^\circ$C de $k_H$, $k_{STO}$, $\mu_H$, $b_H$, $b_{STO}$, $\mu_A$ y $b_A$ \cite{ASM3}, con interpolación exponencial, $p(T) = p_{20}\exp\!\big(\ln(p_{10}/p_{20})\,(20-T)/10\big)$, y las constantes de semisaturación fijas. Para la cinética de BSM1 usamos la corrección de BSM2 \cite{BSM2report}: $\mu_H$, $b_H$, $\mu_A$, $b_A$, $k_h$ y $k_a$ son exponenciales desde 15\,$^\circ$C,
+\[
+p(T) = p_{15}\exp\!\Big(\frac{\ln(p_{15}/p_{10})}{5}\,(T-15)\Big),
+\]
+con valores a 10\,$^\circ$C de 3; 0,2; 0,3; 0,03; 2,5 y 0,04 (frente a 4; 0,3; 0,5; 0,05; 3 y 0,05 a 15\,$^\circ$C), y constantes de semisaturación fijas. Comparamos estos coeficientes con la fuente: coinciden con las ecuaciones 2--13 del informe técnico de BSM2 y con los valores de ASM3 (y con la implementación de ASM3 con temperatura de Lund). La saturación de oxígeno es $\Osat(T) = 8\,f(T)/f(T_{\mathrm{ref}})$~mg/L, donde $f$ es el polinomio de solubilidad en agua dulce de Standard Methods 4500-O \cite{APHA} y $T_{\mathrm{ref}}$ es 20\,$^\circ$C para ASM3 y 15\,$^\circ$C para BSM1. Difiere de la fórmula de BSM2 en menos de 0,9~\% entre 10 y 20\,$^\circ$C. BSM2 también corrige $\kLa$ con $1,024^{T-15}$; como $\kLa$ (o $\kappa = \kLa\cdot\HRT$) es el parámetro libre de nuestros enunciados, esa corrección solo cambia qué $\kLa$ le toca a cada planta, no las afirmaciones, siempre que quede dentro del rango cubierto.

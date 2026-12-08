@@ -1,0 +1,31 @@
+\section{Índice de los teoremas en Lean}\label{app:lean}
+
+Lean~4 (v4.33.1) con Mathlib (revisión fijada en \file{lean/lakefile.toml}). Compilar: \texttt{lake exe cache get \&\& lake build}. Todos los teoremas dependen solo de \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}.
+
+{\footnotesize\begin{longtable}{@{}L{0.33\textwidth}L{0.13\textwidth}L{0.30\textwidth}L{0.18\textwidth}@{}}
+\toprule
+Teorema & Archivo & Qué dice (en planta) & Hipótesis clave\\
+\midrule\endhead
+\lean{L13\_unique} & L13Unique & Heterótrofos, muerte--regeneración, hidrólisis, O$_2$ fijo: un estado con biomasa & $\mu(\Sin)>b+d$\\
+\lean{two\_equilibria} & L13Witness & ASM1 por defecto, afluente sin $S_S$: dos estados con biomasa & testigo racional exacto\\
+\lean{L13\_at\_most\_two} & L13AtMostTwo & Nunca más de dos estados con biomasa & $Y\le1$, $0\le f_P\le1$\\
+\lean{eq\_scale\_D} & L13Scaling & Cambiar el TRH (misma TRS) solo escala la biomasa & $\lambda>0$\\
+\lean{L13\_seed\_unique} & L13Seed & Con heterótrofos en el afluente, un estado & $X_{H,\mathrm{in}}>0$, $\mu(\Sin)\ge b+d$\\
+\lean{haldane\_two\_equilibria} & L12Haldane & Control positivo: Haldane con dos estados & testigo\\
+\lean{L21\_unique} & L21 & O$_2$ fijo con nitrificantes y N: una coexistencia & $\mu_H(\Sin)>b_H+d$; amonificación instantánea\\
+\lean{L21\_seed\_unique} & L21Seed & Lo mismo con siembra & $X_{H,\mathrm{in}}>0$, $\mu_H(\Sin)\ge b_H+d$\\
+\lean{L22\_unique\_coexistence} & L22 & $\kLa$ fijo, decaimiento simple: una coexistencia & $\gamma\ge0$\\
+\lean{L22\_no\_nitrification\_hysteresis} & L22 & Sin histéresis ``nitrifica / no nitrifica'' & $\gamma\ge0$\\
+\lean{L24\_unique} & L24 & $\kLa$ fijo + muerte--regeneración + hidrólisis + N: una coexistencia & $\Gamma\ge0$, $S<\Sin$\\
+\lean{L24\_no\_nitrification\_hysteresis} & L24B & Sin histéresis de nitrificación en ese modelo & $\Gamma\ge0$, $\XA>0$\\
+\lean{L24\_seed\_unique} & L24Seed & El caso más realista en Lean: lo anterior con siembra & $\Gamma\ge0$, $X_{H,\mathrm{in}}>0$, $S<\Sin$\\
+\lean{L24\_seed\_no\_nitrification\_hysteresis} & L24SeedB & Con siembra, sin histéresis de nitrificación & ídem\\
+\lean{L21\_amon\_unique} & L21Amon & O$_2$ fijo con la cadena de N exacta: una coexistencia & condición suficiente explícita\\
+\lean{asm3\_unique} & ASM3 & ASM3, O$_2$ fijo: un estado con biomasa & algún equilibrio con $S<\Sin$\\
+\lean{asm3\_two\_equilibria} & ASM3Witness & ASM3 por defecto, afluente sin $S_S$: dos estados & testigo racional exacto\\
+\lean{asm3\_at\_most\_two} & ASM3AtMostTwo & ASM3: nunca más de dos & $b_{STO}\ge0$\\
+\lean{asm3\_seed\_unique} & ASM3Seed & ASM3 con siembra: un estado & $X_{H,\mathrm{in}}>0$, $S<\Sin$\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{Lemas reutilizables.} \lean{key\_contra} (L13Unique): dos soluciones sobre la recta $AX + dX_S = K$ con hidrólisis de Contois y $HY = mX - cY$ ($c>0$) no pueden tener $X_1<X_2$. \lean{XH\_mono}, \lean{XH\_mono\_le} (L24, L24B): si $c$ y $K$ suben, $\XH$ sube. \lean{dmonod\_strict}, \lean{S\_antitone}, \lean{S\_strict\_anti} (L22): monotonía de la cinética de doble Monod. \lean{seed\_XH\_mono} (L24Seed): con siembra, si $(S,O)$ sube, $\XH$ sube. \lean{amon\_partB}, \lean{amon\_final}, \lean{amon\_XA\_bound} (L21Amon): cota del salto de amonificación y balance total de nitrógeno. \lean{quad\_three} (L13AtMostTwo): un polinomio no nulo de grado $\le2$ no tiene tres raíces.

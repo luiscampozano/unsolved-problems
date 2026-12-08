@@ -1,0 +1,55 @@
+\section{Valores de los parámetros}\label{app:params}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Parámetro & Significado & ASM1 (20\,$^\circ$C) & BSM1 (15\,$^\circ$C) & BSM1 a 10\,$^\circ$C (BSM2)\\
+\midrule
+$\mu_H$ & crecimiento máx.\ de heterótrofos [d$^{-1}$] & 6,0 & 4,0 & 3,0\\
+$K_S$ & semisaturación, $S_S$ [g DQO/m$^3$] & 20 & 10 & 10\\
+$K_{OH}$ & semisaturación, O$_2$ (heterótrofos) & 0,2 & 0,2 & 0,2\\
+$K_{NO}$ & semisaturación, nitrato & 0,5 & 0,5 & 0,5\\
+$b_H$ & decaimiento de heterótrofos [d$^{-1}$] & 0,62 & 0,3 & 0,2\\
+$\eta_g$ & factor de crecimiento anóxico & 0,8 & 0,8 & 0,8\\
+$k_h$ & hidrólisis máx.\ [d$^{-1}$] & 3,0 & 3,0 & 2,5\\
+$K_X$ & semisaturación, hidrólisis & 0,03 & 0,1 & 0,1\\
+$\mu_A$ & crecimiento máx.\ de nitrificantes [d$^{-1}$] & 0,8 & 0,5 & 0,3\\
+$K_{NH}$ & semisaturación, amonio & 1,0 & 1,0 & 1,0\\
+$K_{OA}$ & semisaturación, O$_2$ (nitrificantes) & 0,4 & 0,4 & 0,4\\
+$b_A$ & decaimiento de nitrificantes [d$^{-1}$] & 0,05$^\ast$ & 0,05 & 0,03\\
+$k_a$ & amonificación [m$^3$/(g DQO$\cdot$d)] & 0,08 & 0,05 & 0,04\\
+$Y_H$, $Y_A$ & rendimientos & 0,67; 0,24 & 0,67; 0,24 & iguales\\
+$f_P$ & fracción inerte del decaimiento & 0,08 & 0,08 & igual\\
+$i_{XB}$, $i_{XP}$ & N de la biomasa, del inerte & 0,086; 0,06 & 0,08; 0,06 & iguales\\
+$\Osat$ & saturación de O$_2$ [g/m$^3$] & 8 & 8 & 8,99 (escala APHA)\\
+\bottomrule
+\end{tabular}
+\caption{Parámetros de ASM1 y BSM1. B10 usa el decaimiento simple equivalente $b_H = 0,3\,(1 - 0,67\,(1-0,08))\approx0,115$~d$^{-1}$. $^\ast$La condición de A9 también se comprobó con el juego ASM1 usando $b_A=0,2$ (\file{fase7\_L21\_amon\_cond.py}). B10 agrupa la DQO fácil y lentamente biodegradable en $\Sin$ y todo el nitrógeno en $N_{\mathrm{in}}$.}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parámetro & Significado & 20\,$^\circ$C & 10\,$^\circ$C\\
+\midrule
+$k_H$ & hidrólisis [d$^{-1}$] & 3,0 & 2,0\\
+$K_X$ & saturación de la hidrólisis & 1,0 & 1,0\\
+$k_{STO}$ & tasa de almacenamiento [d$^{-1}$] & 5,0 & 2,5\\
+$K_{O2}$, $K_S$, $K_{STO}$ & constantes de saturación & 0,2; 2,0; 1,0 & iguales\\
+$\mu_H$ & crecimiento de heterótrofos [d$^{-1}$] & 2,0 & 1,0\\
+$b_H$, $b_{STO}$ & respiración endógena aerobia [d$^{-1}$] & 0,2; 0,2 & 0,1; 0,1\\
+$\mu_A$ & crecimiento de nitrificantes [d$^{-1}$] & 1,0 & 0,35\\
+$K_{A,NH4}$, $K_{A,O2}$ & saturación de nitrificantes & 1,0; 0,5 & iguales\\
+$b_A$ & respiración de nitrificantes [d$^{-1}$] & 0,15 & 0,05\\
+$Y_{STO}$, $Y_H$, $Y_A$ & rendimientos & 0,85; 0,63; 0,24 & iguales\\
+$f_{XI}$, $i_{N,BM}$, $i_{N,XI}$ & fracciones & 0,2; 0,07; 0,02 & iguales\\
+\bottomrule
+\end{tabular}
+\caption{Parámetros aerobios de ASM3 usados en B8 y B8-T \cite{ASM3}. El ASM3 completo de B6 usa además los parámetros anóxicos e $i_{N,SI}=0,01$, $i_{N,SS}=0,03$, $i_{N,XS}=0,04$; B6 cambia algunos valores cinéticos (racionales redondeados en \file{fase6\_asm3\_kla\_krawczyk.py}).}
+\end{table}
+
+\paragraph{Afluente BSM1 usado en B9 (escalado por $s$).} $\Sin = 69,5$, $X_{S,\mathrm{in}} = 202,32$~g DQO/m$^3$, $N_{\mathrm{in}} = 31,56$, $S_{ND,\mathrm{in}} = 6,95$, $X_{ND,\mathrm{in}} = 10,59$~g N/m$^3$, sin heterótrofos. En B10 el afluente tipo BSM1 es $\Sin = 271,82 = 69,5 + 202,32$ (DQO biodegradable agrupada, como en el modelo reducido), $N_{\mathrm{in}} = 49,1$ (nitrógeno total) y $X_{H,\mathrm{in}} = 28,17$, todo escalado por $s$.
+
+\paragraph{Fórmulas de temperatura.} ASM3: $p(T) = p_{20}(p_{10}/p_{20})^{(20-T)/10}$. BSM2: $p(T) = p_{15}\exp(\ln(p_{15}/p_{10})(T-15)/5)$. $\Osat(T) = 8\,f(T)/f(T_{\mathrm{ref}})$ con $f(T) = 14,652 - 0,41022\,T + 0,007991\,T^2 - 0,000077774\,T^3$ (mg/L, agua dulce) y $T_{\mathrm{ref}} = 20$\,$^\circ$C (ASM3) o 15\,$^\circ$C (BSM1).

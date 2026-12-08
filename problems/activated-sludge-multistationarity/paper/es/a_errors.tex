@@ -1,0 +1,21 @@
+\section{Errores encontrados y corregidos}\label{app:errors}
+
+Listamos los errores que llegaron al código o a los enunciados, en el orden en que se encontraron, y cómo se detectaron. Ninguno sobrevive en los resultados finales; varios habrían invalidado una afirmación si no se hubieran detectado.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Mezclar dos significados de $b_H$.} La constante de decaimiento de la muerte--regeneración de ASM1 no es el decaimiento endógeno de los modelos simples (equivalente $\approx b_H(1 - Y_H(1-f_P))$). Una caja de parámetros temprana los mezcló; se detectó porque los resultados no coincidían con las simulaciones del modelo completo.
+\item \textbf{La conjetura de unicidad con desnitrificación simultánea era falsa.} Una búsqueda adversarial la refutó (B4); una conjetura refinada también era falsa (B5); ambas refutaciones se demostraron con intervalos.
+\item \textbf{Dos lazos de histéresis simulados eran transitorios lentos} (C8), detectados con integraciones más largas y calculando la tasa de invasión.
+\item \textbf{Una bola al cuadrado pierde el signo.} En Arb, $x\cdot x$ se calcula como producto de bolas independientes; para una bola cuyo radio es comparable a su centro, el resultado incluye valores negativos. Se reemplazó por $[\mathrm{lo}^2,\mathrm{hi}^2]$ (B8).
+\item \textbf{La reducción de F6 omitía el oxígeno que sale con el efluente} ($D\,O$). Se encontró comparando con ASM3 completo (una diferencia de 3,80 contra 3,16 en $O$); con el término incluido, el argumento vale para el modelo exacto.
+\item \textbf{B9: exigir $h_{S5}>0$ certificado} hacía que la frontera $S^* = 5$ se refinara sin fin; se corrigió para que las celdas que cruzan la frontera deban cumplir los criterios.
+\item \textbf{B10: una partición ``centrada'' inválida}, que omitía la variación de $N^*$, se escribió y se revirtió antes de usarla.
+\item \textbf{Los coeficientes de temperatura de BSM2} se tomaron primero de memoria; luego se compararon con el informe técnico de BSM2 (ecuaciones 2--13) y resultaron idénticos.
+\item \textbf{252 líneas de tareas con $O_0>O_1$} (cajas invertidas) nunca certificaban, porque la partición usa $\log(b/a)<0$. Se detectaron porque fallaban una y otra vez; se corrigieron en todas las listas.
+\item \textbf{Editar una lista de tareas no cambia una corrida ya lanzada} (las corridas usan el commit de su lanzamiento). Los trabajos en cola siguieron con listas viejas; las corridas se cancelaron con la aprobación del autor y se relanzaron.
+\item \textbf{Un peso de partición copiado al programa equivocado.} El eje de temperatura tenía peso 20 en el programa principal de B9-T; el peso se copió al programa de la capa, donde ese eje es $v$ y no $T$, así que $v$ se partía sin fin. Con peso 1 la capa corrió entre 10 y 200 veces más rápido. No afectaba la corrección, solo el tiempo.
+\item \textbf{Un resumen dañado de los resultados de Oracle} (B8-T): faltaban las entradas 52--58 y otras estaban duplicadas. Lo encontró el verificador de cobertura; los siete resultados seguían en la máquina, todos demostrados, y el resumen se rehízo.
+\item \textbf{Una rebanada realmente sin cubrir en B8-T.} Un refuerzo partió $O\in[0,0577903;\,0,15491933]$ con el extremo redondeado a 0,154919, y dejó sin cubrir $O\in[0,154919;\,0,15491933]\times\SRT\in[6,5;\,9,4868]\times S_{S,\mathrm{in}}\in[160, 300]\times T\in[17, 20]$. Lo encontró el verificador de cobertura; se corrieron y demostraron tres subcajas sobre $O\in[0,154918;\,0,1549195]$.
+\item \textbf{B6: la comprobación de signos no entraba en la decisión} (lo encontró la revisión externa); se corrigió con un Krawczyk reducido sobre las coordenadas nulas (sección~\ref{sec:B6}).
+\end{enumerate}
+\paragraph{Lecciones.} Las pruebas por subdivisión fallan en los bordes: en los bordes de viabilidad (donde los cocientes se cancelan), en los bordes entre subcajas (donde el redondeo deja huecos) y en la contabilidad (donde un conteo de tareas esconde una pieza que falta). La verificación de cobertura independiente desde los registros guardados, las pruebas de sabotaje para cada criterio nuevo y una revisión externa detectaron, cada una, errores que las otras no.

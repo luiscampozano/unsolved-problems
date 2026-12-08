@@ -1,0 +1,51 @@
+\section{Dónde sí hay multiplicidad (B1--B7)}\label{sec:counter}
+
+Los teoremas de unicidad tienen hipótesis, y cada hipótesis importa: si se quita, puede haber varios estados estacionarios. Lo demostramos con contraejemplos explícitos. La tabla~\ref{tab:counter} los resume; los detalles van a continuación.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+\# & Contraejemplo & Verificación\\
+\midrule
+B1 & Núcleo de ASM1, parámetros por defecto, afluente sin sustrato fácilmente biodegradable, TRS 10~d, TRH 6~h: dos equilibrios con biomasa ($X\approx1298$ estable, $X\approx5,7$ silla) más el lavado & Lean (racionales exactos) + Routh--Hurwitz exacto\\
+B2 & Núcleo de ASM3, parámetros por defecto, afluente sin sustrato fácilmente biodegradable: dos equilibrios ($\XH\approx907$ estable, $\approx0,48$ silla) & Lean + Routh--Hurwitz exacto\\
+B3 & Cinética de Haldane (control positivo): dos equilibrios y lavado estable & Lean + Routh--Hurwitz exacto\\
+B4 & L2.3 (desnitrificación simultánea, $\kLa$ fijo): dos coexistencias (una estable, una silla) y un estado sin heterótrofos estable & Krawczyk + Hurwitz en intervalos, 150 dígitos\\
+B5 & L2.3: tres coexistencias, dos estables & Krawczyk + Hurwitz en intervalos\\
+B6 & ASM3 completo (12 procesos) con nitrificantes, $\kLa$ fijo: tres equilibrios, dos estables (uno nitrifica con $O\approx3,3$; otro sin nitrificantes con $O\approx0,02$) & Krawczyk en 10 variables + Hurwitz, 200 dígitos\\
+B7 & B5 con siembra $X_{H,\mathrm{in}} = 0,05$ (y 0,01) mg/L: siguen tres coexistencias, dos estables & Krawczyk + Hurwitz en intervalos\\
+\bottomrule
+\end{tabularx}
+\caption{Contraejemplos demostrados a la unicidad.}\label{tab:counter}
+\end{table}
+
+\subsection{Afluente particulado estéril (B1, B2)}
+Cuando el afluente no trae sustrato fácilmente biodegradable ni biomasa activa, los heterótrofos tienen que hidrolizar el sustrato particulado para alimentarse, y la hidrólisis es proporcional a los propios heterótrofos. Una población pequeña no alcanza a hidrolizar lo suficiente para sostenerse; una grande sí: es biestabilidad entre el lavado y la operación normal, con una silla en medio. El testigo B1 usa los parámetros por defecto de ASM1; los equilibrios son números algebraicos exactos (raíces de la cuadrática del teorema A2) y el teorema de Lean los comprueba con aritmética racional. La estabilidad se decide de forma exacta. B2 es el mismo fenómeno en ASM3. Ambos desaparecen con siembra (A4, A8): la silla choca con el lavado en cuanto el afluente trae heterótrofos. En simulaciones bastan 0,1~mg/L de heterótrofos en el afluente para TRS $\ge 10$~d.
+
+El inóculo mínimo para arrancar un reactor así sale de la silla: aproximadamente
+\[
+X_{BH,\min}\approx\frac{(Q/V)\,S^*}{k_h - (b_H + 1/\SRT)/Y_H},
+\]
+unos 5,7~mg DQO/L con los parámetros por defecto de ASM1, TRS 10~d y TRH 6~h; 1,4~mg/L con TRH 24~h, y 52~mg/L con TRS 1~d y TRH 6~h (\file{fase1\_L13\_inoculo.py}).
+
+\subsection{Control positivo (B3)}
+La cinética de Haldane (Andrews) es la fuente clásica de biestabilidad en cultivos continuos \cite{Andrews}. La incluimos para comprobar que las herramientas detectan la multiplicidad cuando se sabe que existe.
+
+\subsection{Desnitrificación simultánea en un tanque (B4, B5)}
+En el modelo L2.3 los heterótrofos crecen en aerobiosis y en anoxia en el mismo tanque, con oxígeno disuelto bajo, mientras los nitrificantes producen el nitrato que ellos usan. La conjetura de que aquí la coexistencia es única era falsa. Encontramos contraejemplos con búsqueda adversarial y luego los demostramos con aritmética de intervalos: una ecuación reducida $\Psi$ (el balance de oxígeno más 2,86 veces el balance de nitrato, que no depende de la fracción anóxica) ubica a los candidatos, y el test de Krawczyk sobre el sistema completo de seis dimensiones demuestra que cada caja contiene exactamente un equilibrio, con radio relativo $10^{-75}$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{B4} (parámetros ``caja2''): dos coexistencias, en $O\approx0,073$ ($\XH\approx46$, $\XA\approx97$; silla, $\det J<0$) y $O\approx0,287$ ($\XH\approx190$, $\XA\approx32$; estable según el test de Hurwitz en intervalos), más un estado sin heterótrofos estable ($O\approx0,051$, $\XA\approx106$). El tanque es biestable entre un estado con ambas poblaciones y un estado en que los nitrificantes se quedaron con el oxígeno.
+\item \textbf{B5} (parámetros ``tri''): tres coexistencias en $O\approx0,032$ (estable), $0,047$ (silla) y $0,41$ (estable, $\XH\approx1151$, $\XA\approx95$): biestabilidad entre dos estados que tienen ambos heterótrofos y nitrificantes.
+\end{itemize}
+Estos casos exigen heterótrofos apenas viables, un factor de crecimiento anóxico $\eta_g$ bajo y aireación muy baja; los parámetros son físicamente implausibles ($b_H$ endógeno de 1,89 y 2,37~d$^{-1}$, $\mu_A = 3,57$~d$^{-1}$). La matemática es correcta; la relevancia de planta es baja.
+
+\subsection{Con desnitrificación simultánea la siembra no basta (B7)}
+A diferencia de los modelos sin crecimiento anóxico, en L2.3 la siembra sola no restablece la unicidad: en el caso B5 con $X_{H,\mathrm{in}} = 0,05$~mg/L (y 0,01) siguen tres coexistencias, dos de ellas estables, demostrado con intervalos a 60 dígitos. Por continuación numérica la biestabilidad desaparece en $X_{H,\mathrm{in}}\approx0,073$~mg/L. Con siembra realista y la cinética de BSM1, la unicidad \emph{sí} está demostrada (B10, sección~\ref{sec:cap}).
+
+\subsection{ASM3 completo con nitrificantes y aireación fija (B6)}\label{sec:B6}
+Para el ASM3 aerobio reducido con nitrificantes y $\kLa$ fijo (modelo F6), los equilibrios de coexistencia son las raíces de $\kLa = D\,q(O)$, y hay unicidad siempre que $q$ sea creciente. Encontramos un caso en que $q$ no es monótona y demostramos la multiplicidad resultante en el ASM3 \emph{completo} de doce procesos (con procesos anóxicos y el contenido de nitrógeno de $S_S$ y $X_S$): con $\HRT=6$~h, $\kLa = 92,4$~d$^{-1}$ y los parámetros racionales de \file{fase6\_asm3\_kla\_krawczyk.py}, hay tres equilibrios: uno que nitrifica ($O\approx3,26$, $\XA\approx40$, estable), uno sin nitrificantes ($O\approx0,021$, $\XA=0$, estable) y uno sin nitrificantes inestable ($O\approx5,30$). El mecanismo es que con oxígeno muy bajo los heterótrofos decaen menos, se acumulan, hidrolizan más sustrato particulado y consumen todavía más oxígeno: la demanda heterótrofa \emph{baja} cuando el oxígeno sube.
+
+La prueba usa el test de Krawczyk en diez variables a 200 dígitos, el test de Hurwitz en intervalos para los dos estados estables y $p(0)<0$ para el inestable. La revisión externa (sección~\ref{sec:verification}) encontró que el script original calculaba una comprobación de signos pero no la usaba en la decisión, y que las cajas de Krawczyk de las coordenadas que valen exactamente cero ($S_I$ siempre; $S_{NOX}$ y $\XA$ en los estados sin nitrificantes) cruzan el cero, así que el cero único de la caja podría en principio tener una coordenada negativa. La prueba corregida (i) comprueba simbólicamente que esas coordenadas generan un subespacio invariante (cada componente correspondiente del campo se anula idénticamente al poner todas ellas en cero; por ejemplo $S_{NOX}=0$ cuando $\XA = 0$), (ii) corre un Krawczyk reducido en las demás variables con esas coordenadas fijas en cero exacto, que demuestra que hay un cero con esas coordenadas nulas dentro de la caja (por la unicidad que da el test completo, es el mismo equilibrio), y (iii) exige cota inferior positiva en todas las demás coordenadas. Las tres cajas pasan: B6 se mantiene.
+
+Este contraejemplo exige un afluente casi todo particulado ($S_{S,\mathrm{in}}\approx17$, $X_{S,\mathrm{in}}\approx376$~mg DQO/L) y unos 21~g/L de $X_S$ en el tanque, lejos de cualquier lodo real. En una caja de parámetros plausibles (cada parámetro dentro de $e^{\pm0,5}$ de su valor por defecto, sólidos $\le8$~g/L) $q$ siempre fue creciente (1366 casos, tres búsquedas adversariales, pendiente log-log mínima $+0,025$; afirmación C10), y 10~mg/L de heterótrofos en el afluente eliminan la multiplicidad (C9). Con la cinética publicada de ASM3 y operación realista, la unicidad está demostrada (B8).
