@@ -221,3 +221,41 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
   - decidir con Luis si algún dato de auditoría puede publicarse de forma agregada y anónima;
   - flexión (correas de techo), que **no** se ha estudiado: todo esto es compresión pura.
 - **Cómputo usado hoy:** 4 runs de Actions con 8 máquinas cada uno, de unos 3 a 12 minutos.
+
+---
+
+## Flexión, eje fuerte (correas), en la misma sesión
+
+### Validación (`validacion/v06_viga.py`), contra la AISI DSM Design Guide CF06-1
+- **Curva DSM distorsional de vigas:** reproduce Mnd = 93 kip-in (ej. 8.1-1, Mcrd = 0,85 My) y 103 kip-in (ej. 8.2-1, Mcrd = 0,98 My) ✅.
+- **Solución a mano de vigas:** Lcr = 25,783 in, las 4 rigideces k_φ y fcrd = 41,41 ksi coinciden al redondear ✅. Mcrd = 94,788 frente a 94,784 publicado; la diferencia sale de que Sg = 2,289 se publica redondeado ✅.
+- **FSM en flexión:**
+  - con esquinas redondeadas (radio interior 0,1875 in, A = 0,8808 in² frente a 0,880 de la guía): **Mcrd/My = 0,851** (publicado 0,85) y **Mcrl/My = 0,668** (publicado 0,67) ✅;
+  - en Lcr_mano: 0,8507;
+  - con esquinas rectas daba 0,833: **el radio importa en el cálculo de My**.
+- **Aviso:** en flexión, la clasificación geométrica marca como "D" el mínimo local (el ala comprimida se mueve en ambos modos). Por eso en flexión **solo se usa la definición Lcr_mano**, que es la validada.
+
+### F2m — sensibilidad en flexión (run 48168718725; `results/f2m/actions/`)
+- Con flexión pura y sin arriostramiento del ala comprimida, el distorsional controla (Mnd < My) **solo en 17/88** perfiles: sobre todo las series ×89×20 (c/b = 0,22) y las de 254–305 mm de alma.
+  - Los más críticos: G305x89x20x2 (Mnd/My = 0,77), G254x89x20x2 (0,81) y G203x89x20x2 (0,85).
+- Cambio de Mnd en esos 17 (mínimo / mediana / máximo):
+
+| Variable | Mnd relativo |
+|---|---|
+| Espesor −5 % | 0,931 / 0,935 / 0,938 |
+| Pestaña −1,5 mm | 0,963 / 0,972 / 0,978 |
+| R = 3e | 0,972 / 0,981 / 1,000 |
+| Ángulo ala-alma −2° (cierra) | 0,974 / 0,986 / 0,990 |
+| Altura −tol. | 0,985 / 0,989 / 0,993 |
+| Ala −1,5 mm | 0,989 / 0,996 / 0,997 |
+| Ángulo labio +2° | 0,996 / 0,997 / 0,997 |
+
+### F3m — peor esquina en flexión (run 48173151231; `results/f3m/actions/`)
+- **En los 17 perfiles con control distorsional:** Mnd(esquina) / Mnd(nominal) = **0,863** de media, rango 0,850 a 0,870. La superposición lineal tiene un error de −0,25 % a +0,07 %.
+  - Peores: G152x89x20x2.5 (0,850), G200x50x15x2 (0,852) y G152x89x20x2 (0,852).
+- **Hallazgo lateral (no distorsional):** en perfiles pequeños y gruesos, la misma esquina reduce **My** hasta un 23 %: G100x50x25x5 0,773, G60x30x10x2 0,781 y G80x40x15x3 0,791. La causa son las tolerancias absolutas de altura y ala (±1,5 mm) y R = 3e. Es efecto de las propiedades de sección, calculadas con el código propio de pared delgada (validado indirectamente en v01 y v06). **No se verificó de forma independiente.**
+- `results/f4m/sensibilidades_auditoria.csv` es la tabla de auditoría en flexión: Mnd en kN·m y pendientes iguales a las de F4.
+
+### Pendientes nuevos
+- **Restricción del panel de techo** (k_φ, Gao & Moen 2012): las correas reales tienen un ala atornillada a la plancha. Esto es la flexión **sin** esa ayuda, que es el caso de succión del viento sobre el ala libre, aunque sin el efecto de la plancha sobre el resto de la sección.
+- Verificar el hallazgo de My con un programa independiente (por ejemplo, propiedades de sección en CUFSM/Octave).
