@@ -298,4 +298,4 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 - Figura: `paper/fig_esquina.py` → `fig_esquina_{es,en}.png`.
 - Prompt de auditoría para Gemini guardado en el proyecto de Claude: `claude/prompt-gemini-auditoria-pandeo.md`.
 
-**Cierre de la sesión de 3 h (15:50 a ~17:55, hora de Ecuador).** Cómputo: 6 runs de Actions con 8 máquinas cada uno, nunca simultáneos.
+**Cierre de la sesión de 3 h (15:50 a 17:40, hora de Ecuador).** Cómputo de esta sesión: 5 runs de Actions con 8 máquinas cada uno (f2, f3, f2m, f3m y f2_fy340), nunca simultáneos.
