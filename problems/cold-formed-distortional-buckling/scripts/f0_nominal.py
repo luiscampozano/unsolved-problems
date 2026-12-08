@@ -8,9 +8,10 @@ Supuestos (declarados):
  - Dimensiones exteriores del catálogo; radio interior R de la tabla (A.5) o de la nota (A.6).
  - Acero E = 200 000 MPa, nu = 0.3, fy = 250 MPa (Grado 250 de la INEN 1623, tablas 4 y 7).
  - Compresión pura, apoyos simples, curva firma con 70 medias ondas (escala log).
- - Local = primer mínimo de la curva firma; distorsional = segundo mínimo, si existe.
-   Si no hay segundo mínimo se marca "sin_minimo_D" (no se inventa un valor).
- - Clasificación geométrica del modo en cada mínimo (fsm_core.clasificar_modo) como control.
+ - Cada mínimo de la curva firma se clasifica por la forma del modo (fsm_core.tipo_modo:
+   L si los nodos principales casi no se mueven; G si se mueven como cuerpo rígido; D si no).
+   PcrL / PcrD = menor mínimo de cada tipo. Si ningún mínimo es D se marca "sin_minimo_D"
+   (no se inventa un valor; ver limitaciones en el diario).
  - DSM AISI S100: Pnd con Py; Pnl con Pne = Py (columna corta, sin global).
 """
 import argparse
@@ -41,21 +42,23 @@ def analizar(h, b, c, e, R, n=70):
         analysis_config={"B_C": "S-S", "n_eigs": 1})
     L = np.asarray(L)
     lf = np.asarray(sig, float)
+    shapes = np.asarray(shapes)
+    idx = f.nodos_principales(nodes)
     mins = f.minimos_locales(L, lf)
-    # nodos principales de la malla redondeada: extremos de labio y puntos medios de cada esquina
-    # (para el control de clasificación usamos los dos extremos y los nodos de mayor curvatura)
+    tipos = [f.tipo_modo(nodes, shapes[i][0], idx) for i in mins]
     Py = pr["A"] * FY
-    fila = {"A_mm2": pr["A"], "Py_N": Py, "n_minimos": len(mins)}
-    if mins:
-        i = mins[0]
-        fila.update(LcrL_mm=L[i], PcrL_Py=lf[i])
-    if len(mins) >= 2:
-        j = mins[1]
+    fila = {"A_mm2": pr["A"], "Py_N": Py, "n_minimos": len(mins),
+            "minimos": ";".join(f"{L[i]:.4g}:{lf[i]:.4g}:{t[0]}" for i, t in zip(mins, tipos))}
+    iL = [i for i, t in zip(mins, tipos) if t[0] == "L"]
+    iD = [i for i, t in zip(mins, tipos) if t[0] == "D"]
+    if iL:
+        i = min(iL, key=lambda k: lf[k])
+        fila.update(LcrL_mm=L[i], PcrL_Py=lf[i], Pnl_Py=f.dsm_local(lf[i] * Py, Py) / Py)
+    if iD:
+        j = min(iD, key=lambda k: lf[k])
         fila.update(LcrD_mm=L[j], PcrD_Py=lf[j], Pnd_Py=f.dsm_dist(lf[j] * Py, Py) / Py, estado="ok")
     else:
         fila.update(estado="sin_minimo_D")
-    if mins:
-        fila["Pnl_Py"] = f.dsm_local(lf[mins[0]] * Py, Py) / Py
     return fila, L, lf
 
 
@@ -70,7 +73,7 @@ def main():
     outdir = os.path.join(AQUI, "..", "results", "f0")
     os.makedirs(outdir, exist_ok=True)
     campos = ["designacion", "h_mm", "b_mm", "c_mm", "e_mm", "R_mm", "A_mm2", "Py_N", "n_minimos",
-              "LcrL_mm", "PcrL_Py", "LcrD_mm", "PcrD_Py", "Pnd_Py", "Pnl_Py", "estado"]
+              "LcrL_mm", "PcrL_Py", "LcrD_mm", "PcrD_Py", "Pnd_Py", "Pnl_Py", "estado", "minimos"]
     out = os.path.join(outdir, f"nominal_shard{a.shard}.csv")
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=campos)

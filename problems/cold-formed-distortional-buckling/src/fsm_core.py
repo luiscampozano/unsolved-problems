@@ -216,3 +216,31 @@ def euler_compresion(pr, E, nu, L):
     pol = np.polysub(pol, xo ** 2 * np.polymul([1, 0, 0], [1, -Pey]))
     r = np.roots(pol)
     return float(min(x.real for x in r if abs(x.imag) < 1e-9 * abs(x) + 1e-12 and x.real > 0))
+
+
+def nodos_principales(nodes, tol_grados=1.0):
+    """Índices de nodos principales de una polilínea con esquinas redondeadas:
+    los dos extremos y el nodo central de cada grupo de nodos de esquina (donde cambia la dirección)."""
+    p = np.asarray(nodes, float)[:, :2]
+    d = np.diff(p, axis=0)
+    ang = np.degrees(np.arctan2(d[:, 1], d[:, 0]))
+    giro = np.abs((np.diff(ang) + 180) % 360 - 180)  # giro en los nodos interiores 1..N-2
+    en_esquina = np.where(giro > tol_grados)[0] + 1
+    grupos, actual = [], []
+    for i in en_esquina:
+        if actual and i != actual[-1] + 1:
+            grupos.append(actual)
+            actual = []
+        actual.append(i)
+    if actual:
+        grupos.append(actual)
+    return [0] + [g[len(g) // 2] for g in grupos] + [len(p) - 1]
+
+
+def tipo_modo(nodes, shape, idx, umbral_local=0.35, umbral_rigido=0.25):
+    fp, fd = clasificar_modo(nodes, shape, idx)
+    if fp < umbral_local:
+        return "L", fp, fd
+    if fd < umbral_rigido:
+        return "G", fp, fd
+    return "D", fp, fd
