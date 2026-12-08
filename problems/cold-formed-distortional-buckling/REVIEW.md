@@ -25,7 +25,7 @@ Tipos: **V** = verificado contra una fuente publicada o una solución analítica
 | B6 | Con dimensiones normales, centradas y truncadas (σ = tol/2 o tol/3), el CV de Pnd es 0,019–0,042, dentro del CV 0,05 que supone la AISI | X | `scripts/f5_montecarlo_lineal.py` |
 | B8 | Con Grado 340, el distorsional controla en 79/88 y la peor esquina (por superposición lineal) queda en 0,839–0,907: las conclusiones no dependen del grado | C | `results/f2_fy340`, `scripts/f3_lineal_fy340.py` |
 | B7 | El riesgo práctico dominante es el sesgo sistemático del ESPESOR, no el ancho de la caja: los sesgos geométricos medidos y publicados (B9) no son dañinos | H | B3 + B6 + B9 |
-| B9 | Los sesgos de geometría medidos en C reales de EE. UU. (Zhao & Schafer 2016/2017), aplicados al catálogo INEN, cambian Pnd entre -2,6 % y +6,1 %. El labio cerrado unos 10° sube Pcrd entre 3 y 21 % | C (datos publicados) | `results/f7/actions` |
+| B9 | Los sesgos de geometría medidos en C reales de EE. UU. (Zhao & Schafer 2016/2017), aplicados al catálogo INEN, cambian Pnd entre -2,6 % y +6,1 %. El labio cerrado unos 10° sube Pcrd (mediana de 3 a 9 %, hasta 21 %) | C (datos publicados) | `results/f7/actions` |
 
 ## C. Flexión, eje fuerte (correas sin restricción del panel)
 | # | Afirmación | Tipo | Evidencia |

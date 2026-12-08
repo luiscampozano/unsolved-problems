@@ -329,7 +329,7 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 | Flexión (17) | 0,974 / 0,997 / 1,004 | 1,017 / 1,026 / 1,053 |
 
 **Por qué los sesgos medidos casi no dañan:**
-- El **labio cerrado hacia adentro** (unos 10°) **sube** Pcrd entre 3 y 21 %, y compensa los radios grandes y las alas cortas.
+- El **labio cerrado hacia adentro** (unos 10°) **sube** Pcrd (mediana de 3 a 9 %, hasta 21 %) y compensa los radios grandes y las alas cortas.
 - En flexión con el escenario A, la pérdida viene de My (alas cortas: My −3 a −6 %), no del pandeo.
 
 **Conclusión revisada (B7):**
