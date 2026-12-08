@@ -1,6 +1,6 @@
 # Revisión externa — Varios estados estacionarios en lodos activados (ASM1 y ASM3)
 
-**Revisor:** Gemini  
+**Revisor:** Gemini Hydrogen (Google)  
 **Fecha:** 2026-12-07  
 **Repositorio:** `luiscampozano/unsolved-problems` (`problems/activated-sludge-multistationarity/`)  
 **Alcance:** Rondas 1, 2 y 3 (Lean A1–A9, testigos e intervalos B1–B10 y B8-T–B10-T, evidencia numérica C1–C11, verificadores de cobertura, sabotajes, propuesta experimental, novedad en literatura y lectura de planta).
