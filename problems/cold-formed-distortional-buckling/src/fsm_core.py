@@ -9,12 +9,12 @@ from pycufsm.pre.geometry import c_section
 
 
 def nodos_c(h, b, c, t, r_in, mesh=True):
-    """Nodos de la línea media de una C/G con labios.
-    h: altura exterior del alma; b: ala exterior; c: labio exterior; t: espesor; r_in: radio interior."""
-    if mesh:
-        return c_section(b=b, d=h, l=c, t=t, r_inner=r_in, mesh_corner_deg=22.5,
-                         mesh_side_len=min(h, b) / 8)
-    return c_section(b=b, d=h, l=c, t=t, r_inner=r_in, mesh_corner_deg=None, mesh_side_len=None)
+    """Nodos de la línea media de una C/G con labios (dimensiones exteriores, radio interior r_in).
+    NOTA (2026-12-08): pyCUFSM 0.2.0 `c_section` coloca la punta del labio superior en
+    d-(l-t/2) con el alma superior en d-t, es decir, el labio superior queda más corto que el
+    inferior en t. Por eso se usa nodos_g (simétrica). Los resultados F0 anteriores a este
+    cambio usaban c_section y quedan reemplazados."""
+    return nodos_g(h, b, c, t, r_in)
 
 
 def nodos_c_recto(h, b, c, t, n_web=8, n_fl=4, n_lip=2):
@@ -244,3 +244,23 @@ def tipo_modo(nodes, shape, idx, umbral_local=0.35, umbral_rigido=0.25):
     if fd < umbral_rigido:
         return "G", fp, fd
     return "D", fp, fd
+
+
+def nodos_g(h, b, c, t, R, d_ala_grados=0.0, d_labio_grados=0.0):
+    """C/G con labios, esquinas redondeadas (radio interior R) y desvíos angulares simétricos:
+    d_ala_grados > 0 abre las dos alas respecto del alma (ángulo interior 90° + d);
+    d_labio_grados > 0 abre además los labios respecto de su ala.
+    Dimensiones exteriores; línea media: alma h-t, ala b-t, labio c-t/2 (como pyCUFSM.c_section)."""
+    from pycufsm.pre.geometry import mesh_nodes
+    hw, bf, dl = h - t, b - t, c - t / 2
+    a, be = np.radians(d_ala_grados), np.radians(d_labio_grados)
+
+    def rot(phi, v):
+        return np.array([np.cos(phi) * v[0] - np.sin(phi) * v[1], np.sin(phi) * v[0] + np.cos(phi) * v[1]])
+
+    f_inf = bf * rot(-a, (1.0, 0.0))
+    lab_inf = f_inf + dl * rot(-a - be, (0.0, 1.0))
+    espejo = lambda p: np.array([p[0], hw - p[1]])  # noqa: E731
+    coords = [lab_inf, f_inf, np.array([0.0, 0.0]), np.array([0.0, hw]), espejo(f_inf), espejo(lab_inf)]
+    return np.asarray(mesh_nodes(centerline_coords=np.array(coords), corner_radius=R + t / 2,
+                                 mesh_corner_deg=22.5, mesh_side_len=min(h, b) / 8))

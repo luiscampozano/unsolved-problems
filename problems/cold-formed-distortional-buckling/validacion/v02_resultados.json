@@ -1,0 +1,95 @@
+{
+ "mano": {
+  "Af": {
+   "publicado": 0.188,
+   "nuestro": 0.18788549999999998,
+   "error_rel": -0.0006090425531915817,
+   "coincide_al_redondear": true
+  },
+  "Jf": {
+   "publicado": 0.000218,
+   "nuestro": 0.00021800980849999996,
+   "error_rel": 4.499311926581131e-05,
+   "coincide_al_redondear": true
+  },
+  "Ixf": {
+   "publicado": 0.006709,
+   "nuestro": 0.006709412695621179,
+   "error_rel": 6.151373098517868e-05,
+   "coincide_al_redondear": true
+  },
+  "Iyf": {
+   "publicado": 0.122,
+   "nuestro": 0.12159936627617324,
+   "error_rel": -0.0032838829821865566,
+   "coincide_al_redondear": true
+  },
+  "Ixyf": {
+   "publicado": 0.015,
+   "nuestro": 0.01525626668203507,
+   "error_rel": 0.017084445469004707,
+   "coincide_al_redondear": true
+  },
+  "xof": {
+   "publicado": 0.936,
+   "nuestro": 0.9355441984612968,
+   "error_rel": -0.00048696745587957485,
+   "coincide_al_redondear": true
+  },
+  "hxf": {
+   "publicado": 1.505,
+   "nuestro": 1.5054558015387032,
+   "error_rel": 0.00030285816525135023,
+   "coincide_al_redondear": true
+  },
+  "Lcr": {
+   "publicado": 28.52,
+   "nuestro": 28.51961184282969,
+   "error_rel": -1.360999895896602e-05,
+   "coincide_al_redondear": true
+  },
+  "kphife": {
+   "publicado": 0.154,
+   "nuestro": 0.1541227899698545,
+   "error_rel": 0.0007973374665877552,
+   "coincide_al_redondear": true
+  },
+  "kphifg": {
+   "publicado": 0.007076,
+   "nuestro": 0.007076179429227737,
+   "error_rel": 2.535743749816444e-05,
+   "coincide_al_redondear": true
+  },
+  "kphiwe": {
+   "publicado": 0.124,
+   "nuestro": 0.12410786748948027,
+   "error_rel": 0.000869899108711882,
+   "coincide_al_redondear": true
+  },
+  "kphiwg": {
+   "publicado": 0.008528,
+   "nuestro": 0.008528478726827236,
+   "error_rel": 5.613588499478039e-05,
+   "coincide_al_redondear": true
+  },
+  "fcrd": {
+   "publicado": 17.83,
+   "nuestro": 17.8299745292001,
+   "error_rel": -1.4285361692470856e-06,
+   "coincide_al_redondear": true
+  },
+  "Pcrd": {
+   "publicado": 16.1,
+   "nuestro": 16.105637692481157,
+   "error_rel": 0.00035016723485436016,
+   "coincide_al_redondear": true
+  }
+ },
+ "mano_ok_todos_al_redondear": true,
+ "FSM_en_Lcr_mano": {
+  "Lcr_in": 28.51961184282969,
+  "PcrD_Py": 0.27445575466257704,
+  "publicado": 0.27,
+  "coincide_al_redondear": true
+ }
+}
