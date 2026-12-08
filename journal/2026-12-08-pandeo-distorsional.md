@@ -315,3 +315,25 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
 - **Lectura:** el sesgo sistemático existe en la producción real, al menos en EE. UU., aunque no siempre en la dirección desfavorable (labios largos ayudan; radios grandes perjudican).
 - **Colega de Luis:** en las plantas, los rodillos se ajustan por prueba y error, y su desgaste hace derivar las medidas hasta el mantenimiento. Es un **mecanismo concreto de sesgo** que avanza en una sola dirección, coherente con la hipótesis B7.
 - **Siguiente paso posible:** un escenario con los sesgos publicados (radio +60 %, labio cerrado 10°, ala −6 %, labio +5 %) aplicado al catálogo INEN con el modelo de F2.
+
+### F7 — sesgos medidos y publicados aplicados al catálogo INEN (run 48182153919; `results/f7/actions`)
+**Escenarios** (`scripts/f7_sesgo_publicado.py`; valores de Zhao & Schafer 2016/2017; espesor nominal porque no se midió):
+- **A, tipo 600S:** alas −5,8 %, labios +4 %, radios +14 %, ala-alma −2,1°, ala-labio −11°.
+- **B, tipo 362S:** alma +2,5 %, alas +1,2 %, labios +1 %, radios +78 %, ala-alma +2,4°, ala-labio −8,5°.
+
+**Resultados** (perfiles donde controla el distorsional; Pnd relativo, mínimo / mediana / máximo):
+
+| Carga | Escenario A | Escenario B |
+|---|---|---|
+| Compresión (68) | 0,993 / 1,009 / 1,036 | 1,005 / 1,015 / 1,061 |
+| Flexión (17) | 0,974 / 0,997 / 1,004 | 1,017 / 1,026 / 1,053 |
+
+**Por qué los sesgos medidos casi no dañan:**
+- El **labio cerrado hacia adentro** (unos 10°) **sube** Pcrd entre 3 y 21 %, y compensa los radios grandes y las alas cortas.
+- En flexión con el escenario A, la pérdida viene de My (alas cortas: My −3 a −6 %), no del pandeo.
+
+**Conclusión revisada (B7):**
+- Los sesgos geométricos que se han medido en producción real (EE. UU.) **no** van en la dirección dañina para el distorsional.
+- La variable que más daña, el **espesor**, **no** aparece en esas mediciones públicas. Por eso el riesgo práctico se concentra en un posible **sesgo del espesor**, que se controla midiendo el espesor del metal base (BMT) por lote.
+- Esto sigue siendo conjetura (sin datos de espesor), pero ahora es más precisa.
+- El mecanismo que describe la colega de Luis (desgaste de rodillos) afecta sobre todo a radios, ángulos y anchos. Según F7, sus efectos son moderados y a veces favorables.

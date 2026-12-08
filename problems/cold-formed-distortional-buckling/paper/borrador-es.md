@@ -69,10 +69,16 @@ Para los 88 perfiles G del Anexo A calculamos el efecto de cada tolerancia en la
 
 **Hallazgo lateral:** en perfiles pequeños y gruesos la esquina reduce el módulo resistente, y por tanto My, hasta un 23 %. Lo confirma un cálculo independiente con el polígono de la sección.
 
+**Sesgos reales publicados:** aplicamos al catálogo los sesgos medidos con láser en perfiles C de EE. UU. (Zhao & Schafer 2016, 2017): radios mayores, alas más cortas y labios cerrados unos 10°. Pnd cambia entre −2,6 % y +6,1 %; el labio cerrado compensa. El espesor no se midió en esas fuentes y es la variable más influyente. Por eso el control prioritario es el espesor del metal base por lote.
+
 ## 5. Criterio de auditoría
 - **Tabla por perfil** de pendientes de la resistencia: %/mm de pestaña, ala y altura; % por cada 1 % de espesor; %/grado; y el efecto del radio. Archivos `results/f4*/`.
 - **Evaluador de lote:** el auditor ingresa las medidas promedio que pide la §6.1.14 y obtiene la resistencia relativa al nominal. Si además ingresa la fluencia real del lote, ve su efecto por separado.
-- Propuesta de umbral, que deben decidir Luis y el comité técnico: [pendiente].
+- **No se fija un umbral.** La pérdida admisible debe confirmarse con ensayos de columna corta de los perfiles más sensibles (G200×50×15×2 y serie ×89×20) en su versión nominal y en su peor esquina.
+- **Recomendaciones al comité de la NTE INEN 1623 para evaluar:**
+  1. tolerancia de la pestaña proporcional a su longitud;
+  2. espesor medio del lote no menor que el nominal;
+  3. relacionar las tolerancias con la resistencia, como las "tolerancias esenciales" de EN 1090-2.
 
 ## 6. Limitaciones
 - Solo compresión pura y flexión pura, con apoyos simples.
