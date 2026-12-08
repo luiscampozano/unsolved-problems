@@ -292,3 +292,10 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
   - la plancha en el ala **traccionada** sube Mcrd apenas un 1 a 5 %;
   - la pérdida relativa en la peor esquina de tolerancias no cambia: 0,842 a 0,860 en los tres casos.
 - **Lectura:** para el ala libre comprimida, lo que cuenta es su propia rigidez (labio, espesor). Por eso las conclusiones de flexión de C1–C3 aplican también a correas con plancha bajo succión. **Exploratorio**: no se modeló el panel con sus rigideces reales.
+
+### F6 iniciado: borrador
+- `problems/cold-formed-distortional-buckling/paper/borrador-es.md`: borrador en español, **no publicado**. Le falta la auditoría de Gemini, la versión en inglés y el umbral de auditoría que decidan Luis y el comité.
+- Figura: `paper/fig_esquina.py` → `fig_esquina_{es,en}.png`.
+- Prompt de auditoría para Gemini guardado en el proyecto de Claude: `claude/prompt-gemini-auditoria-pandeo.md`.
+
+**Cierre de la sesión de 3 h (15:50 a ~17:55, hora de Ecuador).** Cómputo: 6 runs de Actions con 8 máquinas cada uno, nunca simultáneos.
