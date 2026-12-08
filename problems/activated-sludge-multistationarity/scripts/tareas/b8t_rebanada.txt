@@ -1,0 +1,3 @@
+TEMPC=17:18 CAJA=0.154918,0.1549195,6.5,9.4868,160,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+TEMPC=18:19 CAJA=0.154918,0.1549195,6.5,9.4868,160,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50
+TEMPC=19:20 CAJA=0.154918,0.1549195,6.5,9.4868,160,300 python3 -u -W ignore fase12_asm3_kin_prueba.py 50

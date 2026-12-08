@@ -1,0 +1,13 @@
+demostradas: B8-T 1137 cajas, B10-T 2095 cajas
+B8-T: 1137 cajas, rejilla 5120 celdas, todo cubierto
+B10-T 10–11 °C (O ≤ 8.968): 412 cajas, rejilla 7625 celdas, todo cubierto
+B10-T 11–12 °C (O ≤ 8.755): 618 cajas, rejilla 7625 celdas, todo cubierto
+B10-T 12–13 °C (O ≤ 8.550): 618 cajas, rejilla 7625 celdas, todo cubierto
+B10-T 13–14 °C (O ≤ 8.354): 618 cajas, rejilla 7625 celdas, todo cubierto
+B10-T 14–15 °C (O ≤ 8.165): 618 cajas, rejilla 7625 celdas, todo cubierto
+B10-T 15–16 °C (O ≤ 7.984): 558 cajas, rejilla 6100 celdas, todo cubierto
+B10-T 16–17 °C (O ≤ 7.810): 558 cajas, rejilla 6100 celdas, todo cubierto
+B10-T 17–18 °C (O ≤ 7.643): 558 cajas, rejilla 6100 celdas, todo cubierto
+B10-T 18–19 °C (O ≤ 7.482): 573 cajas, rejilla 6100 celdas, todo cubierto
+B10-T 19–20 °C (O ≤ 7.328): 387 cajas, rejilla 6100 celdas, todo cubierto
+=> B8 Y B10 CON TEMPERATURA: COBERTURA COMPLETA

@@ -729,3 +729,13 @@ Esquema de cómputo: GitHub Actions (tope acordado con Luis: 16 máquinas desde 
   10 y 20 °C). La corrección de kLa de BSM2 (1,024^(T−15)) no cambia la afirmación: kLa/κ es el parámetro fijo.
 - Documentación: filas B8-T, B9-T y B10-T en REVIEW.md (sección 4B y punto 10 de la sección 5) y en el README de
   la carpeta; prompt de Gemini actualizado en el Proyecto.
+- **Verificador de cobertura para B8-T y B10-T (7 dic, 20:00–20:30):** Luis preguntó si Gemini sabía que B8-T y
+  B10-T no tenían un verificador como el de B9-T; se escribió `scripts/verificar_b8t_b10t.py` (rejillas, igual que
+  `verificar_b9t.py`). B10-T salió completo a la primera (por tramos de 1 °C con O ≤ 400·O_sat(T)/401). B8-T **no**:
+  (i) `datos/fase12/oracle/resumen.txt` había perdido las entradas 52–58 y repetía otras (error al copiar los
+  resúmenes); los 7 registros seguían en Oracle, todos DEMOSTRADO, y se rehízo el resumen (128 entradas únicas).
+  (ii) **Un hueco real:** el refuerzo `b8t_ref` partió la caja O ∈ [0,0577903; 0,15491933] con el borde redondeado a
+  0,154919, así que la rebanada O ∈ [0,154919; 0,15491933] × TRS 6,5–9,4868 × S_S,in 160–300 × T 17–20 °C quedó sin
+  certificar. Se corrió `tareas/b8t_rebanada.txt` (O ∈ [0,154918; 0,1549195], 3 tareas): DEMOSTRADO. Con eso
+  `verificar_b8t_b10t.py` da COBERTURA COMPLETA para B8-T y B10-T. Lección: el conteo "N/N tareas" no basta; hace
+  falta verificar la cobertura con los bordes exactos. Ambos verificadores quedan en `reproducir.sh`.

@@ -51,8 +51,13 @@
 49|12:13 0.6,2,3,3.67423,80,113.137|certificadas: 203408; sin certificar: 0; 1638 s
 50|12:13 0.6,2,3,3.67423,113.137,160|certificadas: 260340; sin certificar: 0; 2044 s
 51|12:13 0.6,2,3.67423,4.5,80,113.137|certificadas: 318372; sin certificar: 0; 2516 s
-59|14:15 0.6,2,3.67423,4.5,80,113.137|certificadas: 153168; sin certificar: 0; 1232 s
-60|14:15 0.6,2,3.67423,4.5,113.137,160|certificadas: 202542; sin certificar: 0; 1641 s
+52|12:13 0.6,2,3.67423,4.5,113.137,160|certificadas: 422809; sin certificar: 0; 3370 s
+53|13:14 0.6,2,3,3.67423,80,113.137|certificadas: 478525; sin certificar: 0; 3964 s
+54|13:14 0.6,2,3,3.67423,113.137,160|certificadas: 620612; sin certificar: 0; 4858 s
+55|13:14 0.6,2,3.67423,4.5,80,113.137|certificadas: 340709; sin certificar: 0; 2671 s
+56|13:14 0.6,2,3.67423,4.5,113.137,160|certificadas: 448075; sin certificar: 0; 3742 s
+57|14:15 0.6,2,3,3.67423,80,113.137|certificadas: 444916; sin certificar: 0; 3585 s
+58|14:15 0.6,2,3,3.67423,113.137,160|certificadas: 583055; sin certificar: 0; 4825 s
 61|10:11 0.6,2,3,3.67423,160,219.089|certificadas: 76317; sin certificar: 0; 613 s
 62|10:11 0.6,2,3,3.67423,219.089,300|certificadas: 64363; sin certificar: 0; 518 s
 63|10:11 0.6,2,3.67423,4.5,160,219.089|certificadas: 239273; sin certificar: 0; 1940 s
@@ -60,11 +65,6 @@
 65|11:12 0.6,2,3,3.67423,160,219.089|certificadas: 65413; sin certificar: 0; 540 s
 59|14:15 0.6,2,3.67423,4.5,80,113.137|certificadas: 153168; sin certificar: 0; 1232 s
 60|14:15 0.6,2,3.67423,4.5,113.137,160|certificadas: 202542; sin certificar: 0; 1641 s
-61|10:11 0.6,2,3,3.67423,160,219.089|certificadas: 76317; sin certificar: 0; 613 s
-62|10:11 0.6,2,3,3.67423,219.089,300|certificadas: 64363; sin certificar: 0; 518 s
-63|10:11 0.6,2,3.67423,4.5,160,219.089|certificadas: 239273; sin certificar: 0; 1940 s
-64|10:11 0.6,2,3.67423,4.5,219.089,300|certificadas: 352887; sin certificar: 0; 2836 s
-65|11:12 0.6,2,3,3.67423,160,219.089|certificadas: 65413; sin certificar: 0; 540 s
 66|11:12 0.6,2,3,3.67423,219.089,300|certificadas: 78145; sin certificar: 0; 611 s
 67|11:12 0.6,2,3.67423,4.5,160,219.089|certificadas: 458113; sin certificar: 0; 3662 s
 68|11:12 0.6,2,3.67423,4.5,219.089,300|certificadas: 670202; sin certificar: 0; 5425 s

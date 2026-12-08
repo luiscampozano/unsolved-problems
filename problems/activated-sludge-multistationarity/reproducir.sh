@@ -60,6 +60,7 @@ check "L2.3 con siembra 0,05 mg/L: 3 coexistencias, 2 estables (intervalos)" "DE
 check "B8: subcaja de muestra (O 0,003–0,0216, TRS 3–9,5 d), bolas Arb" "DEMOSTRADO" python3 -W ignore fase9_asm3_kla_prueba.py 50 0.003 3 9.4868 0.021558
 check "B10: los registros certificados cubren toda la caja" "COBERTURA COMPLETA" python3 fase11_cobertura.py
 check "B9-T (10–20 °C): los registros certificados cubren toda la caja" "B9 CON TEMPERATURA: COBERTURA COMPLETA" python3 verificar_b9t.py
+check "B8-T y B10-T (10–20 °C): los registros certificados cubren toda la caja" "B8 Y B10 CON TEMPERATURA: COBERTURA COMPLETA" python3 verificar_b8t_b10t.py
 echo "  (la prueba completa de B8 tarda ≈ 4–5 h: scripts/fase9_correr_prueba.sh)"
 echo "  (B9 y B10 completas: flujos prueba-L24amon*.yml y prueba-L23siembra*.yml de GitHub Actions)"
 echo "  (con temperatura: listas de scripts/tareas/ con tareas-lodos.yml; registros en scripts/datos/temp/ y */oracle/)"
