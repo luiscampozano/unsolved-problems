@@ -213,3 +213,30 @@ En calendario, a un ritmo de 2–3 h por sesión, son unas **8–12 sesiones**. 
 - **Citado, no reproducido aún:** los números de RP01-1 (89 secciones; 0,93 ± 0,05 y 0,96 ± 0,06). Se reproducirán en F0/F2 solo si conseguimos la geometría de esas secciones.
 - **Conjetura:** la hipótesis de la §4 y la novedad de C6.
 - **Script reproducible de esta sesión:** solo `scripts/modos_diagrama.py`, que es una figura esquemática, no un cálculo.
+
+---
+
+## Actualización 2026-12-08, 13:30 (hora de Ecuador): novedad de C6 revisada
+
+Luis no pudo conseguir los PDF de Sadovský (son de pago). Busqué versiones abiertas y encontré dos documentos que cambian la evaluación de novedad:
+
+1. **Kriváček & Sadovský 2017**, Engineering Mechanics 2017, Svratka, pp. 526–… 📖 (abierto: https://engmechx.it.cas.cz/improc/2017/0526.pdf). Explica el método de Sadovský et al. 2012 y de Sadovský & Kriváček 2017: imperfecciones con la **forma de los modos propios**, normalizadas por una medida de energía, y análisis no lineal con elementos finitos (MSC.Nastran) sobre **una sola** columna C (espécimen ST15A90 de Young & Hancock 2003). Confirma que **estudian imperfecciones de forma, no tolerancias dimensionales**. Por tanto ya no necesitamos los PDF de pago para posicionarnos frente a ellos.
+2. **Fischer & Schafer 2016**, "Impact of fabrication tolerances on cold-formed steel section properties, stability and strength", SSRC Annual Stability Conference 📖 (abierto en aisc.org). **Es el antecedente más cercano a C6 y lo cubre en parte:**
+   - **Qué hacen:** Monte Carlo (2000 piezas por caso) con las tolerancias de EE. UU. (AISI S220/S240), en alma, ala, labio y espesor, sobre **3 secciones C** de catálogo estadounidense. Calculan con CUFSM/cFSM y con DSM.
+   - **Resultados:** el esfuerzo distorsional elástico tiene media ≈ 1,01–1,02 y coeficiente de variación de 0,05–0,06 si se cumplen las tolerancias. Con espesor medio al 95 % del nominal, baja a ≈ 0,89, con coeficiente de variación de hasta 0,11. El espesor es la variable dominante.
+   - **Lo que NO hacen** (lo declaran como trabajo futuro o limitación):
+     - no usan medidas reales de perfiles formados, solo tolerancias;
+     - no varían el radio ni el ángulo del ala;
+     - solo estudian 3 secciones;
+     - **no proponen criterios de aceptación para inspección**.
+
+**Nueva definición de C6, reducida y honesta:** el método (Monte Carlo + FSM + DSM) **ya existe** (Fischer & Schafer 2016), así que la contribución no puede ser el método. Lo que queda abierto:
+
+- **C6a:** criterios de aceptación de lote para auditoría (desviación admisible por dimensión, plan de muestreo), que el antecedente no propone;
+- **C6b:** tolerancias de la norma INEN y catálogo ecuatoriano (otras secciones, otro acero);
+- **C6c:** incluir el ángulo del ala y el radio, que ellos no variaron;
+- **C6d, el aporte más valioso si Luis tiene datos:** **medidas reales** de perfiles auditados, que es justo la "encuesta dimensional" que Fischer & Schafer piden como trabajo futuro.
+
+**Probabilidad de éxito:** se mantiene alta para el resultado de ingeniería. La novedad académica baja a media y depende sobre todo de C6a y C6d.
+
+**Datos que Luis confirma que tiene:** la norma INEN y documentos (fichas o catálogos) de perfiles. Con eso se pueden hacer C6a, C6b y C6c. C6d necesita medidas de lotes.
