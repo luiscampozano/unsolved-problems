@@ -1,0 +1,5 @@
+demostradas: monotonía 80, principal 1674, capa 5767
+monotonía: 80 cajas, rejilla 80 celdas, todo cubierto
+principal: 1674 cajas, rejilla 6720 celdas, todo cubierto
+capa: 961 cajas con VDELEG, 0 sin cubrir
+=> B9 CON TEMPERATURA: COBERTURA COMPLETA
