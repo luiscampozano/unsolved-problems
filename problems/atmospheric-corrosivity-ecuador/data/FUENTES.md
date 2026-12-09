@@ -53,3 +53,8 @@ un año dic-2016 a nov-2017), cotejada contra el texto extraído del PDF. Clorur
 Fig. 3, digitalizada por `scripts/f10a_digitalizar_puerto_lopez.py`; método de
 **placa seca** (paño seco), no candela húmeda. Clima del área (texto): HR 92 %,
 T 24 °C (medias anuales). OES-1 está a -100 m (sobre el mar, más allá del rompeolas).
+
+## inventario_cloruros_ecuador.csv
+Inventario de todas las mediciones de depósito de cloruros del Ecuador encontradas
+hasta ahora, con método, período y (si existe) la pérdida de acero del mismo
+sitio. Base para un futuro mapa de cloruros. Fuentes en el diario (§2 y F0/F10).

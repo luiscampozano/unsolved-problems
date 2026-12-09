@@ -1,0 +1,17 @@
+fuente,sitio,lat,lon,distancia_mar,periodo,metodo,cl_mgm2d,acero_1a_um,cat_acero_medida,nota
+QuitoToro1994,Salinas (Base Naval),-2.200,-80.990,junto a la costa (sin distancia publicada),1993-1994 (1 año),candela húmeda (ISO 9225),36.27,44.76,C3,Tabla XIV
+QuitoToro1994,San Cristóbal (Base Naval),-0.900,-89.600,junto a la costa (sin distancia publicada),1993-1994 (1 año),candela húmeda (ISO 9225),25.01,29.82,C3,Tabla XVI
+QuitoToro1994,Esmeraldas (refinería),0.979,-79.624,ciudad costera (sin distancia publicada),1993-1994 (1 año),candela húmeda (ISO 9225),2.69,58.41,C4,Tabla XV; SO2 10,47
+QuitoToro1994,Guayaquil (ESPOL),-2.153,-79.883,estuario/interior,1993-1994 (1 año),candela húmeda (ISO 9225),1.59,13.12,C2,Tabla XII
+QuitoToro1994,Riobamba (ESPOCH),-1.650,-78.650,interior andino,1993-1994 (1 año),candela húmeda (ISO 9225),2.09,4.31,C2,Tabla XIII
+ChungaGaibor2022,Salinas (600 m del mar),-2.2,-80.95,600 m,2022 (una muestra válida),candela húmeda,23.09,,,"tesis ESPOL; unidades ilegibles en el texto extraído (S1 en la tesis, coherente con mg/m²·d); coordenadas aproximadas [SUPUESTO]; corrosión por alambre sobre perno (ASTM G116), no comparable"
+CENIC2016,Puente Los Caras (estuario Bahía-San Vicente),-0.60,-80.42,sobre el estuario,sep-nov 2015 (3 meses),candela húmeda,148.00,,,"media de 3 sitios; placa seca 61,66 en los mismos sitios (razón 2,40); coordenadas aproximadas [SUPUESTO]"
+GuerraMera2024,Puerto López OES-1,-1.5589,-80.8106,-100 m (sobre el mar),dic 2016-nov 2017,placa seca,126.1,71.83,C4,digitalizado de la Fig. 3
+GuerraMera2024,Puerto López OES-2,-1.5589,-80.8106,20 m,dic 2016-nov 2017,placa seca,51.3,48.97,C3,digitalizado de la Fig. 3
+GuerraMera2024,Puerto López OES-3,-1.5589,-80.8106,100 m,dic 2016-nov 2017,placa seca,48.5,34.57,C3,digitalizado de la Fig. 3
+GuerraMera2024,Puerto López OES-4,-1.5589,-80.8106,250 m,dic 2016-nov 2017,placa seca,43.2,33.13,C3,digitalizado de la Fig. 3
+GuerraMera2024,Puerto López OES-5,-1.5589,-80.8106,600 m,dic 2016-nov 2017,placa seca,37.0,33.07,C3,digitalizado de la Fig. 3
+GuerraMera2024,Puerto López OES-6,-1.5589,-80.8106,930 m,dic 2016-nov 2017,placa seca,34.1,32.47,C3,digitalizado de la Fig. 3
+GuerraMera2024,Puerto López OES-7,-1.5589,-80.8106,1000 m,dic 2016-nov 2017,placa seca,37.6,32.50,C3,digitalizado de la Fig. 3
+Guerra2018,Estuario Bahía de Caráquez-San Vicente (6 sitios),,,varias,hasta 1 año,placa seca,,,C4 predominante,"de pago; resumen (Crossref): cloruro no decrece con la distancia por el estuario; valores no accesibles"
+Monge1990,Salinas y campus ESPOL,,,,,candela húmeda,,,,"tesis ESPOL; no leída (pendiente)"
