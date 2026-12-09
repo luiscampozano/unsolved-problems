@@ -470,6 +470,20 @@ Manta es la excepción: allí ERA5 da **menos** horas mojadas que la estación.
 | Oriente | 7 | +1,3 pts | — |
 | Costa | 12 | −2,4 pts | −5,9 a +10,2 |
 
+**F7d (`scripts/f7d_tow_isd_estratificado.py`):** TOW de 2015–2024 con un estimador estratificado en 8 bloques de 3 h, que exige datos en las 24 h. Solo 6 estaciones cumplen; la mayoría de las estaciones ISD no observan de noche.
+
+| Estación | ISD (h) | ERA5, todas las horas (h) | Razón ERA5/ISD |
+|---|---|---|---|
+| Guayaquil | 2.701 | 5.424 | 2,01 |
+| Cuenca | 4.492 | 6.002 | 1,34 |
+| Latacunga | 5.266 | 6.188 | 1,18 |
+| Quito (nuevo aeropuerto) | 4.802 | 5.338 | 1,11 |
+| Manta | 5.251 | 4.643 | 0,88 |
+| "General Rivadeneira" | 6.830 | 5.791 | 0,85 |
+
+- Coincide el nivel τ en 4 de 6 estaciones. Figura en `results/f7/tow_isd_vs_era5.png`.
+- **Nota:** el catálogo ISD ubica "General Rivadeneira" (aeropuerto de Esmeraldas) en −0,983°, que parece un error de signo, porque Tachina está en +0,97°. Hay que revisarlo antes de usarlo.
+
 **Conclusión:**
 - El error del reanálisis **depende del sitio**: en la sierra y en Guayaquil sobra humedad; en Manta falta.
 - **Un mapa de TOW o de corrosividad del Ecuador necesita una corrección con estaciones, sitio por sitio o por régimen.** Hacerlo directo desde ERA5 o ERA5-Land da resultados sesgados.
