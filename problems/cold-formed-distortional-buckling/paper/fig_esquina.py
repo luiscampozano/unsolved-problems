@@ -48,4 +48,5 @@ for idioma in ("es", "en"):
     fig.suptitle(t[3], fontsize=11, color=TXT)
     fig.tight_layout()
     fig.savefig(os.path.join(AQUI, f"fig_esquina_{idioma}.png"), dpi=160)
+    fig.savefig(os.path.join(AQUI, f"fig_esquina_{idioma}.pdf"))
 print("listo")

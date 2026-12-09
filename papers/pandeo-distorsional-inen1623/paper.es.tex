@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+\title{Tolerancias dimensionales de la NTE INEN 1623 y resistencia al pandeo distorsional de perfiles G conformados en frío\\
+\large Análisis por franjas finitas del catálogo completo y una herramienta para auditoría de lotes}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{8 de diciembre de 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Análisis, código y redacción:} claude-opus-5-5 (Anthropic)\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google)\\
+\emph{Código y datos:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cold-formed-distortional-buckling}{\texttt{problems/cold-formed-distortional-buckling}}
+\end{center}
+
+\begin{abstract}
+Los perfiles G (canal con labios) conformados en frío se fabrican y certifican en Ecuador según la
+NTE INEN 1623:2015. La norma admite tolerancias \emph{absolutas} en altura, ala y pestaña ($\pm1{,}5$~mm),
+$\pm5$~\% en el espesor, un radio interior entre $1e$ y $3e$, y $\pm2^\circ$ entre caras. No dice si esas
+tolerancias se verificaron contra la resistencia del perfil.
+
+Para los 88 perfiles G del Anexo~A calculamos el efecto de cada tolerancia sobre la resistencia
+nominal al pandeo distorsional según el Método de Resistencia Directa (DSM, AISI~S100). La carga crítica
+elástica se obtuvo por franjas finitas (pyCUFSM). El método reproduce los ejemplos publicados de la
+\emph{AISI DSM Design Guide} y se contrastó con 23 ensayos de la literatura.
+
+\textbf{Resultados en compresión pura:}
+\begin{itemize}
+\item El pandeo distorsional controla en 69 de los 88 perfiles.
+\item La combinación de tolerancias más desfavorable que la norma acepta reduce la resistencia entre
+  8 y 16~\% (media 12,7~\%). 67 de los 69 perfiles pierden más del 10~\%.
+\end{itemize}
+
+\textbf{Resultados en flexión:} controla en 17 perfiles, con reducciones de 13 a 15~\%.
+
+\textbf{Hallazgos generales:}
+\begin{itemize}
+\item La variable más influyente es el espesor, seguida de la pestaña.
+\item Los efectos se combinan casi linealmente (error de $-1{,}5$ a $+0{,}5$~\%). Eso permite una tabla de
+  sensibilidades y un evaluador de lotes a partir de las medidas promedio.
+\item Si la producción estuviera centrada en el nominal, la variabilidad por tolerancias (coeficiente de
+  variación de 0,02 a 0,04) quedaría dentro del 0,05 que supone la AISI.
+\item Los sesgos geométricos medidos con láser en perfiles reales de EE.~UU.\ no resultan perjudiciales:
+  el labio cerrado compensa.
+\item Planteamos como hipótesis que el riesgo práctico está en un sesgo sistemático del espesor, y
+  proponemos ensayos de columna corta para confirmarlo.
+\end{itemize}
+\end{abstract}
+
+\section{El problema}
+
+\subsection{Qué es el pandeo distorsional}
+Un perfil conformado en frío es una lámina delgada doblada en forma de C, Z u otras secciones. Bajo
+compresión puede fallar de tres maneras:
+\begin{itemize}
+\item \textbf{Local:} las placas se ondulan con media onda corta.
+\item \textbf{Distorsional:} el conjunto ala--labio gira alrededor de la esquina con el alma, con media
+  onda intermedia.
+\item \textbf{Global:} la pieza entera se dobla o se tuerce.
+\end{itemize}
+El modo distorsional tiene poca reserva una vez que empieza, y es muy sensible a la geometría del labio
+\cite{lau1987,schafer1999,schafer2000}.
+
+\subsection{Cómo se diseña hoy}
+El diseño actual usa el Método de Resistencia Directa (DSM) \cite{schafer2002,schafer2008}. Primero se
+calcula la carga crítica elástica de cada modo, normalmente por franjas finitas \cite{adany2006}. Después
+se la convierte en resistencia con curvas calibradas en ensayos.
+
+\subsection{Antecedentes sobre tolerancias}
+\begin{itemize}
+\item Sadovský et~al.\ \cite{sadovsky2012,sadovsky2017} estudiaron imperfecciones de forma en una sola
+  columna.
+\item Yao \cite{yao2017} trató la geometría como un factor agregado.
+\item Aktepe y Guldur Erkal \cite{aktepe2023} revisan la medición de imperfecciones y las tablas de
+  tolerancias.
+\item Fischer y Schafer \cite{fischer2016} simularon por Monte Carlo las tolerancias de EE.~UU.\ (AISI~S240, ASTM~C955 \cite{astmc955}) en
+  3~secciones. Encontraron que el espesor domina y que un espesor medio del 95~\% del nominal reduce la
+  carga crítica distorsional en torno al 11~\%. No propusieron criterios de inspección.
+\item Zhao y Schafer \cite{zhao2016,zhao2017} y Zeinoddini y Schafer \cite{zeinoddini2011} midieron
+  dimensiones reales de perfiles fabricados.
+\end{itemize}
+
+\subsection{Qué aporta este trabajo}
+No conocemos ningún estudio que evalúe la caja completa de tolerancias de una norma nacional sobre todo
+su catálogo, ni que la vincule con una herramienta de auditoría. La auditoría independiente
+(Gemini) llegó a la misma conclusión.
+
+\section{Método}
+
+\paragraph{Geometría.}
+Se usa la línea media con radios interiores redondeados y desvíos angulares simétricos, a partir de las
+dimensiones exteriores del catálogo (tablas A.5 y A.6 de la norma \cite{inen1623}). La función \texttt{c\_section} de pyCUFSM~0.2.0 \cite{pycufsm}
+deja el labio superior más corto que el inferior en $t$. Por eso se usa una geometría propia.
+Documentamos además otros tres defectos de esa versión: no funciona con NumPy~2, falla con varios
+términos longitudinales y falla con resortes.
+
+\paragraph{Carga crítica distorsional.}
+Es el primer modo por franjas finitas, con apoyos simples, evaluado en la media onda $L_{cr}$ de la
+solución a mano de Schafer \cite{schafer1999}. Es el procedimiento que recomienda la guía DSM
+\cite{dsmguide} cuando el mínimo distorsional no es nítido, lo que ocurre en 23 de los 88 perfiles. En
+los 65 con mínimo nítido, ambas definiciones coinciden en 0,15~\% de media (0,998 a 1,012). En
+$L_{cr}$, el modo se clasifica como distorsional en los 88 perfiles.
+
+\paragraph{Resistencia.}
+Se usan las curvas DSM distorsionales de columna y de viga \cite{aisis100}. El material es $E = 200$~GPa,
+$\nu = 0{,}3$ y $f_y = 250$~MPa; como control se repite con 340~MPa. El pandeo distorsional ``controla''
+si $P_{nd} < P_y$.
+
+\paragraph{Tolerancias.}
+Cada tolerancia de la §6.1 se lleva a su límite, una a la vez:
+\begin{itemize}
+\item pestaña y ala $\pm1{,}5$~mm ($\pm2$~mm si $e>5$~mm);
+\item altura $\pm1{,}5$~mm ($\pm2$~mm si $h>125$~mm);
+\item espesor $\pm5$~\%;
+\item radio $1e$ y $3e$;
+\item $\pm2^\circ$ ala--alma y ala--labio.
+\end{itemize}
+Luego se calcula la ``peor esquina'', con todas las variables en su lado desfavorable. Los cálculos
+corrieron en GitHub Actions (8 máquinas) y son reproducibles con los scripts del repositorio.
+
+\section{Validación}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Prueba (sección 9CS2.5x059, guía DSM \cite{dsmguide}) & Publicado & Este trabajo\\\midrule
+Solución a mano: 21 valores intermedios (columna y viga) & --- & todos coinciden al redondear\\
+$P_{cr\ell}/P_y$ (mínimo local) & 0,12 & 0,1215\\
+$P_{crd}/P_y$ (franjas finitas en $L_{cr}$ a mano) & 0,27 & 0,2745\\
+$M_{crd}/M_y$; $M_{cr\ell}/M_y$ & 0,85; 0,67 & 0,851; 0,668\\
+$P_{nd}$ (kip); $M_{nd}$ (kip-in) & 19,6; 93 y 103 & 19,58; 93,0 y 103,1\\
+Pandeo global vs.\ Euler ($L \ge 400$ in) & analítico & error $\le 0{,}13$~\%\\\bottomrule
+\end{tabular}
+\caption{Validación contra la \emph{AISI DSM Design Guide} \cite{dsmguide} y contra la solución analítica de Euler.}
+\end{table}
+
+\paragraph{Contraste con ensayos.}
+Se usaron las 23 columnas de Santos \cite{santos2017}, todas con falla distorsional y extremos empernados.
+\begin{itemize}
+\item La carga crítica de su modelo ANSYS queda entre nuestras dos idealizaciones: $0{,}76\times$ con
+  apoyos simples y $1{,}43\times$ con empotramiento.
+\item El DSM sobrestima esas columnas ($P_u/P_{nd} = 0{,}79$), un hecho ya señalado en esa tesis.
+\end{itemize}
+Por eso todos los resultados se expresan como \textbf{cambios relativos} entre el perfil con tolerancias
+y el nominal.
+
+\paragraph{Propiedades de sección.}
+El módulo resistente se verificó con un segundo método independiente, el polígono real de la sección,
+con diferencias de $\le 0{,}4$~\%.
+
+\section{Resultados}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Tolerancia en su límite & Compresión (69 perfiles) & Flexión (17 perfiles)\\\midrule
+Espesor $-5$~\% & 0,920 / 0,931 / 0,950 & 0,931 / 0,935 / 0,938\\
+Pestaña $-1{,}5$~mm & 0,951 / 0,971 / 0,989 & 0,963 / 0,972 / 0,978\\
+Radio $3e$ & 0,960 / 0,983 / 1,000 & 0,972 / 0,981 / 1,000\\
+Ala $-1{,}5$~mm & 0,977 / 0,988 / 0,999 & 0,989 / 0,996 / 0,997\\
+Labio abierto $+2^\circ$ & 0,992 / 0,995 / 0,999 & 0,996 / 0,997 / 0,997\\
+Ala--alma $\pm2^\circ$ & 0,998 a 1,002 & 0,974 a 1,000\\
+Altura $\pm$tol. & 0,989 a 1,011 & 0,985 a 1,015\\\midrule
+\textbf{Peor esquina} & \textbf{0,841 / 0,874 / 0,920} & \textbf{0,850 / 0,864 / 0,870}\\\bottomrule
+\end{tabular}
+\caption{Resistencia distorsional DSM con tolerancias, relativa al nominal (mínimo / mediana / máximo).
+Solo perfiles donde el distorsional controla. En flexión, ``Py'' es el momento de fluencia $M_y$.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig_esquina_es.pdf}
+\caption{Resistencia en la peor esquina de tolerancias dividida entre la nominal, perfil por perfil.}
+\end{figure}
+
+\paragraph{Peor esquina.}
+\begin{itemize}
+\item \textbf{Los más afectados en compresión} son G200x50x15x2 (0,841), G175x50x15x2 (0,845),
+  G152x38x12.5x1.6 (0,846) y G203x51x12.5x1.9 (0,848).
+\item \textbf{De dónde viene la pérdida en compresión:} el área ($P_y$) explica en promedio 8,5 puntos
+  (0,915) y el pandeo 4,6 puntos (0,954 de media; mínimo 0,903).
+\item \textbf{Con acero de 340~MPa}, el distorsional controla en 79 perfiles y la peor esquina queda entre
+  0,839 y 0,907.
+\item \textbf{Superposición lineal:} el producto de los efectos individuales predice la esquina con un
+  error, $(\text{lineal} - \text{real})/\text{real}$, de $-1{,}5$ a $+0{,}5$~\% en compresión y de
+  $-0{,}25$ a $+0{,}07$~\% en flexión.
+\end{itemize}
+
+\paragraph{Pestaña de tolerancia absoluta.}
+Una tolerancia de $\pm1{,}5$~mm es el 15~\% de una pestaña de 10~mm, pero solo el 5~\% de una de 30~mm.
+Por eso afecta más a los perfiles de labio corto. Las series ×89×20 tienen una relación labio/ala de
+0,22, cerca del valor de 0,2 por debajo del cual la resistencia distorsional cae bruscamente
+\cite{schafer2000}.
+
+\paragraph{Hallazgo lateral.}
+En perfiles pequeños y gruesos, la misma esquina reduce el momento de fluencia hasta un 23~\%
+(G100x50x25x5: 0,773). La causa son las tolerancias absolutas de altura y ala y el radio $3e$. El
+resultado se confirmó con el polígono real de la sección.
+
+\section{Variabilidad y sesgo de fabricación}
+
+\paragraph{Producción centrada (exploratorio).}
+Suponemos variables normales, centradas en el nominal, independientes y truncadas a la tolerancia, con
+$\sigma = \text{tol}/2$ o $\text{tol}/3$. Estos supuestos no se midieron. Con ellos, el coeficiente de
+variación de la resistencia es de 0,019 a 0,042, dentro del 0,05 que supone la AISI para la fabricación.
+Así, la pérdida grande de la peor esquina solo aparece si la producción está sesgada hacia el lado malo
+en varias dimensiones a la vez.
+
+\paragraph{Sesgos medidos y publicados.}
+Zhao y Schafer \cite{zhao2016,zhao2017} escanearon con láser perfiles C de EE.~UU.\ y encontraron
+desviaciones sistemáticas: radios más grandes, alas más cortas en una sección y labios cerrados unos
+$10^\circ$. Aplicamos esos sesgos a los 88 perfiles:
+\begin{itemize}
+\item la resistencia cambia entre $-2{,}6$ y $+6{,}1$~\%;
+\item el labio cerrado sube la carga crítica (mediana 3 a 9~\%, hasta 21~\%) y compensa lo demás.
+\end{itemize}
+Esas mediciones no incluyeron el espesor, que es la variable más influyente.
+
+\paragraph{Hipótesis.}
+El riesgo práctico en Ecuador estaría en un sesgo sistemático del espesor del metal base. Es una
+hipótesis para muestreo y ensayos, no un resultado demostrado. Los resultados de dos secciones de
+EE.~UU.\ no se generalizan a otras plantas.
+
+\section{Aplicación a la auditoría y recomendaciones}
+
+\paragraph{Herramientas.}
+El repositorio incluye, para cada perfil, la pendiente de la resistencia frente a cada dimensión:
+\begin{itemize}
+\item pestaña: de 0,6 a 3,2~\% por mm en compresión;
+\item espesor: de 1,0 a 1,6~\% por cada 1~\% de espesor.
+\end{itemize}
+También incluye un evaluador al que se le ingresan las medidas promedio de un lote (§6.1.14) y que
+devuelve la resistencia relativa al nominal. Gracias a la superposición lineal, basta con esas
+medias.
+
+\paragraph{Límite de aceptación.}
+No fijamos ninguno. La pérdida admisible debe confirmarse con ensayos de columna corta de los perfiles
+más sensibles, por ejemplo G200x50x15x2 y la serie ×89×20, en versión nominal y en su peor esquina.
+
+\paragraph{Recomendaciones al comité de la NTE INEN 1623.}
+Proponemos evaluar:
+\begin{enumerate}
+\item una tolerancia de pestaña proporcional a su longitud;
+\item que el espesor medio del lote no sea menor que el nominal;
+\item vincular las tolerancias con la resistencia, como hace EN~1090-2 con sus ``tolerancias esenciales''
+  \cite{en1090}.
+\end{enumerate}
+
+\section{Limitaciones}
+\begin{itemize}
+\item Solo compresión pura y flexión pura, con apoyos simples.
+\item No se modelaron el paralelismo asimétrico entre alas (§6.1.9) ni las flechas y el torcimiento
+  (§6.1.11--6.1.13).
+\item La restricción de la plancha de techo solo se exploró con cotas, en 4 perfiles.
+\item Los resultados son relativos: el DSM puede sobrestimar algunas geometrías.
+\item No se usaron datos de lotes reales ni hay ensayos de perfiles nacionales.
+\item Las propiedades tabuladas en la norma difieren de las calculadas (Ix hasta $-8{,}5$~\%), y la norma
+  no declara con qué método se obtuvieron.
+\end{itemize}
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Cumplir las tolerancias dimensionales de la NTE INEN 1623 no garantiza la resistencia distorsional
+  nominal. En la peor combinación aceptada, 67 de 69 perfiles pierden más del 10~\% en compresión, y los
+  17 controlados en flexión pierden entre 13 y 15~\%.
+\item El espesor es la tolerancia más influyente. La tolerancia absoluta de la pestaña afecta más a los
+  labios cortos. Los ángulos ala--alma son despreciables en compresión.
+\item Los efectos se suman casi linealmente. Eso permite auditar un lote con sus medidas promedio y una
+  tabla por perfil.
+\item Con producción centrada, la variabilidad queda dentro de lo que supone la AISI. El riesgo está en
+  el sesgo sistemático, y los sesgos geométricos publicados no son dañinos. El espesor queda como la
+  variable prioritaria por medir y ensayar.
+\end{enumerate}
+
+\section*{Uso de inteligencia artificial}
+\begin{itemize}
+\item \textbf{Claude} (claude-opus-5-5, Anthropic) hizo la revisión de literatura, el código, los
+  cálculos y la redacción.
+\item \textbf{Gemini Hydrogen} (Google) hizo una auditoría independiente: 22 afirmaciones revisadas,
+  14 correctas, 7 dudosas y 1 incorrecta, todas corregidas (\texttt{AUDITORIA-GEMINI.md} y
+  \texttt{RESPUESTA-AUDITORIA.md} en el repositorio).
+\item \textbf{El autor} definió el problema, aportó la norma y el contexto de auditoría, tomó las
+  decisiones de alcance (sin datos privados y sin límite propio) y es responsable del contenido.
+\end{itemize}
+
+\section*{Datos y código}
+Todo número de este trabajo sale de un script de
+\href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cold-formed-distortional-buckling}{\texttt{problems/cold-formed-distortional-buckling}}.
+Las cifras resumen están en \texttt{results/resumen.json}. El catálogo está tomado de la norma pública.
+No se incluyen informes de auditoría de empresas.
+
+\begin{thebibliography}{99}\small
+\bibitem{lau1987} S.~C.~W. Lau, G.~J. Hancock. Distortional buckling formulas for channel columns. \emph{J.\ Struct.\ Eng.} 113(5):1063--1078, 1987. doi:10.1061/(ASCE)0733-9445(1987)113:5(1063).
+\bibitem{schafer1999} B.~W. Schafer, T. Peköz. Laterally braced cold-formed steel flexural members with edge stiffened flanges. \emph{J.\ Struct.\ Eng.} 125(2):118--127, 1999. doi:10.1061/(ASCE)0733-9445(1999)125:2(118).
+\bibitem{schafer2000} B.~W. Schafer. \emph{Distortional buckling of cold-formed steel columns}. AISI Research Report RP01-1, 2000 (rev.\ 2006).
+\bibitem{schafer2002} B.~W. Schafer. Local, distortional, and Euler buckling of thin-walled columns. \emph{J.\ Struct.\ Eng.} 128(3):289--299, 2002. doi:10.1061/(ASCE)0733-9445(2002)128:3(289).
+\bibitem{schafer2008} B.~W. Schafer. Review: The Direct Strength Method of cold-formed steel member design. \emph{J.\ Constr.\ Steel Res.} 64(7--8):766--778, 2008. doi:10.1016/j.jcsr.2008.01.022.
+\bibitem{adany2006} S. Ádány, B.~W. Schafer. Buckling mode decomposition of single-branched open cross-section members via finite strip method: derivation. \emph{Thin-Walled Struct.} 44:563--584, 2006. doi:10.1016/j.tws.2006.03.013.
+\bibitem{dsmguide} AISI. \emph{Direct Strength Method (DSM) Design Guide}, CF06-1, 2006. \url{https://core.ac.uk/download/229129358.pdf}.
+\bibitem{aisis100} AISI S100-16. \emph{North American Specification for the Design of Cold-Formed Steel Structural Members}. American Iron and Steel Institute, 2016.
+\bibitem{inen1623} INEN. \emph{NTE INEN 1623:2015. Perfiles abiertos de acero conformados en frío. Requisitos}. 4.ª revisión, 2015.
+\bibitem{fischer2016} A.~W. Fischer, B.~W. Schafer. Impact of fabrication tolerances on cold-formed steel section properties, stability, and strength. \emph{Proc.\ SSRC Annual Stability Conference}, Orlando, 2016.
+\bibitem{sadovsky2012} Z. Sadovský, J. Kriváček, V. Ivančo, A. Ďuricová. Computational modelling of geometric imperfections and buckling strength of cold-formed steel. \emph{J.\ Constr.\ Steel Res.} 78:1--7, 2012. doi:10.1016/j.jcsr.2012.06.005.
+\bibitem{sadovsky2017} Z. Sadovský, J. Kriváček. Tolerances of imperfections and strength of cold-formed lipped channel column. \emph{J.\ Constr.\ Steel Res.} 128:762--771, 2017. doi:10.1016/j.jcsr.2016.10.006.
+\bibitem{aktepe2023} R. Aktepe, B. Guldur Erkal. State-of-the-art review on measurement techniques and numerical modeling of geometric imperfections in cold-formed steel members. \emph{J.\ Constr.\ Steel Res.} 207:107942, 2023. doi:10.1016/j.jcsr.2023.107942.
+\bibitem{yao2017} X. Yao. Design reliability analysis of cold-formed thin-walled steel members with lipped channel sections considering distortional buckling. \emph{Open Civil Eng.\ J.} 11:906--918, 2017. doi:10.2174/1874149501711010906.
+\bibitem{zeinoddini2011} V.~M. Zeinoddini, B.~W. Schafer. Global imperfections and dimensional variations in cold-formed steel members. \emph{Int.\ J.\ Struct.\ Stab.\ Dyn.} 11(5):829--854, 2011. doi:10.1142/S0219455411004361.
+\bibitem{zhao2016} X. Zhao, B.~W. Schafer. Measured geometric imperfections for Cee, Zee, and built-up cold-formed steel members. \emph{Wei-Wen Yu Int.\ Specialty Conf.\ Cold-Formed Steel Struct.}, Baltimore, 2016. \url{https://core.ac.uk/download/229107251.pdf}.
+\bibitem{zhao2017} X. Zhao, B.~W. Schafer. Characterization of cold-formed steel member dimensions and geometric imperfections based on 3D laser scanning. \emph{Proc.\ SSRC Annual Stability Conference}, San Antonio, 2017.
+\bibitem{santos2017} W.~S. Santos. \emph{On the strength and DSM design of end-bolted cold-formed steel columns buckling in distortional modes} (tesis doctoral). COPPE/UFRJ, 2017. \url{https://coc.ufrj.br/wp-content/uploads/tainacan-items/41068/53898/SANTOS_WS_TD_17.pdf}.
+\bibitem{en1090} CEN. \emph{EN 1090-2: Execution of steel structures and aluminium structures --- Part 2: Technical requirements for steel structures}, 2018.
+\bibitem{astmc955} ASTM C955. \emph{Standard Specification for Cold-Formed Steel Structural Framing Members}. ASTM International.
+\bibitem{pycufsm} pyCUFSM 0.2.0 (port en Python de CUFSM, B.~W. Schafer). \url{https://github.com/ClearCalcs/pyCUFSM}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\title{Dimensional tolerances of NTE INEN 1623 and the distortional buckling strength of cold-formed lipped channel (G) sections\\
+\large A finite strip analysis of the full catalogue and a tool for lot auditing}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{December 8, 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Analysis, code and writing:} claude-opus-5-5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Code and data:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cold-formed-distortional-buckling}{\texttt{problems/cold-formed-distortional-buckling}}
+\end{center}
+
+\begin{abstract}
+Cold-formed lipped channel (G) sections are manufactured and certified in Ecuador under the standard
+NTE INEN 1623:2015. The standard allows \emph{absolute} tolerances on depth, flange and lip
+($\pm1.5$~mm), $\pm5$\% on thickness, an inner radius between $1t$ and $3t$, and $\pm2^\circ$ between
+elements. It does not state whether these tolerances were checked against member strength.
+
+For the 88 G sections of its Annex~A we computed the effect of each tolerance on the nominal
+distortional buckling strength given by the Direct Strength Method (DSM, AISI~S100). Elastic critical
+loads were obtained with the finite strip method (pyCUFSM). The method reproduces the published examples
+of the \emph{AISI DSM Design Guide} and was compared against 23 tests from the literature.
+
+\textbf{Results in pure compression:}
+\begin{itemize}
+\item Distortional buckling governs in 69 of the 88 sections.
+\item The least favourable combination of tolerances accepted by the standard reduces strength by
+  8--16\% (mean 12.7\%). 67 of the 69 sections lose more than 10\%.
+\end{itemize}
+
+\textbf{Results in bending:} distortional buckling governs in 17 sections, with reductions of 13--15\%.
+
+\textbf{General findings:}
+\begin{itemize}
+\item Thickness is the most influential variable, followed by lip length.
+\item The effects combine almost linearly (error from $-1.5$ to $+0.5$\%). This allows a sensitivity table
+  and a lot evaluator based on mean measured dimensions.
+\item If production were centred on nominal values, tolerance-induced variability (coefficient of
+  variation 0.02--0.04) would stay within the 0.05 assumed by AISI.
+\item Geometric biases measured by laser scanning on real US sections are not detrimental: the closed
+  lip compensates.
+\item We hypothesise that the practical risk lies in a systematic thickness bias, and we propose stub
+  column tests to confirm it.
+\end{itemize}
+\end{abstract}
+
+\section{The problem}
+
+\subsection{What distortional buckling is}
+A cold-formed section is a thin sheet bent into a C, Z or other shape. Under compression it can fail in
+three ways:
+\begin{itemize}
+\item \textbf{Local:} the plates ripple with a short half-wavelength.
+\item \textbf{Distortional:} the flange--lip assembly rotates about the web--flange corner, with an
+  intermediate half-wavelength.
+\item \textbf{Global:} the whole member bends or twists.
+\end{itemize}
+The distortional mode has little post-buckling reserve and is very sensitive to lip geometry
+\cite{lau1987,schafer1999,schafer2000}.
+
+\subsection{Current design practice}
+Current design uses the Direct Strength Method (DSM) \cite{schafer2002,schafer2008}. First, the elastic
+critical load of each mode is computed, usually with the finite strip method \cite{adany2006}. Then it is
+converted into strength with curves calibrated on tests.
+
+\subsection{Previous work on tolerances}
+\begin{itemize}
+\item Sadovský et~al.\ \cite{sadovsky2012,sadovsky2017} studied shape imperfections in a single column.
+\item Yao \cite{yao2017} treated geometry as one aggregate factor.
+\item Aktepe and Guldur Erkal \cite{aktepe2023} review imperfection measurement and tolerance tables.
+\item Fischer and Schafer \cite{fischer2016} ran Monte Carlo simulations of US tolerances (AISI~S240,
+  ASTM~C955 \cite{astmc955}) on 3 sections. They found that thickness dominates and that a mean thickness
+  of 95\% of nominal reduces the distortional critical load by about 11\%. They proposed no inspection
+  criteria.
+\item Zhao and Schafer \cite{zhao2016,zhao2017} and Zeinoddini and Schafer \cite{zeinoddini2011} measured
+  the dimensions of real manufactured members.
+\end{itemize}
+
+\subsection{Contribution of this work}
+We are not aware of any study that evaluates the full tolerance box of a national standard over its
+whole catalogue, nor one that links it to an auditing tool. The independent audit (Gemini) reached the
+same conclusion.
+
+\section{Method}
+
+\paragraph{Geometry.}
+We use the centreline with rounded inner radii and symmetric angular deviations, built from the
+out-to-out catalogue dimensions (Tables A.5 and A.6 of the standard \cite{inen1623}). The function
+\texttt{c\_section} of pyCUFSM~0.2.0 \cite{pycufsm} makes the upper lip shorter than the lower one by
+$t$, so we use our own geometry. We also document three further defects of that version: it does not
+work with NumPy~2, it fails with several longitudinal terms, and it fails with springs.
+
+\paragraph{Distortional critical load.}
+It is the first finite strip mode, with simply supported ends, evaluated at the half-wavelength $L_{cr}$
+of Schafer's hand solution \cite{schafer1999}. This is the procedure recommended by the DSM guide
+\cite{dsmguide} when the distortional minimum is indistinct, which happens in 23 of the 88 sections. In
+the 65 sections with a distinct minimum, both definitions agree within 0.15\% on average (0.998--1.012).
+At $L_{cr}$ the mode is classified as distortional in all 88 sections.
+
+\paragraph{Strength.}
+We use the DSM distortional curves for columns and for beams \cite{aisis100}. The material is
+$E = 200$~GPa, $\nu = 0.3$ and $f_y = 250$~MPa; as a check, the analysis is repeated with 340~MPa.
+Distortional buckling ``governs'' if $P_{nd} < P_y$.
+
+\paragraph{Tolerances.}
+Each tolerance of §6.1 is taken to its limit, one at a time:
+\begin{itemize}
+\item lip and flange $\pm1.5$~mm ($\pm2$~mm if $t>5$~mm);
+\item depth $\pm1.5$~mm ($\pm2$~mm if $h>125$~mm);
+\item thickness $\pm5$\%;
+\item radius $1t$ and $3t$;
+\item $\pm2^\circ$ flange--web and flange--lip.
+\end{itemize}
+We then compute the ``worst corner'', with all variables on their unfavourable side. The calculations
+ran on GitHub Actions (8 machines) and are reproducible with the repository scripts.
+
+\section{Validation}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Check (section 9CS2.5x059, DSM guide \cite{dsmguide}) & Published & This work\\\midrule
+Hand solution: 21 intermediate values (column and beam) & --- & all match when rounded\\
+$P_{cr\ell}/P_y$ (local minimum) & 0.12 & 0.1215\\
+$P_{crd}/P_y$ (finite strip at hand $L_{cr}$) & 0.27 & 0.2745\\
+$M_{crd}/M_y$; $M_{cr\ell}/M_y$ & 0.85; 0.67 & 0.851; 0.668\\
+$P_{nd}$ (kip); $M_{nd}$ (kip-in) & 19.6; 93 and 103 & 19.58; 93.0 and 103.1\\
+Global buckling vs.\ Euler ($L \ge 400$ in) & analytical & error $\le 0.13$\%\\\bottomrule
+\end{tabular}
+\caption{Validation against the \emph{AISI DSM Design Guide} \cite{dsmguide} and the analytical Euler solution.}
+\end{table}
+
+\paragraph{Comparison with tests.}
+We used the 23 columns of Santos \cite{santos2017}, all failing in distortional modes with end-bolted
+supports.
+\begin{itemize}
+\item The critical load of their ANSYS model lies between our two idealisations: $0.76\times$ with simple
+  supports and $1.43\times$ with fixed ends.
+\item DSM overestimates those columns ($P_u/P_{nd} = 0.79$), as already noted in that thesis.
+\end{itemize}
+For this reason all results are expressed as \textbf{relative changes} between the section with
+tolerances and the nominal section.
+
+\paragraph{Section properties.}
+The section modulus was checked with a second, independent method, the actual polygon of the section,
+with differences of $\le 0.4$\%.
+
+\section{Results}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Tolerance at its limit & Compression (69 sections) & Bending (17 sections)\\\midrule
+Thickness $-5$\% & 0.920 / 0.931 / 0.950 & 0.931 / 0.935 / 0.938\\
+Lip $-1.5$~mm & 0.951 / 0.971 / 0.989 & 0.963 / 0.972 / 0.978\\
+Radius $3t$ & 0.960 / 0.983 / 1.000 & 0.972 / 0.981 / 1.000\\
+Flange $-1.5$~mm & 0.977 / 0.988 / 0.999 & 0.989 / 0.996 / 0.997\\
+Lip opened $+2^\circ$ & 0.992 / 0.995 / 0.999 & 0.996 / 0.997 / 0.997\\
+Flange--web $\pm2^\circ$ & 0.998 to 1.002 & 0.974 to 1.000\\
+Depth $\pm$tol. & 0.989 to 1.011 & 0.985 to 1.015\\\midrule
+\textbf{Worst corner} & \textbf{0.841 / 0.874 / 0.920} & \textbf{0.850 / 0.864 / 0.870}\\\bottomrule
+\end{tabular}
+\caption{DSM distortional strength with tolerances, relative to nominal (minimum / median / maximum).
+Only sections governed by distortional buckling. In bending, ``$P_y$'' is the yield moment $M_y$.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig_esquina_en.pdf}
+\caption{Strength at the worst tolerance corner divided by nominal strength, section by section.}
+\end{figure}
+
+\paragraph{Worst corner.}
+\begin{itemize}
+\item \textbf{Most affected sections in compression:} G200x50x15x2 (0.841), G175x50x15x2 (0.845),
+  G152x38x12.5x1.6 (0.846) and G203x51x12.5x1.9 (0.848).
+\item \textbf{Where the loss in compression comes from:} area ($P_y$) accounts for 8.5 points on average
+  (0.915) and buckling for 4.6 points (mean 0.954; minimum 0.903).
+\item \textbf{With 340~MPa steel}, distortional buckling governs in 79 sections and the worst corner lies
+  between 0.839 and 0.907.
+\item \textbf{Linear superposition:} the product of individual effects predicts the corner with an error,
+  $(\text{linear} - \text{actual})/\text{actual}$, of $-1.5$ to $+0.5$\% in compression and $-0.25$ to
+  $+0.07$\% in bending.
+\end{itemize}
+
+\paragraph{Absolute lip tolerance.}
+A tolerance of $\pm1.5$~mm is 15\% of a 10~mm lip but only 5\% of a 30~mm lip, so it affects
+short-lipped sections more. The ×89×20 series has a lip-to-flange ratio of 0.22, close to the value of
+0.2 below which distortional strength drops sharply \cite{schafer2000}.
+
+\paragraph{Side finding.}
+In small, thick sections the same corner reduces the yield moment by up to 23\% (G100x50x25x5: 0.773).
+The cause is the absolute tolerances on depth and flange and the $3t$ radius. The result was confirmed
+with the actual polygon of the section.
+
+\section{Variability and manufacturing bias}
+
+\paragraph{Centred production (exploratory).}
+We assume normal, independent variables centred on nominal values and truncated at the tolerance, with
+$\sigma = \text{tol}/2$ or $\text{tol}/3$. These assumptions were not measured. Under them, the
+coefficient of variation of strength is 0.019--0.042, within the 0.05 assumed by AISI for fabrication.
+The large worst-corner loss therefore appears only if production is biased towards the unfavourable side
+in several dimensions at once.
+
+\paragraph{Measured, published biases.}
+Zhao and Schafer \cite{zhao2016,zhao2017} laser-scanned US C sections and found systematic deviations:
+larger radii, shorter flanges in one section and lips closed by about $10^\circ$. We applied these
+biases to the 88 sections:
+\begin{itemize}
+\item strength changes by $-2.6$ to $+6.1$\%;
+\item the closed lip raises the critical load (median 3--9\%, up to 21\%) and offsets the rest.
+\end{itemize}
+Those measurements did not include thickness, the most influential variable.
+
+\paragraph{Hypothesis.}
+The practical risk in Ecuador would lie in a systematic bias of base-metal thickness. This is a
+hypothesis for sampling and testing, not a proven result. Results from two US sections are not
+generalised to other plants.
+
+\section{Application to auditing and recommendations}
+
+\paragraph{Tools.}
+For each section, the repository includes the slope of strength with respect to each dimension:
+\begin{itemize}
+\item lip: 0.6--3.2\% per mm in compression;
+\item thickness: 1.0--1.6\% per 1\% of thickness.
+\end{itemize}
+It also includes an evaluator that takes the mean measured dimensions of a lot (§6.1.14) and returns the
+strength relative to nominal. Thanks to linear superposition, those means are enough.
+
+\paragraph{Acceptance limit.}
+We set none. The admissible loss should be confirmed with stub column tests of the most sensitive
+sections, for example G200x50x15x2 and the ×89×20 series, in nominal and worst-corner versions.
+
+\paragraph{Recommendations to the NTE INEN 1623 committee.}
+We propose evaluating:
+\begin{enumerate}
+\item a lip tolerance proportional to lip length;
+\item that the mean thickness of a lot not be below nominal;
+\item linking tolerances to strength, as EN~1090-2 does with its ``essential tolerances'' \cite{en1090}.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+\item Only pure compression and pure bending, with simple supports.
+\item Asymmetric flange parallelism (§6.1.9), bow and twist (§6.1.11--6.1.13) were not modelled.
+\item Restraint from roof sheeting was explored only with bounds, on 4 sections.
+\item Results are relative: DSM may overestimate some geometries.
+\item No real lot data were used, and there are no tests on Ecuadorian sections.
+\item Section properties tabulated in the standard differ from the computed ones ($I_x$ up to
+  $-8.5$\%), and the standard does not state how they were obtained.
+\end{itemize}
+
+\section{Conclusions}
+\begin{enumerate}
+\item Meeting the dimensional tolerances of NTE INEN 1623 does not guarantee nominal distortional
+  strength. At the worst accepted combination, 67 of 69 sections lose more than 10\% in compression,
+  and the 17 sections governed in bending lose 13--15\%.
+\item Thickness is the most influential tolerance. The absolute lip tolerance affects short lips more.
+  Flange--web angles are negligible in compression.
+\item The effects add up almost linearly. This allows a lot to be audited from its mean dimensions and a
+  per-section table.
+\item With centred production, variability stays within what AISI assumes. The risk lies in systematic
+  bias, and the published geometric biases are not detrimental. Thickness remains the priority variable
+  to measure and test.
+\end{enumerate}
+
+\section*{Use of artificial intelligence}
+\begin{itemize}
+\item \textbf{Claude} (claude-opus-5-5, Anthropic) carried out the literature review, code, calculations
+  and writing.
+\item \textbf{Gemini Hydrogen} (Google) performed an independent audit: 22 claims reviewed, 14 correct,
+  7 doubtful and 1 incorrect, all corrected (\texttt{AUDITORIA-GEMINI.md} and
+  \texttt{RESPUESTA-AUDITORIA.md} in the repository).
+\item \textbf{The author} defined the problem, provided the standard and the auditing context, made the
+  scope decisions (no private data and no self-set limit) and is responsible for the content.
+\end{itemize}
+
+\section*{Data and code}
+Every number in this work comes from a script in
+\href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cold-formed-distortional-buckling}{\texttt{problems/cold-formed-distortional-buckling}}.
+Summary figures are in \texttt{results/resumen.json}. The catalogue is taken from the public standard.
+No company audit reports are included.
+
+\begin{thebibliography}{99}\small
+\bibitem{lau1987} S.~C.~W. Lau, G.~J. Hancock. Distortional buckling formulas for channel columns. \emph{J.\ Struct.\ Eng.} 113(5):1063--1078, 1987. doi:10.1061/(ASCE)0733-9445(1987)113:5(1063).
+\bibitem{schafer1999} B.~W. Schafer, T. Peköz. Laterally braced cold-formed steel flexural members with edge stiffened flanges. \emph{J.\ Struct.\ Eng.} 125(2):118--127, 1999. doi:10.1061/(ASCE)0733-9445(1999)125:2(118).
+\bibitem{schafer2000} B.~W. Schafer. \emph{Distortional buckling of cold-formed steel columns}. AISI Research Report RP01-1, 2000 (rev.\ 2006).
+\bibitem{schafer2002} B.~W. Schafer. Local, distortional, and Euler buckling of thin-walled columns. \emph{J.\ Struct.\ Eng.} 128(3):289--299, 2002. doi:10.1061/(ASCE)0733-9445(2002)128:3(289).
+\bibitem{schafer2008} B.~W. Schafer. Review: The Direct Strength Method of cold-formed steel member design. \emph{J.\ Constr.\ Steel Res.} 64(7--8):766--778, 2008. doi:10.1016/j.jcsr.2008.01.022.
+\bibitem{adany2006} S. Ádány, B.~W. Schafer. Buckling mode decomposition of single-branched open cross-section members via finite strip method: derivation. \emph{Thin-Walled Struct.} 44:563--584, 2006. doi:10.1016/j.tws.2006.03.013.
+\bibitem{dsmguide} AISI. \emph{Direct Strength Method (DSM) Design Guide}, CF06-1, 2006. \url{https://core.ac.uk/download/229129358.pdf}.
+\bibitem{aisis100} AISI S100-16. \emph{North American Specification for the Design of Cold-Formed Steel Structural Members}. American Iron and Steel Institute, 2016.
+\bibitem{inen1623} INEN. \emph{NTE INEN 1623:2015. Perfiles abiertos de acero conformados en frío. Requisitos}. 4th revision, 2015.
+\bibitem{fischer2016} A.~W. Fischer, B.~W. Schafer. Impact of fabrication tolerances on cold-formed steel section properties, stability, and strength. \emph{Proc.\ SSRC Annual Stability Conference}, Orlando, 2016.
+\bibitem{sadovsky2012} Z. Sadovský, J. Kriváček, V. Ivančo, A. Ďuricová. Computational modelling of geometric imperfections and buckling strength of cold-formed steel. \emph{J.\ Constr.\ Steel Res.} 78:1--7, 2012. doi:10.1016/j.jcsr.2012.06.005.
+\bibitem{sadovsky2017} Z. Sadovský, J. Kriváček. Tolerances of imperfections and strength of cold-formed lipped channel column. \emph{J.\ Constr.\ Steel Res.} 128:762--771, 2017. doi:10.1016/j.jcsr.2016.10.006.
+\bibitem{aktepe2023} R. Aktepe, B. Guldur Erkal. State-of-the-art review on measurement techniques and numerical modeling of geometric imperfections in cold-formed steel members. \emph{J.\ Constr.\ Steel Res.} 207:107942, 2023. doi:10.1016/j.jcsr.2023.107942.
+\bibitem{yao2017} X. Yao. Design reliability analysis of cold-formed thin-walled steel members with lipped channel sections considering distortional buckling. \emph{Open Civil Eng.\ J.} 11:906--918, 2017. doi:10.2174/1874149501711010906.
+\bibitem{zeinoddini2011} V.~M. Zeinoddini, B.~W. Schafer. Global imperfections and dimensional variations in cold-formed steel members. \emph{Int.\ J.\ Struct.\ Stab.\ Dyn.} 11(5):829--854, 2011. doi:10.1142/S0219455411004361.
+\bibitem{zhao2016} X. Zhao, B.~W. Schafer. Measured geometric imperfections for Cee, Zee, and built-up cold-formed steel members. \emph{Wei-Wen Yu Int.\ Specialty Conf.\ Cold-Formed Steel Struct.}, Baltimore, 2016. \url{https://core.ac.uk/download/229107251.pdf}.
+\bibitem{zhao2017} X. Zhao, B.~W. Schafer. Characterization of cold-formed steel member dimensions and geometric imperfections based on 3D laser scanning. \emph{Proc.\ SSRC Annual Stability Conference}, San Antonio, 2017.
+\bibitem{santos2017} W.~S. Santos. \emph{On the strength and DSM design of end-bolted cold-formed steel columns buckling in distortional modes} (PhD thesis). COPPE/UFRJ, 2017. \url{https://coc.ufrj.br/wp-content/uploads/tainacan-items/41068/53898/SANTOS_WS_TD_17.pdf}.
+\bibitem{en1090} CEN. \emph{EN 1090-2: Execution of steel structures and aluminium structures --- Part 2: Technical requirements for steel structures}, 2018.
+\bibitem{astmc955} ASTM C955. \emph{Standard Specification for Cold-Formed Steel Structural Framing Members}. ASTM International.
+\bibitem{pycufsm} pyCUFSM 0.2.0 (Python port of CUFSM, B.~W. Schafer). \url{https://github.com/ClearCalcs/pyCUFSM}.
+\end{thebibliography}
+\end{document}

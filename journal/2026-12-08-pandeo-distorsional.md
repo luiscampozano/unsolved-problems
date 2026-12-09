@@ -347,3 +347,8 @@ Sobre (d): la guía dice que en esta sección el modo distorsional "no es eviden
   - las cifras resumen se recalculan con un solo criterio en `scripts/resumen_estadisticas.py` → `results/resumen.json`;
   - `REVIEW.md`, el borrador y la figura quedaron corregidos.
 - **Cambios de números:** 68 → 69 perfiles; R = 3e hasta 0,960; 67/69 pierden más del 10 %. La esquina (0,841–0,920; media 0,873) y el Monte Carlo no cambian.
+
+### Paper en español e inglés (20:10–20:30)
+- `papers/pandeo-distorsional-inen1623/paper.es.tex` y `paper.tex`, con sus PDF de 8 páginas y fecha 8 de diciembre de 2026.
+- Incorporan las correcciones de la auditoría, las conclusiones, la sección de uso de IA y las referencias. Los títulos, autores y DOI se verificaron en Crossref; las fuentes sin DOI, en la página original.
+- Falta subirlo a Zenodo (lo hace Luis) y agregar el DOI.
