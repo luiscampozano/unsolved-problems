@@ -1,0 +1,5 @@
+region,celdas,sin_corr_mediana,corregido_mediana,corregido_p10,corregido_p90,banda_baja_mediana,banda_alta_mediana,t3,t4,t5,banda_cruza_nivel
+Costa,127,5878,5878,4263,7759,4858,6686,4,46,77,68
+Galapagos,27,7863,7863,4594,8572,6257,8489,0,5,22,7
+Oriente,119,6792,6792,6460,6973,6386,7122,0,0,119,1
+Sierra,127,6483,5375,4115,6221,4548,6035,0,73,54,83

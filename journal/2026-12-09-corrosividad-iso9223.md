@@ -838,3 +838,31 @@ En Salinas la estación no observa de noche: el valor de "noche" sale de las 6 h
 - En la **sierra**, la corrección horaria es la mejor: el error baja de 782 a 385 h, alrededor del 8 % del TOW.
 - En la **costa**, la corrección horaria **empeora** el resultado. Lleva a Guayaquil a 6.470 h, porque aplica el patrón seco de Manta y Salinas a un sitio que ERA5 ya hace demasiado húmedo.
 - **Elección para el mapa:** corrección horaria en la sierra y ninguna en la costa ni en el oriente. Así queda el error mínimo en cada región. Lo que sigue sin resolverse es la costa seca (Guayaquil y Salinas).
+
+## F13c y F13d — Mapa final del TOW, 2015–2024
+
+**Corrida en Actions 48431601416** (`f13c`): 8 máquinas, de 5,4 a 9,2 min cada una, unos **56 min-máquina**; "reunir" tomó 12 s.
+
+**Corrección:** horaria en la sierra; sin corrección en el resto. Banda de ±MAE de F7e. La suma de horas se comprobó contra el calendario (87.672 h).
+
+**[CALCULADO] Resumen por región** (`results/f13/resumen_region.csv`):
+
+| Región | Celdas | Mediana sin corregir (h) | Mediana corregida (h) | P10–P90 (h) | τ4 / τ5 | Banda cruza nivel |
+|---|---|---|---|---|---|---|
+| Sierra | 127 | 6.483 | **5.375** | 4.115–6.221 | 73 / 54 | 83 celdas |
+| Costa | 127 | 5.878 | 5.878 | 4.263–7.759 | 46 / 77 (τ3: 4) | 68 celdas |
+| Oriente | 119 | 6.792 | 6.792 | — | 0 / 119 | 1 celda |
+| Galápagos | 27 | 7.863 | — | — | — | no fiable (celdas de mar) |
+
+**Figura:** `results/f13/mapa_tow_final.png`.
+
+**Lectura:**
+- Con la corrección, en la sierra **predomina τ4 en lugar de τ5**.
+- **El límite τ4/τ5 (5.500 h) cae justo donde está el país:** en dos tercios de la sierra y la mitad de la costa, la banda de incertidumbre cruza ese límite.
+- Por eso el nivel τ no discrimina bien dentro del Ecuador. Junto con F9, esto confirma que **el clima no es lo que separa las categorías aquí.**
+
+## Producto para auditoría (borrador)
+
+`GUIA-AUDITORIA.md`: qué dicen los datos, un procedimiento de 5 pasos (costero, industrial, de dónde sale la categoría declarada, cuándo medir, tierra adentro) y referencias rápidas. Cada afirmación remite a su script o fuente.
+
+**Estado:** sin auditoría externa.
