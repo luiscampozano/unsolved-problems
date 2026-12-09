@@ -1,0 +1,11 @@
+fuente,sitio,lat,lon,periodo,metal,r_corr_um_a_min,r_corr_um_a_max,categoria_publicada,Pd_disponible,Sd_disponible,nota
+Cadena2014_EPN,Quito (varios sitios exteriores),-0.20,-78.50,1 año (ca. 2012-2013),acero,8,18,C2,clase P0-P1,clase S0,coordenadas aproximadas de la ciudad [SUPUESTO]; sin valores numéricos de SO2 y Cl
+Cadena2014_EPN,Quito (varios sitios exteriores),-0.20,-78.50,1 año (ca. 2012-2013),zinc,0.33,0.43,,clase P0-P1,clase S0,idem
+Cadena2014_EPN,Esmeraldas (exterior),0.98,-79.65,1 año (ca. 2012-2013),acero,32.6,32.6,C3,clase P1-P2,clase S1,coordenadas aproximadas de la ciudad [SUPUESTO]
+Cadena2014_EPN,Esmeraldas (exterior),0.98,-79.65,1 año (ca. 2012-2013),zinc,0.90,0.90,,clase P1-P2,clase S1,idem
+GuerraMera2024,Puerto Lopez OES-2 (20 m del mar),-1.5589,-80.8106,dic 2016-nov 2017,acero,48.8,49.1,C3,no,solo figura,coordenada única del área de estudio (1°33'32''S 80°48'38''W)
+GuerraMera2024,Puerto Lopez OES-3 (100 m),-1.5589,-80.8106,dic 2016-nov 2017,acero,34.4,34.7,C3,no,solo figura,idem
+GuerraMera2024,Puerto Lopez OES-4 (250 m),-1.5589,-80.8106,dic 2016-nov 2017,acero,32.8,33.3,C3,no,solo figura,idem
+GuerraMera2024,Puerto Lopez OES-5 (600 m),-1.5589,-80.8106,dic 2016-nov 2017,acero,32.8,33.4,C3,no,solo figura,idem
+GuerraMera2024,Puerto Lopez OES-6 (930 m),-1.5589,-80.8106,dic 2016-nov 2017,acero,32.3,32.6,C3,no,solo figura,idem
+GuerraMera2024,Puerto Lopez OES-7 (1000 m),-1.5589,-80.8106,dic 2016-nov 2017,acero,32.3,32.8,C3,no,solo figura,idem
