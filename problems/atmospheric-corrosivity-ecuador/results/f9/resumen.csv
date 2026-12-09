@@ -1,0 +1,7 @@
+region,metal,celdas,r_mediana,r_p10,r_p90,C1,C2,C3,C4,celdas_banda_cruza_limite
+Costa,acero,127,11.9,10.1,13.7,0,127,0,0,0
+Costa,zinc,127,0.672,0.596,0.744,0,93,34,0,127
+Oriente,acero,119,13.3,12.6,13.7,0,119,0,0,0
+Oriente,zinc,119,0.75,0.686,0.768,0,18,101,0,119
+Sierra,acero,127,11.2,9.5,13,0,127,0,0,0
+Sierra,zinc,127,0.575,0.478,0.667,0,120,7,0,115

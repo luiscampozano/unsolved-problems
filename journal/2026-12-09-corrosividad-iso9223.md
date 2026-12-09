@@ -633,3 +633,104 @@ Todas las corridas, con 8 máquinas como máximo:
 | F9 | Producto de auditoría: categoría probable por zona con la banda de la FDR (−33/+50 %), y regla "medir cloruros" en la costa | Tabla revisada contra lo medido | 2 | 0 |
 | F10 | `REVIEW.md` interno, auditoría de Gemini Hydrogen, paper en español e inglés | Auditoría respondida | 6–8 | 0 |
 
+
+---
+
+# Sesión 3 — 17:50 a ~21:50 (hora de Ecuador)
+
+Luis dio 4 horas más y pidió concentrarse en este problema. Lo de la diapositiva del pandeo queda descartado.
+
+## F8a — Histogramas horarios de HR por celda (`scripts/f8a_hist_rh.py`)
+
+**Qué es:** para cada mes y cada una de las 400 celdas del país, un histograma de la HR horaria (bins de 0,5 %, solo horas con T > 0 °C). Sirve para corregir la HR y recalcular el TOW sin volver a leer ERA5.
+
+**Comprobación:** en marzo de 2020, el conteo de horas con HR ≥ 80 % coincide exactamente con F1 en las 400 celdas.
+
+**Corrida en Actions 48424299047:**
+- 8 máquinas, de 7,3 a 12,3 min cada una, unos **77 min-máquina**;
+- "reunir" tomó 15 s;
+- 144 archivos.
+
+## F7e — ¿Se puede corregir la HR de ERA5? (`scripts/f7e_correccion_sesgo.py`)
+
+**Datos:** 36 estaciones ISD con 1.000 o más observaciones.
+- Se excluyen dos **[SUPUESTO]**: General Rivadeneira (coordenadas dudosas) y Limoncocha (sesgo de T de +9,9 °C, dato sospechoso).
+- La validación deja fuera **la celda completa** de la estación objetivo, es decir, todas las estaciones que comparten esa celda.
+- Regla de regiones nueva, en `src/geo.py` **[SUPUESTO]**: Galápagos si lon < −85; sierra si la altura es de 1.200 m o más; si no, costa u oriente según un eje andino aproximado (lon = −78,6 + 0,2·lat). Con 1.000 m, Puyo, Macas y Shell caían en la sierra; con 1.200 m, Catamayo queda en la sierra.
+
+**Modelos probados:**
+- M0: sin corrección;
+- M1: mediana de la región;
+- M2: recta según la diferencia de altura entre celda y estación;
+- M3: M1 más la recta dentro de la región.
+
+**[CALCULADO] Error absoluto medio del sesgo de HR predicho, en puntos, dejando uno fuera:**
+
+| Región | Estaciones | M0 | M1 | M2 | M3 |
+|---|---|---|---|---|---|
+| Todas | 36 | 4,61 | 3,95 | 4,26 | **3,88** |
+| Sierra | 17 | 5,99 | 3,94 | 4,27 | **3,81** |
+| Costa | 9 | 3,61 | **3,44** | 4,39 | 4,44 |
+| Oriente | 7 | 3,00 | 4,22 | 4,37 | **2,88** |
+| Galápagos | 3 | 3,60 | 4,90 | 3,46 | 4,90 |
+
+**Lectura:**
+- **Solo en la sierra la corrección mejora de verdad:** ERA5 es +6,5 puntos más húmedo de forma sistemática, y corregirlo baja el error de 6,0 a 3,9 puntos.
+- En la costa y el oriente el sesgo es de cada sitio (microclima): ningún modelo regional lo reduce.
+- **Queda un error irreducible de unos ±4 puntos de HR por sitio.**
+- Para el mapa se usa M1 en la sierra, porque M3 necesita la altura del sitio, y M0 en el resto.
+
+## F8b — TOW corregido y su validación (`scripts/f8b_tow_corregido.py`)
+
+**Corrección:** sierra, HR − 6,54 puntos; resto, sin cambio. Banda: ± el error absoluto medio de la región.
+
+**[CALCULADO] Validación con 10 sitios.** En la sierra, la corrección de cada sitio se calcula sin las estaciones de su propia celda.
+
+| Sitio | Medido (h) | ERA5 (h) | Corregido (h) | Banda (h) | ¿Dentro? |
+|---|---|---|---|---|---|
+| Latacunga (ISD) | 5.266 | 6.188 | 5.168 | 4.368–5.798 | sí |
+| Cuenca (ISD) | 4.492 | 5.937 | 4.825 | 3.883–5.546 | sí |
+| Quito, nuevo aeropuerto (ISD) | 4.802 | 5.338 | 3.967 | 2.815–4.871 | sí |
+| Riobamba (MICAT) | 4.936 | 5.178 | 4.248 | 3.496–4.837 | no (por poco) |
+| Manta (ISD) | 5.251 | 4.643 | 4.643 | — | sí |
+| Esmeraldas (MICAT) | 6.216 | 5.986 | 5.986 | — | sí |
+| Guayaquil (ISD 2015–24) | 2.701 | 5.423 | 5.423 | — | **no** |
+| Guayaquil (MICAT) | 2.800 | 5.394 | 5.394 | — | **no** |
+| Salinas (MICAT) | 2.105 | 4.497 | 4.497 | — | **no** |
+| San Cristóbal (MICAT) | 1.767 | 7.966 | 7.966 | — | **no** (celda de mar) |
+
+- Nivel τ correcto: 6 de 10 sin corregir, **8 de 10 corregido**.
+- Error absoluto medio: 1.789 h sin corregir, 1.670 h corregido.
+- Lo medido cae dentro de la banda en 5 de 10 sitios.
+
+**Conclusión:**
+- **En la sierra el TOW corregido es útil** (3 de 4 dentro de la banda).
+- **En la costa seca (Guayaquil y Salinas) el reanálisis falla por más del doble y no hay corrección regional que lo arregle.** Ahí hacen falta estaciones locales.
+- En Galápagos no se puede usar ERA5 de 0,25°.
+
+**[CALCULADO] Mediana del TOW corregido por región (h/año):**
+
+| Región | TOW | Banda |
+|---|---|---|
+| Sierra | 5.100 | 3.752–6.034 |
+| Costa | 5.878 | sin corrección; no fiable en la franja seca |
+| Oriente | 6.792 | — |
+
+Mapa en `results/f8/mapa_tow_corregido.png`.
+
+## F9 — Categoría "base", lejos del mar y de la industria (`scripts/f9_categoria_base.py`)
+
+**Supuestos:**
+- Clima: medias 2015–2024 de ERA5, corregidas en la sierra (HR − 6,54 puntos; T + 3,04 °C).
+- Contaminación de fondo **[SUPUESTO]**, tomada de Guayaquil y Riobamba del MICAT: Pd = 1,5 y Sd = 2 mg/m²·d.
+
+**[CALCULADO]**
+- **Acero:** C2 en las 373 celdas continentales (costa 127, oriente 119, sierra 127). La banda de −33/+50 % no cruza ningún límite. Pérdida mediana: costa 11,9; oriente 13,3; sierra 11,2 µm/año.
+- **Zinc:** en el límite C2/C3 en casi todo el país (la banda cruza el límite en 361 de 373 celdas). La FDR pone C3 en 101 de 119 celdas del oriente y en 34 de 127 de la costa.
+- Contraste con lo medido tierra adentro y sin sal: Guayaquil 0,33 µm/año y Riobamba 0,10 µm/año de zinc dan C2 (F3); el acero, Quito y Guayaquil C2. **Coincide con C2.** Recordar que la FDR del zinc duplica lo medido (F3).
+
+**Lectura (el hallazgo de fondo):** el clima por sí solo deja casi todo el Ecuador continental en **C2**.
+
+**Lo que sube la categoría es la sal o el SO₂, no el clima.** Por eso un mapa de corrosividad basado en clima (TOW, HR, T) dice muy poco. Lo que hace falta es un **mapa de depósito de cloruros** en la franja costera y de SO₂ junto a las fuentes industriales.
+
+Para la costa, la regla de F6: en el acero, ~16 mg/m²·d de cloruro llevan a C3, ~59 a C4 y ~133 a C5.
