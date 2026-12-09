@@ -532,13 +532,6 @@ Pérdidas en µm/año; razón = FDR ÷ medido.
   Con la FDR ISO: 45, 88, 41, 162 y 183 años, en el mismo orden.
 - **Lectura honesta:** los números absurdos de Riobamba y Guayaquil solo dicen "el zinc no será el límite". La señal útil está en la costa marina. Ahí la norma da vidas **más cortas** que lo medido: Salinas 41 frente a 136 años; San Cristóbal 45 frente a 76. Para auditoría, la ISO es del lado seguro en zinc, pero puede **sobre-especificar** espesores en la costa.
 
-## Cómputo de esta sesión
-
-| Recurso | Uso |
-|---|---|
-| GitHub Actions | 1 corrida (48408652703), 8 máquinas en paralelo, unos 76 min-máquina más 16 s de "reunir" |
-| Entorno de Claude | Pruebas de lectura y los diagnósticos F2b, F3 y F4 |
-
 ## F2b — Diagnóstico del exceso de horas mojadas en ERA5
 
 `scripts/f2b_diagnostico_tow.py` usa las celdas de la prueba B y 4 meses de 1993 (enero, abril, julio y octubre). Resultado en `results/f2/diagnostico_tow_1993.csv`.
@@ -616,3 +609,27 @@ En `results/f6/umbral_cloruros.csv` están también Pd = 10 y los extremos de la
 3. TOW: validar contra estaciones horarias del INAMHI y probar ERA5-Land (0,1°), que se ajusta mejor a la costa.
 4. Cloruros (S3): sin más mediciones costeras, el mapa de categorías sigue en espera.
 5. Producto de auditoría: por ahora, **solo** la conclusión cualitativa de F4. No hay todavía un mapa de categorías publicable.
+
+## Cómputo de esta sesión
+
+Todas las corridas, con 8 máquinas como máximo:
+
+| Corrida | Qué hizo | Uso |
+|---|---|---|
+| 48408652703 | ERA5 mensual | ~76 min-máquina |
+| 48419553808 | ERA5-Land en las estaciones, vía Open-Meteo | ~4 min-máquina |
+| 48420570409 | ERA5 frente a ISD | ~72 min-máquina |
+
+- **Total:** unas **2,5 horas-máquina** de Actions. Ninguna corrida cancelada.
+- **Entorno de Claude:** las descargas ISD (9 MB) y los análisis F2b, F2c, F3–F7 (minutos).
+
+## Hoja de ruta actualizada (después de la sesión 2)
+
+| Fase | Qué falta | Criterio de terminado | Claude (h) | Actions (h-máq) |
+|---|---|---|---|---|
+| F0b | Cotejo manual de la Tabla 6 de Chico 2017 contra el PDF. Buscar más estaciones ecuatorianas con SO₂ y Cl (Guerra 2018, MICAT años 2–3) | CSV verificado; n ≥ 8 estaciones para la FDR | 2–3 | 0 |
+| F7e | Corrección de ERA5 con estaciones: HR por régimen (costa, sierra, oriente) usando ISD y anuarios INAMHI | Error de TOW fuera de muestra (dejando una estación fuera) menor que 1 nivel τ | 3–4 | 1–2 |
+| F8 | Mapa de TOW corregido, con incertidumbre; Galápagos solo con estaciones | Mapa y tabla con banda de error | 2–3 | 1 |
+| F9 | Producto de auditoría: categoría probable por zona con la banda de la FDR (−33/+50 %), y regla "medir cloruros" en la costa | Tabla revisada contra lo medido | 2 | 0 |
+| F10 | `REVIEW.md` interno, auditoría de Gemini Hydrogen, paper en español e inglés | Auditoría respondida | 6–8 | 0 |
+
