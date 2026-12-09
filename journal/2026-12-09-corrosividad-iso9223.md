@@ -889,3 +889,16 @@ El error de las entradas explica **~6 % de la varianza** observada.
 **Lectura:**
 - El error de factor 2 **no** se debe a medir mal el clima o la contaminación. Es estructural de la FDR: hay factores que la ecuación no incluye, como otros contaminantes, la lluvia o la orientación de la probeta.
 - Coincide con lo que dice la propia norma (Anexo A.4): la incertidumbre de la función domina.
+
+## F9b — ¿Depende la categoría base del fondo supuesto? (`scripts/f9b_sensibilidad_fondo.py`)
+
+**Método:** Pd entre 0,7 y 5 y Sd entre 1 y 5 mg/m²·d, en 16 combinaciones, para las 373 celdas continentales.
+
+**[CALCULADO]**
+- **Acero:** C2 en las 373 celdas en 15 de las 16 combinaciones. Solo con Pd = 5 y Sd = 5 pasan 17 celdas a C3. **"Acero C2 tierra adentro" es robusto.**
+- **Zinc:** depende del fondo:
+  - con Sd = 1 casi todo es C2;
+  - con Sd = 2 y Pd = 1,5, 232 celdas en C2 y 141 en C3;
+  - con Sd ≥ 3, mayoría C3.
+
+  Como la FDR del zinc duplica lo medido (F3), y lo medido tierra adentro es C2, la categoría del zinc **no se puede decidir con la FDR**. Hay que medirla.
