@@ -425,6 +425,56 @@ La división en regiones es un **[SUPUESTO]** usado solo para resumir: altura �
 
 **Conclusión firme:** el reanálisis tiene un sesgo húmedo en el Ecuador. **Un mapa de TOW o de corrosividad hecho con reanálisis, sin corrección con estaciones del INAMHI, sobreestimaría la agresividad climática.**
 
+## F7 — Validación independiente con estaciones NOAA ISD-Lite (`scripts/f7a/b/c`)
+
+**Datos:** observaciones horarias de superficie (NOAA Integrated Surface Database, versión Lite; espejo público en AWS `noaa-isd-pds`, sin clave).
+- 80 estaciones ecuatorianas en la lista; 447 archivos de año-estación para 1993–94 y 2015–24.
+- Los crudos están en `data/isd/`, que se permite por ser descarga cruda pública.
+
+**Método:** comparación con ERA5 **a las mismas horas** (`f7b`). Corrida en Actions **48420570409**:
+- 8 máquinas, de 6,6 a 11,3 min cada una, unos **72 min-máquina**;
+- "reunir" tomó 15 s.
+
+**Criterio [SUPUESTO]:** para estimar TOW se exige un "año horario", es decir, al menos 70 % de las horas con dato y al menos 10 meses.
+
+**[CALCULADO] Resultado clave: Guayaquil, 1993–94.** El aeropuerto está en las mismas coordenadas que la estación MICAT; cobertura del 78 %.
+
+| Fuente | HR media | TOW (h/año) |
+|---|---|---|
+| ISD (aeropuerto) | 74,95 % | 3.042 |
+| Tesis MICAT | 75,0 % | 2.800 (TDH) |
+| ERA5, mismas horas | 81,2 % | 5.268 |
+
+- **Dos fuentes independientes coinciden entre sí**: el aeropuerto da 3.042 h y la tesis 2.800 h, un 9 % de diferencia. La tesis queda validada.
+- **ERA5 es el que falla**: +6 puntos de HR y +73 % de horas mojadas.
+- En Quito (Mariscal Sucre, 1993–94) pasa lo mismo: ISD 4.091 h frente a ERA5 5.335 h.
+
+**[CALCULADO] Años horarios de 2015–2024 (TOW):**
+
+| Estación | ISD (h) | ERA5 (h) |
+|---|---|---|
+| Guayaquil | 2.740 | 5.375 |
+| Cuenca (Mariscal Lamar) | 4.105 | 5.680 |
+| Latacunga (Cotopaxi) | 4.823 | 5.847 |
+| Quito (nuevo aeropuerto) | 4.808 | 5.334 |
+| Manta (Eloy Alfaro) | 5.115 | 4.482 |
+
+Manta es la excepción: allí ERA5 da **menos** horas mojadas que la estación.
+
+**[CALCULADO] Sesgo de HR de ERA5 menos ISD, mediana por región** (estaciones con 1.000 o más observaciones; `results/f7/resumen_regiones.csv`):
+
+| Región | Estaciones | Mediana | Rango |
+|---|---|---|---|
+| Sierra | 16 | **+6,4 pts** | −7,7 a +9,8 |
+| Galápagos | 3 | +4,6 pts | — |
+| Oriente | 7 | +1,3 pts | — |
+| Costa | 12 | −2,4 pts | −5,9 a +10,2 |
+
+**Conclusión:**
+- El error del reanálisis **depende del sitio**: en la sierra y en Guayaquil sobra humedad; en Manta falta.
+- **Un mapa de TOW o de corrosividad del Ecuador necesita una corrección con estaciones, sitio por sitio o por régimen.** Hacerlo directo desde ERA5 o ERA5-Land da resultados sesgados.
+- Esta es la base para el siguiente paso: un mapa de TOW corregido con las estaciones ISD como ancla.
+
 ## F3 — ¿Acierta la ISO 9223 en el Ecuador? (`scripts/f3_validacion_micat.py`)
 
 **Prueba A [CALCULADO].** FDR con T, HR, Pd y Sd medidos en cada estación. Ninguna variable sale del rango de ajuste de la Tabla 3.

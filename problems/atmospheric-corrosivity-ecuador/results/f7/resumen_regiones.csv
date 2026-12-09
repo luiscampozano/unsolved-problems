@@ -1,0 +1,5 @@
+region,estaciones,sesgo_HR_mediana,sesgo_HR_min,sesgo_HR_max,sesgo_T_mediana,frac_moj_isd_mediana,frac_moj_era5_mediana,con_TOW,TOW_isd_mediana,TOW_era5_mediana
+Costa,12,-2.411,-5.893,10.18,-0.2524,0.5616,0.5022,2,3927,4928
+Galapagos,3,4.584,0.3396,5.886,-1.475,0.418,0.8458,0,,
+Oriente,7,1.324,-6.159,14.54,0.04853,0.5354,0.6014,0,,
+Sierra,16,6.347,-7.651,9.773,-2.529,0.3833,0.4933,4,4456,5511
