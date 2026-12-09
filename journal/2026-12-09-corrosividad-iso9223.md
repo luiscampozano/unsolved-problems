@@ -866,3 +866,26 @@ En Salinas la estación no observa de noche: el valor de "noche" sale de las 6 h
 `GUIA-AUDITORIA.md`: qué dicen los datos, un procedimiento de 5 pasos (costero, industrial, de dónde sale la categoría declarada, cuándo medir, tierra adentro) y referencias rápidas. Cada afirmación remite a su script o fuente.
 
 **Estado:** sin auditoría externa.
+
+## F14 — ¿El error de la FDR viene de medir mal las entradas? (`scripts/f14_ruido_entradas.py`)
+
+**Método:** Monte Carlo con 2.000 réplicas sobre 59 sitios (54 del MICAT de otros países y 5 de Ecuador).
+
+**Supuestos [SUPUESTO]** sobre el error de medición de las entradas:
+- Pd y Sd: ±35 % (desviación de ln 0,3);
+- T: ±0,5 °C;
+- HR: ±3 puntos.
+
+**[CALCULADO]**
+
+| Dispersión de ln(FDR/medido) | Valor |
+|---|---|
+| Observada | 0,657 |
+| Solo por el error de las entradas (mediana) | 0,160 |
+| Solo por el error de las entradas (percentil 95) | 0,186 |
+
+El error de las entradas explica **~6 % de la varianza** observada.
+
+**Lectura:**
+- El error de factor 2 **no** se debe a medir mal el clima o la contaminación. Es estructural de la FDR: hay factores que la ecuación no incluye, como otros contaminantes, la lluvia o la orientación de la probeta.
+- Coincide con lo que dice la propia norma (Anexo A.4): la incertidumbre de la función domina.

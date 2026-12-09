@@ -42,6 +42,7 @@ Leyenda: **[OK]** se sostiene · **[DÉBIL]** se sostiene con reservas · **[ABI
 | 6 | La corrección regional solo sirve en la sierra; en la costa el error es de cada sitio | F7e, dejando fuera la celda | **[OK]** con este método. *Debilidad:* el sesgo de las estaciones que solo observan de día puede no ser el de todo el día |
 | 7 | El TOW corregido es útil en la sierra y no en la costa seca | F8b: 3 de 4 sitios de sierra dentro de la banda; Guayaquil y Salinas fuera | **[OK]**, con pocos puntos |
 | 8 | Lejos del mar y de la industria, el clima deja todo el continente en C2 para el acero | F9 | **[DÉBIL]**: depende del supuesto Pd = 1,5 y Sd = 2. Es coherente con lo medido tierra adentro (Quito, Guayaquil y Riobamba en C2), pero la Amazonía **no tiene ninguna medición** |
+| 8b | El error de la FDR es estructural, no de medición | F14: el error de las entradas explica ~6 % de la varianza | **[OK]**, con los supuestos de error de medición declarados |
 | 9 | En la costa, la categoría la decide el cloruro | F6, F10, F3 (Salinas, San Cristóbal) | **[OK]** cualitativamente. Los umbrales de F6 heredan el error de factor 2 de la FDR |
 
 ## C. Riesgos de sesgo de nuestro lado

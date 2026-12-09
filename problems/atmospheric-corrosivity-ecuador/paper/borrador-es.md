@@ -63,6 +63,8 @@ Además evaluamos el clima de reanálisis (ERA5 y ERA5-Land) frente a 36 estacio
 
 Figura 1: `results/f11/fdr_vs_medido.png`.
 
+Un Monte Carlo con errores de medición típicos en las entradas explica solo ~6 % de esa varianza, así que **el error es estructural de la función** (F14).
+
 ### 4.2 La FDR del zinc (F3)
 
 La razón FDR/medido es de 2,08 (media geométrica, n = 5). La probeta MICAT era acero galvanizado, no zinc puro.
