@@ -815,3 +815,26 @@ En Salinas la estación no observa de noche: el valor de "noche" sale de las 6 h
 - **Manta y Salinas:** pasa lo contrario. ERA5 es **más seco en la tarde**: la celda mezcla mar con el desierto costero.
 - **Conclusión:** el error no es un desplazamiento constante sino una **deformación del ciclo diario**, distinta según el régimen. Una corrección seria tendría que ajustar el ciclo hora por hora (mapeo de cuantiles por hora), y para eso hacen falta estaciones horarias. Esto explica por qué la corrección regional de F7e solo funciona en la sierra.
 - Figura: `results/f12/ciclo_diario_2020.png`.
+
+## F13 — Corrección hora por hora (`scripts/f13a`, `f13b`)
+
+**F13a:** series horarias de ERA5 en las celdas de las estaciones ISD y MICAT.
+- Corrida en Actions **48429239308**: 8 máquinas, de 7,0 a 10,8 min cada una, unos **72 min-máquina**; "reunir" tomó 24 s.
+- Resultado: 18 MB en `results/f13a/`.
+
+**F13b:**
+- Sesgo de ERA5 por hora local y región: mediana de las estaciones, sin las de la celda objetivo.
+- Tabla en `results/f13/sesgo_horario_region.csv`. **[CALCULADO]** En la sierra el sesgo va de +1 a +2 puntos de madrugada a **+11 a +13 puntos entre las 13 y las 17 h**. En la costa es de −4 a −8 puntos al mediodía, pero mezcla sitios opuestos (Guayaquil frente a Manta y Salinas).
+
+**[CALCULADO] Validación en 9 sitios** (5 ISD de 2015–2024 y 4 MICAT de 1993–94; San Cristóbal excluida):
+
+| Corrección | Error medio en sierra | Error medio en costa | Nivel τ correcto |
+|---|---|---|---|
+| Sin corrección | 782 h | 1.708 h | 6 de 9 |
+| Constante (F8b, solo sierra) | 486 h | 1.708 h | **8 de 9** |
+| Horaria (todas las regiones) | **385 h** | 2.312 h | 6 de 9 |
+
+**Lectura:**
+- En la **sierra**, la corrección horaria es la mejor: el error baja de 782 a 385 h, alrededor del 8 % del TOW.
+- En la **costa**, la corrección horaria **empeora** el resultado. Lleva a Guayaquil a 6.470 h, porque aplica el patrón seco de Manta y Salinas a un sitio que ERA5 ya hace demasiado húmedo.
+- **Elección para el mapa:** corrección horaria en la sierra y ninguna en la costa ni en el oriente. Así queda el error mínimo en cada región. Lo que sigue sin resolverse es la costa seca (Guayaquil y Salinas).
