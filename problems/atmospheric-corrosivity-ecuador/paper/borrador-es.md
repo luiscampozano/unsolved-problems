@@ -142,6 +142,9 @@ Figura 3: `results/f13/mapa_tow_final.png`.
 - El tiempo de humectación cae casi siempre en τ4–τ5, con el límite entre ambos dentro de la banda de incertidumbre.
 - En la práctica, la categoría la deciden el **depósito de cloruros** en la franja costera y el **SO₂ y otros contaminantes** junto a las fuentes industriales.
 - Un mapa nacional útil para ingeniería tiene que ser, sobre todo, un mapa de cloruros. Hoy solo hay perfiles en Manabí y puntos aislados (ver `data/inventario_cloruros_ecuador.csv`).
+- Ese mapa exige medir 12 meses. Las exposiciones cortas de Monge (1990), de 12 a 17 días, dieron valores entre 12 y 43 veces mayores que las medias anuales MICAT de los mismos lugares.
+- La categoría C2 del acero tierra adentro no depende de la contaminación de fondo supuesta: se mantiene en 15 de 16 combinaciones (F9b). La del zinc sí depende.
+- La variación del clima entre años (2015–2024) cambia la estimación en apenas 2–4 % (F15): un solo año de medición es poco representativo por la contaminación, no por el clima.
 
 **El reanálisis exige corrección.**
 - ERA5 reproduce bien las noches húmedas de la sierra, pero no seca la tarde: su ciclo diario de humedad tiene cerca de la mitad de la amplitud real. Esto infla el TOW.
@@ -193,3 +196,4 @@ Repositorio `luiscampozano/unsolved-problems`, carpeta `problems/atmospheric-cor
 11. J. Muñoz-Sabater et al. (2021), ERA5-Land: a state-of-the-art global reanalysis dataset for land applications, *Earth Syst. Sci. Data* 13, 4349–4383. doi:10.5194/essd-13-4349-2021
 12. A. Smith, N. Lott, R. Vose (2011), The Integrated Surface Database: recent developments and partnerships, *Bull. Amer. Meteor. Soc.* 92, 704–708. doi:10.1175/2011BAMS3015.1
 13. Revista CENIC 47 (2016) 17–29, Estudio preliminar de la agresividad corrosiva de la atmósfera en el puente de Los Caras, Manabí. <https://www.redalyc.org/pdf/1816/181648522003.pdf>
+14. C. J. Monge Valverde (1990), *Determinación de la rapidez de deposición de cloruros por el método del mechero húmedo*, tesis, ESPOL. <https://www.dspace.espol.edu.ec/bitstream/123456789/42162/1/T-10258%20MONGE%20VALVERDE.pdf>
