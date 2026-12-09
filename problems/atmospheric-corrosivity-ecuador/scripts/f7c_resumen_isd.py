@@ -4,19 +4,21 @@ Criterios [SUPUESTO]:
     dato válido y >= 10 meses con dato;
   - para sesgo de HR y T se usan todos los meses con >= 100 observaciones.
 TOW estimado = fracción de horas mojadas x 8760.
-Región [SUPUESTO]: Galápagos (lon < -85); sierra (elev >= 1500 m); costa (lon < -78,5);
-oriente (resto).
+Región [SUPUESTO]: regla común de src/geo.py (Galápagos lon < -85; sierra elev >= 1200 m;
+costa u oriente según el eje andino aproximado).
 Salidas: results/f7/resumen_estaciones.csv, results/f7/resumen_regiones.csv,
 results/f7/micat_1993_1994_isd.csv
 """
-import os, glob
+import sys, os, glob
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 import numpy as np
 import pandas as pd
 
 AQUI = os.path.dirname(__file__)
 D = os.path.join(AQUI, "..", "results", "f7")
 x = pd.concat([pd.read_csv(f, dtype={"usaf": str, "wban": str}) for f in sorted(glob.glob(os.path.join(D, "1*.csv")) + glob.glob(os.path.join(D, "2*.csv")))])
-x["region"] = np.where(x.lon < -85, "Galapagos", np.where(x.elev >= 1500, "Sierra", np.where(x.lon < -78.5, "Costa", "Oriente")))
+from geo import region
+x["region"] = [region(a, b, c) for a, b, c in zip(x.lat, x.lon, x.elev)]
 x["periodo"] = np.where(x.anio <= 1994, "1993-1994", "2015-2024")
 
 # años horarios

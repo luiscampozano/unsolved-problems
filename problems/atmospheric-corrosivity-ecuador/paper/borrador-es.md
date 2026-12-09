@@ -106,7 +106,7 @@ La razón FDR/medido es de 2,08 (media geométrica, n = 5). La probeta MICAT era
 |---|---|---|---|
 | Guayaquil | 2.800 h | 3.042 h | 5.268 h |
 
-**Sesgo de HR de ERA5 (mediana):** sierra +6,4 puntos; costa −2,4 puntos (rango de −6 a +10).
+**Sesgo de HR de ERA5 (mediana):** sierra +6,5 puntos; costa −2,4 puntos (rango de −6 a +7).
 
 **Ciclo diario:** en la sierra, ERA5 es entre 12 y 19 puntos más húmedo en la tarde.
 

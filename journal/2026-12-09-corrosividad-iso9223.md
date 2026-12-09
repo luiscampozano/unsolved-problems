@@ -461,14 +461,16 @@ La primera versión de esta tabla usaba otra regla (sierra ≥ 1.500 m y divisi�
 
 Manta es la excepción: allí ERA5 da **menos** horas mojadas que la estación.
 
-**[CALCULADO] Sesgo de HR de ERA5 menos ISD, mediana por región** (estaciones con 1.000 o más observaciones; `results/f7/resumen_regiones.csv`):
+**[CALCULADO] Sesgo de HR de ERA5 menos ISD, mediana por región** (estaciones con 1.000 o más observaciones; `results/f7/resumen_regiones.csv`). Recalculado en la sesión 3 con la regla de regiones común de `src/geo.py`; aquí sin excluir ninguna estación.
 
 | Región | Estaciones | Mediana | Rango |
 |---|---|---|---|
-| Sierra | 16 | **+6,4 pts** | −7,7 a +9,8 |
+| Sierra | 17 | **+6,5 pts** | −7,7 a +10,2 |
 | Galápagos | 3 | +4,6 pts | — |
-| Oriente | 7 | +1,3 pts | — |
-| Costa | 12 | −2,4 pts | −5,9 a +10,2 |
+| Oriente | 8 | −0,5 pts | −6,2 a +14,5 |
+| Costa | 10 | −2,4 pts | −5,9 a +7,3 |
+
+La primera versión, con otra regla de regiones, daba sierra +6,4 (16 estaciones) y costa −2,4 (12 estaciones; rango hasta +10,2).
 
 **F7d (`scripts/f7d_tow_isd_estratificado.py`):** TOW de 2015–2024 con un estimador estratificado en 8 bloques de 3 h, que exige datos en las 24 h. Solo 6 estaciones cumplen; la mayoría de las estaciones ISD no observan de noche.
 
