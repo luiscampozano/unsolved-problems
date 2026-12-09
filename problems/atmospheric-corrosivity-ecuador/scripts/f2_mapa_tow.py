@@ -51,14 +51,10 @@ os.makedirs(os.path.join(R, "f2"), exist_ok=True)
 np.savez_compressed(os.path.join(R, "f2", "tow_2015_2024.npz"), lat=lat, lon=lon, lsm=lsm, z_m=z,
                     tow_media=tow, tow_min=tow_a.min(0), tow_max=tow_a.max(0), T_media=Tm, RH_media=RHm)
 
-# regiones (aproximación por longitud y altura; [SUPUESTO] solo para resumir)
+# regiones: misma regla que el resto del trabajo (src/geo.py) [SUPUESTO]
+from geo import region as region_de
 LA, LO = np.meshgrid(lat, lon, indexing="ij")
-region = np.full(lat.size * lon.size, "", dtype=object).reshape(LA.shape)
-region[(LO < -85)] = "Galapagos"
-cont = LO >= -85
-region[cont & (z >= 1500)] = "Sierra (>=1500 m)"
-region[cont & (z < 1500) & (LO < -78.5)] = "Costa (<1500 m, oeste de 78,5 W)"
-region[cont & (z < 1500) & (LO >= -78.5)] = "Oriente (<1500 m, este de 78,5 W)"
+region = np.array([[region_de(lat[i], lon[j], z[i, j]) for j in range(lon.size)] for i in range(lat.size)], dtype=object)
 
 filas = []
 for reg in sorted(set(region[tierra])):

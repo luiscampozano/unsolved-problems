@@ -378,16 +378,16 @@ Nota: copia de la norma no va al repo. Solo se transcriben las ecuaciones y los 
 
 `scripts/f2_mapa_tow.py` → `results/f2/mapa_tow.png`, `resumen_tow.csv` y `tow_2015_2024.npz`. Las celdas del país salen del polígono de Natural Earth 1:50m.
 
-**[CALCULADO] Mediana del TOW, 2015–2024:**
+**[CALCULADO] Mediana del TOW, 2015–2024:** tabla regenerada en la sesión 3 con la regla de regiones común de `src/geo.py`.
 
 | Región | Celdas | Mediana (h/año) | P10–P90 (h/año) | Niveles |
 |---|---|---|---|---|
-| Costa | 132 | 5.921 | 4.287–7.728 | τ3 4, τ4 47, τ5 81 |
-| Sierra (≥ 1.500 m) | 104 | 6.440 | 4.823–7.623 | — |
-| Oriente | 137 | 6.792 | — | τ5 en casi todas |
+| Costa | 127 | 5.878 | 4.263–7.759 | τ3 4, τ4 46, τ5 77 |
+| Sierra (≥ 1.200 m) | 127 | 6.483 | 4.863–7.691 | τ4 28, τ5 99 |
+| Oriente | 119 | 6.792 | — | τ5 en las 119 |
 | Galápagos | 27 | 7.863 | — | 21 de 27 celdas son mayormente mar: poco fiable |
 
-La división en regiones es un **[SUPUESTO]** usado solo para resumir: altura ≥ 1.500 m es sierra; al oeste o este de 78,5°W, costa u oriente.
+La primera versión de esta tabla usaba otra regla (sierra ≥ 1.500 m y división en 78,5°W) y daba medianas parecidas.
 
 **[CALCULADO] Prueba contra el TDH medido por el MICAT** (columnas `TOW_era5` y `TDH_med` en `results/f3/validacion_micat.csv`):
 
@@ -791,3 +791,27 @@ Para la costa, la regla de F6: en el acero, ~16 mg/m²·d de cloruro llevan a C3
 - En los sitios ecuatorianos con datos completos acierta la categoría en menos de la mitad de los casos (4 de 11).
 - Se equivoca **hacia ambos lados**: subestima donde hay contaminación industrial (Esmeraldas) y sobreestima en la costa muy húmeda de Manabí.
 - **Para auditoría:** la categoría de la FDR es una primera aproximación. Para decidir espesores de protección hace falta **medir** (probetas de un año según ISO 9226, o al menos cloruros y SO₂ según ISO 9225).
+
+## F12 — ¿Por qué falla ERA5? Ciclo diario de la HR en 2020 (`scripts/f12_ciclo_diario.py`)
+
+**Método:** HR media por hora local, en la estación (ISD) y en su celda ERA5, solo en las horas con observación.
+
+**[CALCULADO] Sesgo ERA5 − estación (puntos de HR) y amplitud diaria:**
+
+| Sitio | Noche (0–6 h) | Tarde (11–16 h) | Amplitud estación | Amplitud ERA5 |
+|---|---|---|---|---|
+| Quito (Tababela) | +1,6 | **+19,4** | 49,6 | 29,4 |
+| Cuenca | +1,5 | **+13,5** | 42,2 | 26,2 |
+| Latacunga | +4,5 | **+12,2** | 37,0 | 28,3 |
+| Guayaquil | **+6,0** | +7,5 | 22,7 | 20,8 |
+| Manta | −0,9 | **−9,6** | 14,2 | 23,8 |
+| Salinas | −3,9 | **−9,4** | 21,6 | 22,1 |
+
+En Salinas la estación no observa de noche: el valor de "noche" sale de las 6 h.
+
+**Lectura:**
+- **Sierra:** ERA5 acierta las noches húmedas, pero **no seca lo suficiente en la tarde**. El ciclo diario es la mitad de amplio que el real. Por eso en la sierra cuenta de más las horas sobre 80 %.
+- **Guayaquil:** ERA5 es más húmedo **todo el día**. De noche pasa de 85 %, mientras la estación queda cerca del 80 %. Esa franja nocturna justo sobre el umbral explica que el TOW se duplique.
+- **Manta y Salinas:** pasa lo contrario. ERA5 es **más seco en la tarde**: la celda mezcla mar con el desierto costero.
+- **Conclusión:** el error no es un desplazamiento constante sino una **deformación del ciclo diario**, distinta según el régimen. Una corrección seria tendría que ajustar el ciclo hora por hora (mapeo de cuantiles por hora), y para eso hacen falta estaciones horarias. Esto explica por qué la corrección regional de F7e solo funciona en la sierra.
+- Figura: `results/f12/ciclo_diario_2020.png`.
