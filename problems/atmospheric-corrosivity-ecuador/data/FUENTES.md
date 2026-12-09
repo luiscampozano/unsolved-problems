@@ -44,3 +44,12 @@ forma independiente (tabla completa; y filas M04, M10, M13, M18, M23, M27 por
 separado): coinciden. **Pendiente: cotejo manual contra el PDF antes de publicar.**
 Los valores 2 (SO₂) y 1,5 (Cl) que se repiten parecen marcadores de "bajo el
 límite de detección" [SUPUESTO]; M18 no tiene TOW ("-").
+
+## puerto_lopez_acero_tabla5.csv y puerto_lopez_cl_fig3.csv
+Guerra-Mera, García, Pin-Mera, Rodríguez-Díaz, Castañeda-Valdés (2024), Case
+Stud. Chem. Environ. Eng. 9:100703, doi:10.1016/j.cscee.2024.100703 (PDF abierto
+en el repositorio de la PUCE). Acero: Tabla 5 (tres réplicas, µm/a, exposición de
+un año dic-2016 a nov-2017), cotejada contra el texto extraído del PDF. Cloruros:
+Fig. 3, digitalizada por `scripts/f10a_digitalizar_puerto_lopez.py`; método de
+**placa seca** (paño seco), no candela húmeda. Clima del área (texto): HR 92 %,
+T 24 °C (medias anuales). OES-1 está a -100 m (sobre el mar, más allá del rompeolas).

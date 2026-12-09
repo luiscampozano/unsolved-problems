@@ -734,3 +734,35 @@ Mapa en `results/f8/mapa_tow_corregido.png`.
 **Lo que sube la categoría es la sal o el SO₂, no el clima.** Por eso un mapa de corrosividad basado en clima (TOW, HR, T) dice muy poco. Lo que hace falta es un **mapa de depósito de cloruros** en la franja costera y de SO₂ junto a las fuentes industriales.
 
 Para la costa, la regla de F6: en el acero, ~16 mg/m²·d de cloruro llevan a C3, ~59 a C4 y ~133 a C5.
+
+## F10 — La FDR en el gradiente costero de Puerto López (`scripts/f10a`, `f10b`)
+
+**Datos:**
+- Acero: Tabla 5 de Guerra-Mera et al. 2024, tres réplicas de un año (dic-2016 a nov-2017), cotejadas contra el PDF.
+- Cloruros: **digitalizados de la Fig. 3** con un script (marcadores ubicados por píxel; 1 px = 0,28 mg/m²·d). Resultados en mg/m²·d: OES-1 (−100 m) 126,1; OES-2 (20 m) 51,3; 100 m 48,5; 250 m 43,2; 600 m 37,0; 930 m 34,1; 1.000 m 37,6. Coinciden con la curva ajustada por los autores.
+- **Importante:** los cloruros se midieron con **placa seca**, no con la candela húmeda que usa la ISO.
+- Clima del área según el texto: HR 92 %, T 24 °C.
+
+**Supuestos:**
+- Pd = 1,5, con sensibilidad para 0,7 y 5.
+- Conversión de placa seca a candela húmeda: ×2,40, que es la razón medida en el mismo litoral por CENIC 2016 (148,00/61,66).
+
+**[CALCULADO]** Con Pd = 1,5, en las 6 estaciones de tierra firme:
+
+| Caso de cloruros | Razón FDR/medido (media geométrica) | Categorías acertadas |
+|---|---|---|
+| (A) Placa seca tal cual | 1,76 | **0 de 6** (FDR C4, medido C3) |
+| (B) Equivalente de candela | 2,90 | 0 de 6 (FDR C5) |
+
+- OES-1, sobre el mar: FDR C5 contra C4 medido.
+- Con Pd = 0,7 o 5 el resultado casi no cambia (razón de 1,70 a 3,06).
+
+**Sensibilidad a la humedad:**
+- La celda ERA5 del área (dic-2016 a nov-2017) da HR 84,5 % y T 24,1 °C, más seca que el 92 % del artículo.
+- Para que la FDR igualara lo medido (caso A) haría falta una HR de 70,6 % a 80,6 %. **No hay una humedad plausible que la cuadre.**
+
+**Lectura:**
+- En la costa de Manabí la FDR del acero **sobreestima** la corrosión entre 1,8 y 2,9 veces, y sube la categoría en 1 o 2 niveles.
+- En Salinas y San Cristóbal (MICAT) casi acertó. En Esmeraldas subestimó 3 veces.
+- **En el Ecuador la FDR se equivoca por un factor de ~2 hacia ambos lados.** Es el mismo orden de error que en todo el MICAT (F5: desviación de ln(razón) 0,66).
+- **Consecuencia para F6:** los umbrales de cloruros de la FDR pueden **adelantar** la categoría en la costa. La regla útil sigue siendo **medir**: probetas de un año, o al menos cloruros con candela húmeda junto con una probeta de acero.

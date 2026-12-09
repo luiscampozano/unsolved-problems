@@ -1,0 +1,10 @@
+# Guerra-Mera et al. 2024, Fig. 3, digitalizada con scripts/f10a_digitalizar_puerto_lopez.py
+# metodo_cloruros=placa_seca; px_por_unidad=3.592
+oes,distancia_m,cl_placa_seca_mgm2d,x_px
+OES-1,-100,126.1,232.4
+OES-2,20,51.3,288.2
+OES-3,100,48.5,325.5
+OES-4,250,43.2,395.5
+OES-5,600,37.0,558.5
+OES-6,930,34.1,712.5
+OES-7,1000,37.6,745.6
