@@ -1,0 +1,6 @@
+estacion,punto_modelo,horas_validas,T_med,T_era5land,HR_med,HR_era5land,TDH_med,TOW_era5land,tau_med,tau_era5land,acero_med,acero_Bland,zinc_med,zinc_Bland,cat_acero_med,cat_acero_Bland,cat_zinc_med,cat_zinc_Bland
+Guayaquil,punto_modelo: lat=-2.199997 lon=-79.9 elevacion=3.0,17520,25.2,24.26,75,82.79,2800,5610,t4,t5,13.12,11.06,0.33,0.6102,C2,C2,C2,C2
+Riobamba,punto_modelo: lat=-1.5999985 lon=-78.6 elevacion=2790.0,17520,13.2,12.41,71,88.14,4936,6632,t4,t5,4.31,15.92,0.1033,0.8971,C2,C2,C2,C3
+Salinas,punto_modelo: lat=-2.199997 lon=-80.9 elevacion=7.0,17520,23.5,23.27,78.7,80.85,2105,5090,t3,t4,44.76,40.03,0.6267,2.122,C3,C3,C2,C4
+Esmeraldas,punto_modelo: lat=0.9000015 lon=-79.6 elevacion=5.0,17520,26.8,25.27,78.4,83.69,6216,5792,t5,t5,58.41,22.23,0.9967,1.091,C4,C2,C3,C3
+San Cristobal,punto_modelo: lat=-0.9000015 lon=-89.6 elevacion=64.0,17520,24.6,23.16,80.3,85.26,1767,7092,t3,t5,29.82,36.51,1.123,1.815,C3,C3,C3,C3

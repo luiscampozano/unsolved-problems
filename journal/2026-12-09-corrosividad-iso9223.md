@@ -403,6 +403,28 @@ La división en regiones es un **[SUPUESTO]** usado solo para resumir: altura �
 
 **[HIPÓTESIS]** La celda suaviza el ciclo diario de la humedad. Se prueba con `scripts/f2b_diagnostico_tow.py` (resultado abajo).
 
+## F2c — ¿Mejora ERA5-Land a 0,1°? (`scripts/f2c_era5land_estaciones.py`)
+
+**Datos:** ERA5-Land horario de 1993–1994 en las coordenadas de cada estación, vía la API de archivo de Open-Meteo (modelo `era5_land`).
+- Se descargó en Actions, corrida **48419553808**: 5 máquinas útiles, unos 30 s cada una. Desde el entorno de Claude, Open-Meteo devolvía 429 (límite de consultas).
+- Los crudos están en `results/f2c/`.
+
+**[CALCULADO]**
+
+| Estación | HR ERA5-Land | HR medida | TOW ERA5-Land (h) | TDH medido (h) |
+|---|---|---|---|---|
+| Guayaquil | 82,8 % | 75,0 % | 5.610 | 2.800 |
+| Riobamba | 88,1 % | 71,0 % | 6.632 | 4.936 |
+| Salinas | 80,9 % | 78,7 % | 5.090 | 2.105 |
+| Esmeraldas | 83,7 % | 78,4 % | 5.793 | 6.216 |
+| San Cristóbal | 85,3 % | 80,3 % | 7.092 | 1.767 |
+
+- La FDR con T y HR de ERA5-Land da: **acero** 4 de 5 categorías; **zinc** 3 de 5 (Riobamba y Salinas suben de categoría).
+
+**Lectura:** la resolución fina **no corrige** el problema. ERA5-Land es **más húmedo** que las estaciones en las 5, entre +2 y +17 puntos de HR media, y da todavía más horas mojadas.
+
+**Conclusión firme:** el reanálisis tiene un sesgo húmedo en el Ecuador. **Un mapa de TOW o de corrosividad hecho con reanálisis, sin corrección con estaciones del INAMHI, sobreestimaría la agresividad climática.**
+
 ## F3 — ¿Acierta la ISO 9223 en el Ecuador? (`scripts/f3_validacion_micat.py`)
 
 **Prueba A [CALCULADO].** FDR con T, HR, Pd y Sd medidos en cada estación. Ninguna variable sale del rango de ajuste de la Tabla 3.
