@@ -599,7 +599,7 @@ En `results/f6/umbral_cloruros.csv` están también Pd = 10 y los extremos de la
 - El MICAT usó **acero galvanizado** como probeta de "zinc", no zinc puro como pide la ISO 9226. Esto puede explicar parte de la sobreestimación de la FDR del zinc. **[HIPÓTESIS]**
 - La tesis no da el mes exacto de inicio de la exposición. Para ERA5 se promedia 1993–1994 completo. **[SUPUESTO]**
 
-## Hoja de ruta revisada (próxima sesión)
+## Hoja de ruta revisada a mitad de la sesión 2 (los puntos 2 y 3 ya se hicieron en F5, F2c y F7; ver la versión final abajo)
 
 1. Ampliar la prueba de la FDR con más estaciones ecuatorianas que tengan SO₂ y Cl numéricos:
    - Guerra et al. 2018 (de pago: pedir a Luis o a los autores);
