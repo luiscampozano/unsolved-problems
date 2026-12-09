@@ -1,0 +1,121 @@
+clima,Pd,metal,paso,estimacion,Sd_umbral,fuera_rango_ajuste
+"costa (25 °C, 78 %)",1.5,acero,C1->C2,central,0,False
+"costa (25 °C, 78 %)",1.5,acero,C1->C2,"banda alta x1,5",0,False
+"costa (25 °C, 78 %)",1.5,acero,C1->C2,"banda baja x0,67",0,False
+"costa (25 °C, 78 %)",1.5,acero,C2->C3,central,16.1,False
+"costa (25 °C, 78 %)",1.5,acero,C2->C3,"banda alta x1,5",6.894,False
+"costa (25 °C, 78 %)",1.5,acero,C2->C3,"banda baja x0,67",34.52,False
+"costa (25 °C, 78 %)",1.5,acero,C3->C4,central,58.59,False
+"costa (25 °C, 78 %)",1.5,acero,C3->C4,"banda alta x1,5",28,False
+"costa (25 °C, 78 %)",1.5,acero,C3->C4,"banda baja x0,67",117.9,False
+"costa (25 °C, 78 %)",1.5,acero,C4->C5,central,132.8,False
+"costa (25 °C, 78 %)",1.5,acero,C4->C5,"banda alta x1,5",65.68,False
+"costa (25 °C, 78 %)",1.5,acero,C4->C5,"banda baja x0,67",261.7,False
+"costa (25 °C, 78 %)",1.5,acero,C5->CX,central,617.3,False
+"costa (25 °C, 78 %)",1.5,acero,C5->CX,"banda alta x1,5",314.9,False
+"costa (25 °C, 78 %)",1.5,acero,C5->CX,"banda baja x0,67",1192,True
+"costa (25 °C, 78 %)",1.5,zinc,C1->C2,central,0,False
+"costa (25 °C, 78 %)",1.5,zinc,C1->C2,"banda alta x1,5",0,False
+"costa (25 °C, 78 %)",1.5,zinc,C1->C2,"banda baja x0,67",0,False
+"costa (25 °C, 78 %)",1.5,zinc,C2->C3,central,2.962,False
+"costa (25 °C, 78 %)",1.5,zinc,C2->C3,"banda alta x1,5",1.006,False
+"costa (25 °C, 78 %)",1.5,zinc,C2->C3,"banda baja x0,67",7.351,False
+"costa (25 °C, 78 %)",1.5,zinc,C3->C4,central,30.2,False
+"costa (25 °C, 78 %)",1.5,zinc,C3->C4,"banda alta x1,5",13.54,False
+"costa (25 °C, 78 %)",1.5,zinc,C3->C4,"banda baja x0,67",64.58,False
+"costa (25 °C, 78 %)",1.5,zinc,C4->C5,central,111.1,False
+"costa (25 °C, 78 %)",1.5,zinc,C4->C5,"banda alta x1,5",52.26,False
+"costa (25 °C, 78 %)",1.5,zinc,C4->C5,"banda baja x0,67",230.5,False
+"costa (25 °C, 78 %)",1.5,zinc,C5->CX,central,390.6,False
+"costa (25 °C, 78 %)",1.5,zinc,C5->CX,"banda alta x1,5",187.9,False
+"costa (25 °C, 78 %)",1.5,zinc,C5->CX,"banda baja x0,67",799.4,True
+"costa (25 °C, 78 %)",10,acero,C1->C2,central,0,False
+"costa (25 °C, 78 %)",10,acero,C1->C2,"banda alta x1,5",0,False
+"costa (25 °C, 78 %)",10,acero,C1->C2,"banda baja x0,67",0,False
+"costa (25 °C, 78 %)",10,acero,C2->C3,central,7.411,False
+"costa (25 °C, 78 %)",10,acero,C2->C3,"banda alta x1,5",1.29,False
+"costa (25 °C, 78 %)",10,acero,C2->C3,"banda baja x0,67",22.27,False
+"costa (25 °C, 78 %)",10,acero,C3->C4,central,43.25,False
+"costa (25 °C, 78 %)",10,acero,C3->C4,"banda alta x1,5",16.81,False
+"costa (25 °C, 78 %)",10,acero,C3->C4,"banda baja x0,67",97.49,False
+"costa (25 °C, 78 %)",10,acero,C4->C5,central,111.4,False
+"costa (25 °C, 78 %)",10,acero,C4->C5,"banda alta x1,5",49.61,False
+"costa (25 °C, 78 %)",10,acero,C4->C5,"banda baja x0,67",233.7,False
+"costa (25 °C, 78 %)",10,acero,C5->CX,central,578.1,False
+"costa (25 °C, 78 %)",10,acero,C5->CX,"banda alta x1,5",284.7,False
+"costa (25 °C, 78 %)",10,acero,C5->CX,"banda baja x0,67",1142,True
+"costa (25 °C, 78 %)",10,zinc,C1->C2,central,0,False
+"costa (25 °C, 78 %)",10,zinc,C1->C2,"banda alta x1,5",0,False
+"costa (25 °C, 78 %)",10,zinc,C1->C2,"banda baja x0,67",0,False
+"costa (25 °C, 78 %)",10,zinc,C2->C3,central,0.8973,False
+"costa (25 °C, 78 %)",10,zinc,C2->C3,"banda alta x1,5",0.01375,False
+"costa (25 °C, 78 %)",10,zinc,C2->C3,"banda baja x0,67",3.991,False
+"costa (25 °C, 78 %)",10,zinc,C3->C4,central,23.59,False
+"costa (25 °C, 78 %)",10,zinc,C3->C4,"banda alta x1,5",9.004,False
+"costa (25 °C, 78 %)",10,zinc,C3->C4,"banda baja x0,67",55.24,False
+"costa (25 °C, 78 %)",10,zinc,C4->C5,central,99.17,False
+"costa (25 °C, 78 %)",10,zinc,C4->C5,"banda alta x1,5",43.77,False
+"costa (25 °C, 78 %)",10,zinc,C4->C5,"banda baja x0,67",214.1,False
+"costa (25 °C, 78 %)",10,zinc,C5->CX,central,369.9,False
+"costa (25 °C, 78 %)",10,zinc,C5->CX,"banda alta x1,5",172.9,False
+"costa (25 °C, 78 %)",10,zinc,C5->CX,"banda baja x0,67",771.2,True
+"sierra (13 °C, 71 %)",1.5,acero,C1->C2,central,0,False
+"sierra (13 °C, 71 %)",1.5,acero,C1->C2,"banda alta x1,5",0,False
+"sierra (13 °C, 71 %)",1.5,acero,C1->C2,"banda baja x0,67",0,False
+"sierra (13 °C, 71 %)",1.5,acero,C2->C3,central,38.98,False
+"sierra (13 °C, 71 %)",1.5,acero,C2->C3,"banda alta x1,5",13.52,False
+"sierra (13 °C, 71 %)",1.5,acero,C2->C3,"banda baja x0,67",92.72,False
+"sierra (13 °C, 71 %)",1.5,acero,C3->C4,central,164.8,False
+"sierra (13 °C, 71 %)",1.5,acero,C3->C4,"banda alta x1,5",73.47,False
+"sierra (13 °C, 71 %)",1.5,acero,C3->C4,"banda baja x0,67",345.3,False
+"sierra (13 °C, 71 %)",1.5,acero,C4->C5,central,391.1,False
+"sierra (13 °C, 71 %)",1.5,acero,C4->C5,"banda alta x1,5",186.2,False
+"sierra (13 °C, 71 %)",1.5,acero,C4->C5,"banda baja x0,67",788.8,True
+"sierra (13 °C, 71 %)",1.5,acero,C5->CX,central,1894,True
+"sierra (13 °C, 71 %)",1.5,acero,C5->CX,"banda alta x1,5",953.4,True
+"sierra (13 °C, 71 %)",1.5,acero,C5->CX,"banda baja x0,67",3691,True
+"sierra (13 °C, 71 %)",1.5,zinc,C1->C2,central,0,False
+"sierra (13 °C, 71 %)",1.5,zinc,C1->C2,"banda alta x1,5",0,False
+"sierra (13 °C, 71 %)",1.5,zinc,C1->C2,"banda baja x0,67",0,False
+"sierra (13 °C, 71 %)",1.5,zinc,C2->C3,central,11.41,False
+"sierra (13 °C, 71 %)",1.5,zinc,C2->C3,"banda alta x1,5",2.043,False
+"sierra (13 °C, 71 %)",1.5,zinc,C2->C3,"banda baja x0,67",35.93,False
+"sierra (13 °C, 71 %)",1.5,zinc,C3->C4,central,175.5,False
+"sierra (13 °C, 71 %)",1.5,zinc,C3->C4,"banda alta x1,5",72.73,False
+"sierra (13 °C, 71 %)",1.5,zinc,C3->C4,"banda baja x0,67",392.9,False
+"sierra (13 °C, 71 %)",1.5,zinc,C4->C5,central,690.9,False
+"sierra (13 °C, 71 %)",1.5,zinc,C4->C5,"banda alta x1,5",314.6,False
+"sierra (13 °C, 71 %)",1.5,zinc,C4->C5,"banda baja x0,67",1464,True
+"sierra (13 °C, 71 %)",1.5,zinc,C5->CX,central,2506,True
+"sierra (13 °C, 71 %)",1.5,zinc,C5->CX,"banda alta x1,5",1187,True
+"sierra (13 °C, 71 %)",1.5,zinc,C5->CX,"banda baja x0,67",5179,True
+"sierra (13 °C, 71 %)",10,acero,C1->C2,central,0,False
+"sierra (13 °C, 71 %)",10,acero,C1->C2,"banda alta x1,5",0,False
+"sierra (13 °C, 71 %)",10,acero,C1->C2,"banda baja x0,67",0,False
+"sierra (13 °C, 71 %)",10,acero,C2->C3,central,4.246,False
+"sierra (13 °C, 71 %)",10,acero,C2->C3,"banda alta x1,5",0,False
+"sierra (13 °C, 71 %)",10,acero,C2->C3,"banda baja x0,67",36.76,False
+"sierra (13 °C, 71 %)",10,acero,C3->C4,central,91.49,False
+"sierra (13 °C, 71 %)",10,acero,C3->C4,"banda alta x1,5",23.69,False
+"sierra (13 °C, 71 %)",10,acero,C3->C4,"banda baja x0,67",244.2,False
+"sierra (13 °C, 71 %)",10,acero,C4->C5,central,284.6,False
+"sierra (13 °C, 71 %)",10,acero,C4->C5,"banda alta x1,5",108.8,False
+"sierra (13 °C, 71 %)",10,acero,C4->C5,"banda baja x0,67",646.8,False
+"sierra (13 °C, 71 %)",10,acero,C5->CX,central,1693,True
+"sierra (13 °C, 71 %)",10,acero,C5->CX,"banda alta x1,5",800.2,True
+"sierra (13 °C, 71 %)",10,acero,C5->CX,"banda baja x0,67",3430,True
+"sierra (13 °C, 71 %)",10,zinc,C1->C2,central,0,False
+"sierra (13 °C, 71 %)",10,zinc,C1->C2,"banda alta x1,5",0,False
+"sierra (13 °C, 71 %)",10,zinc,C1->C2,"banda baja x0,67",0,False
+"sierra (13 °C, 71 %)",10,zinc,C2->C3,central,0,False
+"sierra (13 °C, 71 %)",10,zinc,C2->C3,"banda alta x1,5",0,False
+"sierra (13 °C, 71 %)",10,zinc,C2->C3,"banda baja x0,67",7.423,False
+"sierra (13 °C, 71 %)",10,zinc,C3->C4,central,108.4,False
+"sierra (13 °C, 71 %)",10,zinc,C3->C4,"banda alta x1,5",29.96,False
+"sierra (13 °C, 71 %)",10,zinc,C3->C4,"banda baja x0,67",294.4,False
+"sierra (13 °C, 71 %)",10,zinc,C4->C5,central,563.2,False
+"sierra (13 °C, 71 %)",10,zinc,C4->C5,"banda alta x1,5",225.8,False
+"sierra (13 °C, 71 %)",10,zinc,C4->C5,"banda baja x0,67",1285,True
+"sierra (13 °C, 71 %)",10,zinc,C5->CX,central,2279,True
+"sierra (13 °C, 71 %)",10,zinc,C5->CX,"banda alta x1,5",1024,True
+"sierra (13 °C, 71 %)",10,zinc,C5->CX,"banda baja x0,67",4866,True

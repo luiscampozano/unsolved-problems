@@ -515,6 +515,28 @@ Pérdidas en µm/año; razón = FDR ÷ medido.
 - La FDR del acero **tiende a quedarse corta**: en el 31 % de los casos da una categoría menor que la real.
 - Para auditoría, esto significa que **estimar la categoría con la FDR, sin probetas, no es suficiente para justificar una protección más liviana.**
 
+## F6 — ¿Cuánta sal cambia la categoría? (`scripts/f6_umbral_cloruros.py`)
+
+Climas **[SUPUESTO]**, redondeados de las medias MICAT: costa 25 °C y 78 % de HR; sierra 13 °C y 71 %.
+
+**[CALCULADO]** Depósito de cloruros Sd (mg/m²·d) en que la FDR cruza cada límite, con Pd = 1,5 (SO₂ típico fuera de Esmeraldas), estimación central:
+
+| Clima y metal | C2→C3 | C3→C4 | C4→C5 | C5→CX |
+|---|---|---|---|---|
+| Costa, acero | 16 | 59 | 133 | 617 |
+| Costa, zinc | 3 | 30 | 111 | 391 |
+| Sierra, acero | 39 | 165 | 391 | 1.894 |
+| Sierra, zinc | 11 | 176 | 691 | 2.506 |
+
+En `results/f6/umbral_cloruros.csv` están también Pd = 10 y los extremos de la banda de −33/+50 %.
+
+**Contraste con lo medido:**
+- Salinas (Sd 36) y San Cristóbal (Sd 25) quedan en C3 para el acero, igual que lo medido.
+- Para el zinc, la FDR pone la costa en C3 desde apenas 3 mg/m²·d. Sin embargo, en Salinas, con 36 mg/m²·d, se midió C2. Es el mismo sesgo de F3.
+- Los Caras (CENIC 2016, Sd ≈ 148 por candela húmeda, sin corrosión medida) quedaría en C5 para el acero según la FDR.
+
+**Uso en auditoría (propuesta, no validada):** en costa, una medición de cloruros con candela húmeda (ISO 9225) por encima de ~60 mg/m²·d ya indica C4 para el acero según la norma. Medir la sal es más barato que exponer probetas un año, aunque no las reemplaza.
+
 ## Limitaciones nuevas
 
 - El MICAT usó **acero galvanizado** como probeta de "zinc", no zinc puro como pide la ISO 9226. Esto puede explicar parte de la sobreestimación de la FDR del zinc. **[HIPÓTESIS]**
