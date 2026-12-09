@@ -939,3 +939,32 @@ Los valores son coherentes con la fórmula de la tesis (mg Cl ÷ (0,01 m² × d�
 **Lectura:**
 - Las exposiciones cortas sobreestiman en un orden de magnitud el depósito anual. Pueden captar episodios de viento o pesar errores del método.
 - **Consecuencia práctica:** para clasificar hay que medir **12 meses**. Se añadió a `GUIA-AUDITORIA.md` y a `PLAN-CAMPANA-CLORUROS.md`.
+
+## Cierre de la sesión 3 (~19:00)
+
+**Cómputo de la sesión 3** (Actions, 8 máquinas como máximo, sin cancelaciones):
+
+| Corrida | Qué hizo | Uso |
+|---|---|---|
+| 48424299047 | F8a | ~77 min-máquina |
+| 48429239308 | F13a | ~72 min-máquina |
+| 48431601416 | F13c | ~56 min-máquina |
+
+- **Total de la sesión:** unas 3,4 h-máquina.
+- **Total del problema hasta hoy:** unas 5,9 h-máquina.
+
+**Verificación final:** se volvieron a correr 3 validaciones y 18 scripts de análisis desde los datos del repositorio. Todos terminan sin error y reproducen exactamente los archivos versionados (`git status` limpio).
+
+**Entregables nuevos:**
+- `REVIEW.md` (revisión interna);
+- `GUIA-AUDITORIA.md` (borrador para auditoría);
+- `PLAN-CAMPANA-CLORUROS.md` (propuesta de campaña);
+- `paper/borrador-es.md` y `paper/draft-en.md`;
+- `data/inventario_cloruros_ecuador.csv` (28 mediciones);
+- prompt para la auditoría de Gemini, en el proyecto de Claude (`claude/prompt-gemini-auditoria-corrosividad.md`).
+
+**Queda pendiente, y depende de Luis o de terceros:**
+1. La auditoría de Gemini Hydrogen.
+2. Guerra et al. 2018 (de pago) y el estudio de Manta (Rev. CENIC, ref. 13 de Guerra-Mera 2024).
+3. Datos horarios de estaciones de la costa seca (INAMHI), para corregir el reanálisis allí.
+4. Socios con laboratorio para la campaña de cloruros.
