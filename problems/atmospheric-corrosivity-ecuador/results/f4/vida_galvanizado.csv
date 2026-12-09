@@ -1,0 +1,21 @@
+estacion,recubrimiento,zinc_medido_um_a,anios_con_medido,zinc_ISO_um_a,anios_con_ISO,anios_ISO_banda_baja,anios_ISO_banda_alta
+Guayaquil,acero >6 mm (85 µm),0.33,258,0.525,162,108,241
+Guayaquil,acero 3-6 mm (70 µm),0.33,212,0.525,133,88.8,199
+Guayaquil,"acero 1,5-3 mm (55 µm)",0.33,167,0.525,105,69.8,156
+Guayaquil,"acero <1,5 mm (45 µm)",0.33,136,0.525,85.6,57.1,128
+Riobamba,acero >6 mm (85 µm),0.103,823,0.464,183,122,274
+Riobamba,acero 3-6 mm (70 µm),0.103,678,0.464,151,101,225
+Riobamba,"acero 1,5-3 mm (55 µm)",0.103,532,0.464,119,79.1,177
+Riobamba,"acero <1,5 mm (45 µm)",0.103,436,0.464,97.1,64.7,145
+Salinas,acero >6 mm (85 µm),0.627,136,2.1,40.5,27,60.4
+Salinas,acero 3-6 mm (70 µm),0.627,112,2.1,33.3,22.2,49.8
+Salinas,"acero 1,5-3 mm (55 µm)",0.627,87.8,2.1,26.2,17.5,39.1
+Salinas,"acero <1,5 mm (45 µm)",0.627,71.8,2.1,21.4,14.3,32
+Esmeraldas,acero >6 mm (85 µm),0.997,85.3,0.967,87.9,58.6,131
+Esmeraldas,acero 3-6 mm (70 µm),0.997,70.2,0.967,72.4,48.3,108
+Esmeraldas,"acero 1,5-3 mm (55 µm)",0.997,55.2,0.967,56.9,37.9,84.9
+Esmeraldas,"acero <1,5 mm (45 µm)",0.997,45.1,0.967,46.5,31,69.4
+San Cristobal,acero >6 mm (85 µm),1.12,75.7,1.88,45.3,30.2,67.7
+San Cristobal,acero 3-6 mm (70 µm),1.12,62.3,1.88,37.3,24.9,55.7
+San Cristobal,"acero 1,5-3 mm (55 µm)",1.12,49,1.88,29.3,19.6,43.8
+San Cristobal,"acero <1,5 mm (45 µm)",1.12,40.1,1.88,24,16,35.8
