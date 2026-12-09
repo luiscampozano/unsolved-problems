@@ -766,3 +766,28 @@ Para la costa, la regla de F6: en el acero, ~16 mg/m²·d de cloruro llevan a C3
 - En Salinas y San Cristóbal (MICAT) casi acertó. En Esmeraldas subestimó 3 veces.
 - **En el Ecuador la FDR se equivoca por un factor de ~2 hacia ambos lados.** Es el mismo orden de error que en todo el MICAT (F5: desviación de ln(razón) 0,66).
 - **Consecuencia para F6:** los umbrales de cloruros de la FDR pueden **adelantar** la categoría en la costa. La regla útil sigue siendo **medir**: probetas de un año, o al menos cloruros con candela húmeda junto con una probeta de acero.
+
+## v03 — Tabla 6 de Chico 2017, verificada
+
+`validacion/v03_chico_tabla6.py` coteja el CSV celda por celda contra el XML de texto completo de Europe PMC (PMC5553418): **PASA**, 54 filas × 8 columnas. El pendiente de F5 queda cerrado.
+
+## F11 — Síntesis de la prueba de la FDR del acero (`scripts/f11_sintesis_fdr.py`)
+
+**[CALCULADO]**
+
+| Grupo | n | Razón FDR/medido (media geométrica) | Desviación de ln | Aciertos | FDR baja | FDR sube | Error ≥ 2 categorías |
+|---|---|---|---|---|---|---|---|
+| Ecuador MICAT 1993–94 | 5 | 0,87 | 0,73 | 4 | 1 | 0 | 1 |
+| Ecuador Puerto López (Cl placa seca) | 6 | 1,76 | 0,11 | 0 | 0 | 6 | 0 |
+| Ecuador Puerto López (Cl ×2,40) | 6 | 2,90 | 0,11 | 0 | 0 | 6 | 6 |
+| MICAT de otros países | 54 | 0,79 | 0,66 | 33 | 17 | 4 | 7 |
+
+- **Ecuador, MICAT más Puerto López (caso A), 11 sitios:** 4 aciertos, la FDR baja 1 categoría y sube 6.
+- Ojo: los 6 sitios de Puerto López son un solo estudio, con el mismo clima y el mismo método; en la práctica cuentan como **un** sesgo, no como seis datos independientes.
+
+**Figura:** `results/f11/fdr_vs_medido.png`, la FDR contra lo medido en escala logarítmica, con la banda ISO y los límites de categoría.
+
+**Conclusión central del trabajo hasta aquí:** la estimación de escritorio de la ISO 9223 para el acero tiene un error típico de **factor 2** en el Ecuador y en Iberoamérica.
+- En los sitios ecuatorianos con datos completos acierta la categoría en menos de la mitad de los casos (4 de 11).
+- Se equivoca **hacia ambos lados**: subestima donde hay contaminación industrial (Esmeraldas) y sobreestima en la costa muy húmeda de Manabí.
+- **Para auditoría:** la categoría de la FDR es una primera aproximación. Para decidir espesores de protección hace falta **medir** (probetas de un año según ISO 9226, o al menos cloruros y SO₂ según ISO 9225).

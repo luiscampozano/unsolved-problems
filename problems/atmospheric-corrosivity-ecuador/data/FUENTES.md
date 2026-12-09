@@ -41,7 +41,7 @@ MICAT Databases*, Materials 10:601, doi:10.3390/ma10060601, **Tabla 6** (datos
 MICAT de otros países; 54 filas, 24 estaciones; las ecuatorianas M35–M39 no están).
 Extraída de la versión HTML de MDPI con lectura automática (WebFetch) dos veces de
 forma independiente (tabla completa; y filas M04, M10, M13, M18, M23, M27 por
-separado): coinciden. **Pendiente: cotejo manual contra el PDF antes de publicar.**
+separado): coinciden. **Cotejada celda por celda contra el XML de texto completo de Europe PMC (PMC5553418, Tabla 6) por `validacion/v03_chico_tabla6.py`: PASA (54 filas × 8 columnas).**
 Los valores 2 (SO₂) y 1,5 (Cl) que se repiten parecen marcadores de "bajo el
 límite de detección" [SUPUESTO]; M18 no tiene TOW ("-").
 
