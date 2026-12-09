@@ -33,3 +33,14 @@ prueba de la FDR; sí para contrastar categorías):
 - Guerra-Mera et al. (2024), Case Stud. Chem. Environ. Eng. 9:100703,
   doi:10.1016/j.cscee.2024.100703, Tabla 5 (acero, tres réplicas en µm/a;
   OES-1, en el mar, no se incluye). HR media del área 92 %, T 24 °C (texto).
+
+## micat_chico2017_tabla6.csv
+Chico, de la Fuente, Díaz, Simancas, Morcillo (2017), *Annual Atmospheric
+Corrosion of Carbon Steel Worldwide. An Integration of ISOCORRAG, ICP/UNECE and
+MICAT Databases*, Materials 10:601, doi:10.3390/ma10060601, **Tabla 6** (datos
+MICAT de otros países; 54 filas, 24 estaciones; las ecuatorianas M35–M39 no están).
+Extraída de la versión HTML de MDPI con lectura automática (WebFetch) dos veces de
+forma independiente (tabla completa; y filas M04, M10, M13, M18, M23, M27 por
+separado): coinciden. **Pendiente: cotejo manual contra el PDF antes de publicar.**
+Los valores 2 (SO₂) y 1,5 (Cl) que se repiten parecen marcadores de "bajo el
+límite de detección" [SUPUESTO]; M18 no tiene TOW ("-").

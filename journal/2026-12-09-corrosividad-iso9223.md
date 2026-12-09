@@ -473,6 +473,26 @@ Pérdidas en µm/año; razón = FDR ÷ medido.
 - **Salinas:** la humedad media coincide (76,9 % contra 78,7 %), pero ERA5 pasa el doble de horas sobre 80 % (49 % del tiempo contra 24 % medido). Encaja con una distribución de HR más "aplastada" en la celda. También puede pesar el método de la tesis (termohigrógrafo).
 - **Hipótesis en conjunto:** **parcialmente confirmada.** Para afinar hace falta comparar con estaciones horarias del INAMHI.
 
+## F5 — ¿Es típico el error ecuatoriano? (`scripts/f5_contexto_micat.py`)
+
+**Datos:** Tabla 6 de Chico et al. 2017, con 54 filas-año de 24 estaciones MICAT de otros países. Fue extraída por lectura automática dos veces y las dos coinciden; falta el cotejo manual contra el PDF (ver `data/FUENTES.md`).
+
+**[CALCULADO] FDR del acero en otros países MICAT:**
+- media geométrica de la razón FDR/medido: 0,79;
+- desviación típica de ln(razón): 0,66, es decir, un error típico de **factor ~2**;
+- **aciertos de categoría: 33 de 54 (61 %)**. La FDR baja la categoría en 17 casos y la sube en 4;
+- dentro de la banda de −33/+50 %: 26 de 54.
+
+**Ecuador:**
+- media geométrica 0,87, desviación de ln 0,73, 4 de 5 aciertos;
+- percentiles de cada estación dentro de la distribución ajena: Guayaquil 41, Riobamba 94, Salinas 56, **Esmeraldas 9**, San Cristóbal 65;
+- prueba de permutación Ecuador vs resto, diferencia de medias de ln(razón): **p = 0,75**. **No hay evidencia de que el Ecuador sea distinto.** Ojo: las filas de un mismo sitio no son independientes.
+
+**Lectura:**
+- El error de la norma en el Ecuador es el **mismo** que tiene en toda Iberoamérica.
+- La FDR del acero **tiende a quedarse corta**: en el 31 % de los casos da una categoría menor que la real.
+- Para auditoría, esto significa que **estimar la categoría con la FDR, sin probetas, no es suficiente para justificar una protección más liviana.**
+
 ## Limitaciones nuevas
 
 - El MICAT usó **acero galvanizado** como probeta de "zinc", no zinc puro como pide la ISO 9226. Esto puede explicar parte de la sobreestimación de la FDR del zinc. **[HIPÓTESIS]**
