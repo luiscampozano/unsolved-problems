@@ -330,3 +330,161 @@ Plazo realista: **2 a 4 sesiones de trabajo** hasta F3, que es el primer resulta
 - **Supuesto:** las probabilidades de éxito y los tiempos de §3 y §5.
 - **Hipótesis principal [HIPÓTESIS]:** las FDR de la ISO 9223 estimadas con clima de reanálisis subestiman la corrosividad medida en la costa ecuatoriana, por los cloruros, y la sobreestiman o aciertan en la sierra.
 - **Siguiente paso:** F0, fuentes. Espera las decisiones de Luis en §6.
+
+---
+
+# Sesión 2 — 16:19 a 19:20 (hora de Ecuador)
+
+**Decisiones de Luis (16:19):**
+- Subió la tesis de Quito Toro (1994) y una copia de la ISO 9223:2012.
+- Descartó la opción (c): **no se usa nada de DataLab Ec**.
+- Pidió no dañar nada, una sesión de 3 horas y un informe cada hora.
+
+**Fuente de clima elegida:** ERA5, horario, a 0,25°, leído del **espejo público de NSF NCAR en AWS** (bucket `nsf-ncar-era5`, conjunto ds633.0).
+- Ventajas: no necesita cuenta ni clave, y se leen solo los bloques del Ecuador (lectura parcial de HDF5).
+- Las opciones (a) Copernicus y (b) Open-Meteo no hicieron falta. Open-Meteo, además, tiene un límite diario de consultas que no alcanza para 10 años horarios del país.
+
+Nota: copia de la norma no va al repo. Solo se transcriben las ecuaciones y los límites, con su cita, en `src/iso9223.py`.
+
+## F0 — Fuentes (terminado)
+
+- `data/micat_ecuador_1993_94.csv`: las 5 estaciones MICAT del Ecuador, con lo siguiente por estación:
+  - coordenadas y altura (págs. 34–37 de la tesis);
+  - T, HR, TDH, precipitación, SO₂ y Cl⁻ medidos (Tablas XII–XVI, págs. 101–105);
+  - pérdida de un año del acero y del zinc, con sus 3 probetas.
+
+  Cotejado contra las imágenes escaneadas. Detalle en `data/FUENTES.md`.
+- `data/otras_mediciones_ecuador.csv`: EPN 2014 (Quito, Esmeraldas) y Puerto López 2024. **No traen SO₂ ni Cl numéricos**, así que no sirven para probar la FDR; quedan para contrastar categorías.
+- **Revisadas y descartadas para la prueba de la FDR:**
+  - Chunga y Gaibor (ESPOL 2022): alambre sobre perno, ASTM G116, 3 meses. No es la placa de 1 año de la ISO 9226.
+  - CENIC 2016 (Los Caras): solo cloruros, sin corrosión.
+  - Vinueza (EPN, CD-1957): corrosión en Esmeraldas, pero sin SO₂ ni Cl propios.
+- `src/iso9223.py`: transcribe de la ISO 9223:2012 las ecuaciones (1) acero y (2) zinc, la Tabla 2 (categorías), la Tabla 3 (rango de ajuste), la Tabla A.1 (incertidumbre de −33 % a +50 %) y las Tablas B.1, B.3 y B.4.
+- **Validaciones:**
+  - `validacion/v01_categorias_micat.py` **PASA**. Las categorías calculadas desde las pérdidas medidas reproducen la Tabla XVIII de la tesis en las 10 parejas estación-metal. Hay que usar la media sin redondear de las 3 probetas: en Riobamba la tesis redondea el zinc a 0,10, que es justo el límite C1/C2; la media real es 0,1033, es decir C2.
+  - `validacion/v02_fdr_independiente.py` **PASA**. Compara con una reimplementación aparte, revisa la continuidad en 10 °C y la monotonía. Límite de esta prueba: la escribió el mismo autor. La transcripción se cotejó a ojo contra la pág. 5 de la norma.
+
+## F1 — Clima ERA5 (terminado)
+
+- `scripts/f1_era5_mensual.py`: agregados mensuales por celda de 0,25° (horas totales, horas con HR > 80 % y T > 0 °C, suma de T y de HR). Cubre 1993–1994 y 2015–2024, es decir 144 meses.
+- Corrida en Actions: **48408652703**, de 16:23 a 16:36, con 8 máquinas.
+  - Los 8 trabajos duraron entre 7,4 y 11,4 min; en total, unos **76 minutos-máquina**.
+  - El trabajo "reunir" tomó 16 s.
+  - Resultado: 144 archivos en `results/era5_mensual/` (unos 30 kB cada uno).
+- `scripts/f1_invariantes.py`: máscara tierra-mar y altura del terreno de ERA5 (`data/era5_invariantes.npz`).
+- La HR se calcula desde T y el punto de rocío con la fórmula de saturación del IFS de ECMWF.
+
+## F2 — Mapa de tiempo de humectación (primera versión)
+
+`scripts/f2_mapa_tow.py` → `results/f2/mapa_tow.png`, `resumen_tow.csv` y `tow_2015_2024.npz`. Las celdas del país salen del polígono de Natural Earth 1:50m.
+
+**[CALCULADO] Mediana del TOW, 2015–2024:**
+
+| Región | Celdas | Mediana (h/año) | P10–P90 (h/año) | Niveles |
+|---|---|---|---|---|
+| Costa | 132 | 5.921 | 4.287–7.728 | τ3 4, τ4 47, τ5 81 |
+| Sierra (≥ 1.500 m) | 104 | 6.440 | 4.823–7.623 | — |
+| Oriente | 137 | 6.792 | — | τ5 en casi todas |
+| Galápagos | 27 | 7.863 | — | 21 de 27 celdas son mayormente mar: poco fiable |
+
+La división en regiones es un **[SUPUESTO]** usado solo para resumir: altura ≥ 1.500 m es sierra; al oeste o este de 78,5°W, costa u oriente.
+
+**[CALCULADO] Prueba contra el TDH medido por el MICAT** (columnas `TOW_era5` y `TDH_med` en `results/f3/validacion_micat.csv`):
+
+| Estación | ERA5 (h/año) | Medido (h/año) | Nivel |
+|---|---|---|---|
+| Riobamba | 5.178 | 4.936 | τ4 = τ4 |
+| Esmeraldas | 5.986 | 6.216 | τ5 = τ5 |
+| Guayaquil | 5.394 | 2.800 | τ4 = τ4, pero casi el doble |
+| Salinas | 4.497 | 2.105 | τ4 vs τ3 |
+| San Cristóbal | 7.966 | 1.767 | τ5 vs τ3; la celda es 81 % mar |
+
+**Conclusión:** ERA5 de 0,25° **sobreestima mucho las horas mojadas en la costa seca y en las islas.** No sirve tal cual para un mapa de TOW costero.
+
+**[HIPÓTESIS]** La celda suaviza el ciclo diario de la humedad. Se prueba con `scripts/f2b_diagnostico_tow.py` (resultado abajo).
+
+## F3 — ¿Acierta la ISO 9223 en el Ecuador? (`scripts/f3_validacion_micat.py`)
+
+**Prueba A [CALCULADO].** FDR con T, HR, Pd y Sd medidos en cada estación. Ninguna variable sale del rango de ajuste de la Tabla 3.
+
+| Estación | Acero medido | FDR | Razón | Cat. med/FDR | Zinc medido | FDR | Razón | Cat. med/FDR |
+|---|---|---|---|---|---|---|---|---|
+| Guayaquil | 13,1 | 8,9 | 0,68 | C2/C2 | 0,33 | 0,53 | 1,59 | C2/C2 |
+| Riobamba | 4,3 | 10,4 | 2,41 | C2/C2 | 0,103 | 0,46 | 4,49 | C2/C2 |
+| Salinas | 44,8 | 37,7 | 0,84 | C3/C3 | 0,63 | 2,10 | 3,35 | C2/**C3** |
+| Esmeraldas | 58,4 | 18,9 | 0,32 | C4/**C2** | 1,00 | 0,97 | 0,97 | C3/C3 |
+| San Cristóbal | 29,8 | 32,5 | 1,09 | C3/C3 | 1,12 | 1,88 | 1,67 | C3/C3 |
+
+Pérdidas en µm/año; razón = FDR ÷ medido.
+
+- **Acero:** media geométrica de la razón 0,87. Acierta la categoría en 4 de 5. Solo 3 de 5 caen dentro de la banda de −33/+50 % de la norma.
+- **Zinc:** media geométrica 2,08, es decir, **la FDR duplica en promedio la pérdida de zinc medida**. Acierta la categoría en 4 de 5. Solo 1 de 5 cae dentro de la banda.
+- **Esmeraldas (acero):** para que la FDR diera lo medido haría falta Pd ≈ 181 mg/m²·d, contra 10,5 medido. Eso supera el máximo del rango de ajuste (150,4). **[HIPÓTESIS]** La FDR no capta la agresividad de Esmeraldas. Posibles causas: otros contaminantes de la refinería y la termoeléctrica (NOx, hollín, partículas ácidas), o un SO₂ subestimado por el método de dióxido de plomo.
+
+**Prueba B [CALCULADO].** Igual que la A, pero con T y HR de ERA5 (celda de 0,25°, media 1993–1994) y los Pd y Sd medidos.
+- La T se corrige por altura con 6,5 K/km **[SUPUESTO]**: la celda de Riobamba está a 3.684 m y la estación a 2.760 m.
+- En San Cristóbal no hay celda con más tierra que mar; se usa la de más tierra dentro de 0,3° (lsm 0,19).
+- **Acero:** media geométrica 0,99, 4 de 5 aciertos. **Zinc:** media geométrica 2,33, 4 de 5 aciertos.
+- **Conclusión:** cambiar la meteorología de estación por ERA5 casi no cambia el error. **El error dominante es el de la FDR y el de los depósitos, no el del clima.**
+
+**Límites:** son 5 estaciones y un solo año (1993–94). Las probetas MICAT pueden diferir de las actuales. Es una señal, no una ley.
+
+## F4 — Vida del galvanizado (`scripts/f4_vida_galvanizado.py`)
+
+- Espesores medios mínimos de la ISO 1461 (no centrifugado): 85, 70, 55 y 45 µm, según el espesor del acero. Fuente: tabla publicada por la Galvanizers Association (Reino Unido), <https://galvanizing.org.uk/?p=33776>.
+- **[SUPUESTO] Pérdida constante:** años = espesor ÷ pérdida del primer año. La propia ISO 9223 (cláusula 7) advierte que la pérdida del primer año no se extrapola simplemente.
+- **[CALCULADO]** Para 85 µm, con lo medido:
+
+  | Estación | Años |
+  |---|---|
+  | San Cristóbal | 76 |
+  | Esmeraldas | 85 |
+  | Salinas | 136 |
+  | Guayaquil | 258 |
+  | Riobamba | 823 |
+
+  Con la FDR ISO: 45, 88, 41, 162 y 183 años, en el mismo orden.
+- **Lectura honesta:** los números absurdos de Riobamba y Guayaquil solo dicen "el zinc no será el límite". La señal útil está en la costa marina. Ahí la norma da vidas **más cortas** que lo medido: Salinas 41 frente a 136 años; San Cristóbal 45 frente a 76. Para auditoría, la ISO es del lado seguro en zinc, pero puede **sobre-especificar** espesores en la costa.
+
+## Cómputo de esta sesión
+
+| Recurso | Uso |
+|---|---|
+| GitHub Actions | 1 corrida (48408652703), 8 máquinas en paralelo, unos 76 min-máquina más 16 s de "reunir" |
+| Entorno de Claude | Pruebas de lectura y los diagnósticos F2b, F3 y F4 |
+
+## F2b — Diagnóstico del exceso de horas mojadas en ERA5
+
+`scripts/f2b_diagnostico_tow.py` usa las celdas de la prueba B y 4 meses de 1993 (enero, abril, julio y octubre). Resultado en `results/f2/diagnostico_tow_1993.csv`.
+
+**[CALCULADO]**
+
+| Estación | HR media ERA5 | Horas con HR > 80 % | Amplitud diaria de HR | Amplitud diaria de T |
+|---|---|---|---|---|
+| Guayaquil | 81,5 % | 60 % | 26 pts | 6,3 °C |
+| Riobamba | 78,2 % | 57 % | 46 pts | 10,5 °C |
+| Salinas | 76,9 % | 49 % | 28 pts | 5,8 °C |
+| Esmeraldas | 84,9 % | 72 % | 24 pts | 5,9 °C |
+| San Cristóbal | 85,7 % | 93 % | 6 pts | 0,8 °C |
+
+**Lectura:**
+- **San Cristóbal:** la celda es prácticamente océano. Casi no tiene ciclo diario (0,8 °C de amplitud), y por eso marca humedad casi todo el tiempo. La hipótesis se confirma para las islas: **con ERA5 de 0,25° no se puede hacer un mapa de TOW en Galápagos.**
+- **Guayaquil:** ERA5 es más húmedo en promedio que la estación: 81,5 % contra 75 % medido en 1993–94. Es un sesgo de humedad media, no solo de forma.
+- **Salinas:** la humedad media coincide (76,9 % contra 78,7 %), pero ERA5 pasa el doble de horas sobre 80 % (49 % del tiempo contra 24 % medido). Encaja con una distribución de HR más "aplastada" en la celda. También puede pesar el método de la tesis (termohigrógrafo).
+- **Hipótesis en conjunto:** **parcialmente confirmada.** Para afinar hace falta comparar con estaciones horarias del INAMHI.
+
+## Limitaciones nuevas
+
+- El MICAT usó **acero galvanizado** como probeta de "zinc", no zinc puro como pide la ISO 9226. Esto puede explicar parte de la sobreestimación de la FDR del zinc. **[HIPÓTESIS]**
+- La tesis no da el mes exacto de inicio de la exposición. Para ERA5 se promedia 1993–1994 completo. **[SUPUESTO]**
+
+## Hoja de ruta revisada (próxima sesión)
+
+1. Ampliar la prueba de la FDR con más estaciones ecuatorianas que tengan SO₂ y Cl numéricos:
+   - Guerra et al. 2018 (de pago: pedir a Luis o a los autores);
+   - años 2 y 3 del MICAT (Moreta y Peña 2000);
+   - el estudio de pinturas de 9 ciudades, si trae depósitos.
+2. Contexto mundial: repetir la prueba A con la Tabla 6 de Chico et al. 2017 (MICAT de otros países) para ver si el error ecuatoriano es típico.
+3. TOW: validar contra estaciones horarias del INAMHI y probar ERA5-Land (0,1°), que se ajusta mejor a la costa.
+4. Cloruros (S3): sin más mediciones costeras, el mapa de categorías sigue en espera.
+5. Producto de auditoría: por ahora, **solo** la conclusión cualitativa de F4. No hay todavía un mapa de categorías publicable.

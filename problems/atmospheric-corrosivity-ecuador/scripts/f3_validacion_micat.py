@@ -70,6 +70,19 @@ for _, r in d.iterrows():
         f[f"{m}_A_dentro_banda"] = INC_EST[0] <= r[f"{m}_med"] / est <= INC_EST[1]
         f[f"cat_{m}_med"] = categoria(r[f"{m}_med"], m)
         f[f"cat_{m}_A"] = categoria(est, m)
+    # Diagnóstico: ¿qué depósito de SO2 haría falta para que la FDR del acero
+    # iguale lo medido (con T, HR y Sd medidos)? Bisección en escala log.
+    a, b = 1e-3, 1e5
+    if r_acero(r.T_C, r.HR_pct, a, r.Sd_mgm2d) < r.acero_med < r_acero(r.T_C, r.HR_pct, b, r.Sd_mgm2d):
+        for _ in range(200):
+            c = math.sqrt(a * b)
+            if r_acero(r.T_C, r.HR_pct, c, r.Sd_mgm2d) < r.acero_med:
+                a = c
+            else:
+                b = c
+        f["Pd_necesario_acero"] = math.sqrt(a * b)
+    else:
+        f["Pd_necesario_acero"] = float("nan")  # ni con Pd mínimo baja hasta lo medido
     if E is not None:
         i, j = celda_tierra(r.lat, r.lon)
         # [SUPUESTO] corrección de T por altura con gradiente de la atmósfera
@@ -94,6 +107,8 @@ pd.set_option("display.width", 220)
 print("Prueba A: FDR ISO 9223 con datos ambientales MEDIDOS")
 print(o[["estacion", "T", "HR", "Pd", "Sd", "fuera_rango_A", "acero_med", "acero_A", "acero_A_ratio",
          "cat_acero_med", "cat_acero_A", "zinc_med", "zinc_A", "zinc_A_ratio", "cat_zinc_med", "cat_zinc_A"]].round(3).to_string(index=False))
+print("\nPd (SO2) que haría falta para que la FDR del acero dé lo medido (nan = sobreestima aun con Pd->0):")
+print(o[["estacion", "Pd", "Pd_necesario_acero"]].round(2).to_string(index=False))
 for m in ("acero", "zinc"):
     lr = np.log(o[f"{m}_A_ratio"])
     print(f"{m}: razón estimada/medida, media geométrica = {math.exp(lr.mean()):.3f}; "
