@@ -27,7 +27,7 @@ Hoy solo hay perfiles de cloruros en Manabí y puntos aislados en Salinas, Esmer
 **Distancias al mar por transecto:** 50, 200, 1.000 y 5.000 m. Más un punto de control tierra adentro, a más de 20 km.
 
 **Mediciones en cada punto:**
-- **Cloruros:** candela húmeda según la ISO 9225, recambio mensual durante 12 meses. En al menos un punto por transecto, también placa seca, para calibrar la conversión entre métodos (hoy se usa el factor 2,40 de un solo estudio).
+- **Cloruros:** candela húmeda según la ISO 9225, recambio mensual durante 12 meses. Las exposiciones cortas engañan: Monge (1990) midió con 12–17 días valores entre 10 y 30 veces mayores que las medias anuales MICAT de los mismos lugares. En al menos un punto por transecto, también placa seca, para calibrar la conversión entre métodos (hoy se usa el factor 2,40 de un solo estudio).
 - **SO₂:** captador de sulfatación o pasivo según la ISO 9225, mensual, al menos en Esmeraldas y Guayaquil.
 - **Probetas de un año según la ISO 9226** (acero al carbono y zinc puro) en los puntos de 200 y 1.000 m, y en el control. Esto resuelve la duda de la probeta galvanizada del MICAT (F3).
 - **T y HR horarias:** registrador de bajo costo en cada transecto, para corregir el reanálisis en la costa (F13).

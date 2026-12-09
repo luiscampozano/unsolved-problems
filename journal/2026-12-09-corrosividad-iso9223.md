@@ -919,3 +919,21 @@ El error de las entradas explica **~6 % de la varianza** observada.
 - La variación del clima de un año a otro cambia la estimación en unos pocos por ciento, muy por debajo del error de factor 2 de la FDR (F11).
 - Que las mediciones sean de un solo año importa más por la contaminación (sal, SO₂) y por la propia probeta que por el clima.
 - **Observación sin interpretar:** en las tres regiones la HR mediana de ERA5 baja hacia 2024 (costa de 85,0 % en 2015 a 81,0 % en 2024). No se analiza aquí si es una señal real o un artefacto del reanálisis.
+
+## Monge (1990): cloruros de exposición corta, leídos
+
+Tesis ESPOL, Tablas IV y V. Se incorporó a `data/inventario_cloruros_ecuador.csv`, que ahora tiene 28 filas.
+
+**[PUBLICADO]** Método del mechero húmedo (candela):
+- **Salinas, Base Naval, 12 días de mayo de 1990:** de 1.553 mg/m²·d a 20 m del mar a 444 a 240 m.
+- **Campus ESPOL, 17 días de julio de 1990:** 52,2.
+
+Los valores son coherentes con la fórmula de la tesis (mg Cl ÷ (0,01 m² × días)).
+
+**Comparación con los promedios anuales del MICAT (1993–94):**
+- Salinas: 36,3; el transecto de Monge está entre 12 y 43 veces por encima, aunque la distancia de la estación MICAT al mar no se publicó.
+- Campus ESPOL: 1,59, es decir, **unas 33 veces menos** que la exposición corta.
+
+**Lectura:**
+- Las exposiciones cortas sobreestiman en un orden de magnitud el depósito anual. Pueden captar episodios de viento o pesar errores del método.
+- **Consecuencia práctica:** para clasificar hay que medir **12 meses**. Se añadió a `GUIA-AUDITORIA.md` y a `PLAN-CAMPANA-CLORUROS.md`.

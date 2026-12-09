@@ -29,7 +29,7 @@
 | 1 | ¿El sitio está a menos de ~1 km del mar o de un estuario? | Tratarlo como **costero**. La categoría la decide el cloruro. Esperar C3 o más (medido) y no aceptar una justificación de C2 basada solo en el clima |
 | 2 | ¿Hay a menos de unos km una refinería, una termoeléctrica o una industria con emisiones de azufre? | Tratarlo como **industrial**. En Esmeraldas se midió C4 en acero; la ecuación ISO no lo capta (haría falta 17 veces el SO₂ medido) |
 | 3 | ¿La categoría declarada en la especificación sale **solo** de la ecuación ISO o de un mapa climático? | Pedir su justificación. El error típico es de factor 2: una categoría de diferencia es común |
-| 4 | ¿La decisión depende de la categoría? Por ejemplo, el espesor de zinc o la elección entre sistemas de pintura C3 y C4 | **Medir**: probetas de acero y zinc durante un año (ISO 9226), cloruros con candela húmeda y SO₂ (ISO 9225). Si no hay tiempo, al menos cloruros mensuales durante una estación seca y una lluviosa |
+| 4 | ¿La decisión depende de la categoría? Por ejemplo, el espesor de zinc o la elección entre sistemas de pintura C3 y C4 | **Medir**: probetas de acero y zinc durante un año (ISO 9226), cloruros con candela húmeda y SO₂ (ISO 9225). Los cloruros se miden **12 meses seguidos**: en el campus de la ESPOL, 17 días de julio de 1990 dieron 52 mg/m²·d, mientras la media anual MICAT de 1993–94 en el mismo campus fue 1,6 (unas 30 veces menos). Una campaña corta no sirve para clasificar |
 | 5 | ¿Sitio tierra adentro, sin industria ni mar? | C2 es razonable para acero y zinc, con lo medido en Quito, Guayaquil y Riobamba como respaldo. En la Amazonía, verificar con al menos una medición |
 
 ## 3. Referencias rápidas

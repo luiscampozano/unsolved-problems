@@ -58,3 +58,7 @@ T 24 °C (medias anuales). OES-1 está a -100 m (sobre el mar, más allá del ro
 Inventario de todas las mediciones de depósito de cloruros del Ecuador encontradas
 hasta ahora, con método, período y (si existe) la pérdida de acero del mismo
 sitio. Base para un futuro mapa de cloruros. Fuentes en el diario (§2 y F0/F10).
+Incluye C. J. Monge Valverde (1990), *Determinación de la rapidez de deposición
+de cloruros por el método del mechero húmedo*, tesis ESPOL
+(<https://www.dspace.espol.edu.ec/bitstream/123456789/42162/1/T-10258%20MONGE%20VALVERDE.pdf>),
+Tablas IV y V: exposiciones de 12-17 días (no anuales).
