@@ -45,4 +45,4 @@ Hoy solo hay perfiles de cloruros en Manabí y puntos aislados en Salinas, Esmer
 
 - Conseguir los datos de Guerra et al. 2018 y del estudio de Manta (CENIC), que están citados en Guerra-Mera et al. 2024.
 - Leer la tesis de Monge (ESPOL, 1990) sobre cloruros en Salinas y en el campus de la ESPOL.
-- Explorar el aerosol de sal marina de reanálisis (CAMS) como covariable, sabiendo que su resolución (~40 km) no resuelve el gradiente de 0 a 1 km.
+- Explorar el aerosol de sal marina de reanálisis (CAMS) como covariable, sabiendo que su resolución (0,75°, unos 80 km) no resuelve el gradiente de 0 a 1 km.
