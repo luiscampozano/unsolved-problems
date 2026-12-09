@@ -133,7 +133,7 @@ Figura 3: `results/f13/mapa_tow_final.png`.
 
 **La estimación de escritorio no alcanza para especificar.**
 - En los 11 sitios ecuatorianos con datos completos, la FDR del acero acertó la categoría en 4.
-- El error no tiene un signo fijo: subestima donde la contaminación industrial no se reduce al SO₂ medido (Esmeraldas haría falta 17 veces más SO₂ que el medido) y sobreestima en la costa muy húmeda de Manabí.
+- El error no tiene un signo fijo: subestima donde la contaminación industrial no se reduce al SO₂ medido (en Esmeraldas, para cuadrar haría falta 17 veces el SO₂ medido) y sobreestima en la costa muy húmeda de Manabí.
 - El patrón coincide con el del resto del MICAT, donde la FDR acierta el 61 % de las veces y tiende a quedarse corta.
 - El error de medición de las entradas explica una fracción pequeña de la dispersión: el problema es la forma de la función, no la calidad de los datos.
 
