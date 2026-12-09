@@ -1,0 +1,7 @@
+numpy<2.3
+pandas
+h5py
+fsspec
+aiohttp
+requests
+matplotlib
