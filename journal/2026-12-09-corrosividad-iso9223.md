@@ -902,3 +902,20 @@ El error de las entradas explica **~6 % de la varianza** observada.
   - con Sd ≥ 3, mayoría C3.
 
   Como la FDR del zinc duplica lo medido (F3), y lo medido tierra adentro es C2, la categoría del zinc **no se puede decidir con la FDR**. Hay que medirla.
+
+## F15 — ¿Representa un solo año al clima? (`scripts/f15_variabilidad_anual.py`)
+
+**Método:** ERA5 de 2015 a 2024, mediana regional por año.
+
+**[CALCULADO] Coeficiente de variación entre años:**
+
+| Región | TOW | Pérdida de acero (FDR, fondo Pd 1,5 y Sd 2) | Rango de la pérdida |
+|---|---|---|---|
+| Costa | 6,1 % | 3,3 % | 11,1–12,4 µm/año |
+| Oriente | 4,9 % | 4,2 % | — |
+| Sierra | 2,8 % | 2,3 % | — |
+
+**Lectura:**
+- La variación del clima de un año a otro cambia la estimación en unos pocos por ciento, muy por debajo del error de factor 2 de la FDR (F11).
+- Que las mediciones sean de un solo año importa más por la contaminación (sal, SO₂) y por la propia probeta que por el clima.
+- **Observación sin interpretar:** en las tres regiones la HR mediana de ERA5 baja hacia 2024 (costa de 85,0 % en 2015 a 81,0 % en 2024). No se analiza aquí si es una señal real o un artefacto del reanálisis.
