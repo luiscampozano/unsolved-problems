@@ -294,7 +294,7 @@ Luis aprobó la hoja de ruta y dio 4 horas. Se hizo F0, F1 y un piloto de F2.
   - modela la hidrología con SDDP/OPTGEN y unos 100 escenarios hidrológicos equiprobables;
   - exige un 10 % de reserva de energía en hidrología seca (90 % de probabilidad de excedencia).
 - **Los capítulos 2–4 del PME 2023–2032** no están disponibles para descarga (HTTP 403). Queda pendiente.
-- **CENACE sí lo afirma**, en el Informe Anual 2024 (p. 73): "*se puede apreciar la cuasi complementariedad existente entre las vertientes oriental y occidental*". **Esa es la afirmación oficial que vamos a poner a prueba.**
+- **CENACE sí lo afirma**, en el Informe Anual 2024 (pp. 72–73, junto a la Figura 1.31): "*se puede apreciar la cuasi complementariedad existente entre las vertientes oriental y occidental*". **Esa es la afirmación oficial que vamos a poner a prueba.**
 
 ### F0 — Descarga (hecho)
 - `scripts/f0_descargar.py` y el workflow `.github/workflows/complementariedad-hidrologica.yml` (1 máquina).
