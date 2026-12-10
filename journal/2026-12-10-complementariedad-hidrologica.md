@@ -870,3 +870,9 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 - Coca Codo con caudal diario: hay datos de CELEC en la prensa (gráficas de Primicias con fuente CELEC), pero no encontré un servicio público de CELEC Coca Codo como el de CELEC Sur. Queda pendiente.
 - Borrador de la guía para la auditoría de Gemini Hydrogen: `GUIA-AUDITORIA.md`. Solo se usará cuando Luis decida cerrar.
 - Verificación: todos los scripts nuevos se corrieron desde cero y los resultados quedan en `results/`.
+
+## Sesión 2d — caudal del río Coca (pedido de Luis: "seguir buscando si hay datos del río Coca")
+- Hallazgo: la página pública "Gráficas de Producción CELEC" (generacioncsr.celec.gob.ec/graficasproduccionCELEC, la que cita Ecuador Chequea) publica caudal, cota, unidades y energía diaria de Coca Codo Sinclair, Agoyán y Manduriacu. Los identificadores salen del código público de la página (no deducidos): Coca Codo caudal 100037 / cota 100540; Agoyán 140537 / 140031; Manduriacu 110537 / 110031. Esa misma página confirma que 24811 es "Caudal Amaluza".
+- Otros datos encontrados: informe anual CENACE 2024 da Coca Codo 2024 = 274,88 m³/s vs 294,28 histórico 2011–2024 (0,93); anuarios INAMHI traen niveles diarios (no caudales) de "Coca en San Rafael" (H714) — se podrían convertir con aforos, queda como opción.
+- Descartado por método: no se usan trazas de error de servidores ni código de repositorios ajenos; solo páginas y servicios publicados.
+- Reglas pre-registradas para F6f (antes de ver datos): ver docstring de scripts/f6f_coca_agoyan_manduriacu.py (validación < 10 % contra CENACE; pares diarios como F6d; déficit 2024 en energía).
