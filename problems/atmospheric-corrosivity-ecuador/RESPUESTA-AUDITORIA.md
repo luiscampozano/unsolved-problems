@@ -1,4 +1,4 @@
-# Respuesta a la auditoría de Gemini (2026-12-10)
+# Respuesta a la auditoría de Gemini Hydrogen (2026-12-10)
 
 La auditoría está en `AUDITORIA-GEMINI.md`, entregada por Luis a las 14:20 (hora de Ecuador).
 

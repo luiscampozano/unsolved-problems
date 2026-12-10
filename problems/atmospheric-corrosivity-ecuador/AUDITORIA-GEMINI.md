@@ -1,7 +1,7 @@
-# Auditoría independiente (Gemini) — Corrosividad atmosférica ISO 9223 en el Ecuador
+# Auditoría independiente (Gemini Hydrogen) — Corrosividad atmosférica ISO 9223 en el Ecuador
 
 **Fecha y hora (Ecuador, UTC−5):** 2026-12-10 14:15  
-**Auditor:** Gemini (revisión independiente sobre `luiscampozano/unsolved-problems`, carpeta `problems/atmospheric-corrosivity-ecuador/`).  
+**Auditor:** Gemini Hydrogen (Google; revisión independiente sobre `luiscampozano/unsolved-problems`, carpeta `problems/atmospheric-corrosivity-ecuador/`).  
 **Alcance:** Cotejo de ecuaciones y tablas ISO 9223:2012, verificación contra fuentes primarias (Quito Toro 1994, Guerra-Mera et al. 2024), ejecución de validaciones y scripts reproducibles, revisión estadística y de sesgos, novedad bibliográfica y privacidad. No se modificó código ni resultados.
 
 ## 1. Tabla de auditoría
