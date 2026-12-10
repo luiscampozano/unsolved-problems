@@ -15,14 +15,14 @@ Reunimos todas las mediciones ecuatorianas abiertas con datos ambientales comple
 Además evaluamos el clima de reanálisis (ERA5 y ERA5-Land) frente a 36 estaciones de superficie NOAA ISD, a las mismas horas.
 
 **Resultados:**
-- La FDR del acero acertó la categoría en 4 de 11 sitios ecuatorianos, con un error típico de factor 2 hacia ambos lados:
+- La FDR del acero acertó la categoría en 4 de las 5 estaciones MICAT y falló en todo el transecto de Puerto López (6 sitios en 1 km, que cuentan como una sola localidad): 4 de 6 localidades independientes. Se equivoca hacia ambos lados:
   - subestimó por 3 veces el sitio industrial de Esmeraldas;
   - sobreestimó entre 1,8 y 2,9 veces la costa húmeda de Manabí.
-- Este desempeño no difiere del observado en otras 54 mediciones-año del MICAT (61 % de aciertos).
+- Este desempeño no difiere del observado en otras 54 mediciones-año del MICAT: 61 % de aciertos de categoría; error mediano de factor 1,5, y una de cada cuatro mediciones con error mayor que el doble.
 - La FDR del zinc duplicó en promedio la pérdida medida.
 - ERA5 es entre 6 y 7 puntos de HR más húmedo que las estaciones en la sierra, porque no seca lo suficiente en la tarde. Esto infla el tiempo de humectación; una corrección hora por hora, validada dejando fuera la celda, reduce el error a ~8 %.
 - En la costa seca (Guayaquil, Salinas) el reanálisis duplica las horas mojadas y no admite una corrección regional.
-- Lejos del mar y de la industria, el clima por sí solo deja todo el Ecuador continental en C2 para el acero, en concordancia con las mediciones de Quito, Guayaquil y Riobamba.
+- Lejos del mar y de la industria, el clima por sí solo deja la costa y la sierra en C2 para el acero, en concordancia con las mediciones de Quito, Guayaquil y Riobamba. Para la Amazonía, sin mediciones, la FDR también da C2, pero es una extrapolación que contrasta con el C3 que la propia norma (Tabla C.1, informativa) sugiere para zonas tropicales poco contaminadas.
 
 **Conclusiones:** en el Ecuador **la corrosividad la deciden el cloruro y el SO₂, no el clima**. La estimación de escritorio no basta para especificar protecciones en la costa ni junto a fuentes industriales. Todo el cálculo es reproducible con scripts públicos.
 
@@ -39,6 +39,7 @@ La propia norma advierte que la estimación tiene una incertidumbre mucho mayor 
 **El Ecuador:**
 - El país participó en el Mapa Iberoamericano de Corrosividad Atmosférica (MICAT), con cinco estaciones en 1993–94 (Quito Toro, 1994). Esos datos no forman parte de la base integrada mundial que se usa hoy para ajustar funciones de daño (Chico et al., 2017).
 - Después hubo estudios locales en Quito y Esmeraldas (Cadena et al., 2014) y en la costa de Manabí (Guerra et al., 2018; Guerra-Mera et al., 2024).
+- Entre 2017 y 2021, un proyecto de la EPN (PIJ-17-02, F. Cadena) instaló estaciones en nueve ciudades, con categorías de C2 a C4, y propuso un proyecto de "Mapa de corrosividad atmosférica del Ecuador" que, según el acta de finalización, quedó presentado para financiamiento. No encontramos un mapa publicado.
 - Hasta donde sabemos, **nadie ha contrastado la estimación de la ISO 9223 con las mediciones ecuatorianas**, ni ha evaluado si el clima de reanálisis (ERA5), que sería la base natural de un mapa nacional, reproduce las variables que la norma necesita.
 
 **Este trabajo responde tres preguntas:**
@@ -87,12 +88,12 @@ La propia norma advierte que la estimación tiene una incertidumbre mucho mayor 
 | Grupo | n | Razón FDR/medido (media geométrica) | Aciertos de categoría |
 |---|---|---|---|
 | Ecuador MICAT 1993–94 | 5 | 0,87 | 4/5 |
-| Ecuador Puerto López (Cl placa seca) | 6 | 1,76 | 0/6 |
+| Ecuador Puerto López (Cl placa seca) | 6 sitios, 1 transecto | 1,76 | 0/6 (0/1 localidad) |
 | MICAT de otros países | 54 | 0,79 | 33/54 |
 
 Figura 1: `results/f11/fdr_vs_medido.png`.
 
-Un Monte Carlo con errores de medición típicos en las entradas explica solo ~6 % de esa varianza, así que **el error es estructural de la función** (F14).
+En el MICAT de otros países la mediana del error es un factor 1,5 y el 26 % de las mediciones se equivoca por más del doble. Un Monte Carlo con errores de medición típicos en las entradas explica solo ~6 % de la varianza, así que **el error es estructural de la función** (F14).
 
 ### 4.2 La FDR del zinc (F3)
 
@@ -126,19 +127,20 @@ Figura 3: `results/f13/mapa_tow_final.png`.
 
 ### 4.5 Categoría base del país (F9) y papel de los cloruros (F6)
 
-- Acero: C2 en las 373 celdas continentales.
+- Acero: C2 en las 373 celdas continentales. En la costa y la sierra lo respaldan mediciones; en la Amazonía (119 celdas) es una extrapolación de la FDR sin mediciones. La Tabla C.1 de la norma (informativa) asigna C3 a zonas tropicales con baja contaminación.
+- Zinc: la categoría depende del fondo supuesto (F9b); en el oriente la FDR da C3 en 101 de 119 celdas.
 - Umbrales de cloruros según la FDR en la costa: C3 desde ~16 mg/m²·d, C4 desde ~59 y C5 desde ~133.
 
 ## 5. Discusión
 
 **La estimación de escritorio no alcanza para especificar.**
-- En los 11 sitios ecuatorianos con datos completos, la FDR del acero acertó la categoría en 4.
+- En las localidades ecuatorianas con datos completos, la FDR del acero acertó la categoría en 4 de 6: 4 de 5 estaciones MICAT y ninguno de los 6 sitios del transecto de Puerto López, que comparten clima, año y supuestos y por eso cuentan como una sola localidad.
 - El error no tiene un signo fijo: subestima donde la contaminación industrial no se reduce al SO₂ medido (en Esmeraldas, para cuadrar haría falta 17 veces el SO₂ medido) y sobreestima en la costa muy húmeda de Manabí.
 - El patrón coincide con el del resto del MICAT, donde la FDR acierta el 61 % de las veces y tiende a quedarse corta.
 - El error de medición de las entradas explica una fracción pequeña de la dispersión: el problema es la forma de la función, no la calidad de los datos.
 
 **El clima no separa las categorías en el Ecuador.**
-- Corregido con estaciones, el clima continental deja el acero en C2 en todo el territorio, lejos del mar y de la industria. Coincide con las mediciones de Quito, Guayaquil y Riobamba.
+- Corregido con estaciones, el clima deja el acero en C2 lejos del mar y de la industria. En la costa y la sierra coincide con las mediciones de Quito, Guayaquil y Riobamba. En la Amazonía no hay mediciones y la norma, en su tabla informativa C.1, sugeriría C3: hace falta medir allí.
 - El tiempo de humectación cae casi siempre en τ4–τ5, con el límite entre ambos dentro de la banda de incertidumbre.
 - En la práctica, la categoría la deciden el **depósito de cloruros** en la franja costera y el **SO₂ y otros contaminantes** junto a las fuentes industriales.
 - Un mapa nacional útil para ingeniería tiene que ser, sobre todo, un mapa de cloruros. Hoy solo hay perfiles en Manabí y puntos aislados (ver `data/inventario_cloruros_ecuador.csv`).
@@ -154,7 +156,7 @@ Figura 3: `results/f13/mapa_tow_final.png`.
 **Limitaciones:**
 - Hay pocos sitios con datos completos (11), y cada uno tiene un solo año de exposición.
 - El MICAT usó acero galvanizado como probeta de zinc.
-- En Puerto López los cloruros se midieron con placa seca y el SO₂ no se midió.
+- En Puerto López los cloruros se midieron con placa seca y el SO₂ no se midió. Además, la HR de 92 % es una sola cifra para toda el área y está cerca del tope del rango de ajuste (93 %). Con una HR de 71–81 % la FDR igualaría lo medido; la celda ERA5 da 84,5 %. El resultado de ese transecto es sensible a ese dato.
 - Muchas estaciones ISD solo observan de día.
 - Algunas decisiones (el umbral de la sierra, dos estaciones excluidas) se tomaron después de ver los datos y están declaradas en el diario.
 
@@ -164,10 +166,10 @@ Figura 3: `results/f13/mapa_tow_final.png`.
 
 ## 6. Conclusiones
 
-1. La FDR de la ISO 9223 para el acero se equivoca en el Ecuador por un factor típico de 2, hacia ambos lados, y acierta la categoría en menos de la mitad de los sitios con datos completos. Es un comportamiento igual al del resto de Iberoamérica.
+1. La FDR de la ISO 9223 para el acero acierta la categoría en 4 de 6 localidades ecuatorianas con datos completos y se equivoca hacia ambos lados (subestima la zona industrial de Esmeraldas y sobreestima la costa húmeda de Manabí). En Iberoamérica acierta el 61 %, con un error mediano de factor 1,5 y una de cada cuatro mediciones fuera del doble.
 2. La FDR del zinc tiende a duplicar la pérdida medida. Es conservadora para el galvanizado, con la reserva de que la probeta MICAT era galvanizada.
 3. ERA5 es más húmedo que las estaciones en la sierra, sobre todo en la tarde. Una corrección horaria validada reduce el error del tiempo de humectación a ~8 %. En la costa seca no hay corrección regional válida.
-4. Lejos del mar y de la industria, el Ecuador continental es C2 para el acero. **La corrosividad del país la deciden los cloruros y el SO₂.** El siguiente paso científico es un mapa de depósito de cloruros del litoral.
+4. Lejos del mar y de la industria, la costa y la sierra son C2 para el acero; la Amazonía falta medirla. **La corrosividad del país la deciden los cloruros y el SO₂.** El siguiente paso científico es un mapa de depósito de cloruros del litoral.
 
 ## Contribuciones y uso de inteligencia artificial
 
@@ -197,3 +199,4 @@ Repositorio `luiscampozano/unsolved-problems`, carpeta `problems/atmospheric-cor
 12. A. Smith, N. Lott, R. Vose (2011), The Integrated Surface Database: recent developments and partnerships, *Bull. Amer. Meteor. Soc.* 92, 704–708. doi:10.1175/2011BAMS3015.1
 13. Revista CENIC 47 (2016) 17–29, Estudio preliminar de la agresividad corrosiva de la atmósfera en el puente de Los Caras, Manabí. <https://www.redalyc.org/pdf/1816/181648522003.pdf>
 14. C. J. Monge Valverde (1990), *Determinación de la rapidez de deposición de cloruros por el método del mechero húmedo*, tesis, ESPOL. <https://www.dspace.espol.edu.ec/bitstream/123456789/42162/1/T-10258%20MONGE%20VALVERDE.pdf>
+15. Escuela Politécnica Nacional (2021), *Acta de finalización del proyecto PIJ-17-02* (director F. Cadena). <https://bibdigital.epn.edu.ec/bitstream/15000/23549/2/PIJ-17-02-Acta%20Finalizacion.pdf>

@@ -60,7 +60,8 @@ for _, s in est.iterrows():
 o = pd.DataFrame(filas)
 r = o.groupby(["usaf", "wban", "nombre", "lat", "lon", "elev", "era5_lsm"]).agg(anios=("anio", "count"), TOW_isd=("TOW_isd", "mean"),
                                                                               TOW_era5=("TOW_era5", "mean")).reset_index()
-r["region"] = np.where(r.lon < -85, "Galapagos", np.where(r.elev >= 1500, "Sierra", np.where(r.lon < -78.5, "Costa", "Oriente")))
+from geo import region  # regla común (corregido tras la auditoría de Gemini)
+r["region"] = [region(a, b, c) for a, b, c in zip(r.lat, r.lon, r.elev)]
 r["razon_era5_isd"] = r.TOW_era5 / r.TOW_isd
 r["tau_isd"] = [nivel_tow(v) for v in r.TOW_isd]; r["tau_era5"] = [nivel_tow(v) for v in r.TOW_era5]
 r = r.sort_values(["region", "nombre"])

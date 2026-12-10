@@ -24,7 +24,7 @@ Cada número sale de un script de esta carpeta.
 | F6 | `scripts/f6_umbral_cloruros.py` | Con la FDR, la costa pasa a C4 para el acero desde ~59 mg Cl⁻/m²·d |
 | F7e, F8 | `scripts/f7e_*.py`, `f8a`, `f8b` | La corrección con estaciones funciona en la sierra (HR −6,5 pts; error de 6,0 a 3,9 pts, validado dejando fuera la celda). En la costa el error es de cada sitio. TOW corregido: τ acertado en 8 de 10 sitios, frente a 6 de 10 sin corregir |
 | F9 | `scripts/f9_categoria_base.py` | Lejos del mar y de la industria, el clima deja el continente en C2 (acero). **Lo que sube la categoría es la sal o el SO₂, no el clima** |
-| F10, F11 | `scripts/f10a`, `f10b`, `f11` | En Puerto López (cloruros digitalizados) la FDR del acero sobreestima 1,8–2,9 veces y falla 6 de 6. En el Ecuador acierta 4 de 11: error típico de factor 2, hacia ambos lados |
+| F10, F11 | `scripts/f10a`, `f10b`, `f11` | En Puerto López (cloruros digitalizados) la FDR del acero sobreestima 1,8–2,9 veces y falla 6 de 6. En el Ecuador acierta 4 de 6 localidades (4/5 MICAT y 0/1 transecto de Puerto López); se equivoca hacia ambos lados |
 | F12 | `scripts/f12_ciclo_diario.py` | ERA5 no seca lo suficiente en la tarde en la sierra; en Guayaquil es más húmedo todo el día; en Manta y Salinas, más seco en la tarde |
 | F5 | `scripts/f5_contexto_micat.py` | En 54 filas-año del MICAT de otros países, la FDR del acero acierta la categoría en el 61 % y la baja en el 31 %. El Ecuador no es distinto (p = 0,75) |
 

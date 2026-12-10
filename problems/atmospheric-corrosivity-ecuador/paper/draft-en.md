@@ -15,14 +15,14 @@ We compiled every open Ecuadorian dataset with complete environmental data:
 We also evaluated reanalysis climate (ERA5 and ERA5-Land) against 36 NOAA ISD surface stations, matched hour by hour.
 
 **Results:**
-- The carbon-steel DRF got the category right at 4 of 11 Ecuadorian sites, with a typical error of a factor of 2 in both directions:
+- The carbon-steel DRF got the category right at 4 of the 5 MICAT stations and missed the whole Puerto López transect (6 sites within 1 km that count as one locality): 4 of 6 independent localities. It errs in both directions:
   - it underestimated the industrial site of Esmeraldas by a factor of 3;
   - it overestimated the humid Manabí coast by a factor of 1.8–2.9.
-- This performance does not differ from that on 54 other MICAT site-years (61 % correct).
+- This performance does not differ from that on 54 other MICAT site-years: 61 % correct categories, a median error of a factor of 1.5, and one in four errors larger than a factor of 2.
 - The zinc DRF doubled the measured loss on average.
 - ERA5 is 6–7 RH points wetter than the stations in the Andes, because it does not dry out enough in the afternoon. This inflates the time of wetness (TOW). An hour-by-hour correction, validated with the whole target cell left out, reduces the error to about 8 %.
 - On the dry coast (Guayaquil, Salinas) the reanalysis doubles the wet hours, and no regional correction fixes it.
-- Away from the sea and from industry, climate alone puts the whole of mainland Ecuador in C2 for steel, consistent with the measurements in Quito, Guayaquil and Riobamba.
+- Away from the sea and from industry, climate alone puts the coast and the Andes in C2 for steel, consistent with the measurements in Quito, Guayaquil and Riobamba. For the Amazon, with no measurements, the DRF also gives C2, but this is an extrapolation that contrasts with the C3 that the standard's own informative Table C.1 suggests for low-pollution tropical zones.
 
 **Conclusions:** in Ecuador, **corrosivity is set by chlorides and SO₂, not by climate**. The desk estimate is not enough to specify protection on the coast or near industrial sources. All calculations are reproducible with public scripts.
 
@@ -39,6 +39,7 @@ The standard itself warns that the estimate is much more uncertain (−33 % to +
 **Ecuador:**
 - The country took part in the Ibero-American Atmospheric Corrosivity Map (MICAT), with five stations in 1993–94 (Quito Toro, 1994). Those data are not part of the integrated worldwide database used today to fit damage functions (Chico et al., 2017).
 - Later local studies covered Quito and Esmeraldas (Cadena et al., 2014) and the Manabí coast (Guerra et al., 2018; Guerra-Mera et al., 2024).
+- Between 2017 and 2021 an EPN project (PIJ-17-02, F. Cadena) ran exposure stations in nine cities, with categories from C2 to C4, and proposed a "Mapa de corrosividad atmosférica del Ecuador" (atmospheric corrosivity map of Ecuador) that, according to its closing record, was submitted for funding. We found no published map.
 - To our knowledge, **no one had compared the ISO 9223 estimate with Ecuadorian measurements**, nor checked whether reanalysis climate (ERA5), the natural basis for a national map, reproduces the variables the standard needs.
 
 **This work answers three questions:**
@@ -88,10 +89,10 @@ The standard itself warns that the estimate is much more uncertain (−33 % to +
 | Group | n | DRF/measured ratio (geometric mean) | Correct category |
 |---|---|---|---|
 | Ecuador MICAT 1993–94 | 5 | 0.87 | 4/5 |
-| Ecuador Puerto López (dry-plate Cl) | 6 | 1.76 | 0/6 |
+| Ecuador Puerto López (dry-plate Cl) | 6 sites, 1 transect | 1.76 | 0/6 (0/1 locality) |
 | MICAT, other countries | 54 | 0.79 | 33/54 |
 
-Input measurement errors explain only about 6 % of the variance (F14), so **the error is structural to the function**. Figure 1: `results/f11/fdr_vs_medido.png`.
+Among the other MICAT countries the median error is a factor of 1.5 and 26 % of measurements are off by more than a factor of 2. Input measurement errors explain only about 6 % of the variance (F14), so **the error is structural to the function**. Figure 1: `results/f11/fdr_vs_medido.png`.
 
 ### 4.2 Zinc DRF
 
@@ -123,18 +124,19 @@ Figure 3: `results/f13/mapa_tow_final.png`.
 
 ### 4.5 Baseline category and the role of chlorides
 
-- Steel: C2 in all 373 mainland cells. This holds in 15 of 16 background-pollution scenarios (F9b); the zinc category does not hold.
+- Steel: C2 in all 373 mainland cells, in 15 of 16 background-pollution scenarios (F9b). Measurements support it on the coast and in the Andes; in the Amazon (119 cells) it is an unmeasured DRF extrapolation, and the standard's informative Table C.1 assigns C3 to low-pollution tropical zones.
+- Zinc: the category depends on the assumed background; in the Amazon the DRF gives C3 in 101 of 119 cells.
 - DRF chloride thresholds on the coast: C3 from about 16 mg/m²·d, C4 from about 59 and C5 from about 133.
 
 ## 5. Discussion
 
 **The desk estimate is not enough to specify protection.**
-- The steel DRF got 4 of 11 Ecuadorian categories right.
+- The steel DRF got 4 of 6 independent Ecuadorian localities right: 4 of 5 MICAT stations and none of the 6 Puerto López sites, which share climate, year and assumptions and therefore count as one locality.
 - Its error has no fixed sign: it underestimates where industrial pollution is not captured by the measured SO₂ (in Esmeraldas, matching would require 17 times the measured SO₂) and overestimates on the very humid Manabí coast.
 - The pattern matches the rest of MICAT.
 
 **Climate does not separate categories in Ecuador.**
-- Inland, the corrected climate leaves steel in C2 everywhere, as measured in Quito, Guayaquil and Riobamba.
+- Inland, the corrected climate leaves steel in C2, as measured in Quito, Guayaquil and Riobamba. The Amazon has no measurements, and the standard's informative Table C.1 would suggest C3 there: it needs field data.
 - TOW is almost always τ4–τ5, with the boundary between them inside the uncertainty band.
 - Categories are set by **chloride deposition** on the coast and by **SO₂ and other pollutants** near industry. A useful national map must above all be a chloride map.
 - It requires 12-month measurements: short exposures of 12–17 days (Monge, 1990) gave values 12–43 times the MICAT annual means at the same places.
@@ -148,7 +150,7 @@ Figure 3: `results/f13/mapa_tow_final.png`.
 **Limitations:**
 - Few complete sites (11), each with a single year of exposure.
 - Galvanized MICAT zinc specimens.
-- Dry-plate chloride and unmeasured SO₂ at Puerto López.
+- Dry-plate chloride and unmeasured SO₂ at Puerto López. Its single area-wide RH of 92 % is near the top of the fitting range (93 %); an RH of 71–81 % would make the DRF match the measurement, and the ERA5 cell gives 84.5 %. The transect result is sensitive to that value.
 - Daytime-only ISD stations.
 - Some choices (the Andes elevation threshold, two excluded stations) were made after seeing the data and are declared in the journal.
 
@@ -158,10 +160,10 @@ Figure 3: `results/f13/mapa_tow_final.png`.
 
 ## 6. Conclusions
 
-1. The ISO 9223 steel DRF is wrong in Ecuador by a typical factor of 2, in both directions, and gets the category right at fewer than half of the complete sites. This is the same as elsewhere in Ibero-America.
+1. The ISO 9223 steel DRF gets the category right at 4 of 6 Ecuadorian localities with complete data and errs in both directions (it underestimates industrial Esmeraldas and overestimates the humid Manabí coast). Across Ibero-America it is right 61 % of the time, with a median error of a factor of 1.5 and one in four measurements off by more than a factor of 2.
 2. The zinc DRF tends to double the measured loss.
 3. ERA5 is too wet in the Andes, especially in the afternoon. A validated hourly correction reduces the TOW error to about 8 %. No regional correction works on the dry coast.
-4. Away from the sea and from industry, mainland Ecuador is C2 for steel. **Chlorides and SO₂ set the country's corrosivity.** The next scientific step is a coastal chloride-deposition map (`PLAN-CAMPANA-CLORUROS.md`).
+4. Away from the sea and from industry, the coast and the Andes are C2 for steel; the Amazon still has to be measured. **Chlorides and SO₂ set the country's corrosivity.** The next scientific step is a coastal chloride-deposition map (`PLAN-CAMPANA-CLORUROS.md`).
 
 ## Contributions and use of AI
 
@@ -177,4 +179,4 @@ Repository `luiscampozano/unsolved-problems`, folder `problems/atmospheric-corro
 
 ## References
 
-Same list as `borrador-es.md` (14 references, all checked by DOI or link).
+Same list as `borrador-es.md` (15 references, all checked by DOI or link).

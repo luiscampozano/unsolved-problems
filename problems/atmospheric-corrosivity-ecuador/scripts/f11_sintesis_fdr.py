@@ -34,6 +34,10 @@ res = d.groupby("grupo").agg(n=("sitio", "count"), razon_media_geom=("ln_razon",
 pd.set_option("display.width", 200)
 print(res.round(2).to_string(index=False))
 ec = d[d.grupo.isin(["Ecuador MICAT 1993-94", "Ecuador Puerto López 2016-17 (Cl placa seca)"])]
+print(f"Por localidades independientes: MICAT 4/5 aciertos + Puerto López 0/1 transecto = 4/6")
+for g, s_ in d.groupby("grupo"):
+    print(f"  {g}: mediana del error |ln razón| = factor {math.exp(s_.ln_razon.abs().median()):.2f}; "
+          f"fracción con error > factor 2: {(s_.ln_razon.abs() > math.log(2)).mean():.2f}")
 print(f"Ecuador (MICAT + Puerto López caso A): n={len(ec)}, aciertos {int((ec.dif_cat == 0).sum())}, "
       f"FDR baja {int((ec.dif_cat < 0).sum())}, sube {int((ec.dif_cat > 0).sum())}, "
       f"fracción con |ln razón| > ln 2: {(ec.ln_razon.abs() > math.log(2)).mean():.2f}")

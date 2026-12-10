@@ -79,9 +79,11 @@ def sesgo_region(reg, excluir_celda):
     M = np.array([B[(u, w)] for u, w in zip(sel.usaf, sel.wban)])
     if M.size == 0:
         return np.zeros(24)
-    b = np.nanmedian(M, axis=0)
     resto = np.nanmedian(M)
-    return np.where(np.isnan(b), resto, b)
+    con_dato = (~np.isnan(M)).any(axis=0)  # evita la mediana de columnas vacías (aviso)
+    b = np.full(24, resto)
+    b[con_dato] = np.nanmedian(M[:, con_dato], axis=0)
+    return b
 
 
 # tabla de sesgo horario por región (con todas las estaciones)

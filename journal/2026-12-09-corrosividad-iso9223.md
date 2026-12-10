@@ -968,3 +968,32 @@ Los valores son coherentes con la fórmula de la tesis (mg Cl ÷ (0,01 m² × d�
 2. Guerra et al. 2018 (de pago) y el estudio de Manta (Rev. CENIC, ref. 13 de Guerra-Mera 2024).
 3. Datos horarios de estaciones de la costa seca (INAMHI), para corregir el reanálisis allí.
 4. Socios con laboratorio para la campaña de cloruros.
+
+---
+
+# 2026-12-10 — Auditoría de Gemini y respuesta
+
+**14:15, Gemini:** auditoría entregada por Luis a las 14:20, guardada en `problems/atmospheric-corrosivity-ecuador/AUDITORIA-GEMINI.md`.
+- **Veredictos:** 5 correctos, 4 dudosos, 0 incorrectos.
+- Gemini ejecutó v01–v03, f3, f5, f10a, f10b, f11, f14, f7e y f13b, y reprodujo los números.
+
+**Respuesta de Claude:** detalle en `RESPUESTA-AUDITORIA.md`. Lo principal:
+1. **La afirmación central cambia de intensidad.** Puerto López cuenta como **una** localidad, así que queda: 4 de 6 localidades ecuatorianas (4/5 MICAT y 0/1 transecto) y 61 % en el MICAT.
+   - **[CALCULADO, `f11`]** Error mediano |FDR/medido|: factor 1,50 en el MICAT de otros países y 1,47 en el MICAT Ecuador.
+   - Fracción con error mayor que el doble: 26 % y 40 %, respectivamente.
+   - Se retira la frase "error típico de factor 2" en el paper, la guía, el README y el REVIEW. La sección F11 de arriba conserva la redacción original como registro histórico.
+2. **Amazonía:** el C2 es una extrapolación sin mediciones. La Tabla C.1 de la ISO 9223 (informativa, pág. 13, **verificada en la copia de Luis**) asigna C3 a "Subtropical and tropical zone, atmosphere with low pollution". Así queda en el paper y en la guía.
+3. **Puerto López:** la sensibilidad a la HR pasa a las limitaciones del paper.
+4. **Guía:** el paso 1 queda en mar abierto, con estuarios como "evidencia mixta, medir"; el paso 5 queda solo para el acero en costa y sierra.
+5. **Correcciones de código:**
+   - `f14`: docstring corregido;
+   - `f7d`: usa la regla de regiones común;
+   - `f13b`: sin aviso de medianas vacías;
+   - `f11`: imprime el conteo por localidades y la mediana del error.
+
+   Se volvieron a correr: F13b da los mismos números (782/486/385 h en la sierra) y F14 los mismos (0,657 / 0,160).
+6. **Novedad, referencia nueva:** proyecto EPN PIJ-17-02, director F. Cadena. Leímos el acta de finalización de 2021 (<https://bibdigital.epn.edu.ec/bitstream/15000/23549/2/PIJ-17-02-Acta%20Finalizacion.pdf>).
+   - Tuvo estaciones en nueve ciudades, con categorías de C2 a C4 (C4 en Esmeraldas).
+   - Las estaciones "siguen en pleno funcionamiento".
+   - Propuso un "Mapa de corrosividad atmosférica del Ecuador", **presentado para financiamiento externo** con el Municipio de Quito.
+   - No encontramos un mapa publicado. Se cita en el paper (ref. 15). **Socio natural para la campaña de cloruros.**

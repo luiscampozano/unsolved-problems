@@ -1,5 +1,6 @@
 """F14: ¿cuánto del error de la FDR puede venir solo del error de medición de las
-entradas? Monte Carlo sobre los 54 + 5 + 6 sitios de F11.
+entradas? Monte Carlo sobre 59 sitios: los 54 del MICAT de otros países y los 5 del
+MICAT Ecuador (Puerto López no se incluye; corregido tras la auditoría de Gemini).
 Supuestos [SUPUESTO, órdenes de magnitud típicos de las mediciones ISO 9225]:
   Pd y Sd con error multiplicativo lognormal de desviación 0,3 en ln (~ +-35 %);
   T +- 0,5 °C y HR +- 3 puntos (normales).

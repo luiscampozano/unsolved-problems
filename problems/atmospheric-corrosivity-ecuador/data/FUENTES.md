@@ -62,3 +62,7 @@ Incluye C. J. Monge Valverde (1990), *Determinación de la rapidez de deposició
 de cloruros por el método del mechero húmedo*, tesis ESPOL
 (<https://www.dspace.espol.edu.ec/bitstream/123456789/42162/1/T-10258%20MONGE%20VALVERDE.pdf>),
 Tablas IV y V: exposiciones de 12-17 días (no anuales).
+
+Nota de la auditoría de Gemini (2026-12-10): en la tesis de Quito Toro, la pág. 105
+(San Cristóbal) repite el rótulo "TABLA Nº XV"; en este repositorio se cita como
+Tabla XVI por su orden.
