@@ -997,3 +997,12 @@ Los valores son coherentes con la fórmula de la tesis (mg Cl ÷ (0,01 m² × d�
    - Las estaciones "siguen en pleno funcionamiento".
    - Propuso un "Mapa de corrosividad atmosférica del Ecuador", **presentado para financiamiento externo** con el Municipio de Quito.
    - No encontramos un mapa publicado. Se cita en el paper (ref. 15). **Socio natural para la campaña de cloruros.**
+
+## 2026-12-10, 14:30 — Papers finales (ES y EN)
+
+Carpeta: `papers/corrosividad-iso9223-ecuador/`.
+- **LaTeX:** `paper.es.tex` y `paper.tex`, 8 páginas cada uno, sin avisos de compilación.
+- **PDF:** `Campozano_2026_corrosividad_ISO9223_Ecuador_ES.pdf` y `Campozano_2026_atmospheric_corrosivity_ISO9223_Ecuador_EN.pdf`.
+- **Figuras vectoriales** en los dos idiomas, generadas por `problems/atmospheric-corrosivity-ecuador/paper/figuras.py` a partir de los resultados versionados.
+- **Contenido:** ya incorpora todas las correcciones de la auditoría.
+- **Fecha:** 10 de diciembre de 2026. El DOI queda pendiente: la subida a Zenodo la hace otra sesión.

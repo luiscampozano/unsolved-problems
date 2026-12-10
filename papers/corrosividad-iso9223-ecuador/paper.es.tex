@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+\title{¿Sirve la ISO 9223 en el Ecuador?\\
+\large Validación de las funciones dosis-respuesta y del clima de reanálisis frente a mediciones publicadas de corrosión atmosférica}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{10 de diciembre de 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Análisis, código y redacción:} claude-opus-5-5 (Anthropic)\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google)\\
+\emph{Código y datos:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/atmospheric-corrosivity-ecuador}{\texttt{problems/atmospheric-corrosivity-ecuador}}
+\end{center}
+
+\begin{abstract}
+La ISO~9223:2012 permite estimar la categoría de corrosividad atmosférica (C1--CX) sin exponer probetas,
+mediante funciones dosis-respuesta (FDR) de la temperatura, la humedad relativa (HR) y los depósitos de
+SO$_2$ y de cloruros. En el Ecuador esa estimación se usa para especificar protecciones, pero no se había
+contrastado con las mediciones del país.
+
+Reunimos las mediciones ecuatorianas abiertas con datos ambientales completos: las cinco estaciones del
+MICAT de 1993--94, transcritas y verificadas, y el transecto costero de Puerto López de 2016--17, con los
+cloruros digitalizados de una figura. Además evaluamos el clima de reanálisis (ERA5 y ERA5-Land) frente a
+36 estaciones de superficie NOAA~ISD, comparadas a las mismas horas.
+
+\textbf{Resultados:}
+\begin{itemize}
+\item La FDR del acero acertó la categoría en 4 de 6 localidades independientes: 4 de las 5 estaciones
+  MICAT, y ninguno de los 6 sitios del transecto de Puerto López. Se equivoca hacia ambos lados: subestimó
+  3 veces el sitio industrial de Esmeraldas y sobreestimó entre 1,8 y 2,9 veces la costa húmeda de Manabí.
+\item En 54 mediciones-año del MICAT de otros países acierta el 61~\%; su error mediano es un factor 1,5
+  y una de cada cuatro mediciones se equivoca por más del doble. El error es estructural: los errores de
+  medición de las entradas explican solo el 6~\% de la varianza.
+\item La FDR del zinc duplicó en promedio la pérdida medida.
+\item ERA5 es 6,5 puntos de HR más húmedo que las estaciones en la sierra, porque no seca lo suficiente en
+  la tarde; eso infla el tiempo de humectación. Una corrección hora por hora, validada dejando fuera la
+  celda, reduce el error a $\sim$8~\%. En la costa seca el reanálisis duplica las horas mojadas y no admite
+  una corrección regional.
+\item Lejos del mar y de la industria, el clima deja la costa y la sierra en C2 para el acero, como se midió
+  en Quito, Guayaquil y Riobamba. En la Amazonía, sin mediciones, ese resultado es una extrapolación.
+\end{itemize}
+
+En el Ecuador, \textbf{la corrosividad la deciden el cloruro y el SO$_2$, no el clima}: la estimación de
+escritorio no basta para especificar protecciones en la costa ni junto a fuentes industriales. Todo el
+cálculo es reproducible con scripts públicos.
+\end{abstract}
+
+\section{El problema}
+
+\subsection{Qué es la corrosión atmosférica}
+El acero se corroe al aire libre cuando su superficie está mojada por una película finísima de agua (rocío,
+lluvia, niebla o humedad alta). Tres factores mandan: el \emph{tiempo de humectación} (TOW, horas al año con
+HR\,$>$\,80~\% y T\,$>$\,0~$^\circ$C), el \emph{depósito de cloruros} de la sal marina y el \emph{depósito de
+SO$_2$} de la quema de combustibles. El galvanizado en caliente protege al acero con una capa de zinc que se
+gasta mucho más despacio, pero también se gasta.
+
+\subsection{Cómo clasifica la ISO 9223}
+La ISO~9223:2012 \cite{iso9223} define seis categorías por la pérdida del primer año (Tabla~2 de la norma;
+para el acero, C2 va de 1,3 a 25~$\mu$m/año, C3 de 25 a 50, C4 de 50 a 80 y C5 de 80 a 200). Ofrece dos
+caminos: \emph{determinar} la categoría exponiendo probetas un año, o \emph{estimarla} con las FDR. Para el
+acero al carbono, con T y HR medias anuales y depósitos $P_d$ (SO$_2$) y $S_d$ (Cl$^-$) en mg/(m$^2$\,d):
+\begin{equation}
+r_{\mathrm{corr}} = 1{,}77\,P_d^{0{,}52}\,e^{0{,}020\,HR + f_{St}} + 0{,}102\,S_d^{0{,}62}\,e^{0{,}033\,HR + 0{,}040\,T},
+\end{equation}
+con $f_{St} = 0{,}150(T-10)$ si $T \le 10$~$^\circ$C y $-0{,}054(T-10)$ si no. La norma tiene una ecuación
+análoga para el zinc y advierte que la estimación es mucho menos precisa (de $-33$ a $+50$~\%).
+
+\subsection{Antecedentes en el Ecuador}
+El país participó en el Mapa Iberoamericano de Corrosividad Atmosférica (MICAT) con cinco estaciones en
+1993--94 \cite{quitotoro1994,morcillo2012}; esos datos no forman parte de la base integrada mundial
+\cite{chico2017}. Hubo estudios posteriores en Quito y Esmeraldas \cite{cadena2014} y en la costa de Manabí
+\cite{guerra2018,guerramera2024,cenic2016}. Entre 2017 y 2021 un proyecto de la EPN instaló estaciones en
+nueve ciudades (C2--C4) y propuso un mapa nacional de corrosividad que quedó presentado para financiamiento
+\cite{epn2021}; no encontramos un mapa publicado. Hasta donde sabemos, nadie había contrastado la
+estimación de la ISO~9223 con las mediciones ecuatorianas, ni evaluado si el clima de reanálisis reproduce
+las variables que la norma necesita.
+
+\section{Datos y método}
+
+\begin{table}[h]\centering\small
+\caption{Datos usados. Todos son públicos; la norma ISO no se redistribuye.}
+\begin{tabular}{p{3.6cm}p{7.4cm}p{3.2cm}}
+\toprule
+Conjunto & Contenido & Verificación \\
+\midrule
+MICAT Ecuador 1993--94 & 5 estaciones: T, HR, TOW, SO$_2$, Cl y pérdida de acero y zinc (3 probetas) \cite{quitotoro1994} & cotejo con la tesis; \texttt{v01} \\
+Puerto López 2016--17 & 7 sitios: acero y cloruros por placa seca (Fig.~3, digitalizada) \cite{guerramera2024} & \texttt{f10a} \\
+MICAT otros países & 54 mediciones-año de acero \cite{chico2017} & \texttt{v03} (XML Europe PMC) \\
+ERA5 \cite{hersbach2020} & horario, 0,25$^\circ$, 1993--94 y 2015--24 & \texttt{f1}, \texttt{f8a}, \texttt{f13a} \\
+ERA5-Land \cite{munoz2021} & horario, 0,1$^\circ$, en las 5 estaciones MICAT & \texttt{f2c} \\
+NOAA ISD-Lite \cite{smith2011} & 80 estaciones ecuatorianas & \texttt{f7a}--\texttt{f7d} \\
+Cloruros & inventario de 28 mediciones publicadas \cite{quitotoro1994,monge1990,cenic2016,guerramera2024} & \texttt{data/} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Prueba de la FDR.} Se evaluaron las ecuaciones de la norma con las variables \emph{medidas} en cada
+sitio y se compararon con la pérdida medida del primer año (media de tres probetas). Las métricas son la
+razón FDR/medido y el acierto de categoría. En Puerto López no se midió el SO$_2$; se supuso
+$P_d = 1{,}5$ (sensibilidad de 0,7 a 5). Los cloruros por placa seca se usaron tal cual (caso principal) y
+convertidos a candela húmeda con el factor 2,40 medido en el mismo litoral \cite{cenic2016}. Los seis sitios
+del transecto, a menos de 1~km entre sí y con el mismo clima, cuentan como \emph{una} localidad. Un Monte
+Carlo con errores típicos en las entradas ($\pm$35~\% en depósitos, $\pm$0,5~$^\circ$C, $\pm$3 puntos de HR)
+separó el error de medición del error de la función.
+
+\textbf{Clima.} El TOW se calculó con ERA5 horario, leído del espejo público de NSF~NCAR. Se comparó con las
+estaciones NOAA~ISD a las mismas horas. Se probaron cuatro modelos de corrección del sesgo de HR (ninguno,
+mediana regional, recta según la diferencia de altura y ambos), validados dejando fuera \emph{la celda
+completa} de la estación objetivo, y luego una corrección por hora local y región. El TOW corregido se
+validó contra estaciones horarias (2015--24) y contra el TOW medido por el MICAT (1993--94).
+
+\textbf{Categoría base.} FDR con el clima corregido de 2015--24 y contaminación de fondo $P_d = 1{,}5$ y
+$S_d = 2$, los valores medidos tierra adentro por el MICAT, con sensibilidad de 0,7 a 5 en ambos.
+
+\textbf{Reproducibilidad.} El cómputo pesado corrió en GitHub Actions (8 máquinas como máximo, unas 6
+horas-máquina en total). Cada número de este artículo se regenera con un script del repositorio.
+
+\section{Resultados}
+
+\subsection{La FDR del acero frente a lo medido}
+
+\begin{table}[h]\centering\small
+\caption{FDR del acero de la ISO 9223 frente a la pérdida medida del primer año.}\label{tab:fdr}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Grupo & $n$ & Razón FDR/medido & Error mediano & Categoría acertada \\
+ & & (media geométrica) & (factor) & \\
+\midrule
+Ecuador MICAT 1993--94 & 5 & 0,87 & 1,47 & 4/5 \\
+Ecuador Puerto López (placa seca) & 6 (1 transecto) & 1,76 & 1,79 & 0/6 (0/1 localidad) \\
+MICAT otros países & 54 & 0,79 & 1,50 & 33/54 (61~\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La FDR acertó 4 de 6 localidades ecuatorianas (Tabla~\ref{tab:fdr}, Figura~\ref{fig:fdr}). Falló hacia ambos lados: en
+Esmeraldas, junto a la refinería, estimó C2 donde se midió C4 (para cuadrar haría falta 17 veces el SO$_2$
+medido, fuera del rango de ajuste de la norma); en Puerto López estimó C4 donde se midió C3. En el resto del
+MICAT la FDR baja la categoría en 17 de 54 casos y la sube en 4. No hay evidencia de que el Ecuador se
+comporte distinto (permutación, $p = 0{,}75$). El ruido de las entradas explica solo el 6~\% de la varianza
+observada del logaritmo de la razón: el error es de la forma de la función.
+
+La FDR del zinc estimó en promedio el doble de lo medido (razón 2,08, $n = 5$), con la reserva de que la
+probeta MICAT era acero galvanizado y no zinc puro.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.62\textwidth]{fig1_es.pdf}
+\caption{FDR del acero (ISO 9223) frente a la pérdida medida. Líneas grises: límites de categoría.}
+\label{fig:fdr}
+\end{figure}
+
+\subsection{El clima de reanálisis frente a las estaciones}
+
+En Guayaquil, en 1993--94, el aeropuerto (NOAA~ISD) dio 3\,042~h de humectación y 74,95~\% de HR media,
+y la tesis MICAT 2\,800~h y 75,0~\%: dos fuentes independientes coinciden. ERA5, a las mismas horas, dio
+5\,268~h y 81,2~\%. La mediana del sesgo de HR de ERA5 es $+6{,}5$ puntos en la sierra (17 estaciones) y
+$-2{,}4$ en la costa (10 estaciones, de $-6$ a $+7$). ERA5-Land a 0,1$^\circ$ no lo corrige: es aún más
+húmedo en las cinco estaciones MICAT.
+
+El ciclo diario explica el error (Figura~\ref{fig:ciclo}). En la sierra, ERA5 acierta las noches húmedas pero
+no seca la tarde: entre 12 y 19 puntos de más entre las 11 y las 16~h, y la mitad de la amplitud diaria real.
+En Guayaquil es más húmedo todo el día; en Manta y Salinas, más seco al mediodía.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{fig2_es.pdf}
+\caption{Ciclo diario de la HR en 2020, estaciones NOAA ISD frente a ERA5. Línea punteada: umbral de 80~\%.}
+\label{fig:ciclo}
+\end{figure}
+
+\subsection{Corrección del tiempo de humectación}
+
+\begin{table}[h]\centering\small
+\caption{Error absoluto medio del TOW en 9 sitios de validación (5 ISD de 2015--24 y 4 MICAT de 1993--94).}
+\begin{tabular}{lccc}
+\toprule
+Corrección & Sierra & Costa & Nivel $\tau$ acertado \\
+\midrule
+Sin corrección & 782 h & 1\,708 h & 6/9 \\
+Constante (sierra) & 486 h & 1\,708 h & 8/9 \\
+Horaria por región & 385 h & 2\,312 h & 6/9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La corrección horaria es la mejor en la sierra (error de $\sim$8~\% del TOW) y empeora la costa, donde sitios
+vecinos se equivocan en sentidos opuestos. El mapa final usa la corrección horaria en la sierra y ninguna en el
+resto (Figura~\ref{fig:mapa}). El TOW cae casi siempre en $\tau_4$--$\tau_5$, y en dos tercios de la sierra y la
+mitad de la costa la banda de incertidumbre cruza el límite entre ambos niveles.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.6\textwidth]{fig3_es.pdf}
+\caption{Tiempo de humectación 2015--2024, ERA5 corregido (sierra: hora por hora). En la costa seca el valor
+no es fiable; Galápagos no se muestra (celdas dominadas por mar).}
+\label{fig:mapa}
+\end{figure}
+
+\subsection{Categoría base y papel de los cloruros}
+
+Con el clima corregido y contaminación de fondo, el acero queda en C2 en las 373 celdas continentales, en 15
+de 16 combinaciones de fondo. En la costa y la sierra lo respaldan las mediciones; en la Amazonía (119 celdas)
+es una extrapolación de la FDR sin mediciones, y la tabla informativa C.1 de la norma asigna C3 a zonas
+tropicales con baja contaminación. La categoría del zinc depende del fondo supuesto.
+
+En la costa, la FDR pasa el acero a C3 desde $\sim$16~mg Cl/(m$^2$\,d), a C4 desde $\sim$59 y a C5 desde
+$\sim$133. Las mediciones de un año en Salinas (36) y San Cristóbal (25) dieron C3, en concordancia. Las
+exposiciones cortas engañan: con 12 a 17 días \cite{monge1990} se obtuvieron valores entre 12 y 43 veces
+mayores que las medias anuales del MICAT en los mismos lugares. La variación del clima entre años (2015--24)
+cambia la estimación en apenas 2--4~\%.
+
+\section{Discusión e implicaciones para auditoría}
+
+\textbf{La estimación de escritorio no alcanza para especificar.} La FDR acierta en 4 de 6 localidades
+ecuatorianas y en el 61~\% del MICAT, y su error no tiene signo fijo: subestima donde la contaminación
+industrial no se reduce al SO$_2$ medido y sobreestima en la costa muy húmeda. Una categoría de diferencia es
+común, y eso decide el espesor del galvanizado o el sistema de pintura.
+
+\textbf{El clima no separa las categorías en el Ecuador.} Lejos del mar y de la industria, la costa y la sierra
+son C2 para el acero. La categoría la deciden el cloruro en la franja costera y el SO$_2$ y otros contaminantes
+junto a la industria. Un mapa nacional útil debe ser, sobre todo, un mapa de depósito de cloruros, medido
+durante doce meses.
+
+\textbf{El reanálisis exige corrección.} ERA5 subestima el secado de la tarde en los Andes; una corrección
+horaria regional lo resuelve en buena medida. En la costa, la celda de 0,25$^\circ$ mezcla mar, desierto
+costero y estuario, y no hay corrección posible sin estaciones locales.
+
+\textbf{Recomendaciones para auditoría.}
+\begin{enumerate}
+\item A menos de $\sim$1~km del mar abierto, no aceptar una categoría C2 justificada solo con la FDR o con un
+  mapa climático. En estuarios la evidencia es mixta (Guayaquil midió C2; en Bahía de Caráquez se reporta C4
+  \cite{guerra2018}): medir.
+\item Junto a refinerías o termoeléctricas, esperar C4 o más en acero (Esmeraldas) y medir.
+\item Cuando la decisión dependa de la categoría, medir: probetas de un año (ISO~9226) o, al menos, cloruros y
+  SO$_2$ durante doce meses (ISO~9225).
+\item Tierra adentro, en costa y sierra, C2 es razonable para el acero. Para el zinc y para la Amazonía, medir.
+\end{enumerate}
+
+\section{Limitaciones}
+\begin{itemize}
+\item Pocas localidades con datos completos (6), cada una con un solo año de exposición.
+\item El MICAT usó acero galvanizado como probeta de zinc.
+\item En Puerto López los cloruros se midieron con placa seca, el SO$_2$ no se midió y la HR es una sola cifra
+  para el área (92~\%), cerca del tope del rango de ajuste (93~\%). Con una HR de 71--81~\% la FDR igualaría lo
+  medido; la celda ERA5 da 84,5~\%. El resultado del transecto es sensible a ese dato.
+\item Muchas estaciones ISD solo observan de día; la validación del TOW en la sierra usa 4 sitios.
+\item Algunas decisiones (el umbral de 1\,200~m para la sierra y la exclusión de dos estaciones ISD con datos
+  dudosos) se tomaron después de ver los datos; están declaradas en el diario del proyecto.
+\item No se pudieron leer Guerra et al.\ \cite{guerra2018} ni el estudio de Manta (Revista CENIC), que son de pago.
+\end{itemize}
+
+\section{Conclusiones}
+\begin{enumerate}
+\item La FDR de la ISO~9223 para el acero acierta la categoría en 4 de 6 localidades ecuatorianas con datos
+  completos y se equivoca hacia ambos lados; en Iberoamérica acierta el 61~\%, con un error mediano de factor
+  1,5. El error es estructural de la función, no de las mediciones.
+\item La FDR del zinc tiende a duplicar la pérdida medida.
+\item ERA5 es más húmedo que las estaciones en la sierra, sobre todo en la tarde. Una corrección horaria
+  validada reduce el error del tiempo de humectación a $\sim$8~\%. En la costa seca no hay corrección regional
+  válida.
+\item Lejos del mar y de la industria, la costa y la sierra son C2 para el acero; la Amazonía falta medirla.
+  \textbf{La corrosividad del Ecuador la deciden los cloruros y el SO$_2$.} El siguiente paso es un mapa de
+  depósito de cloruros del litoral, con mediciones de doce meses.
+\end{enumerate}
+
+\section*{Contribuciones y uso de inteligencia artificial}
+\textbf{Ing.\ Luis Campozano, MBA:} planteamiento del problema, criterio de ingeniería y de auditoría, provisión
+de fuentes (tesis MICAT, copia de la ISO~9223), decisiones de alcance y revisión.
+\textbf{Claude (claude-opus-5-5, Anthropic):} búsqueda y lectura de literatura, transcripción y verificación de
+datos, código, cálculo en GitHub Actions y redacción.
+\textbf{Gemini Hydrogen (Google):} auditoría independiente (5 puntos correctos, 4 dudosos, 0 incorrectos);
+todas sus observaciones se atendieron. El autor es responsable del contenido.
+
+\section*{Datos y código}
+Repositorio \href{https://github.com/luiscampozano/unsolved-problems}{\texttt{luiscampozano/unsolved-problems}},
+carpeta \path{problems/atmospheric-corrosivity-ecuador}: datos, scripts, validaciones, diario, revisión
+interna, auditoría y respuesta. No se usaron datos privados.
+
+\begin{thebibliography}{99}\small
+\bibitem{iso9223} ISO. \emph{ISO 9223:2012. Corrosion of metals and alloys --- Corrosivity of atmospheres --- Classification, determination and estimation}. Ginebra, 2012.
+\bibitem{quitotoro1994} W.~J. Quito Toro. \emph{Evaluación de la corrosión atmosférica en el Ecuador dentro del marco del proyecto MICAT} (tesis). ESPOL, 1994. \url{https://www.dspace.espol.edu.ec/bitstream/123456789/45552/1/T-28532%20QUITO%20TORO.pdf}.
+\bibitem{morcillo2012} M. Morcillo, B. Chico, D. de la Fuente, J. Simancas. Looking back on contributions in the field of atmospheric corrosion offered by the MICAT Ibero-American testing network. \emph{Int.\ J.\ Corrosion} 2012:824365. doi:10.1155/2012/824365.
+\bibitem{chico2017} B. Chico, D. de la Fuente, I. Díaz, J. Simancas, M. Morcillo. Annual atmospheric corrosion of carbon steel worldwide. An integration of ISOCORRAG, ICP/UNECE and MICAT databases. \emph{Materials} 10:601, 2017. doi:10.3390/ma10060601.
+\bibitem{cadena2014} F. Cadena, L. Quiroz, M. Aldás, D. Lascano, V. Valle. Corrosión metálica en ambientes exteriores e interiores en las ciudades de Quito y Esmeraldas. \emph{Revista Politécnica} 33(2), 2014.
+\bibitem{guerra2018} J.~C. Guerra, A. Castañeda, F. Corvo, J.~J. Howland, J. Rodríguez. Atmospheric corrosion of low carbon steel in a coastal zone of Ecuador: anomalous behavior of chloride deposit. \emph{Mater.\ Corros.} 70:444--460, 2019. doi:10.1002/maco.201810442.
+\bibitem{guerramera2024} J.~C. Guerra-Mera et al. Assessment of atmospheric corrosivity in coastal zones: Case study in port Lopez, Manabí, Ecuador. \emph{Case Stud.\ Chem.\ Environ.\ Eng.} 9:100703, 2024. doi:10.1016/j.cscee.2024.100703.
+\bibitem{cenic2016} Estudio preliminar de la agresividad corrosiva de la atmósfera en el puente de Los Caras, Manabí. \emph{Revista CENIC Ciencias Químicas} 47:17--29, 2016. \url{https://www.redalyc.org/pdf/1816/181648522003.pdf}.
+\bibitem{monge1990} C.~J. Monge Valverde. \emph{Determinación de la rapidez de deposición de cloruros por el método del mechero húmedo} (tesis). ESPOL, 1990.
+\bibitem{epn2021} Escuela Politécnica Nacional. \emph{Acta de finalización del proyecto PIJ-17-02} (dir.\ F. Cadena), 2021. \url{https://bibdigital.epn.edu.ec/bitstream/15000/23549/2/PIJ-17-02-Acta%20Finalizacion.pdf}.
+\bibitem{hersbach2020} H. Hersbach et al. The ERA5 global reanalysis. \emph{Q.\ J.\ R.\ Meteorol.\ Soc.} 146:1999--2049, 2020. doi:10.1002/qj.3803.
+\bibitem{munoz2021} J. Muñoz-Sabater et al. ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. \emph{Earth Syst.\ Sci.\ Data} 13:4349--4383, 2021. doi:10.5194/essd-13-4349-2021.
+\bibitem{smith2011} A. Smith, N. Lott, R. Vose. The Integrated Surface Database: recent developments and partnerships. \emph{Bull.\ Amer.\ Meteor.\ Soc.} 92:704--708, 2011. doi:10.1175/2011BAMS3015.1.
+\end{thebibliography}
+\end{document}

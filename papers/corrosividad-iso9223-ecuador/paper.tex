@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\title{Does ISO 9223 work in Ecuador?\\
+\large Validating the dose--response functions and reanalysis climate against published atmospheric-corrosion measurements}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{December 10, 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Analysis, code and writing:} claude-opus-5-5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Code and data:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/atmospheric-corrosivity-ecuador}{\texttt{problems/atmospheric-corrosivity-ecuador}}
+\end{center}
+
+\begin{abstract}
+ISO~9223:2012 lets engineers estimate the atmospheric corrosivity category (C1--CX) without exposing
+specimens, using dose--response functions (DRFs) of temperature, relative humidity (RH), and SO$_2$ and
+chloride deposition. In Ecuador this estimate is used to specify corrosion protection, but it had never been
+checked against the country's measurements.
+
+We compiled the open Ecuadorian measurements with complete environmental data: the five MICAT stations of
+1993--94, transcribed and verified, and the Puerto López coastal transect of 2016--17, with chloride values
+digitized from a figure. We also evaluated reanalysis climate (ERA5 and ERA5-Land) against 36 NOAA~ISD
+surface stations, matched hour by hour.
+
+\textbf{Results:}
+\begin{itemize}
+\item The steel DRF got the category right at 4 of 6 independent localities: 4 of the 5 MICAT stations and
+  none of the 6 Puerto López transect sites. It errs in both directions: it underestimated the industrial site
+  of Esmeraldas by a factor of 3 and overestimated the humid Manabí coast by a factor of 1.8--2.9.
+\item On 54 MICAT site-years from other countries it is right 61~\% of the time; its median error is a factor
+  of 1.5 and one in four measurements is off by more than a factor of 2. The error is structural: input
+  measurement errors explain only 6~\% of the variance.
+\item The zinc DRF doubled the measured loss on average.
+\item ERA5 is 6.5 RH points wetter than the stations in the Andes, because it does not dry out enough in the
+  afternoon; this inflates the time of wetness. An hour-by-hour correction, validated with the target cell
+  left out, reduces the error to about 8~\%. On the dry coast the reanalysis doubles the wet hours and admits
+  no regional correction.
+\item Away from the sea and from industry, climate leaves the coast and the Andes in C2 for steel, as measured
+  in Quito, Guayaquil and Riobamba. In the Amazon, with no measurements, that result is an extrapolation.
+\end{itemize}
+
+In Ecuador, \textbf{corrosivity is set by chlorides and SO$_2$, not by climate}: the desk estimate is not
+enough to specify protection on the coast or near industrial sources. All calculations are reproducible with
+public scripts.
+\end{abstract}
+
+\section{The problem}
+
+\subsection{What atmospheric corrosion is}
+Steel corrodes outdoors when its surface is wet with a very thin water film (dew, rain, fog or high humidity).
+Three factors dominate: the \emph{time of wetness} (TOW, hours per year with RH\,$>$\,80~\% and
+T\,$>$\,0~$^\circ$C), \emph{chloride deposition} from sea salt, and \emph{SO$_2$ deposition} from fuel
+combustion. Hot-dip galvanizing protects steel with a zinc layer that wears much more slowly, but does wear.
+
+\subsection{How ISO 9223 classifies}
+ISO~9223:2012 \cite{iso9223} defines six categories by first-year loss (its Table~2; for steel, C2 is 1.3 to
+25~$\mu$m/yr, C3 25 to 50, C4 50 to 80 and C5 80 to 200). It offers two routes: \emph{determine} the category
+by exposing specimens for a year, or \emph{estimate} it with the DRFs. For carbon steel, with annual mean T and
+RH and depositions $P_d$ (SO$_2$) and $S_d$ (Cl$^-$) in mg/(m$^2$\,d):
+\begin{equation}
+r_{\mathrm{corr}} = 1.77\,P_d^{0.52}\,e^{0.020\,RH + f_{St}} + 0.102\,S_d^{0.62}\,e^{0.033\,RH + 0.040\,T},
+\end{equation}
+with $f_{St} = 0.150(T-10)$ if $T \le 10$~$^\circ$C and $-0.054(T-10)$ otherwise. The standard has an analogous
+equation for zinc and warns that the estimate is much less precise ($-33$ to $+50$~\%).
+
+\subsection{Background in Ecuador}
+Ecuador took part in the Ibero-American Atmospheric Corrosivity Map (MICAT) with five stations in 1993--94
+\cite{quitotoro1994,morcillo2012}; those data are not part of the integrated worldwide database \cite{chico2017}.
+Later studies covered Quito and Esmeraldas \cite{cadena2014} and the Manabí coast
+\cite{guerra2018,guerramera2024,cenic2016}. Between 2017 and 2021 an EPN project ran stations in nine cities
+(C2--C4) and proposed a national corrosivity map that was submitted for funding \cite{epn2021}; we found no
+published map. To our knowledge, no one had compared the ISO~9223 estimate with Ecuadorian measurements, nor
+checked whether reanalysis climate reproduces the variables the standard needs.
+
+\section{Data and method}
+
+\begin{table}[h]\centering\small
+\caption{Data used. All are public; the ISO standard is not redistributed.}
+\begin{tabular}{p{3.6cm}p{7.4cm}p{3.2cm}}
+\toprule
+Dataset & Content & Check \\
+\midrule
+MICAT Ecuador 1993--94 & 5 stations: T, RH, TOW, SO$_2$, Cl, steel and zinc loss (3 specimens) \cite{quitotoro1994} & against the thesis; \texttt{v01} \\
+Puerto López 2016--17 & 7 sites: steel and dry-plate chloride (Fig.~3, digitized) \cite{guerramera2024} & \texttt{f10a} \\
+MICAT, other countries & 54 steel site-years \cite{chico2017} & \texttt{v03} (Europe PMC XML) \\
+ERA5 \cite{hersbach2020} & hourly, 0.25$^\circ$, 1993--94 and 2015--24 & \texttt{f1}, \texttt{f8a}, \texttt{f13a} \\
+ERA5-Land \cite{munoz2021} & hourly, 0.1$^\circ$, at the 5 MICAT stations & \texttt{f2c} \\
+NOAA ISD-Lite \cite{smith2011} & 80 Ecuadorian stations & \texttt{f7a}--\texttt{f7d} \\
+Chloride & inventory of 28 published measurements \cite{quitotoro1994,monge1990,cenic2016,guerramera2024} & \texttt{data/} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{DRF test.} The standard's equations were evaluated with the variables \emph{measured} at each site and
+compared with the measured first-year loss (mean of three specimens). Metrics are the DRF/measured ratio and
+category agreement. SO$_2$ was not measured at Puerto López; we assumed $P_d = 1.5$ (sensitivity 0.7 to 5).
+Dry-plate chloride was used as measured (main case) and converted to wet-candle equivalent with the factor 2.40
+measured on the same coast \cite{cenic2016}. The six transect sites, less than 1~km apart and sharing the same
+climate, count as \emph{one} locality. A Monte Carlo with typical input errors ($\pm$35~\% in depositions,
+$\pm$0.5~$^\circ$C, $\pm$3 RH points) separated measurement error from function error.
+
+\textbf{Climate.} TOW was computed from hourly ERA5, read from the public NSF~NCAR mirror, and compared with
+NOAA~ISD stations at the same hours. Four RH-bias correction models (none, regional median, linear in the
+elevation difference, both) were validated by leaving out \emph{the whole cell} of the target station, followed
+by a correction by local hour and region. The corrected TOW was validated against hourly stations (2015--24) and
+against the MICAT-measured TOW (1993--94).
+
+\textbf{Baseline category.} DRF with the corrected 2015--24 climate and background pollution $P_d = 1.5$ and
+$S_d = 2$, the values MICAT measured inland, with sensitivity from 0.7 to 5 in both.
+
+\textbf{Reproducibility.} Heavy computing ran on GitHub Actions (at most 8 machines, about 6 machine-hours in
+total). Every number in this paper is regenerated by a script in the repository.
+
+\section{Results}
+
+\subsection{Steel DRF versus measurements}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{ISO 9223 steel DRF versus measured first-year loss.}\label{tab:fdr}
+\begin{tabular}{lcccc}
+\toprule
+Group & $n$ & DRF/measured ratio & Median error & Correct category \\
+ & & (geometric mean) & (factor) & \\
+\midrule
+Ecuador MICAT 1993--94 & 5 & 0.87 & 1.47 & 4/5 \\
+Ecuador Puerto López (dry plate) & 6 (1 transect) & 1.76 & 1.79 & 0/6 (0/1 locality) \\
+MICAT, other countries & 54 & 0.79 & 1.50 & 33/54 (61~\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The DRF was right at 4 of 6 Ecuadorian localities (Table~\ref{tab:fdr}, Figure~\ref{fig:fdr}). It erred in both
+directions: at Esmeraldas, next to the refinery, it estimated C2 where C4 was measured (matching would require
+17 times the measured SO$_2$, beyond the standard's fitting range); at Puerto López it estimated C4 where C3 was
+measured. Across the rest of MICAT the DRF lowers the category in 17 of 54 cases and raises it in 4. There is no
+evidence that Ecuador behaves differently (permutation, $p = 0.75$). Input noise explains only 6~\% of the
+observed variance of the log ratio: the error lies in the form of the function.
+
+The zinc DRF estimated on average twice the measured loss (ratio 2.08, $n = 5$), with the caveat that the MICAT
+specimen was galvanized steel, not pure zinc.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.62\textwidth]{fig1_en.pdf}
+\caption{ISO 9223 steel DRF versus measured loss. Grey lines: category limits.}
+\label{fig:fdr}
+\end{figure}
+
+\subsection{Reanalysis climate versus stations}
+
+At Guayaquil in 1993--94, the airport (NOAA~ISD) gave 3,042~h of wetness and 74.95~\% mean RH, and the MICAT
+thesis 2,800~h and 75.0~\%: two independent sources agree. ERA5, at the same hours, gave 5,268~h and 81.2~\%.
+The median RH bias of ERA5 is $+6.5$ points in the Andes (17 stations) and $-2.4$ on the coast (10 stations,
+$-6$ to $+7$). ERA5-Land at 0.1$^\circ$ does not fix it: it is even wetter at the five MICAT stations.
+
+The diurnal cycle explains the error (Figure~\ref{fig:ciclo}). In the Andes, ERA5 gets the humid nights right but
+does not dry the afternoon: 12 to 19 points too wet between 11:00 and 16:00, with half the real diurnal amplitude.
+Guayaquil is too wet all day; Manta and Salinas are too dry at midday.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{fig2_en.pdf}
+\caption{Diurnal RH cycle in 2020, NOAA ISD stations versus ERA5. Dashed line: 80~\% threshold.}
+\label{fig:ciclo}
+\end{figure}
+
+\subsection{Correcting the time of wetness}
+
+\begin{table}[h]\centering\small
+\caption{Mean absolute TOW error at 9 validation sites (5 ISD 2015--24 and 4 MICAT 1993--94).}
+\begin{tabular}{lccc}
+\toprule
+Correction & Andes & Coast & Correct $\tau$ level \\
+\midrule
+None & 782 h & 1,708 h & 6/9 \\
+Constant (Andes) & 486 h & 1,708 h & 8/9 \\
+Hourly by region & 385 h & 2,312 h & 6/9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hourly correction is best in the Andes (error about 8~\% of TOW) and worsens the coast, where neighbouring
+sites err in opposite directions. The final map uses the hourly correction in the Andes and none elsewhere
+(Figure~\ref{fig:mapa}). TOW falls almost always in $\tau_4$--$\tau_5$, and in two thirds of the Andes and half of
+the coast the uncertainty band crosses the boundary between them.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.6\textwidth]{fig3_en.pdf}
+\caption{Time of wetness 2015--2024, corrected ERA5 (Andes: hour by hour). Values on the dry coast are not
+reliable; Galápagos is not shown (ocean-dominated cells).}
+\label{fig:mapa}
+\end{figure}
+
+\subsection{Baseline category and the role of chlorides}
+
+With the corrected climate and background pollution, steel is C2 in all 373 mainland cells, in 15 of 16
+background scenarios. Measurements support this on the coast and in the Andes; in the Amazon (119 cells) it is
+an unmeasured DRF extrapolation, and the standard's informative Table C.1 assigns C3 to low-pollution tropical
+zones. The zinc category depends on the assumed background.
+
+On the coast, the DRF moves steel to C3 from about 16~mg Cl/(m$^2$\,d), to C4 from about 59 and to C5 from about
+133. One-year measurements at Salinas (36) and San Cristóbal (25) gave C3, consistently. Short exposures mislead:
+12 to 17 days \cite{monge1990} gave values 12 to 43 times the MICAT annual means at the same places. Year-to-year
+climate variation (2015--24) changes the estimate by only 2--4~\%.
+
+\section{Discussion and audit implications}
+
+\textbf{The desk estimate is not enough to specify protection.} The DRF is right at 4 of 6 Ecuadorian localities
+and 61~\% of MICAT, and its error has no fixed sign: it underestimates where industrial pollution is not captured
+by measured SO$_2$ and overestimates on the very humid coast. A one-category difference is common, and that
+decides zinc thickness or the paint system.
+
+\textbf{Climate does not separate categories in Ecuador.} Away from the sea and from industry, the coast and the
+Andes are C2 for steel. Categories are set by chloride in the coastal strip and by SO$_2$ and other pollutants
+near industry. A useful national map must above all be a chloride-deposition map, measured over twelve months.
+
+\textbf{Reanalysis needs correction.} ERA5 underestimates afternoon drying in the Andes; an hourly regional
+correction largely fixes it. On the coast, the 0.25$^\circ$ cell mixes ocean, coastal desert and estuary, and no
+correction is possible without local stations.
+
+\textbf{Audit recommendations.}
+\begin{enumerate}
+\item Within about 1~km of the open sea, do not accept a C2 justified only by the DRF or a climate map. In
+  estuaries the evidence is mixed (Guayaquil measured C2; C4 is reported at Bahía de Caráquez
+  \cite{guerra2018}): measure.
+\item Next to refineries or power plants, expect C4 or more for steel (Esmeraldas) and measure.
+\item When the decision depends on the category, measure: one-year specimens (ISO~9226) or at least twelve
+  months of chloride and SO$_2$ deposition (ISO~9225).
+\item Inland, on the coast and in the Andes, C2 is reasonable for steel. For zinc and for the Amazon, measure.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+\item Few localities with complete data (6), each with a single year of exposure.
+\item MICAT used galvanized steel as its zinc specimen.
+\item At Puerto López chloride was measured by dry plate, SO$_2$ was not measured, and RH is a single area-wide
+  value (92~\%) near the top of the fitting range (93~\%). An RH of 71--81~\% would make the DRF match the
+  measurement; the ERA5 cell gives 84.5~\%. The transect result is sensitive to that value.
+\item Many ISD stations observe only during the day; TOW validation in the Andes uses 4 sites.
+\item Some choices (the 1,200~m Andes threshold and the exclusion of two ISD stations with dubious data) were
+  made after seeing the data; they are declared in the project journal.
+\item Guerra et al.\ \cite{guerra2018} and the Manta study (Revista CENIC) could not be read (paywalled).
+\end{itemize}
+
+\section{Conclusions}
+\begin{enumerate}
+\item The ISO~9223 steel DRF gets the category right at 4 of 6 Ecuadorian localities with complete data and errs
+  in both directions; across Ibero-America it is right 61~\% of the time, with a median error of a factor of 1.5.
+  The error is structural to the function, not to the measurements.
+\item The zinc DRF tends to double the measured loss.
+\item ERA5 is wetter than the stations in the Andes, especially in the afternoon. A validated hourly correction
+  reduces the time-of-wetness error to about 8~\%. No regional correction works on the dry coast.
+\item Away from the sea and from industry, the coast and the Andes are C2 for steel; the Amazon still has to be
+  measured. \textbf{Chlorides and SO$_2$ set Ecuador's corrosivity.} The next step is a coastal
+  chloride-deposition map with twelve-month measurements.
+\end{enumerate}
+
+\section*{Contributions and use of artificial intelligence}
+\textbf{Ing.\ Luis Campozano, MBA:} problem definition, engineering and audit judgment, sources (MICAT thesis,
+ISO~9223 copy), scope decisions and review.
+\textbf{Claude (claude-opus-5-5, Anthropic):} literature search and reading, data transcription and verification,
+code, GitHub Actions computing and writing.
+\textbf{Gemini Hydrogen (Google):} independent audit (5 points correct, 4 doubtful, 0 incorrect); all its
+observations were addressed. The author is responsible for the content.
+
+\section*{Data and code}
+Repository \href{https://github.com/luiscampozano/unsolved-problems}{\texttt{luiscampozano/unsolved-problems}},
+folder \path{problems/atmospheric-corrosivity-ecuador}: data, scripts, validations, journal, internal review,
+audit and response. No private data were used.
+
+\begin{thebibliography}{99}\small
+\bibitem{iso9223} ISO. \emph{ISO 9223:2012. Corrosion of metals and alloys --- Corrosivity of atmospheres --- Classification, determination and estimation}. Geneva, 2012.
+\bibitem{quitotoro1994} W.~J. Quito Toro. \emph{Evaluación de la corrosión atmosférica en el Ecuador dentro del marco del proyecto MICAT} (thesis). ESPOL, 1994. \url{https://www.dspace.espol.edu.ec/bitstream/123456789/45552/1/T-28532%20QUITO%20TORO.pdf}.
+\bibitem{morcillo2012} M. Morcillo, B. Chico, D. de la Fuente, J. Simancas. Looking back on contributions in the field of atmospheric corrosion offered by the MICAT Ibero-American testing network. \emph{Int.\ J.\ Corrosion} 2012:824365. doi:10.1155/2012/824365.
+\bibitem{chico2017} B. Chico, D. de la Fuente, I. Díaz, J. Simancas, M. Morcillo. Annual atmospheric corrosion of carbon steel worldwide. An integration of ISOCORRAG, ICP/UNECE and MICAT databases. \emph{Materials} 10:601, 2017. doi:10.3390/ma10060601.
+\bibitem{cadena2014} F. Cadena, L. Quiroz, M. Aldás, D. Lascano, V. Valle. Corrosión metálica en ambientes exteriores e interiores en las ciudades de Quito y Esmeraldas. \emph{Revista Politécnica} 33(2), 2014.
+\bibitem{guerra2018} J.~C. Guerra, A. Castañeda, F. Corvo, J.~J. Howland, J. Rodríguez. Atmospheric corrosion of low carbon steel in a coastal zone of Ecuador: anomalous behavior of chloride deposit. \emph{Mater.\ Corros.} 70:444--460, 2019. doi:10.1002/maco.201810442.
+\bibitem{guerramera2024} J.~C. Guerra-Mera et al. Assessment of atmospheric corrosivity in coastal zones: Case study in port Lopez, Manabí, Ecuador. \emph{Case Stud.\ Chem.\ Environ.\ Eng.} 9:100703, 2024. doi:10.1016/j.cscee.2024.100703.
+\bibitem{cenic2016} Estudio preliminar de la agresividad corrosiva de la atmósfera en el puente de Los Caras, Manabí. \emph{Revista CENIC Ciencias Químicas} 47:17--29, 2016. \url{https://www.redalyc.org/pdf/1816/181648522003.pdf}.
+\bibitem{monge1990} C.~J. Monge Valverde. \emph{Determinación de la rapidez de deposición de cloruros por el método del mechero húmedo} (thesis). ESPOL, 1990.
+\bibitem{epn2021} Escuela Politécnica Nacional. \emph{Acta de finalización del proyecto PIJ-17-02} (dir.\ F. Cadena), 2021. \url{https://bibdigital.epn.edu.ec/bitstream/15000/23549/2/PIJ-17-02-Acta%20Finalizacion.pdf}.
+\bibitem{hersbach2020} H. Hersbach et al. The ERA5 global reanalysis. \emph{Q.\ J.\ R.\ Meteorol.\ Soc.} 146:1999--2049, 2020. doi:10.1002/qj.3803.
+\bibitem{munoz2021} J. Muñoz-Sabater et al. ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. \emph{Earth Syst.\ Sci.\ Data} 13:4349--4383, 2021. doi:10.5194/essd-13-4349-2021.
+\bibitem{smith2011} A. Smith, N. Lott, R. Vose. The Integrated Surface Database: recent developments and partnerships. \emph{Bull.\ Amer.\ Meteor.\ Soc.} 92:704--708, 2011. doi:10.1175/2011BAMS3015.1.
+\end{thebibliography}
+\end{document}
