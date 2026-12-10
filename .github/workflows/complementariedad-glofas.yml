@@ -1,0 +1,43 @@
+name: complementariedad hidrológica (GloFAS por central)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5   # tope acordado: 8 para este problema
+      matrix:
+        central: ["Coca Codo Sinclair", "Agoyán", "Delsitanisagua", "Daule-Peripa", "Minas San Francisco"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r problems/hydro-complementarity-ecuador/requirements.txt
+      - working-directory: problems/hydro-complementarity-ecuador
+        run: python scripts/f3a_glofas_descarga.py "${{ matrix.central }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glofas-${{ strategy.job-index }}
+          path: problems/hydro-complementarity-ecuador/data/raw/glofas/
+  reunir:
+    needs: bajar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: shards}
+      - run: |
+          D=problems/hydro-complementarity-ecuador/data/raw/glofas
+          mkdir -p $D
+          for s in shards/glofas-*; do cp -n $s/*.csv.gz $D/ 2>/dev/null || true; done
+          ls $D
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -m "complementariedad: GloFAS por central (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done
