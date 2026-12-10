@@ -664,3 +664,54 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 - **Modelo:** el mismo de v4 (tope de turbinas; en Paute, término de embalse Mazar donde haya cota del mes y del mes anterior).
 - **Calibración:** 2017–2021. **Validación:** 2022–2025.
 - **Criterio:** error mensual mediano < 10 % y error anual < 5 %.
+
+**Resultado F2 v5** (energía CELEC; calibración 2017–2021; validación 2022–2025):
+
+| Central | Error mensual mediano en validación | Error anual |
+|---|---|---|
+| Complejo Paute | 20 % | 2022: −11,5 % · 2023: −17,1 % · 2024: −21,4 % · 2025: +2,0 % |
+| Minas San Francisco | 13 % | 2022: −2,6 % · 2023: −8,1 % · 2024: +1,2 % |
+
+- **No pasa la puerta.**
+- **Clave:** con la energía **correcta** (CELEC) el déficit del modelo en Paute 2022–2024 **se mantiene**. El problema no era la energía mal leída: el caudal publicado de Paute explica menos energía de la que se produjo en esos años.
+
+**Identificación de los puntos de CELEC Sur** (deducida de los valores del 1–2 de noviembre de 2024; queda en `data/raw/celec_sur/LEEME.md`):
+
+| mrid | Qué parece ser |
+|---|---|
+| 30538 | caudal afluente a Mazar (~20 m³/s) |
+| 30031 | cota de Mazar (2.115 msnm) |
+| 24811 | caudal variable de 6 a 67 m³/s (¿turbinado en Molino?) |
+| 24812 | caudal de 23 a 45 m³/s (¿ingreso a Amaluza?) |
+| 24019 | cota de Amaluza (1.982 msnm) |
+| 90537 | caudal de Sopladora (0–71 m³/s) |
+| 90919 | nivel de Sopladora (1.315 msnm) |
+| 650538 | caudal de Minas San Francisco (~10 m³/s) |
+| 650919 | nivel de la toma de Minas San Francisco (787 msnm) |
+| 30503, 44822, 90503, 650503 | número de unidades en operación |
+
+### F7 — Anuarios Hidrológicos oficiales del INAMHI
+- **Dónde están:** la biblioteca de www.inamhi.gob.ec enlaza los anuarios **1963–2013** y el de estaciones automáticas **2014–2016**. Son archivos públicos de Google Drive del INAMHI.
+- **Script:** `f7a_inamhi_anuarios.py`. Se bajaron los 52. El catálogo (id de Drive, sha256, páginas) está en `data/raw/inamhi/catalogo.csv`. Los PDF (~700 MB) no van a git: se vuelven a bajar con el script.
+- **Con texto: 1993–2013 (21 años).** Los de 1963–1992 están **escaneados**, impresos en matriz de puntos. Una prueba de OCR con Tesseract dio números ilegibles; hace falta procesar la imagen antes de reconocerla. Queda pendiente y **no** se usa nada de OCR.
+- **Extracción** (`f7b_inamhi_caudal_mensual.py`): fila "Caudal Medio" de cada estación, ubicada por la posición de las columnas de meses. Resultado: 183 estaciones, 19.548 meses (1994–2013). Control: Paute en Paute 2012 coincide con el valor impreso (75,086 m³/s en enero).
+
+### F7c — Segunda muestra observada, INDEPENDIENTE de CENACE (INAMHI 1994–2013)
+- **Script:** `f7c_indices_inamhi.py`. Las estaciones se eligieron antes de calcular: régimen natural, cerca de las centrales.
+- Se excluyó Daule en La Capilla porque está regulado por la presa Daule-Peripa.
+
+| Amazonía × Pacífico | Años | r caudales | r anomalías (IC 90 %) | P(Pacífico seco \| Amazonía seca) |
+|---|---|---|---|---|
+| Paute en Paute × Jubones en Ushcurrumi (sur) | 12 | +0,69 | **+0,70 (0,60–0,79)** | **0,57** (0,35–0,79) |
+| Paute en Paute × Toachi (norte) | 12 | +0,39 | +0,40 (0,25–0,54) | 0,29 |
+| Paute en Paute × Quevedo (norte) | 10 | +0,34 | +0,28 (0,13–0,44) | 0,16 |
+| Zamora × Jubones (sur) | 16 | +0,27 | +0,31 (0,18–0,44) | 0,36 |
+| Zamora × Toachi / Quevedo (norte) | 15 | ≈ 0 | ≈ 0,06–0,11 | 0,14–0,23 |
+
+- **ENSO:**
+  - Quevedo (Pacífico norte) sube con Niño 1+2: r = +0,63, el mismo patrón que Daule-Peripa en CENACE.
+  - Paute en Paute **baja** con El Niño: r = −0,25 con el ONI, con 1 mes de desfase.
+- **Conclusión reforzada:** con dos muestras independientes (CENACE 2012–2025 e INAMHI 1994–2013, ~32 años distintos):
+  1. La Amazonía y el Pacífico **no** son opuestas mes a mes. Su correlación es positiva o nula.
+  2. El Pacífico **sur** se seca junto con la cuenca del Paute: P ≈ 0,5–0,6, frente a 0,2 si fueran independientes.
+  3. El Pacífico **norte** es casi independiente y gana agua con El Niño costero. En Paute, El Niño tiende a **restar** agua.
