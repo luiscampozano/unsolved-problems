@@ -478,3 +478,66 @@ Script: `scripts/f5b_mapa_complementariedad.py`; datos: NASA POWER 2012–2024; 
   - El error anual de 2019 (−4,4 %) sí queda dentro de la meta.
   - Para Paute haría falta un modelo de **operación del embalse** (como REVUB), no un modelo de pasada.
 - **Conclusión de la puerta F2:** a escala de **agua** (caudal) los datos son confiables (v01). A escala de **energía**, solo las centrales de pasada se reproducen bien, y solo hasta 2022. Por eso, por ahora, **las conclusiones del proyecto se expresan en caudal y no en GWh**. El dimensionamiento en MW de F5 queda bloqueado hasta resolver esto.
+
+### F3 — criterio adicional para F4b (declarado ANTES de correr F4b)
+- **El problema:** el KGE ≥ 0,5 se puede alcanzar solo con reproducir el ciclo estacional. En Coca Codo, la correlación de anomalías de GloFAS en calibración es **0,04**: GloFAS no capta los años buenos y malos, aunque el KGE dé 0,65.
+- Para estudiar sequías importan las anomalías. Por eso, F4b solo usará centrales que cumplan **las dos condiciones**:
+  - KGE corregido ≥ 0,5 en validación;
+  - correlación de anomalías ≥ 0,5 en calibración.
+- **Verificación con prensa, Coca Codo 2024** (GloFAS corregido frente a las cifras citadas por la prensa):
+
+| Período | GloFAS corregido | Prensa |
+|---|---|---|
+| Junio | 440 | 516 |
+| Agosto | 229 | 191 |
+| 1–24 de octubre | 144 | 137 |
+| 1–10 de noviembre | 133 | 89 |
+
+- **Lectura:** GloFAS **subestima la profundidad de la sequía** en su peor momento. Lo mismo pasa en Paute: la media de 2024 sale +33 % por encima de lo observado, y la de Mazar, +46 %.
+
+### F3 — Series largas: resultado honesto
+**GloFAS v4 (API de Open-Meteo Flood).** Script `f3a_glofas_descarga.py`.
+- La API entrega datos **solo desde 1997**, no desde 1984.
+- La descarga en GitHub Actions (5 máquinas) **falló** por límite de peticiones de la API (HTTP 429), igual que en mi entorno. Se bajó desde aquí, de a una central y con ventanas más pequeñas (7 × 7 celdas).
+- **Validación** (`f3b_glofas_seleccion.py`; calibración 2012–2022 y validación 2023–2025):
+
+| Central | KGE corregido (validación) | r de anomalías (calibración) | Error de la media 2024 | ¿Pasa el criterio doble? |
+|---|---|---|---|---|
+| Paute natural | 0,78 | 0,49 | +33 % | No (por poco) |
+| Mazar | 0,66 | 0,48 | +46 % | No |
+| Coca Codo Sinclair | 0,61 | **0,04** | sin dato | No |
+| Agoyán | — | — | — | Ninguna celda con caudal plausible en la ventana |
+| Delsitanisagua | 0,83 | 0,58 | −5 % | **Sí** |
+| Daule-Peripa | 0,89 | 0,31 | +26 % | No |
+| Minas San Francisco | 0,83 | 0,72 | +4 % | **Sí** |
+
+- **Hallazgo 1:** GloFAS reproduce bien el ciclo estacional, pero **no** los años malos en Paute y Coca Codo, y **subestima la sequía de 2024**: en Paute la media de 2024 sale +33 % sobre lo observado.
+- **Hallazgo 2:** GloFAS tiene una **tendencia al alza** fuerte. Paute pasa de ~103 m³/s (2010) a ~163 (2025) y Coca Codo de ~213 a ~335. El cociente GloFAS/observado de Paute sube de ~0,8–1,0 (2015–2016) a 1,26–1,40 (2022–2024). Con una tendencia así, los "años secos" de la serie larga se amontonan al principio: los secos detectados son 2002–2010 y **2024 ni siquiera sale seco** (z = −0,74).
+- **Conclusión F3:** GloFAS **no sirve** para estadística de sequías en la Amazonía ecuatoriana sin una corrección de tendencia, que no está validada. Solo Delsitanisagua y Minas San Francisco (el sur) pasan.
+
+**F4b** (`f4b_indices_glofas.py`, solo con el par que pasa: Delsitanisagua × Minas San Francisco, 1997–2025):
+- correlación de anomalías de 0,70 (IC 90 % entre 0,63 y 0,76);
+- probabilidad de que Minas esté en sequía dado que Delsitanisagua lo está: 0,51 (entre 0,34 y 0,67), frente a 0,20 si fueran independientes.
+- Esto **confirma con 29 años** lo que el caudal observado sugería (r de anomalías 0,72): el Pacífico sur y la Amazonía sur se secan juntos.
+- **Compuestos ENSO de septiembre a diciembre:** con La Niña, Minas sube (+0,36 σ, IC entre 0,08 y 0,66); con El Niño o Niño costero, ambos tienden a quedar bajo lo normal, pero los intervalos tocan el 0 (pocos años).
+
+**CHIRPS por cuencas** (`f3c_chirps_cuencas.py`; lluvia de la IRI Data Library, 1981–2025):
+- con cajas rectangulares de cuenca (un **supuesto**), la lluvia explica bien el caudal de **Daule-Peripa** (r = 0,88; r de anomalías = 0,56);
+- pero **no** el de las centrales amazónicas (r de anomalías entre −0,07 y 0,17). La lluvia que alimenta Paute y Coca cae sobre todo en la vertiente oriental húmeda, que las cajas no representan bien, y CHIRPS es débil en los Andes.
+- **Conclusión:** no se usa CHIRPS como serie larga amazónica sin polígonos reales de cuenca (por ejemplo, HydroBASINS); queda para la sesión 3.
+
+### Hipótesis fuerte, aún NO conclusión: ¿el caudal publicado del Paute quedó bajo en 2022–2024?
+Figura `results/fig04_paute_dos_testigos.png`. Dos testigos independientes del caudal que publica CENACE suben a la vez en 2022–2024:
+
+| Año | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|
+| Energía publicada / gemelo | 1,19 | 1,16 | 1,32 | 1,04 |
+| Caudal GloFAS / publicado | 1,26 | 1,40 | 1,33 | 1,00 |
+
+- La correlación entre los dos cocientes es r = 0,80, con 9 años (2016–2025, sin 2020).
+- **Por qué NO es conclusión todavía:**
+  1. Los dos cocientes tienen el **mismo denominador** (el caudal publicado), así que se mueven juntos de forma mecánica.
+  2. Ambos testigos tienen sesgos conocidos **en años secos**: el embalse Mazar aporta agua guardada y GloFAS subestima las sequías.
+- **A favor:** en 2023 Mazar **subió** (de 2.120 a 2.142 msnm), es decir, guardó agua, y aun así la energía superó en 16 % lo que el caudal permitía. Eso no se explica por el embalse.
+- **Prueba que falta:** balance de agua mensual de Mazar (afluente = turbinado + vertido + ΔV) con los caudales turbinados, si CELEC Sur los publica, y la curva volumen–nivel actualizada (la sedimentación cambia el volumen).
+- **Por qué importa:** si se confirma, la sequía de 2024 en el Paute habría sido algo **menos profunda** que el 52–58 % que indican las cifras publicadas.
