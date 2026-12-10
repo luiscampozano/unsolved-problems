@@ -595,3 +595,24 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 - **Para 2015 no hay energía publicada por unidad** que sirva de árbitro.
 - **En 2012–2013 sí la hay** (Hidropaute = Mazar + Molino, 7.100 y 5.831 GWh), y ahí energía y caudal **coinciden**: el cociente 2013/2012 es 0,82 en energía y 0,84 en caudal.
 - **Lectura actualizada:** el árbitro físico (la energía) coincide con el caudal publicado en 2012–2013 y 2017–2021, y se separa solo en 2022–2024. La pista sigue en pie, pero no es concluyente.
+
+### F4c — ¿Cuánto compensa DE VERDAD el Pacífico? (pregunta 1, en agua ponderada por MW)
+- **Script:** `f4c_compensacion.py`.
+- **Índices:** A (Amazonía) y P (Pacífico) son el caudal relativo de cada central, ponderado por su potencia instalada. Pesos (supuesto declarado): Amazonía 3.823 MW; Pacífico 488 MW (Marcel Laniado + Minas San Francisco; Toachi no tiene serie de caudal).
+- **Fracción de compensación (FC):** qué parte del faltante amazónico cubre el sobrante del Pacífico.
+
+| Conjunto de meses (2012–2025) | n | FC mediana | FC media |
+|---|---|---|---|
+| Cualquier déficit amazónico (A < 1) | 97 | 0,00 | 0,43 |
+| Déficit fuerte (A < 0,7) | 46 | 0,00 | **0,06** |
+| Estiaje oct–mar con déficit | 72 | 0,00 | 0,41 |
+| 2024, meses con déficit | 10 | 0,00 | 0,09 |
+| Techo teórico (Pacífico al 200 %, Amazonía al 50 %) | — | 0,26 | 0,26 |
+
+- **2024 mes a mes:** de enero a abril el Pacífico tuvo agua de sobra (P = 1,3–1,75) y cubrió entre el 10 % y el 40 % del faltante. **De agosto a diciembre el Pacífico estuvo MÁS seco que la Amazonía** (P = 0,12–0,35 frente a A = 0,25–0,49): la compensación fue 0.
+- **Juntar las dos vertientes casi no estabiliza el sistema:** el coeficiente de variación mensual pasa de 0,457 a 0,435, y el peor año móvil de 0,64 a 0,65.
+- **Lectura:**
+  1. Incluso con el Pacífico al doble de lo normal, su poca potencia instalada (488 MW frente a 3.823) limita la compensación a ~1/4 del faltante.
+  2. En los meses de déficit fuerte, la compensación real fue de ~6 % en promedio.
+  3. Ni siquiera el embalse de Daule-Peripa cambia mucho esto: Marcel Laniado a plena potencia (213 MW) taparía como máximo ~11 % de un faltante amazónico del 50 %.
+- **Advertencias:** es un **indicador en agua ponderada por MW**, no energía. Supone que la producción es proporcional al caudal relativo, lo cual solo se validó para centrales de pasada (F2 v4).
