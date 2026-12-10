@@ -8,8 +8,8 @@ Unidades de negocio relevantes (qué centrales agrupan, según los propios infor
   HIDROAGOYÁN = Agoyán + San Francisco + Pucará
   HIDRONACIÓN = Marcel Laniado (Daule-Peripa)
 Regla: dentro del bloque que empieza en el título de la tabla, cada línea con
-13 números (12 meses + anual) es una fila; su nombre es el texto de las líneas
-vecinas (2 arriba, 2 abajo) hasta encontrar una línea en blanco. Control:
+13 números (12 meses + anual) es una fila; su nombre es el de la misma línea o,
+si no lo tiene, el de la línea vecina más cercana (±1, luego ±2). Control:
 la suma de los 12 meses debe coincidir con el anual (±0,5 %).
 
 Salida: results/cenace_energia_un_mensual.csv (anio, unidad, mes, gwh)
@@ -33,16 +33,25 @@ filas, controles = [], []
 for p in sorted(TXT.glob("01_Parte_1_Informe_Anual_201*.txt")):
     a = int(re.findall(r"(20\d\d)", p.name)[0])
     L = p.read_text(errors="ignore").split("\n")
-    ini = next((i for i, l in enumerate(L) if re.search(r"Producci[oó]n hidroel[eé]ctrica neta", l, re.I)
+    ini = next((i for i, l in enumerate(L) if re.search(r"Producci[oó]n hidr(?:oel[eé]ctrica|[aá]ulica) neta", l, re.I)
                 and "Tabla" in l and "...." not in l), None)
     if ini is None:
         continue
-    for i in range(ini, min(ini + 120, len(L))):
+    for i in range(ini, min(ini + 70, len(L))):     # solo la primera tabla tras el título
         nums = re.findall(NUM, L[i])
-        if len(nums) != 13:
+        if len(nums) < 13:
             continue
-        ctx = " ".join(L[max(0, i - 2): i + 3]).upper()
-        u = next((v for k, v in UN.items() if k in ctx), None)
+        nums = nums[:13]     # diseño a dos columnas (p. ej. 2013): se toman los 13 primeros; el control de suma decide
+        # nombre: primero en la misma línea; si no, en la línea vecina más cercana (±1, luego ±2)
+        u = None
+        for dist in (0, 1, 2):
+            for jj in sorted({i - dist, i + dist}):
+                if 0 <= jj < len(L):
+                    u = next((v for k, v in UN.items() if k in L[jj].upper()), None)
+                    if u:
+                        break
+            if u:
+                break
         if not u:
             continue
         vals = [num(x) for x in nums]
@@ -51,9 +60,8 @@ for p in sorted(TXT.glob("01_Parte_1_Informe_Anual_201*.txt")):
         if ok:
             filas += [(a, u, m + 1, v) for m, v in enumerate(vals[:12])]
 df = pd.DataFrame(filas, columns=["anio", "unidad", "mes", "gwh"])
-# si una unidad aparece más de una vez en el mismo año (p. ej. 2013: varias tablas
-# parecidas), el año es ambiguo y se descarta entero para esa unidad
-n = df.groupby(["anio", "unidad"]).mes.transform("size")
-df = df[n == 12]
+# si una unidad aparece más de una vez en el mismo año (filas vecinas mal
+# rotuladas), se queda la PRIMERA aparición en la tabla (orden de lectura)
+df = df.drop_duplicates(["anio", "unidad", "mes"], keep="first")
 df.to_csv(BASE / "results/cenace_energia_un_mensual.csv", index=False)
 print(pd.DataFrame(controles, columns=["anio", "unidad", "suma_meses", "anual", "cuadra"]).to_string(index=False))

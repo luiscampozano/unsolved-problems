@@ -566,19 +566,32 @@ Figura `results/fig04_paute_dos_testigos.png`. Dos testigos independientes del c
 ### Pista principal de la sesión: el Paute en 2023–2024 según CUATRO fuentes
 Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de su propio promedio 2012–2022:
 
-| Año | Caudal CENACE | Lluvia CHIRPS | Caudal GloFAS | Energía publicada |
+| Año | Caudal CENACE | Lluvia CHIRPS | Caudal GloFAS | Energía publicada* |
 |---|---|---|---|---|
-| 2022 | 0,90 | 1,06 | 1,14 | 1,05 |
-| 2023 | **0,75** | 1,21 | 1,05 | 0,89 |
-| 2024 | **0,58** | 0,93 | 0,77 | 0,78 |
-| 2025 | 1,27 | 0,98 | 1,27 | 1,20 |
+| 2022 | 0,90 | 1,06 | 1,14 | 1,02 |
+| 2023 | **0,75** | 1,21 | 1,05 | 0,87 |
+| 2024 | **0,58** | 0,93 | 0,77 | 0,76 |
+| 2025 | 1,27 | 0,98 | 1,27 | 1,17 |
 
-- Las tres fuentes independientes coinciden en que **2024 fue seco**, pero **menos** de lo que dice el caudal publicado: cerca de 0,77–0,93 del normal, frente a 0,58.
+\*La energía se normaliza con 2017–2022, los años con el complejo completo (fe de erratas, más abajo).
+
+- Las tres fuentes independientes coinciden en que **2024 fue seco**, pero **menos** de lo que dice el caudal publicado: cerca de 0,76–0,93 del normal, frente a 0,58.
 - En **2023**, el caudal publicado dice "seco" (0,75) y las otras tres dicen normal o húmedo.
-- **El argumento físico más fuerte es la energía.** La energía no puede salir de agua que no entró. Además, en 2024 la energía estuvo *limitada*: Mazar estuvo fuera de servicio en abril y el embalse bajo reduce la caída de agua. Por eso la energía es una cota **inferior** del agua disponible: ≥ 0,78 del normal. Lo que se sacó del embalse Mazar en 2024 equivale a unos 180 GWh (~2 % del anual, ver v02) y no cierra la brecha.
+- **El argumento físico más fuerte es la energía.** La energía no puede salir de agua que no entró. Además, en 2024 la energía estuvo *limitada*: Mazar estuvo fuera de servicio en abril y el embalse bajo reduce la caída de agua. Por eso la energía es una cota **inferior** del agua disponible: ≥ 0,76 del normal. Lo que se sacó del embalse Mazar en 2024 equivale a unos 180 GWh (~2 % del anual, ver v02) y no cierra la brecha.
 - **Explicaciones alternativas, aún no descartadas:**
   1. mejoras de eficiencia o rehabilitación de unidades después de 2021;
   2. cambio en cómo CENACE calcula el afluente de Mazar y el lateral de Amaluza;
   3. sesgos de CHIRPS y GloFAS en años secos. Pero la energía no comparte esos sesgos.
 - **Estado: HIPÓTESIS con evidencia de tres fuentes independientes.** No se afirmará en el paper sin la prueba del balance de agua mensual de Mazar.
 - **Para esa prueba:** CELEC Sur publica gráficas de producción (la ref. 52 de Sterl 2026) desde una aplicación web. Su servicio de datos usa el puerto 8443, que mi entorno no puede abrir; desde GitHub Actions quizá sí. **Pendiente de la autorización de Luis**: es una fuente pública, pero conviene confirmar que no se cruza con lo que usan los simuladores de DataLab Ec.
+
+### Fe de erratas: F2 v3 y figura 05
+- **El error:** en v3 se calibró el Complejo Paute con 2016, pero Sopladora entró en operación a mitad de 2016. Antes de esa fecha el complejo era solo Mazar + Molino, así que 2016 no es comparable. Esto se sabía antes de ver los datos; se corrige como **error**, no como ajuste al resultado.
+- **Rerun:** el error mediano de validación pasa de 14,0 % a 13,9 %. Sigue sin pasar la puerta. Paute: −12 % en 2023, −23 % en 2024, −2 % en 2025.
+- **Figura 05:** la energía se normaliza ahora con 2017–2022 y solo se grafica desde 2017.
+
+### Matiz importante a la "pista principal"
+- **Hay años en que el caudal publicado va en sentido contrario.** En 2015–2016 queda **por encima** de CHIRPS y de GloFAS (1,15 y 1,05 frente a ~0,85). El desacuerdo no siempre apunta hacia "sequía exagerada"; puede ser ruido de ambos lados.
+- **Para 2015 no hay energía publicada por unidad** que sirva de árbitro.
+- **En 2012–2013 sí la hay** (Hidropaute = Mazar + Molino, 7.100 y 5.831 GWh), y ahí energía y caudal **coinciden**: el cociente 2013/2012 es 0,82 en energía y 0,84 en caudal.
+- **Lectura actualizada:** el árbitro físico (la energía) coincide con el caudal publicado en 2012–2013 y 2017–2021, y se separa solo en 2022–2024. La pista sigue en pie, pero no es concluyente.

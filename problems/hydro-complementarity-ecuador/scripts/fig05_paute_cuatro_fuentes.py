@@ -1,5 +1,6 @@
 """Figura 05 — Complejo Paute, año por año, cuatro fuentes independientes
-expresadas como fracción de su propio promedio 2012–2022 (1,0 = año normal):
+expresadas como fracción de su propio promedio 2012–2022 (energía: 2017–2022,
+años con el complejo completo) (1,0 = año normal):
   1) caudal publicado por CENACE (Paute natural = Mazar + Lateral Amaluza);
   2) lluvia CHIRPS sobre la cuenca real (HydroBASINS, F3d);
   3) caudal GloFAS corregido (F3b);
@@ -24,7 +25,11 @@ f2 = pd.read_csv(R / "f2v3_gemelo_anual.csv"); e = f2[f2.central == "Complejo Pa
 d = pd.concat([q.rename("caudal CENACE"), ch.rename("lluvia CHIRPS"), g.rename("caudal GloFAS"),
                e.rename("energía publicada")], axis=1)
 d.index = d.index.astype(int); d = d.sort_index().loc[2012:2025]
+# energía: solo años con el complejo completo (Mazar + Molino + Sopladora, desde 2017);
+# su "normal" es 2017–2022; las demás fuentes usan 2012–2022
+d.loc[d.index < 2017, "energía publicada"] = float("nan")
 base = d.loc[2012:2022].mean()
+base["energía publicada"] = d.loc[2017:2022, "energía publicada"].mean()
 r = d / base
 r.to_csv(R / "fig05_paute_cuatro_fuentes.csv", float_format="%.3f")
 COL = {"caudal CENACE": "#1757ac", "lluvia CHIRPS": "#00b894", "caudal GloFAS": "#f47230", "energía publicada": "#9c9c9c"}

@@ -52,6 +52,9 @@ un = un.dropna(subset=["central"])
 ya = set(zip(e.anio, e.central))
 un = un[[(a, c) not in ya for a, c in zip(un.anio, un.central)]]
 un = un[~((un.central == "Coca Codo Sinclair") & (un.anio == 2016))]   # 2016: entró en operación a mitad de año
+# FE DE ERRATAS (ver diario): Sopladora entró en operación a mitad de 2016 y antes de
+# 2016 el complejo era solo Mazar + Molino → solo años con las 3 centrales completas
+un = un[~((un.central == "Complejo Paute") & (un.anio <= 2016))]
 e = pd.concat([e, un[["anio", "central", "gwh"]]])
 
 CAL_MAX = 2022
