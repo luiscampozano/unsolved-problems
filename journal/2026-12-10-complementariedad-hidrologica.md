@@ -715,3 +715,27 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
   1. La Amazonía y el Pacífico **no** son opuestas mes a mes. Su correlación es positiva o nula.
   2. El Pacífico **sur** se seca junto con la cuenca del Paute: P ≈ 0,5–0,6, frente a 0,2 si fueran independientes.
   3. El Pacífico **norte** es casi independiente y gana agua con El Niño costero. En Paute, El Niño tiende a **restar** agua.
+
+### F6c — Balance de agua del Paute con datos diarios de CELEC Sur (resultado)
+- **v04:** el afluente a Mazar de CELEC (punto 30538) y el "Mazar" de CENACE coinciden en un 0,07 % (mediana de 168 meses). Es **la misma medición** publicada por dos entidades, así que no son testigos independientes.
+- **El balance anual cierra exacto:** el caudal del punto 24811 es igual a "Paute natural" de CENACE menos el cambio de volumen de los embalses, con cociente 0,99–1,00 los 15 años. Esto indica que el afluente "natural" publicado **se calcula por balance** a partir de lo que pasa por Molino y del nivel de los embalses. El balance no puede servir para detectar si ese afluente está mal.
+- **Energía de Molino por unidad de caudal en 24811, mediana mensual:** estable entre 5,2 y 5,8 MWh por (m³/s·h) de 2010 a 2024, **también en 2022–2024**.
+- **En cambio, el cociente ANUAL** energía/caudal sube en años secos y baja en años húmedos: por ejemplo, 2025 queda en 4,6 de mediana. Interpretación física: 24811 es el caudal que **llega** a Molino (incluye el agua vertida). En años húmedos se vierte agua en los días de crecida, aunque el promedio del mes esté por debajo de la capacidad de las turbinas. Mi modelo mensual no ve esos días.
+- **Conclusión que cambia la "pista principal":** el exceso de energía en los años secos 2022–2024 se explica **sin** que el caudal publicado esté mal. En años secos no se vierte nada y cada m³ se turbina; en años húmedos se vierte. Mi gemelo, con tope **mensual**, subestima los años secos porque calibró con años húmedos que tuvieron vertimiento diario.
+- **La hipótesis "caudal publicado subestimado" pierde su principal apoyo** (la energía). Quedan GloFAS y CHIRPS, que ya sabemos que subestiman las sequías.
+- **Siguiente versión, declarada antes de correrla (F2 v6):** el mismo modelo, pero con tope de turbinas **diario**, usando el caudal diario de CELEC en 24811 para Paute-Molino.
+  - Calibración 2011–2019; validación 2020–2025.
+  - Caudal máximo de Molino: 200 m³/s (Sterl 2026).
+
+**Resultado F2 v6** (Paute-Molino, tope de turbinas diario, caudal diario de CELEC):
+
+| Versión | Error mensual mediano (calibración / validación) | Error anual en validación |
+|---|---|---|
+| Tope **diario** | 8,1 % / **7,4 %** | 2020: +2,8 · 2021: +4,5 · 2022: −2,1 · 2023: −2,4 · 2024: −6,4 · 2025: +11,4 |
+| Sin tope (referencia) | 15,9 % / 15,3 % | — |
+
+- **A escala mensual PASA** la puerta (< 10 %).
+- **A escala anual, pasan 4 de 6 años** (< 5 %). Fallan 2024 (−6,4 %) y 2025 (+11,4 %).
+- El año húmedo 2025 sale sobreestimado: es probable que haya vertimiento sub-diario o paradas de unidades, que este modelo no conoce.
+- **Lectura:** la mayor parte del "exceso de energía en años secos" desaparece al tratar bien el vertimiento a escala diaria. En 2022–2023 el caudal publicado reproduce la energía de Molino con error de ±2,4 %. La hipótesis de un caudal publicado subestimado queda **casi descartada**; solo queda un residuo en 2024 (−6 %).
+- **Lección de método:** un modelo mensual con tope de turbinas falla en centrales de pasada o con poco embalse, porque las crecidas cortas se vierten. Hace falta resolución diaria.
