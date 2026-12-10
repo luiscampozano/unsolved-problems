@@ -28,7 +28,7 @@ NOMBRES = {
     "DAULE": "Daule-Peripa", "AGOY": "Agoyán", "DELSITANISAGUA": "Delsitanisagua",
     "COCA CODO": "Coca Codo Sinclair", "MINAS SAN FRANCISCO": "Minas San Francisco",
     "MINAS": "Minas San Francisco", "SOPLADORA": "Sopladora", "PAUTE": "Paute",
-    "COMPLEJO MAZAR": "Complejo Mazar-Amaluza", "TOACHI": "Toachi", "MANDURIACU": "Manduriacu", "SAN FRANCISCO": "San Francisco",
+    "COMPLEJO MAZAR": "Complejo Mazar-Amaluza", "TOACHI": "Toachi", "BABA": "Baba", "MANDURIACU": "Manduriacu", "SAN FRANCISCO": "San Francisco",
 }
 NUM = r"-?\d{1,3}(?:\.\d{3})*,\d+|-?\d+,\d+"
 

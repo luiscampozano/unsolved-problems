@@ -389,3 +389,12 @@ Criterio de "hecho": igual que antes, error anual < 5 % en validación.
   - entre las celdas con media entre 0,5× y 2× la observada, elegir la de **mayor correlación de Pearson mensual** en calibración;
   - se excluyen las celdas del borde de la ventana.
 - **Aviso honesto:** ya había visto la validación de Paute con la regla v1 (KGE corregido 0,78; error en 2024 de +32 %). Para las otras seis centrales, la regla v2 se aplica sin haber visto su validación.
+
+### Pre-registro F2 v3 (16:40, antes de correr)
+- **Igual que v2;** el único cambio es que se **agregan años de calibración** 2016–2017.
+- Esos años salen de la tabla mensual "Producción hidroeléctrica neta por Unidad de Negocio" (`f1f_cenace_energia_un.py`):
+  - Hidropaute → Complejo Paute;
+  - Hidronación → Marcel Laniado;
+  - Coca Codo → Coca Codo Sinclair.
+- Hidroagoyán (Agoyán + San Francisco + Pucará) no entra, porque no separa centrales.
+- Validación sin cambios: 2023–2025.
