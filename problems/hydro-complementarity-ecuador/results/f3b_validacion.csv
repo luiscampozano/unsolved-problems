@@ -1,3 +1,5 @@
 central,celda,n_candidatas,periodo,n_meses,kge_crudo,kge_corregido,r_anomalias,error_media_2024_pct
+Mazar,-2.725_-78.425,8,cal 2012-2022,132,-0.037,0.767,0.475,
+Mazar,-2.725_-78.425,8,val 2023-2025,36,0.226,0.663,0.724,45.896
 Paute natural,-2.725_-78.675,14,cal 2012-2022,132,0.096,0.783,0.485,
 Paute natural,-2.725_-78.675,14,val 2023-2025,36,0.302,0.778,0.865,32.594

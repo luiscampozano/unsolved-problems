@@ -398,3 +398,83 @@ Criterio de "hecho": igual que antes, error anual < 5 % en validación.
   - Coca Codo → Coca Codo Sinclair.
 - Hidroagoyán (Agoyán + San Francisco + Pucará) no entra, porque no separa centrales.
 - Validación sin cambios: 2023–2025.
+
+### Resultados F2 v2 y v3 (gemelo anual): siguen SIN pasar la puerta
+| Versión | Cambio | Validación (n) | Error mediano | Máximo |
+|---|---|---|---|---|
+| Piloto | — | 16 | 13,7 % | 33,7 % |
+| v2 | energía neta homogénea + tope de turbinas | 15 | 12,9 % | 33,2 % |
+| v3 | v2 + calibración 2016–2017 (unidades de negocio) | 15 | 14,0 % | 39,3 % |
+
+**Patrón encontrado:** cociente entre la energía publicada y la energía del modelo en el Complejo Paute.
+
+| Año | 2016 | 2017 | 2018 | 2019 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|---|---|---|---|
+| Cociente | 0,89 | 0,93 | 1,01 | 0,97 | 1,02 | 1,19 | 1,16 | 1,32 | 1,04 |
+
+- El cociente **sube en los años secos (2022–2024)**. La central produce más energía por cada m³/s de afluente justo cuando hay poca agua.
+- En San Francisco hay un salto de +15 % a +19 % desde 2023, que se mantiene en el año húmedo de 2025. Agoyán sube entre 4 % y 9 %.
+
+**Hipótesis por probar** (próxima versión del gemelo, que se declarará antes de correrla):
+1. **Embalse Mazar:** en 2022 la cota de diciembre cayó de 2.152 a 2.120 msnm; se turbinó agua guardada de años anteriores.
+2. **Pérdidas en años húmedos:** con un modelo anual, el vertimiento de los meses de crecida queda escondido.
+3. **Cambio de método** en el caudal publicado o rehabilitación de unidades (Agoyán y San Francisco desde 2023).
+
+**Plan:** gemelo **mensual** con término de embalse (cotas 2017 y 2019–2025, ya extraídas) y validación mensual con la energía mensual por unidad de negocio 2016–2017 y por unidad generadora 2018–2020.
+
+### F1 (continuación)
+- **Cotas de fin de mes:** el extractor v2 reconoce 3 formatos de número (2 148,96; 2.148,96; 2,149.94) y tablas partidas entre páginas. Ya cubre 2017 y 2019–2025 para Mazar, Amaluza, Pisayambo, Daule-Peripa y Coca Codo.
+- **Energía mensual por unidad de negocio** (Hidropaute, Hidroagoyán, Hidronación, Coca Codo), 2016–2017. Control: la suma de los meses cuadra con el anual en todas las filas. En 2013 la tabla aparece varias veces y es ambigua, así que se descartó.
+- **Coca Codo 2024:** sin dato mensual oficial. Se guardaron cuatro cifras de prensa que citan a CENACE (junio 516; agosto 191; 1–24 oct 137; 1–10 nov 89 m³/s) en `data/prensa/`, **solo para verificar** GloFAS, nunca para la serie.
+
+### F4a — Complementariedad con caudal OBSERVADO (2012–2025)
+Script: `scripts/f4a_indices_observado.py`; figura: `results/fig02_indices_observado.png`. Los intervalos son del 90 % por bootstrap de años.
+
+**1. Por temporada, las vertientes NO son opuestas.**
+- Los picos son distintos: la Amazonía en junio–julio y el Pacífico en marzo.
+- Pero la correlación mensual de caudales es ≈ 0 con Daule-Peripa (entre −0,16 y +0,11) y **positiva** con Minas San Francisco (+0,24 a +0,39).
+- No hay ningún par con correlación negativa clara. La "cuasi complementariedad" que menciona CENACE es, en el mejor caso, un desfase parcial y no una oposición.
+
+**2. Los meses malos coinciden con el Pacífico SUR.**
+- La correlación de anomalías entre las centrales amazónicas y Minas San Francisco es de +0,42 a +0,72, con todos los intervalos por encima de 0.
+- Con Daule-Peripa es ≈ 0, con intervalos que incluyen el 0.
+
+**3. Sequías:** la probabilidad de que Minas San Francisco esté seca cuando la Amazonía lo está es de 0,16 a 0,50 (0,20 sería independencia), con intervalos muy anchos (pocos años). Para Daule es de 0 a 0,14, es decir, Daule casi nunca está seca a la vez.
+
+**4. ENSO** (2012–2025, mensual): Daule-Peripa sigue fuerte a la temperatura del mar frente a la costa: correlación de +0,62 con Niño 1+2, con un mes de desfase. **Las centrales amazónicas casi no responden** a ENSO a escala mensual (|r| ≤ 0,22).
+
+**Lectura (por confirmar con las series largas de F4b):**
+- El Pacífico **norte** (Daule) sí es independiente de la Amazonía y gana agua con El Niño costero. Es un respaldo real, pero de poca potencia instalada.
+- El Pacífico **sur** (Jubones/Minas San Francisco) se seca **junto** con la Amazonía. No sirve de respaldo.
+
+### F5 parcial — ¿dónde complementan el sol y el viento? (sin MW todavía)
+Script: `scripts/f5b_mapa_complementariedad.py`; datos: NASA POWER 2012–2024; figura: `results/fig03_mapa_complementariedad.png`.
+- **Índice hidro amazónico:** Paute + Coca Codo + Agoyán, ponderado por MW instalados. La ponderación es un **supuesto** declarado.
+- **Solar:**
+  - complementa por temporada en casi todo el país continental: correlación estacional mediana de −0,56, mínima de −0,81 (celda −2,5; −79,5);
+  - en anomalías mensuales la complementariedad es débil (mediana −0,19);
+  - de septiembre a diciembre de 2024 hubo entre 0 % y 4 % más irradiación de lo normal.
+- **Eólico** (indicador: velocidad a 50 m, al cubo):
+  - complementa por temporada en una franja al occidente de la cordillera, con mínimo de −0,84;
+  - en la columna andina (lon −78,75) va al revés;
+  - de septiembre a diciembre de 2024 la mediana fue +9 % y hubo celdas con +30 %. Esto es coherente con la "sinergia en años extremos" de Sterl 2026.
+  - **Advertencia:** el viento de NASA POWER (MERRA-2, ~50 km) resuelve mal los Andes. Para elegir zonas habrá que usar el Global Wind Atlas.
+
+### Pre-registro F2 v4 (gemelo MENSUAL, antes de correr; hora en el commit)
+- **Centrales y fuentes:**
+  - Agoyán: energía mensual por unidad, 2018–2020;
+  - Complejo Paute: energía mensual por unidad de negocio 2016–2017 y suma Mazar + Paute + Sopladora 2018–2019.
+- **Modelo:** E_mes = c · min(Q_mes, Q_turb) · horas. En Paute, Q_mes incluye además el agua que sale del embalse Mazar: −ΔV_mes/segundos del mes, usando las cotas de fin de mes y la curva volumen–nivel (supuestos S1–S2 de v02). Solo entran los meses con cota del mes y del mes anterior.
+- **Calibración:** el primer año disponible de cada central. **Validación:** los demás.
+- **Criterio:** error mensual mediano < 10 % y error anual < 5 %.
+
+**Resultado F2 v4 (mensual):**
+- **Agoyán (central de pasada): PASA en 2019–2020.**
+  - Validación con 24 meses: error mensual mediano de 6,9 % (meta < 10 %).
+  - Error anual de −0,9 % en 2019 y −2,4 % en 2020 (meta < 5 %).
+  - Sin embargo, el gemelo anual de v1–v3, calibrado hasta 2022, **no** pasa en 2023 y 2025 (−8 %). Algo cambió en Agoyán desde 2023.
+- **Complejo Paute: NO pasa a escala mensual.**
+  - Error mensual mediano de 26 % en calibración (11 meses de 2017) y también en validación (11 meses de 2019). Aun con el término del embalse Mazar, el despacho mes a mes no se explica solo con el caudal.
+  - El error anual de 2019 (−4,4 %) sí queda dentro de la meta.
+  - Para Paute haría falta un modelo de **operación del embalse** (como REVUB), no un modelo de pasada.
+- **Conclusión de la puerta F2:** a escala de **agua** (caudal) los datos son confiables (v01). A escala de **energía**, solo las centrales de pasada se reproducen bien, y solo hasta 2022. Por eso, por ahora, **las conclusiones del proyecto se expresan en caudal y no en GWh**. El dimensionamiento en MW de F5 queda bloqueado hasta resolver esto.

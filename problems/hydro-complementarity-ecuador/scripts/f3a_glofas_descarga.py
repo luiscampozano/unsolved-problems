@@ -24,7 +24,8 @@ TOMAS = {  # serie de caudal (nombre en la serie maestra): (lat, lon) aproximado
     "Daule-Peripa": (-0.95, -79.70),
     "Minas San Francisco": (-3.30, -79.45),
 }
-PASO, MEDIO = 0.05, 5          # 11 × 11 celdas
+PASO = 0.05
+MEDIO = int(__import__("os").environ.get("GLOFAS_MEDIO", "5"))   # 5 → 11 × 11 celdas; 3 → 7 × 7 (menos carga para la API)
 URL = "https://flood-api.open-meteo.com/v1/flood"
 
 
