@@ -739,3 +739,22 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 - El año húmedo 2025 sale sobreestimado: es probable que haya vertimiento sub-diario o paradas de unidades, que este modelo no conoce.
 - **Lectura:** la mayor parte del "exceso de energía en años secos" desaparece al tratar bien el vertimiento a escala diaria. En 2022–2023 el caudal publicado reproduce la energía de Molino con error de ±2,4 %. La hipótesis de un caudal publicado subestimado queda **casi descartada**; solo queda un residuo en 2024 (−6 %).
 - **Lección de método:** un modelo mensual con tope de turbinas falla en centrales de pasada o con poco embalse, porque las crecidas cortas se vierten. Hace falta resolución diaria.
+
+### F6d — Escala DIARIA (CELEC Sur): Mazar frente a Minas San Francisco
+- **Script:** `f6d_diario_mazar_minas.py`. Anomalía de cada día frente a la mediana de los días cercanos del calendario.
+- **Resultado** (2.982 días, 2018–2026):
+  - r de anomalías diarias = **0,83** (IC 90 %: 0,79–0,86);
+  - probabilidad de que Minas San Francisco esté en su 20 % más seco cuando Mazar lo está = **0,66** (0,61–0,73); 0,20 sería independencia.
+- **Conclusión:** a escala diaria, la Amazonía sur y el Pacífico sur se mueven casi juntos. Para las centrales del sur no hay compensación ni día a día.
+
+### Cierre de la sesión 2b (18:20)
+- **Datos nuevos:**
+  - CELEC Sur: energía, caudales y cotas diarios de 2010–2026;
+  - INAMHI: 52 anuarios oficiales; caudal mensual de 1994–2013 extraído.
+- **Resultados que se mantienen con tres muestras** (CENACE 2012–2025, INAMHI 1994–2013, CELEC diario 2018–2026):
+  - no hay oposición estacional útil entre las vertientes;
+  - el Pacífico sur se seca junto con la Amazonía sur;
+  - el Pacífico norte es independiente y gana agua con El Niño costero;
+  - por la poca potencia instalada en el Pacífico, la compensación es de ~6 % del faltante en los meses de déficit fuerte.
+- **Gemelo:** con resolución diaria ya funciona para Paute-Molino (7,4 % mensual en validación). Falta llevarlo al sistema completo.
+- **Hipótesis del caudal subestimado:** casi descartada. Era un artefacto de usar tope de turbinas mensual.
