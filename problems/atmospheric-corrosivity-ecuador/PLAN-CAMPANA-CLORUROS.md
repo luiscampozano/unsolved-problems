@@ -5,11 +5,13 @@
 ## Por qué
 
 Este trabajo muestra que:
-- el clima no separa las categorías de corrosividad en el Ecuador continental, que es C2 lejos del mar y de la industria (F9);
+- el clima no separa las categorías de corrosividad: la costa y la sierra son C2 lejos del mar y de la industria (F9), y la Amazonía falta medirla;
 - la categoría la deciden los cloruros y el SO₂ (F6, F10);
-- la estimación de escritorio de la ISO 9223 se equivoca por un factor de ~2 (F11, F14).
+- la estimación de escritorio de la ISO 9223 se equivoca hacia ambos lados: acierta 4 de 6 localidades ecuatorianas y el 61 % en el MICAT (F11, F14).
 
 Hoy solo hay perfiles de cloruros en Manabí y puntos aislados en Salinas, Esmeraldas y San Cristóbal (`data/inventario_cloruros_ecuador.csv`), con métodos distintos: candela húmeda o placa seca. **Sin un mapa de cloruros no puede haber un mapa de corrosividad útil para la costa.**
+
+Socio natural: el grupo de la EPN (F. Cadena, proyecto PIJ-17-02), que tiene estaciones de exposición en nueve ciudades, según el acta de 2021 todavía en funcionamiento.
 
 ## Diseño mínimo propuesto
 
