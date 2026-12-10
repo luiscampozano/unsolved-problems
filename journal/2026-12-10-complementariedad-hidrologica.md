@@ -541,3 +541,44 @@ Figura `results/fig04_paute_dos_testigos.png`. Dos testigos independientes del c
 - **A favor:** en 2023 Mazar **subió** (de 2.120 a 2.142 msnm), es decir, guardó agua, y aun así la energía superó en 16 % lo que el caudal permitía. Eso no se explica por el embalse.
 - **Prueba que falta:** balance de agua mensual de Mazar (afluente = turbinado + vertido + ΔV) con los caudales turbinados, si CELEC Sur los publica, y la curva volumen–nivel actualizada (la sedimentación cambia el volumen).
 - **Por qué importa:** si se confirma, la sequía de 2024 en el Paute habría sido algo **menos profunda** que el 52–58 % que indican las cifras publicadas.
+
+### F3d — Cuencas reales (HydroBASINS nivel 10) + CHIRPS
+- **Script:** `f3d_cuencas_hydrobasins.py`.
+- **Datos:** HydroBASINS v1c (Lehner & Grill 2013, HydroSHEDS; uso libre con atribución). El shapefile de Sudamérica (~100 MB) no entra al repo; solo los polígonos usados, en `data/cuencas_hydrobasins.geojson`.
+- **Áreas obtenidas (km²):**
+
+| Central | Área (km²) | Comentario |
+|---|---|---|
+| Paute (Amaluza) | 5.647 | — |
+| Coca Codo | 3.881 | — |
+| Agoyán | 8.357 | — |
+| Delsitanisagua | 2.269 | — |
+| Daule-Peripa | 4.462 | — |
+| Minas San Francisco | 3.435 | — |
+| Mazar | 5.647 | Error: la regla de "mayor área a ≤ 5 km" tomó la de Amaluza. Mazar queda fuera de las conclusiones de lluvia. |
+
+- **Coeficientes de escorrentía:** entre 0,47 y 0,85, físicamente plausibles. Coca Codo da 1,12: CHIRPS subestima la lluvia de la vertiente oriental, algo conocido.
+- **Resultado:** incluso con las cuencas reales y lluvia acumulada de 1, 3 y 6 meses, la lluvia CHIRPS **no explica** las anomalías del caudal publicado en ninguna central amazónica.
+  - r de anomalías entre −0,08 y 0,17;
+  - r anual de −0,26 a 0,10.
+  - Solo explica Daule-Peripa (r de anomalías 0,56; r anual 0,69).
+
+### Pista principal de la sesión: el Paute en 2023–2024 según CUATRO fuentes
+Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de su propio promedio 2012–2022:
+
+| Año | Caudal CENACE | Lluvia CHIRPS | Caudal GloFAS | Energía publicada |
+|---|---|---|---|---|
+| 2022 | 0,90 | 1,06 | 1,14 | 1,05 |
+| 2023 | **0,75** | 1,21 | 1,05 | 0,89 |
+| 2024 | **0,58** | 0,93 | 0,77 | 0,78 |
+| 2025 | 1,27 | 0,98 | 1,27 | 1,20 |
+
+- Las tres fuentes independientes coinciden en que **2024 fue seco**, pero **menos** de lo que dice el caudal publicado: cerca de 0,77–0,93 del normal, frente a 0,58.
+- En **2023**, el caudal publicado dice "seco" (0,75) y las otras tres dicen normal o húmedo.
+- **El argumento físico más fuerte es la energía.** La energía no puede salir de agua que no entró. Además, en 2024 la energía estuvo *limitada*: Mazar estuvo fuera de servicio en abril y el embalse bajo reduce la caída de agua. Por eso la energía es una cota **inferior** del agua disponible: ≥ 0,78 del normal. Lo que se sacó del embalse Mazar en 2024 equivale a unos 180 GWh (~2 % del anual, ver v02) y no cierra la brecha.
+- **Explicaciones alternativas, aún no descartadas:**
+  1. mejoras de eficiencia o rehabilitación de unidades después de 2021;
+  2. cambio en cómo CENACE calcula el afluente de Mazar y el lateral de Amaluza;
+  3. sesgos de CHIRPS y GloFAS en años secos. Pero la energía no comparte esos sesgos.
+- **Estado: HIPÓTESIS con evidencia de tres fuentes independientes.** No se afirmará en el paper sin la prueba del balance de agua mensual de Mazar.
+- **Para esa prueba:** CELEC Sur publica gráficas de producción (la ref. 52 de Sterl 2026) desde una aplicación web. Su servicio de datos usa el puerto 8443, que mi entorno no puede abrir; desde GitHub Actions quizá sí. **Pendiente de la autorización de Luis**: es una fuente pública, pero conviene confirmar que no se cruza con lo que usan los simuladores de DataLab Ec.
