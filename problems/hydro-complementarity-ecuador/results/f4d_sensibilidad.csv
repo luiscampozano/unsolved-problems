@@ -1,0 +1,49 @@
+fuente,amazonia,pacifico,n_meses,percentil_sequia,r_anom,p_P_dado_A,p_si_independiente
+todas,Paute natural,Daule-Peripa,168,10,0.053,0.133,0.100
+todas,Paute natural,Daule-Peripa,168,20,0.053,0.143,0.200
+todas,Paute natural,Daule-Peripa,168,30,0.053,0.294,0.300
+todas,Paute natural,Minas San Francisco,84,10,0.559,0.000,0.100
+todas,Paute natural,Minas San Francisco,84,20,0.559,0.300,0.200
+todas,Paute natural,Minas San Francisco,84,30,0.559,0.469,0.300
+todas,Coca Codo Sinclair,Daule-Peripa,96,10,-0.024,0.000,0.100
+todas,Coca Codo Sinclair,Daule-Peripa,96,20,-0.024,0.000,0.200
+todas,Coca Codo Sinclair,Daule-Peripa,96,30,-0.024,0.308,0.300
+todas,Coca Codo Sinclair,Minas San Francisco,72,10,0.472,1.000,0.100
+todas,Coca Codo Sinclair,Minas San Francisco,72,20,0.472,0.500,0.200
+todas,Coca Codo Sinclair,Minas San Francisco,72,30,0.472,0.500,0.300
+todas,Agoyán,Daule-Peripa,168,10,0.085,0.091,0.100
+todas,Agoyán,Daule-Peripa,168,20,0.085,0.091,0.200
+todas,Agoyán,Daule-Peripa,168,30,0.085,0.358,0.300
+todas,Agoyán,Minas San Francisco,84,10,0.423,0.000,0.100
+todas,Agoyán,Minas San Francisco,84,20,0.423,0.318,0.200
+todas,Agoyán,Minas San Francisco,84,30,0.423,0.500,0.300
+todas,Delsitanisagua,Daule-Peripa,84,10,-0.038,0.000,0.100
+todas,Delsitanisagua,Daule-Peripa,84,20,-0.038,0.050,0.200
+todas,Delsitanisagua,Daule-Peripa,84,30,-0.038,0.259,0.300
+todas,Delsitanisagua,Minas San Francisco,72,10,0.722,0.000,0.100
+todas,Delsitanisagua,Minas San Francisco,72,20,0.722,0.158,0.200
+todas,Delsitanisagua,Minas San Francisco,72,30,0.722,0.423,0.300
+solo CENACE,Paute natural,Daule-Peripa,156,10,0.056,0.154,0.100
+solo CENACE,Paute natural,Daule-Peripa,156,20,0.056,0.167,0.200
+solo CENACE,Paute natural,Daule-Peripa,156,30,0.056,0.298,0.300
+solo CENACE,Paute natural,Minas San Francisco,48,10,0.708,0.000,0.100
+solo CENACE,Paute natural,Minas San Francisco,48,20,0.708,0.750,0.200
+solo CENACE,Paute natural,Minas San Francisco,48,30,0.708,0.650,0.300
+solo CENACE,Coca Codo Sinclair,Daule-Peripa,84,10,0.072,0.000,0.100
+solo CENACE,Coca Codo Sinclair,Daule-Peripa,84,20,0.072,0.095,0.200
+solo CENACE,Coca Codo Sinclair,Daule-Peripa,84,30,0.072,0.367,0.300
+solo CENACE,Coca Codo Sinclair,Minas San Francisco,48,10,0.230,1.000,0.100
+solo CENACE,Coca Codo Sinclair,Minas San Francisco,48,20,0.230,0.444,0.200
+solo CENACE,Coca Codo Sinclair,Minas San Francisco,48,30,0.230,0.583,0.300
+solo CENACE,Agoyán,Daule-Peripa,168,10,0.085,0.091,0.100
+solo CENACE,Agoyán,Daule-Peripa,168,20,0.085,0.091,0.200
+solo CENACE,Agoyán,Daule-Peripa,168,30,0.085,0.358,0.300
+solo CENACE,Agoyán,Minas San Francisco,48,10,0.616,0.000,0.100
+solo CENACE,Agoyán,Minas San Francisco,48,20,0.616,0.600,0.200
+solo CENACE,Agoyán,Minas San Francisco,48,30,0.616,0.562,0.300
+solo CENACE,Delsitanisagua,Daule-Peripa,84,10,-0.038,0.000,0.100
+solo CENACE,Delsitanisagua,Daule-Peripa,84,20,-0.038,0.050,0.200
+solo CENACE,Delsitanisagua,Daule-Peripa,84,30,-0.038,0.259,0.300
+solo CENACE,Delsitanisagua,Minas San Francisco,48,10,0.632,0.000,0.100
+solo CENACE,Delsitanisagua,Minas San Francisco,48,20,0.632,0.500,0.200
+solo CENACE,Delsitanisagua,Minas San Francisco,48,30,0.632,0.588,0.300

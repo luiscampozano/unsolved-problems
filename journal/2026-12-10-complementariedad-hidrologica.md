@@ -621,3 +621,20 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 - Se borraron todos los resultados y se corrieron de nuevo los 22 scripts y las 2 validaciones desde cero.
 - Todos los CSV salen **idénticos**, menos `fig04_paute_testigos.csv`, que cambia por la fe de erratas de Paute 2016 (esperado). Sus cifras ya están corregidas arriba.
 - Resumen de lo hecho y lo pendiente: `problems/hydro-complementarity-ecuador/REVIEW.md`.
+
+### F4d — Sensibilidad (robustez de F4a)
+- **Script:** `f4d_sensibilidad.py`.
+- **Qué se probó:** cambiar el umbral de sequía (percentil 10, 20 y 30) y usar solo datos de CENACE, sin el relleno con los insumos de Sterl.
+- **La conclusión se mantiene:**
+  - Amazonía × Minas San Francisco: r de anomalías de +0,23 a +0,71 solo con CENACE (+0,42 a +0,72 con todas las fuentes);
+  - Amazonía × Daule: entre −0,04 y +0,09;
+  - con el percentil 20 y solo CENACE, la probabilidad de que Minas esté seca cuando la Amazonía lo está es de 0,44 a 0,75 (0,20 sería independencia).
+- **Límite:** con el percentil 10 hay muy pocos meses secos y las probabilidades saltan entre 0 y 1. No se interpretan.
+
+### Búsquedas sin resultado (para no repetirlas)
+- En el texto de los informes CENACE 2022–2025 **no** aparecen menciones de rehabilitación o repotenciación de Agoyán, San Francisco o Paute, ni de cambios de metodología del caudal afluente.
+- Los anuarios hidrológicos del INAMHI no son descargables desde aquí: www.serviciometeorologico.gob.ec no responde. El INAMHI entrega datos gratis por solicitud (trámite en gob.ec, correo servicio@inamhi.gob.ec).
+
+### Decisiones que necesito de Luis (sesión 3)
+1. **CELEC Sur:** ¿autoriza usar los datos públicos de su página de gráficas de producción (afluentes, turbinados, niveles diarios de Mazar, Molino y Sopladora; es la ref. 52 de Sterl 2026) para el balance de agua de Mazar? Es una fuente pública, pero puede ser la misma que usan los simuladores de DataLab Ec; por la regla de privacidad prefiero preguntar.
+2. **INAMHI:** ¿quiere pedir por el trámite gratuito los caudales mensuales históricos de, por ejemplo, Coca en San Rafael (H0714), Jubones DJ Minas (H0528) y las estaciones del Paute y el Daule? Con eso habría series observadas largas, desde los años 60–70.
