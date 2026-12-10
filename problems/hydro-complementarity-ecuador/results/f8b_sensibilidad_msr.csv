@@ -1,0 +1,4 @@
+recurso,cf_medio,MW_meta_90pct,MW_meta_95pct,cubre_2024_con_500MW_(mezcla:1000MW)
+solar MSR (mejor sitio),0.189,1127.951,1969.420,0.337
+eólico MSR (mejor sitio),0.536,420.392,744.154,0.755
+mezcla 50 % solar + 50 % eólico MSR,0.362,611.512,1082.613,0.906

@@ -758,3 +758,86 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
   - por la poca potencia instalada en el Pacífico, la compensación es de ~6 % del faltante en los meses de déficit fuerte.
 - **Gemelo:** con resolución diaria ya funciona para Paute-Molino (7,4 % mensual en validación). Falta llevarlo al sistema completo.
 - **Hipótesis del caudal subestimado:** casi descartada. Era un artefacto de usar tope de turbinas mensual.
+
+---
+
+## Sesión 2c — 2026-12-10 (18:21–21:15): gemelo diario del sistema sur y dimensionamiento (pregunta 3)
+
+### Pre-registro F8a (antes de correr; hora en el commit)
+- **Objetivo:** gemelo **diario** del Complejo Paute con la **flota actual**.
+- **Modelo:** E_mes = a · Σ_días min(Q, 200)·24 + b · Σ_días min(Q, 150)·24.
+  - Q = caudal diario que llega a Molino (punto CELEC 24811).
+  - El término b (Sopladora, que turbina el agua que sale de Molino) solo existe desde septiembre de 2016.
+  - La energía de Mazar no se modela aparte: queda absorbida en a y b. Es un supuesto declarado; Mazar aporta ~7 % del complejo.
+- **Datos de energía:** suma mensual de Mazar + Molino + Sopladora de CELEC (F6b). Solo meses con ≥ 28 días.
+- **Ajuste:** mínimos cuadrados sin constante. Calibración 2017–2021; validación 2022–2025.
+- **Criterio:** error mensual mediano < 10 % y error anual < 5 %.
+- **Simulación:** 2011–2025 con la flota actual (ambos términos), usando los caudales observados. Supuesto: la operación del embalse Mazar de esos años vale como "operación típica".
+
+**F8a, primera corrida:**
+- El ajuste dio **a = −11,5** (negativo) y b = +21,1. Un coeficiente negativo es físicamente imposible: los dos términos están casi perfectamente correlacionados.
+- Validación numérica: 4,4 % mensual; anual de −2,8, −2,0, −1,4 y −6,7 %.
+- **Corrección declarada:** se fuerza a, b ≥ 0 con mínimos cuadrados no negativos (NNLS). Es una restricción física, no un ajuste al resultado. Se reportan las dos versiones.
+- **Resultado NNLS:** a = 0 y b = 8,5. Empeora: 10,5 % mensual en validación y −9 a −11 % en los años secos.
+- **Lectura:** el ajuste sin restricción "quería" que la energía dejara de crecer con el caudal desde unos 150 m³/s diarios. El tope **efectivo** del complejo es menor que el nominal (unidades en mantenimiento, restricciones de operación).
+- **Versión F8a-2** (física; declarada antes de correrla): E_mes = k · Σ_días min(Q, Qc)·24, con dos parámetros.
+  - Qc (tope efectivo) se busca en una grilla de 80 a 220 m³/s; k sale por mínimos cuadrados.
+  - Ambos solo con 2017–2021. La validación 2022–2025 no se toca.
+- **Resultado F8a-2:** k = 10,21 GWh por (1.000 m³/s·h); **Qc = 105 m³/s** de tope efectivo diario.
+
+| | Error mensual mediano | Error anual |
+|---|---|---|
+| Calibración 2017–2021 | 4,7 % | dentro de ±3,7 % |
+| Validación 2022–2025 | **6,8 %** | 2022: −3,4 · 2023: −3,5 · 2024: −0,8 · 2025: −6,5 |
+
+- **Pasa a escala mensual. A escala anual pasan 3 de 4 años;** falla 2025, el año húmedo.
+- **Lectura del tope de 105 m³/s:** el complejo produce como máximo ~1.070 MW promedio diario aunque llegue más agua. Ese límite lo pone el despacho (Paute se usa en las horas pico) y no la potencia instalada (1.757 MW).
+- **Simulación con la flota actual 2011–2025** (energía anual del complejo): 2024 = **6.244 GWh**, 2023 = 6.902, y la mediana de 2011–2025 es de ~8.100.
+
+### Pre-registro F8b — dimensionamiento con meta de confiabilidad (antes de correr)
+- **"Normal":** la mediana de cada mes calendario de la energía simulada 2011–2025, con la flota actual.
+- **Déficit del mes:** lo que falta para llegar al normal (0 si sobra).
+- **Recursos** (factor de planta mensual, SUPUESTOS declarados):
+  - **solar:** irradiación de NASA POWER × 0,80 (rendimiento global) / 24 h;
+  - **eólico:** velocidad de NASA POWER a 50 m, llevada a 100 m con la ley 1/7; distribución de Rayleigh; curva genérica (arranque 3 m/s, nominal 12, corte 25); −15 % de pérdidas;
+  - **firme:** factor 0,90.
+  - Se usa el mismo mes y año del recurso que del agua (2011–2024). Para 2025, el promedio del recurso.
+- **Meta:** capacidad mínima C (MW) para que el déficit quede **totalmente cubierto en ≥ 90 % de los meses** (y en ≥ 95 %, como sensibilidad).
+- **"Dónde":** se calcula C para cada celda del país continental. Se reportan la celda mejor y la mediana, más tres zonas de referencia: Loja/Villonaco (−4,0; −79,25), Manabí costa (−1,0; −80,6) y Azuay–Cañar (−2,5; −79,0).
+- **Comparación:** qué parte del déficit de 2024 cubrirían 500 MW de solar + 500 MW de eólica en la mejor zona (escenario de magnitud similar al de Sterl 2026).
+- **Alcance:** solo el Complejo Paute. Coca Codo queda fuera porque no tenemos su caudal diario.
+
+**Resultado F8b (NASA POWER) y un problema detectado:**
+- El factor de planta eólico que da NASA POWER en Loja/Villonaco es **0,05**. El real de la central Villonaco es ~0,51 (73,3 GWh en 2023 con 16,5 MW, según CENACE). **NASA POWER (MERRA-2, ~50 km) no sirve para el viento de los Andes.** Los resultados eólicos de la Sierra con NASA POWER se descartan; solo la franja costera es creíble.
+- **Sensibilidad declarada después de ver el problema** (se reporta aparte y como tal): perfiles horarios de factor de planta del "mejor sitio" eólico y solar de Ecuador, de los insumos públicos de Sterl 2026.
+  - Origen: dataset MSR, que usa el Global Wind/Solar Atlas más ERA5.
+  - Factores medios: eólico 0,536 y solar 0,189.
+  - Cada año tiene la misma media, es decir, sin variación entre años: es una limitación.
+
+### Resultado F8b — ¿Cuántos MW para el Complejo Paute? (pregunta 3)
+- **Déficit anual del complejo** frente a su normal, con la flota actual (GWh): 2013 = 751, 2014 = 683, 2017 = 548, 2018 = 525, **2023 = 1.335, 2024 = 2.025**; los años buenos, < 100.
+- **Capacidad para cubrir el déficit mensual en ≥ 90 % de los meses (y en ≥ 95 %)**, años 2011–2025:
+
+| Recurso | Factor de planta medio | MW (90 %) | MW (95 %) | Parte del déficit de 2024 que cubrirían |
+|---|---|---|---|---|
+| Firme (CF 0,90) | 0,90 | **240** | **418** | — |
+| Solar, mejor celda NASA POWER (−2,5; −80,5, costa del Guayas) | 0,16 | 1.208 | 2.218 | — |
+| Solar, mediana del país | 0,13 | 1.582 | 2.640 | — |
+| Eólico, mejor celda NASA POWER (−1,0; −80,6, Manabí) | 0,14 | 1.758 | 2.778 | — |
+| Solar, perfil MSR "mejor sitio" (sensibilidad) | 0,19 | 1.128 | 1.969 | 34 % con 500 MW |
+| Eólico, perfil MSR "mejor sitio" (sensibilidad) | 0,54 | **420** | **744** | 75 % con 500 MW |
+| Mezcla 50/50 solar + eólico MSR (sensibilidad) | 0,36 | **612** (~306 + 306) | 1.083 | **91 % con 500 + 500 MW** |
+
+- Con 500 MW solar + 500 MW eólico en las mejores celdas de **NASA POWER**, se cubriría el 55 % del déficit de 2024.
+- **Comparación con Sterl 2026:** ellos estiman que ~500 MW de solar y ~500 MW de eólica habrían evitado gran parte de la crisis en Paute. Nuestro cálculo, independiente y basado en energía y no en operación del embalse, da **91 % del déficit de 2024 con 500 + 500 MW** usando su mismo perfil de recursos. **Coinciden en el orden de magnitud.**
+- **Lo nuevo de este cálculo:**
+  1. meta de confiabilidad explícita (90 % y 95 % de los meses);
+  2. 15 años hidrológicos con la flota actual, no solo 2024;
+  3. mapa de "dónde" (`results/fig06_mw_por_zona.png`);
+  4. el equivalente en generación firme: **240–420 MW**.
+- **Límites (declarados):**
+  - solo el Complejo Paute; no incluye Coca Codo (sin caudal diario) ni la demanda;
+  - el déficit se mide frente a la mediana de cada mes;
+  - factores de planta de NASA POWER con supuestos simples; el viento andino de NASA POWER no es válido;
+  - los perfiles MSR no tienen variación entre años;
+  - no se modela cambio en la operación de Mazar ni almacenamiento.

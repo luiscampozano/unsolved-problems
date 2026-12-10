@@ -1,0 +1,12 @@
+recurso,zona,lat,lon,cf_medio,MW_meta_90pct,MW_meta_95pct
+solar,mejor celda,-2.500,-80.500,0.161,1207.926,2217.585
+solar,mediana del país,,,0.132,1581.988,2639.622
+solar,Loja/Villonaco,-4.500,-79.500,0.150,1356.080,2369.020
+solar,Manabí costa,-1.500,-80.500,0.133,1521.375,2684.225
+solar,Azuay–Cañar,-2.500,-79.500,0.128,1651.950,2870.198
+eólico,mejor celda,-1.000,-80.625,0.136,1757.863,2778.218
+eólico,mediana del país,,,0.027,15071.100,22645.510
+eólico,Loja/Villonaco,-4.000,-79.375,0.053,19461.686,42484.934
+eólico,Manabí costa,-1.000,-80.625,0.136,1757.863,2778.218
+eólico,Azuay–Cañar,-2.500,-78.750,0.105,5844.322,9543.120
+"firme (CF 0,90)",—,,,0.900,240.470,417.798
