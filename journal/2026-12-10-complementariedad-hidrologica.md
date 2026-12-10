@@ -374,7 +374,7 @@ Luis aprobó la hoja de ruta y dio 4 horas. Se hizo F0, F1 y un piloto de F2.
 3. Gemelo F2 v2, con los cambios declarados antes de correr: tope de turbinas en todas las centrales, exclusión de meses con indisponibilidad publicada y calibración solo con energía bruta.
 4. Si F2 v2 pasa la puerta, F3 (series largas con GloFAS) y F4 (índices).
 
-### Pre-registro del gemelo F2 v2 (escrito a las 16:05, ANTES de correrlo)
+### Pre-registro del gemelo F2 v2 (escrito ANTES de correrlo; la hora exacta queda en el commit)
 Cambios respecto de v1, decididos por razones físicas o de consistencia, no por el resultado:
 1. **Una sola definición de energía:** solo la energía **neta** de los anexos de Producción (Parte 2/3). Se descartan los valores que venían de la tabla de factor de planta en MWh (bruta), como el de Delsitanisagua 2023.
 2. **Tope de turbinas en todas las centrales,** incluidas las de embalse: Marcel Laniado 408 m³/s; Complejo Paute 200 m³/s (caudal de diseño de Paute-Molino, por donde pasa toda el agua del complejo). Los valores salen de los insumos públicos de Sterl 2026.
@@ -382,7 +382,7 @@ Cambios respecto de v1, decididos por razones físicas o de consistencia, no por
 4. **No** se excluyen años por indisponibilidad: no hay una fuente anual homogénea de indisponibilidad por central. Queda como limitación.
 Criterio de "hecho": igual que antes, error anual < 5 % en validación.
 
-### F3 — cambio de regla de selección de celda GloFAS (16:15, declarado aquí)
+### F3 — cambio de regla de selección de celda GloFAS (declarado aquí; hora en el commit)
 - **Qué pasó:** con la regla v1 (máximo KGE sin corregir), en **Paute natural** se eligió una celda en la **esquina** de la ventana (−2,825; −78,825), a unos 35 km de la presa. Es muy probable que esté en otra cuenca: el KGE sin corregir fue de 0,12 y la correlación de anomalías en calibración, 0,47.
 - **Por qué falla:** el KGE sin corregir premia que la celda tenga una media parecida, no que siga el mismo ritmo que el río.
 - **Regla v2 (física, no ajustada al resultado):**
@@ -390,7 +390,7 @@ Criterio de "hecho": igual que antes, error anual < 5 % en validación.
   - se excluyen las celdas del borde de la ventana.
 - **Aviso honesto:** ya había visto la validación de Paute con la regla v1 (KGE corregido 0,78; error en 2024 de +32 %). Para las otras seis centrales, la regla v2 se aplica sin haber visto su validación.
 
-### Pre-registro F2 v3 (16:40, antes de correr)
+### Pre-registro F2 v3 (antes de correr; hora en el commit)
 - **Igual que v2;** el único cambio es que se **agregan años de calibración** 2016–2017.
 - Esos años salen de la tabla mensual "Producción hidroeléctrica neta por Unidad de Negocio" (`f1f_cenace_energia_un.py`):
   - Hidropaute → Complejo Paute;

@@ -1,4 +1,4 @@
-"""F2 v2 (pre-registrado en el diario 2026-12-10, 16:05). Base: F2 piloto.
+"""F2 v2 (pre-registrado en el diario 2026-12-10). Base: F2 piloto.
 
 F2 (piloto) — ¿Se puede reproducir la energía anual publicada por CENACE a
 partir del caudal publicado? Primera "puerta de calidad" del proyecto.

@@ -6,7 +6,7 @@ la validación):
     1. caudal medio mensual de cada celda;
     2. candidatas: celdas cuya media esté entre 0,5× y 2× la media observada
        (evita tomar un río vecino mucho mayor o un afluente pequeño);
-    3. (regla v2, diario 16:15) se excluyen las celdas del borde de la ventana y
+    3. (regla v2, ver diario) se excluyen las celdas del borde de la ventana y
        se elige la de mayor correlación de Pearson mensual (el ritmo del río),
        no la de mayor KGE sin corregir (que premiaba solo la media).
   Corrección de sesgo: factor multiplicativo por mes calendario

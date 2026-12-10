@@ -1,5 +1,5 @@
-"""F2 v3 (pre-registrado 16:40): v2 + años de calibración 2016–2017 desde la tabla por Unidad de Negocio (f1f).
-F2 v2 (pre-registrado en el diario 2026-12-10, 16:05). Base: F2 piloto.
+"""F2 v3 (pre-registrado en el diario): v2 + años de calibración 2016–2017 desde la tabla por Unidad de Negocio (f1f).
+F2 v2 (pre-registrado en el diario 2026-12-10). Base: F2 piloto.
 
 F2 (piloto) — ¿Se puede reproducir la energía anual publicada por CENACE a
 partir del caudal publicado? Primera "puerta de calidad" del proyecto.
