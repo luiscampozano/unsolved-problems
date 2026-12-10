@@ -1,0 +1,661 @@
+central,anio,mes,q_m3s,q_cenace,dif,coincide
+Paute,2012,1,149.578,149.690,-0.112,True
+Paute,2012,2,138.667,139.380,-0.713,False
+Paute,2012,3,168.347,168.240,0.107,True
+Paute,2012,4,160.957,160.400,0.557,True
+Paute,2012,5,139.445,139.240,0.205,True
+Paute,2012,6,151.093,151.990,-0.897,False
+Paute,2012,7,177.591,175.560,2.031,False
+Paute,2012,8,141.514,142.070,-0.556,True
+Paute,2012,9,83.424,83.570,-0.146,True
+Paute,2012,10,79.282,79.160,0.122,True
+Paute,2012,11,77.036,76.820,0.216,True
+Paute,2012,12,54.707,53.500,1.207,False
+Paute,2013,1,102.289,102.280,0.009,True
+Paute,2013,2,93.303,93.510,-0.207,True
+Paute,2013,3,90.431,90.410,0.021,True
+Paute,2013,4,76.852,76.800,0.052,True
+Paute,2013,5,91.508,91.860,-0.352,True
+Paute,2013,6,193.609,193.610,-0.001,True
+Paute,2013,7,209.952,210.510,-0.558,True
+Paute,2013,8,142.079,141.700,0.379,True
+Paute,2013,9,103.585,104.030,-0.445,True
+Paute,2013,10,93.021,93.320,-0.299,True
+Paute,2013,11,46.295,46.140,0.155,True
+Paute,2013,12,39.865,40.000,-0.135,True
+Paute,2014,1,67.550,67.470,0.080,True
+Paute,2014,2,39.883,40.000,-0.117,True
+Paute,2014,3,106.569,106.520,0.049,True
+Paute,2014,4,125.862,125.710,0.152,True
+Paute,2014,5,155.737,155.340,0.397,True
+Paute,2014,6,171.312,170.900,0.412,True
+Paute,2014,7,187.681,187.380,0.301,True
+Paute,2014,8,146.182,137.970,8.212,False
+Paute,2014,9,76.830,76.100,0.730,False
+Paute,2014,10,144.516,144.120,0.396,True
+Paute,2014,11,64.253,64.000,0.253,True
+Paute,2014,12,73.159,73.130,0.029,True
+Paute,2015,1,98.563,99.020,-0.457,True
+Paute,2015,2,90.078,89.880,0.198,True
+Paute,2015,3,121.045,121.110,-0.065,True
+Paute,2015,4,194.928,193.760,1.168,False
+Paute,2015,5,153.577,153.230,0.347,True
+Paute,2015,6,298.442,298.500,-0.058,True
+Paute,2015,7,271.452,272.020,-0.568,True
+Paute,2015,8,151.290,150.730,0.560,True
+Paute,2015,9,111.581,111.320,0.261,True
+Paute,2015,10,117.398,117.420,-0.022,True
+Paute,2015,11,75.831,75.680,0.151,True
+Paute,2015,12,81.127,81.180,-0.053,True
+Paute,2016,1,46.951,47.100,-0.149,True
+Paute,2016,2,101.546,101.000,0.546,False
+Paute,2016,3,164.500,164.700,-0.200,True
+Paute,2016,4,199.537,199.690,-0.153,True
+Paute,2016,5,181.473,181.720,-0.247,True
+Paute,2016,6,367.430,367.620,-0.190,True
+Paute,2016,7,175.958,175.220,0.738,True
+Paute,2016,8,119.435,118.920,0.515,True
+Paute,2016,9,84.828,85.100,-0.272,True
+Paute,2016,10,65.268,65.300,-0.032,True
+Paute,2016,11,49.193,49.320,-0.127,True
+Paute,2016,12,55.547,55.500,0.047,True
+Paute,2017,1,102.676,102.820,-0.144,True
+Paute,2017,2,98.473,98.830,-0.357,True
+Paute,2017,3,182.260,183.430,-1.170,False
+Paute,2017,4,203.477,202.980,0.497,True
+Paute,2017,5,188.918,188.920,-0.002,True
+Paute,2017,6,167.226,167.150,0.076,True
+Paute,2017,7,201.265,201.530,-0.265,True
+Paute,2017,8,86.765,87.020,-0.255,True
+Paute,2017,9,79.011,79.260,-0.249,True
+Paute,2017,10,101.991,102.520,-0.529,False
+Paute,2017,11,55.926,55.980,-0.054,True
+Paute,2017,12,57.445,57.640,-0.195,True
+Paute,2019,1,92.713,92.900,-0.187,True
+Paute,2019,2,147.457,147.600,-0.143,True
+Paute,2019,3,109.531,108.900,0.631,False
+Paute,2019,4,123.085,121.900,1.185,False
+Paute,2019,5,164.819,165.200,-0.381,True
+Paute,2019,6,282.642,294.400,-11.758,False
+Paute,2019,7,203.039,202.400,0.639,True
+Paute,2019,8,211.659,211.600,0.059,True
+Paute,2019,9,98.939,99.000,-0.061,True
+Paute,2019,10,135.235,135.300,-0.065,True
+Paute,2019,11,102.414,102.600,-0.186,True
+Paute,2019,12,127.534,127.500,0.034,True
+Paute,2020,1,122.614,122.500,0.114,True
+Paute,2020,2,64.552,64.600,-0.048,True
+Paute,2020,3,75.074,75.300,-0.226,True
+Paute,2020,4,158.586,158.700,-0.114,True
+Paute,2020,5,253.242,254.000,-0.758,True
+Paute,2020,6,169.195,169.400,-0.205,True
+Paute,2020,7,182.451,183.100,-0.649,True
+Paute,2020,8,109.220,108.700,0.520,True
+Paute,2020,9,112.919,113.200,-0.281,True
+Paute,2020,10,83.773,83.700,0.073,True
+Paute,2020,11,49.491,49.700,-0.209,True
+Paute,2020,12,87.576,87.400,0.176,True
+Paute,2021,1,82.731,82.800,-0.069,True
+Paute,2021,2,79.615,79.900,-0.285,True
+Paute,2021,3,183.772,183.900,-0.128,True
+Paute,2021,4,121.919,122.800,-0.881,False
+Paute,2021,5,305.196,304.900,0.296,True
+Paute,2021,6,140.998,141.400,-0.402,True
+Paute,2021,7,202.448,202.600,-0.152,True
+Paute,2021,8,106.665,108.300,-1.635,False
+Paute,2021,9,109.963,110.600,-0.637,False
+Paute,2021,10,127.540,127.300,0.240,True
+Paute,2021,11,146.085,146.100,-0.015,True
+Paute,2021,12,116.357,116.500,-0.143,True
+Paute,2022,1,55.359,55.430,-0.071,True
+Paute,2022,2,55.117,55.180,-0.063,True
+Paute,2022,3,115.657,115.820,-0.163,True
+Paute,2022,4,152.559,152.510,0.049,True
+Paute,2022,5,156.101,156.180,-0.079,True
+Paute,2022,6,142.276,142.420,-0.144,True
+Paute,2022,7,268.275,268.570,-0.295,True
+Paute,2022,8,155.847,156.220,-0.373,True
+Paute,2022,9,82.891,83.050,-0.159,True
+Paute,2022,10,88.803,88.830,-0.027,True
+Paute,2022,11,69.100,69.210,-0.110,True
+Paute,2022,12,43.453,43.500,-0.047,True
+Paute,2023,1,64.394,64.250,0.144,True
+Paute,2023,2,54.147,54.270,-0.123,True
+Paute,2023,3,98.472,98.590,-0.118,True
+Paute,2023,4,133.634,134.000,-0.366,True
+Paute,2023,5,130.929,130.960,-0.031,True
+Paute,2023,6,161.080,160.870,0.210,True
+Paute,2023,7,162.208,162.200,0.008,True
+Paute,2023,8,121.336,121.290,0.046,True
+Paute,2023,9,54.151,54.260,-0.109,True
+Paute,2023,10,43.344,42.900,0.444,False
+Paute,2023,11,53.942,54.000,-0.058,True
+Paute,2023,12,79.019,79.110,-0.091,True
+Paute,2024,1,92.474,92.570,-0.096,True
+Paute,2024,2,74.101,74.230,-0.129,True
+Paute,2024,3,64.326,64.250,0.076,True
+Paute,2024,4,69.390,69.700,-0.310,True
+Paute,2024,5,129.087,129.160,-0.073,True
+Paute,2024,6,151.138,150.940,0.198,True
+Paute,2024,7,96.134,94.720,1.414,False
+Paute,2024,8,49.992,49.960,0.032,True
+Paute,2024,9,40.709,39.630,1.079,False
+Paute,2024,10,39.541,39.440,0.101,True
+Paute,2024,11,25.480,25.740,-0.260,False
+Paute,2024,12,61.500,61.620,-0.120,True
+Minas SF,2020,1,69.204,69.300,-0.096,True
+Minas SF,2020,2,38.273,39.000,-0.727,False
+Minas SF,2020,3,45.316,45.200,0.116,True
+Minas SF,2020,4,86.343,89.600,-3.257,False
+Minas SF,2020,5,89.901,89.900,0.001,True
+Minas SF,2020,6,46.777,46.800,-0.023,True
+Minas SF,2020,7,44.711,45.300,-0.589,False
+Minas SF,2020,8,21.057,20.800,0.257,False
+Minas SF,2020,9,24.306,24.200,0.106,True
+Minas SF,2020,10,17.777,17.800,-0.023,True
+Minas SF,2020,11,10.751,12.100,-1.349,False
+Minas SF,2020,12,37.360,37.300,0.060,True
+Minas SF,2021,1,49.650,49.800,-0.150,True
+Minas SF,2021,2,45.580,47.200,-1.620,False
+Minas SF,2021,3,219.820,219.200,0.620,True
+Minas SF,2021,4,69.764,69.900,-0.136,True
+Minas SF,2021,5,92.520,92.200,0.320,True
+Minas SF,2021,6,40.270,40.400,-0.130,True
+Minas SF,2021,7,50.569,50.400,0.169,True
+Minas SF,2021,8,23.389,23.500,-0.111,True
+Minas SF,2021,9,18.916,20.600,-1.684,False
+Minas SF,2021,10,30.275,30.300,-0.025,True
+Minas SF,2021,11,36.988,37.000,-0.012,True
+Minas SF,2021,12,51.991,54.300,-2.309,False
+Minas SF,2022,1,34.625,34.700,-0.075,True
+Minas SF,2022,2,62.799,62.800,-0.001,True
+Minas SF,2022,3,179.057,179.200,-0.143,True
+Minas SF,2022,4,141.689,141.300,0.389,True
+Minas SF,2022,5,64.180,92.900,-28.720,False
+Minas SF,2022,6,51.131,51.600,-0.469,False
+Minas SF,2022,7,68.839,68.800,0.039,True
+Minas SF,2022,8,40.729,40.800,-0.071,True
+Minas SF,2022,9,16.034,16.000,0.034,True
+Minas SF,2022,10,23.040,23.000,0.040,True
+Minas SF,2022,11,13.907,13.900,0.007,True
+Minas SF,2022,12,13.695,13.500,0.195,False
+Minas SF,2023,1,42.776,42.800,-0.024,True
+Minas SF,2023,2,33.050,33.100,-0.050,True
+Minas SF,2023,3,92.095,92.000,0.095,True
+Minas SF,2023,4,113.998,113.900,0.098,True
+Minas SF,2023,5,50.811,50.800,0.011,True
+Minas SF,2023,6,51.516,51.400,0.116,True
+Minas SF,2023,7,34.393,34.700,-0.307,False
+Minas SF,2023,8,20.630,20.600,0.030,True
+Minas SF,2023,9,9.710,9.700,0.010,True
+Minas SF,2023,10,14.624,14.700,-0.076,False
+Minas SF,2023,11,13.230,13.200,0.030,True
+Minas SF,2023,12,44.695,44.900,-0.205,True
+Coca Codo Sinclair,2017,1,258.750,258.750,0.000,True
+Coca Codo Sinclair,2017,2,190.210,190.210,0.000,True
+Coca Codo Sinclair,2017,3,230.370,230.370,0.000,True
+Coca Codo Sinclair,2017,4,258.110,258.110,0.000,True
+Coca Codo Sinclair,2017,5,320.350,320.350,0.000,True
+Coca Codo Sinclair,2017,6,324.840,324.840,0.000,True
+Coca Codo Sinclair,2017,7,344.570,344.570,0.000,True
+Coca Codo Sinclair,2017,8,272.940,272.940,0.000,True
+Coca Codo Sinclair,2017,9,259.800,259.800,0.000,True
+Coca Codo Sinclair,2017,10,283.550,283.550,0.000,True
+Coca Codo Sinclair,2017,11,190.050,190.050,0.000,True
+Coca Codo Sinclair,2017,12,205.160,205.160,0.000,True
+Coca Codo Sinclair,2018,1,280.763,285.800,-5.037,False
+Coca Codo Sinclair,2018,2,249.553,147.100,102.453,False
+Coca Codo Sinclair,2018,3,233.317,184.900,48.417,False
+Coca Codo Sinclair,2018,4,314.477,187.500,126.977,False
+Coca Codo Sinclair,2018,5,438.862,315.100,123.762,False
+Coca Codo Sinclair,2018,6,433.985,355.100,78.885,False
+Coca Codo Sinclair,2018,7,477.342,313.300,164.042,False
+Coca Codo Sinclair,2018,8,300.360,336.400,-36.040,False
+Coca Codo Sinclair,2018,9,264.100,210.200,53.900,False
+Coca Codo Sinclair,2018,10,247.088,144.300,102.788,False
+Coca Codo Sinclair,2018,11,208.813,161.400,47.413,False
+Coca Codo Sinclair,2018,12,257.065,244.100,12.965,False
+Coca Codo Sinclair,2019,1,209.300,209.300,0.000,True
+Coca Codo Sinclair,2019,2,252.800,252.800,0.000,True
+Coca Codo Sinclair,2019,3,202.700,202.700,0.000,True
+Coca Codo Sinclair,2019,4,226.700,226.700,0.000,True
+Coca Codo Sinclair,2019,5,357.900,357.900,0.000,True
+Coca Codo Sinclair,2019,6,449.200,449.200,0.000,True
+Coca Codo Sinclair,2019,7,551.400,551.400,0.000,True
+Coca Codo Sinclair,2019,8,382.600,382.600,0.000,True
+Coca Codo Sinclair,2019,9,273.400,273.400,0.000,True
+Coca Codo Sinclair,2019,10,274.000,274.000,0.000,True
+Coca Codo Sinclair,2019,11,284.600,284.600,0.000,True
+Coca Codo Sinclair,2019,12,308.000,308.000,0.000,True
+Coca Codo Sinclair,2020,1,281.400,281.400,0.000,True
+Coca Codo Sinclair,2020,2,236.900,236.900,0.000,True
+Coca Codo Sinclair,2020,3,189.800,189.800,0.000,True
+Coca Codo Sinclair,2020,4,352.700,352.700,0.000,True
+Coca Codo Sinclair,2020,5,530.600,530.600,0.000,True
+Coca Codo Sinclair,2020,6,522.700,522.700,0.000,True
+Coca Codo Sinclair,2020,7,470.000,470.000,0.000,True
+Coca Codo Sinclair,2020,8,273.100,273.100,0.000,True
+Coca Codo Sinclair,2020,9,253.600,253.600,0.000,True
+Coca Codo Sinclair,2020,10,240.200,240.200,0.000,True
+Coca Codo Sinclair,2020,11,167.000,167.000,0.000,True
+Coca Codo Sinclair,2020,12,231.100,231.100,0.000,True
+Coca Codo Sinclair,2021,1,373.600,373.600,0.000,True
+Coca Codo Sinclair,2021,2,318.300,318.300,0.000,True
+Coca Codo Sinclair,2021,3,310.400,310.400,0.000,True
+Coca Codo Sinclair,2021,4,420.400,420.400,0.000,True
+Coca Codo Sinclair,2021,5,546.600,546.600,0.000,True
+Coca Codo Sinclair,2021,6,439.200,439.200,0.000,True
+Coca Codo Sinclair,2021,7,543.400,543.400,0.000,True
+Coca Codo Sinclair,2021,8,272.800,272.800,0.000,True
+Coca Codo Sinclair,2021,9,269.600,269.600,0.000,True
+Coca Codo Sinclair,2021,10,190.600,190.600,0.000,True
+Coca Codo Sinclair,2021,11,193.600,193.600,0.000,True
+Coca Codo Sinclair,2021,12,284.000,284.000,0.000,True
+Coca Codo Sinclair,2022,1,250.114,162.800,87.314,False
+Coca Codo Sinclair,2022,2,222.311,191.000,31.311,False
+Coca Codo Sinclair,2022,3,207.848,227.700,-19.852,False
+Coca Codo Sinclair,2022,4,280.148,319.400,-39.252,False
+Coca Codo Sinclair,2022,5,390.955,402.100,-11.145,False
+Coca Codo Sinclair,2022,6,386.610,376.800,9.810,False
+Coca Codo Sinclair,2022,7,425.235,509.500,-84.265,False
+Coca Codo Sinclair,2022,8,267.572,329.700,-62.128,False
+Coca Codo Sinclair,2022,9,235.270,203.600,31.670,False
+Coca Codo Sinclair,2022,10,220.115,207.800,12.315,False
+Coca Codo Sinclair,2022,11,186.018,202.000,-15.982,False
+Coca Codo Sinclair,2022,12,229.003,169.200,59.803,False
+Coca Codo Sinclair,2023,1,265.706,176.600,89.106,False
+Coca Codo Sinclair,2023,2,236.170,215.300,20.870,False
+Coca Codo Sinclair,2023,3,220.806,396.200,-175.394,False
+Coca Codo Sinclair,2023,4,297.613,245.300,52.313,False
+Coca Codo Sinclair,2023,5,415.328,372.900,42.428,False
+Coca Codo Sinclair,2023,6,410.712,424.300,-13.588,False
+Coca Codo Sinclair,2023,7,451.744,441.400,10.344,False
+Coca Codo Sinclair,2023,8,284.253,352.000,-67.747,False
+Coca Codo Sinclair,2023,9,249.937,214.100,35.837,False
+Coca Codo Sinclair,2023,10,233.837,152.400,81.437,False
+Coca Codo Sinclair,2023,11,197.615,237.900,-40.285,False
+Coca Codo Sinclair,2023,12,243.280,278.600,-35.320,False
+Delsitanisagua,2019,1,55.622,59.000,-3.378,False
+Delsitanisagua,2019,2,70.994,78.300,-7.306,False
+Delsitanisagua,2019,3,70.835,42.100,28.735,False
+Delsitanisagua,2019,4,63.794,40.700,23.094,False
+Delsitanisagua,2019,5,70.656,69.400,1.256,False
+Delsitanisagua,2019,6,88.029,88.800,-0.771,False
+Delsitanisagua,2019,7,87.163,119.400,-32.237,False
+Delsitanisagua,2019,8,61.715,64.700,-2.985,False
+Delsitanisagua,2019,9,44.265,38.900,5.365,False
+Delsitanisagua,2019,10,44.480,45.100,-0.620,False
+Delsitanisagua,2019,11,38.853,37.700,1.153,False
+Delsitanisagua,2019,12,37.993,50.300,-12.307,False
+Delsitanisagua,2020,1,47.342,65.200,-17.858,False
+Delsitanisagua,2020,2,60.426,39.200,21.226,False
+Delsitanisagua,2020,3,60.291,35.400,24.891,False
+Delsitanisagua,2020,4,54.298,53.500,0.798,False
+Delsitanisagua,2020,5,60.138,94.800,-34.662,False
+Delsitanisagua,2020,6,74.925,72.400,2.525,False
+Delsitanisagua,2020,7,74.189,74.000,0.189,True
+Delsitanisagua,2020,8,52.529,45.500,7.029,False
+Delsitanisagua,2020,9,37.676,44.100,-6.424,False
+Delsitanisagua,2020,10,37.859,38.700,-0.841,False
+Delsitanisagua,2020,11,33.070,25.300,7.770,False
+Delsitanisagua,2020,12,32.337,36.800,-4.463,False
+Delsitanisagua,2021,1,46.525,33.600,12.925,False
+Delsitanisagua,2021,2,59.382,35.100,24.282,False
+Delsitanisagua,2021,3,59.249,57.900,1.349,False
+Delsitanisagua,2021,4,53.360,50.000,3.360,False
+Delsitanisagua,2021,5,59.099,69.800,-10.701,False
+Delsitanisagua,2021,6,73.631,57.600,16.031,False
+Delsitanisagua,2021,7,72.907,80.700,-7.793,False
+Delsitanisagua,2021,8,51.621,51.400,0.221,True
+Delsitanisagua,2021,9,37.025,42.700,-5.675,False
+Delsitanisagua,2021,10,37.205,42.600,-5.395,False
+Delsitanisagua,2021,11,32.498,43.100,-10.602,False
+Delsitanisagua,2021,12,31.779,49.800,-18.021,False
+Delsitanisagua,2022,1,37.460,37.460,0.000,True
+Delsitanisagua,2022,2,44.540,44.540,0.000,True
+Delsitanisagua,2022,3,49.300,49.300,0.000,True
+Delsitanisagua,2022,4,51.220,51.220,0.000,True
+Delsitanisagua,2022,5,55.820,55.820,0.000,True
+Delsitanisagua,2022,6,52.320,52.320,0.000,True
+Delsitanisagua,2022,7,74.040,74.040,0.000,True
+Delsitanisagua,2022,8,48.290,48.290,0.000,True
+Delsitanisagua,2022,9,31.020,31.020,0.000,True
+Delsitanisagua,2022,10,28.370,28.370,0.000,True
+Delsitanisagua,2022,11,29.820,29.820,0.000,True
+Delsitanisagua,2022,12,21.240,21.240,0.000,True
+Delsitanisagua,2023,1,22.720,22.720,0.000,True
+Delsitanisagua,2023,2,38.350,38.350,0.000,True
+Delsitanisagua,2023,3,45.340,45.340,0.000,True
+Delsitanisagua,2023,4,42.980,42.980,0.000,True
+Delsitanisagua,2023,5,42.850,42.850,0.000,True
+Delsitanisagua,2023,6,68.800,68.800,0.000,True
+Delsitanisagua,2023,7,49.660,49.660,0.000,True
+Delsitanisagua,2023,8,38.000,38.000,0.000,True
+Delsitanisagua,2023,9,23.900,23.900,0.000,True
+Delsitanisagua,2023,10,24.340,24.340,0.000,True
+Delsitanisagua,2023,11,23.970,23.970,0.000,True
+Delsitanisagua,2023,12,36.480,36.480,0.000,True
+Delsitanisagua,2024,1,48.450,48.450,0.000,True
+Delsitanisagua,2024,2,55.760,55.760,0.000,True
+Delsitanisagua,2024,3,43.700,43.700,0.000,True
+Delsitanisagua,2024,4,30.390,30.390,0.000,True
+Delsitanisagua,2024,5,39.320,39.320,0.000,True
+Delsitanisagua,2024,6,50.800,50.800,0.000,True
+Delsitanisagua,2024,7,46.530,46.530,0.000,True
+Delsitanisagua,2024,8,34.240,34.240,0.000,True
+Delsitanisagua,2024,9,31.530,31.530,0.000,True
+Delsitanisagua,2024,10,34.160,34.160,0.000,True
+Delsitanisagua,2024,11,22.090,22.090,0.000,True
+Delsitanisagua,2024,12,16.480,16.480,0.000,True
+Marcel LdW - Daule Peripa,2012,1,462.990,462.990,0.000,True
+Marcel LdW - Daule Peripa,2012,2,754.440,754.440,0.000,True
+Marcel LdW - Daule Peripa,2012,3,908.440,908.440,0.000,True
+Marcel LdW - Daule Peripa,2012,4,492.680,492.680,0.000,True
+Marcel LdW - Daule Peripa,2012,5,460.490,460.490,0.000,True
+Marcel LdW - Daule Peripa,2012,6,158.650,158.650,0.000,True
+Marcel LdW - Daule Peripa,2012,7,82.730,82.730,0.000,True
+Marcel LdW - Daule Peripa,2012,8,30.690,30.690,0.000,True
+Marcel LdW - Daule Peripa,2012,9,23.660,23.660,0.000,True
+Marcel LdW - Daule Peripa,2012,10,18.650,18.650,0.000,True
+Marcel LdW - Daule Peripa,2012,11,15.450,15.450,0.000,True
+Marcel LdW - Daule Peripa,2012,12,11.610,11.610,0.000,True
+Marcel LdW - Daule Peripa,2013,1,173.130,173.130,0.000,True
+Marcel LdW - Daule Peripa,2013,2,467.770,467.770,0.000,True
+Marcel LdW - Daule Peripa,2013,3,824.870,824.870,0.000,True
+Marcel LdW - Daule Peripa,2013,4,705.820,705.820,0.000,True
+Marcel LdW - Daule Peripa,2013,5,155.770,155.770,0.000,True
+Marcel LdW - Daule Peripa,2013,6,108.990,108.990,0.000,True
+Marcel LdW - Daule Peripa,2013,7,49.770,49.770,0.000,True
+Marcel LdW - Daule Peripa,2013,8,34.790,34.790,0.000,True
+Marcel LdW - Daule Peripa,2013,9,28.000,28.000,0.000,True
+Marcel LdW - Daule Peripa,2013,10,22.740,22.740,0.000,True
+Marcel LdW - Daule Peripa,2013,11,16.150,16.150,0.000,True
+Marcel LdW - Daule Peripa,2013,12,19.860,19.860,0.000,True
+Marcel LdW - Daule Peripa,2014,1,303.270,303.270,0.000,True
+Marcel LdW - Daule Peripa,2014,2,664.600,664.600,0.000,True
+Marcel LdW - Daule Peripa,2014,3,491.190,491.190,0.000,True
+Marcel LdW - Daule Peripa,2014,4,468.330,468.330,0.000,True
+Marcel LdW - Daule Peripa,2014,5,461.390,461.390,0.000,True
+Marcel LdW - Daule Peripa,2014,6,205.900,205.900,0.000,True
+Marcel LdW - Daule Peripa,2014,7,75.340,75.340,0.000,True
+Marcel LdW - Daule Peripa,2014,8,46.440,46.440,0.000,True
+Marcel LdW - Daule Peripa,2014,9,37.260,37.260,0.000,True
+Marcel LdW - Daule Peripa,2014,10,46.180,46.180,0.000,True
+Marcel LdW - Daule Peripa,2014,11,32.190,32.190,0.000,True
+Marcel LdW - Daule Peripa,2014,12,24.460,24.460,0.000,True
+Marcel LdW - Daule Peripa,2015,1,191.980,191.980,0.000,True
+Marcel LdW - Daule Peripa,2015,2,482.580,482.580,0.000,True
+Marcel LdW - Daule Peripa,2015,3,511.930,511.930,0.000,True
+Marcel LdW - Daule Peripa,2015,4,660.050,660.050,0.000,True
+Marcel LdW - Daule Peripa,2015,5,624.620,624.620,0.000,True
+Marcel LdW - Daule Peripa,2015,6,624.620,624.620,0.000,True
+Marcel LdW - Daule Peripa,2015,7,157.650,157.650,0.000,True
+Marcel LdW - Daule Peripa,2015,8,77.320,77.320,0.000,True
+Marcel LdW - Daule Peripa,2015,9,49.610,49.610,0.000,True
+Marcel LdW - Daule Peripa,2015,10,86.190,86.190,0.000,True
+Marcel LdW - Daule Peripa,2015,11,54.790,54.790,0.000,True
+Marcel LdW - Daule Peripa,2015,12,265.110,265.110,0.000,True
+Marcel LdW - Daule Peripa,2016,1,742.700,742.700,0.000,True
+Marcel LdW - Daule Peripa,2016,2,616.000,616.000,0.000,True
+Marcel LdW - Daule Peripa,2016,3,678.110,678.110,0.000,True
+Marcel LdW - Daule Peripa,2016,4,662.910,662.910,0.000,True
+Marcel LdW - Daule Peripa,2016,5,437.100,437.100,0.000,True
+Marcel LdW - Daule Peripa,2016,6,127.360,127.360,0.000,True
+Marcel LdW - Daule Peripa,2016,7,76.220,76.220,0.000,True
+Marcel LdW - Daule Peripa,2016,8,42.970,42.970,0.000,True
+Marcel LdW - Daule Peripa,2016,9,41.160,41.160,0.000,True
+Marcel LdW - Daule Peripa,2016,10,23.300,23.300,0.000,True
+Marcel LdW - Daule Peripa,2016,11,27.140,27.140,0.000,True
+Marcel LdW - Daule Peripa,2016,12,19.710,19.710,0.000,True
+Marcel LdW - Daule Peripa,2017,1,179.860,179.860,0.000,True
+Marcel LdW - Daule Peripa,2017,2,562.560,562.560,0.000,True
+Marcel LdW - Daule Peripa,2017,3,739.580,739.580,0.000,True
+Marcel LdW - Daule Peripa,2017,4,753.710,753.710,0.000,True
+Marcel LdW - Daule Peripa,2017,5,496.980,496.980,0.000,True
+Marcel LdW - Daule Peripa,2017,6,270.500,270.500,0.000,True
+Marcel LdW - Daule Peripa,2017,7,134.510,134.510,0.000,True
+Marcel LdW - Daule Peripa,2017,8,64.310,64.310,0.000,True
+Marcel LdW - Daule Peripa,2017,9,46.630,46.630,0.000,True
+Marcel LdW - Daule Peripa,2017,10,45.550,45.550,0.000,True
+Marcel LdW - Daule Peripa,2017,11,25.670,25.670,0.000,True
+Marcel LdW - Daule Peripa,2017,12,45.650,45.650,0.000,True
+Marcel LdW - Daule Peripa,2018,1,359.106,94.100,265.006,False
+Marcel LdW - Daule Peripa,2018,2,638.040,663.500,-25.460,False
+Marcel LdW - Daule Peripa,2018,3,685.492,653.900,31.592,False
+Marcel LdW - Daule Peripa,2018,4,629.298,459.100,170.198,False
+Marcel LdW - Daule Peripa,2018,5,415.334,396.900,18.434,False
+Marcel LdW - Daule Peripa,2018,6,214.782,106.900,107.882,False
+Marcel LdW - Daule Peripa,2018,7,112.940,59.900,53.040,False
+Marcel LdW - Daule Peripa,2018,8,54.318,42.000,12.318,False
+Marcel LdW - Daule Peripa,2018,9,40.022,37.400,2.622,False
+Marcel LdW - Daule Peripa,2018,10,48.124,28.200,19.924,False
+Marcel LdW - Daule Peripa,2018,11,39.632,22.500,17.132,False
+Marcel LdW - Daule Peripa,2018,12,77.757,114.800,-37.043,False
+Marcel LdW - Daule Peripa,2019,1,409.700,409.700,0.000,True
+Marcel LdW - Daule Peripa,2019,2,839.200,839.200,0.000,True
+Marcel LdW - Daule Peripa,2019,3,839.100,839.100,0.000,True
+Marcel LdW - Daule Peripa,2019,4,569.800,569.800,0.000,True
+Marcel LdW - Daule Peripa,2019,5,595.900,595.900,0.000,True
+Marcel LdW - Daule Peripa,2019,6,237.500,237.500,0.000,True
+Marcel LdW - Daule Peripa,2019,7,91.100,91.100,0.000,True
+Marcel LdW - Daule Peripa,2019,8,53.600,53.600,0.000,True
+Marcel LdW - Daule Peripa,2019,9,44.900,44.900,0.000,True
+Marcel LdW - Daule Peripa,2019,10,43.900,43.900,0.000,True
+Marcel LdW - Daule Peripa,2019,11,48.200,48.200,0.000,True
+Marcel LdW - Daule Peripa,2019,12,62.900,62.900,0.000,True
+Marcel LdW - Daule Peripa,2020,1,294.100,294.100,0.000,True
+Marcel LdW - Daule Peripa,2020,2,709.700,709.700,0.000,True
+Marcel LdW - Daule Peripa,2020,3,607.300,607.300,0.000,True
+Marcel LdW - Daule Peripa,2020,4,425.800,425.800,0.000,True
+Marcel LdW - Daule Peripa,2020,5,314.300,314.300,0.000,True
+Marcel LdW - Daule Peripa,2020,6,125.300,125.300,0.000,True
+Marcel LdW - Daule Peripa,2020,7,67.000,67.000,0.000,True
+Marcel LdW - Daule Peripa,2020,8,46.600,46.600,0.000,True
+Marcel LdW - Daule Peripa,2020,9,40.100,40.100,0.000,True
+Marcel LdW - Daule Peripa,2020,10,44.300,44.300,0.000,True
+Marcel LdW - Daule Peripa,2020,11,26.900,26.900,0.000,True
+Marcel LdW - Daule Peripa,2020,12,77.000,77.000,0.000,True
+Marcel LdW - Daule Peripa,2021,1,445.800,445.800,0.000,True
+Marcel LdW - Daule Peripa,2021,2,707.100,707.100,0.000,True
+Marcel LdW - Daule Peripa,2021,3,909.200,909.200,0.000,True
+Marcel LdW - Daule Peripa,2021,4,691.000,691.000,0.000,True
+Marcel LdW - Daule Peripa,2021,5,323.700,323.700,0.000,True
+Marcel LdW - Daule Peripa,2021,6,123.000,123.000,0.000,True
+Marcel LdW - Daule Peripa,2021,7,61.900,61.900,0.000,True
+Marcel LdW - Daule Peripa,2021,8,38.500,38.500,0.000,True
+Marcel LdW - Daule Peripa,2021,9,40.700,40.700,0.000,True
+Marcel LdW - Daule Peripa,2021,10,43.900,43.900,0.000,True
+Marcel LdW - Daule Peripa,2021,11,52.000,52.000,0.000,True
+Marcel LdW - Daule Peripa,2021,12,76.400,76.400,0.000,True
+Marcel LdW - Daule Peripa,2022,1,324.250,324.250,0.000,True
+Marcel LdW - Daule Peripa,2022,2,654.220,654.220,0.000,True
+Marcel LdW - Daule Peripa,2022,3,858.360,858.360,0.000,True
+Marcel LdW - Daule Peripa,2022,4,611.870,611.870,0.000,True
+Marcel LdW - Daule Peripa,2022,5,346.110,346.110,0.000,True
+Marcel LdW - Daule Peripa,2022,6,136.810,136.810,0.000,True
+Marcel LdW - Daule Peripa,2022,7,75.050,75.050,0.000,True
+Marcel LdW - Daule Peripa,2022,8,55.610,55.610,0.000,True
+Marcel LdW - Daule Peripa,2022,9,40.830,40.830,0.000,True
+Marcel LdW - Daule Peripa,2022,10,33.440,33.440,0.000,True
+Marcel LdW - Daule Peripa,2022,11,26.910,26.910,0.000,True
+Marcel LdW - Daule Peripa,2022,12,28.590,28.590,0.000,True
+Marcel LdW - Daule Peripa,2023,1,141.670,141.670,0.000,True
+Marcel LdW - Daule Peripa,2023,2,522.490,522.490,0.000,True
+Marcel LdW - Daule Peripa,2023,3,865.730,865.730,0.000,True
+Marcel LdW - Daule Peripa,2023,4,1066.130,1066.130,0.000,True
+Marcel LdW - Daule Peripa,2023,5,701.020,701.020,0.000,True
+Marcel LdW - Daule Peripa,2023,6,462.460,462.460,0.000,True
+Marcel LdW - Daule Peripa,2023,7,423.150,423.150,0.000,True
+Marcel LdW - Daule Peripa,2023,8,120.780,120.780,0.000,True
+Marcel LdW - Daule Peripa,2023,9,67.280,67.280,0.000,True
+Marcel LdW - Daule Peripa,2023,10,160.510,160.510,0.000,True
+Marcel LdW - Daule Peripa,2023,11,150.400,150.400,0.000,True
+Marcel LdW - Daule Peripa,2023,12,299.230,299.230,0.000,True
+Marcel LdW - Daule Peripa,2024,1,670.820,670.820,0.000,True
+Marcel LdW - Daule Peripa,2024,2,827.590,827.590,0.000,True
+Marcel LdW - Daule Peripa,2024,3,515.500,515.500,0.000,True
+Marcel LdW - Daule Peripa,2024,4,598.010,598.010,0.000,True
+Marcel LdW - Daule Peripa,2024,5,373.570,373.570,0.000,True
+Marcel LdW - Daule Peripa,2024,6,164.640,164.640,0.000,True
+Marcel LdW - Daule Peripa,2024,7,116.090,116.090,0.000,True
+Marcel LdW - Daule Peripa,2024,8,63.070,63.070,0.000,True
+Marcel LdW - Daule Peripa,2024,9,40.440,40.440,0.000,True
+Marcel LdW - Daule Peripa,2024,10,41.580,41.580,0.000,True
+Marcel LdW - Daule Peripa,2024,11,27.710,27.710,0.000,True
+Marcel LdW - Daule Peripa,2024,12,50.490,50.490,0.000,True
+Agoyán,2012,1,125.940,125.940,0.000,True
+Agoyán,2012,2,140.660,140.660,0.000,True
+Agoyán,2012,3,132.740,132.740,0.000,True
+Agoyán,2012,4,140.100,140.100,0.000,True
+Agoyán,2012,5,144.060,144.060,0.000,True
+Agoyán,2012,6,129.230,129.230,0.000,True
+Agoyán,2012,7,148.060,148.060,0.000,True
+Agoyán,2012,8,135.290,135.290,0.000,True
+Agoyán,2012,9,97.370,97.370,0.000,True
+Agoyán,2012,10,87.520,87.520,0.000,True
+Agoyán,2012,11,70.930,70.930,0.000,True
+Agoyán,2012,12,69.160,69.160,0.000,True
+Agoyán,2013,1,125.450,125.450,0.000,True
+Agoyán,2013,2,107.500,107.500,0.000,True
+Agoyán,2013,3,111.290,111.290,0.000,True
+Agoyán,2013,4,100.130,100.130,0.000,True
+Agoyán,2013,5,109.400,109.400,0.000,True
+Agoyán,2013,6,136.130,136.130,0.000,True
+Agoyán,2013,7,195.550,195.550,0.000,True
+Agoyán,2013,8,134.740,134.740,0.000,True
+Agoyán,2013,9,110.100,110.100,0.000,True
+Agoyán,2013,10,82.350,82.350,0.000,True
+Agoyán,2013,11,64.630,64.630,0.000,True
+Agoyán,2013,12,63.940,63.940,0.000,True
+Agoyán,2014,1,88.970,88.970,0.000,True
+Agoyán,2014,2,59.040,59.040,0.000,True
+Agoyán,2014,3,114.810,114.810,0.000,True
+Agoyán,2014,4,133.400,133.400,0.000,True
+Agoyán,2014,5,169.420,169.420,0.000,True
+Agoyán,2014,6,244.200,244.200,0.000,True
+Agoyán,2014,7,190.260,190.260,0.000,True
+Agoyán,2014,8,166.130,166.130,0.000,True
+Agoyán,2014,9,117.070,117.070,0.000,True
+Agoyán,2014,10,125.870,125.870,0.000,True
+Agoyán,2014,11,76.930,76.930,0.000,True
+Agoyán,2014,12,88.970,88.970,0.000,True
+Agoyán,2015,1,121.650,121.650,0.000,True
+Agoyán,2015,2,108.000,108.000,0.000,True
+Agoyán,2015,3,114.320,114.320,0.000,True
+Agoyán,2015,4,192.570,192.570,0.000,True
+Agoyán,2015,5,179.680,179.680,0.000,True
+Agoyán,2015,6,355.500,355.500,0.000,True
+Agoyán,2015,7,277.030,277.030,0.000,True
+Agoyán,2015,8,185.390,185.390,0.000,True
+Agoyán,2015,9,126.970,126.970,0.000,True
+Agoyán,2015,10,119.060,119.060,0.000,True
+Agoyán,2015,11,92.870,92.870,0.000,True
+Agoyán,2015,12,89.710,89.710,0.000,True
+Agoyán,2016,1,57.160,57.160,0.000,True
+Agoyán,2016,2,131.800,131.800,0.000,True
+Agoyán,2016,3,156.030,156.030,0.000,True
+Agoyán,2016,4,212.870,212.870,0.000,True
+Agoyán,2016,5,158.260,158.260,0.000,True
+Agoyán,2016,6,322.570,322.570,0.000,True
+Agoyán,2016,7,173.650,173.650,0.000,True
+Agoyán,2016,8,122.350,122.350,0.000,True
+Agoyán,2016,9,107.200,107.200,0.000,True
+Agoyán,2016,10,76.000,76.000,0.000,True
+Agoyán,2016,11,58.970,58.970,0.000,True
+Agoyán,2016,12,59.940,59.940,0.000,True
+Agoyán,2017,1,98.710,98.710,0.000,True
+Agoyán,2017,2,103.790,103.790,0.000,True
+Agoyán,2017,3,153.970,153.970,0.000,True
+Agoyán,2017,4,178.300,178.300,0.000,True
+Agoyán,2017,5,176.130,176.130,0.000,True
+Agoyán,2017,6,164.300,164.300,0.000,True
+Agoyán,2017,7,170.680,170.680,0.000,True
+Agoyán,2017,8,115.940,115.940,0.000,True
+Agoyán,2017,9,102.630,102.630,0.000,True
+Agoyán,2017,10,96.100,96.100,0.000,True
+Agoyán,2017,11,81.100,81.100,0.000,True
+Agoyán,2017,12,95.000,95.000,0.000,True
+Agoyán,2018,1,101.431,167.700,-66.269,False
+Agoyán,2018,2,100.682,75.100,25.582,False
+Agoyán,2018,3,113.625,71.400,42.225,False
+Agoyán,2018,4,140.170,121.500,18.670,False
+Agoyán,2018,5,165.429,239.300,-73.871,False
+Agoyán,2018,6,212.479,156.400,56.079,False
+Agoyán,2018,7,200.622,155.700,44.922,False
+Agoyán,2018,8,136.691,180.600,-43.909,False
+Agoyán,2018,9,106.585,98.700,7.885,False
+Agoyán,2018,10,91.271,66.100,25.171,False
+Agoyán,2018,11,77.192,94.300,-17.108,False
+Agoyán,2018,12,91.971,130.600,-38.629,False
+Agoyán,2019,1,109.300,109.300,0.000,True
+Agoyán,2019,2,131.100,131.100,0.000,True
+Agoyán,2019,3,96.400,96.400,0.000,True
+Agoyán,2019,4,106.400,106.400,0.000,True
+Agoyán,2019,5,201.800,201.800,0.000,True
+Agoyán,2019,6,295.700,295.700,0.000,True
+Agoyán,2019,7,216.300,216.300,0.000,True
+Agoyán,2019,8,196.300,196.300,0.000,True
+Agoyán,2019,9,104.800,104.800,0.000,True
+Agoyán,2019,10,106.400,106.400,0.000,True
+Agoyán,2019,11,93.700,93.700,0.000,True
+Agoyán,2019,12,113.100,113.100,0.000,True
+Agoyán,2020,1,135.300,135.300,0.000,True
+Agoyán,2020,2,95.700,95.700,0.000,True
+Agoyán,2020,3,75.200,75.200,0.000,True
+Agoyán,2020,4,104.100,104.100,0.000,True
+Agoyán,2020,5,170.800,170.800,0.000,True
+Agoyán,2020,6,216.300,216.300,0.000,True
+Agoyán,2020,7,198.700,198.700,0.000,True
+Agoyán,2020,8,129.400,129.400,0.000,True
+Agoyán,2020,9,121.700,121.700,0.000,True
+Agoyán,2020,10,89.900,89.900,0.000,True
+Agoyán,2020,11,73.500,73.500,0.000,True
+Agoyán,2020,12,95.800,95.800,0.000,True
+Agoyán,2021,1,99.000,99.000,0.000,True
+Agoyán,2021,2,96.100,96.100,0.000,True
+Agoyán,2021,3,149.500,149.500,0.000,True
+Agoyán,2021,4,131.800,131.800,0.000,True
+Agoyán,2021,5,241.500,241.500,0.000,True
+Agoyán,2021,6,212.200,212.200,0.000,True
+Agoyán,2021,7,234.700,234.700,0.000,True
+Agoyán,2021,8,118.700,118.700,0.000,True
+Agoyán,2021,9,126.700,126.700,0.000,True
+Agoyán,2021,10,121.800,121.800,0.000,True
+Agoyán,2021,11,112.800,112.800,0.000,True
+Agoyán,2021,12,131.600,131.600,0.000,True
+Agoyán,2022,1,72.480,72.480,0.000,True
+Agoyán,2022,2,62.890,62.890,0.000,True
+Agoyán,2022,3,94.160,94.160,0.000,True
+Agoyán,2022,4,135.800,135.800,0.000,True
+Agoyán,2022,5,162.520,162.520,0.000,True
+Agoyán,2022,6,151.570,151.570,0.000,True
+Agoyán,2022,7,250.520,250.520,0.000,True
+Agoyán,2022,8,172.320,172.320,0.000,True
+Agoyán,2022,9,103.770,103.770,0.000,True
+Agoyán,2022,10,90.350,90.350,0.000,True
+Agoyán,2022,11,91.630,91.630,0.000,True
+Agoyán,2022,12,70.000,70.000,0.000,True
+Agoyán,2023,1,84.160,84.160,0.000,True
+Agoyán,2023,2,72.680,72.680,0.000,True
+Agoyán,2023,3,117.320,117.320,0.000,True
+Agoyán,2023,4,127.070,127.070,0.000,True
+Agoyán,2023,5,126.940,126.940,0.000,True
+Agoyán,2023,6,152.700,152.700,0.000,True
+Agoyán,2023,7,158.190,158.190,0.000,True
+Agoyán,2023,8,122.420,122.420,0.000,True
+Agoyán,2023,9,74.130,74.130,0.000,True
+Agoyán,2023,10,63.130,63.130,0.000,True
+Agoyán,2023,11,71.930,71.930,0.000,True
+Agoyán,2023,12,101.520,101.520,0.000,True
+Agoyán,2024,1,110.420,110.420,0.000,True
+Agoyán,2024,2,97.720,97.720,0.000,True
+Agoyán,2024,3,94.810,94.810,0.000,True
+Agoyán,2024,4,101.270,101.270,0.000,True
+Agoyán,2024,5,142.970,142.970,0.000,True
+Agoyán,2024,6,222.430,222.430,0.000,True
+Agoyán,2024,7,151.130,151.130,0.000,True
+Agoyán,2024,8,73.940,73.940,0.000,True
+Agoyán,2024,9,56.270,56.270,0.000,True
+Agoyán,2024,10,54.520,54.520,0.000,True
+Agoyán,2024,11,44.930,44.930,0.000,True
+Agoyán,2024,12,68.940,68.940,0.000,True
