@@ -1,0 +1,9 @@
+archivo,url,fecha_utc,bytes,sha256,nota
+data/raw/zenodo_revub/parameters_simulation.xlsx,https://zenodo.org/records/18268875/files/parameters_simulation.xlsx?download=1,2026-12-10T20:35Z,45533,c8298d66210656420f711c0dc8e49ced1506aa17406c1365c601d818930da5f1,"Sterl 2026, CC-BY 4.0"
+data/raw/zenodo_revub/data_bathymetry.xlsx,https://zenodo.org/records/18268875/files/data_bathymetry.xlsx?download=1,2026-12-10T20:35Z,42303,ea6c3b96366a095023e9bbc0248732c50fa19e181e4c6095cf7a5007019a0cda,"Sterl 2026, CC-BY 4.0"
+data/raw/zenodo_revub/data_load.xlsx,https://zenodo.org/records/18268875/files/data_load.xlsx?download=1,2026-12-10T20:35Z,685727,0ac748fae270dc8e6c30def209454ce65ccd9e9d27ca36789ddf4f988af15d1f,"Sterl 2026, CC-BY 4.0"
+data/raw/zenodo_revub/data_inflow.xlsx,https://zenodo.org/records/18268875/files/data_inflow.xlsx?download=1,2026-12-10T20:35Z,2328642,152934452a487f2958954c7e2418258b09e1cf627b66a7c0176e78bc8545fd56,"Sterl 2026, CC-BY 4.0"
+data/raw/zenodo_revub/data_CF_wind.xlsx,https://zenodo.org/records/18268875/files/data_CF_wind.xlsx?download=1,2026-12-10T20:35Z,1161746,967ae6217c6b3d432643449eb8499c3ce49df92c5695a496b28d078c17d237c7,"Sterl 2026, CC-BY 4.0"
+data/raw/zenodo_revub/data_CF_solar.xlsx,https://zenodo.org/records/18268875/files/data_CF_solar.xlsx?download=1,2026-12-10T20:35Z,535046,acabf7e2686952b4944550195c66353edf16de9bad1253c0dd4346e0fb6b4490,"Sterl 2026, CC-BY 4.0"
+data/raw/noaa/oni.ascii.txt,https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt,2026-12-10T20:35Z,23075,437ecb9a1775e8954a4cb88abbf52d6f436077b0e3799c637228d364768c14e8,NOAA CPC; dominio público
+data/raw/noaa/sstoi.indices,https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices,2026-12-10T20:35Z,39418,9e562a689c1ae1ca81553f571b81b6056cf0a4db3859a70537d22eaf2536ddbc,NOAA CPC; dominio público

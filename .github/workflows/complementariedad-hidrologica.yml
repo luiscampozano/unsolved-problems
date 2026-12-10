@@ -1,0 +1,35 @@
+name: complementariedad hidrológica (descargas y cálculo)
+on:
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: 'comando a ejecutar dentro de problems/hydro-complementarity-ecuador'
+        default: 'python scripts/f0_descargar.py --que cenace'
+      rutas:
+        description: 'rutas a guardar en el repo (relativas a la carpeta del problema)'
+        default: 'data/raw'
+permissions:
+  contents: write
+concurrency:
+  group: complementariedad-hidrologica
+  cancel-in-progress: false
+jobs:
+  correr:
+    runs-on: ubuntu-latest   # 1 máquina; tope acordado: 8 para este problema
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r problems/hydro-complementarity-ecuador/requirements.txt
+      - name: ejecutar
+        working-directory: problems/hydro-complementarity-ecuador
+        run: ${{ inputs.comando }}
+      - name: guardar
+        working-directory: problems/hydro-complementarity-ecuador
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ${{ inputs.rutas }}
+          git commit -m "complementariedad: resultado de Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done
