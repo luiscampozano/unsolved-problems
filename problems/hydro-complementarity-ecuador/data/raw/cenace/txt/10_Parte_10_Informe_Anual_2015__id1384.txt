@@ -1,0 +1,960 @@
+136    Informe Anual 2015
+
+
+      Avance:
+      Actividades Ejecutadas
+       •    Especificaciones, concurso y adjudicación.
+       •    Instalación y configuración de las cámaras en 5 centrales: Gonzalo Zevallos, Enrique García,
+            Trinitaria y Esmeraldas 1 y 2.
+       •    Configuración de la plataforma de hardware y equipos de red.
+       •    Capacitación para el uso del sistema.
+       •    Coordinación con la GOP para la capacitación a usuarios finales y puesta en operación
+            comercial del sistema.
+      Actividades Siguientes:
+      Una vez concluida exitosamente la fase 1 del presente proyecto, la perspectiva del Sistema de
+      Cámaras de Monitoreo para Mantenimiento de Centrales Termoeléctricas es extender la cobertura
+      de monitoreo a todas las instalaciones del SNI, que permita al CENACE mantener un registro y
+      supervisión global de dichas actividades, posibilitando de esta manera mejorar la calidad del
+      servicio eléctrico a la ciudadanía.
+
+      5.8.7. ADQUISICIÓN Y GESTIÓN DE PARÁMETROS DE CALIDAD DE POTENCIA
+             A TRAVÉS DEL SISTEMA DE MEDICIÓN COMERCIAL “SIMEC”
+      Antecedentes: El Sistema de Medición Comercial “SIMEC” permite gestionar la medición de los
+      registros cuarto-horarios de energía y otros parámetros eléctricos, en los puntos de generación/
+      entrega del Sistema Nacional Interconectado (SNI).
+      La regulación CONELEC 003/08 determina los lineamientos de la “Evaluación de la Calidad”
+      mediante la recopilación de parámetros de calidad que se realizará en intervalos de medición de
+      10 minutos, durante un período de siete días continuos que se considerarán representativos de
+      todo el mes. La ARCONEL hará la selección de los siete días del mes para control.
+      Objetivos: Desarrollar e implementar un nuevo módulo en el Sistema SIMEC para la gestión de la
+      información de Calidad de Potencia residente en los medidores ubicados fundamentalmente en
+      los puntos de entrega de CELEC EP TRANSELECTRIC a las Empresas de Distribución del país. El SIMEC
+      procesará la información recibida frente a los requerimientos e indicadores de cumplimiento de
+      la Regulación CONELEC 03/08.
+      Características - Alcances del Proyecto:
+       •    El sistema SIMEC gestiona, la información de calidad de potencia, residente en los registradores
+            de aproximadamente 100 medidores ubicados fundamentalmente en los puntos de entrega
+            de CELEC EP Unidad de Negocio Transelectric a las Empresas de Distribución del país.
+       •    El SIMEC procesa la información recibida frente a los requerimientos e indicadores de
+            cumplimiento de la Regulación CONELEC 03/08, fundamentalmente relacionados con:
+                a)   Contenido armónico de voltajes
+                b)   Desbalance de voltajes y corrientes
+                c)   Contenido armónico de corriente
+                d)   Factor de potencia de la carga
+                e)   Corriente Máxima
+       •    El SIMEC supervisa la información recibida a fin de establecer la transgresión de límites de
+            acuerdo a los valores establecidos en la regulación respectiva.
+       •    El Sistema SIMEC ofrece la facilidad de generar los reportes de interés, así como la
+            modificación “en línea” de los parámetros de calidad de potencia definidos en la actual
+            Regulación.
+                                                                                            Informe Anual 2015   137
+
+
+ •    El Ingeniero Analista de Calidad de Potencia tiene un perfil de acceso propio al SIMEC con el
+      fin de no interferir en los procesos y actividades de medición comercial.
+ •    La funcionalidad implementada ofrece la facilidad de exportar la información o archivos en
+      formato Excel a fin de que la misma pueda ser sujeta a análisis complementarios.
+Descripción de las funcionalidades más importantes
+El módulo de Calidad de Potencia cumple con los siguientes requerimientos funcionales:
+1. Contenido armónico de voltajes: Recopilación de los valores de VTHD, con una integración de 10
+   minutos en todos los medidores ubicados en los puntos de intercambio del Transmisor con las
+   Empresas Distribuidoras. Posteriormente el SIMEC realiza la comparación de los valores VTHD
+   de cada punto de medición con los VTHD máximos definidos en la siguiente tabla:
+
+                                            Tabla 5.9 Valores de VTHD
+                            LÍMITES PARA CONTENIDO ARMÓNICO DE VOLTAJES (IEEE 519)
+                                    Voltajes de Barras KV         VTHD Máximo (%)
+                                        Vn <= 60 KV                     5.00
+                                    69 KV < Vn <= 161 KV                2.50
+                                        Vn > 161 KV                     1.5
+
+
+2. Desbalance de voltajes y corriente: Recopilación de los datos de desbalance de voltaje y
+   corriente de cada punto de medida y la comparación con el límite admitido; se marcan los
+   puntos de medida que transgreden los límites en cada período de 10 minutos. El límite de
+   desbalance de voltajes es 1,3% y el límite de desbalance de corriente es 3%.
+3. Contenido armónico de corriente: Recopilación de los valores de ITHD, con una integración de
+   10 minutos, para todos los medidores disponibles en los puntos de intercambio del Transmisor
+   con las Empresas Distribuidoras.
+4. Factor de potencia de la carga: Los índices de calidad de este parámetro, son calculados
+   mediante el uso de la energía activa y reactiva disponible en la base de datos del SIMEC
+   (parámetros transaccionales).
+5. Corriente Máxima: Los valores de energía son calculados mediante el uso de la energía activa y
+   reactiva disponible en la base de datos del SIMEC.
+
+
+
+
+                  Figura 5.26 Datos SIMEC del cálculo del uso de la energía activa y reactiva
+138    Informe Anual 2015
+
+
+      Con respecto a la infraestructura de procesamiento, el Módulo de Calidad de Potencia se despliega sobre
+      la plataforma de Hardware, Software de Base, Software de Aplicaciones, Base de datos y equipamiento
+      de campo del actual SIMEC.
+      Arquitectura del SIMEC
+
+
+                    CENACE - SMEC
+                                                                                                             PUESTOS DE OPERACIÓN
+            LL-IB     13/12/2011 V 1.6
+                                                                                                 GPS
+
+
+
+
+                                                                                                          BALANCEADORES
+                                                                                                             DE CARGA
+                                                                                                                              SRV         SRV
+                                                                                                                             PORT 1      PORT 2
+
+
+
+
+                                                                                                              FIREWALL
+                                                                                                                            8 MODEMS    8 MODEMS
+
+                                                                  P6300 EVA
+
+
+
+                    SERVIDOR 8D CLUSTER
+
+
+
+                                                                                                                                                   REGISTRADORES
+                                                                                                                                                       TCP, IP
+                                                                                                                                 REGISTRADORES
+                                      SR1 - SERVIDOR REGISTRADOR 1                                                                  RTC, GSM
+                                      SR2 - SERVIDOR REGISTRADO 2
+                                      SA - SERVIDOR DE APLICACIÓN
+                                      AG - PORTAL WEB DE AGENTES
+                                      SRPRE - SERVIDOR REGISTRADOR PREPRODUCCIÓN
+                                      AGPRE - PORTAL WEB DE AGENTES PREPRODUCCIÓN                            USUARIOS
+                                      WEB CACHE 1                                                             PORTAL
+                                      WEB CACHE 2                                                            AGENTES
+
+
+
+                                                                              Figura 5.27 Arquitectura del SIMEC
+
+      Avance - Actividades Ejecutadas
+        •      Ejecución y desarrollo de la ingeniería de software: especificación funcional, desarrollo, pruebas,
+               puesta en marcha y documentación.
+        •      Desarrollo de las pruebas funcionales y técnicas en sitio (SAT) del nuevo módulo de adquisición de
+               parámetros de Calidad de Potencia en el SIMEC con el acompañamiento de NUCLEO.
+        •      Recepción provisional del nuevo módulo de Calidad de Potencia y verificación de anomalías
+               por el período de un mes en el entorno de producción del SIMEC, incluyendo la recepción de la
+               documentación de manuales de Operación, Instalación y Configuración del SIMEC.
+        •      Recepción definitiva del nuevo módulo de Calidad de Potencia e inicio de la garantía técnica de
+               buen funcionamiento del sistema por el período de doce meses.
+        •      Entrega del nuevo módulo de Calidad de Potencia del SIMEC para su utilización en los procesos técnicos.
+
+      5.8.8. IMPLEMENTACIÓN DE NUEVAS FUNCIONALIDADES Y MEJORAS EN LOS
+             SISTEMAS INFORMÁTICOS DE CENACE
+      Antecedentes: Actualmente para la ejecución de sus procesos cuenta con varios sistemas tecnológicos
+      que permiten por un lado, realizar el registro de datos operativos y por otro, contar con información
+      estadística validada y confiable para cubrir los requerimientos de información tanto de otras áreas del
+      CENACE, como de entidades del sector eléctrico y demás partes interesadas externas.
+      Todos estos sistemas están integrados y facilitan la gestión de información relacionada con: novedades
+      operativas, fallas, mantenimientos, combustibles e información numérica de la operación de los
+      elementos que integran el sistema eléctrico ecuatoriano, así como de las interconexiones internacionales.
+                                                                                                       Informe Anual 2015   139
+
+
+Objetivos:
+  •   Actualizar y mejorar las funcionalidades de los sistemas tecnológicos empleados en la ejecución
+      de los procesos
+  •   Brindar facilidades tecnológicas para ejecutar los procesos diarios con eficacia y eficiencia.
+Características: El Proyecto fue ejecutado con el fin en plasmar desarrollos e ideas innovadoras que son
+el resultado de los procesos diarios para dar tratamiento de la información que es recolectada desde los
+sistemas tecnológicos, esto con el fin de optimizar las herramientas mediante el diseño de algoritmos de
+decisión y técnicas de imputación de datos y para garantizar la validación de la información operativa.
+Atender requerimientos y errores encontrados en los sistemas tecnológicos de CENACE, tanto para el
+análisis de la Operación como de la Operación de Tiempo Real propiamente dicha.
+Alcance del Proyecto: Las mejoras, actualizaciones y nuevas funcionalidades consideran los siguientes
+sistemas tecnológicos:
+  •   BOSNI: Bitácora Operativa del Sistema Nacional Interconectado
+  •   SAF: Sistema de Administración de Fallas
+  •   SAM - SAMWEB: Sistema de Administración de Mantenimientos
+  •   SIVO: Sistema de Información y Validación Operativa
+  •   EMS-BOSNI: Aplicativo de transferencia de eventos del sistema EMS al interfaz de BOSNI.
+  •   BDTRV2: Datos maestros de los sistemas BOSNI, SAF, SAM
+  •   Tablas intermedias BOSNI-SIMEM
+  •   Módulos de administración
+Descripción de las funcionalidades más importantes
+  •   Mejoramiento del sistema EMS-BOSNI considerando la actualización del EMS.
+  •   Implementación de nuevas funcionalidades en el sistema de validación Operativa de la GOP (SIVO)
+  •   Migración de SQL Server 2008 a 2012 en los sistemas de CENACE
+  •   Actualización de SAF considerando las nuevas causales definidas en la normativa vigente y alineada
+      la matriz de causales del Proyecto SIGDE.
+Avance:
+
+                              Tabla 5.10 Avance de los sistemas EMS-BOSNI y SIVO
+                                                   ACTIVIDAD                            CUMPLIMIENTO
+                              Mejoramiento de los sistemas EMS – BOSNI y SIVO
+                              considerando la actualización del sistema de manejo
+                              de energía EMS.
+                                          · Módulo mantenimiento de TAGs
+                                                                                            100 %
+                                          · Especificaciones Funcionales TAGs EMS
+                                          – BOSNI – SIVO.
+                                          · Manual de Instalación, Scripts
+                                          · Códigos fuente
+                              Migración de SQL Server 2008 R2 a SQL 2012 en los
+                              sistemas de CENACE y configuración del módulo de
+                              reportes en entorno WEB.                                      100 %
+                                          · Manual de Instalación, Scripts
+                                          · Códigos fuente
+                              Implementación de nuevas funcionalidades en el
+                              Sistema de Información validada Operativa - SIVO.
+                                         · Manual de Instalación, Scripts
+                                                                                            100 %
+                                         · Códigos fuente
+                                         · Especificaciones algoritmos de validación,
+                                         diagramas implementados
+                              Administración del Sistema de Administración
+                              de fallas, considerando las nuevas causales de la
+                              normativa.
+                                                                                            100 %
+                                           · Módulo de Administración de causales
+                                           · Manual de Instalación, Scripts
+                                           · Códigos fuente
+140    Informe Anual 2015
+
+
+
+      5.8.9. IMPLEMENTACIÓN DE NUEVAS FUNCIONALIDADES Y MEJORAS EN LOS
+             SISTEMAS INFORMÁTICOS DE CENACE
+      Antecedentes: Actualmente para la ejecución de sus procesos cuenta con varios sistemas
+      tecnológicos que permiten por un lado, realizar el registro de datos operativos y por otro, contar
+      con información estadística validada y confiable para cubrir los requerimientos de información
+      tanto de otras áreas del CENACE, como de entidades del sector eléctrico y demás partes interesadas
+      externas.
+      Todos estos sistemas están integrados y facilitan la gestión de información relacionada con:
+      novedades operativas, fallas, mantenimientos, combustibles e información numérica de
+      la operación de los elementos que integran el sistema eléctrico ecuatoriano, así como de las
+      interconexiones internacionales.
+      Objetivos:
+       •    Actualizar y mejorar las funcionalidades de los sistemas tecnológicos empleados en la
+            ejecución de los procesos
+       •    Brindar facilidades tecnológicas para ejecutar los procesos diarios con eficacia y eficiencia.
+      Características: El Proyecto fue ejecutado con el fin en plasmar desarrollos e ideas innovadoras que
+      son el resultado de los procesos diarios para dar tratamiento de la información que es recolectada
+      desde los sistemas tecnológicos, esto con el fin de optimizar las herramientas mediante el diseño
+      de algoritmos de decisión y técnicas de imputación de datos y para garantizar la validación de la
+      información operativa.
+      Atender requerimientos y errores encontrados en los sistemas tecnológicos de CENACE, tanto para
+      el análisis de la Operación como de la Operación de Tiempo Real propiamente dicha.
+      Alcance del Proyecto: Las mejoras, actualizaciones y nuevas funcionalidades consideran los
+      siguientes sistemas tecnológicos:
+       •    BOSNI: Bitácora Operativa del Sistema Nacional Interconectado.
+       •    SAF: Sistema de Administración de Fallas.
+       •    SAM - SAMWEB: Sistema de Administración de Mantenimientos.
+       •    SIVO: Sistema de Información y Validación Operativa.
+       •    EMS-BOSNI: Aplicativo de transferencia de eventos del sistema EMS al interfaz de BOSNI.
+       •    BDTRV2: Datos maestros de los sistemas BOSNI, SAF, SAM.
+       •    Tablas intermedias BOSNI-SIMEM.
+       •    Módulos de administración.
+      Descripción de las funcionalidades más importantes
+       •    Mejoramiento del sistema EMS-BOSNI considerando la actualización del EMS.
+       •    Implementación de nuevas funcionalidades en el sistema de validación Operativa de la GOP
+            (SIVO)
+       •    Migración de SQL Server 2008 a 2012 en los sistemas de CENACE
+       •    Actualización de SAF considerando las nuevas causales definidas en la normativa vigente y
+            alineada la matriz de causales del Proyecto SIGDE.
+                                                                                                           Informe Anual 2015   141
+
+
+Avance:
+
+                             Tabla 5.11 Avance de los sistemas EMS-BOSNI y SIVO
+                                                  ACTIVIDAD                                 CUMPLIMIENTO
+                        Mejoramiento de los sistemas EMS – BOSNI y SIVO considerando
+                        la actualización del sistema de manejo de energía EMS.
+                                    · Módulo mantenimiento de TAGs
+                                    · Especificaciones Funcionales TAGs EMS – BOSNI             100 %
+                                    – SIVO.
+                                    · Manual de Instalación, Scripts
+                                    · Códigos fuente
+
+                        Migración de SQL Server 2008 R2 a SQL 2012 en los sistemas de
+                        CENACE y configuración del módulo de reportes en entorno WEB.
+                                                                                                100 %
+                                   · Manual de Instalación, Scripts
+                                   · Códigos fuente
+
+                        Implementación de nuevas funcionalidades en el Sistema de
+                        Información validada Operativa - SIVO.
+                                   · Manual de Instalación, Scripts
+                                                                                                100 %
+                                   · Códigos fuente
+                                   · Especificaciones algoritmos de validación, diagramas
+                                   implementados
+
+                        Administración del Sistema de Administración de fallas,
+                        considerando las nuevas causales de la normativa.
+                                   · Módulo de Administración de causales                       100 %
+                                   · Manual de Instalación, Scripts
+                                   · Códigos fuente
+
+
+
+
+5.8.10. IMPLEMENTACIÓN DEL SISTEMA DE ADMINISTRACIÓN 				
+        DE MANTENIMIENTOS SAMWEB
+Antecedentes: El CENACE es el encargado de gestionar la programación y ejecución de mantenimientos
+de generación, transmisión y distribución para lo cual actualmente dispone del sistema denominado
+SAM, este permite coordinar la gestión con los participantes del sistema eléctrico ecuatoriano.
+Para atender estos requerimientos de información a nivel externo relacionado con esta planificación
+se emprendió el desarrollo de un aplicativo denominado SAMWEB como una solución que permite al
+usuario realizar esta gestión.
+Objetivos: Poner a disposición de los actores del sistema eléctrico ecuatoriano el Sistema de
+Administración de Mantenimientos a través del internet, con el fin de optimizar la gestión de
+aprobación, autorización y ejecución de mantenimientos.
+Características: Ingreso y administración de las solicitudes de mantenimientos programados y
+emergentes de generación, transmisión, distribución e interconexiones internacionales (*) a través
+de un interfaz WEB con disponibilidad durante las 24 horas.
+
+
+
+
+                     Figura 5.28 Características del Sistema de Administración SAMWEB
+142    Informe Anual 2015
+
+
+        •   Permite realizar el registro de las consignaciones nacionales y locales que las Empresas de
+            Generación, Transmisión y Distribución del Sistema Eléctrico Ecuatoriano, a través de la WEB.
+        •   El sistema permite administrar la solicitud de los mantenimientos tanto programados,
+            emergentes mediatos e inmediatos y sin consignación, dando la facilidad de ejecutar
+            seguimientos y consultas de los mantenimientos teniendo un estatus actual de su
+            mantenimiento.
+        •   Para el seguimiento de mantenimientos, el sistema permite generar alertas y notificaciones
+            en línea mediante correo electrónico y/o consultas al sistema a través de navegadores de
+            internet, el sistema soporta la posibilidad de acceder mediante dispositivos móviles.
+
+                                                  TRANSMISIÓN plan semanal - Mantenimiento Programado
+
+                Notificaciones mediante correos
+                   electrónicos automáticos:
+                  Por etapa y acción sobre el
+                         mantenimiento
+
+
+
+
+                                                                                                         Solicitudes
+                                                                                                          Múltiples
+
+
+
+                                                                                               Busquedas inteligentes:
+                                                                                                  Niveles de voltaje,
+                                                                                                Elementos del SIN de
+                                                                                               acuerdo a la Empresa y
+                                                                                                 unidad de negocio
+
+
+
+
+                                                                Reportes Personalizados:
+                                                                  Reporting Services
+
+              La interfaz filtrada por Empresa
+
+
+                     Figura 5.29 Seguimiento de mantenimientos en el Sistema de Administración SAMWEB
+
+        •   Permite un acceso flexible a la información por parte de CENACE y Empresas Eléctricas, en la gestión
+            de los mantenimientos. Con capacidad de obtención de la información histórica, estadísticas
+            y de estado a través de un portal dedicado, desde su registro hasta la ejecución, postergación
+            suspensión o prorroga de mantenimientos.
+      Avance: El sistema se encuentra al momento entregado por parte del desarrollador y en operación
+      experimental en un ambiente de pruebas con el fin de garantizar un buen desempeño en producción.
+        •   La implementación del sistema SAMWEB sobre una nueva infraestructura tecnológica adquirida
+            por CENACE y parte de la nube privada de CENACE.
+        •   Migración de la base de datos de los sistemas a la nueva plataforma base, entre ellas la base del
+            sistema SAM.
+      La puesta a producción del sistema para uso de los actores del sistema eléctrico ecuatoriano se encuentra
+      planificada para el primer trimestre del año 2016.
+                                                                                           Informe Anual 2015   143
+
+
+5.8.11. PROYECTO DE MIGRACIÓN DE BASES DE DATOS DE LOS SISTEMAS 		
+        DE CENACE ACTIVO - PASIVO A ACTIVO – ACTIVO
+
+Objetivos:
+
+  •   Mejorar el rendimiento de la transaccionalidad de los sistemas de CENACE, las cuales están
+      directamente relacionadas con una óptima gestión de las bases de datos de los sistemas SIVO
+      (Información de Validación Operativa), BOSNI (Bitácora Operativa), SAF (Administración de Fallas),
+      SAM (Administración de Mantenimientos).
+  •   Contar con una mayor escalabilidad de los sistemas e incrementar la capacidad transaccional,
+      debido al gran volumen de información que se maneja diariamente.
+Características: El proyecto contemplo la implementación de la siguiente arquitectura de software.
+  •   SQL Server 2014 R2 HA Database Services
+  •   SQL Server 2014 R2 Integration Services
+  •   SQL Server 2014 R2 Reporting Services
+  •   PI OLEDB Connector
+  •   NET Framework 4.0
+
+
+
+
+                 Figura 5.30 Arquitectura de software para los sistemas SIVO, BOSNI, SAF Y SAM
+
+Descripción de las funcionalidades más importantes:
+  •   El Proyecto permite aprovechar al máximo las inversiones de los activos tecnológicos adquiridos,
+      maximizando la infraestructura actual de producción y no únicamente como un entorno stand-by.
+  •   Actualizar las versiones de las bases de datos para mantener los niveles de soporte y actualizaciones
+      vigentes y perdurables con el aprovechamiento de las capacidades técnicas.
+  •   Disponer en un mismo entorno las bases de datos de los sistemas de la GOP, con el fin de optimizar
+      las transacciones de información y reportería.
+Estado actual: Los sistemas se encuentran en operación de manera exitosa a partir del 14 de julio, fecha
+en la cual se hizo la entrega formal del proyecto de Migración de Base de Datos, implantada sobre la
+nueva infraestructura base asignada para este fin.
+144    Informe Anual 2015
+
+
+
+      5.8.12. ACTUALIZACIÓN DE APLICACIONES DE LA PROGRAMACIÓN OPERATIVA DE
+              CORTO PLAZO
+      Antecedentes: CENACE determinó el requerimiento de complementar y actualizar las aplicaciones
+      computacionales utilizadas en la planificación semanal, el despacho económico de generación y
+      el cálculo del precio ex ante de la energía eléctrica en el mercado eléctrico, para incorporar las
+      modificaciones normativas estipuladas en el mandato constituyente No. 15 y las regulaciones
+      relacionadas emitidas por ARCONEL.
+      Descripción de las funcionalidades más importantes: Desarrollar /actualizar las aplicaciones
+      computacionales de corto plazo y de cálculo del precio de la energía eléctrica, de tal manera que
+      permitan las siguientes funcionalidades:
+       •     Manejo de diferentes escenarios de costos variables de producción que pueden ser utilizados
+             en los casos del despacho económico, redespacho y cálculo del precio ex ante.
+       •     Importación de los estados operativos de las unidades de generación e interconexiones para
+             el cálculo del precio ex ante.
+       •     Importación de la condición de vertimiento de las centrales hidroeléctricas para el cálculo del
+             precio.
+       •     Nueva interface de usuario para visualización y edición de los escenarios de costos variables,
+             estados operativos y condición de vertimiento.
+       •     Posibilidad de calcular el precio ex ante considerando el déficit de energía.
+      Avance: Luego de dos fases de pruebas exhaustivas, el software desarrollado por la consultora PSR
+      de Brasil funciona correctamente en los servidores de CENACE, y se integraron en los sistemas en
+      producción de forma transparente, sin causar problemas en la continuidad operativa de los mismos.
+
+
+      5.9.     GESTIÓN INSTITUCIONAL
+      5.9.1. ACTIVIDADES RELEVANTES
+      Para llevar a cabo una gestión administrativa financiera eficiente es importante considerar algunos
+      de los hitos más importantes que ha realizado CENACE:
+       •     La Asamblea Nacional, de conformidad con las atribuciones que le conﬁere la Constitución de
+             la República y la Ley Orgánica de la Función Legislativa, discutió y aprobó el PROYECTO DE LEY
+             ORGÁNICA DEL SERVICIO PÚBLICO DE ENERGÍA ELÉCTRICA, cuyo contenido fue promulgado en el
+             Tercer Suplemento del Registro Oficial No. 418 del 16 de enero de 2015. Como parte de la estructura
+             del sector eléctrico consta el Operador Nacional de Electricidad – CENACE, como entidad técnica y
+             estratégica adscrita al Ministerio de Electricidad y Energía Renovable.
+       •     Con el propósito de dar cumplimiento a lo que disponen las Disposiciones Transitorias Décima,
+             Décima Primera y el Art. 23, numeral 9 de la LOSPEE, CENACE, en coordinación directa con el
+             Ministerio de Electricidad y Energía Renovable, Secretaría Nacional de Planificación y Desarrollo,
+             Secretaría Nacional de la Administración Pública, Ministerio de Finanzas y del Trabajo, desarrolló
+             los instrumentos administrativos, que le permitirán operar como una entidad pública.
+       •     Mediante oficio No. CENACE-DEJ-2015-0218 de 22 de abril de 2015, el Operador Nacional de Electricidad
+             – CENACE, solicitó que dentro del ámbito de sus competencias del Ministerio de Finanzas, se sirva
+             disponer, si procede, que CENACE, sea incorporado dentro del catálogo institucional en el sistema
+             de Administración Financiera e-SIGEF o, en su defecto se de las directrices que debemos seguir
+             mientras se define la institucionalidad.
+       •     Mediante oficio No. MINFIN-DNCP-2015-0349-O, Las Directora Nacional de Consistencia
+             Presupuestaria del Ministerio de Finanzas, da respuesta a la solicitud de CENACE, conforme el
+             detalle del párrafo precedente, que en lo pertinente expresa “[...] agradeceré se remita a este
+             Despacho el Registro Único de Contribuyente en el que conste la razón social igual a la referida en
+             la base legal de creación, el modelo de gestión institucional y la definición del modelo de gestión
+             financiera a implementarse, posterior a lo cual se procederá con el trámite correspondiente”.
+                                                                                        Informe Anual 2015      145
+
+
+•   La Secretaría Nacional de Planificación y Desarrollo, mediante oficio Nro. SENPLADES-SGTEPBV-
+    2015-0044-OF de 29 abril de 2015, emitió su pronunciamiento respecto de la Institucionalidad del
+    Operador Nacional de Electricidad – CENACE y señala que dicha entidad adoptará la denominación
+    otorgada por la ley o su reglamento y, de manera excepcional, no adoptará ninguna de las figuras
+    de la Función Ejecutiva.
+•   Mediante oficio Nro.SENPLADES-SGTEPBV-2015-0058-OF de fecha 20 de mayo de 2015, la Secretaría
+    Nacional de Planificación y Desarrollo emitió informe favorable a la Matriz de Competencias y
+    Análisis de Presencia Institucional en el Territorio - APIT de las entidades que forman el sector
+    eléctrico, entre las que se encuentra el Operador Nacional de Electricidad - CENACE.
+•   Mediante oficio No. CENACE-DEJ-2015-0282 de 21 de mayo de 2015, el CENACE, da respuesta al oficio
+    No. MINFIN-DNCP-2015-0349-O, adjuntando la Ley Orgánica del Servicio Público de Energía Eléctrica,
+    e informando que los insumos institucionales solicitados del Operador Nacional de Electricidad,
+    se encontraban en proceso de elaboración y validación por las instituciones competentes.
+•   Mediante oficio No. MINFIN-DNCP-2015-0378-O de fecha 27 de mayo de 2015, la Directora Nacional
+    de Consistencia Presupuestaria remite el procedimiento a seguir para que CENACE se incorpore
+    dentro del Catálogo Institucional del e-SIGEF.
+•   Mediante oficio Nro. MEER-DM-2015-0317-OF del 16 de julio de 2015, el Ministerio de Electricidad y
+    Energía Renovable solicita a la Secretaría Nacional de la Administración Pública la aprobación de
+    la Estructura Institucional y la Matriz de Impacto Presupuestario, a fin de que se continúe con el
+    proceso de reforma Institucional ante el Ministerio de Finanzas y Ministerio de Trabajo.
+•   Mediante oficio Nro. MEER-DM-2015-0321-OF del 16 de julio de 2015, el Ministerio de Electricidad
+    y Energía Renovable aprobó el Modelo de Gestión, Estructura Institucional y Matriz de Impacto
+    Presupuestario, a fin de continuar con el proceso de reforma institucional.
+•   Mediante oficio Nro. MEER-DM-2015-0323-OF del 16 de julio de 2015, el Ministerio de Electricidad y
+    Energía Renovable define el Modelo de Gestión Financiera aplicable para CENACE.
+•   Mediante oficio No. CENACE-DEJ-2015-0401 de 17 de julio de 2015, se remite los documentos
+    habilitantes que permitan la creación de CENACE dentro del sistema e- SIGEF, en los cuales se
+    incluye el Modelo de Gestión Financiera aprobado por el MEER.
+•   En base a los compromisos acordados en las reuniones mantenidas con los delegados del ente
+    rector de las Finanzas Públicas, se realizaron las siguientes gestiones en relación a la situación
+    administrativa – financiera:
+    •    Se remitió comunicaciones al Ministerio de Finanzas sobre diferentes temas, entre ellos:
+         Solicitud de designación de Código Institucional; Presentación y envío de información
+         (presupuesto de CENACE y contabilidad de las Transacciones Internacionales de Electricidad);
+         Apertura de la Cuenta en el Banco Central, posterior a comunicación de Finanzas la cual
+         fue motivada por CENACE, Gestión con el Ministerio de Trabajo en lo referente a la creación
+         de cargos del Director Ejecutivo y del Nivel Jerárquico Superior, en proceso; Gestión con
+         SENPLADES para la definición de la Panificación Estratégica Institucional Provisional, ya que
+         no se disponía del Modelo de Gestión y Estructura Institucional aprobado por la Secretaría
+         Nacional de la Administración Pública.
+    •    CENACE ha realizado los requerimientos que le permitan avanzar en los procesos para la
+         operatividad financiera como ente público, mediante las siguientes comunicaciones dirigidas
+         al Ministerio de Finanzas:
+    1.   Oficio No. CENACE- DEJ-2015-0428 de 29 de julio de 215, dirigido a la Doctora Sonia de las
+         Mercedes Proaño Viteri, Subsecretaria de Contabilidad Gubernamental, Subrogante, se solicitó
+         la ceración de los asientos de apertura;
+    2.   Oficio No. CENACE-DEJ-2015-0429 de 29 de julio de 2015, dirigido al Licenciado Carlos Fernando
+         Soria Balseca, Subsecretario de Presupuesto, se solicita la creación de la estructura presupuestaria
+         y programática del “Operador Nacional de Electricidad – CENACE”:
+    3.   Oficio No. SNAP-SNDO-2015-0304-O del 22 de julio de 2015, suscrito por la Subsecretaria Nacional
+         de Desarrollo Organizacional, de la Secretaria Nacional de la Administración Pública, dirigido al
+146     Informe Anual 2015
+
+
+                   Ministro de Finanzas, se solicitó dictamen presupuestario favorable para el diseño de la estructura
+                   institucional de CENACE;
+             4.    Oficio No. CENACE-DAF-2015-0044, de agosto de 2015, dirigido a la Dra. Verónica Dávila, Directora
+                   Nacional del Centro de Servicios del Ministerio de Finanzas, se solicitó una capacitación sobre el
+                   uso y manejo de las siguientes herramientas: e-SIGEF, SPRYN y SBYE;
+             5.    Oficio No. CENACE-DEJ-2015-0504, DE 4 DE SEPTIEMBRE DE 2015 dirigido a la Economista Magdalena
+                   Del Pilar Vicuña Cevallos, Subsecretaria de Contabilidad Gubernamental, se solicitó autorizar
+                   el mecanismo financiero utilizado por CENACE para la Administración de las Transacciones
+                   Internacionales de Electricidad;
+        •     Mediante oficio No. SENPLADES-SPN-DPYP-215-0005-OF del 8 de septiembre de 2015, Ing. Diana Tamara
+              Nacimba Calderón, Directora de Planificación y Presupuesto, puso en conocimiento a la Economista
+              Mónica Alexandra Herrera Jiménez, Directora Nacional de Consistencia Presupuestaria del Ministerio de
+              Finanzas, que SENPLADES a través de la Dirección de Planificación y Presupuesto coordinó con CENACE,
+              desde el mes de julio en la Planificación Estratégica Provisional de la entidad misma que consiste en la
+              generación de elementos orientadores como: Objetivos Estratégicos Institucionales (OEI), Estrategias,
+              Indicadores y Metas (anuales y semestrales). En función de los acuerdos establecidos en la reunión del
+              03 de septiembre de 2015 remitió la Estructura Programática para el 2015 y 2016 a nivel de programa, el
+              mismo que incorpora la creación del programa 55 y 56.
+        •     Mediante oficio Nro. MINFIN-DM-2015-0473 del 23 de septiembre de 2015, el Ministerio de Finanzas,
+              emite dictamen presupuestario favorable a fin de que la Secretaria Nacional de la Administración
+              Pública, en el ámbito de su competencia, apruebe el Diseño de la Estructura Institucional del Operador
+              Nacional de Electricidad – CENACE.
+        •     Mediante oficio Nro. MEER-DM-2015-0446-OF del 06 de octubre de 2015, el Ministerio de Electricidad y
+              Energía Renovable aprueba la Arquitectura Institucional y Estatuto Orgánico de Gestión Organizacional
+              por Procesos del Operador Nacional de Electricidad – CENACE.
+        •     Mediante oficio Nro. SNAP-SNDO-2015-0484-O del 08 de octubre de 2015, la Secretaría Nacional de
+              Administración Pública – SNAP en el ámbito de sus competencias, aprueba el Modelo de Gestión,
+              Diseño de la Estructura Institucional y emite dictamen favorable al proyecto de Estatuto Orgánico de
+              Gestión Organizacional por Procesos del Operador Nacional de Electricidad – CENACE.
+        •     Con fecha 27 de octubre de 2015, una vez aprobada por parte del Ministerio de Finanzas se ha emitido
+              el dictamen presupuestario favorable para el Diseño de la Estructura Institucional, y la creación de
+              la estructura presupuestaria programática (oficio Nro. MINFIN-DM-2015-0473 del 23 de septiembre de
+              2015), el Ministerio de Finanzas aprueba el presupuesto para el período octubre – diciembre de 2015
+              de CENACE a través de la herramienta e-SIGEF.
+        •     Mediante Resolución Administrativa No. DEJ-CENACE-042-2015 del 11 de noviembre de 2015, el Ing.
+              Gabriel Argüello Ríos, Director Ejecutivo del Operador Nacional de Electricidad – CENACE, aprueba el
+              Plan Anual de Contratación correspondiente al año 2015.
+        •     Los movimientos en la herramienta e-SIGEF se iniciaron el 12 de noviembre de 2015, posterior a la
+              aprobación de la Planificación Anual de Contrataciones – PAC Institucional.
+
+
+      5.10. PLANIFICACIÓN ESTRATÉGICA
+        •     En este sentido, la información reportada en el presente informe se la realiza conforme se aprobaron
+              los instrumentos institucionales o se habilitaron las herramientas SIPeIP y ESIGEF:
+        •     Periodo julio – diciembre 2015: información de la operación técnica.
+        •     Periodo octubre – diciembre 2015: información de la ejecución financiera8.
+        •     Dentro de los insumos institucionales CENACE desarrollo la Planificación Estratégica Provisional, a
+              continuación se presentan los elementos orientadores como: Objetivos Estratégicos Institucionales
+              (OEI), Estrategias, Indicadores y Metas.
+
+
+      8 La herramienta ESIGEF fue habilitada en el mes de octubre, y los movimientos se iniciaron el 12 de noviembre de 2015, posterior a
+      la aprobación de la Planificación Anual de Contrataciones – PAC Institucional.
+                                                                                              Informe Anual 2015      147
+
+
+  •        Misión: El Operador Nacional de Electricidad – CENACE es una entidad estratégica del sector eléctrico
+           ecuatoriano, opera y administra el funcionamiento técnico y comercial del Sistema Nacional
+           Interconectado, SNI y de las interconexiones internacionales, con criterios de seguridad, calidad y al
+           mínimo costo posible.
+  •        Visión: Ser un referente de entidad pública, que impulse al desarrollo del sector eléctrico ecuatoriano,
+           siendo protagonista de la transformación de la matriz energética y de la integración eléctrica regional.
+Para alcanzar la visión y la misión se establecieron tres objetivos estratégicos y las estrategias que permitirán
+lograr los objetivos estratégicos se diseñaron para solventar las carencias identificadas en el Diagnóstico
+Institucional de la Planificación Estratégica Provisional, así también se establecieron programas como
+respuesta a las causas identificadas:
+
+          Objetivo Estratégico 1
+
+      •      Incrementar el funcionamiento técnico y comercial del Sistema Nacional
+             Interconectado y de las Interconexiones Internacionales.
+
+          Programa
+
+      •      Administracción técnica y comercial del Sistema Nacional Interconectado e
+             Interconexiones Internacionales.
+
+          Estrategias
+
+      •      Mantener el balance entre la oferta y la demanda de la energía eléctrica de manera continua
+             (24 horas día, los 365 días del año).
+      •      Disminuir el tiempo de desviación del voltaje respecto al rango de los valores normales del
+             sistema eléctrico, de acuerdo ala normativa aplicable.
+      •      Realizar la liquidación comercial de las transacciones nacionales e internacionales de
+             electricidad.
+      •      Presentar información transparente de la administracion de los recursos generados por los
+             participantes del sector eléctrico en la compra y venta de potencia y energía eléctrica.
+
+
+      Objetivo Estratégico 2
+
+      •     Incrementar el funcionamiento técnico y comercial del Sistema Nacional
+            Interconectado y de las Interconexiones Internacionales.
+
+      Programa
+
+      •      Investigación, desarrollo, innovación y/o transferencia tecnológica.
+
+      Estrategias
+
+      •     Realizar la programación de corto, mediano y largo plazo abasteciendo la demanda
+            de energía eléctrica del país al mínimo costo posíble maximizando la generación
+            renovable.
+      •     Mejorar la disponibilidad de los sistemas tecnológicos.
+      •     Mejorar las condiciones que perimiten tener la disponibilidad de las interconexiones
+            internacionales.
+148    Informe Anual 2015
+
+
+
+            Objetivo Estratégico 3
+
+            •       Incrementar el funcionamiento técnico y comercial del Sistema Nacional
+                    Interconectado y de las Interconexiones Internacionales.
+
+            Programa
+
+            •       Investigación, desarrollo, innovación y/o transferencia tecnológica.
+
+            Estrategias
+
+            •       Gestionar adecuadamente los procesos institucionales mediante el uso de
+                    metodologías y herramientas tecnológicas actualizadas; así como, la integración de
+                    sus sistemas de gestión.
+            •       Establecer planes de capacitación de acuerdo a las necesidades institucionales y
+                    desarrollo profesional del talento humano.
+            •       Utilizar la gestión de desempeño como base para el desarrollo del talento humano a
+                    medio y largo plazo.
+            •       Garantizar el uso eficiente de recursos mediante la planificación y ejecución puntual
+                    del presupuesto.
+
+
+      5.11. CUMPLIMIENTO DE LA EJECUCIÓN PROGRAMÁTICA
+      La Planificación Estratégica del Operador Nacional de Electricidad – CENACE incluye la definición de tres
+      objetivos estratégicos; sin embargo, para fines de seguimiento y evaluación de la ejecución presupuestaria
+      se reporta únicamente el OEI1. “Incrementar el funcionamiento técnico y comercial del Sistema Nacional
+      Interconectado y de las Interconexiones Internacionales”, al cual se asocia el programa presupuestario
+      “Administración Central” (001), creado con el objetivo que CENACE continúe sus funciones durante el
+      último trimestre de 2015, financiando las actividades agregadoras de valor, así como las de apoyo y
+      asesoría.
+        •       Objetivos Operativos: Debido al cambio de naturaleza jurídica de CENACE, y el tiempo en el que
+                fue habilitada la herramienta ESIGEF no se realizó un plan operativo como lo establecen los
+                lineamientos públicos; sin embargo CENACE en su esquema privado, contaba con los siguientes
+                objetivos:
+                •     Asegurar el abastecimiento energético del país en las mejores condiciones de seguridad,
+                      calidad, economía y sostenibilidad.
+                •     Contribuir a la transformación de la matriz energética
+                •     Participar proactivamente en el proceso de Integración Regional
+                •     Fortalecer el modelo de gestión hacia una Empresa Pública de Clase Mundial
+        •       Articulación con el Plan Nacional del Buen Vivir
+      Objetivo 11. Asegurar la gestión soberana y eficiente de los sectores estratégicos, en el marco de la
+      transformación industrial y tecnológica.
+      Política 11.1. Reestructurar la matriz energética bajo criterios de transformación de la matriz productiva,
+      inclusión, calidad, soberanía energética y sustentabilidad, con incremento de la participación de energía
+      renovable.
+                                                                                                                                                Informe Anual 2015                  149
+
+
+  •      Principales resultados alcanzados
+
+                                                       Tabla 5.12 Principales resultados alcanzados
+                                         Objetivo Estratégico
+        Objetivo PNBV                                                           Objetivo Operativo                 Resultado alcanzado del Objetivo Operativo
+                                            Institucional
+                                                                                                                 Abastecimiento continuo de la demanda de energía eléctrica
+                                                                                                                 a las empresas distribuidoras. De las 8760 horas del año, se
+                                                                                                                 abasteció en promedio del sistema eléctrico un total de 8753,61
+Objetivo 11. Asegurar la gestión                                                                                 horas. (99,93%)
+                                     Incrementar el funcionamiento      *Asegurar el abastecimiento energético
+soberana y eficiente de los
+                                     técnico y comercial del Sistema    del país en las mejores condiciones      Producción de 6456,5 MWh con energía renovable en el segundo
+sectores estratégicos, en el marco
+                                     Nacional Interconectado y de las   de seguridad, calidad, economía y        semestre de 2015.
+de la transformación industrial y
+                                     Interconexiones Internacionales.   sostenibilidad.                          Alta disponibilidad del enlace de interconexión entre el sistema
+tecnológica.
+                                                                                                                 eléctrico ecuatoriano y colombiano (99,98%) en el segundo
+                                                                                                                 semestre de 2015, lo cual permite la exportación e importación
+                                                                                                                 de energía.
+
+
+
+
+5.12. MODELO DE GESTIÓN CENACE
+CENACE cuenta con un Sistema de Gestión de Calidad certificado en la Norma ISO 9001, desde
+el año 2003 habiendo sido el CENACE la primera empresa del sector eléctrico en obtener dicha
+certificación. La implantación del Modelo de Excelencia Empresarial Malcolm Baldrige, le ha
+significado a CENACE la obtención de la Medalla de Oro a la Excelencia otorgada por la Corporación
+Ecuatoriana de la Calidad Total en el año 2007. Además es stakeholder del Global Reporting
+Iniciative, GRI, obteniendo la calificación “A”, en su reporte de sostenibilidad presentado en
+el año 2013 siendo esta la evaluación más alta que otorga este organismo a las empresas que
+realizan su reporte sin verificaciones externas. En el 2013 también se obtuvo la Certificación en
+Responsabilidad Social CSR:2011.2.
+Con este camino recorrido, CENACE decidió postularse para el Premio Nacional de Calidad y
+presentó su reporte en diciembre 2014; el 13 de febrero de 2015 la Corporación Ecuatoriana de la
+Calidad Total comunica que CENACE obtuvo el PREMIO NACIONAL DE CALIDAD DE ECUADOR 2014,
+obteniendo una evaluación superior a 500 puntos, siendo este el mayor reconocimiento a nivel
+nacional, ya que es un sistema de calidad que responde a la expectativa y a los desafíos de una
+nueva era de apertura de los mercados, de la expansión del conocimiento y de la competitividad,
+en un mundo globalizado.
+
+
+
+
+                                      Figura 5.31 Ceremonia de premiación Premio Nacional de Calidad
+150    Informe Anual 2015
+
+
+
+      5.13. PARTICIPACIÓN CIUDADANA
+      CENACE en su afán de brindar servicios de calidad a la ciudadanía en general, y de manera directa a sus clientes:
+      empresas generadoras, el transmisor y distribuidoras de energía eléctrica, ha considerado la información
+      (solicitudes, sugerencias y quejas) del sitio web de CENACE, menú CONTACTO para conocer, analizar y efectuar
+      acciones, a fin de mejorar los procesos internos de la organización y su relación con el entorno.
+      El tiempo promedio de atención registró un decremento de 8 a 3 días, en comparación del primer con
+      el segundo semestre del 2015.
+      Los temas requeridos, en general se relacionaron a solicitudes de información técnica, plazas de
+      trabajo, proyectos de titulación y consultas de proveedores.
+      La difusión y comunicación de la gestión institucional de CENACE se ha realizado a través de medios
+      digitales, gratuitos como la página web y twitter institucional.
+
+
+      5.14. TRANSPARENCIA Y ACCESO A LA INFORMACIÓN PÚBLICA DE LA
+            GESTIÓN INSTITUCIONAL Y DE SU RENDICIÓN DE CUENTAS
+      Con la promulgación de la Ley Orgánica del Servicio Público de Energía Eléctrica – LOSPEE, cambió la
+      naturaleza jurídica de CENACE durante el año 2015 por lo que a partir del mes de noviembre de 2015,
+      CENACE ha incluido en su portal web el menú TRANSPARENCIA en cumplimiento a la Ley Orgánica de
+      Transparencia y Acceso a la Información Pública (LOTAIP).
+
+
+      5.15. SITUACIÓN DE LOS INGRESOS
+      Análisis de los Ingresos: Ejecución ingresos periodo octubre – diciembre 2015 por fuente de financiamiento.
+
+                                   Tabla 5.13 Ejecución de ingresos octubre – diciembre 2015
+                         FUENTE DE                                                   % EFECTIVIDAD JUSTIFICACIÓN %
+                                        INICIAL      CODIFICADO       RECAUDADO
+                      FINANCIAMIENTO                                                  RECAUDADO      RECAUDADO
+                                                                                                    Saldos disponibles de
+                            002            0           3 056 871,00   4 500 000,00        147,21%   caja, alícuotas y otros
+                                                                                                           servicios
+                                                                                                      Anticipos de años
+                            998            0            131 608,09     131 608,09           100%
+                                                                                                          anteriores
+                           TOTAL                       3 188 479,09   4 631 608,09        145,26%
+
+
+                                                                                     4.631.608,09
+                                                                                       145,26%
+
+
+
+
+                                               3.188.479,09
+
+
+
+
+                                               CODIFICADO                            RECAUDADO
+
+                                   Figura 5.32 Ejecución de ingresos octubre – diciembre 2015
+
+      Durante el período octubre – diciembre 2015 se ha recaudado $4 631 608,09 que representa el 145,26% en
+      relación al presupuesto codificado que asciende a $ 3 188 479,09.
+      Como se puede observar CENACE recaudó más de lo que el Ministerio de Finanzas presupuestó, debido a
+      que el Operador contaba con saldos disponibles de caja, los cuales fueron transferidos de la cuenta del
+      banco privado a la cuenta del Banco Central público.
+                                                                                                                             Informe Anual 2015   151
+
+
+5.16. SITUACIÓN DE LOS GASTOS
+Análisis de la ejecución de los gastos a nivel de:
+  •   Grupo de gasto
+
+                              Tabla 5.14 Ejecución por grupo de gasto octubre – diciembre 2015
+                                                                                            %            SALDO POR
+                            GRUPO DE GASTO           CODIFICADO       DEVENGADO
+                                                                                        EJECUTADO        DEVENGAR
+                          51 GASTOS EN PERSONAL       1 190 081,53     1 187 681,53       99,80%            2 400,00
+
+                            53 BIENES Y SERVICIOS
+                                                      1 542 041,10     1 066 000,38       69,13%           476 040,72
+                                 DE CONSUMO
+
+                              57 OTROS GASTOS
+                                                       28 989,00         9 495,48         32,76%            19 493,52
+                                 CORRIENTES
+
+                             84 BIENES DE LARGA
+                                                       832 612,07       523 379,33        62,86%           309 232,74
+                                  DURACIÓN
+
+                                TOTAL GASTOS          3 593 723,70     2 786 556,72       77,54%           807 166,98
+
+
+
+
+               84 BIENES DE LARGA DURACIÓN
+                                    62,86%                                                           51 GASTOS EN PERSONAL
+                                                                                                     99,80%
+
+
+
+                57 OTROS GASTOS CORRIENTES
+                                    32,76%
+
+
+                                                                                                     53 BIENES Y SERVICIOS DE CONSUMO
+                                                                                                     69,13%
+
+
+
+
+                   Figura 5.33 Presupuesto ejecutado por grupo de gasto octubre – diciembre 2015
+
+El resultado de la ejecución del presupuesto en el período indicado anteriormente, se debió a que
+CENACE en su transformación a Institución Pública inició la operación en el Sistema Integrado de
+Gestión Financiera e-SIGEF a finales del mes de octubre de 2015, con la aprobación del presupuesto
+que debía ejecutar, en este contexto la aprobación del Plan Anual de Contratación Pública se
+realizó el 11 de noviembre de 2015, que permitía el inicio de los procesos de contratación pública
+correspondiente.
+  •   Ejecución de fuentes de financiamiento
+
+                      Tabla 5.15 Ejecución de fuentes de financiamiento octubre – diciembre 2015
+                               FUENTE DE                                                                SALDO POR
+                                                    CODIFICADO       DEVENGADO        % EJECUTADO
+                            FINANCIAMIENTO                                                              DEVENGAR
+                                 FUENTE 001         3 462 115,61     2 654 948,63        76,69%           807 166,98
+
+                                 FUENTE 998          131 608,09       131 608,09        100,00%              0,00
+
+                                TOTAL GASTOS        3 593 723,70     2 786 556,72        77,54%           807 166,98
+
+
+
+
+                                      FUENTE 998                                                    FUENTE 001
+                                         100,00%                                                    76,69%
+
+
+
+
+            Figura 5.34 Presupuesto ejecutado por fuente de financiamiento octubre – diciembre 2015
+
+Como se puede apreciar en los gráficos anteriores, los niveles de ejecución a nivel de fuente de
+financiamiento estuvieron por encima del 70%.
+152    Informe Anual 2015
+
+
+        •     Ejecución de programas presupuestarios
+
+                           Tabla 5.16 Ejecución de programas presupuestarios octubre – diciembre 2015
+                                                                                                                             SALDO POR
+                                 PROGRAMA             CODIFICADO             DEVENGADO             % EJECUTADO               DEVENGAR
+                               01 ADMINISTRACION
+                                    CENTRAL
+                                                       3 593 723,70           2 786 556,72                 77,54%            807 166,98
+
+                                 TOTAL GASTOS          3 593 723,70           2 786 556,72                 77,54%            807 166,98
+                                                                                    1
+
+                                                                               77,54%
+
+
+
+
+                                                                          EJECUTADO
+                                                                  (01 ADMINISTRACIÓN CENTRAL)
+
+
+                      Figura 5.35 Presupuesto ejecutado a nivel de programas octubre – diciembre 2015 (%)
+
+      A nivel de asignación del presupuesto codificado por programas el presupuesto se ejecutó en un 77,54%
+      en el período octubre a diciembre 2015; correspondiente al programa 01 Administración Central.
+        •     Justificativo de principales modificaciones de incremento al presupuesto institucional
+
+            Tabla 5.17 Principales modificaciones de incremento al presupuesto institucional octubre - diciembre 2015
+                                        FUENTE DE              PRESUPUESTO
+                                                                                            AUMENTOS             CODIFICADO
+                                     FINANCIAMIENTO              ASIGNADO
+                                         FUENTE 001                   0,00                  3 462 115,61            3 462 115,61
+
+                                         FUENTE 998                   0,00                   131 608,09             131 608,09
+
+                                        TOTAL GASTOS                  0,00                  3 593 723,70            3 593 723,70
+
+
+
+                                                                             3.593.723,70            3.593.723,70
+
+
+
+
+                                                        0,00
+
+
+                                                   PRESUPUESTO               AUMENTOS               CODIFICADO
+                                                     ASIGNADO
+
+
+            Figura 5.36 Principales modificaciones de incremento al presupuesto institucional octubre – diciembre 2015
+
+      El Operador Nacional de Electricidad – CENACE accedió al sistema e-SIGEF a finales del mes de
+      octubre, motivo por el cual el Ministerio de Finanzas realizó una modificación aumentando el
+      presupuesto asignado de $0,00 a $2.280.210,00, debido a que CENACE tenía obligaciones pendientes
+      de pago, gestionó el incremento de presupuesto por un monto de $1 181 905,61, autorizado por el
+      Ministerio de Finanzas.
+
+
+      5.17. SITUACIÓN DE LA EJECUCIÓN DE LA INVERSIÓN
+      El Operador Nacional de Electricidad – CENACE posee solo un Programa de Ejecución, 01 Administración
+      Central el cual maneja solo el GASTO PERMANENTE. En este sentido la institución no realizó gastos
+      de inversión.
+                                                                                            Informe Anual 2015   153
+
+
+5.17.1. PROCESOS DE CONTRATACIÓN Y COMPRAS PÚBLICAS DE BIENES Y 		
+        SERVICIOS
+Con la aprobación del Plan Anual de Contratación Institucional correspondiente al año 2015, se ejecutaron
+los siguientes procesos de contratación:
+
+                  Tabla 5.18 Procesos de contratación y compras públicas de bienes y servicios
+                                                          ESTADO ACTUAL
+                                TIPO DE           Adjudicados           Finalizados
+                             CONTRATACIÓN
+                                                Número     Valor      Número     Valor
+                                                 Total     Total       Total     Total
+                              Ínfima Cuantía      29      61.061,95     29      61.061,95
+
+                              Subasta Inversa
+                                                  6       94.319,64     6       94.319,64
+                                Electrónica
+
+                             Régimen Especial     2       72.333,93     2       72.333,93
+

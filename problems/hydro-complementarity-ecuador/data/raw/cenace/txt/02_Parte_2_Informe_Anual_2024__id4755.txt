@@ -1,0 +1,1757 @@
+2. TRANSACCIONES COMERCIALES
+        ADMINISTRACIÓN TÉCNICA Y COMERCIAL DE LAS
+        TRANSACCIONES DE BLOQUES ENERGÉTICOS
+Conforme lo establece el artículo 20 de la Ley Orgánica del Servicio Público de Energía
+Eléctrica – LOSPEE, el Operador Nacional de Electricidad - CENACE, actúa como
+administrador comercial de las transacciones de bloques energéticos. Así también, con
+base en las atribuciones y deberes definidos en la Ley, CENACE se encarga de administrar
+técnica y comercialmente las transacciones internacionales de electricidad en
+representación de los participantes del sector eléctrico.
+
+En este sentido, CENACE es el encargado de registrar, liquidar, administrar técnica y
+financieramente las transacciones comerciales entre los participantes mayoristas del
+sector eléctrico e interconexiones internacionales de electricidad. Además, controla los
+movimientos financieros del sector, procurando su desarrollo permanente.
+
+CENACE, como representante de los participantes del sector eléctrico frente a las
+Transacciones Internacionales de Electricidad – TIE, dentro del marco supranacional de
+la Comunidad Andina para el Intercambio de electricidad, actúa como “Administrador del
+Mercado Ecuatoriano” quien mantiene suscrito desde el 2003 un acuerdo comercial con el
+Administrador del Mercado Colombiano - XM Expertos en Mercados, para la liquidación
+de manera coordinada de las Transacciones Internacionales de Electricidad de Corto
+Plazo, así como para las actividades de administración, facturación, cobro y pago de las
+garantías y de las transacciones por parte de los Administradores de Mercado, todo ello
+enmarcado en la Ley aplicable.
+
+Así mismo, desde el 2004 surge el proyecto de integrar los sistemas nacionales por medio
+de la interconexión eléctrica binacional entre Ecuador y Perú, teniendo como beneficio
+principal eliminar la emergencia eléctrica en la zona sur del Ecuador, específicamente en
+la ciudad de Machala, para años posteriores.
+
+
+
+
+                                                                                            89
+                                                                                            Página
+                    Figura 2. 1 Circuito Transaccional Técnico-Económico
+
+En el circuito transaccional técnico – económico, las transacciones comerciales son el final
+del proceso, que luego de la operación en tiempo real determinan las remuneraciones y
+los pagos que deben efectuarse entre los Participantes Mayoristas del Sector Eléctrico -
+PMSE por la prestación de los Servicios de Energía Eléctrica incluyendo las Transacciones
+Internacionales de Electricidad.
+
+
+
+
+               PARTICIPANTES EN LA ADMINISTRACIÓN TÉCNICA Y
+              COMERCIAL
+
+   TRANSACCIONES DE GENERACIÓN Y AUTOGENERACIÓN
+
+La liquidación de la generación de energía, se realiza en función de los contratos regulados
+que mantienen suscritos los generadores con cada una de las empresas distribuidoras,
+los contratos bilaterales con la demanda no regulada o, en el caso de la generación no
+convencional, la liquidación se realiza conforme la tarifa establecida en la normativa
+aplicable.
+
+Para el caso de la autogeneración, las transacciones corresponden a los excedentes de
+energía, mismos que son liquidados en función a la tarifa establecida en los contratos
+regulados que mantienen suscritos con las empresas de distribución.
+                                                                                               90
+                                                                                               Página
+   TRANSACCIONES DE TRANSMISIÓN
+
+El transmisor debe permitir el libre acceso de terceros a su sistema, en los términos que
+se establezcan en la regulación correspondiente, y el reconocimiento económico para la
+actividad de transmisión se realiza sobre la base de la tarifa fija de transmisión definida
+por la Agencia de Regulación y Control de Electricidad – ARCONEL, en el análisis y
+determinación del costo del servicio público de energía eléctrica. En 2024 se registra un
+único transmisor que es la Unidad de Negocio TRANSELECTRIC de CELEC EP.
+
+   TRANSACCIONES DE DISTRIBUCIÓN Y COMERCIALIZACIÓN
+
+La actividad de distribución y comercialización de energía eléctrica, es realizada por el
+Estado, a través de personas jurídicas debidamente habilitadas. Es obligación de las
+empresas de distribución, expandir su sistema en función de los lineamientos para la
+planificación que emita el Ministerio de Energía y Minas, para satisfacer la demanda de
+servicio de electricidad requerida dentro de su área de concesión (área geográfica).
+
+   TRANSACCIONES CON GRANDES CONSUMIDORES
+
+En el mercado eléctrico ecuatoriano se registran dos grandes consumidores, Novopan y
+Empaqplast, los cuales iniciaron su operación en febrero 2018 y abril 2019,
+respectivamente, tras suscribir un contrato bilateral con la empresa Hidalgo & Hidalgo S.A.
+(actualmente HHECO S.A.) y ECOLUZ S.A.
+
+   TRANSACCIONES INTERNACIONALES
+
+Son transacciones horarias entre los mercados de corto plazo de los países
+interconectados por uno o más enlaces internacionales. Las condiciones de operación, así
+como los aspectos comerciales de liquidación de las mismas, se encuentran establecidas
+en el Acuerdo Operativo y Acuerdo Comercial, respectivamente; siendo el CENACE, el
+Administrador del Mercado Ecuatoriano en representación de los participantes del sector
+eléctrico. En el caso de Colombia, el Administrador de Mercado es XM Compañía de
+Expertos en Mercados.
+
+Las TIE son producto del despacho económico coordinado y efectuado por los operadores
+de los sistemas de los países interconectados, y se originan por la diferencia de precios
+entre los nodos terminales de los enlaces internacionales.
+
+La coordinación de los despachos económicos entre países, tiene en cuenta la oferta
+disponible y la demanda internacional, en los extremos del enlace, para la programación
+de los recursos de generación y transmisión de cada país; es decir, si las condiciones de     91
+precio y demanda garantizan una importación a menor costo de aquella producida
+                                                                                              Página
+localmente sin poner en riesgo las condiciones operativas del sistema, se procede con la
+importación y en el mismo sentido con las propuestas de exportación.
+
+Con el propósito de garantizar el pago de las TIE, se establece un esquema de garantías
+financieras que permite al CENACE, cumplir con las obligaciones económicas derivadas
+de estas transacciones. El esquema de garantías es un prepago semanal, a través del
+cual el Administrador del Mercado Exportador recibe, en la semana anterior al de la
+operación, el monto estimado de las transacciones de la semana de operación.
+
+Para el caso de la interconexión con Perú, las transacciones se las realiza a través de
+contratos bilaterales suscritos entre Participantes Habilitados. Para el Ecuador el
+Participante Habilitado es la Corporación Eléctrica del Ecuador – CELEC EP (Resolución
+Nro. CONELEC 065/12).
+
+En este contexto, los intercambios de electricidad entre ambos países están limitados a la
+existencia de excedentes de potencia y energía que no sean requeridos por los países
+para atender su demanda interna, mantener la reserva y salvaguardar la seguridad y
+calidad de suministro conforme la normativa aplicable. La administración técnica de los
+intercambios con Perú la realiza CENACE en coordinación con el Operador COES y la
+liquidación comercial de los contratos bilaterales la realiza el Participante Habilitado sobre
+la base de la información operativa publicada por el CENACE.
+
+
+
+
+               ASPECTOS COMERCIALES DEL FUNCIONAMIENTO DEL
+              SECTOR ELÉCTRICO
+
+El artículo 49 de la LOSPEE, establece que la compra y venta de energía eléctrica que se
+realice entre los participantes del sector eléctrico a través de contratos, así como las
+transacciones de corto plazo, serán liquidadas por el Operador Nacional de Electricidad –
+CENACE conforme la normativa expedida para el efecto.
+
+Con base en esta competencia, el Operador Nacional de Electricidad determina los valores
+que deben cobrar y pagar cada participante mayorista del sector. En este ámbito se tienen
+transacciones comerciales a través de bloques de energía considerados en: contratos
+regulados; contratos bilaterales; generación no convencional; transacciones de corto plazo
+para servicios complementarios y cierre del mercado; y, transacciones internacionales de
+electricidad.
+
+Se denomina contratos regulados a los contratos para la compraventa de energía eléctrica
+suscritos por los generadores o autogeneradores con las empresas de distribución en              92
+                                                                                                 Página
+forma proporcional a la demanda regulada (energía para usuarios finales) de cada una de
+ellas. Esto significa que los contratos que finalmente suscriban las empresas eléctricas de
+distribución con empresas de generación y autogeneración públicas y privadas, se
+liquidarán bajo las condiciones de precios establecidos en los contratos regulados. En este
+esquema comercial de participación de contratación regulada, se considera también a la
+generación de propiedad de la distribuidora, denominada “generación no escindida”.
+
+En cuanto a los contratos bilaterales, son aquellos contratos para la compraventa de
+energía eléctrica suscritos entre los generadores o autogeneradores privados con los
+grandes consumidores.
+
+El esquema transaccional en el ámbito mayorista, distingue también la participación de
+generadores no convencionales que poseen tarifa preferente, y la liquidación comercial es
+cubierta por todas las empresas de distribución en forma proporcional a la demanda
+regulada de cada una de ellas.
+
+Para la valoración económica de la producción de los generadores que poseen contratos
+regulados y generadores no escindidos se determina un cargo fijo y un cargo variable,
+considerando los siguientes criterios:
+
+    a. El cargo fijo es liquidado independientemente de si el generador es o no
+       despachado por el CENACE, siempre y cuando se mantenga disponible, cuyo
+       valor es determinado por el ARCONEL en los estudios tarifarios para el caso de
+        generadores públicos o establecido en los contratos regulados para el caso de los
+        generadores privados.
+
+    b. Los cargos variables, que en el caso de los generadores públicos corresponden a
+       los costos variables de producción y son liquidados de acuerdo con la producción
+        de energía eléctrica medida.
+
+Todas las transacciones comerciales que se establecen para cada uno de los participantes
+del sector eléctrico en el ámbito mayorista, están basadas en la Ley Orgánica del Servicio
+Público de Energía Eléctrica, y las regulaciones vigentes relacionadas con los aspectos
+comerciales expedidas por la Agencia de Regulación y Control de Electricidad –
+ARCONEL. El esquema de participación transaccional se lo puede visualizar en la
+siguiente figura.
+
+
+
+
+                                                                                              93
+                                                                                              Página
+           Figura 2. 2 Esquema de participación transaccional en el ámbito mayorista
+
+
+
+
+               INGRESO DE NUEVOS PARTICIPANTES AL SECTOR
+              ELÉCTRICO
+
+La incorporación de nuevos participantes en el ámbito comercial mayorista está sujeta a
+la habilitación por parte del Ministerio Rector a través del otorgamiento de un Título
+Habilitante y al cumplimiento de la normativa vigente emitida por la Agencia de Regulación
+y Control de Electricidad. La verificación del cumplimiento de los requisitos normativos es
+competencia de la ARCONEL. En este contexto, una vez que el Regulador emite el
+pronunciamiento de habilitación de un nuevo participante, CENACE, conforme sus
+competencias, procede a la inclusión de la empresa en los procesos de planificación,
+operación y transacciones comerciales.
+
+En el caso del ingreso de nuevas centrales de autogenaración o generación, el Operador
+Nacional de Electricidad verifica que el generador cumpla con el proceso de ingreso para
+nuevas centrales de generación, en apego a la normativa vigente, y una vez recibida la
+habilitación por parte del Regulador, declara el inicio de la operación comercial de las
+nuevas centrales.
+
+En relación a la demanda, en 2024 también iniciaron su participación en el esquema
+                                                                                              94
+                                                                                              Página
+transaccional del sector eléctrico 26 nuevos puntos de consumo propio de
+autogeneradores incorporados. La cantidad de elementos que han sido incorporados a las
+transacciones comerciales a nivel mayorista durante el 2024, se visualiza en la siguiente
+figura.
+
+                                                                              CENTRALES DE
+                                                                             GENERACIÓN 6…
+
+                                                                       PUNTOS DE ENTREGA 5
+                                    CONSUMOS                                  6,49%
+                                    PROPIOS 26
+                                      33,77%
+                                                                           GRANDES
+                                                                         CONSUMIDORE…
+
+                                               GRUPOS
+                                           ELECTRÓGENOS 40
+                                                51,95%
+
+
+
+
+                Figura 2. 3 Incorporación de elementos por tipo de participante.
+
+De las incorporaciones en el esquema transaccional del sector eléctrico; el 33,77 % (26)
+corresponde a la inclusión de consumos propios de autogeneradores; el 7,79 % (6) al
+ingreso en operación comercial de centrales de generación; y, el 6,49 % (5) a puntos de
+entrega de las empresas de distribución.
+
+En 2024, debido al déficit energético y al estado de emergencia en el sector eléctrico, las
+empresas de distribución, en el ámbito de sus competencias, calificaron generadores de
+energía denominados “Grupos Electrógenos”, los cuales representan el 51,95 % (40) de
+las incorporaciones del año.
+
+En relación a la incorporación de consumos propios de autogeneradores, el 46,15 % del
+total de nuevos consumos pertenece a Hidronormandía de acuerdo al siguiente detalle:
+
+                                                   HIDROALTO
+                  HIDROSANBARTOLO
+                                                      7,69%
+                        3,85%
+
+                   EPMAP
+                    7,69%
+                                                                     HIDROABANICO
+                                                                         23,08%
+
+
+
+
+                               HIDRONORMANDIA
+                                    46,15%
+
+
+                                                               HUAYQUICHUMA
+                                                                  11,54%                      95
+            Figura 2. 4 Incorporación de consumos propios por autogenerador, 2024             Página
+Es responsabilidad de las Empresas Eléctricas de Distribución, expandir su sistema en
+función de los lineamientos para la planificación que emita el Ministerio de Energía y Minas,
+con el fin de satisfacer la demanda de electricidad requerida dentro de su área de
+concesión (área geográfica). La siguiente tabla muestra el número de incorporaciones de
+puntos de entrega de energía a las empresas de distribución abastecidas desde el S.N.I.
+
+           Tabla 2. 1 Incorporación de puntos de entrega de empresas de distribución
+
+
+              EMPRESAS DE DISTRIBUCIÓN                  INCORPORACIONES
+
+
+                  CNEL EP UN Guayaquil                  PLAYAS GUAYAQUIL
+
+                 CNEL EP UN Santa Elena                      LEONCITO
+
+                  CNEL EP UN Guayaquil                 CHONGÓN - LEONCITO
+
+                  CNEL EP UN Guayaquil               CNEL LINEA 03 GUAYAQUIL
+
+                  CNEL EP UN Guayaquil               PORSORJA 1 GUAYAQUIL
+
+                 E. E. Regional Centro Sur            CUENCA 3 BAHÍA LIMÓN
+
+              CNEL EP UN Guayas Los Ríos              DOS CERRITOS L2 MÓVIL
+
+                   CNEL EP UN Milagro                        MILAGRO7
+
+                  CNEL EP UN Guayaquil               POSOSRJA MOVIL GUAYAS
+
+                   CNEL EP UN Milagro                E.E. MILAGRO (EMELGUR)
+
+
+En la siguiente tabla se muestra el detalle del registro de modelación y parametrización de
+los puntos de entrega de energía del S.N.I. en el 2024, los cuales se han incorporado en
+la liquidación de las transacciones comerciales de las referidas Empresas Eléctricas de
+Distribución.
+
+De manera general, el registro de codificación para los participantes del sector eléctrico
+de los puntos de medición y elementos del Sistema Nacional Interconectado e
+Interconexiones Internacionales utilizados, se encuentra publicado y disponible en el
+Sistema de Información del Mercado Eléctrico Mayorista – SIMEM, que es la plataforma a
+través de la cual el Operador pone en conocimiento de los participantes mayoristas del
+sector eléctrico e Instituciones relacionadas, los resultados de las transacciones de
+                                                                                                96
+                                                                                                Página
+energía en bloque y de las interconexiones internacionales de electricidad.
+              Tabla 2. 2 Incorporación de alimentadores de empresas de distribución
+
+
+
+                   ALIMENTADORES POR EMPRESA DE DISTRIBUCIÓN
+
+
+
+
+                                                                     EMPRESA DE
+   FECHA              CÓDIGO
+                                             NOMBRE
+   INICIO         ALIMENTADOR
+                                                                    DISTRIBUCIÓN
+
+
+
+
+   1/2/2024         ELE069-LE01        CHONGÓN-LEONCITO         CNEL EP UN Guayaquil
+
+
+
+
+   1/2/2024         ELE069-LE02             LEONCITO           CNEL EP UN Santa Elena
+
+
+
+                                         CUENCA 3 BAHÍA
+   9/2/2024         CUE069-LI03                                 E. E. Regional Centro Sur
+                                              LIMÓN
+
+
+                                         DOS CERRITOS L2       CNEL EP UN Guayas Los
+  23/3/2024        DCM069-DC01
+                                              MÓVIL                       Ríos
+
+
+
+  24/3/2024        DUR069-MI07              MILAGRO 7             CNEL EP UN Milagro
+
+
+
+
+        TRANSACCIONES EN EL SISTEMA NACIONAL
+        INTERCONECTADO
+                 TRANSACCIONES COMERCIALES
+                 TRANSACCIONES COMERCIALES DE LOS PRODUCTORES
+
+Desde el lado de la producción, durante el 2024 se han liquidado un total de 1.498,97
+millones de dólares, mismo que contempla la inclusión del aporte de generación propia,
+emitido por los grupos electrógenos desde septiembre de 2024. Y siendo la liquidación en
+contratos regulados la que presenta el mayor porcentaje con el 60,87 %. Ver detalle en el
+Anexo 2.3.
+                                                                                            97
+                                                                                            Página
+                                                                                                                      179,65                           182,40
+                                                                                                             152,71                           153,90
+
+
+
+
+MILLONES USD
+                                                      130,30
+                                                                                                                                    118,21
+                              106,18                             105,61     102,15              98,48
+                                          87,00                                         82,38
+
+
+
+
+                      Ene.               Feb.         Mar.       Abr.       May.       Jun.      Jul.        Ago.     Sep.         Oct.      Nov.       Dic.
+
+                                       Aporte por Generador Propio No Regulado                           Importación Colombia
+                                       Importación Perú (miles USD)                                      Gen. No Escindida
+                                       Servicios Complemen.                                              Generación No Convencional
+                                       Aporte por Generador Propio Regulado                              Contratos Regulados
+                                       Energía Previa a Aplicación de Contratos                          Mercado Corto Plazo
+                                       Total
+
+
+                                          Figura 2. 5 Transacciones comerciales de los productores en millones de dólares, 2024
+
+
+
+
+                                                         TRANSACCIONES COMERCIALES DE LA DEMANDA
+
+                                 Desde la perspectiva de la demanda, y en concordancia con la producción, la liquidación
+                                 por contratos regulados representa el 55,46 % del valor total, seguida por los servicios
+                                 complementarios, la tarifa fija de transmisión y la generación de las distribuidoras. Para
+                                 más detalles, ver Anexo 2.4.
+
+                                                                                                                      192,85
+                                                                                                                                                              190,60
+                                                                                                            165,96                           159,36
+                                                        144,38                                                                    128,19
+                                                                   120,13
+
+
+
+
+               MILLONES USD
+                                 119,68                                       116,13            111,75
+                                           101,05                                       97,31
+
+                                                                                                                                                                ctvsUSD
+
+
+
+
+                                Ene.           Feb.     Mar.       Abr.      May.       Jun.      Jul.       Ago.     Sep.        Oct.       Nov.      Dic.
+                                 Contratos Regulados                               Importación Colombia                         Exportación Perú (millones USD)
+                                 Gen. No Escindida                                 Importación Perú (miles USD)                 Tarifa de Transmisión
+                                 Exportación Colombia                              Generación No Convencional                   Servicios Complemen.
+                                 Mercado Corto Plazo                               Total                                                                                  98
+                                                                                                                                                                          Página
+                                               Figura 2. 6 Transacciones comerciales de la demanda en millones de dólares, 2024
+                                  TRANSACCIONES                      COMERCIALES                  DE             SERVICIOS
+                                 COMPLEMENTARIOS
+
+               La liquidación de servicios complementarios comprende la energía vendida en las
+               transacciones de corto plazo (déficit de excedentes, consumo de auxiliares), generación
+               no convencional, IVA de combustibles.
+
+               En el período enero – diciembre 2024, en cumplimiento a las disposiciones dadas por la
+               Agencia de Regulación y Control de Electricidad (ARCONEL), la liquidación de la energía
+               consumida por los generadores o autogeneradores, desde la red de transmisión o
+               distribución para consumos de servicios auxiliares, se valora utilizando el costo horario de
+               la energía. La energía de servicios auxiliares es obtenida de los registros del Sistema de
+               Medición Comercial (SIMEC) definido e instalado conforme a lo señalado en la normativa
+               correspondiente.
+
+               La energía liquidada por consumo de auxiliares de enero a diciembre de 2024 se muestra
+               en la siguiente tabla.
+
+                               Tabla 2. 3 Energía de consumo de auxiliares, enero – diciembre 2024
+
+
+                Energía GWh      ENE    FEB      MAR     ABR     MAY      JUN     JUL    AGO     SEP      OCT      NOV    DIC
+
+
+                   TOTAL        10,85 10,73      2,19     2,66   7,33     3,94    3,36   2,68    3,53     2,90     2,78   3,33
+
+
+
+
+                                  TRANSACCIONES COMERCIALES POR TRANSMISIÓN DE ENERGÍA
+
+               El transporte de la energía eléctrica a través del Sistema Nacional Interconectado se
+               reconoce a CELEC EP mediante el pago de una tarifa de transmisión por la demanda
+               máxima no coincidente del sistema. El valor en el 2024 asciende a 160,35 millones de
+               dólares.
+
+
+                                         14,42
+                                14,08
+                                                  13,92
+                       13,64                                 13,66
+
+
+
+
+MILLONES USD
+               13,44
+                                                                        13,23    13,25
+                                                                                         13,31                        13,18
+                                                                                                  12,99
+
+
+
+
+                                                                                                            11,22
+                                                                                                                                 99
+                                                                                                                                 Página
+               Ene.    Feb.      Mar.    Abr.     May.       Jun.       Jul.     Ago.    Sep.     Oct.      Nov.      Dic.
+
+                        Figura 2. 7 Liquidación por transporte de energía en millones de dólares, 2024
+               TRANSACCIONES INTERNACIONALES DE
+              ELECTRICIDAD
+
+Para el 2024, el 95,63 % de la energía del S.N.I. fue producido con las centrales de
+generación del país (27.759,04 GWh), mientras que el 4,36 % (1.266,60 GWh) restante
+fue cubierto por importaciones de electricidad. Por otro lado, aprovechando los meses de
+época lluviosa, se logró exportar un total de 45,13 GWh de energía eléctrica.
+
+   TRANSACCIONES            INTERNACIONALES            DE     ELECTRICIDAD          CON
+    COLOMBIA
+
+Como se ha indicado anteriormente, las transacciones internacionales con Colombia se
+realizan a través de 4 circuitos a 230 kV, desde la S/E Pimampiro en Ecuador hacia la S/E
+Jamondino en Colombia y 1 circuito a 138 kV que va desde la S/E Tulcán en Ecuador
+hasta la S/E Panamericana en Colombia, dado que ambos países están siempre
+interconectados, permanentemente existen intercambios de energía, lo que puede generar
+intercambios no previstos, los cuales se liquidan como importación o exportación, según
+corresponda.
+
+Conforme el desarrollo de las Transacciones Internacionales de Electricidad con
+Colombia, al cierre del 2024, los ingresos por exportación fueron de 2,41 millones de
+dólares, monto que fue transferido a los participantes del sector eléctrico de conformidad
+con la normativa vigente. Las transacciones por importación ascienden a 334,30 millones
+de dólares que se pagaron a Colombia por la compra de energía requerida para abastecer
+la demanda nacional.
+
+Producto del mecanismo de liquidación de las TIE con Colombia, establecidos en la
+REGULACION No. CONELEC - 004/10 “Desarrollo de las Transacciones Internacionales
+de Electricidad en el período de vigencia de la Decisión 720 de la Comunidad Andina” y
+sus modificaciones y resoluciones, se originan las denominadas Rentas de Congestión,
+que son valores que se producen por la diferencia entre el precio que está dispuesto a
+pagar por la energía el mercado importador (precio de corto plazo) y el precio de oferta de
+la energía del mercado exportador (precio de oferta).
+
+
+
+
+                                                                                              100
+                                                                                               Página
+Dic.               66,83
+                                                                                                                      0,00
+
+Nov.                                                         36,94
+                                                                                                                      0,05
+
+Oct.                                                                                                       2,16
+                                                                                                                      0,10
+
+Sep.76,57
+                                                                                                                      0,01
+
+Ago.                       60,61
+                                                                                                                      0,00
+
+ Jul.                              2,41                                                        11,18
+                                                                                                                      0,04
+
+Jun.                                                                                                        2,7
+                                                                                                                        1,55
+
+May.                                                                                           10,49
+                            MILLONES USD                                                                              0,05
+
+Abr.                                                                                           10,99
+                                                                                                                      0,09
+
+Mar.                                                     37,73
+                                                                                                                      0,01
+                                   334,30
+Feb.                                                                                                       2,34
+                                                                                                                      0,44
+
+Ene.                                                                                  15,76
+                                                                                                                      0,07
+
+
+
+
+                                                 IMPORTACIÓN          EXPORTACIÓN
+
+                                    Figura 2. 8 TIE Colombia en millones de dólares, 2024
+
+             En este contexto, por efecto de la importación de energía eléctrica, se registran rentas de
+             congestión a favor de Ecuador en febrero, marzo, abril, mayo, junio, julio, agosto,
+             noviembre y diciembre de 2024 por un valor de 198.223,39 dólares, mismos que resultan
+             de la valoración del precio de corto plazo (precio de importación) de Ecuador versus el
+             precio de oferta de Colombia.
+
+                     Tabla 2. 4 Rentas de congestión por importación – Rentas a favor de Ecuador, 2024
+
+
+                           Energía de       Valoración USD           USD Rentas a    USD Pago             Precio Neto de
+            MES
+                       Importación (MWh)      (Con Rentas)       favor de Ecuador       Neto           Importación cUSD/kWh
+
+
+            Ene.           45.487,19         15.757.322,63                -         15.757.322,63             34,64
+
+
+
+                                                                                                                               101
+            Feb.           10.083,61          2.341.877,31             160,15       2.341.717,16              23,22
+
+
+            Mar.           129.013,66        37.730.557,98             210,65       37.730.347,33             29,25
+
+                                                                                                                                Página
+                Energía de         Valoración USD        USD Rentas a          USD Pago          Precio Neto de
+  MES
+            Importación (MWh)       (Con Rentas)       favor de Ecuador          Neto        Importación cUSD/kWh
+
+
+  Abr.          37.271,67          10.993.431,33           2.316,18          10.991.115,15           29,49
+
+
+  May.          46.570,90          10.499.694,15           5.928,67          10.493.765,48           22,53
+
+
+  Jun.          16.557,91           2.703.295,09           5.267,57           2.698.027,52           16,29
+
+
+  Jul.          50.793,14          11.182.404,31               617,56        11.181.786,75           22,01
+
+
+  Ago.          282.870,54         60.697.874,72          89.412,70          60.608.462,02           21,43
+
+
+  Sep.          245.349,58         76.572.031,83                 -           76.572.031,83           31,21
+
+
+  Oct.           5.529,79           2.161.995,03                 -            2.161.995,03           39,10
+
+
+  Nov.          140.484,59         36.940.095,13           4.147,72          36.935.947,41           26,29
+
+
+  Dic.          256.587,86         66.922.192,68          90.162,20          66.832.030,48           26,05
+
+
+ TOTAL         1.266.600,45        334.502.772,19         198.223,39        334.304.548,80           26,39
+
+
+    Producto de la exportación de energía desde Ecuador, las rentas que se generaron a favor
+    de Colombia suman un total de 360.439,51 dólares, transacciones que resultaron debido
+    a que el precio ofertado por Ecuador fue bastante menor al que Colombia estaba dispuesta
+    a pagar.
+
+          Tabla 2. 5 Rentas de congestión por exportación – Rentas a favor de Colombia, 2024
+
+
+                                                    USD Rentas a                              Precio Neto de
+              Energía de      Valoración USD                            USD Ingreso Neto
+ MES                                                  favor de                                Exportación
+          Exportación (MWh)     (Con Rentas)                               a Ecuador
+                                                     Colombia                                  cUSD/kWh
+
+
+Enero          470,63            73.115,39            4.176,54             68.938,85              14,65
+
+
+Febrero       4.710,24           595.701,17          152.355,32           443.345,84              9,41
+
+
+ Marzo          27,54             9.210,22              1,93                9.208,29              33,44
+
+
+ Abril         232,31            89.735,03              0,00               89.735,03              38,63
+
+
+ Mayo          230,32            51.811,05            542,47               51.268,58              22,26
+
+
+ Junio        38.385,49         1.730.555,33         183.877,52           1.546.677,81            4,03
+                                                                                                                    102
+ Julio         649,83            44.111,32            3.051,63             41.059,69              6,32               Página
+                                                    USD Rentas a                             Precio Neto de
+                 Energía de      Valoración USD                      USD Ingreso Neto
+  MES                                                 favor de                                Exportación
+             Exportación (MWh)      (Con Rentas)                        a Ecuador
+                                                      Colombia                                cUSD/kWh
+
+
+ Agosto            1,47                431,31           0,00              431,31                   29,34
+
+
+Septiembre         9,39              16.115,19        6.382,66           9.732,53                  103,60
+
+
+ Octubre          253,67             101.470,74       4.871,41           96.599,33                 38,08
+
+
+Noviembre         147,53             59.122,80        5.180,03           53.942,77                 36,56
+
+
+Diciembre          6,17               2.064,54          0,00             2.064,54                  33,47
+
+
+ TOTAL
+                 45.124,59          2.773.444,09     360.439,51        2.413.004,58                 5,35
+ 2024
+
+
+
+
+           HISTÓRICO DE LAS TRANSACCIONES                            INTERNACIONALES                  DE
+            ELECTRICIDAD CON COLOMBIA
+
+     En marzo de 2003, se iniciaron las Transacciones Internacionales de Electricidad (TIE)
+     con Colombia, basadas en la Decisión CAN 536 y en los Acuerdos Comercial y Operativo
+     suscritos entre los Administradores de Mercado, en cumplimiento de la normativa
+     armonizada por los organismos reguladores de ambos países.
+
+                                 Tabla 2. 6 Histórico de las TIE con Colombia
+
+
+                TIE COLOMBIA (GWh)                 2003-2015       2016-2021          2022-2024
+
+
+                      Importación                  12.910,05         788,93             3.028,48
+
+
+
+                      Exportación                   361,20          4.351,48            734,36
+
+
+
+     Las Transacciones Internacionales de Electricidad con el vecino país Colombia muestran
+     desde el 2003 al 2015 un escenario en el que Ecuador es netamente importador, situación
+     que a partir del 2016 cambiaría con una tendencia favorable en las exportaciones de
+
+                                                                                                              103
+     Ecuador a Colombia por el ingreso de importantes centrales hidroeléctricas tales como:
+     Coca Codo Sinclair (1.500 MW), Sopladora (487 MW), Manduriacu (60 MW),
+
+                                                                                                               Página
+     Delsitanisagua (180 MW), Minas de San Francisco (270 MW), entre otras, que
+     representaron un cambio en la posición de Ecuador frente a las transacciones
+                          internacionales de electricidad. Sin embargo, en los últimos dos años (2023 - 2024) se
+                          incrementan las importaciones de electricidad, por las condiciones desfavorables de
+                          hidrología en el país, empezando así una interacción más dinámica de importaciones y
+                          exportaciones de electricidad.
+
+                                                                                                Importación Total 2003-2024: 16.727,46 GWh
+                                                                                                Exportación Total 2003-2024: 5.447,05 GWh
+
+
+
+
+                              1 757,83                                                                                                                                                                 1 764,82
+               1 680,94
+                                             1 608,58
+
+
+
+                                                                                                                1 294,56                                                                                                   1 301,59                             1 296,58            1 266,60
+1 128,72
+                                                                                     1 076,73
+
+                                                           876,59
+                                                                                                    797,69                                             824,02
+
+                                                                                                                                          662,34
+
+                                                                        509,78                                                                                                                                                        363,80                               530,09
+                                                                                                                                                                    456,24                 378,27                                                 465,30
+                                                                                                                                                                                 18,52                                                   479,42
+                                                                                                                              236,03                                                                              250,79
+                                                                                                                                                                                                                                                       159,15
+                                                                                                                                                                                      194,23
+
+       67,20
+                                                                                                                                                                                   106,07
+                      34,97                                     38,39        37,53                                                                          46,86                                                                                                                          45,12
+                                                                                                                                                                         45,19
+                                     16,03          1,07                                    20,76        9,74          8,42        6,51        28,50                     43,92         233,16       5,83
+
+ 2003           2004           2005           2006          2007         2008         2009           2010        2011          2012        2013         2014         2015    2016    2017   2018    2019             2020               2021      2022           2023                2024
+
+
+
+
+                                                                                                 IMPORTACIÓN (GWh)                                              EXPORTACIÓN (GWh)
+
+
+
+                                                                                 Figura 2. 9 Histórico TIE Colombia (GWh), 2003 – 2024
+
+
+
+
+                          Tal como se había mencionado, Ecuador ha sido históricamente un país importador de
+                          energía eléctrica. Como resultado, desde el inicio de las transacciones internacionales de
+                          electricidad con Colombia en el 2003 hasta el 2024, se ha pagado un total de 1.701,09
+                          millones de dólares, de acuerdo a la Figura 2.10.
+
+
+
+
+                                                                                                                                                                                                                                                                                                   104
+                                                                                                                                                                                                                                                                                                    Página
+2024       334,30
+                                                                       2,41
+2023                281,31
+                                                                              33,67
+2022                                                    27.69
+                                                                       4,88
+2021                                                          9.28
+                                                                         14,84
+2020                                                         12.67
+                                                                                 55,20
+2019                                                            0.28
+                                                                                  67,72   239,54
+2018                                                           4.63                        12%
+                                                                       5,82
+2017                                                           0.88
+                                                                       3,09
+2016                                                           6.07
+                                                                              37,34
+2015                                                 47.96
+                                                                       2,64
+2014                                        95.86
+                                                                       1,94
+2013                                          78.07
+                                                                       1,11                        1.701,09
+                                                        23.99                                        88%
+2012                                                                   0,17
+2011                                         87.84
+                                                                       0,18
+2010                                           69.79
+                                                                       0,54
+2009                                  106.74
+                                                                       1,07
+2008                                                   34.07
+                                                                       1,82
+2007                                            65.65
+                                                                       1,29
+2006                                124.79
+                                                                       0,05
+2005                             148.55
+                                                                       0,50
+2004                               133.66
+                                                                       0,76
+2003                                                         80.61
+                                                                       2,49
+
+
+
+
+                                          IMPORTACIÓN            EXPORTACIÓN
+
+
+
+                      Figura 2. 10 Histórico TIE Colombia en millones de dólares, 2003 – 2024
+
+       Producto de las exportaciones, Ecuador ha recibido en el mismo período, un valor total de
+       239,54 millones de dólares de los cuales el 46 % corresponde a las exportaciones
+       realizadas en los últimos cinco años, debido a que en este periodo se ha registrado un
+       impacto relevante en las exportaciones.
+
+            TRANSACCIONES INTERNACIONES DE ELECTRICIDAD CON PERÚ
+
+       Tanto las importaciones como las exportaciones de electricidad con Perú se efectúan de
+       manera puntual, en función de las necesidades de ambos países. Estas transacciones se
+       realizan mediante la transferencia de carga de Ecuador a Perú, para el caso de la
+       exportación; es decir, la carga transferida pasa a formar parte de la demanda de Perú.
+                                                                                                              105
+                                                                                                               Página
+       Para el caso de la importación de energía, se transfiere carga desde Perú hacia Ecuador
+       convirtiéndose así en una demanda adicional para nuestro país.
+      2,96                                                                 Exportación Total: 0 GWh
+                                                                           Importación Total: 2,96 GWh
+
+
+
+
+GWh
+
+
+
+
+                    0,00          0,00           0,00      0,00    0,00        0,00     0,00   0,00      0,00    0,00    0,00
+
+        Ene.          Feb.        Mar.          Abr.      May.     Jun.       Jul.     Ago.    Sep.      Oct.     Nov.    Dic.
+
+                                                        IMPORTACIÓN          EXPORTACIÓN
+
+
+                Figura 2. 11 Transacciones Internacionales de Electricidad con Perú (GWh), 2024
+
+
+
+
+ 0,25
+                                                                               Exportación Total: 0,00 MUSD
+             0,20                                                              Importación Total: 0,20 MUSD
+ 0,20
+
+
+ 0,15
+
+
+ 0,10
+
+
+ 0,05
+
+                        0,00        0,00         0,00      0,00     0,00      0,00     0,00    0,00      0,00    0,00    0,00
+ 0,00
+               Ene.        Feb.          Mar.      Abr.     May.      Jun.      Jul.    Ago.    Sep.      Oct.    Nov.    Dic.
+
+                                                          IMPORTACIÓN         EXPORTACIÓN
+
+
+      Figura 2. 12 Transacciones Internacionales de Electricidad con Perú en millones de dólares, 2024
+
+  Para el 2024 no se presentaron exportaciones desde Ecuador a Perú. Por otro lado, el
+  mes de enero existió importación de Perú a Ecuador, por un valor en energía de 2,96 GWh,
+  que asciende a un valor de liquidación de 0,20 millones de dólares.
+
+
+
+
+                                                                                                                                 106
+                                                                                                                                  Página
+                HISTÓRICO DE LAS TRANSACCIONES                                                                           INTERNACIONALES                                      DE
+                 ELECTRICIDAD (TIE) CON PERÚ
+
+             En los últimos 5 años y debido a las condiciones energéticas transcurridas en Ecuador, la
+             exportación a Perú se ha mantenido en un 49 % del total histórico de exportaciones para
+             el periodo comprendido entre los años 2005 a 2024.
+
+
+                                                  111,89
+                                                                                                          Importación Total 2005-2024: 316,96 GWh
+                                                                                                          Exportación Total 2005-2024: 259,49 GWh
+
+
+
+                                      62,55                                                                                               60,67
+                                                                                           54,57
+GWh
+                                                                                                                                                            43,42
+                                                                                                          37,74                                     37,84
+                                                                                                                                                                           32,42
+                                                                                                                                                                                       24,37
+                                                                                                                  22,67           21,41
+                                                                                                                          16,76
+                                                                                   12,72                                                                                           12,99
+      7,47                                                 5,84   2,17                                                                                                                          2,96
+                 0,00   0,00   0,00                                5,01     0,00                   0,46                                                             0,53                       0,00
+
+      2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+
+                                                              Importación (GWh)            Exportación (GWh)
+
+
+
+                                              Figura 2. 13 Histórico TIE Perú (GWh), 2005 – 2024
+
+             Por efecto de las transacciones internacionales con Perú se han liquidado un total de 58,06
+             millones de dólares por importación y 8,23 millones de dólares por exportación.
+
+             2024                                                                                                                                 0,20
+                                                                                                                                                  -0,20      0,00
+             2023                                                                                                                 4.57                         0,35
+             2022                                                                                                                                 0.003       0,12
+                                                           8,23 12%
+             2021                                                                                                                                             0,25
+             2020                                                                                                                                              0,27
+             2019                                                                                                                                              0,34
+             2018                                                                                                                                             0,21
+             2017                                                     58.06
+                                                                      88%                                                                                    0,04
+             2016                                                                                                                         2.33               0,06
+             2015                                                                                                                                  0.24      0,06
+             2014                                                                                                                                 0.55       0,00
+             2013                                                                                                                                            0,00
+             2012                                                                                                                                 0.88                      2,33
+             2011                                                                                                                                                                    4,20
+             2010 32.06
+             2009                                                             15.36                                                                          0,00
+             2008                                                                                                                                            0,00
+             2007                                                                                                                                            0,00
+             2006
+             2005                                                                                                                          1.84
+                                                                                                                                                             0,00
+                                                                                                                                                                                                       107
+                                                                                                                                                                                                        Página
+                                                                          IMPORTACIÓN                        EXPORTACIÓN
+
+                               Figura 2. 14 Histórico TIE Perú en millones de dólares, 2005 – 2024
+                BALANCE COMERCIAL DEL MERCADO ELÉCTRICO
+
+Como se evidencia en la Figura 2.15, el cierre del balance comercial del 2024 asciende a
+1.647,47 millones de dólares, correspondiendo el mayor valor a la liquidación de contratos
+regulados.
+
+   SINGULARIZACIÓN DE RUBROS
+
+Resultado de la liquidación económica de las transacciones comerciales efectuadas en el
+sector eléctrico en el ámbito mayorista, se establecen los valores a cobrar y pagar por
+parte de los participantes del sector. Para el 2024 la liquidación económica fue de 1.647,47
+millones de dólares, siendo los generadores en su mayoría los acreedores y los
+distribuidores los mayores deudores.
+
+
+
+
+                                                                                               108
+                 Figura 2. 15 Balance comercial en millones de dólares, 2024
+
+
+
+
+                                                                                                Página
+   La singularización de rubros (acreedor – deudor) de las transacciones económicas
+   corresponden a:
+
+      Generadores/Autogeneradores – Generadores/Autogeneradores: Por pago de la
+       generación no convencional y consumo de auxiliares, por déficit de generación propia
+        de los autogeneradores para abastecer la demanda de sus consumos propios, por
+        consumo de auxiliares.
+      Generadores/Autogeneradores – Distribuidores: Por venta de energía para abastecer
+       la demanda de los distribuidores, así como el pago de servicios complementarios.
+      Autogeneradores/Generadores – Grandes Consumidores: Por los contratos
+       bilaterales suscritos y el pago de la generación no convencional.
+      Importación Colombia/Perú – Distribuidores: Corresponde a las acreencias por
+       importación de energía desde Colombia y Perú que deben cancelar los distribuidores
+        para cubrir la demanda regulada.
+      Distribuidores - Generadores/Autogeneradores: Por rubros del mercado de corto
+       plazo para cierre del mercado y consumo de auxiliares.
+      Distribuidores/Generadores – Exportaciones: Correspondiente                    a    rubros   de
+       exportación.
+      Distribuidores – Grandes Consumidores: Por transacciones en el mercado de corto
+       plazo, debido al déficit de generación del generador/autogenerador que abastece al
+       gran consumidor.
+      Transmisor – Deudores: Corresponde al valor que debe cobrar el transmisor por
+       concepto de Tarifa Fija de transmisión de energía por exportación.
+      Exportaciones – Distribuidores: Corresponde al valor por concepto de transacciones
+        internacionales de electricidad.
+
+
+                  Tabla 2. 7 Singularización de rubros en millones de dólares, 2024
+
+
+                                                    DEUDORES
+ ACREEDORES
+                                                                                                          TOTAL
+   (MM USD)          AUTO-                      DISTRIBUI-            GRANDES
+                                    COLOMBIA                 PERÚ                         GENERADORES
+                  GENERADORES                     DORES             CONSUMIDORES
+
+
+AUTOGENERA-
+                       0,11           0,00        29,68      0,00        0,04                0,01         29,85
+DORES
+
+IMPORTACIÓN
+                       0,00           0,00        334,30     0,00        0,00                0,00        334,30
+COLOMBIA
+
+
+
+                                                                                                                    109
+DISTRIBUIDORES         7,46           0,48         0,00      0,00        0,06                6,93         14,93
+
+GENERADORES            1,66           0,00       1.103,84    0,00        0,26                0,60        1.106,36
+
+TRANSMISOR             8,23           0,25        149,00     0,00        0,30                2,56        160,35
+                                                                                                                     Página
+                                                                                                                                     DEUDORES
+                 ACREEDORES
+                                                                                                                                                                                                                                              TOTAL
+                   (MM USD)                                         AUTO-                                                  DISTRIBUI-                                  GRANDES
+                                                                                                 COLOMBIA                                          PERÚ                                                      GENERADORES
+                                                                 GENERADORES                                                 DORES                                   CONSUMIDORES
+
+
+               EXPORTACIÓN
+                                                                         0,00                            1,53                  0,00                  0,00                        0,00                                  0,00                       1,53
+               COLOMBIA
+
+               ALÍCUOTAS                                                 0,00                            0,16                  0,00                  0,00                        0,00                                  0,00                       0,16
+
+                        TOTAL                                          17,46                             2,41              1.616,83                  0,00                        0,66                                  10,10                1.647,47
+
+
+                        El valor más alto de los acreedores se presentó en septiembre, según se puede observar
+                        en el Anexo 2.5, ascendiendo éste a 192,85 millones de dólares.
+
+                                    HISTÓRICO TRANSACCIONES COMERCIALES
+
+                        Tal como se mencionó anteriormente sobre las transacciones de energía eléctrica, los
+                        valores monetarios existentes en las transacciones comerciales desde 1999 al 2024,
+                        presenta la misma tendencia; es decir, se evidencia el cambio en las transacciones del
+                        mercado eléctrico a partir del 2008 con la emisión del Mandato Constituyente No.15.
+
+
+
+                                                                                                                                                                                                                                                         1.647,47
+                                                                                          TOTALTRANSACCIONES 1999-2024
+                                                                                             23.222,37 millones de dólares
+
+                                                                                                                                                                                                                                            1.441,16
+
+
+                                                                                                                                                                     1.150,60
+                                                                                                                                                          1.106,59              1.076,40
+                                                                                                                                               1.014,26
+                                                                   1.013,01   979,84                                                                                                       993,00
+                                                                                       956,84
+                                                                                                                                                                                                                                 848,84
+                                                                                                         890,15             895,28                                                                            889,76
+                                                                                                                  883,33              869,09                                                        889,08              864,52
+                                                        867,27
+
+MILLONES USD
+                                                                                                                                                                                                                                   984,47
+                                                                                                782,08
+
+                            630,23
+                                               534,29
+                                      466,51
+               414,90
+
+
+
+
+133,41
+
+        1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+
+                                       Contratos Regulados                                                        Contratos No Regulados                                                        Importación Colombia
+                                       Exportación Perú (millones USD)                                            Gen. No Escindida                                                             Tarifa de Transmisión
+
+
+                                                                                                                                                                                                                                                                    110
+                                       Servicios Complemen.                                                       Mercado Ocasional                                                             Generación No Convencional
+                                       Total
+
+
+
+
+                                                                                                                                                                                                                                                                     Página
+                                                        Figura 2. 16 Histórico acreencias por rubro en millones de dólares, 2024
+ En la Figura 2.16 se logra visualizar un incremento monetario para la importación de
+ energía de Colombia, entre el 2023 y 2024. Este aumento está relacionado con las
+ condiciones experimentadas durante 2024.
+
+
+
+
+         COSTOS Y PRECIOS EN EL SECTOR ELÉCTRICO
+      COSTO HORARIO DE ENERGÍA
+
+ El costo horario promedio del 2024 es de 7,15 cUSD/kWh. En diciembre se registra el
+ máximo valor del costo horario promedio de energía presentando 9,51 cUSD /kWh.
+
+
+
+
+                           9,23                                                                  9,51
+                  8,98                                       8,94       9,01   9,07     9,08
+
+
+
+                                    6,48
+
+5,17
+         4,52
+                                                      3,92
+
+
+                                               1,96
+
+
+
+
+Ene.     Feb.     Mar.     Abr.    May.        Jun.   Jul.   Ago.       Sep.   Oct.     Nov.     Dic.
+
+                Figura 2. 17 Costo horario de energía promedio mensual (cUSD/kWh)
+
+
+
+
+      COSTOS MEDIOS
+
+         o      Por tipo de productor
+
+ El costo medio de la energía producida por CELEC EP es de 4,04 cUSD/kWh, se detalla
+ en la siguiente tabla.
+
+                                  Tabla 2. 8 Costo medios, 2024
+
+
+                                                              LIQUIDACIÓN             COSTO MEDIO
+        GENERADOR                 ENERGÍA NETA GWh
+                                                             MILLONES USD              cUSD/kWh
+
+
+  CELEC EP                             24.824,15                    897,87                3,61
+                                                                                                        111
+  OTRA GENERACIÓN
+  PÚBLICA
+                                           1.559,93                 189,47               12,15           Página
+                                                                                    LIQUIDACIÓN                  COSTO MEDIO
+                     GENERADOR                    ENERGÍA NETA GWh
+                                                                                   MILLONES USD                   cUSD/kWh
+
+
+                GENERACIÓN PRIVADA                        3.205,38                       469,35                          14,64
+
+
+
+
+                      o     Por tipo de transacción comercial
+
+             El costo medio total por tipo de transacción de la energía para el 2024 es de 4,81
+             cUSD/kWh, el mismo es consecuencia del bajo porcentaje de generación hidroeléctrica
+             que se produjo a finales del año en análisis.
+
+                            Tabla 2. 9 Costos medios por tipo de transacción comercial cUSD/kW/h
+
+
+   TIPO DE
+                    TIPO DE
+TRANSACCIÓN                       Ene.    Feb.    Mar.    Abr.    May.    Jun.    Jul.   Ago.    Sep.    Oct.    Nov.      Dic.    TOTAL
+                  CONTRATO
+ COMERCIAL
+
+
+                  REGULADOS Y
+ CONTRATOS                        3,10    2,94    3,18    3,29    2,95    2,63    2,94   4,09     5,16   5,23    6,57      5,51     3,76
+                  BILATERALES
+
+
+                 GENERACIÓN NO
+                                  5,41    6,12    5,97    5,98    5,79    6,02    6,94   7,62     8,13   7,12    7,50      6,56     6,63
+                   ESCINDIDA
+
+
+
+                 GENERACIÓN NO
+                                  5,21    5,12    5,16    5,23    5,02    5,08    5,47   5,40     5,24   5,19    4,68      4,84     5,15
+                 CONVENCIONAL
+
+
+
+   OTRAS         TRANSACCIONES
+                                  3,01    12,57   0,60    2,05    2,24    6,26    1,90   0,46     0,67   34,71   1,73      0,73     1,31
+TRANSACCIONES    DE CORTO PLAZO
+
+
+                 TRANSACCIONES
+                 INTERNACIONA-
+                      LES                                                         22,0
+                                  32,93   23,22   29,25   29,49   22,53   16,29          21,43   31,21   39,10   26,29     26,05   26,35
+                  IMPORTACIÓN                                                      1
+                   COLOMBIA Y
+                     PERÚ
+
+
+
+
+                      o     Por naturaleza jurídica
+
+             En el 2024, el costo medio de la producción de energía de empresas públicas fue menor
+                                                                                                                                           112
+                                                                                                                                            Página
+             al de las empresas privadas con un valor de 4,47 cUSD/kWh.
+                                               Tabla 2. 10 Costos medios por naturaleza jurídica, 2024
+
+                             TIPO                                                       LIQUIDACIÓN                          COSTO MEDIO
+                                                      ENERGÍA NETA GWh
+                           EMPRESA                                                     MILLONES USD                           cUSD/kWh
+
+                           PÚBLICAS                           26.384,08                       1.178,12                          4,47
+                           PRIVADAS                           3.205,38                         469,35                           14,64
+
+
+
+
+                               o     Por transacciones internacionales de electricidad con Colombia
+
+             El costo medio de importación del 2024 es de 26,39 cUSD/kWh, mientras que el precio
+             medio de la exportación es de 5,35 cUSD/kWh.
+
+
+                                                                                                                       103,60
+
+
+
+
+cUSD/KWh                                                38,63                                                                      38,08     36,56
+                       34,64               33,44                                                 29,34                 31,21                         33,47
+                                   23,22                            22,26                     22,01                             39,10
+                                              29,25    29,49                   16,29                                                        26,29    26,05
+                                                                                                         21,43
+           14,65                      9,41                       22,53         4,03              6,32
+                 Ene.          Feb.          Mar.      Abr.       May.       Jun.         Jul.          Ago.          Sep.      Oct.       Nov.      Dic.
+
+                                                                 IMPORTACIÓN                   EXPORTACIÓN
+
+
+                                           Figura 2. 18 Precios medios TIE Colombia (cUSD/kWh), 2024
+
+                               o     Por transacciones internacionales de electricidad con Perú
+
+             Para el 2024, solo se tuvo importación con Perú en enero, en el cual el costo medio de
+             importación corresponde a 6,64 cUSD/kWh.
+
+
+                               6,64
+
+
+
+
+            cUSD/KWh
+
+
+                                                         -         -          -          -          -                                        -
+                          -          -         -        -         -           -         -           -            -        -        -         -
+                        Ene.       Feb.       Mar.     Abr.      May.       Jun.       Jul.       Ago.         Sep.      Oct.     Nov.      Dic.
+
+                                                               IMPORTACIÓN                    EXPORTACIÓN
+                                                                                                                                                             113
+                                                                                                                                                              Página
+                                       Figura 2. 19 Costos medios transacciones Perú (cUSD/kWh), 2024
+                          HISTÓRICO DE COSTOS MEDIOS
+
+                                        o            De las transacciones internacionales de electricidad
+
+                  En el 2016 se registran los costos medios más altos de la historia de las importaciones y
+                  exportaciones de electricidad con Colombia; no obstante, en este mismo año las
+                  importaciones tuvieron un aumento considerable, debido a las condiciones energéticas
+                  experimentadas en el 2024, por otro lado, las exportaciones disminuyeron en comparación
+                  con 2023.
+
+
+                                 Costo Medio Importación 2003-2024: 10,17 cUSD/kWh
+                                 Costo Medio Exportación 2003-2024: 4,40 cUSD/kWh                                                                                                                                                                                        26,39
+
+
+
+
+      cUSD/kWh
+                                                                                                                                                                                                                                                                 17,04
+                                                                                                                                                                                                    13,82                                                                         15,77
+
+                                                                                                                                                          11,79                11,63
+                                                                                                      9,91                                10,16                                                         9,87
+                                7,95            8,45                                                                       8,75
+                                                                             7,49                                                                                                   10,51
+                                                                                                                                                                                                                                                     5,95
+                                                             7,76                          6,68                                          6,79                          4,14                                        4,74              4,80      5,05
+                 3,71                                                                                                  5,55                                                               5,85                                                    3,40
+                                                            4,64                          4,84 5,13                                         2,66                                                                    4,37                                            3,06
+                                                                                                                                                                                                                                                                                    5,35
+           0,62                                                                  3,37                                                                         3,90                                                             3,84         4,24
+                                                 3,10                                                                                                                                                                2,50                                 2,55
+                                2,18                                                                                              2,12                                                              1,59
+
+                  2003          2004          2005          2006          2007          2008          2009          2010          2011          2012          2013          2014      2015       2016       2017       2018      2019       2020     2021        2022      2023      2024
+
+
+                                                                                      cUSD/kWh - IMPORTACIÓN                                                                              cUSD/kWh - EXPORTACIÓN
+
+
+                                                                          Figura 2. 20 Precios medios TIE Colombia, 2003 – 2024
+
+
+                                                                                                                                                        Costo Medio Importación 2003-2024: 18,32 cUSD/kWh
+                                                                                                                              71,87
+                                                                                                                                                        Costo Medio Exportación 2003-2024: 3,17 cUSD/kWh
+
+
+
+                                                                                                                                           46,39
+
+
+
+cUSD/kWh
+                                                                                                                                         40,70
+                                                                                                              28,66
+                                   24,62                                                24,55
+
+
+                                                                                                                                                                                   12,25
+                                                                                                                                                                                             6,19                                                                          2,71
+                                                                                                                                                                     4,32                                                                                    5,02        3,86        6,64
+                                                                    -             -                                                                                                0,45              0,23           1,00      0,57      0,72       0,58
+                                                                                                                                                                                                 0,25                                                             0,36             0,00
+
+
+           2003          2004          2005          2006          2007          2008          2009          2010          2011          2012          2013          2014          2015      2016       2017        2018      2019      2020       2021      2022        2023      2024
+
+
+                                                                                        cUSD/kWh - IMPORTACIÓN                                                                       cUSD/kWh - EXPORTACIÓN                                                                       114
+                                                                                 Figura 2. 21 Precios medios TIE Perú, 2003 – 2024
+                                                                                                                                                                                                                                                                                      Página
+Se registran transacciones realizadas en los últimos cinco años con Perú, principalmente
+de exportaciones de electricidad.
+
+
+
+
+         PRELACIONES DE PAGO DE LAS ACREENCIAS DEL
+         MERCADO ELÉCTRICO
+Conforme lo definido en el Estatuto Orgánico de Gestión Organizacional por Procesos del
+Operador Nacional de Electricidad CENACE, entre las atribuciones y responsabilidades
+de la Gestión Nacional de Transacciones Comerciales está el informar a las autoridades
+competentes los montos económicos resultantes de la aplicación del esquema de
+prelaciones o asignaciones para el pago de las acreencias resultantes de la liquidación
+comercial del sector eléctrico a nivel mayorista.
+
+El esquema de prelaciones de pago de los recursos del sector eléctrico se ha aplicado en
+las empresas eléctricas desde abril de 2009, con el propósito de asegurar un flujo de
+recursos que permita financiar la operación de todas las empresas eléctricas y del sistema
+eléctrico en su conjunto. El 16 de diciembre del 2013, a través de Oficio Nro. MEER-DM-
+2013-0517-OF, el Ministerio de Electricidad y Energía Renovable (actualmente Ministerio
+de Energía y Minas), informó sobre un nuevo orden de prelación de pagos para el sector
+eléctrico, disponiendo su aplicación inmediata a partir de la facturación de noviembre de
+2013 y la recaudación correspondiente a diciembre del mismo año.
+
+La Regulación ARCONEL-006/21, “Régimen Económico y Tarifario para la prestación de
+los servicios públicos de Energía Eléctrica y de Alumbrado Público General”, establece el
+esquema de prelaciones para el pago de obligaciones por parte de las empresas eléctricas
+de distribución. Sin embargo, en la Disposición Transitoria Décima se establece lo
+siguiente: “Hasta que se suscriba el o los contratos de fideicomiso, en los términos
+establecidos en el Reglamento General a la LOSPEE y en la presente Regulación, se
+continuará aplicando el esquema de cobros y pagos conforme las directrices y parámetros
+establecidos por el MERNNR1. Para esto, el CENACE continuará determinando los montos
+económicos correspondientes a cada prelación aplicando el esquema de prelaciones
+vigente hasta antes de la emisión de la presente Regulación.”
+
+
+
+
+                                                                                                             115
+                                                                                                              Página
+1 Mediante Decreto Ejecutivo N°. 400, emitido el 14 de abril del 2022, se dispuso la modificación de la
+denominación del “Ministerio de Energía y Recursos Naturales No Renovables” (MERNNR) por la de “Ministerio
+de Energía y Minas” (MEM)
+                 PRELACIONES DE PAGO
+
+Para la elaboración del reporte de prelaciones mensual, el proceso considera los
+siguientes aspectos:
+
+    Información de entrada: Liquidación mensual publicada en SIMEM (liquidación de
+     contratos, liquidación singularizada y liquidaciones diarias) y el detalle de los costos
+     variables y costos de combustible por unidad (Consulta CVP).
+
+    Rubros a considerar: Se considera únicamente los rubros que deben cancelar las
+     empresas de distribución por la compra de energía en el sector eléctrico.
+
+         o   Costo variable de generación térmica: Para las empresas de generación
+             térmica, se desglosa el valor total de costos variables en: componente de
+             combustible y resto de costos variables, considerando el costo variable y el
+             costo de combustible.
+
+         o   Costo variable de generación hidráulica: Para las empresas de generación
+             hidráulica se incluye el valor total del costo variable.
+
+         o   Costos fijos: Los costos fijos se los clasifica por empresas privadas y estatales.
+
+Los costos antes indicados para cada una de las empresas, son ubicados en la prelación
+correspondiente según el tipo de generación y en función del esquema vigente. En la tabla
+siguiente se presenta el último esquema de prelaciones aprobado.
+
+                               Tabla 2. 11 Prelaciones aprobadas
+
+
+                             CÓDIGO
+    CÓDIGO PRELACIÓN                                               DESCRIPCIÓN
+                           PRELACIÓN
+
+
+      PRE1 TT-O&M               1A                       COSTOS AO&M TRANSMISIÓN
+
+
+      PRE2A TIEsgl3            2A1                          IMPORTACIÓN ENERGÍA
+
+
+      PRE2A2 (AGTT)            2A2                       GENERACIÓN DE EMERGENCIA
+
+
+     PRE2A2 (COMB)             2A2               GENERACIÓN DE EMERGENCIA (COMBUSTIBLE)
+
+
+
+
+                                                                                                  116
+                                          GEN. NO CONVENCIONAL CON PARTICIPACIÓN EN DEMANDA
+     PRE2B1 GNCsgl3            2B1
+                                                                     MÁXIMA
+
+
+                                                                                                   Página
+                               CÓDIGO
+  CÓDIGO PRELACIÓN                                                        DESCRIPCIÓN
+                              PRELACIÓN
+
+
+                                                GEN. NO CONVENCIONAL SIN PARTICIPACIÓN EN DEMANDA
+    PRE2B2 GNCsgl3               2B2
+                                                                               MÁXIMA
+
+
+     PRE2C3 $CF_P                2C1                        C.F. GEN. PRIVADA CON CONTRATOS
+
+
+    PRE2C2 $CVR_P                2C2                               C.V.GEN. PRIVADA RESTO C.V.
+
+
+    PRE2C1 $CVC_P                2C3                       C.V.GEN. PRIVADA EP PETROECUADOR
+
+
+   PRE2D $CF_AO&M                2D                       COSTOS DE AO&M GENERACIÓN ESTATAL
+
+
+    PRE2F2 $CVR_ET               2E                         C.V.TERM. GEN. ESTATAL RESTO C.V.
+
+
+    PRE2F1 $CVC_ET               2F1                     C.V.TERM.GEN. ESTATAL EP PETROECUADOR
+
+
+    PRE2E $CVR_EH                2F2                         C.V. GENERACIÓN HIDRO ESTATAL
+
+
+      PRE3 MOsgl3                 3                        RESTO SPOT GEN PRIVADA Y ESTATAL
+
+
+
+
+                    ANÁLISIS DE LA EVOLUCIÓN DE LAS PRELACIONES
+
+A continuación, se muestra un análisis del valor total mensual de las prelaciones del 2024.
+
+
+
+                                                                               192,96                     195,58
+                                                                      165,96                     165,11
+                     144,37
+                                                                                        131,20
+   119,41                     120,04   116,08              111,71
+            100,64                               96,04
+
+
+
+
+    Ene.     Feb.     Mar.     Abr.     May.     Jun.       Jul.       Ago.     Sep.     Oct.     Nov.     Dic.
+                                                                                                                   117
+                                                                                                                    Página
+                      Figura 2. 22 Total de acreencias (millones USD), 2024
+Durante el 2024, se muestra el valor de facturación mensual de los rubros que intervienen
+en el cálculo de prelaciones con un promedio de 138,26 millones de dólares. En diciembre
+de 2024 se registró el mayor valor de facturación con un monto de 195,58 millones de
+dólares, debido a las condiciones hidrológicas presentadas.
+
+Del análisis por prelación para el 2024, se tiene que el mayor porcentaje de participación
+corresponde a la prelación 2D “Costo fijo de la generación estatal” con el 33,77 % del valor
+total para este periodo. El costo del combustible, resultado de la suma de las prelaciones
+2C1 y 2F1, representa el 14,33% para el periodo analizado, correspondiente al pago por
+la compra de combustibles a Petroecuador, tanto para la generación privada como estatal.
+
+                              Tabla 2. 12 Valores por prelación
+
+
+PRELACIÓN                    DESCRIPCIÓN                          MILLONES USD   % PARTICIPACIÓN
+
+
+     1A               COSTOS AO&M TRANSMISIÓN                        160,35           9,66%
+
+
+     2A                  IMPORTACIÓN ENERGÍA                         334,50          20,16%
+
+
+ 2A2 AGTT             GENERACIÓN DE EMERGENCIA                        59,81           3,60%
+
+
+ 2A2 COMB     GENERACIÓN DE EMERGENCIA (COMBUSTIBLE)                  5,74            0,35%
+
+
+             GEN. NO CONVENCIONAL CON PARTICIPACIÓN EN
+    2B1                                                              143,43           8,65%
+                           DEMANDA MÁXIMA
+
+
+             GEN. NO CONVENCIONAL SIN PARTICIPACIÓN EN
+    2B2                                                               13,60           0,82%
+                           DEMANDA MÁXIMA
+
+
+    2C1           C.V.GEN. PRIVADA EP PETROECUADOR                    4,31            0,26%
+
+
+    2C2               C.V.GEN. PRIVADA RESTO C.V.                     11,49           0,69%
+
+
+    2C3            C.F. GEN. PRIVADA CON CONTRATOS                    4,43            0,27%
+
+
+     2D          COSTOS DE AO&M GENERACIÓN ESTATAL                   560,29          33,77%
+
+
+     2E             C.V. GENERACIÓN HIDRO ESTATAL                     46,31           2,79%
+
+
+    2F1        C.V.TERM.GEN. ESTATAL EP PETROECUADOR                 233,48          14,07%
+
+
+    2F2            C.V.TERM. GEN. ESTATAL RESTO C.V.                  65,36           3,94%
+
+
+     3            RESTO SPOT GEN PRIVADA Y ESTATAL                    16,01           0,96%
+                                                                                                   118
+                                                                                                    Página
+                           TOTAL                                    1.659,11         100.00%
+En la clasificación por prelaciones relacionadas con la generación privada, estatal y no
+convencional, se tiene que el valor de acreencias más alto corresponde a la generación
+estatal con un 89,32 %, conforme se muestra en la Tabla 2.13. Es necesario indicar que
+en la generación No convencional se encuentran empresas privadas y estatales.
+
+
+
+                Tabla 2. 13 Acreencias por tipo de generación año móvil, 2024
+
+
+              CONCEPTO                            MILLONES USD                         %
+
+
+      No Convencional (2B1, 2B2)                       157,04                    9,47%
+
+
+         Privada (2C1,2C2,2C3)                             20,23                 1,22%
+
+
+    Estatal (1A,2A,2D,2E,2F1,2F2,3)                   1.481,84                  89,32%
+
+
+                TOTAL                                 1.659,11                   100%
+
+
+
+
+                                                                     No Convencional
+                                                                       (2B1, 2B2)
+                                                                         9,47%
+
+
+                                         Estatal
+                                 (1A,2A,2D,2E,2F1,2F2,3)
+                                         89,32%
+
+
+                                                                         Privada
+                                                                      (2C1,2C2,2C3)
+                                                                          1,22%
+
+
+
+
+         Figura 2. 23 Porcentaje de acreencias por tipo de generación año móvil, 2024
+
+La participación económica de las empresas privadas que no son parte de las prelaciones
+de generación no convencional, representa el 1,22 % de las obligaciones de pago en el
+sector. A continuación, se muestra un comparativo de la evolución del total de prelaciones
+mensual de los últimos tres años.
+                                                                                             119
+                                                                                              Página
+                                                                               192,96                       195,58
+
+                                                                                                  174,91
+                                                                   165,96                159,29             157,39
+                                                                             157,88
+                     144,37
+                                                                                                       165,11
+   132,15
+            121,03            120,04   116,08             111,71                           131,20
+  119,41                                         96,04                                                       114,15
+            100,64   85,31                                83,10
+                              81,96    85,72     82,98                      88,53
+                                                                                         91,91      89,51
+    79,19    78,58   75,64    76,91                                             80,53
+                                       74,95     71,41    73,39      74,02
+    Ene.     Feb.    Mar.     Abr.     May.      Jun.      Jul.      Ago.       Sep.      Oct.      Nov.     Dic.
+
+                                          2024           2022          2023
+
+             Figura 2. 24 Comparativo del total de prelaciones por mes, 2022 – 2024
+
+
+
+
+           GESTIÓN DE CUENTAS RECURSOS PARA LAS
+           TRANSACCIONES INTERNACIONALES DE
+           ELECTRICIDAD
+Como se mencionó anteriormente, el Acuerdo Comercial suscrito entre Administradores
+de Mercado de Ecuador y Colombia (CENACE y XM) establece los términos y condiciones
+para la liquidación coordinada de las Transacciones Internacionales de Electricidad (TIE)
+de corto plazo. Este acuerdo abarca, entre otros aspectos, liquidación, garantías de pago,
+intercambios de información y auditorías.
+
+                                                                               Liquidación TIE
+     Garantías
+                                                                        •    Facturación
+ • Administración
+                                                                        •    Cobros y plazos
+ • Facturación
+                                                                        •    Moneda (Dólar USA)
+                                                                        •    Esquema de ajustes
+
+
+
+
+     Auditorías                                                                Intercambio de Información
+ • Realizadas                                                           •    Publicación soporte de liquidación
+   anualmente por                                                       •    Estándares
+   cada mercado                                                         •    Solicitudes
+
+
+                                                                                                                      120
+                                                                        •    Medición y reportes de medida
+
+
+
+
+                                                                                                                       Página
+                     Figura 2. 25 Aspectos acuerdo comercial con Colombia
+Uno de los aspectos fundamentales desde el punto de vista financiero son las garantías
+de pago semanales fijadas como parte del Acuerdo Comercial. El pago y recaudación de
+estos valores son realizados por CENACE como Administrador del Mercado Ecuatoriano.
+
+Sobre la base del marco legal y regulatorio, el esquema de garantías TIE establece que
+semanalmente CENACE estima los valores que deben cubrirse como garantías para la
+importación de energía de la semana siguiente de operación. Este valor es determinado
+de común acuerdo entre los Administradores del Mercado. El valor determinado es
+depositado por las empresas de distribución en la cuenta bancaria que CENACE mantiene
+para la gestión de los recursos de las TIE y posteriormente los recursos son transferidos
+a XM para garantizar la importación de la energía estimada.
+
+
+
+
+                       Figura 2. 26 Esquema de garantías de las TIE
+
+En apego a lo establecido en el Acuerdo Comercial, CENACE mantiene una cuenta en el
+Banco Bilbao Vizcaya Argentaria de Nueva York destinada a la gestión de los recursos
+para las Transacciones Internacionales de Electricidad TIE con Colombia; así también,
+para efecto de recaudación de los recursos TIE provenientes de las empresas de
+distribución, CENACE mantiene, además, una cuenta en el Banco del Pacífico. Las
+cuentas en cuestión son exclusivamente para la gestión de los recursos de las TIE con
+Colombia.
+
+
+
+
+                                                                                            121
+                                                                                             Página
+

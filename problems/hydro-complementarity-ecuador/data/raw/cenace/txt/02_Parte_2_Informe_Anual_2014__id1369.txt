@@ -1,0 +1,1939 @@
+    En la figura N° 1.3 se muestra la distribución de                             Figure 1.3 shows the energy demand structure. It
+    la demanda de energía. Porcentualmente ésta                                   is divided by percentage in the following manner:
+    se repartió de la siguiente manera: el 26,06%                                 26.06% corresponds to E.E. Pública de Guayaquil
+    corresponde a la E.E. Pública de Guayaquil,EP, la                             (Guayaquil Public Electricity Company), which in the
+    cual desde el mes de octubre del 2014 pasó a ser                              month of October 2014 became part of the Empresa
+    parte de la Empresa Eléctrica Pública Estratégica                             Eléctrica Pública Estratégica Corporación Nacional
+    Corporación Nacional de Electricidad,CNEL EP,                                 de Electricidad, CNEL EP (Public Strategic National
+    razón por la cual su denominación actual es CNEL                              Electricity Corporation – CNEL EP) and therefore
+    EP Unidad de Negocio Guayaquil; el 19,49% a la                                its current name is CNEL EP Unidad de Negocio
+    E. E. Quito; el 36,21% a las otras diez Empresas                              Guayaquil (CNEL EP Guayaquil Business Unit),
+    Distribuidoras que forman parte de la CNEL EP1;                               19.49% to E. E. Quito (Quito Electricity Company),
+    el 16,28% a las siete restantes Distribuidoras;                               36.21% to the other ten Distribution Companies
+    y, el 1,96% a los Consumos Propios y a las                                    that also comprise the CNEL EP1, 16.28% to the
+    exportaciones a Colombia y Perú. Para mayor                                   seven remaining Distributors and 1.96% to Auto
+    detalle ver las tablas Nos. 4.1 y 4.2 y la figura N°                          Consumers and exports to Colombia and Peru. For
+    4.1 del capítulo cuarto.                                                      more information please refer to Tables 4.1 and 4.2
+                                                                                  and Figure 4.1 of Chapter Four.
+
+
+
+                                    EXPORTACIÓN COLOMBIA                 0,22%
+                   CNEL EP UNIDAD DE NEGOCIO BOLÍVAR                     0,38%
+                                                  E. E. AZOGUES           0,52%
+              CNEL EP UNIDAD DE NEGOCIO SUCUMBÍOS                           1,46%
+                                           E. E. REGIONAL SUR               1,57%
+                                                E. E. RIOBAMBA              1,67%
+                                         CONSUMOS PROPIOS                   1,74%
+                  CNEL EP UNIDAD DE NEGOCIO LOS RÍOS                         1,90%
+                                 E. E. PROVINCIAL COTOPAXI                    2,21%
+         CNEL EP UNIDAD DE NEGOCIO SANTO DOMINGO                              2,48%
+            CNEL EP UNIDAD DE NEGOCIO ESMERALDAS                              2,51%
+                                       E. E. REGIONAL NORTE                   2,61%
+            CNEL EP UNIDAD DE NEGOCIO SANTA ELENA                              2,85%
+                E. E. AMBATO REGIONAL CENTRO NORTE                             2,86%
+                  CNEL EP UNIDAD DE NEGOCIO MILAGRO                            3,05%
+                    CNEL EP UNIDAD DE NEGOCIO EL ORO                                4,64%
+                               E. E. REGIONAL CENTRO SUR                            4,85%
+                    CNEL EP UNIDAD DE NEGOCIO MANABÍ                                        7,98%
+        CNEL EP UNIDAD DE NEGOCIO GUAYAS- LOS RÍOS                                           8,97%
+                                                      E. E. QUITO                                                    19,49%
+               CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                                                                  26,06%
+
+
+
+    Figura N° 1.3: Participación de las Empresas Distribuidoras, Consumos Propios y exportaciones, en la demanda de energía (%).
+                     Figure 1.3: Energy Demand Share for Distribution Companies, Self Consumers and Exports (%).
+
+
+
+
+    1     Las empresas que integran la Empresa Eléctrica Pública Estratégica Corporación Nacional de Electricidad, CNEL EP, son: Unidad de Negocio
+          Bolívar, Unidad de Negocio Esmeraldas, Unidad de Negocio Manabí, Unidad de Negocio Milagro, Unidad de Negocio El Oro, Unidad de
+          Negocio Santa Elena, Unidad de Negocio Santo Domingo, Unidad de Negocio Guayas- Los Ríos, Unidad de Negocio Sucumbíos, Unidad de
+          Negocio Los Ríos y Unidad de Negocios Guayaquil
+    1     The companies that form the Public Strategic National Electricity Corporation – CNEL EP, are: Bolivar Business Unit, Esmeraldas Business
+          Unit, Manabi Business Unit, Milagro Business Unit, El Oro Business Unit, Santa Elena Business Unit, Santo Domingo Business Unit, Guayas
+          – Los Rios Business Unit, Sucumbios Business Unit and Los Rios Business Unit, and Guayaquil Business Unit.
+
+
+
+
+2
+El número de Consumos Propios tuvo una                                          The number of Auto Consumers differed in terms
+variación respecto a su participación mensual                                   of monthly participation during year 2014, varying
+durante el 2014; ha variado entre 102 y 134, la cual                            between 102 and 134, which is shown in Figure 1.4.
+se muestra en la figura N° 1.4.
+
+
+                              140
+
+
+
+                              105
+
+
+
+                                70
+
+
+
+                                35
+
+
+
+                                  0
+                                         Ene.    Feb.    Mar.    Abr.    May.    Jun.     Jul.     Ago.     Sep.     Oct.     Nov.     Dic.
+     CONSUMOS PROPIOS                    108     108     134     134     132     134      107      105      105      102      105      110
+
+
+
+                         Figura N° 1.4: Número de Consumos Propios participantes en la demanda mensual.
+                              Figure 1.4: Number of Self Consumers Participating in the Monthly Demand.
+
+
+
+
+Las pérdidas mensuales de energía en el Sistema                                 The monthly energy losses in the National
+Nacional de Transmisión, SNT, durante el 2014,                                  Transmission System, SNT (Sistema Nacional de
+respecto a la generación neta total fueron, en                                  Transmisión) during 2014 with regards to the total
+promedio, del 2,86%, presentando una disminución                                net generation were, on average, 2.86%, which
+del 9,15% en relación al 2013 (figura N° 1.5).                                  represents a 9.15% decrease in relation to year
+                                                                                2013 (Figure 1.5).
+
+
+
+
+                              4,00%
+
+
+
+                              3,00%
+
+
+
+                              2,00%
+
+
+
+                              1,00%
+
+
+
+                              0,00%
+                                          Ene.    Feb.    Mar.    Abr.    May.     Jun.     Jul.     Ago.     Sep.     Oct.     Nov.     Dic.
+  Pérdidas de energía en transmisión %   2,18% 1,99% 2,45% 3,33% 3,39% 3,65% 3,89% 3,98% 2,63% 3,59% 1,56% 1,38%
+
+
+
+             Figura N° 1.5: Pérdidas mensuales de energía en transmisión respecto a la generación neta total (%).
+                             Figure 1.5: Monthly Energy Transmission Losses to Total Net Generation (%).
+
+
+
+La figura N° 5.2 del capítulo quinto muestra la                                 Figure 5.2 of Chapter Five shows the SNT loss
+evolución de las pérdidas para el SNT.                                          trends.
+
+
+
+
+                                                                                                                                                3
+    1.1.2. DEMANDA DE POTENCIA                                         1.1.2. POWER DEMAND
+
+
+    Con base en la información del Sistema de Manejo                   According to the Energy Management System,
+    de Energía, SIMAE, la demanda máxima de                            SIMAE, the nation’s maximum power demand
+    potencia del país en bornes de generación                          measured at generating terminals reached
+    alcanzó los 3 502,64 MW y se registró el jueves                    3,502.64 MW and was recorded on Thursday,
+    11 de diciembre a las 19:30, con un incremento                     December 11 at 19:30, with an increase of 5.27%
+    del 5,27% con relación a la demanda máxima                         when compared to the previous year’s maximum
+    presentada el año anterior.                                        energy demand.
+
+    La demanda máxima de potencia en bornes de                         Figure 1.6 shows the maximum power demand
+    generación consta en la figura N° 1.6.                             measured at generating terminals.
+
+
+
+      3 520,00
+
+
+      3 440,00
+
+
+    MW3 360,00
+
+
+      3 280,00
+
+
+      3 200,00
+
+                    Ene.     Feb.     Mar.     Abr.    May.     Jun.      Jul.    Ago.    Sep.       Oct.   Nov.   Dic.
+
+
+
+
+                           Figura N° 1.6: Demanda máxima de potencia en bornes de generación (MW).
+                                Figure 1.6: Maximum Power Demand at Generating Terminals (MW).
+
+
+
+    La evolución mensual y anual de la demanda                         The progression of monthly and yearly maximum
+    máxima de potencia en bornes de generación para                    power demand at generating terminals for the
+    el período 1999 – 2014 se presenta en la tabla N°                  period 1999 – 2013 is shown in Table 5.1 and in
+    5.1 y en la figura N° 5.3 del capítulo quinto.                     Figure 5.3 of Chapter Five.
+
+    El factor de carga anual fue del 71,44%, calculado                 The annual load factor was 71.44%, calculated on
+    en base a una demanda máxima en bornes de                          a maximum demand basis at generating terminals
+    generación de 3 502,64 MW y una producción                         of 3,502.64 MW and a gross energy production
+    de energía bruta de 21 920,36 GWh para el                          of 21,920.36 GWh for a one-year period (8,760
+    período de un año (8 760 horas).                                   hours).
+
+    Como se observa en la tabla N° 1.1, el factor de                   As shown in Table 1.1, the monthly SNI load factor
+    carga mensual en el SNI calculado en base a la                     calculated by the respective maximum power
+    demanda máxima de potencia y producción de                         demand and gross production varied between
+    energía bruta respectiva varió entre el 72,42% y el                72.42% and 75.71%.
+    75,71%.
+
+
+
+
+4
+                                                     Tabla N° 1.1: Factores de carga del SNI2.
+                                                          Table 1.1: Load Factors of the SNI2.
+
+
+
+                                                                 PRODUCCIÓN DE ENERGÍA
+             MES           POTENCIA MÁXIMA (MW)                                                             FACTOR DE CARGA
+                                                                     BRUTA (GWh)
+
+             Ene.                    3 319,28                                  1 817,83                               73,61%
+             Feb.                    3 324,14                                  1 677,52                               75,10%
+             Mar.                    3 369,52                                  1 869,29                               74,56%
+             Abr.                    3 390,49                                  1 848,13                               75,71%
+             May.                    3 396,90                                  1 905,80                               75,41%
+             Jun.                    3 367,79                                  1 823,79                               75,21%
+             Jul.                    3 352,43                                  1 867,33                               74,87%
+             Ago.                    3 292,97                                  1 830,79                               74,73%
+             Sep.                    3 307,95                                  1 749,21                               73,44%
+             Oct.                    3 354,79                                  1 857,36                               74,41%
+             Nov.                    3 423,45                                  1 786,10                               72,46%
+             Dic.                    3 502,64                                  1 887,25                               72,42%
+           ANUAL                     3 502,64                              21 920,38                                  71,44%
+
+
+
+
+En la figura N° 1.7 se muestra el factor de carga                                Figure 1.7 shows the load factor for each month of
+para cada mes del 2014.                                                          year 2014.
+
+
+
+    76,00%
+
+
+    72,00%
+
+
+    68,00%
+
+
+    64,00%
+
+
+    60,00%
+
+                    Ene.      Feb.      Mar.       Abr.        May.     Jun.         Jul.   Ago.     Sep.      Oct.        Nov.   Dic.
+
+
+
+                                                Figura N° 1.7: Factor de carga del SNI (%).
+                                                     Figure 1.7: SNI Load Factor (%).
+
+
+
+La estructura de generación en la hora de punta                                  The peak hour generation structure, for the
+para el día de demanda máxima de potencia del                                    maximum power demand day for the rainy season
+período lluvioso (3 396,90 MW), martes 27 de                                     (3,396.90 MW), which occurred on Tuesday May
+mayo, se muestra en la figura N°1.8.                                             27, is shown in Figure 1.8
+
+
+
+
+2    Producción de energía bruta. Incluye la energía importada.
+2    Gross Energy Production. Includes Imported Energy.
+
+
+
+
+                                                                                                                                         5
+                                             NO CONVENCIONAL                                                                            INTERCONEXIÓN
+                                                  0,46%                                                                                      4,71%
+
+
+
+                          CENTRALES
+                       TERMOELÉCTRICAS
+                            39,03%
+                                                                                                                                                           CENTRALES
+                                                                                                                                                        HIDROELÉCTRICAS
+                                                                                                                                                             55,80%
+
+
+            Figura N° 1.8: Estructura de generación en la hora de punta para el día de demanda máxima, período lluvioso (%).
+                 Figure 1.8: Peak Hour Generation Structure for the Maximum Power Demand Day in Rainy Season (%).
+
+
+
+    Durante el mismo día, en cuanto a la estructura                                                                    During the same day, in terms of the generation
+    de generación se refiere, el 53,33% corresponde                                                                    structure, 53.33% corresponds to hydroelectric
+    a energía hidroeléctrica, el 44,04% a energía                                                                      energy, 44.04% to thermoelectric energy and
+    termoeléctrica, el 2,25% a energía importada y el                                                                  2.25% to imported energy, and 0.38% to non-
+    0,38% a energía no convencional (figura N° 1.9).                                                                   conventional energy (Figure 1.9).
+
+
+                                                                                                                       INTERCONEXIÓN
+                              NO CONVENCIONAL                                                                               2,25%
+                                   0,38%
+
+                                                                                                                                                           CENTRALES
+                                                                                                                                                        HIDROELÉCTRICAS
+                                                                                                                                                             53,33%
+
+
+
+
+                           CENTRALES
+                        TERMOELÉCTRICAS
+                             44,04%
+
+                 Figura N° 1.9: Estructura de generación durante todo el día de demanda máxima, período lluvioso (%).
+                              Figure 1.9: Generation Structure during entire Maximum Demand Day, Rainy Season (%).
+
+
+    En la figura N° 1.10 se observa el despacho de                                                                     Figure 1.10 shows the generation dispatch
+    generación correspondiente a ese día.                                                                              corresponding to this day.
+
+
+
+            3 200,00
+
+
+
+            2 400,00
+
+       MW
+            1 600,00
+
+
+
+             800,00
+
+
+               0,00
+                       0:00    1:00   2:00   3:00   4:00   5:00   6:00    7:00   8:00   9:00   10:00   11:00   12:00    13:00   14:00   15:00   16:00    17:00   18:00   19:00   19:30   20:00   21:00   22:00   23:00
+                          HIDROELÉCTRICA                                 TERMOELÉCTRICA                                INTERCONEXIÓN                                NO CONVENCIONAL
+
+                       Figura N° 1.10: Despacho de generación para el día de demanda máxima, período lluvioso (MW).
+                               Figure 1.10: Generation Dispatch for the Maximum Demand Day, Rainy Season (MW).
+
+
+
+
+6
+La estructura de generación en la hora de punta                                                              The peak hour generation structure for the maximum
+para el día de demanda máxima de potencia del                                                                power demand day during the dry season (3,502.64
+período de estiaje (3 502,64 MW), jueves 11 de                                                               MW), which was on Thursday December 11, is
+diciembre, se muestra en la figura N° 1.11.                                                                  shown in Figure 1.11.
+
+                                         NO CONVENCIONAL                                                                    INTERCONEXIÓN
+                                              1,74%                                                                              6,74%
+
+
+
+
+                                                                                                                                                       CENTRALES
+                                                                                                                                                    HIDROELÉCTRICAS
+                      CENTRALES                                                                                                                          52,00%
+                   TERMOELÉCTRICAS
+                        39,51%
+
+
+
+
+      Figura N° 1.11: Estructura de generación en la hora de punta para el día de demanda máxima, período de estiaje (%).
+   Figure 1.11: Peak Hour Generation Structure for the Peak Hour of the Maximum Power Demand Day in Dry Season (%).
+Durante el mismo día, en cuanto a la estructura                                                              On that same day, in terms of generation structure,
+de generación se refiere: el 40,80% corresponde                                                              40.80% corresponds to hydroelectric energy,
+a energía hidroeléctrica, el 46,53% a energía                                                                46.53% to thermoelectric energy, 10.42% to
+termoeléctrica, el 10,42% a energía importada y el                                                           imported energy and 2.24% to non-conventional
+2,24% a energía no convencional (figura N° 1.12).                                                            energy (Figure 1.12).
+
+                                         NO CONVENCIONAL                                                                    INTERCONEXIÓN
+                                              1,74%                                                                              6,74%
+
+
+
+
+                                                                                                                                                       CENTRALES
+                                                                                                                                                    HIDROELÉCTRICAS
+                      CENTRALES                                                                                                                          52,00%
+                   TERMOELÉCTRICAS
+                        39,51%
+
+
+
+
+           Figura N° 1.12: Estructura de generación durante todo el día de demanda máxima, período de estiaje (%).
+                   Figure 1.12: Generation Structure during entire Maximum Demand Day, Dry Season (%).
+
+
+En la figura N° 1.13 se observa el despacho de                                                               Figure 1.13 shows the                                            generation               dispatch
+generación correspondiente a ese día.                                                                        corresponding to this day.
+
+
+        3 200,00
+
+
+
+
+        2 400,00
+
+
+
+ MW
+        1 600,00
+
+
+
+         800,00
+
+
+
+            0,00
+                   0:00    1:00   2:00    3:00   4:00   5:00   6:00    7:00   8:00   9:00           11:00
+                                                                                            10:00           12:00   13:00   14:00   15:00   16:00    17:00   18:00    19:00   19:30   20:00   21:00   22:00   23:00
+
+                          HIDROELÉCTRICA                              TERMOELÉCTRICA                                INTERCONEXIÓN                                    NO CONVENCIONAL
+
+              Figura N° 1.13: Despacho de generación para el día de demanda máxima, período de estiaje (MW).
+                        Figure 1.13: Maximum Demand Day Generation Dispatch, Dry Season (MW).
+
+
+
+                                                                                                                                                                                                                      7
+    En la figura N° 1.14 se ilustra el despacho por tipo                                                           Figure 1.14 illustrates the dispatch by generation
+    de generación para el día de demanda máxima del                                                                type for the maximum demand day of the year,
+    año, que ocurrió el 11 de diciembre.                                                                           which was December 11.
+
+
+
+
+       3 200,00
+
+
+
+
+       2 400,00
+
+
+
+       MW
+       1 600,00
+
+
+
+
+        800,00
+
+
+
+
+            0,00
+                   0:00   1:00   2:00   3:00   4:00     5:00   6:00   7:00   8:00   9:00   10:00   11:00   12:00   13:00   14:00   15:00   16:00   17:00   18:00   19:00   19:30   20:00   21:00   22:00   23:00
+
+                   G.H. EMBALSE                       G.H. PASADA                   G. NC. BIOMASA                         G. NC. EÓLICA + SOLAR                           G.T. BUNKER/DIESEL
+                   G.T. GAS                           G.T. VAPOR                    INT-COL 138 kV                         INT-COL 230 KV
+
+
+                          Figura N° 1.14: Despacho por tipo de generación para el día de demanda máxima del año (MW).
+                                 Figure 1.14: Dispatch by Generation Type for the Annual Maximum Demand Day (MW).
+
+
+    El día de demanda mínima de potencia del año (1                                                                On the year’s minimum power demand day (1,436.05
+    436,05 MW), miércoles 1 de enero a las 07:00, el                                                               MW), Wednesday January 1 at 7:00, 27.36% of
+    27,36% fue cubierta con centrales hidroeléctricas,                                                             said demand was covered by hydroelectric power
+    el 71,75% con centrales termoeléctricas y el 0,89%                                                             stations, 71.75% by thermoelectric power stations,
+    con centrales de energía no convencional. No se                                                                and 0.89% from non-conventional energy. No
+    importó energía (figura N° 1.15).                                                                              energy was imported. (Figure 1.15).
+
+                                                       NO CONVENCIONAL
+                                                            0.89%                                                                  INTERCONEXIÓN
+                                                                                                                                        0.00%
+
+
+                                                                                                                                                              CENTRALES
+                                                                                                                                                           HIDROELÉCTRICAS
+                                                                                                                                                                27.36%
+
+
+
+
+                       CENTRALES
+                    TERMOELÉCTRICAS
+                         71.75%
+
+                                 Figura N° 1.15: Estructura de generación en la hora de demanda mínima del año (%).
+                                        Figure 1.15: Generation Structure at the Annual Minimum Demand Hour (%).
+
+
+    Durante el mismo día, en cuanto a la estructura                                                                During the same day, in terms of generation
+    de generación se refiere, el 30,66% corresponde                                                                structure, 30.66% corresponds to hydroelectric
+    a energía hidroeléctrica, el 61,19% a energía                                                                  energy, 61.19% to thermoelectric energy, 7.65%
+    termoeléctrica, el 7,65% a energía importada y el                                                              to imported energy and 0.49% to non-conventional
+    0,49% a energía no convencional (figura N° 1.16).                                                              energy (Figure 1.16).
+
+
+
+
+8
+                                                                                                                                 INTERCONEXIÓN
+                          NO CONVENCIONAL
+                                                                                                                                      7.65%
+                               0.49%
+
+
+                                                                                                                                                                             CENTRALES
+                                                                                                                                                                          HIDROELÉCTRICAS
+                                                                                                                                                                               30.66%
+
+
+
+
+               CENTRALES
+            TERMOELÉCTRICAS
+                 61.19%
+
+                  Figura N° 1.16: Estructura de generación durante todo el día de demanda mínima del año (%).
+                         Figure 1.16: Generation Structure during the entire Minimum Demand Day of the Year (%).
+
+
+
+La figura N° 1.17 muestra el despacho por tipo de                                                                       Figure 1.17 shows dispatch by generation type for
+generación para el citado día de demanda mínima                                                                         the abovementioned annual minimum demand day.
+del año.
+
+       2 800.00
+
+
+
+
+       2 100.00
+
+
+
+
+       1 400.00
+  MW
+
+
+
+        700.00
+
+
+
+
+          0.00
+                  0:00     1:00   2:00     3:00   4:00    5:00   6:00     7:00   8:00   9:00            11:00
+                                                                                               10:00            12:00    13:00   14:00   15:00    16:00   17:00   18:00    19:00   19:30   20:00    21:00   22:00   23:00
+
+
+           G.H. EMBALSE                                  G.H. PASADA                           G. NC. BIOMASA                                        G. NC. EÓLICA + SOLAR
+            G.T. BUNKER/DIESEL                                          G.T. GAS                       G.T. VAPOR                                INT-COL 138 kV                                    INT-COL 230 KV
+
+                          Figura N° 1.17: Despacho de generación para el día de demanda mínima del año (MW).
+                                         Figure 1.17: Generation Dispatch for the Annual Minimum Demand (MW).
+
+
+
+
+1.1.3. EXPORTACIONES                                                                                                    1.1.3. EXPORTS
+
+En el 2014 se exportaron 46,86 GWh a través de                                                                          In year 2014, 46.86 GWh were exported through
+las interconexiones con Colombia. El mes con                                                                            interconnections with Colombia. The month with
+mayor exportación de energía fue agosto, con                                                                            the highest amount of energy exports was August,
+20,71 GWh. En la figura N° 1.18 se muestra la                                                                           at 20.71 GWh. Figure 1.18 shows the energy
+energía exportada para cada mes del año.                                                                                exports for each month of the year.
+
+Las exportaciones de energía representan el 0,22%
+respecto a la totalidad de la demanda de energía                                                                        Energy exports represented 0.22% of this year’s
+en este año.                                                                                                            total energy demand.
+
+
+
+
+                                                                                                                                                                                                                            9
+                                                            20.00
+
+
+
+
+                                Energía exportada (GWh)
+                                                            15.00
+
+
+
+                                                            10.00
+
+
+
+                                                              5.00
+
+
+
+                                                              0.00
+                                                                        Ene.      Feb.      Mar.       Abr.       May.       Jun.       Jul.          Ago.      Sep.      Oct.     Nov.       Dic.
+            EXPORTACIÓN DE ECUADOR                                      0.02      0.03      0.12       0.19       0.05       8.15      13.87       20.71        0.05      3.63     0.00       0.04
+
+                                                                             Figura N° 1.18: Exportaciones de energía (GWh).
+                                                                                   Figure 1.18: Energy Exports (GWh).
+
+     1.2.     OFERTA                                                                                                     1.2.       SUPPLY
+
+     1.2.1. PRODUCCIÓN BRUTA                                                                                             1.2.1. GROSS PRODUCTION
+
+     En el 2014, la producción bruta total de energía                                                                    In year 2014, the total gross energy production was
+     fue de 21 920,38 GWh, distribuida de la siguiente                                                                   21,920.38 GWh, distributed in the following manner:
+     manera: 11 105,30 GWh generación hidroeléctrica;                                                                    11,105.30 GWh hydroelectric energy, 9,307.69
+     9 307,69 GWh generación termoeléctrica; 670,50                                                                      GWh thermoelectric energy, 670.50 GWh energy
+     GWh generación no convencional; 824,16 GWh                                                                          generated by non-conventional means, 824.16
+     importación desde Colombia, medida en la S/E                                                                        GWh energy imported from Colombia, measured at
+     Jamondino (824,02 GWh) y S/E Panamericana                                                                           the Jamondino Substation (824.02 GWh) and the
+     (0,14 GWh); y, 12,74 GWh importación desde                                                                          Panamericana Substation (0.14 GWh), and 12.74
+     Perú, medida en la S/E Zorritos, (Información                                                                       GWh imported from Peru, measured at the Zorritos
+     proporcionada por el Comité de Operación                                                                            Substation, (Information provided by the System
+     Económica del Sistema,COES de Perú). El detalle                                                                     Economic Operation Committee, COES of Peru)
+     consta en la tabla N° 1.2 y en la figura N° 1.19.                                                                   The breakdown is shown in Table 1.2 and Figure
+                                                                                                                         1.19.
+
+                                                                  Tabla N° 1.2: Producción bruta total de energía en el SNI (GWh).
+                                                                     Table 1.2: Total Gross Energy Production in the SNI (GWh).
+
+                       Ene.                               Feb.       Mar.        Abr.       May.       Jun.        Jul.         Ago.           Sep.          Oct.       Nov.       Dic.       ANUAL
+
+      GENERACIÓN
+                       698.32                             594.95      857.08     949.02     1 070.98   1 181.17    1 262.54     1 218.19       785.63        1 027.19   714.94     745.29     11 105.30
+      HIDROELÉCTRICA
+
+      GENERACIÓN
+                       938.87                             956.76      901.02     819.00     764.21      572.69      525.68      529.47         810.73        696.28     866.03     926.95     9 307.69
+      TERMOELÉCTRICA
+
+      GENERACIÓN NO
+                       33.84                              44.28       50.49      51.84      48.77       47.74       56.18       66.85          68.24         69.90      66.76      65.60      670.50
+      CONVENCIONAL
+
+      IMPORTACIÓN
+                       146.80                             81.52       60.69      28.27      21.84       22.19       22.92       16.28          84.61         63.99      138.38     136.67     824.16
+      COLOMBIA
+
+      IMPORTACIÓN
+                       0.00                               0.00        0.00       0.00       0.00        0.00        0.00        0.00           0.00          0.00       0.00       12.74      12.74
+      PERÚ
+
+
+      TOTAL            1 817.83                           1 677.52   1 869.29    1 848.13   1 905.80   1 823.79    1 867.33     1 830.79       1 749.21      1 857.36   1 786.10   1 887.25   21 920.38
+
+
+
+
+10
+  2 000.00
+
+
+
+  1 500.00
+
+
+
+GWh
+  1 000.00
+
+
+
+      500.00
+
+
+
+        0.00
+                    Ene.      Feb.     Mar.      Abr.    May.     Jun.     Jul.     Ago.      Sep.      Oct.   Nov.   Dic.
+
+                           GENERACIÓN HIDROELÉCTRICA             IMPORTACIÓN COLOMBIA                    IMPORTACIÓN PERÚ
+                           GENERACIÓN TERMOELÉCTRICA             GENERACIÓN NO CONVENCIONAL
+
+
+                                 Figura N° 1.19: Producción bruta total de energía en el SNI (GWh).
+                                     Figure 1.19: Total Gross Energy Production in the SNI (GWh).
+
+
+
+En la figura N° 1.20 se observa la estructura de la                      Figure 1.20 shows the annual gross generation
+generación bruta en el año.                                              structure.
+
+                                              GENERACIÓN NO
+                                              CONVENCIONAL                          INTERCONEXIÓN COLOMBIA
+                                                  3.06%                                     3.76%
+                        GENERACIÓN
+                  TERMOELÉCTRICA (RESIDUO)                                                 INTERCONEXIÓN PERÚ
+                          16.74%                                                                  0.06%
+
+                         GENERACIÓN
+                    TERMOELÉCTRICA (NAFTA)
+                            0.00%
+                                                                                                       GENERACIÓN
+                   GENERACIÓN                                                                        HIDROELÉCTRICA
+               TERMOELÉCTRICA (GAS)                                                                      50.66%
+                      7.44%
+
+                      GENERACIÓN
+                 TERMOELÉCTRICA (FUEL OIL)
+                                                                     GENERACIÓN
+                         12.56%                                 TERMOELÉCTRICA (DIESEL)
+                                                                        5.72%
+
+
+                                        Figura N° 1.20: Estructura de la generación bruta (%).
+                                         Figura N° 1.20: Gross Generation Compositions (%).
+
+
+La producción bruta desde el año 1999 al 2014                            The gross production from year 1999 through 2014
+consta en la figura N° 5.4 del capítulo quinto.                          is shown in Figure 5.4 of Chapter Five.
+
+1.2.2. PRODUCCIÓN NETA                                                   1.2.2. NET PRODUCTION
+
+En el 2014, la producción neta total de energía
+fue de 21 460,03 GWh, distribuida de la siguiente                        In year 2014, the total net energy generation was
+manera: 11 025,43 GWh generación hidroeléctrica;                         21,460.03 GWh, distributed in the following manner:
+8 937,34 GWh generación termoeléctrica; 670,50                           11,025.43 GWh hydroelectric energy, 8,937.34
+GWh generación no convencional; 814,04 GWh                               GWh thermoelectric energy, 670.50 GWh energy
+importación desde Colombia, medida en la S/E                             generated by non-conventional means, 814.04
+Pomasqui (813,90 GWh) y en la S/E Tulcán (0,14                           GWh imported from Colombia, measured at the
+GWh); y, 12,72 GWh importación desde Perú,                               Pomasqui Substation (813.90 GWh) and the Tulcan
+medida en la S/E Machala. El detalle consta en la                        Substation (0.14 GWh), and 12.72 GWh imported
+tabla N° 1.3 y en la figura N° 1.21.                                     from Peru, measured at the Machala Substation.
+                                                                         The breakdown is shown in Table 1.3 and Figure
+                                                                         1.21.
+
+
+
+                                                                                                                               11
+                                              Tabla N° 1.3: Producción neta total de energía en el SNI (GWh).
+                                                  Table 1.3: Total Net Energy Production in the SNI (GWh).
+
+                         Ene.          Feb.        Mar.          Abr.       May.          Jun.       Jul.          Ago.       Sep.        Oct.          Nov.          Dic.           ANUAL
+        GENERACIÓN
+                         688.00        584.71      847.70        939.31     1065.60       1178.20    1259.12       1214.74    781.50      1019.96       707.86        738.74         11 025.43
+        HIDROELÉCTRICA
+
+        GENERACIÓN
+                         903.16        919.62      864.55        787.54     731.89        548.17     501.99        504.23     779.04      668.14        836.17        892.84         8 937.34
+        TERMOELÉCTRICA
+
+        GENERACIÓN NO
+                         33.84         44.28       50.49         51.84      48.77         47.74      56.18         66.85      68.24       69.90         66.76         65.60          670.50
+        CONVENCIONAL
+
+        IMPORTACIÓN
+                         144.85        80.70       60.05         28.09      21.67         21.96      22.82         16.21      83.39       63.09         136.40        134.81         814.04
+        COLOMBIA
+
+        IMPORTACIÓN
+                         0.00          0.00        0.00          0.00       0.00          0.00       0.00          0.00       0.00        0.00          0.00          12.72          12.72
+        PERÚ
+
+        TOTAL            1 769.85      1 629.30    1 822.80      1 806.78   1 867.93      1 796.08   1 840.12      1 802.03   1 712.17    1 821.09      1 747.19      1 844.70       21 460.03
+
+
+     Mayo fue el mes con mayor producción neta de                                                     May was the month with the highest net energy
+     energía: 1 867,93 GWh y febrero el mes con menor                                                 production: 1,867.93 GWh, while February was the
+     producción: 1 629,30 GWh.                                                                        month with the lowest production: 1,629.30 GWh.
+
+
+             2000.00
+
+
+             1500.00
+
+
+
+       GWh   1000.00
+
+
+              500.00
+
+
+                 0.00
+                         Ene.           Feb.        Mar.           Abr.      May.           Jun.            Jul.      Ago.        Sep.           Oct.          Nov.           Dic.
+
+
+                                GENERACIÓN HIDROELÉCTRICA                              IMPORTACIÓN COLOMBIA                                    IMPORTACIÓN PERÚ
+                                GENERACIÓN TERMOELÉCTRICA                              GENERACIÓN NO CONVENCIONAL
+
+
+                                         Figura N° 1.21: Producción neta total de energía en el SNI (GWh).
+                                                Figure 1.21: Total Net Energy Production in the SNI (GWh).
+
+
+     La variación de la producción neta total del SNI por                                             Table 1.4 and Figure 1.22 present the variations
+     tipo de generación y las importaciones del 2014,                                                 for 2014 in the total net production of the SNI by
+     respecto al año anterior, se presentan en la tabla N°                                            generation type and imports in relationship to the
+     1.4 y en la figura N° 1.22.                                                                      previous year.
+
+                                 Tabla N° 1.4: Producción neta total de energía del SNI entre el 2013 y el 2014.
+                                 Table 1.4: Total net energy production in the SNI between years 2013 and 2014.
+
+                           HIDROELÉCTRICA (GWh)                              TERMOELÉCTRICA (GWh)                                        IMPORTACIONES (GWh)
+             MES
+                                2014                      2013                     2014                     2013                      2014                              2013
+             Ene.           688.00                    922.41                   903.16                   747.33                        144.85                            10.07
+             Feb.           584.71                    880.02                   919.62                   516.37                        80.70                            117.81
+             Mar.           847.70                   1 089.50                  864.55                   546.25                        60.05                             61.65
+              Abr.          939.31                    818.18                   787.54                   819.57                        28.09                             38.12
+             May.          1 065.60                   779.08                   731.89                   766.15                        21.67                            127.94
+              Jun.         1 178.20                   998.51                   548.17                   550.05                        21.96                             22.28
+              Jul.         1 259.12                  1 022.90                  501.99                   531.95                        22.82                             33.96
+             Ago.          1 214.74                  1 122.17                  504.23                   504.31                        16.21                             11.25
+             Sep.           781.50                    858.95                   779.04                   722.80                        83.39                             16.78
+              Oct.         1 019.96                   855.18                   668.14                   811.76                        63.09                             6.63
+             Nov.           707.86                    725.35                   836.17                   851.60                        136.40                            61.11
+              Dic.          738.74                    574.57                   892.84                   972.16                        134.81                           146.95
+             TOTAL        11 025.43                 10 646.82                 8 937.34                 8 340.31                       814.04                           654.55
+
+
+
+
+12
+1200.00
+
+
+
+
+  900.00
+
+
+
+
+  600.00
+
+
+GWh
+
+  300.00
+
+
+
+
+      0.00
+             Ene.    Feb.       Mar.        Abr.      May.     Jun.      Jul.      Ago.       Sep.     Oct.   Nov.      Dic.
+
+
+                                   HIDROELÉCTRICA 2014       TERMOELÉCTRICA 2014      IMPORTACIONES 2014
+                                   HIDROELÉCTRICA 2013       TERMOELÉCTRICA 2013      IMPORTACIONES 2013
+
+
+
+                            Figura N° 1.22: Producción neta total del SNI por tipo de generación (GWh).
+                                 Figure 1.22: Total Net SNI Production by Generation Type (GWh).
+
+
+
+La producción neta para los años 1999 al 2014                            The net production for years 1999 to 2014 is shown
+consta en la figura 5.5 del capítulo quinto.                             in Figure 5.5 of Chapter Five.
+
+En la figura N° 1.23 se presenta el porcentaje de                        Figure 1.23 presents the percentages for
+producción de energía hidroeléctrica, termoeléctrica                     hydroelectric, thermoelectric, non-conventional
+e importada, respecto a la producción total                              and imported energy production, with regards
+de energía neta para el año. Se observa que                              to the year’s total net energy production. It can
+el 51,38% de la producción corresponde a                                 be observed that 51.38% of this production
+generación hidroeléctrica, el 41,65% a generación                        corresponds to hydroelectric energy, 41.65% to
+termoeléctrica, el 3,12% a generación no                                 thermoelectric energy, 3.12% to energy generated
+convencional, el 3,79% a importación de Colombia                         by non-conventional means, 3.79% to energy
+y el 0,06% a importación de Perú.                                        imported from Colombia, and 0.06% to energy
+                                                                         imported from Peru.
+
+                                IMPORTACIÓN COLOMBIA
+                                        3.79%
+
+                       GENERACIÓN NO                                                      IMPORTACIÓN PERÚ
+                       CONVENCIONAL                                                             0.06%
+                           3.12%
+
+
+
+
+                  GENERACIÓN                                                                             GENERACIÓN
+                TERMOELÉCTRICA                                                                         HIDROELÉCTRICA
+                    41.65%                                                                                 51.38%
+
+
+
+
+                             Figura N° 1.23: Composición de la producción total de energía neta (%).
+                                       Figure 1.23: Total Net Energy Production Composition (%).
+
+
+
+La figura N° 1.24 muestra el porcentaje de                               Figure 1.24 shows the production percentage for
+producción de cada Empresa de Generación                                 each Generating Company and energy imports, with
+e importaciones, respecto a la producción total                          regards to the year’s total net energy production.
+de energía neta en el año. El mayor porcentaje                           The highest percentage corresponds to CELEC
+corresponde a la CELEC EP Unidad de Negocio                              EP – Hidropaute Business Unit, with 28.40% of the
+Hidropaute, con el 28,40% de la totalidad.                               total.
+
+
+
+
+                                                                                                                               13
+                                                                                  SABIANGO    0.00%
+                                                                               RENOVALOJA     0.00%
+                                                                               LOJAENERGY     0.00%
+                                                                                 EPMAPS NC    0.00%
+                                                                              SOLSANTONIO     0.00%
+                                                                                 SRENERGY     0.00%
+                                                                                 SOLHUAQUI    0.00%
+                                                                              SOLCHACRAS      0.00%
+                                                                                  SANERSOL    0.00%
+                                                                               SARACAYSOL     0.00%
+                                                                            GONZAENERGY       0.00%
+                                                                               SOLSANTROS     0.00%
+                                                                                 SAN PEDRO    0.00%
+                                                                           BRINEFORCORP       0.00%
+                                                                                   ENERSOL    0.00%
+                                                                                    SANSAU    0.00%
+                                                                                 WILDTECSA    0.00%
+                                                                              GENRENOTEC      0.00%
+                                                                               ALTGENOTEC     0.00%
+                                                                                 PARAGACHI    0.01%
+                                                                           HIDROIMBABURA      0.01%
+                                                                                ELECTRISOL    0.01%
+                                                                E. E. REGIONAL NORTE NC       0.01%
+                                                                                GRANSOLAR     0.01%
+                                          CELEC EP - UNIDAD DE NEGOCIO HIDRONACIÓN NC         0.01%
+                                                                         EPFOTOVOLTAICA       0.01%
+                                                                                   LAFARGE    0.04%
+                                                                       IMPORTACIÓN PERÚ       0.06%
+                                                                                    ECUDOS    0.23%
+                                                                              ECOELECTRIC     0.30%
+                                                  CELEC EP - UNIDAD DE NEGOCIO GENSUR          0.35%
+                                                                       HIDALGO E HIDALGO       0.39%
+                                                                             ELECAUSTRO T      0.42%
+                                                                                SAN CARLOS     0.54%
+                                                                                    EPMAPS     0.57%
+                                                                                 GENEROCA      0.59%
+                                            CELEC EP - UNIDAD DE NEGOCIO HIDROLITORAL          0.64%
+                                      AUTOPRODUCTORES (CENTRALES HIDROELÉCTRICAS)              0.65%
+                               EMPRESAS DISTRIBUIDORAS (CENTRALES TERMOELÉCTRICAS)              0.81%
+                                                                          INTERVISA TRADE       0.82%
+                                                                            ELECAUSTRO H        0.84%
+                                                                           ELECAUSTRO NC        0.97%
+                                                                              ELECTROQUIL        1.25%
+                                                                             HIDROABANICO        1.50%
+                                                  CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL             1.92%
+                                EMPRESAS DISTRIBUIDORAS (CENTRALES HIDROELÉCTRICAS)                 2.88%
+                                                                             TERMOGUAYAS            2.90%
+                                                                 IMPORTACIÓN COLOMBIA                 3.79%
+                                             CELEC EP - UNIDAD DE NEGOCIO HIDRONACIÓN                  4.35%
+                                         CELEC EP - UNIDAD DE NEGOCIO TERMOPICHINCHA                    4.58%
+                                      CELEC EP - UNIDAD DE NEGOCIO TERMOGAS MACHALA                          7.44%
+                                       CELEC EP - UNIDAD DE NEGOCIO TERMOESMERALDAS                            8.27%
+                                            CELEC EP - UNIDAD DE NEGOCIO HIDROAGOYÁN                                   11.80%
+                                                                                                                                                 28.40%
+                                         CELEC EP - UNIDAD DE NEGOCIO ELECTROGUAYAS                                     12.60%
+                                              CELEC EP - UNIDAD DE NEGOCIO HIDROPAUTE
+
+                                 Figura N° 1.24: Participación de las empresas en la producción de energía (%).
+                                             Figure 1.24: Company Participation in Energy Production (%).
+
+
+     1.2.3. PRODUCCIÓN HIDROELÉCTRICA NETA                                                         1.2.3. NET HYDROELECTRIC PRODUCTION
+
+     La producción hidroeléctrica neta fue de 11 025,43                                            The net hydroelectric production was 11,025.43
+     GWh, con un incremento del 3,56% en relación al                                               GWh, with a 3.56% increase compared to the
+     año anterior. En la tabla N° 1.5 y en la figura N°                                            previous year. Table 1.5 and Figure 1.25 show the
+     1.25 se presentan los valores mensuales de cada                                               monthly values by Generating Company.
+     Empresa de Generación.
+                                                      Tabla N° 1.5: Producción hidroeléctrica neta (GWh).
+                                                        Table 1.5: Net Hydroelectric Production (GWh).
+
+     EMPRESA                    Ene.       Feb.        Mar.      Abr.       May.       Jun.        Jul.         Ago.         Sep.         Oct.        Nov.         Dic.      ANUAL
+
+     CELEC EP - UNIDAD DE
+                                  292.45     232.62     388.63    620.38     694.18     685.03       756.06      704.14          377.43    623.98         351.33    368.56   6 094.77
+     NEGOCIO HIDROPAUTE
+
+     CELEC EP - UNIDAD DE
+                                  179.27     142.95     225.51    145.83     145.22     238.93       270.01      293.99          250.99    230.61         198.68    210.18   2 532.17
+     NEGOCIO HIDROAGOYÁN
+
+     CELEC EP - UNIDAD DE
+                                  92.77      103.06     91.53     40.18      76.05      109.60       102.63      100.05          54.27     55.24          53.13     55.35     933.87
+     NEGOCIO HIDRONACIÓN
+
+     ELECAUSTRO H                 16.93      9.99       18.22     16.23      16.51      18.24        19.22       18.18           8.02      15.77          12.03     9.89      179.23
+
+     HIDROABANICO                 27.59      25.10      27.64     26.81      27.79      26.54        27.84       27.02           26.74     25.60          26.23     27.47     322.36
+
+     HIDALGO E HIDALGO            9.08       9.25       10.01     9.93       9.94       10.09        8.13        5.82            3.79      3.23           2.42      1.89      83.59
+
+     EMPRESAS DISTRIBUIDORAS
+     (CENTRALES                   49.05      42.84      64.16     57.20      67.66      59.79        48.82       42.16           39.94     48.38          49.35     49.27     618.62
+     HIDROELÉCTRICAS)
+
+     AUTOPRODUCTORES
+     (CENTRALES                   13.74      13.42      15.07     15.78      16.83      16.29        12.49       9.56            7.46      6.75           5.36      5.76      138.52
+     HIDROELÉCTRICAS)
+
+     EPMAPS                       7.13       5.47       6.93      6.98       11.41      13.70        13.93       13.81           12.85     10.41          9.33      10.36     122.30
+
+     TOTAL                       688.00     584.71     847.70    939.31     1 065.60   1 178.20    1 259.12     1 214.74     781.50       1 019.96        707.86   738.74    11 025.43
+
+
+
+
+14
+      1 250.00
+
+      1 000.00
+
+       750.00
+
+
+GWh
+       500.00
+
+       250.00
+
+         0.00
+             Ene.    Feb.     Mar.      Abr.       May.        Jun.     Jul.       Ago.    Sep.      Oct.    Nov.      Dic.
+
+          CELEC EP - UNIDAD DE NEGOCIO HIDROPAUTE                      CELEC EP - UNIDAD DE NEGOCIO HIDROAGOYÁN
+          CELEC EP - UNIDAD DE NEGOCIO HIDRONACIÓN                     ELECAUSTRO H
+
+
+                                  Figura N° 1.25: Producción hidroeléctrica neta (GWh).
+                                     Figure 1.25: Net Hydroelectric Production (GWh).
+
+
+
+La empresa con mayor producción hidroeléctrica                        The company with the highest hydroelectric
+fue CELEC EP Unidad de Negocio Hidropaute con                         production was CELEC EP Hidropaute Business
+6 094,77 GWh, que corresponde al 55,28% del total                     Unit at 6,094.77 GWh, which represents 55.28% of
+de energía hidroeléctrica. La empresa con menor                       the hydroelectric energy total. The company with
+producción hidroeléctrica fue Hidalgo e Hidalgo:                      the lowest hydroelectric production was Hidalgo
+generó 83,59 GWh, cifra que corresponde al 0,76%                      e Hidalgo: it generated 83.59 GWh, a figure that
+del total de energía hidroeléctrica. En el capítulo                   represents 0.76% of the hydroelectric energy total.
+cuarto, la tabla N° 4.3 muestra la producción                         In Chapter Four, Table 4.3, the net hydroelectric
+hidroeléctrica neta por unidad de generación                          production by generating unit during 2014 is given.
+durante el 2014.
+                                                                      Figure 1.26 presents the contribution of each of the
+En la figura N° 1.26 se presentan los aportes de                      Generating Companies in relationship to the annual
+cada Empresa Generadora hidroeléctrica con                            hydroelectric production.
+relación a la producción hidroeléctrica anual.
+
+
+                 HIDALGO E HIDALGO        0,76%
+
+                            EPMAPS         1,11%
+AUTOPRODUCTORES (CENTRALES
+                                           1,26%
+          HIDROELÉCTRICAS)
+                     ELECAUSTRO H          1,63%
+
+                     HIDROABANICO              2,92%
+     EMPRESAS DISTRIBUIDORAS
+                                                   5,61%
+ (CENTRALES HIDROELÉCTRICAS)
+  CELEC EP - UNIDAD DE NEGOCIO
+                                                       8,47%
+                   HIDRONACIÓN
+  CELEC EP - UNIDAD DE NEGOCIO
+                                                                          22,97%
+                  HIDROAGOYÁN
+  CELEC EP - UNIDAD DE NEGOCIO
+                                                                                                                    55,28%
+                    HIDROPAUTE
+
+
+
+                     Figura N° 1.26: Participación de las empresas en la producción hidroeléctrica (%).
+                       Figure 1.26: Percentage Share of Hydroelectric Production by Company (%).
+
+
+
+1.2.4. PRODUCCIÓN TERMOELÉCTRICA NETA                                 1.2.4. NET THERMOELECTRIC PRODUCTION
+
+La producción termoeléctrica neta alcanzó 8 937,34                    The net thermoelectric production reached 8,937.34
+GWh, y es superior en 7,16% a la producción                           GWh, and is 7.16% greater than the previous year’s
+termoeléctrica del año anterior. Ver la tabla N° 1.6                  thermoelectric production. See Table 1.6 and
+y la figura N° 1.27.                                                  Figure 1.27.
+
+
+
+
+                                                                                                                              15
+                                                    Tabla N° 1.6: Producción termoeléctrica neta (GWh).
+                                                       Table 1.6: Net Thermoelectric Production (GWh).
+
+       EMPRESA                               Ene.          Feb.       Mar.     Abr.     May.      Jun.            Jul.     Ago.     Sep.     Oct.           Nov.      Dic.     ANUAL
+
+       CELEC EP - UNIDAD DE NEGOCIO
+                                                                                                                                    259.11                                     2 704.22
+       ELECTROGUAYAS                         285.05        268.72     269.80   237.77   255.81    132.51          128.12   155.47            184.72         229.41    297.74
+
+       CELEC EP - UNIDAD DE NEGOCIO
+                                                                                                                           117.90                                              1 597.50
+       TERMOGAS MACHALA                      139.78        128.40     136.29   141.14   145.80    137.02          132.78            128.31   131.66         128.49    129.93
+
+       CELEC EP - UNIDAD DE NEGOCIO
+                                                           96.88       97.83   87.26    69.83     43.28           39.43    38.10    87.65    77.10          114.82             982.21
+       TERMOPICHINCHA                        101.93                                                                                                                   128.10
+
+       CELEC EP - UNIDAD DE NEGOCIO
+                                                                                                                                                                               1 774.55
+       TERMOESMERALDAS                       167.06        169.10     182.85   147.91   156.75    146.98          134.44   150.85   146.02   132.81         103.36    136.44
+
+       ELECAUSTRO T                          9.92          7.19        8.11    7.34     4.21      4.70            4.37     4.74     10.62    7.25           10.52      10.60   89.57
+
+       INTERVISA TRADE                       17.74         45.95       19.79   3.12     0.90      3.29            6.76     0.00     6.48     12.94          46.31      11.63   174.93
+
+       CNEL EP UNIDAD DE NEGOCIO
+                                             50.52         59.29       49.56   49.67    32.31     13.57           7.50     2.02     27.59    26.52          47.59      46.18   412.33
+       GUAYAQUIL
+
+       EMPRESAS DISTRIBUIDORAS
+                                             17.61         14.13       15.94   13.69    14.19     11.33           9.43     6.83     14.90    16.21          18.80      21.49   174.54
+       (CENTRALES TERMOELÉCTRICAS)
+
+       LAFARGE                               0.44          0.35        0.71    1.01     0.85      0.10            0.36     0.47     0.31     1.14           1.50       1.46    8.71
+
+       ELECTROQUIL                           20.57         45.43       15.94   28.13    9.66      14.73           6.22     5.93     26.64    18.06          47.81      29.52   268.66
+
+       TERMOGUAYAS                           77.04         70.89       58.83   60.77    34.56     33.70           24.94    15.82    59.37    48.92          72.75      65.60   623.18
+
+       GENEROCA                              15.50         13.28       8.90    9.74     7.02      6.97            7.62     6.10     12.03    10.83          14.80      14.15   126.94
+
+       TOTAL                                 903.16        919.62     864.55   787.54   731.89    548.17          501.99   504.23   779.04   668.14         836.17    892.84   8 937.34
+
+
+
+
+           1000.00
+
+
+
+               750.00
+
+
+
+               500.00
+
+     GWh
+
+               250.00
+
+
+
+                 0.00
+                          Ene.        Feb.          Mar.            Abr.        May.       Jun.            Jul.            Ago.       Sep.           Oct.            Nov.       Dic.
+
+
+
+                                               Figura N° 1.27: Producción termoeléctrica neta (GWh).
+                                                    Figure 1.27: Net Thermoelectric Production (GWh).
+
+
+     La empresa CELEC EP Unidad de Negocio                                                         The company CELEC EP Electroguayas Business
+     Electroguayas contribuyó con la mayor parte                                                   Unit contributed the greatest share of thermoelectric
+     de la producción termoeléctrica: 2 704,22 GWh                                                 production: 2,704.22 GWh (30.26% of the total net
+     (30,26% del total de la producción termoeléctrica                                             thermoelectric production). In Chapter Four, Table
+     neta). En el capítulo cuarto, la tabla N° 4.4 muestra                                         4.4, the thermoelectric net production by generating
+     la producción termoeléctrica neta por unidad de                                               unit for year 2014 is shown.
+     generación durante el 2014.
+                                                                                                   The production contribution of each Thermoelectric
+     Los aportes a la producción de cada Empresa                                                   Generating Company in the year is shown in Figure
+     Generadora termoeléctrica en el año se presentan                                              1.28.
+     en la figura N° 1.28.
+
+
+
+
+16
+                                                  LAFARGE      0.10%
+                                            ELECAUSTRO T        1.00%
+                                          GENEROCA               1.42%
+                            EMPRESAS DISTRIBUIDORAS
+                                                                  1.95%
+                        (CENTRALES TERMOELÉCTRICAS)
+                                     INTERVISA TRADE              1.96%
+                                             ELECTROQUIL            3.01%
+                CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                     4.61%
+                                            TERMOGUAYAS                     6.97%
+     CELEC EP - UNIDAD DE NEGOCIO TERMOPICHINCHA                                     10.99%
+  CELEC EP - UNIDAD DE NEGOCIO TERMOGAS MACHALA                                                  17.87%
+   CELEC EP - UNIDAD DE NEGOCIO TERMOESMERALDAS                                                     19.86%
+      CELEC EP - UNIDAD DE NEGOCIO ELECTROGUAYAS                                                                  30.26%
+
+
+                     Figura N° 1.28: Participación de las empresas en la producción termoeléctrica (%).
+                    Figure 1.28: Percentage Participation of Thermoelectric Production by Companies (%).
+
+
+
+1.2.5. HIDROLOGÍA                                                       1.2.5. HYDROLOGY
+
+Los caudales medios afluentes a los embalses                            The average flow rates to the reservoirs were the
+fueron los siguientes: 74,72 m3/s en Mazar (1,29%                       following: 74.72 m3/s in Mazar (1.29% more than
+superior al año anterior), 7,94 m3/s en Pisayambo                       the previous year), 7.94 m3/s in Pisayambo (7.47%
+(7,47% superior al año anterior), 131,25 m3/s en                        more than the previous year), 131.25 m3/s in
+Agoyán (6,25% superior al año anterior), 238,05                         Agoyan (6.25% more than the previous year), and
+m3/s en Daule – Peripa (9,54% superior al año                           238.05 m3/s in Daule – Peripa (9.54% more than
+anterior), 37,67 m3/s en el Lateral Amaluza (13,29%                     the previous year). 37.67 m3/s in tributaries that
+superior al año anterior), 109,29 m3/s en el Ingreso                    flow laterally into the Amaluza reservoir (13.29%
+Amaluza (0,40% superior al año anterior). Referirse                     more than the previous year), and 109.29 m3/s from
+a la tabla N° 1.7 y a la figura N° 1.29.                                the main river to Amaluza (0.40% more than the
+                                                                        previous year). Please see Table 1.7 and Figure
+                                                                        1.29.
+
+                           Tabla N° 1.7: Caudales medios afluentes a los embalses del SNI (m3/s).
+                                   Table 1.7: Average Monthly SNI Reservoir Flow Rates (m3/s).
+
+                                             LATERAL          INGRESO
+        MES               MAZAR                                                 PISAYAMBO          AGOYÁN    DAULE – PERIPA
+                                             AMALUZA          AMALUZA
+
+        Ene.               43.41               24.06            61.64               6.59            88.97        303.27
+
+        Feb.               24.75               15.25            51.40               2.72            59.04        664.60
+
+        Mar.               77.32               29.20            81.77               8.61            114.81       491.19
+
+        Abr.               79.95               45.76           132.70               8.91            133.40       468.33
+
+        May.               108.25              47.09           139.65               9.86            169.42       461.39
+
+        Jun.               111.21              59.69           143.43               14.24           244.20       205.90
+
+        Jul.               122.04              65.34           181.16               11.76           190.26       75.34
+
+        Ago.               95.57               42.40           145.72               11.49           166.13       46.44
+
+        Sep.               46.16               29.94            79.25               6.90            117.07       37.26
+
+        Oct.               99.33               44.79           146.09               5.58            125.87       46.18
+
+        Nov.               40.95               23.05            75.73               3.37            76.93        32.19
+
+        Dic.               47.70               25.43            72.99               5.21            88.97        24.46
+
+     PROMEDIO              74.72               37.67           109.29               7.94            131.25       238.05
+
+
+
+
+                                                                                                                              17
+                                                        140,00                                                                                                              840,00
+
+
+
+
+             Lateral Amaluza, Mazar, Pisayambo (m3/s)
+                                                        105,00                                                                                                              630,00
+
+
+
+
+                                                                                                                                                                                     Ingreso Amaluza, Daule – Peripa, Agoyán (m3/s)
+                                                         70,00                                                                                                              420,00
+
+
+
+
+                                                         35,00                                                                                                              210,00
+
+
+
+
+                                                          0,00                                                                                                              0,00
+                                                                 Ene.       Feb.     Mar.     Abr.    May.      Jun.     Jul.    Ago.     Sep.      Oct.    Nov.    Dic.
+          LATERAL AMALUZA                                        24,06     15,25    29,20    45,76    47,09    59,69    65,34    42,40    29,94    44,79    23,05   25,43
+          MAZAR                                                  43,41     24,75    77,32    79,95    108,25   111,21   122,04   95,57    46,16    99,33    40,95   47,70
+          PISAYAMBO                                               6,59      2,72     8,61     8,91     9,86    14,24    11,76    11,49     6,90     5,58    3,37    5,21
+          INGRESO AMALUZA                                        61,64     51,40    81,77    132,70   139,65   143,43   181,16   145,72   79,25    146,09   75,73   72,99
+          DAULE – PERIPA                                         303,27    664,60   491,19   468,33   461,39   205,90   75,34    46,44    37,26    46,18    32,19   24,46
+          AGOYÁN                                                 88,97     59,04    114,81   133,40   169,42   244,20   190,26   166,13   117,07   125,87   76,93   88,97
+
+
+                                                                  Figura N° 1.29: Caudales medios afluentes a los embalses del SNI (m3/s).
+                                                                          Figure 1.29: Average Monthly SNI Reservoir Flow Rates (m3/s).
+
+
+
+     En las tablas Nos. 5.2, 5.4 y 5.5 del capítulo quinto                                                              Tables 5.2, 5.4 and 5.5 of Chapter Five present the
+     se presentan los caudales medios afluentes a                                                                       average flow rates to the Amaluza, Agoyan and
+     los embalses Amaluza, Agoyán y Pisayambo: en                                                                       Pisayambo reservoirs: In the case of Amaluza,
+     el caso de Amaluza, desde abril de 1999 hasta                                                                      from April 1999 through December 2010, and in the
+     diciembre del 2010 y, en el caso de Agoyán y                                                                       case of Agoyan and Pisayambo, from April 1999
+     Pisayambo, desde abril de 1999 hasta diciembre                                                                     through December 2014; Figures 5.6, 5.7 and 5.8
+     del 2014; en tanto que en las figuras Nos. 5.6,                                                                    show the trends for the average flow rates to these
+     5.7 y 5.8 se muestra la tendencia de los caudales                                                                  reservoirs during the same periods. Table 5.6
+     medios afluentes de tales embalses durante los                                                                     presents the average flow rate to Daule – Peripa
+     mismos períodos. En la tabla N° 5.6 se presenta                                                                    from January 2003 through December 2014 and
+     el caudal medio afluente al embalse Daule – Peripa                                                                 Figures 5.6, 5.7 and 5.8 show trends for this flow
+     desde enero del 2003 hasta diciembre del 2014                                                                      rate. Table 5.3 presents the Mazar flow rate trends
+     y en la figuras Nos. 5.6, 5.7 y 5.8 se muestra la                                                                  during 2010 – 2014, as it only began operations in
+     tendencia de este mismo caudal. En la tabla N° 5.3                                                                 April 2010.
+     se presenta la tendencia durante el 2010 – 2014 del
+     caudal Mazar, el cual entró en operación en abril                                                                  Overspills recorded at Mazar came to a total of
+     del 2010.                                                                                                          216.66 hm3, and Amaluza had a total of 120.07
+                                                                                                                        hm3, while Daule-Peripa had a total of 16.89 hm3.
+     Los vertimientos registrados en Mazar totalizan                                                                    There were no overspills recorded for Pisayambo.
+     216,66 hm3, en Amaluza 120,07 hm3 y en Daule                                                                       (Table 1.8). These figures only represent volume in
+     – Peripa 16,89 hm3. En Pisayambo no existieron                                                                     the spillways, while the volumes evacuated through
+     vertimientos (tabla N° 1.8). En esta información                                                                   bottom drains are not taken into account.
+     se considera únicamente el volumen por los
+     vertederos, el volumen evacuado por el desagüe
+     de fondo no es considerado.
+
+
+
+
+18
+                                            Tabla N° 1.8: Vertimientos de embalses (hm3).
+                                                Table 1.8: Reservoir Overspills (hm3).
+
+          MES                    MAZAR                        AMALUZA                    PISAYAMBO             DAULE – PERIPA
+          Ene.                       0.00                        0.00                        0.00                    0.00
+          Feb.                       0.00                        0.00                        0.00                    0.00
+          Mar.                       0.00                        0.00                        0.00                    0.00
+          Abr.                       0.00                        0.00                        0.00                    0.00
+          May.                       0.00                        0.00                        0.00                   15.80
+          Jun.                       0.00                        0.00                        0.00                    1.09
+          Jul.                    55.42                         59.89                        0.00                    0.00
+          Ago.                    92.76                          9.60                        0.00                    0.00
+          Sep.                       0.00                        0.00                        0.00                    0.00
+          Oct.                    68.48                         50.58                        0.00                    0.00
+          Nov.                       0.00                        0.00                        0.00                    0.00
+          Dic.                       0.00                        0.00                        0.00                    0.00
+        TOTAL                     216.66                        120.07                       0.00                   16.89
+
+
+En la tabla N° 1.9 se indican las cotas de los                           Table 1.9 shows the reservoir water levels at the
+embalses al final de cada mes.                                           end of each month.
+
+                                       Tabla N° 1.9: Cotas al final de cada mes (msnm).
+                                 Table 1.9: Water Levels at the End of each Month (masl).
+
+       MES                 MAZAR                          AMALUZA                   PISAYAMBO                  DAULE – PERIPA
+       Ene.               2 131.40                         1 985.42                      3 555.18                   72.58
+       Feb.               2 126.27                         1 983.32                      3 551.53                   75.92
+       Mar.               2 137.18                         1 985.67                      3 553.39                   78.61
+       Abr.               2 134.45                         1 986.84                      3 554.89                   82.36
+       May.               2 140.78                         1 985.14                      3 557.47                   84.74
+       Jun.               2 150.53                         1 982.64                      3 562.00                   83.85
+       Jul.               2 152.85                         1 988.30                      3 564.16                   81.83
+       Ago.               2 150.53                         1 982.89                      3 564.72                   79.21
+       Sep.               2 149.65                         1 982.07                      3 562.89                   77.74
+       Oct.               2 149.09                         1 981.97                      3 563.06                   76.23
+       Nov.               2 145.20                         1 985.22                      3 559.67                   74.43
+       Dic.               2 145.20                         1 982.35                      3 557.85                   72.10
+
+
+
+1.2.6. CONSUMO DE COMBUSTIBLES                                           1.2.6. FUEL CONSUMPTION
+
+En la figura Nº 1.30 se observa el consumo global                        Figure 1.30 shows the overall consumption of liquid
+de combustibles líquidos en el año (diesel y fuel oíl                    fuels for the year (diesel and fuel oil plus residuum).
+más residuo).
+
+
+
+
+                       DIESEL
+                       21.52%                                                             FUEL OIL + RESIDUO
+                                                                                                78.48%
+
+
+
+
+                                Figura N° 1.30: Consumo total de combustibles líquidos (%).
+                                        Figure 1.30: Total Liquid Fuel Consumption (%).
+
+
+
+                                                                                                                                   19
+     El consumo de combustibles para el año fue                                                                                                             The year’s fuel consumption was: 408,933,014.06
+     de: 408 933 014,06 galones de fuel oíl más residuo                                                                                                     gallons of fuel oil and residuum (Figure 1.31);
+     (figura N° 1.31), 109 620 046,72 galones de                                                                                                            109,620,046.72 gallons of diesel (Figure 1.32), and
+     diesel (figura N° 1.32) y 18 276 347 300,00 pies3 de                                                                                                   18,276,347,300 feet3 of natural gas (Figure 1.33).
+     gas natural (figura Nº 1.33). No se consumió nafta.                                                                                                    No Naphtha was consumed.
+
+     En la tabla N° 4.5 del capítulo cuarto constan los                                                                                                     Table 4.5 of Chapter Four details the thermoelectric
+     rendimientos de las unidades termoeléctricas                                                                                                           unit performance as declared by the Agents for
+     declarados por los Agentes para el mes de                                                                                                              the month of December. Table 4.7 presents a
+     diciembre. La tabla N° 4.7 presenta, con detalle, el                                                                                                   breakdown of the total fuel consumption during the
+     consumo total de combustibles durante el año.                                                                                                          year.
+
+     En la tabla N° 5.7 y en las figuras Nos. 5.9, 5.10, 5.11                                                                                               Table 5.7 and Figures 5.9, 5.10, 5.11 and 5.12
+     y 5.12 del capítulo quinto se encuentra detallado el                                                                                                   of Chapter Five provide a breakdown of fuel
+     consumo de combustibles para el período 1999 – 2014.                                                                                                   consumption for the period 1999 – 2014.
+
+
+
+
+                                                     40.00
+
+
+
+
+         Millones de galones
+                                                     30.00
+
+
+
+                                                     20.00
+
+
+
+                                                     10.00
+
+
+
+                                                      0.00
+                                                                    Ene.            Feb.            Mar.          Abr.          May.          Jun.
+                                                                                                                                                              Jul.      Ago.     Sep.    Oct.   Nov.    Dic.
+
+
+                                                                                  Figura N° 1.31: Consumo de fuel oil más residuo (Millones de galones).
+                                                                                  Figure 1.31: Fuel Oil plus Residuum Consumption (Millions of Gallons).
+
+
+
+
+                                                         16.00
+
+
+
+
+                                                         12.00
+
+
+
+
+                               Millones de galones
+                                                             8.00
+
+
+
+                                                             4.00
+
+
+
+                                                             0.00
+                                                                           Ene.            Feb.            Mar.          Abr.          May.          Jun.
+                                                                                                                                                                 Jul.     Ago.    Sep.   Oct.   Nov.   Dic.
+
+
+                                                                                            Figura N° 1.32: Consumo de diesel (Millones de galones).
+                                                                                                  Figure 1.32: Diesel Consumption (Millions of Gallons).
+
+
+
+
+20
+                       1 800.00
+
+
+
+                       1 350.00
+
+
+
+
+   Millones de pies3
+                        900.00
+
+
+
+                        450.00
+
+
+
+                           0.00
+                                    Ene.      Feb.        Mar.    Abr.     May.    Jun.
+                                                                                              Jul.   Ago.       Sep.   Oct.   Nov.   Dic.
+
+
+
+                                                     Figura N° 1.33: Consumo de nafta (Millones de galones).
+                                                     Figure 1.33: Naphtha Consumption (Millions of Gallons).
+
+
+
+1.2.7. IMPORTACIONES                                                                      1.2.7. IMPORTS
+
+En el 2014, la energía importada a través de la                                           In year 2014, the energy imported through the
+interconexión internacional con Colombia fue de                                           international interconnection with Colombia was
+824,16 GWh (que representa el 3,76% respecto del                                          824.16 GWh (which represents 3.76% of the total
+total de la energía bruta producida), medida tanto                                        gross energy produced) measured at both the 230
+en la S/E Jamondino (824,02 GWh) como en la                                               kV Jamondino Substation (824.02 GWh) and the
+S/E Panamericana (0,14 GWh). La importación del                                           138 kV Panamericana Substation (0.13 GWh).
+Perú se realizó a través de contratos y fue de 12,74                                      Imports from Peru were under contract for a total
+GWh (que representa el 0,06% respecto del total                                           of 12.72 GWh (which represents 0.06% of the total
+de la energía bruta producida), medida en la S/E                                          gross energy produced) measured at the Zorritos
+Zorritos (Información proporcionada por el Comité                                         Substation. (Information provided by the System
+de Operación Económica del Sistema, COES de                                               Economic Operations Committee, COES of Peru)
+Perú)(figura N° 1.34).                                                                    (Figure 1.34).
+
+
+                             IMPORTACIÓN PERÚ 0,06%
+
+
+
+
+  IMPORTACIÓN COLOMBIA 3,76%
+                                                                                                            GENERACIÓN HIDROELÉCTRICA +
+                                                                                                               TERMOELÉCTRICA + NO
+                                                                                                                CONVENCIONAL 96,18%
+
+
+
+
+                                  Figura N° 1.34: Importaciones respecto al total de producción de energía bruta (%).
+                                           Figure 1.34: Imports in relation to Total Gross Energy Production (%).
+
+
+En la figura N° 1.35 se muestran las importaciones                                        Figure 1.35 shows the energy imports from Colombia
+de energía de Colombia y Perú para cada mes                                               and Peru for each month of the year, measured at
+del año, medida en las barras del exportador. La                                          the exporter busbars. The highest import occurred
+mayor importación ocurrió en enero: 146,80 GWh y                                          in January: 146.80 GWh, and the lowest was in
+la menor en agosto: 16,28 GWh; la importación de                                          August: 16.28 GWh. Imports from Peru were only
+Perú se realizó únicamente en el mes de diciembre.                                        performed in the month of December.
+
+
+
+
+                                                                                                                                               21
+                                  160.00
+
+
+
+                                  120.00
+
+
+                           GWh     80.00
+
+
+
+                                   40.00
+
+
+
+                                    0.00
+                                             Ene.     Feb.     Mar.       Abr.     May.      Jun.      Jul.     Ago.      Sep.     Oct.    Nov.     Dic.
+           IMPORTACIÓN PERÚ                  0.00     0.00      0.00     0.00      0.00      0.00     0.00      0.00      0.00     0.00    0.00    12.74
+           IMPORTACIÓN COLOMBIA 146.80 81.52                   60.69     28.27     21.84    22.19     22.92     16.28    84.61    63.99 138.38 136.67
+
+                           Figura N° 1.35: Importación de energía medida en las barras del exportador (GWh).
+                                         Figue 1.35: Energy Imports Measured at Exporter Busbars (GWh).
+
+     La energía importada a través de la interconexión                                      The energy imported through the international
+     internacional con Colombia, medida tanto en la S/E                                     interconnection with Colombia, measured at both
+     Pomasqui (813,90 GWh) como en la S/E Tulcán                                            the Pomasqui Substation (813.90 GWh) and the
+     (0,14 GWh), fue de 814,04 GWh (3,79% respecto                                          Tulcan Substation (0.14 GWh), was 814.4 GWh
+     al total de energía neta producida); la importación                                    (3.79% in relation to the total net energy produced);
+     del Perú se realizó a través de contratos y fue de                                     imports from Peru performed under contract were
+     12,72 GWh (que representa el 0,06% respecto del                                        12.72 GWh (which represents 0.06% in relation to
+     total de la energía neta producida), medida en la                                      the total net energy produced), measured at the
+     S/E Machala (figura N° 1.36).                                                          Machala Substation (Figure 1.36).
+
+                           IMPORTACIÓN PERÚ 0,06%
+
+                                                                                                        GENERACIÓN HIDROELÉCTRICA +
+                                                                                                           TERMOELÉCTRICA + NO
+                                                                                                            CONVENCIONAL 96,15%
+
+                 IMPORTACIÓN COLOMBIA 3,79%
+
+
+
+
+                            Figura N° 1.36: Importaciones respecto al total de producción de energía neta (%).
+                               Figure 1.36: Imports in Relationship to the Total Net Energy Production (%).
+
+     En la figura N° 1.37 se muestran las importaciones                                     Figure 1.37 shows energy imports from Colombia
+     de energía de Colombia y Perú para cada mes                                            and Peru for each month of the year as measured
+     del año medidas en barras de Ecuador. La mayor                                         at busbars within Ecuador. The highest import
+     importación fue en enero: 144,85 GWh y la menor                                        month was January: 144.85 GWh, and the lowest
+     en agosto: 16,21 GWh. La importación de Perú se                                        was in August: 16.21 GWh. Imports from Peru only
+     realizó únicamente en el mes de diciembre.                                             took place in the month of December.
+
+                             160.00
+
+
+
+                             120.00
+
+
+
+
+                     GWh
+                                 80.00
+
+
+
+                                 40.00
+
+
+
+                                  0.00
+                                           Ene.     Feb.     Mar.      Abr.      May.      Jun.     Jul.      Ago.      Sep.     Oct.     Nov.    Dic.
+         IMPORTACIÓN PERÚ                  0.00     0.00     0.00      0.00      0.00      0.00     0.00      0.00      0.00     0.00     0.00    12.72
+         IMPORTACIÓN COLOMBIA 144.85 80.70                   60.05     28.09     21.67    21.96     22.82     16.21     83.39    63.09 136.40 134.81
+
+                                 Figura N° 1.37: Importación de energía medida en barras de Ecuador (GWh).
+                                   Figure 1.37: Energy Imports Measured at Busbars within Ecuador (GWh).
+
+
+
+22
+1.3.                               CARACTERÍSTICAS GENERALES DE LA OPERACIÓN                                 1.3.          GENERAL OPERATIONS CHARACTERISTICS
+
+En la tabla N° 1.10 y en las figuras Nos. 1.38 y 1.39                                                        Table 1.10 and Figures 1.38 and 1.39 show the
+se presentan las desviaciones mensuales entre                                                                monthly differences between forecast and actual
+la demanda de energía prevista y real del SNI en                                                             energy demand from the SNI generator terminals,
+bornes de generación, así como las desviaciones                                                              as well as differences between the values of forecast
+entre los valores de la demanda máxima de                                                                    and actual annual maximum power demand in
+potencia prevista y real en bornes de generación                                                             generator terminals, respectively.
+para el año, respectivamente.
+
+                                            Tabla N° 1.10: Desviaciones entre la demanda prevista y real de energía y potencia (%).
+                                             Table 1.10: Differences between Forecast and Actual Energy and Power Demand (%).
+
+                                                        DEMANDA DE ENERGÍA EN BORNES DE                             DEMANDA MÁXIMA DE POTENCIA EN BORNES DE
+                        MES                                   GENERACIÓN (GWh)                                                GENERACIÓN (*)(MW)
+
+                                               Prevista (+)              Real           Desvío (%) (**)        Prevista (+)                 Real (*)          Desvío (%) (**)
+
+                         Ene.                     1 796.40            1 817.83                1.19                  3 316.20               3 319.28                   0.09
+
+                         Feb.                     1 632.46            1 677.52                2.76                  3 321.19               3 324.14                   0.09
+
+                          Mar.                    1 825.25            1 869.29                2.41                  3 366.60               3 369.52                   0.09
+
+                           Abr.                   1 811.00            1 848.13                2.05                  3 390.00               3 390.49                   0.01
+
+                         May.                     1 838.00            1 905.80                3.69                  3 372.00               3 396.90                   0.74
+
+                          Jun.                    1 758.67            1 823.79                3.70                  3 320.19               3 367.79                   1.43
+
+                             Jul.                 1 778.82            1 867.33                4.98                  3 251.92               3 352.43                   3.09
+
+                         Ago.                     1 776.44            1 830.79                3.06                  3 255.96               3 292.97                   1.14
+
+                         Sep.                     1 737.13            1 749.21                0.70                  3 342.92               3 307.95                   1.05
+
+                           Oct.                   1 797.75            1 857.36                3.32                  3 378.34               3 354.79                   0.70
+
+                         Nov.                     1 770.27            1 786.10                0.89                  3 415.96               3 423.45                   0.22
+
+                           Dic.                   1 853.44            1 887.25                1.82                  3 506.34               3 502.64                   0.11
+
+              ANUAL                             21 375.63            21 920.38                2.55                  3 506.34               3 502.64                   0.11
+
+
+
+
+(*) En los valores de la demanda máxima de potencia se incluye                                               (*) Exports to Colombia are included in the maximum power
+la exportación a Colombia.                                                                                   demand figure.
+(**) Los desvíos son calculados con los valores totales mensuales.                                           (**) The differences are calculated with the total monthly figures.
+(+) Corresponden a valores del Plan Anual de Operación del                                                   (+) Corresponds to figures pertaining to the Annual Operation Plan.
+MEE.
+
+
+
+
+                                 1 860.00
+
+
+
+
+  Demanda de energía en bornes
+                                 1 795.00
+
+
+
+                                 1 730.00
+
+
+
+     de generación (GWh)         1 665.00
+
+
+
+                                 1 600.00
+                                                Ene.         Feb.     Mar.       Abr.       May.      Jun.          Jul.        Ago.       Sep.        Oct.    Nov.          Dic.
+
+
+                                                                             ENERGÍA PREVISTA                                          ENERGÍA REAL
+
+                                                       Figura N° 1.38: Demanda de energía prevista y real en bornes de generación (GWh).
+                                                         Figure 1.38: Forecast and Actual Energy Demand at Generator Terminals (GWh).
+
+
+
+
+                                                                                                                                                                                    23
+       Demanda máxima de potencia en bornes
+                                              3 480,00
+
+
+
+                                              3 410,00
+
+
+
+                                              3 340,00
+
+
+
+
+               de generación (MW)
+                                              3 270,00
+
+
+
+                                              3 200,00
+                                                               Ene.          Feb.          Mar.          Abr.          May.          Jun.         Jul.     Ago.       Sep.          Oct.           Nov.          Dic.
+
+
+
+                                                                                                   Potencia Prevista                                              Potencia Real
+                                                          Figura N° 1.39: Demanda máxima de potencia prevista y real en bornes de generación (MW).
+                                                            Figure 1.39: Forecast and Actual Maximum Power Demand at Generator Terminals (MW).
+
+
+     Se observa una desviación promedio del 2,55%                                                                                             A deviance with an average of 2.55% was observed
+     entre la demanda de energía anual prevista y real,                                                                                       between the forecast and actual annual energy
+     con una desviación estándar del 1,29%; y una                                                                                             demand, with a standard deviation of 1.29%.
+     desviación promedio del 0,11% entre la demanda                                                                                           There was an average deviance of 0.11% between
+     máxima de potencia del año prevista y real, con                                                                                          the forecast and actual annual maximum power
+     una desviación estándar del 0,89%.                                                                                                       demand, with a standard deviation of 0.89%.
+
+     La potencia indisponible de generación mensual                                                                                           The monthly unavailability of the power generating
+     para demanda máxima en este año se ilustra en la                                                                                         capacity for the maximum demand of this year is
+     tabla N° 1.11 y en la figura N° 1.40.                                                                                                    shown in Table 1.11 and in Figure 1.40.
+
+
+                                                            Tabla N° 1.11: Potencia indisponible de generación mensual para demanda máxima (MW).
+                                                         Table 1.11: Monthly Unavailability of the Power Generating Capacity for Maximum Demand (MW).
+
+
+                                                     Ene.             Feb.          Mar.          Abr.           May.            Jun.          Jul.      Ago.       Sep.          Oct.            Nov.          Dic.
+
+     MÁXIMA                                              840          719           1 215         969            834             969           977       862        944           1 283           970           967
+     PROMEDIO                                            632          608           745           783            701             719           745       646        772           899             819           732
+     MÍNIMA                                              464          486           411           647            596             526           514       498        664           737             712           393
+
+
+
+
+                                                                      1 000,00
+
+
+
+
+                                                                        750,00
+
+
+
+                                                               MW       500,00
+
+
+
+
+                                                                        250,00
+
+
+
+
+                                                                             0,00
+                                                                                      Ene.        Feb.          Mar.          Abr.      May.      Jun.    Jul.     Ago.      Sep.          Oct.       Nov.        Dic.
+       INDISPONIBILIDAD PROMEDIO                                                      632          608          745           783       701       719     745      646       772           899            819     732
+
+
+                                                                                    Figura N° 1.40: Indisponibilidad del parque generador (MW).
+                                                                                       Figure 1.40: Generating Capacity Unavailability (MW).
+
+
+
+
+24
+1.4.                      PRINCIPALES MANTENIMIENTOS Y CONDICIONES                                                                                                                                                                                                           1.4.                    GENERAL    MAINTENANCE                                                                                           AND                      OPERATING
+                          OPERATIVAS                                                                                                                                                                                                                                                                 CONDITIONS
+
+En el SNI se han registrado 4 616 mantenimientos,                                                                                                                                                                                                                            The SNI has recorded 4,616 maintenance jobs, as
+según el siguiente detalle:                                                                                                                                                                                                                                                  per the following breakdown:
+
+En distribución se registraron 539 mantenimientos                                                                                                                                                                                                                            In the Distribution area, 539 maintenance jobs were
+de los cuales se ejecutaron 485 y se suspendieron                                                                                                                                                                                                                            scheduled, of which 485 were performed and 54
+54.                                                                                                                                                                                                                                                                          were suspended.
+
+En generación se registraron 2 271 mantenimientos,                                                                                                                                                                                                                           In the Generation area, 2,271 maintenance jobs
+se ejecutaron 2 151 y se suspendieron 120.                                                                                                                                                                                                                                   were scheduled, of which 2,151 were performed
+                                                                                                                                                                                                                                                                             and 120 were suspended.
+En transmisión se registraron 1 806 mantenimientos,
+se ejecutaron 1 471 y se suspendieron 335 (figura                                                                                                                                                                                                                            In the Transmission area, 1,806 maintenance jobs
+N° 1.41).                                                                                                                                                                                                                                                                    were scheduled, of which 1,471 were performed
+                                                                                                                                                                                                                                                                             and 335 were suspended (Figure 1.41).
+
+
+                                                                           2 214                                             2 271
+
+
+                                                                                                                                                                                                                                                                                     1 806
+                                   1 630                                                                                                                                                                   1 595
+
+                                                                                                                                                                                                                                               1 267
+
+
+
+                                                                                                                                                                                                                                                                                                                                                        569                                    544                               539
+
+
+
+
+                                                                GENERACIÓN                                                                                                                                                  TRANSMISIÓN                                                                                                                               DISTRIBUCIÓN
+
+                                                                                                                                                                                                                   2012                         2013                         2014
+
+                                                                                                                                                           Figura N° 1.41: Ejecución de mantenimientos.
+                                                                                                                                                            Figure 1.41: Maintenance Job Performance
+
+
+
+La Energía No Suministrada total por                                                                                                                                                                                                                                         The total Unsupplied Energy due to maintenance for
+mantenimientos en el año 2014 corresponde                                                                                                                                                                                                                                    year 2014 decreased by 0.009% in comparison with
+a 6,83 GWh: 0,033% del consumo anual, lo que                                                                                                                                                                                                                                 year 2013 (0.035% of the total annual consumption),
+representa un decremento de 0,009% con respecto                                                                                                                                                                                                                              and the total Unsupplied Energy amount for year
+al año 2013 (0,035% del consumo anual) (figura N°                                                                                                                                                                                                                            2014 is 6.83 GWh. (Figure 1.42).
+1.42).
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                  GENERACIÓN
+                                                                                                                                                                                                                                                                                                                                                                                                                                  ENS SNT
+                                                                                                                                                                                                                                                                                                                                                                                                                                  DISTRIBUCIÓN
+                                                                                                                                                                                                                                                                                                                                                                                                                                  TOTAL
+
+
+
+
+       CNEL EP UNIDAD DE NEGOCIO    CNEL EP UNIDAD DE NEGOCIO     CNEL EP UNIDAD DE NEGOCIO     CNEL EP UNIDAD DE NEGOCIO      CNEL EP UNIDAD DE NEGOCIO   CNEL EP UNIDAD DE NEGOCIO   CNEL EP UNIDAD DE NEGOCIO   CNEL EP UNIDAD DE NEGOCIO                                                                                                                                                                                                      CNEL EP UNIDAD DE NEGOCIO
+
+
+
+
+                                                                                                                                                                                                                                                 E. E. PROVINCIAL COTOPAXI
+                                                                                                                                                                                                                                                                              E. E. REGIONAL NORTE
+                                                                                                                                                                                                                                                                                                     E. E. REGIONAL SUR
+                                                                                                                                                                                                                                                                                                                          CNEL EP UNIDAD DE NEGOCIO   E. E. AZOGUES
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                     E. E. REGIONAL CENTRO SUR
+                                                                                                                                                                                                                                                                                                                                                                       E. E. AMBATO REGIONAL                                     E. E. QUITO
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                               CENTRO NORTE
+
+                          MANABÍ                       EL ORO                   SANTA ELENA                       LOS RÍOS              GUAYAS- LOS RÍOS              SANTO DOMINGO                      MILAGRO                ESMERALDAS                                                                                               SUCUMBÍOS                                                                                                                GUAYAQUIL
+
+
+
+                                                                                              Figura N° 1.42: Energía No Suministrada por Empresas de Distribución (GWh).
+                                                                                                    Figure 1.42: Unsupplied Energy by Distribution Company (GWh).
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              25
+     En el capítulo cuarto se presenta información de                     Chapter Four contains detailed maintenance job
+     los mantenimientos, con detalle en lo referente                      information, such as: Maintenance Frequency
+     a: Frecuencia de Mantenimientos por Unidad de                        by Generation Business Unit, Figure 4.10,
+     Negocio de Generación, figura N° 4.10; Frecuencia
+     de Mantenimientos Empresas de Generación,                            Maintenance Frequency by Generating Company,
+     figuras Nos 4.11, 4.12 y 4.13; Frecuencia de                         Figures 4.11 and 4.12, Maintenance Frequency by
+     Mantenimientos por Empresas y Elemento de                            Transmission Companies and Elements, Figures
+     Transmisión, figuras Nos. 4.13 y 4.14; y, Frecuencia                 4.13 and 4.14, and Maintenance Frequency by
+     de Mantenimientos por Empresas de Distribución,                      Distribution Companies, Figures 4.15 and 4.16.
+     figuras Nos. 4.15 y 4.16.
+                                                                          1.5.   SNI FAILURES
+     1.5.   FALLAS PRESENTADAS EN EL SNI
+                                                                          In year 2014 a total of 3,511 forced element outages
+     En el año 2014 se registraron 3 511 salidas forzadas
+                                                                          were recorded, of which 62.75% (2,203) correspond
+     en elementos del SNI, de las cuales, el 62,75% (2
+                                                                          to generation, 22.56% (792) to distribution and
+     203) corresponde a generación, el 22,56% (792) a
+                                                                          14.70% (516) to transmission.
+     distribución y el 14,70% (516) a transmisión.
+                                                                          At the transmission level, the maximum amount of
+     A nivel de transmisión, el máximo valor de salidas
+                                                                          forced outages was recorded in connection fields
+     forzadas se registra en campos de conexión, con
+                                                                          or points, with the Distribution Companies having
+     271 disparos, que representan el 7,72%, seguido
+                                                                          271 trip events represented 7.72%, followed by
+     de líneas de transmisión con el 3,87% (136); 1,42%
+                                                                          transmission lines at 3.87% (136), transformers at
+     (50) en transformadores y 1,48%(52) en elementos
+                                                                          1.42% (50) and compensation elements at 1.48%
+     de compensación; en barras se registraron 7
+                                                                          (52). Busbars were recorded to have 7 trip events
+     disparos, que representan el 0,20% (figura Nos.
+                                                                          which represents 0.20% (Figures 1.43 and 1.44).
+     1.43 y 1.44).
+                                                                          Of the transmission failures, 97.8% (505) involved
+                                                                          CELEC EP Transelectric Business Unit facilities.
+
+
+
+
+                                              Distribución, 792
+
+                                                                                                     C. Conexión, 271
+
+
+
+
+                                                                  Other, 516
+
+
+                                                                                                   L. Transmisión, 136
+                   Generación, 2 203
+
+
+
+
+                                                                                                    Transformador
+                                                                                                    E. compensación
+                                                                                                    Barras
+
+                                             Figura N° 1.43: Fallas por elementos.
+                                             Figure 1.43: Failures by Element Type.
+
+
+
+
+26
+

@@ -1,0 +1,337 @@
+                                                                                    Informe Anual 2015    121
+
+
+  •   Un RACK modular BY-PASS de conmutación estática para los fines de mantenimiento o por falla
+      del equipo.
+  •   Dentro del proyecto, se reutilizaron los equipos UPS de marca APC de capacidad original 40 kW
+      que abastecían de energía regulada e ininterrumpible a la mayoría de los equipos y sistemas en
+      la Sala Centro de Datos.
+  •   Por el tiempo de vida útil, los sistemas UPSs de 20 kVA del fabricante ABB fueron retirados;
+      considerando factores como tecnología obsoleta, pérdidas por funcionamiento y afectación a la
+      calidad de energía.
+Alcance del Proyecto: Debido al crecimiento alcanzado y para tener una correcta unificación de cargas a
+los Sistemas PDU existentes en la Sala Centro de Datos, es necesario la implementación de un Sistema
+UPS redundante distribuido 2N+1 de mayor capacidad que el existente.
+Las nuevas unidades UPS s servirán para alimentar, a través de los Sistemas PDUs de 60 kW a los
+sistemas de servidores, almacenamiento masivo, comunicaciones, NM, y las consolas ubicadas dentro
+de la Sala Centro de Datos. Por lo anterior se unificaría el sistema UPS aumentando su disponibilidad
+a la vez que se tendría capacidad de crecimiento futuro.
+Estas nuevas unidades UPS tienen una capacidad instalada de 50 kW cada una, con un capacidad
+de crecimiento de hasta 100 kW, las mismas que para una carga total de la Sala Centro de Datos
+aproximada de 35 kW tendrán una autonomía de 60 minutos.
+Cada unidad nueva dispone de una tarjeta de red con acceso a la red TCP/IP, la cual hace que los
+equipos se integren al sistema de monitoreo remoto para fines de supervisión.
+Las unidades existentes de 40 kW servirán para alimentar sistemas importantes como son equipos de
+la Sala de Control entre otras.
+
+
+
+
+                           Figura 5.13 Características de las nuevas unidades UPS
+122    Informe Anual 2015
+
+
+      Descripción de las funcionalidades más importantes: A continuación se indican las características de las
+      funcionalidades más importantes del sistema de UPS:
+        •   Posibilidad de ajuste del nivel de sensibilidad a la tensión: Ofrece la posibilidad de adaptar la UPS
+            para ofrecer un rendimiento óptimo con aplicaciones de generadores o en entornos energéticos
+            específicos.
+        •   Posibilidad de ajuste de los puntos de transferencia de tensión: Maximiza la vida útil de las
+            baterías al ampliar la ventana de tensión de entrada o ajustar la regulación de la tensión de salida.
+        •   Características eléctricas avanzadas: Excelente acondicionamiento de energía, muy baja distorsión
+            harmónica gracias al rectificador IGBT, corrección del factor de potencia de entrada y gran eficiencia.
+        •   Autodiagnóstico automático: Garantiza la detección anticipada de posibles problemas mediante la
+            realización de diagnósticos periódicos de los componentes de las unidades UPS.
+        •   Notificación sobre fallas de la batería: Analiza las baterías a fin de advertir anticipadamente en
+            caso de fallas posibles, lo que garantiza que el mantenimiento preventivo sea oportuno.
+        •   Módulos de baterías conectados en paralelo: Ofrece altos niveles de disponibilidad mediante
+            baterías redundantes.
+        •   Reemplazo de baterías sin herramientas: Permite reemplazar las baterías fácil y rápidamente.
+        •   Manejo inteligente de la batería: Maximiza el rendimiento, la vida útil y la confiabilidad de las
+            baterías a través de la carga inteligente y de precisión.
+        •   Baterías externas administrables: Reduce la necesidad del servicio de mantenimiento preventivo
+            al monitorear la integridad y el estado de las baterías externas así como el tiempo de autonomía
+            esperado.
+        •   Baterías reemplazables: Permite añadir capacidad de autonomía o reemplazar módulos de
+            baterías existentes con rapidez. El sistema reconoce en forma automática los módulos instalados.
+        •   Carga de baterías con compensación de temperatura: Prolonga la vida útil de las baterías al regular
+            la tensión de carga según la temperatura real de las baterías.
+        •   Módulos de inteligencia redundantes: Proporciona niveles más altos de disponibilidad a las cargas
+            conectadas a la UPS al ofrecer vías redundantes de comunicación con las funciones clave de la
+            unidad UPS.
+        •   Módulos de potencia conectados en paralelo: Aumenta la disponibilidad al permitir la recuperación
+            inmediata y sin inconvenientes tras fallas aisladas de módulos.
+        •   Módulos de potencia reemplazables: Permite añadir capacidad de potencia o reemplazar módulos
+            de potencia existentes con rapidez. El sistema reconoce en forma automática los módulos instalados.
+        •   Configurable para alcanzar un nivel de redundancia interna de N+1: Proporciona altos niveles de
+            disponibilidad mediante redundancia al permitir la configuración con un módulo de potencia en
+            exceso respecto de la cantidad requerida para ofrecer soporte a la carga conectada.
+        •   Administrable a través de una red: Proporciona administración remota de las unidades UPS a
+            través de la red.
+        •   Bypass interno automático: Proporciona potencia de línea a las cargas conectadas en caso de que
+            la unidad UPS sufra una sobrecarga o falla.
+      Como características de la funcionalidad más importante, vistas como resultados a nivel de mejoramiento
+      de la calidad de energía en el edificio de CENACE se presentan:
+        •   Bajo Nivel de Distorsión Armónica de Corriente (THD-I) bajo el 10%
+        •   Bajo Nivel de Distorsión Armónico de Voltaje (THD-V) bajo el 1,5%
+        •   Mejoramiento en Balance de Corrientes en Tablero de Distribución TPD-2
+        •   Porcentaje de Corriente de Neutro controlado.
+                                                                                             Informe Anual 2015   123
+
+
+
+
+         Figura 5.14 Resultados a nivel de mejoramiento de la calidad de energía en el edificio de CENACE
+
+Avance: Este proyecto está concluido, las principales actividades ejecutadas son:
+  •   Desmontaje y retiro de equipos antiguos: UPS ABB, tableros de distribución y acometidas.
+  •   Montaje e instalación de equipos nuevos: UPS APC de 100 kW que incluye alimentación eléctrica,
+      instalación de BY-PASS de estado sólido.
+  •   Redistribución de cargas conectadas desde Sala Centro de Datos hacia los nuevos equipos UPS APC.
+  •   Configuración e integración de los equipos nuevos al Sistema de Monitoreo, para fines de
+      supervisión desde acceso web local o remoto.
+  •   Pruebas de funcionamiento, pruebas de “autotest” y verificación de parámetros eléctricos de cada
+      UPS nuevo.
+  •   El inicio de la operación comercial de los nuevos UPSs desde el 30 de octubre de 2015.
+
+
+
+
+                                       Figura 5.15 Equipos UPSs de CENACE
+124        Informe Anual 2015
+
+
+      Mejoras a futuro:
+           •       Modernización del Sistema de Protecciones a nivel de suministro eléctrico 208/120 VAC en tableros
+                   de distribución principal.
+           •       Adquisición de un Grupo Generador Diesel con mayor capacidad y mejor tecnología que el actual.
+           •       Implementación de un Sistema Integral de Monitoreo del Sistema de Energía y de Climatización
+                   del edificio de CENACE.
+           •       Adquisición de un Sistema de Climatización para la Sala de Comunicaciones.
+           •       Acoplamiento de fuentes de energía renovables al sistema de emergencia como aporte energético
+                   (MICROGRID).
+      Con estas iniciativas, la visión de CENACE es homologar su Centro de Datos con los estándares
+      internacionales en este ámbito, denominados TIER.
+
+      5.8.3. IMPLEMENTACIÓN DEL NETWORK OPERATION CENTER – NOC DE CENACE
+      Antecedentes: Con la dinámica con la que evoluciona la tecnología y dada la necesidad de las empresas
+      de maximizar el retorno de sus inversiones tecnológicas, es imprescindible formular modelos de gestión
+      que permitan la consolidación de operaciones TIC (Tecnologías de Información y Comunicación) y
+      OT (Tecnología Operacional) a través de los denominados Centros de Operaciones de Red o Network
+      Operation Center – NOC.
+      La plataforma tecnológica de CENACE contempla: 114 servidores físicos, 73 servidores virtuales, 70 equipos de
+      red, 5 sistemas de almacenamiento, 3 sistemas de respaldos, 871 procesadores, 120TB de almacenamiento, 14
+      sistemas de bases de datos, 4.9 TB de memoria. Los cuales permiten la disponibilidad de los aproximadamente
+      50 servicios de información y negocio que CENACE otorga a sus clientes entre ellos:
+           •       Programa Anual de Operación
+           •       Programación Semanal
+           •       Despacho Económico Programado
+           •       Información operativa de generación y demanda de energía
+           •       Gestión de información de Medición Comercial de las empresas del sector eléctrico
+           •       Información de la liquidación de las transacciones de electricidad
+           •       Intercambio de información de supervisión operativa en tiempo Real; y otros 40 servicios más.
+      Debido a la complejidad de la gestión y administración de los componentes mencionados en el párrafo previo
+      se considera imprescindible establecer un modelo orientado a servicios de negocio en el que se conjuguen
+      procesos, tecnología y recursos humanos, con el propósito de ofrecer servicios de información de valor agregado
+      a los clientes internos y externos de CENACE, mediante la implementación del Centro de Operaciones, NOC.
+      Objetivo: Disponer de una solución centralizada para el monitoreo y supervisión de la infraestructura del
+      Centro de Datos de CENACE y para la gestión de servicios de información de manera integral, que permita
+      tener una visión en casi tiempo real del estado de los servicios de información, a fin de optimizar el nivel
+      de disponibilidad y calidad de los mismos, y mejorar los niveles de satisfacción de los clientes internos
+      y las empresas del sector eléctrico.
+      Características:
+      1.             El Network Operation Center NOC permite realizar:
+      a) Gestión de monitoreo y desempeño de Infraestructura, en este ámbito ejecuta:
+               •     Descubrimiento de la infraestructura TI y las relaciones de sus elementos
+               •     Colecta información detallada de desempeño, eventos, traps y estado de la plataforma 		
+                     tecnológica
+               •     Correlaciona, enriquece, filtra y prioriza la información.
+               •     Permite ejecutar acciones correctivas de manera automática.
+                                                                                      Informe Anual 2015   125
+
+
+b) Gestión de servicios alineado con el negocio, permite tener una visión holística de la salud de los
+   servicios de información y negocio de CENACE, que incluye la configuración de SLA’s (Service Level
+   Agreement), y poder obtener la experiencia del usuario final en cuanto a la disponibilidad de los
+   servicios de información. Actualmente, esta solución se encuentra implementada para los servicios
+   de información SIMEM - Sistema de Información del Mercado Eléctrico Mayorista y SIMEC - Sistema de
+   Medición Comercial.
+
+
+
+
+                           Figura 5.16 Gestión de servicios alineado con el negocio
+
+2. La Solución NOC fue implementada sobre 6 servidores virtuales residentes en la plataforma Cloud
+   System Enterprise que dispone CENACE y un servidor físico de base de datos (Oracle), de acuerdo a la
+   siguiente arquitectura física y lógica:
+Arquitectura Física
+
+
+
+
+                                     Figura 5.17 Arquitectura física NOC
+126    Informe Anual 2015
+
+
+      Arquitectura Lógica
+
+
+
+
+                                          Figura 5.18 Arquitectura lógica NOC
+
+      Alcance del Proyecto: El proyecto NOC de CENACE incluye:
+      1. Provisión de licenciamiento de software de herramientas NOC, con su respectivo soporte.
+      2. Implementación de las siguientes herramientas:
+        •   NNMi, iSPI Performance for Metrics y Performance for Traffics, Network Engineering Toolset:
+            plataforma de software que permite monitorear la salud, disponibilidad y desempeño de los
+            componentes del equipamiento de networking y el tráfico de la red Corporativa de CENACE.
+        •   HP Sitescope: software que permite supervisar la salud, disponibilidad y desempeño de la
+            plataforma de servidores de CENACE.
+        •   HP Solution Templates: software que permite supervisar la salud, disponibilidad y desempeño de
+            aplicaciones específicas y bases de datos como: SQL server, Exchange, Directorio Activo, Oracle.
+        •   HP Business Service Management, SLM y Business Process Monitor: plataforma que permite tener
+            una visión global de la salud end to end de los servicios de información SIMEM y SIMEC.
+        •   HP Operation Manager i (OMI): Finalizó satisfactoriamente la implementación del software
+            que permite centralizar y correlacionar todos los eventos generados a partir del monitoreo y
+            supervisión de la infraestructura tecnológica a fin de identificar la causa raíz de inconvenientes
+            técnicos suscitados.
+      3. Talleres de capacitación en modo Hands-on de las herramientas implementadas.
+      4. Entrega de documentación técnica de la Solución NOC instalada en CENACE.
+      Beneficios:
+        •   Visibilidad global en casi tiempo real del estado y salud de los servicios de información y
+            operacionales.
+        •   Solución de incidentes de manera proactiva y eficiente.
+        •   Mejora la gestión de operaciones y TI (detección de cuellos de botella, reducción de esfuerzos
+            manuales asociados a supervisión y operación de los sistemas, entre otros).
+        •   Reducción de los costos de operación y gestión de infraestructura.
+        •   Mejora la satisfacción de los clientes de los servicios de negocio, a través de SLA´s: empresas del
+            sector eléctrico, MEER, CONELEC, CELEC EP Unidad de Negocio Transelectric, CELEC EP Unidad de
+            Negocio Hidropaute, CNEL EP entre otros.
+                                                                                                                     Informe Anual 2015   127
+
+
+  •   Maximiza los índices de disponibilidad de los servicios de información.
+  •   Permite la gestión de conocimiento para futuros incidentes.
+  •   Reducción del tiempo promedio de resolución de incidentes.
+Avance: A la presente fecha se ha concluido la totalidad de fases del proyecto y las implementaciones
+técnicas realizadas se encuentran funcionando de manera satisfactoria, de acuerdo al siguiente resumen:
+
+                  Tabla 5.6 Fases del proyecto e implementaciones técnicas del NOC en CENACE
+                                                                                                        Porcentaje
+                                                       Actividad
+                                                                                                        Completado
+                                                Entrega de licenciamiento                                  100%
+                     Implementación de NNMi, iSPI Performance for Metrics y Performance for Traffics,
+                                                                                                           100%
+                                              Network Engineering Toolset
+                                            Implementación de HP Sitescope                                 100%
+                                          Implementación de Solution Templates                             100%
+                    Implementación de HP Business Service Management, SLM y Business Process Monitor       100%
+                                      Implementación HP Operation Manager i (OMI)                          100%
+                            Capacitación de las herramientas de las soluciones implementadas               100%
+                                           Acompañamiento Post- Producción                                 100%
+                                           Entrega de Documentación técnica                                100%
+
+
+Próximos pasos:
+  •   Implementación de los Procesos de Gestión y Organización NOC, alineado con las mejores prácticas
+      y estándares internacionales, que permitan una administración eficaz del mismo.
+  •   Configuración y parametrización de nuevos servicios de información y operacionales en la Solución
+      NOC con sus respectivos Acuerdos de Niveles de Servicio (SLA’s) con los clientes.
+
+5.8.4. INTEGRACIÓN DE LOS SISTEMAS DE INFORMACIÓN (SIMEM-SIVO) 		
+       DEL CENACE CON EL SISTEMA SISDAT DE ARCONEL, MEDIANTE LA 		
+       IMPLEMENTACIÓN DE UN BUS DE SERVICIOS EMPRESARIALES (ESB)
+Antecedentes: Dentro del portafolio de Proyectos de CENACE año 2014 se contempló el Proyecto
+1 “Implementación de una Arquitectura Orientada a Servicios para el intercambio de información
+entre sistemas (Enterprise Service Bus - ESB)” y el Proyecto Conjunto “Integración de SISDAT del
+CONELEC con los sistemas tecnológicos del CENACE”, con cuya implementación se proporcionará el
+acceso a información técnica de CENACE (sistemas SIMEM y SIVO) por parte de ARCONEL (sistema
+SISDAT). Adicionalmente, la necesidad disponer de una Arquitectura Orientada a Servicios (SOA)
+que permita soportar los objetivos estratégicos y la interoperabilidad entre ARCONEL y CENACE,
+para atender los requerimientos planteados por ARCONEL en su proyecto de “Integración de Bases
+de Datos SISDAT- CENACE”.
+Bajo este esquema, en una primera fase, el CENACE generará sus servicios para la exposición de
+la información dentro de una arquitectura SOA, los cuales serán publicados, con la información
+requerida por ARCONEL, sin comprometer el funcionamiento de los sistemas de origen (SIVO y
+SIMEM). A futuro se implementarán nuevos servicios de información.
+Objetivos: Implementar un entorno único para la orquestación de los servicios de intercambio de
+información, que sea administrable, escalable, seguro y eficiente, a fin de cubrir las necesidades
+de integraciones actuales y futuras. Disponer de la interoperabilidad entre ARCONEL y CENACE,
+para atender los requerimientos planteados por la ARCONEL en su proyecto de “Integración de
+Bases de Datos SISDAT- CENACE”.
+Características: El alcance de esta propuesta incluye la implementación de herramienta ESB,
+realización e implementación de los 20 servicios de información requeridos, siendo los que se
+distinguen en primera instancia los siguientes:
+128    Informe Anual 2015
+
+
+                                       Tabla 5.7 Alcance de la implementación de la herramienta ESB
+                                        ÁREA              SERVICIO                     FUENTE             SISTEMA
+                                                Despacho Real A (c/media hora)            Excel             SIVO
+                                                Despacho Real B (c/media hora)            Excel             SIVO
+                                                    Despacho Post Operativo               Excel             SIVO
+                                         GOP         Información Caudales                 Excel             SIVO
+                                               Demanda Máxima Transformadores             Excel             SIVO
+                                                  Voltaje Barras Subestaciones            Excel             SIVO
+                                                  Energía Transportada a SNT        Excel / SQL Server   SIVO / SIMEM
+                                                  TIES (Costo de Interconexión)        Oracle 10g          SIMEM
+                                                       Energía Comprada             Excel / Oracle 10g     SIMEM
+                                                       Energía Producida               Oracle 10g          SIMEM
+                                                     Balance de Producción             Oracle 10g          SIMEM
+                                                        Energía Vendida                Oracle 10g          SIMEM
+                                               Facturación Clientes No Regulados       Oracle 10g          SIMEM
+                                         GTC
+                                                         Archivo RFIDE                    Excel            SIMEM
+                                                   Liquidación Singularizada           Oracle 10g          SIMEM
+                                                Liquidación Singularizada Ajustes      Oracle 10g          SIMEM
+                                                  Liquidación Dis reasignadas             Excel              N/A
+                                               Liquidación Singularizada KWHDIS        Oracle 10g          SIMEM
+                                                   Impuestos Interconexiones              Excel              N/A
+                                         GPL         Despacho Económico                   Excel              N/A
+
+
+        •    Descripción de las funcionalidades más importantes del ESB (Enterprise Service Bus).
+        •    El intercambio de información operativa/estratégica entre diferentes sistemas del CENACE (SIMEM,
+             SIVO) salvaguardando la integridad, seguridad y el rendimiento de los mismos.
+        •    Aplicando las políticas de seguridad del ESB, aplicaciones de terceros sistemas pueden acceder a
+             los servicios publicados y viceversa.
+      Arquitectura del ESB (Enterprise Service Bus):
+      La arquitectura tecnológica actual del CENACE involucra la necesidad de interoperabilidad en esta fase
+      de los sistemas SIVO y SIMEM, con el sistema SISDAT de ARCONEL, siendo la arquitectura general de estos
+      la siguiente:
+        •    SIVO: desarrollado en .net y base de datos SQL Server 2012
+        •    SIMEM: desarrollado en java y base de datos Oracle 10g/12c
+        •    Sistema SISDAT de ARCONEL: desarrollado en .net y base de datos SQL Server 2008
+
+        SYSTEM CONTEXT
+
+            Red Externa                        Red Interna
+
+
+
+
+                                                                                                         JDBC/ODBC
+      Aplicaciones Externas
+                                                                                                                           MsSQL Server
+
+
+
+                  SOAP/HTTP (S)
+
+                                                                                                               JDBC/ODBC
+
+
+
+
+                                                                 MQ/HTTP (S)
+
+                                                                                                                              Oracle
+
+
+                                                             Administrador
+
+                              Figura 5.19 Intercambio de información operativa/estratégica entre SIMEM y SIVO
+

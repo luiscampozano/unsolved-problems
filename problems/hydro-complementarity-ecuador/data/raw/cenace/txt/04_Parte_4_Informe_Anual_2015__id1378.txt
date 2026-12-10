@@ -1,0 +1,1616 @@
+                                                                                                                Tabla 3.7 Consumo anual de combustibles
+
+          EMPRESA                         CENTRAL            Enero           Febrero         Marzo            Abril           Mayo            Junio           Julio          Agosto        Septiembre       Octubre        Noviembre       Diciembre       Total Período
+
+           FUEL OIL + RESIDUO (galones)                   37 649 692,27   31 241 573,66   39 051 503,67   30 240 355,52   28 608 762,90   25 753 418,25   25 616 359,22   33 347 895,80   30 244 315,92   34 485 813,17   34 913 772,44   37 422 962,04   388 576 424,86
+
+               1. FUEL OIL (galones)                      16 881 789,54   12 356 110,36   15 185 951,35   10 934 592,30   10 317 512,36   8 783 800,53    8 228 872,83    13 493 217,99   13 226 413,10   15 862 498,29   15 741 658,82   14 283 299,89   155 295 717,36
+
+CELEC EP UNIDAD DE NEGOCIO             Gonzalo Zevallos
+                                                          6 755 355,22    4 924 169,27    6 626 994,64    3 304 510,18    3 285 996,29    3 946 944,97    6 214 110,71    4 700 696,23    3 254 791,53    4 809 852,05    7 088 305,07    6 696 824,85    61 608 551,01
+      ELECTROGUAYAS                       TV2 TV3
+
+CELEC EP UNIDAD DE NEGOCIO
+                                          Trinitaria      5 388 344,00    4 762 690,00    5 162 337,00    5 020 741,00    4 797 944,00    2 837 651,00     357 372,00     3 899 810,00    5 094 385,00    5 606 904,00    3 644 592,00    2 118 969,00    48 691 739,00
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Santa Elena 2     2 071 821,80    1 847 192,60    2 478 107,20    1 737 172,01    1 441 406,67    1 264 505,57    1 081 249,74    2 397 584,91    2 361 918,50    2 740 952,70    2 631 368,59    2 824 290,23    24 877 570,52
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Santa Elena 3     1 229 302,52     822 058,49      918 512,51      872 155,11      792 128,40      734 698,99      576 140,38     1 065 014,85     933 240,07     1 363 211,54    1 192 702,16    1 392 770,81    11 891 935,83
+      ELECTROGUAYAS
+
+E.E. PÚBLICA DE GUAYAQUIL, EP           Aníbal Santos     1 436 966,00         0,00            0,00           14,00           37,00            0,00            0,00       1 430 112,00    1 582 078,00    1 341 578,00    1 184 691,00    1 250 445,00     8 225 921,00
+
+               2. RESIDUO (galones)                       20 767 902,73   18 885 463,30   23 865 552,32   19 305 763,22   18 291 250,54   16 969 617,72   17 387 486,39   19 854 677,81   17 017 902,82   18 623 314,88   19 172 113,62   23 139 662,15   233 280 707,50
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Esmeraldas 1      2 966 357,00    5 279 830,00    5 894 594,00    5 773 215,00    5 594 191,00    5 701 953,00    5 958 319,00    5 073 388,00         0,00            0,00            0,00       2 806 318,00    45 048 165,00
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Esmeraldas 2      2 057 894,19    1 594 982,63    1 798 632,20    1 061 225,70    1 274 208,59     936 604,32     1 159 192,93    1 793 841,95    1 452 433,41    1 694 274,00    1 694 274,20    1 293 591,25    17 811 155,37
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                         La Propicia       117 972,83       33 366,20       33 198,68       11 974,46       22 793,99       13 831,21       10 814,61       2 296,97       136 519,72       60 795,00       77 456,71       73 312,12       594 332,50
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                       Miraflores 11-12     83 070,00       52 332,81       39 899,43       75 657,68       16 550,21       28 773,58       20 007,34       41 263,69      114 626,60       3 530,00           0,00            0,00         475 711,35
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                           Manta 2         535 082,89      290 472,80      698 824,31      544 638,47      461 382,41      382 777,09      346 317,54      519 985,08      524 358,13      658 186,00      699 111,47      707 283,00      6 368 419,18
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                          Jaramijó        2 644 229,00    1 346 844,10    1 666 149,90    1 996 260,60    2 544 627,90    2 034 544,53    2 454 694,15    3 866 962,56    3 764 206,91    4 102 380,00    4 339 850,59    3 927 190,96    34 687 941,20
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Guangopolo 1       339 625,00      284 754,00      417 665,00      246 985,00       46 523,00      182 499,64       32 736,00      106 105,00      281 752,00      530 042,00      738 040,00      743 391,00      3 950 117,64
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Guangopolo 2      1 289 770,00     979 274,00     1 387 395,00     782 076,00      784 425,00      786 016,46      761 999,00      921 280,00      151 488,00      109 962,00      486 359,00     1 216 327,00     9 656 371,46
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                         Quevedo 2        2 187 558,60    1 780 472,90    2 650 712,00    1 656 011,90    1 561 069,50    1 570 015,70    1 013 402,00    1 612 531,10    2 616 467,00    2 960 539,00    2 150 448,00    3 079 862,00    24 839 089,70
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                           Jivino 3       1 347 614,00    1 223 512,00    1 303 315,00    1 190 625,00    1 104 715,00    1 169 643,00    1 176 902,00    1 152 554,00    1 283 841,00    1 446 327,00    1 128 217,00    1 197 467,00    14 724 732,00
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                           Jivino 2        141 565,72      143 504,17      328 966,58      233 229,67      202 037,86      110 918,51       6 198,00       101 634,00      220 671,00      284 671,00      384 306,00      338 265,00      2 495 967,51
+     TERMOPICHINCHA
+
+                                         Gualberto
+         E.E. QUITO                                        958 128,00      747 166,00      866 258,00      660 904,00      647 438,00      282 131,00      659 974,00      889 742,00      752 938,00      854 749,20      972 839,00      802 879,00      9 095 146,20
+                                         Hernández
+                                                                                                                                                                                                                                                                           Informe Anual 2015
+
+
+
+
+                                                                                                                                                                                                                                                                             67
+                                                                                                                                                                                                                                                                        68
+
+                                                                                                      Tabla 3.7 Consumo anual de combustibles (Continuación)
+
+        EMPRESA                        CENTRAL             Enero         Febrero         Marzo               Abril          Mayo           Junio          Julio         Agosto        Septiembre       Octubre        Noviembre       Diciembre       Total Período
+
+       ELECAUSTRO                     El Descanso        527 602,50     463 990,69     521 143,22          404 664,74     331 168,09     273 894,07     292 805,67     416 952,45     347 695,09      392 258,68      399 803,65      401 781,82      4 773 760,68
+
+         LAFARGE                        Lafarge          912 227,00     881 391,00     970 358,00          974 757,00     842 423,00     798 877,00     937 808,00     995 042,00     889 061,00      678 086,00      772 405,00      887 213,00     10 539 648,00
+
+      TERMOGUAYAS                       Keppel          3 915 746,00   3 198 023,00   4 508 537,00        3 159 771,00   2 394 527,00   2 334 742,00   2 214 090,00   2 057 564,00   3 843 852,00    4 086 704,00    4 434 279,00    4 726 948,00    40 874 783,00
+                                                                                                                                                                                                                                                                      Informe Anual 2015
+
+        GENEROCA                      Rocafuerte         743 460,00     585 547,00     779 904,00          533 767,00     463 170,00     362 396,61     342 226,15     303 535,00     637 992,95      760 811,00      894 724,00      937 833,00      7 345 366,71
+
+              3. DIESEL (galones)                       5 706 668,37   6 993 727,74   11 566 269,23       5 056 510,92   5 648 553,18   7 895 118,16   3 237 938,66   4 128 116,27   11 162 509,31   14 010 449,20   21 393 847,57   28 736 436,92   125 641 884,90
+
+CELEC EP UNIDAD DE NEGOCIO          Gonzalo Zevallos
+                                                          2 105,20        418,25         210,96             5 466,00      11 524,74      12 890,00        239,89         301,30         194,10         12 199,50        326,60         5 335,85        51 212,39
+      ELECTROGUAYAS                    TV2 TV3
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Trinitaria        3 835,00        593,10        2 126,98            1 716,06       1 318,20       1 879,88      12 949,26        524,04        5 478,89        1 314,16        7 641,94        4 388,22        43 765,73
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO           Enrique García
+                                                        1 295 767,87   1 035 480,13   2 166 441,89          9 024,70      698 654,50    2 299 097,90     4 992,50      879 643,70    1 858 304,40    3 510 534,50    4 128 799,55    5 773 386,06    23 660 127,70
+      ELECTROGUAYAS                       TG5
+
+CELEC EP UNIDAD DE NEGOCIO          Gonzalo Zevallos
+                                                         13 839,94      112 956,36      23 948,94          19 867,53      79 171,48      79 274,68      25 819,81       5 821,30       52 892,79       45 612,53      477 279,42      700 955,84      1 637 440,62
+      ELECTROGUAYAS                      TG4
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Santa Elena 2       43 964,60      65 380,70       42 377,40          91 599,34      108 936,56     93 667,32      88 327,86      75 767,80       71 401,39       44 505,35       30 259,79       23 576,74       779 764,85
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Santa Elena 3        3 680,84       6 078,28       3 890,59            7 556,57      18 984,35      14 050,06      20 686,48      24 810,36       27 303,88       8 857,11        6 225,66        3 985,78        146 109,96
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Esmeraldas 1        16 739,07        117,00          39,12              169,00        7 766,00        841,00         117,00        5 075,96        394,00            0,00            0,00         41 444,00       72 702,15
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Esmeraldas 2        75 916,30      106 758,40      82 392,80          111 326,40     137 043,40     190 706,85     151 297,00     102 967,20      92 133,00       75 886,00       75 885,57       56 022,36      1 258 335,27
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    La Propicia 1 - 2     9 136,15       4 613,55       2 368,51            4 631,40       4 824,86       4 317,64       3 077,02        796,10        4 798,78        2 554,00        2 695,31         981,39         44 794,71
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     La Propicia 3        5 485,00      19 839,00       1 006,00             464,00          0,00         2 622,00       2 622,00       1 228,00       27 664,00       37 280,00       64 960,00       74 900,00       238 070,00
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO             Miraflores
+                                                         33 452,00      26 587,51       17 190,32          40 195,59      15 440,71      19 659,90      16 822,56      24 660,90       29 363,99       24 018,00          0,00            0,00         247 391,49
+    TERMOESMERALDAS                    U11 - 12
+
+CELEC EP UNIDAD DE NEGOCIO
+                                       Miraflores        24 636,00      36 678,47       45 378,80          17 096,30      40 272,71      48 148,89      14 779,81      11 869,67      146 020,00      133 034,00      229 981,58      421 679,69      1 169 575,90
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                      Pedernales          1 505,00       3 894,00          0,00             2 081,00       8 355,00       9 177,00       2 031,00       2 044,00       68 727,00       21 966,00       49 079,00      586 771,34       755 630,34
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Miraflores TG1        9 008,00      39 462,00       33 172,00             0,00        56 412,00      52 720,00      16 484,00      25 976,00       3 060,00       163 866,00      324 484,00       49 356,97       774 000,97
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Manta 2           5 788,44       6 911,00       7 258,45           15 883,83      21 190,36      49 398,27      34 783,73      22 394,88       43 401,14       11 705,00       7 777,83        6 834,00        233 326,94
+    TERMOESMERALDAS
+                                                                                                 Tabla 3.7 Consumo anual de combustibles (Continuación)
+
+          EMPRESA                  CENTRAL             Enero         Febrero         Marzo              Abril          Mayo           Junio         Julio       Agosto      Septiembre       Octubre       Noviembre      Diciembre     Total Período
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Jaramijó         196 073,70     100 756,60     91 507,40          109 135,60     133 396,00     87 638,38     133 159,79   110 008,34    162 168,04     68 650,00      52 064,35      301 935,82    1 546 494,02
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                 Guangopolo 1        90 817,00      100 737,00     104 546,00         91 057,00      42 363,00      70 862,70     50 628,00    43 703,00     77 467,00      101 868,00     103 911,00     119 834,00     997 793,70
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                 Guangopolo 2        219 791,00     166 297,00     232 552,00         154 481,00     155 189,00     157 965,52    163 515,00   191 064,00    41 043,00      28 509,00      105 100,00     245 932,00    1 861 438,52
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                  Santa Rosa         20 372,00       7 878,00       9 321,00           3 285,00      40 008,00      51 033,00     21 782,00    35 723,00     216 343,00     234 016,00     632 982,00     874 757,00    2 147 500,00
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Isla Puná        24 527,00      21 958,00      24 546,00          23 960,00      24 624,00      23 577,00     23 739,00    23 988,00     23 129,00      24 605,00      24 021,00      25 739,00      288 413,00
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                   Quevedo 2         410 497,80     444 783,30     329 733,90         365 342,50     362 312,40     333 849,50    307 858,00   304 873,70    165 173,00     304 389,00     192 308,00     257 564,00    3 778 685,10
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Jivino 3         124 676,00     108 872,00     122 360,00         100 949,00     100 442,00     107 597,70    104 622,00   103 547,00    129 793,00     154 121,00     120 598,00     118 572,00    1 396 149,70
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Jivino 2         16 838,62      11 809,13      15 511,92          17 439,31      17 656,10      18 960,45      3 914,00    15 306,00     44 353,00      13 791,00      17 422,00      19 861,00      212 862,53
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Jivino 1            0,00         1 802,34        84,19             1 656,77       7 250,17       2 965,79      1 623,00      466,00      13 096,00       3 116,00       9 247,00       9 377,00       50 684,26
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                Celso Castellanos     9 223,00        908,00        3 593,00           7 071,00      16 845,00      14 420,00     16 561,00    11 804,00     23 086,00      62 593,00      43 712,00      38 615,00      248 431,00
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                   Payamino           1 930,00       3 400,00       1 381,00           1 806,00       9 721,13       4 107,00       813,00       22,00        1 095,00       6 165,00      12 483,00       7 964,00       50 887,13
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Loreto          16 910,00      16 421,00      18 663,00          11 790,00      18 206,00      18 912,00     19 210,00    20 300,63     19 231,00      17 543,00      20 442,00      19 734,00      217 362,63
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                    Dayuma           18 833,00      17 686,00      18 964,00          19 736,65      19 676,00      17 572,55     17 606,00    19 145,02     18 991,00      18 919,00      19 594,00      23 388,00      230 111,22
+     TERMOPICHINCHA
+
+        ELECAUSTRO                El Descanso        50 918,35      52 173,30      52 181,08          52 198,37      54 914,50      47 306,02     56 856,42    54 868,41     46 639,62      48 585,61      50 120,56      45 098,29      611 860,53
+
+E.E. PÚBLICA DE GUAYAQUIL, EP    Aníbal Santos       10 964,00      297 495,00     210 235,00         557 253,00     793 840,00     313 773,00    97 417,00    63 024,00     440 466,00     769 338,00    1 671 033,00   1 955 403,00   7 180 241,00
+
+E.E. PÚBLICA DE GUAYAQUIL, EP    Álvaro Tinajero    1 430 357,00   1 539 497,00   1 959 143,00       1 145 625,00   1 111 822,00    776 163,00    728 982,00   703 123,00   2 237 750,00   2 079 073,00   2 858 616,00   3 293 567,00   19 863 718,00
+
+        ELECTROQUIL                Electroquil       790 415,00    1 713 493,00   2 065 787,00        707 187,00    1 145 760,00    918 753,00    670 609,00   285 604,00   2 813 807,00   2 055 336,00   4 428 044,00   7 256 542,00   24 851 337,00
+
+      INTERVISA TRADE               Victoria II      508 400,00     708 837,00    3 648 934,00       1 146 465,00    152 213,00    1 869 532,00   182 865,00   586 207,00   1 973 516,87   3 618 064,28   5 146 895,00   5 939 653,00   25 481 582,14
+
+                                   Gualberto
+         E.E. QUITO                                 123 511,00      117 155,00     124 682,00         112 540,00     122 761,00     59 326,00     128 881,00   139 475,00    116 928,00     137 733,20     156 758,00     112 757,00    1 452 507,20
+                                   Hernández
+
+         E.E. QUITO                Luluncoto           0,00            0,00           0,00               0,00           0,00           0,00          0,00         0,00          0,00           0,00           0,00           0,00            0,00
+                                                                                                                                                                                                                                                        Informe Anual 2015
+
+
+
+
+                                                                                                                                                                                                                                                          69
+                                                                                                                                                                                                                                                                                         70
+
+
+
+
+                                                                                                                                                                                                                                                                                       Informe Anual 2015
+
+
+                                                                                                          Tabla 3.7 Consumo anual de combustibles (Continuación)
+
+             EMPRESA                        CENTRAL           Enero           Febrero           Marzo             Abril            Mayo             Junio            Julio           Agosto         Septiembre         Octubre         Noviembre        Diciembre      Total Período
+
+   CELEC TERMOGAS MACHALA                   Machala II        0,00              0,00             0,00              0,00             0,00             0,00             0,00          127 748,00          0,00             0,00             0,00             0,00         127 748,00
+
+             LAFARGE                         Lafarge        50 997,00        48 373,00        45 145,00         49 391,00        51 898,00        47 458,00        60 243,00        56 501,00        56 411,26        49 038,00        77 727,00        61 630,00       654 812,26
+
+          TERMOGUAYAS                        Keppel         41 326,00        40 339,00        54 608,00         45 214,00        50 519,00        43 732,00        29 288,00        26 542,00        27 370,00        25 404,00        30 007,00        31 871,00       446 220,00
+
+            GENEROCA                       Rocafuerte        3 881,00         4 129,00         2 961,00          5 850,00         7 242,00         8 845,56        10 484,54        13 184,00        11 541,61         3 250,00         4 749,00          904,00        77 021,71
+
+  E.E. AMBATO REGIONAL CENTRO
+                                             Ambato          550,49           3 160,33         2 026,98            0,00             0,00           2 067,61           0,00            312,96          3 373,54         5 935,97         8 082,41         5 151,99       30 662,28
+             NORTE
+
+         E.E. REGIONAL SUR                  Catamayo        12 650,00        32 012,36        39 840,00         10 345,00        10 892,00        20 249,00        12 252,00         7 695,00        68 600,00        87 074,00        202 535,00       220 968,58      725 112,94
+
+                   4. NAFTA (galones)                         0,00             0,00             0,00              0,00             0,00             0,00             0,00             0,00           562 093,82          0,00             0,00             0,00         562 093,82
+
+         INTERVISA TRADE                    Victoria II       0,00             0,00             0,00              0,00             0,00             0,00             0,00             0,00           562 093,82          0,00             0,00                          562 093,82
+
+                                                            1 534 466        1 132 659        1 418 301         1 067 267        1 390 342        1 543 861        1 595 077        1 576 369        1 454 548        1 517 345        1 408 196                       16 604 960
+                 5. GAS NATURAL (pies3)                                                                                                                                                                                                               966 524 030,00
+                                                              310,00           730,00           760,00            840,00           520,00           320,00           320,00           020,00           260,00           850,00          940,00                           900,00
+
+  CELEC EP UNIDAD DE NEGOCIO                                1 002 961                                                                                              1 024 735        1 013 574        1 010 701        1 002 843                                         9 581 709
+                                          Machala Gas 1                    455 306 103,05   779 507 133,75    270 893 149,39   830 251 876,92   884 647 558,32                                                                       926 808 104,26   379 477 807,96
+     TERMOGAS MACHALA                                         702,85                                                                                                 855,45           702,99           903,57           412,98                                           311,50
+
+  CELEC EP UNIDAD DE NEGOCIO                                                                                                                                                                                                                                            7 023 251
+                                          Machala Gas 2   531 504 607,15   677 353 626,95   638 794 626,25    796 374 690,61   560 090 643,08   659 213 761,68   570 341 464,55   562 794 317,01   443 846 356,43   514 502 437,02   481 388 835,74   587 046 222,04
+     TERMOGAS MACHALA                                                                                                                                                                                                                                                    588,50
+
+
+
+
+NOTAS:
+
+(1) Fuente de información: Empresas de Generación.
+
+2) Valores en color son calculados por el CENACE con base a la energía generada y los rendimientos medios mensuales disponibles.
+                                                                                                                                                                                                     Informe Anual 2015                           71
+
+
+3.2.             ÍNDICES DE SEGURIDAD Y CALIDAD DE LA OPERACIÓN
+3.2.1.           FRECUENCIA DE FALLAS GENERACIÓN
+En las empresas de generación se registraron 3 003 fallas de las cuales, el 96,04% corresponde a eventos
+en el Ecuador, el 3,93% a eventos en Colombia y el 0,03% a eventos en Perú.
+De los eventos registrados en el Ecuador, el 36,93% (1 109) corresponden a salidas forzadas (fallas) en la
+CELEC EP, el 9,66% (290) a Generoca y el 8,19% a la E. E. Quito. El resto de porcentajes se muestra en el
+siguiente gráfico comparativo.
+        COLOMBIA, 118                                                                 CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL, 116                                                                                       KEPPEL, 19
+
+HIDALGO E HIDALGO, 142                                                                E. E. REGIONAL NORTE; 68                                                                                                       INTERVISA TRADE, 8
+                                                                                      HIDROABANICO, 98                                                                                                               E. E. AMBATO REGIONAL
+      ELECAUSTRO, 154                                                                                                                                                                                                CENTRO NORTE, 5
+                                                                                      E. E. REGIONAL NORTE, 84
+E. E. REGIONAL SUR, 230                                                               E. E. RIOBAMBA, 65
+                                                           Otros, 105                                                                                                                                                COAZUCAR , 4
+        E. E. QUITO, 246                                                              E. E. AMBATO REGIONAL CENTRO NORTE, 3                                EPMAPS, 30
+                                                                                                                                                                                                                     INGENIO SAN CARLOS, 3
+                                                                                      ECOLUZ, 47
+                                               CELEC EP,                                                                                                                   ELECTROQUIL, 31                           ECOELECTRIC, 3
+        GENEROCA, 290                            1109                                 ENERMAX, 47
+                                                                                                                                                                                                                     PERÚ, 1
+
+
+                                                                     Figura 3.3 Frecuencia de fallas por empresa
+
+                        CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS 7,21%                                                                                           CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA 4,60%
+
+                                                                                                                                                                 CELEC EP UNIDAD DE NEGOCIO HIDRONACION 4,60%
+
+                                                                                                                                                                 CELEC EP UNIDAD DE NEGOCIO ENERNORTE 3,88%
+                CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS 23,44%
+                                                                                                                                                                 CELEC EP UNIDAD DE NEGOCIO HIDROPAUTE 3,07%
+
+                                                                                                                                                                 CELEC EP UNIDAD DE NEGOCIO HIDROAGOYÁN 1,80%
+
+                                                                                                                                                                 CELEC EP UNIDAD DE NEGOCIO GENSUR 0,72%
+                   CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA 50,50%
+                                                                                                                                                                 CELEC EP UNIDAD DE NEGOCIO HIDROAZOGUES 0,18%
+
+
+                                                                         Figura 3.4 Frecuencia de fallas CELEC EP
+
+Los gráficos siguientes muestran la frecuencia de fallas en CELEC EP por central:
+         CELEC EP UNIDAD DE NEGOCIO HIDROAZOGUES                                                                                       2 Alazán
+
+                CELEC EP UNIDAD DE NEGOCIO GENSUR                                                                                    8 Villonaco
+
+            CELEC EP UNIDAD DE NEGOCIO ENERNORTE                                                                                  43 Manduriacu
+
+            CELEC EP UNIDAD DE NEGOCIO HIDROPAUTE                                                               26 Paute                                                                                                8 Mazar
+
+           CELEC EP UNIDAD DE NEGOCIO HIDRONACION                                               31 Baba                                                                                          20 Marcel Laniado de Wind
+
+    CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                                                               42 Machala Gas II                                                                                           9 Machala Gas I
+
+          CELEC EP UNIDAD DE NEGOCIO HIDROAGOYÁN                                                 14 San Francisco                                                                                         5 Pucará                     1 Agoyán
+
+        CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                                                  57 Santa Elena III                                                                      8 G. Zevallos        8 Gas G. Zevallos        7 Otras
+
+    CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                                           155 Miraflores                                                                         59 La Propicia                  22 Esmeraldas II      24 Otras
+
+       CELEC EP UNIDAD DE NEGOCIOTERMO PICHINCHA            114 Guangopolo II                    107 Loreto                           90 Jivino III                 73 Dayuma         55 Jivino II    48 C. Castellanos            73 Otras
+
+
+
+
+           Limón
+             3
+                                                              Payamino 3
+                            Macas
+                              4                               Quevedo 2
+                                                                  2
+                                                                                                                                  Esmeraldas, 5
+             Jivino 1
+                11
+
+                                                                                Guangopolo 29
+
+                                                                                                                                                                                                                                   Manta 2, 13
+
+
+
+                                                                                                                                                   Jaramijó, 6
+                                                                                       Enrique García, 1
+           Santa Rosa
+              21
+
+
+
+
+                                                                                                                                                       Trinitaria, 6
+
+
+
+
+                                                                        Figura 3.5 Frecuencia de fallas por central
+72     Informe Anual 2015
+
+
+
+     3.2.2. FRECUENCIA DE FALLAS TRANSMISIÓN
+     El análisis de las fallas contempla las instalaciones del sistema de transmisión y puntos de conexión en
+     el SNT, las mismas que se clasifican por elemento y origen de la falla. El procesamiento estadístico de
+     la información y cálculo de índices está basado en la metodología establecida tanto en la Regulación
+     CONELEC No. 003/08, como en su procedimiento de aplicación.
+     De los 548 registros, el 94,16% (516) corresponde a fallas en instalaciones de CELEC EP Unidad de Negocio
+     Transelectric y el 5,84% a otras empresas, como se muestran en la Figura 3.6.
+                                                      ELECTROQUIL,12                                        CELEC EP UNIDAD DE NEGOCIO HIDRONACIÓN, 9
+
+                   CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS, 6
+
+                        CELEC EP UNIDAD DE NEGOCIO HIDROAGOYÁN, 1                                           KEPPEL, 1
+
+
+                      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS, 3
+                                                                               CELEC EP UNIDAD DE NEGOCIO
+                                                                                   TRANSELECTRIC, 516
+
+
+
+
+                                         Figura 3.6 Frecuencia de fallas en la Empresa de Transmisión
+
+     En el Sistema Nacional de Transmisión desde el 1 de enero hasta el 31 de diciembre de 2015, se han
+     registrado 516 fallas, clasificadas por elemento de la siguiente forma:
+                       ELEMENTOS DE COMPENSACIÓN, 25, 5%                                                        INTERCONEXIONES, 16, 3%
+                                                                                                                TRAFO 138/69 kV, 14, 3%
+                                            LT 230 kV, 35, 7%
+                                                                                                                TRAFO 230/138 kV, 7, 1%
+                        CAMPOS DE CONEXIÓN 230 kV, 41, 8%                                                       LT 69 kV, 5, 1%
+                                                                                                                BARRAS 230 kV, 5, 1%
+                        CAMPOS DE CONEXIÓN 138 kV, 55, 11%
+                                                                                                                BARRAS 69 kV, 3, 1%
+                                                                             CAMPOS DE CONEXIÓN
+                                           LT 138 kV, 68, 13%                  69 kV, 240, 46%                  BARRAS 138 kV, 1, 0%
+
+                                                                                                                CAMPOS DE CONEXIÓN 34,5 kV, 1, 0%
+
+
+
+                                                                       Figura 3.7 Fallas en el SNT
+
+     Del total de las fallas registradas, más del 50% se presentaron a nivel de campos de conexión, con
+     un valor del 65,31% (337). El mínimo número de fallas se registró a nivel barras de 138 kV (1) y campos
+     de conexión de 34,5 kV (1). El 24,03% (124) corresponden a fallas en líneas de transmisión, 13,18% (68)
+     corresponde a fallas en líneas de transmisión de 138 kV, 6,78% (35) a fallas en líneas de transmisión de
+     230 kV, 3,1% (16) a fallas de interconexiones internacionales, 0,97% (5) a fallas en líneas de transmisión de
+     69 kV, 4,84% (25) a fallas de elementos de compensación, 1,36% (7) a fallas en transformadores de 230/138
+     kV, 2,71% (14) a transformadores de 138/69 kV.
+
+
+     3.3.     PRINCIPALES MANTENIMIENTOS Y CONDICIONES OPERATIVAS
+     3.3.1.   FRECUENCIA DE MANTENIMIENTOS POR UNIDAD DE NEGOCIO DE GENERACIÓN
+     De los 2 133 mantenimientos ejecutados en generación, el 50,96% (1 087) corresponden a la CELEC EP
+     y del 49,04% restante, la E. E. Quito presenta el mayor número de mantenimientos (186). El total de
+     mantenimientos corresponden a mantenimientos programados, emergentes y sin número de registro.
+
+                                                                                                                E. E. RIOBAMBA, 50, 2,11%
+                                    E. E. AMBATO, 251, 10,60%
+                                                                                                                ELECTROQUIL, 29, 1,23%
+                                                                                                                TERMOGUAYAS, 80, 3,38%
+                             E. E. REGIONAL NORTE, 96, 4,06%                                                    EPMAPS, 23, 0,97%
+                      E.E. PÚBLICA DE GUAYAQUIL, EP, 30, 1,27%                                                  HIDROABANICO, 49, 2,07%
+                                                                                                                HIDALGO E HIDALGO, 47, 1,99%
+                                E. E. REGIONAL SUR, 65, 2,75%                                                   ENERMAX, 2, 0,08%
+                                     ELECAUSTRO, 139, 5,87%                                                     INTERVISA TRADE, 9, 0,38%
+                                                                                   CELEC EP, 1167, 49,30%       ECOELECTRIC, 1, 0,04%
+                                       GENEROCA, 126, 5,32%
+                                                                                                                HIDROSANBARTOLO, 26, 1,10%
+                                        E. E. QUITO, 152, 6,42%                                                 ECOLUZ, 4, 0,17%
+                                                                                                                E. E. PROVINCIAL COTOPAXI, 21, 0,89%
+
+
+
+                         Figura 3.8 Frecuencia de mantenimientos por unidad de negocio de generación
+                                                                                                                                                                    Informe Anual 2015          73
+
+
+3.3.2. FRECUENCIA DE MANTENIMIENTOS POR EMPRESAS DE GENERACIÓN
+La CELEC EP registra 1 167 mantenimientos ejecutados, de los cuales, el 31,92% corresponden a la empresa
+CELEC EP Unidad de Negocio Termoesmeraldas, el 14,40% a CELEC EP Unidad de Negocio Electroguayas, el
+20,88% a CELEC EP Unidad de Negocio Termopichincha y el 9,29% a CELEC EP Unidad de Negocio Termogas
+Machala.
+ CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                                                                                                                                      347
+   CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                                                                                               227
+    CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                                                             157
+      CELEC EP UNIDAD DE NEGOCIO HIDROAGOYÁN                                                       104
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                                                       101
+       CELEC EP UNIDAD DE NEGOCIO HIDROPAUTE                                                 91
+      CELEC EP UNIDAD DE NEGOCIO HIDRONACION                                  61
+        CELEC EP UNIDAD DE NEGOCIO ENERNORTE                           42
+           CELEC EP UNIDAD DE NEGOCIO GENSUR                      30
+     CELEC EP UNIDAD DE NEGOCIO HIDROAZOGUES             7
+
+
+                                    Figura 3.9 Frecuencia de mantenimientos por Empresas de Generación
+
+La central que registra mayor número de mantenimientos de CELEC EP Unidad de Negocio
+Termoesmeraldas, es la central Jaramijó, con 259 mantenimientos ejecutados. La central Santa Elena 3
+registra 101 mantenimientos ejecutados.
+                   259
+
+
+
+
+                                            97
+                                                                                77                         67
+                                                                                                                                                      60
+
+                                                                                                                                                                               10
+
+                Jaramijó                Miraflores                          Esmeraldas 2                 Manta 2                                   La Propicia               Esmeraldas
+
+
+                                                 Figura 3.10 CELEC EP Unidad de Negocio Termoesmeraldas
+
+
+                 101
+
+                                               76
+
+
+
+                                                                                        20                         19                                      25
+                                                                                                                                                                                    9
+
+           Santa Elena 3                Santa Elena 2                                 Central                     Gas                                  Trinitaria              Enrique García
+                                                                                     Gonzalo                    Gonzalo
+                                                                                     Zevallos                   Zevallos
+
+                                                     Figura 3.11 CELEC EP Unidad de Negocio Electroguayas
+
+
+3.3.3. FRECUENCIA DE MANTENIMIENTOS POR EMPRESA Y ELEMENTOS DE 		
+       TRANSMISIÓN
+De los 1 800 mantenimientos ejecutados, el 41,39% (745) corresponden a campos de conexión, el 30,67%
+(552) a líneas de transmisión, el 21,56% (388) a barras, el 4,17%(75) a elementos de compensación y el
+2,22% (40) a transformadores.
+
+                                         Campos de conexión 41,39%
+
+                                                                                                                           Lineas de transmisión 30,67%
+
+
+
+
+                                                                                                                           Transformadores 2,22%
+
+
+                                                       Reactores 1,17%                                                     Barras 21,56%
+                                                    Capacitadores 3,00%
+
+
+                           Figura 3.12 Frecuencia de Mantenimientos por Empresa y Elementos de Transmisión
+
+El 97,31% (1 735) de los mantenimientos en el Sistema Nacional de Transmisión fueron realizados por
+CELEC EP Unidad de Negocio Transelectric y el 2,69% (48) por otros participantes del sector eléctrico.
+74     Informe Anual 2015
+
+
+                                                                                                                     HIDROSANBARTOLO
+                                                                                    CELEC EP UNIDAD DE NEGOCIO       0,22%
+                                                                                          ELECTROGUAYAS 0,22%                              CELEC EP UNIDAD DE
+                                                                                                                                           NEGOCIO HIDROAGOYAN
+                                                                 CELEC EP UNIDAD DE NEGOCIO                                                0,17%
+                                                                           ENERNORTE 0,39%                                                                EPMAPS
+                                                                                                                                                          0,17%          CELEC EP UNIDAD DE
+        CELEC EP UNIDAD DE                                                                                                                                               NEGOCIO TERMOESMERALDAS
+                                                                            OTROS                                                           CELEC EP UNIDAD DE
+     NEGOCIO TRANSELECTRIC                                                                                                                                               0,11%
+                                                                            2,69%                                                           NEGOCIO TERMOPICHINCHA
+                    97,31%
+                                                                                                                                            0,06%
+                                                                                                                                                                         CELEC EP UNIDAD DE
+                                                                                                                                                                         NEGOCIO GENSUR
+                                                                                                                                                           TERMOGUAYAS   0,06%
+                                                                   CELEC EP UNIDAD DE NEGOCIO                                                              0,06%
+                                                                                                                          ELECTROQUIL
+                                                                           HIDRONACION 0,67%
+                                                                                                                          0,56%
+
+
+
+
+                                                                      Figura 3.13 Mantenimientos en el SNT
+
+
+     3.3.4. FRECUENCIA DE MANTENIMIENTOS POR EMPRESAS DE DISTRIBUCIÓN
+     En las Empresas de Distribución se ejecutaron un total de 500 mantenimientos, el 77,80% (389)
+     corresponden a la unidad de negocio CNEL EP y el 22,20% a otros participantes del sector eléctrico.
+
+
+                                                           E.E. RIOBAMBA 1%                                                                            E.E. AZOGUES
+                                                                                                                                                       1%
+                                                     E.E. REGIONAL NORTE 2%
+
+                                                 E.E. PROVINCIAL COTOPAXI 2%
+                                                                                                                                                       E.E. REGIONAL
+                                                               E.E. QUITO 3%                                                                           SUR 2%
+                                                E.E. REGIONAL CENTRO SUR 6%
+
+
+
+
+                                      E.E. AMBATO REGIONAL CENTRO NORTE 5%                                                                             CENEL EP
+                                                                                                                                                       78%
+
+
+                                         Figura 3.14 Frecuencia de mantenimientos por Empresa de Distribución
+
+     En la CNEL EP, la Unidad de Negocio Manabí registra el mayor número de mantenimientos: 16,0% (80).
+          CELEC EP UNIDAD DE NEGOCIO GUAYAS - LOS RÍOS                                                                                                                           80
+               CELEC EP UNIDAD DE NEGOCIO SANTA ELENA                                                                                             59
+                    CELEC EP UNIDAD DE NEGOCIO MANABÍ                                                                                 50
+                 CELEC EP UNIDAD DE NEGOCIO GUAYAQUIL                                                                       44
+                     CELEC EP UNIDAD DE NEGOCIO EL ORO                                                         31
+                   CELEC EP UNIDAD DE NEGOCIO MILAGRO                                                     29
+                CELEC EP UNIDAD DE NEGOCIO SUCUMBÍOS                                                26
+               CELEC EP UNIDAD DE NEGOCIO ESMERALDAS                                              25
+            CELEC EP UNIDAD DE NEGOCIO SANTO DOMINGO                                              25
+                   CELEC EP UNIDAD DE NEGOCIO LOS RÍOS                                17
+                    CELEC EP UNIDAD DE NEGOCIO BOLÍVAR            3
+                                                          0            10              20                30         40           50              60               70        80            90
+
+                              Figura 3.15 Frecuencia de mantenimientos por cada unidad de negocio de la CNEL EP
+76   Informe Anual 2015
+                 Informe Anual 2015   77
+
+
+
+
+CAPÍTULO IV
+ RESULTADOS HISTÓRICOS
+            1990 – 2015
+                                                                                                                                                                                                                                                                                                           Informe Anual 2015                                       79
+
+
+4.                            RESULTADOS HISTÓRICOS 1990 – 2015
+4. 1. DEMANDA HISTÓRICA ANUAL DE ENERGÍA
+     21 934,39    20 882,55
+                                 19 458,95     18 605,91    17 747,80
+                                                                           16 574,72      15 763,08      15 439,31   14 665,86     13 973,99     13 111,23    12 360,23    11 560,91      10 900,02      10 256,97                                10 290,00
+                                                                                                                                                                                                                     9 881,51      9 652,00                     9 782,00   8 767,00      7 931,00      7 683,00    7 017,00   6 830,00
+                                                                                                                                                                                                                                                                                                                                             5 262,26    4 791,03
+
+
+
+     2015         2014           2013          2012         2011           2010           2009           2008        2007          2006          2005         2004         2003           2002           2001        2000          1999           1998          1997       1996          1995          1994        1993       1992           1991        1990
+
+                                                                                                                                 Figura 4.1 Demanda de energía (GWh)
+
+
+
+4.2.                          PÉRDIDAS DE TRANSMISIÓN
+                        5,40%
+
+
+                        4,05%
+
+
+                        2,70%
+
+
+                        1,35%
+
+
+                        0,00%
+                                             1999             2000                     2001             2002                2003               2004             2005                   2006             2007              2008                  2009             2010                 2011            2012              2013              2014           2015
+     %PÉRDIDAS                               3,91%            5,12%                    3,47%            3,47%               3,42%              3,46%            3,39%                  3,49%            3,96%             4,35%                 4,06%            3,34%                3,89%           3,92%             3,15%             2,86%          2,79%
+
+
+                                                                                                                           Figura 4.2 Pérdidas de transmisión (%)
+
+
+
+4.3.                          DEMANDA MÁXIMA DE POTENCIA EN BORNES DE GENERACIÓN
+                                                                        Tabla 4.1 Demanda máxima de potencia en bornes de generación (MW)
+
+AÑO                Ene.                       Feb.                       Mar.                         Abr.                   May.                     Jun.                   Jul.                       Ago.                     Sep.                         Oct.                Nov.                      Dic.              MÁXIMA ANUAL
+ 1999            1 908,90                    1 869,10                   1 863,20                 1 837,10               1 825,10                1 794,20                  1 774,40                    1 773,90                  1 838,80                 1 847,90            1 871,60                 1 917,00                             1 917,00
+ 2000            1 850,00                    1 851,50                   1 887,80                 1 897,90               1 875,80                1 819,10                  1 810,60                    1 804,00                  1 820,30                 1 885,40            1 928,70                 1 954,70                             1 954,70
+ 2001            1 895,40                    1 905,90                   1 920,30                 1 935,10               1 948,50                1 886,40                  1 888,70                    1 891,30                  1 907,00                 1 910,30            1 933,80                 2 002,30                             2 002,30
+ 2002            1 996,90                    1 971,30                   1 973,60                 2 003,20               2 041,70                1 990,50                  1 940,70                    1 942,50                  2 000,20                 2 049,30            2 085,60                 2 133,50                             2 133,50
+ 2003            2 087,50                    2 092,60                   2 095,10                 2 134,30               2 257,80                2 092,10                  2 059,80                    2 114,70                  2 089,60                 2 120,20            2 167,40                 2 222,70                             2 257,80
+ 2004            2 210,10                    2 195,80                   2 236,80                 2 232,10               2 281,00                2 174,90                  2 152,60                    2 174,20                  2 238,10                 2 269,20            2 299,50                 2 401,00                             2 401,00
+ 2005            2 383,70                    2 327,40                   2 355,30                 2 424,20               2 381,70                2 361,50                  2 299,60                    2 307,50                  2 384,10                 2 314,90            2 365,90                 2 418,70                             2 424,20
+ 2006            2 439,80                    2 420,80                   2 504,90                 2 492,90               2 498,00                2 436,90                  2 407,10                    2 444,80                  2 495,20                 2 527,40            2 541,30                 2 641,60                             2 641,60
+ 2007            2 607,40                    2 592,80                   2 564,10                 2 607,00               2 617,30                2 551,80                  2 523,00                    2 491,50                  2 573,60                 2 579,20            2 671,90                 2 706,30                             2 706,30
+ 2008            2 637,40                    2 616,00                   2 661,48                 2 740,76               2 695,44                2 667,01                  2 619,00                    2 634,54                  2 714,14                 2 701,67            2 681,60                 2 785,16                             2 785,16
+ 2009            2 713,90                    2 692,76                   2 742,90                 2 759,75               2 732,60                2 741,47                  2 648,93                    2 682,40                  2 751,61                 2 723,88            2 649,53                 2 542,83                             2 759,75
+ 2010            2 681,77                    2 740,63                   2 819,60                 2 833,28               2 834,44                2 727,10                  2 695,30                    2 699,00                  2 742,00                 2 879,04            2 815,88                 2 879,24                             2 879,24
+ 2011            2 896,46                    2 932,19                   2 963,85                 2 949,87               2 979,65                2 877,66                  2 841,57                    2 891,36                  2 897,34                 2 891,36            2 999,81                 3 026,97                             3 026,97
+ 2012            2 937,06                    3 004,08                   3 004,22                 3 078,88               3 084,08                3 041,94                  2 980,39                    2 983,22                  3 058,91                 3 035,26            3 125,07                 3 206,73                             3 206,73
+ 2013            3 182,11                    3 147,04                   3 214,05                 3 234,29               3 185,68                3 101,20                  3 039,13                    3 080,53                  3 228,27                 3 188,12            3 277,04                 3 327,39                             3 327,39
+ 2014            3 319,28                    3 324,14                   3 369,52                 3 390,49               3 396,90                3 367,79                  3 352,43                    3 292,97                  3 307,95                 3 354,79            3 423,45                 3 502,64                             3 502,64
+ 2015            3 498,90                    3 523,27                   3 540,40                 3 521,23               3 601,99                3 559,68                  3 525,24                    3 471,17                  3 544,75                 3 591,02            3 653,34                 3 656,58                             3 656,58
+
+
+
+                 3 500,00
+
+                 2 800,00
+
+                 2 100,00
+
+                 1 400,00
+
+                      700,00
+
+                              0,00
+                                           1999              2000               2001                    2002           2003                  2004              2005              2006                   2007           2008                     2009             2010           2011                  2012           2013                  2014           2015
+   MÁXIMA ANUAL                          1 917,00          1 954,70           2 002,30                2 133,50       2 257,80              2 401,00          2 424,20          2 641,60               2 706,30       2 785,16                 2 759,75         2 879,24       3 026,97              3 206,73       3 327,39              3 502,64       3 656,58
+
+
+
+                                                                        Figura 4.3 Demanda máxima de potencia en bornes de generación (MW)
+80     Informe Anual 2015
+
+
+
+     4.4. PRODUCCIÓN BRUTA TOTAL DE ENERGÍA DEL SNI
+                    25 000,00
+
+                    20 000,00
+
+                    15 000,00
+            GWh
+                    10 000,00
+
+
+                     5 000,00
+
+                          0,00
+                                    1999        2000     2001        2002      2003       2004        2005       2006       2007            2008    2009       2010        2011       2012      2013        2014      2015
+
+            IMPORTACIÓN             0,00        0,00     0,00        0,00       0,00       0,00        0,00       0,00       0,00           0,00    62,55     111,89       0,00       2,18       0,00       12,74     54,72
+            PERÚ
+            GENERACIÓN
+            NO CONVENCIONAL         0,00        0,00     0,00        0,00       0,00       0,65       36,21      52,30      73,18       99,81       103,57    115,29      147,27     155,65    208,58       670,50    947,46
+
+            IMPORTACIÓN             10,21       0,00     22,20      56,30     1 120,11   1 641,61    1 731,99   1 572,89   876,59       509,78     1 076,72   797,47     1 294,59    236,01    662,34       824,16    457,24
+            COLOMBIA
+            GENERACIÓN
+            TERMOELÉCTRICA         2 099,45   2 925,31 3 913,08    4 073,82   4 010,58   4 091,02    5 284,19   6 090,24   5 684,89    4 622,64    6 395,29   8 001,06   6 288,27   7 147,83   8 666,17   9 307,69   9 067,75
+            GENERACIÓN             5 533,96   7 594,18 6 940,36    7 416,45   7 064,15   7 300,10    6 777,60   7 025,88   8 943,46    11 131,33 9 037,54     8 482,57 11 002,20 12 112,68 10 926,77 11 105,30 12 493,49
+            HIDROELÉCTRICA
+            TOTAL                  7 643,62   10 519,48 10 875,64 11 546,58 12 194,84 13 033,38 13 829,99 14 741,30 15 578,12 16 363,56 16 675,66 17 508,27 18 732,33 19 654,36 20 463,87 21 920,38 23 020,67
+
+
+                                                                         Figura 4.4 Producción bruta de energía (GWh)
+
+
+
+     4.5. PRODUCCIÓN NETA TOTAL DE ENERGÍA DEL SNI
+                    25 000,00
+
+
+                     20 000,00
+
+
+                     15 000,00
+
+      GWh
+                     10 000,00
+
+
+                      5 000,00
+
+
+                        0,00
+                                1999     2000      2001      2002              2003       2004         2005      2006        2007       2008         2009      2010       2011        2012       2013       2014      2015
+            IMPORTACIÓN         0,00     0,00      0,00      0,00               0,00      0,00         0,00      0,00        0,00           0,00    62,04      111,50      0,00       2,17       0,00       12,72     54,57
+            PERÚ
+            GENERACIÓN          0,00     0,00      0,00      0,00               0,00      0,65        36,21      52,30       73,18      99,81       103,57    115,29     147,27      155,65     208,58      670,50    947,46
+            NO CONVENCIONAL
+            IMPORTACIÓN        16,00     0,00      22,20     56,30            1 120,11   1 641,61    1 723,45 1 570,47      860,87      500,16     1 058,20   782,75     1 270,42    233,55     654,55      814,04    452,16
+            COLOMBIA
+            GENERACIÓN       3 109,50 2 796,48 3 728,50 3 873,75              3 822,20 3 892,28      5 039,55 5 840,51     5 429,03 4 409,59       6 156,99 7 760,55 6 044,13       6 866,73   8 340,31 8 937,34     8 722,59
+            TERMOELÉCTRICA
+            GENERACIÓN        7 116,80 7 488,79 6 875,40 7 362,32             7 028,18   7 268,82    6 735,84 6 970,68     8 854,59 11 077,20      9 037,54 8 470,08 10 968,45 12 047,71 10 847,82 11 025,43 12 414,61
+            HIDROELÉCTRICA
+            TOTAL            10 242,30 10 285,26 10 626,10 11 292,37          11 970,49 12 803,36 13 535,04 14 433,96 15 217,67 16 086,77 16 418,34 17 240,17 18 430,27 19 305,81 20 051,26 21 460,03 22 591,40
+
+
+
+                                                                         Figura 4.5 Producción neta de energía (GWh)
+
+
+
+     4.6. CAUDALES AFLUENTES A LOS EMBALSES
+                                               Tabla 4.2 Caudal afluente al embalse Amaluza período 1999 – 2010 (m3/s)
+
+            MES              1999              2000              2001          2002               2003          2004            2005               2006           2007              2008           2009              2010
+            Ene.                               46,02             51,25         50,03              49,08          47,12           37,00             70,79           73,52            85,69          113,02            40,68
+            Feb.                               92,94             59,34         48,01              57,92          33,02          100,57             94,30           47,85            176,96          99,95            78,38
+            Mar.                               136,51            70,60         53,08              62,72          94,92          137,57             95,31           86,97            142,02          82,55            50,79
+            Abr.             337,80            190,42           150,04         105,77             114,46         82,09          199,97             131,17         156,69            156,63         183,88            38,20
+            May.             283,10            281,05           100,26         156,92             268,69        120,96          135,72             133,66         146,13            200,98         148,14            44,91
+            Jun.             147,00            177,39           261,27         122,44             145,26        294,97          216,52             125,22         352,20            164,16         155,82            54,20
+             Jul.            175,70            143,60           130,81         196,93             157,35        146,99          115,69             113,37          90,72            215,97         158,78            31,71
+            Ago.             180,80            124,95           148,43         125,56             98,05         128,75              72,25          86,78          137,17            132,91         118,61            26,84
+            Sep.                 98,10         123,19            89,52         69,42              83,75         112,46              54,97          83,98           99,45            147,40          71,12            23,90
+            Oct.                 96,30         93,87             49,32         71,76              65,30          87,31              47,83          57,07           85,76            124,12          64,23            16,00
+            Nov.                 47,50         40,17             46,94         119,81             59,00          73,65              71,80          64,06          137,82            135,52          41,59            18,41
+            Dic.                 95,20         52,03             57,57         72,52              96,53          77,18              79,96          85,08           81,49            75,65           45,50            17,04
+       PROMEDIO              162,39            125,18           101,28         99,35              104,84        108,28          105,82             95,07          124,65            146,50         106,93            36,76
+        MAXIMO               337,80            281,05           261,27         196,93             268,69        294,97          216,52             133,66         352,20            215,97         183,88            78,38
+        MÍNIMO                   47,50         40,17             46,94         48,01              49,08          33,02              37,00          57,07           47,85            75,65           41,59            16,00
+
+     Nota: Desde abril del 2010 ingresó la central Mazar.
+                                                                                                                                           Informe Anual 2015               81
+
+
+                         Tabla 4.3 Caudal afluente al embalse Mazar para el período 2010 – 2015 (m3/s)
+
+                                                MES       2010      2011        2012            2013        2014      2015
+                                                Ene.                 57,59      125,38          68,88       43,41      65,89
+                                                Feb.                 79,51      107,55          64,96       24,75      55,40
+                                                Mar.                 44,02      123,13          61,83       77,32      87,60
+                                                Abr.      80,32     145,44      115,10          47,32       79,95     131,77
+                                                May.      100,87    158,51      91,99           60,47       108,25     98,65
+                                                Jun.      148,47    132,01      106,91          150,42      111,21    195,04
+                                                Jul.      108,78    261,14      118,92          159,76      122,04    181,78
+                                                Ago.      76,46      72,71      91,61           101,25      95,57      92,17
+                                                Sep.      40,60     115,33      50,66           60,72       46,16      71,76
+                                                Oct.      30,55      64,07      51,09           60,40       99,33      74,47
+                                                Nov.      35,27      65,87      49,83           25,34       40,95      45,60
+                                                Dic.      52,19     122,74      34,92           23,82       47,70      46,70
+                                           PROMEDIO       74,84     109,91      88,92           73,76       74,72      95,57
+                                               MAXIMO     148,47    261,14      125,38          159,76      122,04    195,04
+                                               MÍNIMO     30,55      44,02      34,92           23,82       24,75      45,60
+
+
+                        Tabla 4.4 Caudal afluente al embalse Agoyán para el período 1999 – 2015 (m3/s)
+
+ MES       1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015
+  Ene.              74,94     78,81    66,90     71,58    64,74    55,32     98,26      97,06      100,29    117,90   54,13    90,06    125,94   125,45   88,97    121,65
+
+  Feb.              106,90    97,07    82,36     85,50    56,46    88,96     104,68     60,14      131,93    127,64   92,64    101,89   140,66   107,50   59,04    108,00
+
+  Mar.              139,20    82,06    76,65     90,61    140,94   123,45    103,32     95,71      140,29    86,52    66,45    66,58    132,74   111,29   114,81   114,32
+
+  Abr.     265,80   172,67    134,70   107,90    97,60    105,73   194,77    113,57   150,53       142,73    109,53   106,93   158,40   140,10   100,13   133,40   192,57
+
+  May.     189,80   307,39    113,45   140,45    161,52   144,68   103,97    107,87   138,81       157,84    108,39   129,58   167,10   144,06   109,40   169,42   179,68
+
+  Jun.     183,60   249,47    249,27   141,50    142,03   240,13   172,60    138,23   400,60       184,87    170,07   154,17   159,40   129,23   136,13   244,20   355,50
+
+  Jul.     162,80   165,84    145,19   176,81    141,45   139,29   125,42    116,32   101,16       213,90    204,16   118,32   243,32   148,06   195,55   190,26   277,03
+
+  Ago.     193,50   153,76    169,94   138,10    89,48    149,77   78,52     129,55   168,26       135,71    125,84   113,06   104,06   135,29   134,74   166,13   185,39
+
+  Sep.     125,20   117,83    100,12   74,93     77,00    91,83    73,33     160,83   138,70       147,17    79,60    84,83    136,90   97,37    110,10   117,07   126,97
+
+  Oct.     118,40   109,52    65,35    80,03     69,75    91,94    54,84     71,61      84,58      134,03    86,39    68,29    73,52    87,52    82,35    125,87   119,06
+
+  Nov.     48,50    60,73     64,19    144,53    67,90    85,63    66,23     88,83    119,73       122,27    52,40    97,13    69,57    70,93    64,63    76,93    92,87
+
+  Dic.     85,10    83,84     66,71    93,90     103,23   93,45    86,32     96,61      87,71       91,39    49,42    101,77   147,94   69,16    63,94    88,97    89,71
+
+PROMEDIO   152,52   145,17    113,90   110,34    99,80    117,05   101,98    110,81   136,92       141,87    109,82   98,94    126,56   118,42   111,77   131,25   163,56
+
+MAXIMO     265,80   307,39    249,27   176,81    161,52   240,13   194,77    160,83   400,60       213,90    204,16   154,17   243,32   148,06   195,55   244,20   355,50
+
+ MÍNIMO    48,50    60,73     64,19    66,90     67,90    56,46    54,84     71,61      60,14       91,39    49,42    54,13    66,58    69,16    63,94    59,04    89,71
+
+
+                             Tabla 4.5 Caudal afluente al embalse Pisayambo período 1999 – 2015 (m3/s)
+
+  MES       1999     2000      2001    2002       2003    2004     2005      2006       2007       2008      2009     2010     2011     2012     2013     2014     2015
+  Ene.               3,84      3,90     3,48       2,74    2,61     1,20      5,63       4,83       6,07     5,14     2,70     3,00     5,31     9,26     6,59      9,33
+
+  Feb.               4,83      6,68     6,19       6,32    1,74     5,44      4,31       2,46       7,52     6,10     6,35     3,31     6,84     9,92     2,72      6,89
+
+  Mar.               5,45      4,04     3,76       7,39    8,41     5,49      3,70       5,86       4,72     2,49     3,27     2,51     7,82     7,41     8,61      6,85
+
+  Abr.      14,10    8,61      9,51     6,20       4,49    5,57    11,33      5,54       8,10       6,21     6,42     7,87     6,24     6,79     7,17     8,91      9,65
+
+  May.       9,80    14,28     8,15     9,28      10,57    10,79    5,43      5,84       8,50       9,10     7,26     7,85     8,42     9,51     7,87     9,86     10,56
+
+  Jun.      11,50    9,42      11,94    10,74      9,68    14,71   11,45     11,08      16,47      10,99     10,97    11,41    10,27    7,29     10,13    14,24    18,98
+
+   Jul.     11,60    10,27     11,99    12,20     10,30    10,71    6,47      6,82       5,45      13,13     14,37    7,01     14,13    5,48     9,60     11,76    14,97
+
+  Ago.      10,20    12,02     10,82    8,99       5,65    9,82     4,93      6,86       9,71       8,77     8,08     7,19     6,28     5,94     9,24     11,49    11,18
+
+  Sep.       9,20    7,10      7,21     5,75       4,90    5,21     4,65      7,18       7,52       9,40     3,84     6,36     6,55     4,68     7,84     6,90      7,34
+
+  Oct.       6,70    7,29      2,33     4,48       3,49    4,57     2,00      3,87       3,80       7,09     3,68     3,46     2,34     4,55     3,93     5,58      7,31
+
+  Nov.       3,40    2,97      2,80     9,02       2,46    3,19     2,98      3,15       5,49       4,81     1,65     4,45     1,69     2,66     3,83     3,37      4,69
+
+   Dic.      4,90    6,06      3,85     3,87       6,47    2,94     4,00      3,98       3,91       3,45     1,92     4,46     8,43     3,98     3,46     5,21      6,11
+
+PROMEDIO     9,04    7,68      6,94     7,00       6,21    6,69     5,45      5,66       6,84       7,60     5,99     6,03     6,10     5,90     7,47     7,94      9,49
+
+ MAXIMO     14,10    14,28     11,99    12,20     10,57    14,71   11,45     11,08      16,47      13,13     14,37    11,41    14,13    9,51     10,13    14,24    18,98
+
+ MÍNIMO      3,40    2,97      2,33     3,48       2,46    1,74     1,20      3,15       2,46       3,45     1,65     2,70     1,69     2,66     3,46     2,72      4,69
+82                 Informe Anual 2015
+
+
+                                                                                       Tabla 4.6 Caudal afluente al embalse Daule – Peripa período 2003 – 2015 (m3/s)
+                                 MES                                       2003            2004            2005           2006             2007             2008        2009             2010            2011            2012            2013           2014              2015
+                                  Ene.                                     285,16          46,26          27,06           33,84            80,45          393,37       186,32            181,51         328,11          462,99           173,13         303,27           191,98
+                                   Feb.                                    442,82      285,98             187,17          424,68          335,71          729,16       485,24            592,91         486,27          754,44           467,77         664,60           482,58
+                                  Mar.                                     311,44      226,33             302,61          595,68          391,15          596,98       406,96            591,68         162,09          908,44           824,87         491,19           511,93
+                                    Abr.                                   324,04      309,02             569,39          171,09          450,38          350,89       154,74            638,72         474,77          492,68           705,82         468,33           660,05
+                                May.                                       167,72      181,19             82,70           63,66           162,79          182,93       161,75            318,58         108,39          460,49           155,77         461,39           624,62
+                                  Jun.                                     53,53           80,17          18,43           30,47            90,11            54,99       46,34            59,05           46,44          158,65           108,99         205,90           624,62
+                                      Jul.                                 26,76           30,08           7,63           15,07            15,54            31,86       29,70            52,07           57,71          82,73            49,77          75,34            157,65
+                                 Ago.                                      12,11           11,39           3,75            4,01            7,04             12,82       24,37            21,51           31,45          30,69            34,79          46,44             77,32
+                                  Sep.                                      3,77           12,44           0,63           11,49            0,25             2,53        18,04            43,67           19,71          23,66            28,00          37,26             49,61
+                                    Oct.                                   10,62           7,21            0,61            8,10            1,08             2,98        12,16            20,26           15,37          18,65            22,74          46,18             86,19
+                                  Nov.                                      5,75           3,93            2,10           25,34            0,50             12,39        9,35            23,46           11,70          15,45            16,15          32,19             54,79
+                                     Dic.                                  31,70           5,40            9,23           12,49            3,93             4,31        44,70            111,60          29,83          11,61            19,86          24,46            265,11
+     PROMEDIO                                                              139,62          99,95          100,94          116,33          128,25          197,94       131,64            221,25         147,65          285,04           217,31         238,05           315,54
+             MAXIMO                                                        442,82      309,02             569,39          595,68          450,38          729,16       485,24            638,72         486,27          908,44           824,87         664,60           660,05
+                MÍNIMO                                                      3,77           3,93            0,61            4,01            0,25             2,53         9,35            20,26           11,70          11,61            16,15          24,46             49,61
+
+
+                                                                 1000,00
+
+
+
+
+     CAUDALES MÁXIMOS (m3/s)
+                                                                  800,00
+                                                                                                                                                                                                                                                                   AMALUZA
+
+                                                                  600,00                                                                                                                                                                                           MAZAR
+                                                                                                                                                                                                                                                                   AGOYÁN
+                                                                  400,00
+                                                                                                                                                                                                                                                                   PISAYAMBO
+                                                                  200,00
+                                                                                                                                                                                                                                                                   DAULA-PERIPA
+
+                                                                    0,00
+                                                                             1999    2000          2001     2002     2003         2004     2005      2006      2007     2008      2009      2010        2011     2012      2013     2014         2015
+
+                                                                                                                                    Figura 4.6 Caudales Máximos (m3/s)
+
+                                                                 100,00
+
+
+
+
+                          CAUDALES MÍNIMOS (m3/s)
+                                                                  75,00                                                                                                                                                                                          AMALUZA
+
+                                                                                                                                                                                                                                                                 MAZAR
+                                                                  50,00                                                                                                                                                                                          AGOYÁN
+
+                                                                                                                                                                                                                                                                 PISAYAMBO
+                                                                  25,00
+                                                                                                                                                                                                                                                                 DAULA-PERIPA
+
+                                                                    0,00
+                                                                            1999    2000      2001        2002     2003     2004         2005      2006       2007    2008      2009      2010        2011     2012     2013      2014      2015
+
+
+
+                                                                                                                                    Figura 4.7 Caudales Mínimos (m3/s)
+
+                                                                  300,00
+
+
+
+
+                                     CAUDALES PROMEDIOS (m3/s)
+                                                                  240,00
+                                                                                                                                                                                                                                                             AMALUZA
+
+                                                                                                                                                                                                                                                             MAZAR
+                                                                  180,00
+                                                                                                                                                                                                                                                             AGOYÁN
+
+                                                                  120,00                                                                                                                                                                                     PISAYAMBO
+
+                                                                   60,00                                                                                                                                                                                     DAULA-PERIPA
+
+                                                                    0,00
+                                                                            1999    2000      2001        2002     2003     2004         2005      2006      2007     2008      2009      2010        2011     2012     2013      2014      2015
+
+
+                                                                                                                                  Figura 4.8 Caudales Promedios (m /s)                            3
+4.7.              CONSUMO DE COMBUSTIBLES
+                                                                                                                                             Tabla 4.7 Consumo de combustibles
+         EMPRESA                       CENTRAL              1999             2000             2001             2002             2003             2004             2005             2006             2007             2008             2009             2010             2011             2012             2013             2014             2015
+
+            1. FUEL OIL Y RESIDUO (galones)             173 217 961,88   160 135 563,18   184 314 644,32   188 490 750,99   180 106 426,41   179 342 144,04   211 944 323,10   225 914 970,57   233 333 673,92   217 774 068,24   265 653 420,77   263 414 139,92   284 961 926,95   335 037 210,64   384 355 520,72   408 933 014,06   388 486 424,84
+CELEC EP UNIDAD DE NEGOCIO          Gonzalo Zevallos
+                                                        59 184 397,00    62 119 370,00    66 675 841,00    57 078 927,00    56 143 054,00     59 891 670,00   60 868 732,03    67 654 884,10    56 974 410,34    54 748 682,05    71 639 553,96    76 053 730,46    64 585 119,08    55 244 184,34    61 748 791,45    68 204 538,20    61 608 551,01
+      ELECTROGUAYAS                    TV2 TV3
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Trinitaria      43 907 524,00    38 893 272,00    37 833 003,00    48 523 110,00    45 816 740,00     22 709 432,00   50 075 878,00    46 834 419,00    44 236 394,00    50 510 040,00    46 254 300,00    56 669 522,00    34 815 785,00    41 926 078,00    51 244 114,00    51 910 015,00    48 691 739,00
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Santa Elena 3                                                                                                                                                                                                                                    5 445 698,11    11 678 674,10    13 170 611,02    11 891 935,83
+      ELECTROGUAYAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Esmeraldas 1       31 371 649,00    28 864 743,16    36 786 535,81    46 556 911,34    50 288 129,41     55 702 735,03   57 973 557,72    60 344 704,00    57 651 580,00    42 446 588,00    63 640 680,00    30 706 240,00    48 810 205,83    51 355 972,00    50 369 800,85    53 116 344,05    45 048 165,00
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Esmeraldas 2                                                                                                                                                                                                                                                                      10 578 258,81    17 811 155,37
+    TERMOESMERALDAS
+
+ E.E. PÚBLICA DE GUAYAQUIL,
+                                     Aníbal Santos      16 127 738,00    11 138 591,00    15 453 906,00    15 124 303,00    13 123 103,00     15 700 270,00   17 071 776,00    13 364 171,00     1 530 439,00     6 084 096,00     4 212 277,00    17 272 507,00    15 461 859,00    16 695 283,00    12 613 531,00     9 385 691,00     8 225 921,00
+             EP
+
+ E.E. PÚBLICA DE GUAYAQUIL,
+                                       Guayaquil        12 750 671,00     8 393 558,00    11 680 072,55     5 675 158,00      191 348,00
+             EP
+
+         ULYSSEAS                    Power Barge 1                                                                            731 301,00      3 948 823,61     5 035 720,00     4 356 652,00
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Guangopolo 1        4 432 295,64     4 767 605,00     7 115 546,00     5 914 894,00     6 842 907,00     12 023 928,00   10 655 589,63    11 093 640,78     7 821 825,39     6 548 383,00     7 245 340,00     5 096 970,00     4 344 611,47    27 210 824,59     5 024 048,00     4 100 410,59     3 950 117,64
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                     Guangopolo 2                                                                                                                                                                                                                                                                       3 180 648,09     9 656 371,46
+     TERMOPICHINCHA
+
+CELEC EP UNIDAD DE NEGOCIO
+                                       La Propicia                                                                                                                                                132 848,83       888 924,00       953 810,00       878 554,64       338 656,13       689 682,62       959 602,96       952 521,38       594 332,50
+    TERMOESMERALDAS
+
+         ULYSSEAS                    Power Barge 2                                                                                                                                                                                     0,00         2 049 918,02
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Manta 2                                                                                                                                                                                                                      5 506 475,26     5 663 594,52     5 204 823,17     5 929 824,21     6 368 419,18
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                        Jaramijó                                                                                                                                                                                                                                     27 202 594,56    45 686 895,12    37 853 516,40    34 687 941,20
+    TERMOESMERALDAS
+
+CELEC EP UNIDAD DE NEGOCIO
+                                       Quevedo 2                                                                                                                                                                                                                    22 563 430,49     9 376 430,85    23 614 360,60    29 696 669,70    24 839 089,70
+     TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                        Jivino 3                                                                                                                                                                                                                                       447 803,00     13 849 749,76    14 692 899,40    14 724 732,00
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                        Jivino 2                                                                                                                                                                                                                                      8 549 277,87     1 011 690,85     1 594 903,44     2 495 967,51
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                    Miraflores 11-12                                                                                                                                                                                                                  820 675,00       723 882,28       517 178,94       827 667,33       475 711,35
+NEGOCIO TERMOESMERALDAS
+
+         E.E. QUITO               Gualberto Hernández    3 709 148,15     4 806 278,02     4 902 239,29     7 121 780,17     3 279 903,07     5 871 627,00     6 289 409,00     8 511 172,02     9 693 031,00     7 903 613,00    10 303 719,05    11 545 333,27     9 430 715,72     3 956 537,60     9 792 116,62     9 023 798,83     9 095 146,20
+
+        ELECAUSTRO                    El Descanso        1 476 607,09     1 152 146,00     3 867 500,67     2 495 667,48     3 689 940,93     3 493 658,40     3 973 660,73     4 189 479,94     3 742 279,00     3 672 989,24     4 791 399,03     3 430 087,59     4 233 410,89     9 270 626,56     4 963 336,60     5 111 844,36     4 773 760,68
+
+          LAFARGE                       Lafarge                                                                                                                                 4 797 137,00     4 474 240,00     4 967 905,00     6 726 301,70     7 786 940,00     5 815 772,87    36 263 968,00     9 103 877,65    10 136 470,65    10 539 648,00
+
+         GENEROCA                      Rocafuerte                                                                                                                                               12 129 719,09     9 794 632,00    10 736 180,00    11 333 287,40     8 887 389,03     7 450 505,39     7 894 548,10     8 235 539,40     7 345 366,71    Informe Anual 2015
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                           83
+                                                                                                                                                                                                                                                                                                                                                  84
+
+                                                                                                                          Tabla 4.7 Consumo de combustibles (Continuación)
+        EMPRESA                           CENTRAL            1999            2000            2001            2002            2003            2004            2005             2006            2007            2008             2009             2010            2011            2012             2013             2014             2015
+
+      TERMOGUAYAS                          Keppel                                                                                                                          4 768 710,72    34 946 907,27   30 208 216,00   39 149 860,00    40 591 050,00    36 881 256,00   3 704 598,73    42 150 223,00    41 803 194,00    40 874 783,00
+
+   CELEC EP UNIDAD DE
+                                        Santa Elena 2                                                                                                                                                                                                        22 518 725,70   24 037 220,20   27 080 072,30    29 490 450,24    24 877 570,52
+ NEGOCIO ELECTROGUAYAS
+
+
+
+
+                 2. DIESEL (galones)                      41 825 375,95   43 323 746,46   82 302 370,85   68 702 013,06   38 036 696,45   50 966 113,13   81 234 876,63   115 755 262,70   87 094 907,90   45 757 900,15   119 273 979,00   238 810 785,52   98 547 622,30   67 200 964,89   101 312 450,43   109 620 046,72   125 722 158,26
+                                                                                                                                                                                                                                                                                                                                                Informe Anual 2015
+
+
+   CELEC EP UNIDAD DE              Gonzalo Zevallos
+                                                            41 925,45       40 678,37       49 312,58       38 590,88       24 160,53       35 421,08       47 521,51        30 209,11       60 509,85       48 110,33        46 093,68        46 931,32       68 486,73       79 983,36        56 535,47        77 365,66        51 212,39
+ NEGOCIO ELECTROGUAYAS                TV2 TV3
+
+   CELEC EP UNIDAD DE
+                                          Trinitaria        50 954,00       57 222,00       52 468,00       32 457,00       23 086,00       34 521,00       28 698,00        48 174,00       37 386,00       27 622,00        36 457,00        15 892,00       33 437,66       46 824,00        28 358,00        30 034,00        43 765,73
+ NEGOCIO ELECTROGUAYAS
+
+    CELEC EP UNIDAD DE
+                                        Esmeraldas 1        48 881,13       50 903,57       72 673,87       54 357,77       67 681,78       38 163,90       52 325,10        63 247,97       63 977,98       58 326,00        56 990,00        87 790,00       86 328,67       97 764,62        57 262,45        52 126,56        72 702,15
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                        Esmeraldas 2                                                                                                                                                                                                                                                            891 446,18      1 258 335,27
+NEGOCIO TERMOESMERALDAS
+
+        ULYSSEAS                       Power Barge 1                                                                        13 668,00       68 459,26      111 370,00        53 542,00          0,00            0,00            0,00             0,00             0,00
+
+    CELEC EP UNIDAD DE
+                                       Guangopolo 1        259 375,69      296 546,00      302 048,00      327 229,00      538 810,00     1 074 947,00     927 291,90       916 855,48      562 732,76      614 227,00       710 637,45       492 580,00      541 522,17      463 012,37       642 168,73       875 918,35       997 793,70
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                       Guangopolo 2                                                                                                                                                                                                                                                              72 675,73      1 861 438,52
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                        La Propicia 1                                                                                                                                        5 325,78       229 759,00       461 340,00       319 563,23      314 518,95      491 487,78       398 278,70        76 519,00
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                       La Propicia 2 -3                                                                                                                                                                                                                                                         171 379,25
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                   La Propicia 1 - 2                                                                                                                                                                                                                                                                              44 794,71
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                        La Propicia 3                                                                                                                                                                                                                                                                            238 070,00
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                       Power Barge 2                                                                                                                                                                        1 402 800,00     1 462 482,56         0,00
+ NEGOCIO TERMOPICHINCHA
+
+        E.E. QUITO               Gualberto Hernández       308 060,32      408 660,00      399 254,00      108 041,00       59 227,77       92 063,00       82 204,00        84 449,69      134 092,00      190 604,00      1 242 355,37      821 799,52      969 361,00      760 728,51      1 173 187,34     1 427 347,69     1 452 507,20
+
+      ELECAUSTRO                        El Descanso        184 432,27       91 552,00      160 658,45      137 743,69      139 878,47      117 781,14      190 330,25       168 927,27      325 096,69      343 805,55       417 660,00       260 270,00      356 438,97      376 175,18       461 117,36       559 566,34       611 860,53
+
+        LAFARGE                            Lafarge                                                                                                                                          525 025,00      622 044,00      1 053 346,91     1 135 890,00     650 755,69      823 528,05       554 140,22       778 437,01       654 812,26
+
+      TERMOGUAYAS                          Keppel                                                                                                                                                           368 297,00       397 223,00       463 166,00      350 392,00      240 463,00       385 759,00       494 481,00       446 220,00
+
+       GENEROCA                          Rocafuerte                                                                                                                                         544 241,86      761 684,00       723 212,31       753 610,00      649 847,40      200 671,19        50 446,60        71 771,10        77 021,71
+
+        E.E. QUITO                        Luluncoto        513 133,00      514 837,00      997 222,00      503 262,00      419 252,80      461 775,00      650 479,20       595 520,40      177 056,40      734 855,00       409 536,80          0,00             0,00            0,00            0,00             0,00             0,00
+
+CELEC TERMOGAS MACHALA                   Machala II                                                                                                                                                                                                                                                                              127 748,00
+
+   E.E. REGIONAL NORTE                 San Francisco        7 389,00        69 044,60       84 517,61       70 055,60       30 060,00       23 340,00      105 308,80       151 026,70       67 627,00      104 132,30       337 505,00       195 630,00          0,00
+
+  E.E. AMBATO REGIONAL
+                                        Centrales E.E.      50 450,00      112 313,23       25 195,14      160 761,56       86 798,69       40 711,02       91 719,26        65 739,31       49 239,00       90 163,00        52 238,00        24 240,00       39 963,56       34 609,06        64 787,98        21 591,15
+      CENTRO NORTE
+
+      E.E. RIOBAMBA                      Riobamba           28 475,00        820,00        107 356,00      122 385,00       23 959,00       33 865,00       83 253,00       147 992,00       53 647,00       28 978,42       225 439,63       131 996,27          0,00
+                                                                                                                  Tabla 4.7 Consumo de combustibles (Continuación)
+
+        EMPRESA                   CENTRAL                1999           2000           2001           2002           2003           2004           2005           2006          2007         2008          2009           2010            2011           2012           2013           2014           2015
+
+CNEL EP UNIDAD DE NEGOCIO
+                                    Bolívar            15 876,00      12 210,40      75 133,40      22 794,70       8 990,00      18 689,00      59 740,00      53 126,00        0,00         0,00          0,00            0,00           0,00
+         BOLÍVAR
+
+CNEL EP UNIDAD DE NEGOCIO
+                                 Esmeraldas            252 233,00     167 588,00     499 282,00     78 754,00         0,00           0,00           0,00           0,00       274 029,00      0,00          0,00            0,00           0,00
+      ESMERALDAS
+
+CNEL EP UNIDAD DE NEGOCIO
+                                   Milagro             231 353,00     194 105,70     172 728,77                                                                                                                             0,00           0,00
+         MILAGRO
+
+      ELECAUSTRO                    Monay              56 888,12      83 037,00      407 156,24     205 898,17     93 460,64      71 562,84      306 228,19     448 298,92    308 667,75   27 205,90     66 300,00          0,00           0,00
+
+CNEL EP UNIDAD DE NEGOCIO
+                                    El Oro             477 498,00     285 486,20     412 021,90     327 560,00     360 765,10     250 757,00     376 039,00     445 833,00    326 754,00   286 324,00    148 636,00         0,00           0,00
+         EL ORO
+
+CNEL EP UNIDAD DE NEGOCIO
+                                  Miraflores          1 291 551,47   1 143 533,05   1 828 962,26    132 285,40     216 662,65     23 828,72      660 021,56     468 233,47    455 136,00   62 473,00    2 646 759,71        0,00           0,00                                     1 052 671,04    247 391,49
+         MANABÍ
+
+    CELEC EP UNIDAD DE
+                            Miraflores + Pedernales                                                                                                                                                                    2 638 359,00    1 380 841,00   1 591 666,79   1 755 503,89                  1 925 206,24
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                   Isla Puná                                                                                                                                                             99 610,00      188 295,00      246 687,00     254 543,00     243 047,00     262 151,00     288 413,00
+ NEGOCIO TERMOPICHINCHA
+
+        CELEC EP                   Quevedo                                                                                                                                                                             36 639 080,00   1 520 098,62
+
+        CELEC EP                 Santa Elena                                                                                                                                                                           17 939 180,00   7 004 798,45    653 690,25
+
+    CELEC EP UNIDAD DE
+                                   Manta 2                                                                                                                                                                                              351 032,59     166 031,30     198 864,97     131 003,29     233 326,94
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                   Jaramijó                                                                                                                                                                                                            915 037,13     736 562,55    1 037 621,98   1 546 494,02
+NEGOCIO TERMOESMERALDAS
+
+    CELEC EP UNIDAD DE
+                                  Quevedo 2                                                                                                                                                                                            1 746 234,35   3 027 480,81   4 828 184,10   3 400 554,00   3 778 685,10
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                   Jivino 3                                                                                                                                                                                                            58 003,88      29 149,93      890 570,60    1 396 149,70
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                   Jivino 2                                                                                                                                                                                                            32 653,54      82 065,98      134 296,22     212 862,53
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                   Jivino 1                                                                                                                                                                                                            43 676,47      60 482,43      89 095,81      50 684,26
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                               Celso Castellanos                                                                                                                                                                                                       449 372,90    1 191 502,41    347 107,00     248 431,00
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                  Payamino                                                                                                                                                                                                              8 464,18      94 952,17      38 357,00      50 887,13
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                    Loreto                                                                                                                                                                                                                            42 640,00      203 109,00     217 362,63
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                   Dayuma                                                                                                                                                                                                                              1 145,00      140 326,31     230 111,22
+ NEGOCIO TERMOPICHINCHA
+
+CNEL EP UNIDAD DE NEGOCIO
+                            Península Santa Elena      495 719,00     429 228,00    1 695 263,00    394 711,00     293 594,00     378 644,00     365 331,00    1 110 083,84   376 678,00      0,00          0,00            0,00           0,00
+      SANTA ELENA
+
+    E.E. REGIONAL SUR             Catamayo               513,50       879 811,64    1 367 587,40   1 309 989,58   1 122 047,47   1 153 677,32   1 171 683,35   1 310 223,54   939 688,00   754 512,00   2 428 781,00   1 782 658,20    1 061 108,49    762 808,82    1 250 477,00    688 166,28     725 112,94
+
+CNEL EP UNIDAD DE NEGOCIO
+                                Santo Domingo          125 397,00     46 119,06                                       0,00           0,00           0,00           0,00          0,00         0,00          0,00            0,00           0,00
+     SANTO DOMINGO
+
+CNEL EP UNIDAD DE NEGOCIO
+                               Centro Industrial        4 393,00      283 390,00     872 787,75     191 500,01        0,00           0,00           0,00           0,00          0,00         0,00          0,00            0,00           0,00
+         LOS RÍOS
+
+   CELEC EP UNIDAD DE
+                             Gonzalo Zevallos TG4      212 950,80     111 268,80       10,00        15 397,01      159 143,42     68 472,65         0,00           0,00          0,00         0,00       583 123,26     433 352,33      133 640,61     170 810,33     48 451,32     1 642 431,43   1 637 440,62
+                                                                                                                                                                                                                                                                                                                  Informe Anual 2015
+
+ NEGOCIO ELECTROGUAYAS
+
+
+
+
+                                                                                                                                                                                                                                                                                                                    85
+                                                                                                                                                                                                                                                                                                                                                                                         86
+
+
+                                                                                                                            Tabla 4.7 Consumo de combustibles (Continuación)
+
+         EMPRESA                         CENTRAL            1999            2000            2001            2002              2003               2004               2005               2006               2007                2008               2009                2010                2011               2012                2013                2014                2015
+
+   CELEC EP UNIDAD DE
+                                  Enrique García TG5     5 359 549,00    7 700 746,00    5 326 343,00         0,00             0,00          2 095 839,06      15 602 060,98      32 343 118,43       18 619 944,73            0,00          24 512 190,18       27 601 452,97      18 637 610,17       12 712 471,58       25 061 189,10       28 615 937,91       23 660 127,70
+ NEGOCIO ELECTROGUAYAS
+
+   CELEC EP UNIDAD DE
+                                        Pascuales 2                                                                                                                                                                                            11 528,00         46 320 587,50      20 794 391,00       1 297 185,00
+ NEGOCIO ELECTROGUAYAS
+                                                                                                                                                                                                                                                                                                                                                                                       Informe Anual 2015
+
+   CELEC EP UNIDAD DE
+                                       Santa Elena 2                                                                                                                                                                                                                                 1 635 867,57       1 282 680,93          863 960,43          898 534,04          779 764,85
+ NEGOCIO ELECTROGUAYAS
+
+   CELEC EP UNIDAD DE
+                                       Santa Elena 3                                                                                                                                                                                                                                                      65 675,15           92 672,34           162 124,96          146 109,96
+ NEGOCIO ELECTROGUAYAS
+
+    CELEC EP UNIDAD DE
+                                        Santa Rosa       1 635 728,00     420 340,00     5 600 861,03    7 016 595,90     2 733 926,00       2 459 100,00       4 118 192,90       5 944 744,13       3 389 063,54        1 694 228,00       7 057 651,00        6 139 318,00         561 390,00        1 876 217,52        8 134 897,00        1 911 622,20        2 147 500,00
+ NEGOCIO TERMOPICHINCHA
+
+    CELEC EP UNIDAD DE
+                                       Miraflores TG1                                                                                                                                                                                          232 264,00        8 381 084,00        2 857 759,00       2 356 043,94        3 142 053,00        1 583 332,00          774 000,97
+NEGOCIO TERMOESMERALDAS
+
+ E.E. PÚBLICA DE GUAYAQUIL,
+                                       Aníbal Santos      998 660,00      243 491,00     4 201 526,00    4 290 900,00      779 097,00        1 624 924,00       5 750 569,00       6 830 371,00       4 505 118,01        2 971 164,00       14 184 710,14       9 818 660,00        5 169 476,00       4 640 447,00        5 118 950,00        2 420 860,01        7 180 241,00
+             EP
+
+ E.E. PÚBLICA DE GUAYAQUIL,
+                                       Álvaro Tinajero   8 100 107,24    6 907 908,10    15 623 781,00   16 637 999,29   12 208 274,92      11 044 661,80       6 221 724,29      12 605 831,64       11 279 123,19      11 430 664,00       18 190 490,00       23 348 130,00       7 757 475,00       9 275 143,00        13 495 577,00       22 409 173,00       19 863 718,00
+             EP
+
+       ELECTROQUIL                       Electroquil     16 948 987,00   21 276 588,00   41 953 793,00   36 506 021,48   18 617 898,91      29 520 133,25      43 921 819,95      47 349 349,01       31 262 631,00      19 512 848,98       39 379 730,00       37 441 998,00      16 736 955,00       16 366 231,00       19 146 218,00       19 842 778,01       24 851 337,00
+
+        ECUAPOWER                      Santo Domingo     3 481 302,00    1 389 976,00      12 212,26          0,00             0,00               0,00               0,00               0,00                0,00               0,00                0,00                0,00               0,00
+
+        ECUAPOWER                       Santa Elena       644 661,00      106 582,00       2 226,19           0,00             0,00               0,00               0,00               0,00                0,00               0,00                0,00                0,00               0,00
+
+   E.E. AMBATO REGIONAL
+                                          Ambato                                                                                                                                                                                                                                                                                                                      30 662,28
+       CENTRO NORTE
+
+     INTERVISA TRADE                     Victoria II                                                       16 487,00        15 278,00         234 109,00         310 049,00        4 518 847,60       12 751 315,11       4 795 630,00       2 162 920,10        13 926 963,00       6 184 109,00       5 120 808,00        11 912 661,00       15 563 305,00       25 481 582,14
+
+
+
+
+                  3. NAFTA (galones)                     5 686 564,95    2 656 064,14    9 806 725,00    8 929 948,00     3 340 320,78       5 782 832,00      26 504 327,20      34 439 503,10       4 003 752,00        7 935 786,00       9 953 192,80        14 639 680,00      14 711 271,00         90 749,00         2 705 717,00              0,00            562 093,82
+
+      INTERVISA TRADE                    Victoria II     5 686 564,95    2 656 064,14    9 806 725,00    8 929 948,00     3 340 320,78       5 782 832,00      26 504 327,20      34 439 503,10       4 003 752,00        7 935 786,00       9 953 192,80        14 639 680,00      14 711 271,00         90 749,00         2 705 717,00              0,00            562 093,82
+
+
+
+
+               4. GAS NATURAL (pies3)                                                                    24 206 546,41   8 782 304 989,00   8 489 427 000,00   9 244 613 988,00   9 891 927 000,00   10 426 632 610,00   8 794 129 000,00   10 448 600 000,00   11 688 280 000,00   8 464 068 000,00   13 998 189 517,82   16 206 370 600,00   18 276 347 300,00   16 604 960 900,00
+
+CELEC EP UNIDAD DE NEGOCIO
+                                       Machala Gas 1                                                     24 206 546,41   8 782 304 989,00   8 489 427 000,00   9 244 613 988,00   9 891 927 000,00   10 426 632 610,00   8 794 129 000,00   10 448 600 000,00   11 688 280 000,00   8 464 068 000,00   9 571 656 978,15    9 776 130 890,00    9 859 812 314,71    9 581 709 311,50
+   TERMOGAS MACHALA
+CELEC EP UNIDAD DE NEGOCIO
+                                       Machala Gas 2                                                                                                                                                                                                                                                   4 426 532 539,68    6 430 239 710,00    8 416 534 985,29    7 023 251 588,50
+   TERMOGAS MACHALA
+                                                                                                                                                                                                                                                                                                           Informe Anual 2015                                       87
+
+
+                                        440,00
+
+
+                                        330,00
+
+
+
+
+Millones de galones
+                                        220,00
+                                                                                                                                                                                                                                                                                                                                FUEL OIL MÁS RESIDUO
+
+                                        110,00
+
+
+                                              0,00
+                                                        1999            2000            2001            2002             2003         2004        2005          2006            2007              2008         2009           2010              2011             2012          2013             2014            2015
+
+                                                                                                                                      Figura 4.9 Consumo de Fuel Oil más Residuo
+
+
+                                              268,00
+
+
+                                              201,00
+
+
+
+
+                       Millones de galones
+                                                                                                                                                                                                                                                                                                                                               DIESEL
+                                              134,00
+
+
+                                               67,00
+
+
+                                                0,00
+                                                         1999                2000              2001              2002          2003           2004       2005     2006            2007               2008             2009            2010           2011              2012              2013           2014           2015
+
+                                                                                                                                                     Figura 4.10 Consumo de Diesel
+
+                                              40,00
+
+
+                                              30,00
+
+
+
+
+                       Millones de galones
+                                              20,00                                                                                                                                                                                                                                                                                            NAFTA
+
+
+                                              10,00
+
+
+                                               0,00
+                                                             1999            2000              2001             2002           2003        2004        2005        2006            2007              2008             2009             2010               2011          2012             2013           2014           2015
+
+
+
+                                                                                                                                                     Figura 4.11 Consumo de Nafta
+
+                                             20,00
+
+
+
+
+       Miles de millones de pies3
+                                             15,00
+
+
+                                             10,00
+                                                                                                                                                                                                                                                                                                                                          GAS NATURAL
+
+                                              5,00
+
+
+                                              0,00
+                                                         2002                 2003                2004                  2005           2006           2007              2008               2009                2010                   2011                2012               2013               2014             2015
+
+
+
+
+                                                                                                                                                                Figura 4.12 Gas Natural
+
+
+
+4.8. CARACTERÍSTICAS DE LAS TRANSACCIONES COMERCIALES
+4.8.1. TRANSACCIONES DE ENERGÍA Y ECONÓMICAS EN CONTRATOS
+                                               22.000,00                                                                                                                                                                                                                                                                                        880,00
+
+
+                                               16.500,00                                                                                                                                                                                                                                                                                        660,00
+
+
+                                               11.000,00                                                                                                                                                                                                                                                                                        440,00
+  GWh                                                                                                                                                                                                                                                                                                                                                    Millones
+                                                5.500,00                                                                                                                                                                                                                                                                                        220,00
+
+
+                                                      0,00          2000              2001              2002               2003          2004          2005             2006             2007               2008              2009               2010               2011               2012             2013            2014          2015      0,00
+                                    GWh                         972,56              3 923,67          5 176,75           7 420,40      7 244,20      6 974,33      8 705,56            9 804,46          12 095,38       12 842,56            14 508,47          15 534,84          17 402,12      17 557,27       18 414,40       19 724,99
+                                    MILLONES USD                    26,36            126,06            209,40             337,73        234,28        248,88           289,77           346,62             431,50            529,91             640,30             650,90             662,33           735,22          783,30        827,76
+
+
+
+                                                                            Figura 4.13 Transacciones de energía y económicas en contratos (GWh y Millones USD)
+88    Informe Anual 2015
+
+
+
+     4.8.2. COSTO MARGINAL
+                                                                     Tabla 4.8 Costos marginales mensuales promedio (ctvs.USD/kWh)
+      MES                       1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015
+       Ene.                                        2,25          6,77           6,36        8,81           6,13       12,07            6,59          7,45       5,70        6,67        9,61     6,77       3,64            5,92        7,58     6,19
+       Feb.                                        2,05          7,03           5,94        8,87           8,66        7,24            6,00          8,57       4,93        6,10        8,51     6,63       3,30            3,48        8,57     5,54
+       Mar.                                        0,46          7,13           7,15        7,61           5,39        4,98            6,15          7,50       4,58        7,67        9,81     7,30       3,69            3,14        6,92     6,65
+       Abr.                          0,53          0,44          3,50           4,60        5,50           5,89        4,73            5,18          5,15       4,74        7,59        8,82     5,48       3,42            7,81        7,13     4,77
+       May.                          0,36          0,55          3,85           2,23        3,05           4,22        8,69            6,17          4,90       4,31        7,61        7,60     4,44       2,50            7,05        5,32     4,48
+       Jun.                          0,25          0,51          2,91           4,16        4,71           2,08        5,03            5,63          4,31       5,05        6,07        6,42     3,38       3,43            3,86        3,65     4,04
+       Jul.                          0,45          1,01          2,30           1,47        3,40           3,41        8,52            7,37          5,60       4,87        5,86        5,94     2,54       3,04            3,69        2,84     3,11
+       Ago.                          0,68          2,56          2,88           2,26        5,82           4,92        7,02            7,83          6,00       6,62        7,76        6,35     6,38       5,27            3,29        3,20     4,43
+       Sep.                          2,01          3,66          7,33           8,57        5,99           7,57        7,61            8,26          6,02       6,34        9,22        8,47     5,16       6,50            6,80        6,81     6,49
+       Oct.                          1,34          4,87          8,29           6,83        7,24           9,22        7,81            8,52          6,29       5,55        9,91        8,31     6,16       7,87            8,16        5,27     7,00
+       Nov.                          2,83          9,95          7,44           2,50        5,91           10,60       6,37            7,64          4,65       4,48        9,72        7,52     6,62       7,08            8,89        7,91     8,22
+       Dic.                          1,59          8,12          5,54           5,65        4,32           8,02        6,82            6,14          5,82       6,87        9,73        6,33     4,67       8,05            8,30        7,28     8,33
+     PROMEDIO                        1,12          3,04          5,42           4,81        5,93           6,34        7,24            6,79          6,02       5,34        7,83        7,81     5,46       4,81            5,87        6,04     5,77
+
+
+                        9,00
+
+
+
+                        6,00
+
+
+        ctvs. USD/kWh
+                        3,00
+
+
+
+                        0,00
+                               MES          1999          2000           2001       2002        2003          2004           2005           2006       2007      2008        2009       2010     2011       2012       2013           2014     2015
+
+
+
+                                                                    Figura 4.14 Costos marginales mensuales promedio (ctvs.USD/kWh)
+
+
+
+     4.9. GENERACIÓN NO CONVENCIONAL
+     4.9.1. TRANSACCIONES DE ENERGÍA Y ECONÓMICAS POR GENERACIÓN
+            NO CONVENCIONAL
+                        1.080,00                                                                                                                                                                                                               96,00
+                          900,00                                                                                                                                                                                                               80,00
+                          720,00                                                                                                                                                                                                               64,00
+                          540,00                                                                                                                                                                                                               48,00
+
+                                                                                                                                                                                                                                                       Millones
+                          360,00                                                                                                                                                                                                               32,00
+        GWh
+                          180,00                                                                                                                                                                                                               16,00
+                               0,00                                                                                                                                                                                                            0,00
+                                             2004                2005            2006              2007              2008               2009            2010             2011           2012        2013            2014              2015
+          GWh                                0,65                36,21           52,30             73,18             99,81             103,57          115,28           147,27         220,10      409,06          671,29            934,25
+          MILLONES USD                       0,07                3,70            5,22              7,23              9,82              10,24           11,31            14,22          19,56       33,86           57,16             81,85
+
+
+                        Figura 4.15 Transacciones de energía y económicas por generación no convencional (GWh) (Millones USD)
+
+
+
+     4.10. TRANSACCIONES INTERNACIONALES DE ELECTRICIDAD, TIE
+     4.10.1. IMPORTACIÓN DE ENERGÍA DE COLOMBIA
+                                                                                                Tabla 4.9 Importación de energía (GWh)
+
+      MES                        2003                2004                 2005             2006              2007               2008               2009          2010               2011        2012          2013             2014            2015
+       Ene.                          4,00            168,03               172,52            161,07           113,03                 72,52           99,73         43,25             179,90      26,79          10,15           146,80          84,28
+       Feb.                          11,05           162,15               137,86            144,17           103,73                 19,75           74,45          4,84             126,24       8,26         119,44               81,52       54,37
+       Mar.                      138,55              150,15               115,77            142,75            84,23                 7,15            178,25         5,30             257,21       9,27          62,37               60,69       127,71
+       Abr.                      115,86              154,08               108,30            128,74            45,95                 12,35           119,01         0,28             97,89       18,96          38,39               28,27       46,47
+      May.                           32,22           140,61               142,74            89,77             50,48                 5,05            124,27         0,84             51,22       10,50         129,91               21,84       26,92
+       Jun.                          85,93            63,00               120,63            116,47            34,71                 23,42           65,95         53,30             19,75       17,05          22,42               22,19       12,01
+       Jul.                          77,62           111,66               159,14            135,96            86,89                 5,95            34,29         59,00             13,44       17,35          34,21               22,92       22,27
+      Ago.                       111,54              125,86               169,93            136,79            69,72                 68,57           100,23        52,01             29,32        4,32          11,28               16,28       38,43
+       Sep.                      133,93              125,68               144,15            156,21            72,84                 78,43           152,97        72,39             77,27       75,84          16,85               84,61       32,72
+       Oct.                      145,07              151,23               178,30            148,32            47,39                 70,26           53,10        110,58             122,77      24,21          6,71                63,99        1,64
+       Nov.                      153,70              161,27               167,13            141,59            73,65                 29,02           50,10        202,90             186,61      13,03          61,77           138,38           3,87
+       Dic.                      134,29              167,22               141,35            106,75            93,97             117,31              24,36        192,98             132,97      10,45         148,85           136,67           6,56
+      ANUAL                     1 128,72            1 680,94             1 757,83          1 608,58          876,59             509,78             1 076,71      797,69          1 294,59       236,03        662,34           824,16          457,24
+                                                                                                                                                                                                                              Informe Anual 2015                             89
+
+                    1 800,00
+
+
+                    1 350,00
+
+
+                      900,00
+             GWh
+
+                      450,00
+
+
+                        0,00
+                                             2003             2004                    2005          2006              2007             2008            2009             2010               2011            2012            2013             2014             2015
+         IMPORTACIÓN                        1 128,72        1 680,94                 1 757,83      1 608,58           876,59           509,78         1 076,71          797,69         1 294,59         236,03             662,34           824,16           457,24
+
+
+                                                                                              Figura 4.16 Importación de energía (GWh)
+
+                                                   160,00
+                                                   128,00
+
+                                                    96,00
+
+
+                            Millones USD
+                                                    64,00
+
+                                                    32,00
+
+                                                     0,00
+                                                                2003                     2004            2005          2006           2007            2008            2009           2010           2011          2012              2013           2014          2015
+     EGRESOS IMPORTACIÓN DE COLOMBIA                            80,61                   133,66          150,39        124,78          65,65           33,99          110,92          69,79          87,83         23,99             78,07          95,86         47,96
+     RENTAS DE CONGESTIÓN A FAVOR DE COLOMBIA
+     POR IMPORTACIONES DE ECUADOR
+                                                                45,13                   75,22           66,82         54,55           20,73           6,95           11,95            3,83          5,16            0,14            0,28            0,15         0,03
+
+
+
+                              Figura 4.17 Egresos y rentas de congestión por importación de energía (Millones USD)
+
+
+4.10.2. EXPORTACIÓN DE ENERGÍA A COLOMBIA
+                                                                                                Tabla 4.10 Exportación de energía (GWh)
+
+                        MES 2003 2004                                               2005         2006            2007          2008           2009           2010           2011           2012        2013           2014             2015
+                         Ene.                               0,00                    0,00         0,02            0,58          1,32            0,59           0,14            0,06           0,06          0,09            0,02         0,09
+                         Feb.                               0,00                    0,03         0,10            0,02          6,31            0,14           1,19            0,03           0,11          0,02            0,03         0,03
+                         Mar.                               1,24                    6,41         0,01            0,39          2,99            0,84           0,89            0,00           5,78          0,07            0,12         0,02
+                         Abr.                5,84           0,28                    4,55         0,25            6,21          11,71           4,56           0,59            0,08           0,11          0,08            0,19         0,04
+                         May.                25,92          2,66                    0,89         0,22            8,93          5,76            4,56           0,77            0,07           0,09          0,04            0,05         8,99
+
+                         Jun.                11,74          14,47                   0,45         0,03            4,35          5,33            3,22           1,98            0,11           0,01          8,04            8,15         6,49
+
+                          Jul.               11,16          3,50                    0,50         0,02            2,22          1,47            4,38           3,03            0,13           0,00          6,11        13,87           13,43
+
+                         Ago.                7,02           7,48                    0,00         0,03            3,58          0,38            1,53           0,54            0,25           0,12       13,72          20,71            4,97
+
+                         Sep.                0,00           4,50                    1,12         0,19            1,17          0,23            0,11           0,25            5,19           0,06          0,06            0,05         3,56
+
+                         Oct.                0,00           0,84                    0,01         0,09            0,80          1,14            0,09           0,32            2,23           0,05          0,10            3,63         2,64
+
+                         Nov.                0,00           0,00                    0,00         0,06            8,80          0,59            0,22           0,01            0,01           0,07          0,17            0,00         0,84
+
+                         Dic.                5,52           0,00                    2,07         0,05            1,35          0,30            0,53           0,04            0,06           0,06          0,01            0,04         4,09
+
+                       ANUAL                 67,20          34,97                   16,03        1,07            38,39         37,53          20,76           9,74            8,22           6,51       28,50          46,86           45,19
+
+
+
+
+            GWh
+
+
+
+
+                                           2003             2004                      2005          2006                2007            2008             2009               2010             2011            2012             2013                2014           2015
+   EXPORTACIÓN                             67,20            34,97                    16,03              1,07          38,39            37,53            20,76                9,74            8,22            6,51             28,50               46,86          45,19
+
+
+                                                                                              Figura 4.18 Exportación de energía (GWh)
+
+                                                                                       6,00
+
+                                                                                       4,80
+
+
+
+                                                                     Millones USD
+                                                                                       3,60
+
+                                                                                       2,40
+
+                                                                                       1,20
+
+                                                                                       0,00
+                                                                                                 2003          2004       2005          2006          2007           2008           2009       2010         2011            2012           2013           2014        2015
+ INGRESOS POR EXPORTACIÓN DE ENERGÍA                                                             2,49          0,76       0,50          0,05          1,29           2,29           1,07       0,54         0,18            0,17           1,11           1,94        2,55
+ RENTAS DE CONGESTIÓN A FAVOR DE ECUADOR POR IMPORTACIONES DE COLOMBIA                           0,56          0,21       0,16          0,01          0,49           0,26           0,63       3,83         5,16            0,14           0,28           0,15        0,03
+
+
+
+                            Figura 4.19 Ingresos y rentas de congestión por exportación de energía (Millones USD)
+

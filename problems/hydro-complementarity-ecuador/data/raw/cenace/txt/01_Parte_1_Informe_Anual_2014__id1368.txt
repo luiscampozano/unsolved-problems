@@ -1,0 +1,1088 @@
+                                  MISIÓN:       MISSION:
+
+
+     CENACE administra de manera eficaz         To manage, efficiently and effectively, the
+       y eficiente el funcionamiento técnico    technical and commercial operation of
+          y comercial del Sistema Nacional      the Ecuadorian SNI and the International
+   Interconectado y de las Interconexiones      Electricity Trades, satisfying the electricity
+         Internacionales, satisfaciendo a la    service with security, quality, economy, and
+     ciudadanía con el servicio eléctrico en    sustainability.
+condiciones seguridad, calidad, economía y
+                              sostenibilidad.
+
+
+
+
+                                  VISIÓN:       VISION:
+
+                                                To be the Ecuadorian leader regarding
+            Ser el referente ecuatoriano en     standards of corporate governance, human
+        estándares de gestión empresarial,      talent and technology; being participant of
+ talento humano y tecnología, protagonista      the energetic matrix transformation, and the
+           de la transformación de la matriz    regional electrical integration.
+     energética y de la integración eléctrica
+                                    regional.
+
+
+
+
+                              VALORES:          VALUES:
+
+
+                             Transparencia      Transparency
+                                     Ética      Ethics
+                           Responsabilidad      Responsibility
+                     Lealtad y Compromiso       Loyalty and Commitment
+                                Innovación      Innovation
+
+
+
+
+                                                                                                 I
+       INFORMACIÓN GENERAL                                           GENERAL INFORMATION
+     DEL MERCADO ELÉCTRICO                                           ON THE ECUADORIAN
+           ECUATORIANO 2014                                          ELECTRICITY MARKET 2014
+
+
+
+
+     Producción bruta total de                                       Total Gross Energy Production       GWh          21 920,38
+                                           GWh         21 920,38
+     energía
+     Producción bruta de energía                                     Gross Hydraulic Energy
+                                           GWh         11 105,30                                         GWh          11 105,30
+     hidroeléctrica                                                  Production
+     Producción bruta de energía                                     Gross Thermal Energy
+                                           GWh         9 307,69                                          GWh          9 307,69
+     termoeléctrica                                                  Production
+
+     Producción neta total de energía      GWh         21 460,03     Total Net Energy Production         GWh          21 460,03
+
+     Producción neta de energía                                      Net Hydraulic Energy
+                                           GWh         11 025,43                                         GWh          11 025,43
+     hidroeléctrica                                                  Production
+     Producción neta de energía                                      Net Thermal Energy Production       GWh          8 937,34
+                                           GWh         8 937,34
+     termoeléctrica
+     Importaciones desde Colombia*         GWh          824,16       Imports from Colombia*              GWh            824,16
+
+     Demanda de energía                    GWh         20 882,55     Energy Demand                       GWh          20 882,55
+
+     Demanda máxima de potencia                                      Maximum Power Demand at
+                                            MW         3 502,64                                          MW           3 502,64
+     en bornes de generación                                         Generating Terminals
+     Total de transacciones                                          Total Energy Transactions           GWh          21 470,15
+                                           GWh         21 470,15
+     energéticas
+     Transacciones energéticas en                                    Energy Transactions in
+                                           GWh         18 414,40                                         GWh          18 414,40
+     Contratos Regulados                                             Regulated Contracts
+
+     Otras transacciones energéticas       GWh         3 055,75      Other Energy Transactions           GWh          3 055,75
+
+     Total de transacciones                                          Total Financial Transactions    Millons USD      1 105,11
+                                        Millones USD   1 105,11
+     económicas
+     Transacciones económicas en                                     Financial Transactions in
+                                        Millones USD    783,30                                       Millons USD        783,30
+     Contratos Regulados                                             Regulated Contracts
+
+     Otras transacciones económicas Millones USD        321,81       Other Financial Transactions    Millons USD        321,81
+                                                                                                      Ctvs. USD/
+     Empresas de Distribución                             19         Distribution Companies                              19
+                                                                                                         kWh
+
+     Empresas de Generación                               48         Generating Companies                                48
+
+     Empresa de Transmisión                               1          Transmission Companies                               1
+
+     Consumos Propios                                    134         Self Consumers                                      134
+
+                                                                     * Measured at Jamondino and Panamericana
+     * Medido en Jamondino y Panamericana.
+
+
+                                                                     All number, date and time terms are expressed in accordance with
+     Las expresiones de números, fechas y horas se presentan según
+                                                                                             INEN standards.
+                           las normas INEN.
+
+
+
+
+II
+PRESENTACIÓN
+
+Durante el 2014, la demanda de energía de las Empresas Distribuidoras, en subestaciones de
+entrega, y Consumos Propios, incluyendo las exportaciones a Colombia, fue de 20 882,55 GWh,
+con un incremento del 7,32% con relación al 2013.
+
+En el 2014 se ha realizado la planificación y administración operativa para explotar al máximo los
+recursos de generación y transporte de energía eléctrica, de manera de suministrar el servicio
+eléctrico en forma permanente al país. Para el efecto, el CENACE administró la producción y
+transporte de energía eléctrica, para atender, sin inconvenientes, la creciente demanda energética
+de la población ecuatoriana, conservando una garantía de suministro en reservas estratégicas para
+enfrentar imprevistos.
+
+CENACE durante el año 2014, ha cumplido importantes actividades en el sector eléctrico, entre las
+que se destacan:
+
+•     Incremento de la oferta de generación y transmisión eléctrica
+      •     Estudio de Interconexión Eléctrica Ecuador – Perú en 500 kv, análisis energético,
+            período 2017 – 2026
+      •     Proceso de Integración Regional
+      •     Incremento de la capacidad del Sistema Nacional de Transmisión
+
+•     Incrementar el uso eficiente de la demanda de energía eléctrica
+      •     Implementación del Sistema de Protección Sistémica, SPS, para el Sistema Nacional
+            Interconectado del Ecuador
+
+•     Incrementar la eficiencia de las Empresas de Distribución
+      •     Implantar Centros de Operaciones de las Unidades de Negocio de la CNEL EP
+
+•     Incrementar la calidad del servicio de energía eléctrica
+      •     Estudios de compensación capacitiva en la zona norte del Sistema Nacional
+            Interconectado, SNI
+      •     Auditoria de protecciones del Sistema Nacional de Transmisión del Ecuador
+      •     Modelado de los sistemas de control de los generadores
+      •     Estudio técnico y la herramienta tecnológica para determinar la ubicación y la
+            calibración y sintonización de los estabilizadores de Sistemas de Potencia, PSS, en
+            el SNI
+      •     Proyecto de modelado estática y dinámica de la carga del SNI ecuatoriano
+      •     Actualización tecnológica
+      •     Nube privada
+      •     Implementación del Centro de Operaciones, NOC, de CENACE
+      •     Proyecto WAMS
+
+•     Incrementar la eficiencia operacional
+      •     Determinación de la demanda firme de gas natural licuado en el Sistema Nacional
+            Interconectado, Periodo enero 2014 – diciembre 2023
+      •     Auditoria técnica para la determinación de las curvas de rendimiento de las unidades
+            termoeléctricas del Sistema Nacional Interconectado, SNI
+
+•     Incrementar el desarrollo del talento humano
+      •     Talento humano CENACE
+      •     Capacitación a empresas del sector eléctrico
+      •     Incrementar el uso eficiente del presupuesto
+
+
+
+
+                                                                                                     III
+     •      Reducir los impactos socioambientales del sistema eléctrico
+            •     Operación del SNI con energías renovables no convencionales, ERNC
+
+     •      Actualización tecnológica de CENACE
+            •      Segunda actualización integral del Centro de Control de CENACE
+            •      Modernización del Data Center de CENACE
+            •      Complementación de la infraestructura de seguridad en el Data Center de CENACE
+            •      Instalación y configuración del segundo Switch Nexus 5k del sistema NM para disponer
+                   de una arquitectura redundante en el Data Center CENACE
+            •      Instalación y configuración del segundo Switch Catalyst 6506 para disponer de una
+                   arquitectura redundante en la Red Corporativa de CENACE
+            •      Modernización infraestructura de Red para Conexión de equipamiento a 100 Mbps Y 1
+                   Gbps en el Data Center de CENACE
+            •      Actualización Integral SIMEC
+            •      Modernización Sistema de Planificación, SIPLAN, ePSR a 64 BITS
+            •      Integración y actualización del sistema de videoproyección video wall para la Sala de
+                   Control
+            •      Proyecto suministro de infraestructura y servidores para la implementación de solución
+                   computacional de Nube Privada en CENACE
+            •      Proyecto adquisición de bienes y servicios para la integración de los sistemas de
+                   información (SIMEM-SIVO) de CENACE con el sistema SISDAT de CONELEC
+            •      Proyecto de adquisición de parámetros de calidad de servicio a través de SIMEC –
+                   Calidad de Potencia
+
+
+
+     En el ámbito de la mejora continua, CENACE durante el año 2014 ha modernizado sus sistemas
+     tecnológicos, con lo que se busca mantener y mejorar los procesos internos, la satisfacción de sus
+     clientes y las expectativas de sus partes interesadas, entre los cuales están:
+
+     •      Sistema de Manejo de Energía SCADA/ EMS.
+     •      Actualización Integral Sistema de Medición Comercial.
+     •      Infraestructura tecnológica de base.
+
+     CENACE cuenta con un Sistema de Gestión Certificado por la Norma ISO 9001, en su búsqueda de
+     la mejora continua y como fruto del trabajo realizado a lo largo de estos años, a finales del año 2014
+     presentó su reporte para ser considerado en la evaluación para el Premio Nacional de Calidad.
+
+     A inicios del año 2015, se informa que CENACE obtiene el Premio Nacional de Calidad de Ecuador
+     2014, reconocimiento que se otorga a empresas e instituciones que han logrado un alto desempeño, la
+     presea fue entregada por parte de la Corporación Ecuatoriana de la Calidad Total, este reconocimiento
+     se debe a que el equipo humano que conforma CENACE ha interiorizado la importancia de su rol en
+     forma individual y colectiva; a su disposición por crear escenarios más desafiantes y transformadores
+     en beneficio del sector eléctrico ecuatoriano; siendo parte activa de la integración regional, y; a la
+     tecnología como insumo de importancia; esto nos ha permitido brindar un servicio de calidad en
+     beneficio del sector eléctrico y del país.
+
+
+     CENACE se prepara para nuevos retos, estamos convencidos que aún nos queda
+     mucho por hacer.
+
+
+
+
+                                        Gabriel Argüello Ríos
+                                            Director Ejecutivo
+                                            Executive Director
+
+
+
+
+IV
+                             Alcance          Scope
+
+
+     El presente documento contiene la        The present document contains the most
+    información más relevante sobre la        relevant information with regards to the
+   gestión cumplida por la Corporación        performance of the National Energy
+ Centro Nacional de Energía, CENACE,          Control Center Corporation – CENACE –
+                   durante el año 2014.       during the year 2014.
+
+     Se encuentra conformado por cinco
+                            capítulos:        It is comprised of five chapters:
+
+
+      • El primer capítulo se refiere a las   • The first chapter refers to the
+       características de la operación del    operational characteristics of the National
+  Sistema Nacional Interconectado, SNI.       Interconnected System – SNI.
+
+       • El segundo, a las transacciones      • The second chapter applies to
+                             comerciales.     commercial transactions.
+
+• El tercero, a las actividades relevantes    • The third chapter CENACE’s relevant
+                             de CENACE.       activities.
+
+       • El cuarto, consta la información     • The fourth contains detailed information
+         de detalle en algunos aspectos       about some aspects corresponding to
+          correspondiente al año 2014.        year 2014.
+
+    • En el quinto, se incluye el resumen     • The fifth contains an overview of SNI
+       histórico de la información de la      Operations historic summary and its
+operación del SNI y de las transacciones      commercial transactions.
+                             comerciales.
+
+
+
+
+                                                                                            V
+        MIEMBROS DEL DIRECTORIO:                            MEMBERS OF THE BOARD OF
+                                                            DIRECTORS:
+
+
+     DR. ESTEBAN ALBORNOZ VINTIMILLA                        DR. ESTEBAN ALBORNOZ VINTIMILLA
+                  Delegado Permanente del Presidente        Permanent Delegate of the President
+           de la República en el Directorio del CENACE      of the Republic in the Directory CENACE
+
+
+         ING. JAIME ASTUDILLO RAMÍREZ                       ING. JAIME ASTUDILLO RAMÍREZ
+            Delegado de las Empresas de Distribución        Delegate of the Distribution Companies
+
+
+     ING. JORGE JARAMILLO MOGROVEJO                         ING. JORGE JARAMILLO MOGROVEJO
+            Delegado de las Empresas de Distribución        Delegate of the Distribution Companies
+
+
+        ING. GEOVANNY PARDO SALAZAR                         ING. GEOVANNY PARDO SALAZAR
+               Delegado de la Empresa de Transmisión        Delegate of the Transmission Company
+
+
+          ING. TITO TORRES SARMIENTO                        ING. TITO TORRES SARMIENTO
+             Delegado de las Empresas de Generación         Delegate Generation Companies
+
+
+      ING. EDUARDO BARREDO HEINERT                          ING. EDUARDO BARREDO HEINERT
+             Delegado de las Empresas de Generación         Delegate Generation Companies
+
+
+          ING. GABRIEL ARGÜELLO RÍOS                        ING. GABRIEL ARGÜELLO RÍOS
+           Director Ejecutivo y Secretario del Directorio   Executive Director and Secretary to the Board of
+                                                            Directors
+
+
+
+
+VI
+        DIRECTORES DE ÁREA:                       AREA DIRECTORS:
+
+   ING. MAX MOLINA BUSTAMANTE                     ING. MAX MOLINA BUSTAMANTE
+                     Director de Planeamiento     Planning Director
+
+
+        ING. JOSÉ MEDINA ROMO                     ING. JOSÉ MEDINA ROMO
+                      Director de Operaciones     Operations Director
+
+
+      ING. FABIÁN NOVOA ALBUJA                    ING. FABIÁN NOVOA ALBUJA
+        Director de Transacciones Comerciales     Commercial Transactions Director
+
+
+ING. GONZALO UQUILLAS VALLEJO                     ING. GONZALO UQUILLAS VALLEJO
+          Director de Sistemas de Información     Information Systems Director
+
+
+ING. LINDA CHIMBORAZO CARRILLO                    ING. LINDA CHIMBORAZO CARRILLO
+                     Jefe de Análisis y Control   Acting Head of Analysis and Control
+
+
+     DR. JAIME CEPEDA CAMPAÑA                     DR. JAIME CEPEDA CAMPAÑA
+             Jefe de Investigación y Desarrollo   Acting Head of Research and Development
+
+
+
+
+                                                                                            VII
+       ÍNDICE GENERAL                                                                     GENERAL INDEX
+       MISIÓN, VISIÓN Y VALORES CORPORATIVOS                                        I     MISSION, VISION AND CORPORATE VALUES
+
+       INFORMACIÓN GENERAL DEL MERCADO ELÉCTRICO ECUATORIANO                        II    GENERAL INFORMATION ON THE ECUADORIAN ELECTRICITY MARKET
+
+       PRESENTACIÓN                                                                III    PRESENTATION
+
+       ALCANCE                                                                      V     SCOPE
+
+       DIRECTORIO DE CENACE Y DIRECTORES DE ÁREA                                   VI     CENACE BOARD OF DIRECTORS AND DEPARTMENT HEADS
+
+       ÍNDICE GENERAL                                                              VIII   TABLE OF CONTENTS
+
+       GLOSARIO                                                                    XII    GLOSSARY
+
+       ÍNDICE DE FIGURAS                                                           XIII   FIGURE INDEX
+
+       ÍNDICE DE TABLAS                                                            XVI    TABLE INDEX
+
+
+       1.   CARACTERÍSTICAS DE LA OPERACIÓN DEL SISTEMA NACIONAL                    1     1.      CHARACTERISTICS OF THE NATIONAL INTERCONNECTED SYSTEM - SNI
+            INTERCONECTADO, SNI
+
+            1.1. DEMANDA                                                            1          1.1. DEMAND
+
+                  1.1.1.     DEMANDA DE ENERGÍA                                     1                 1.1.1.    ENERGY DEMAND
+
+                  1.1.2.     DEMANDA DE POTENCIA                                    4                 1.1.2.    POWER DEMAND
+
+                  1.1.3.     EXPORTACIONES                                          9                 1.1.3.    EXPORTS
+
+            1.2. OFERTA                                                            10          1.2. SUPPLY
+
+                  1.2.1.     PRODUCCIÓN BRUTA                                      10                 1.2.1.    GROSS PRODUCTION
+
+                  1.2.2.     PRODUCCIÓN NETA                                       11                 1.2.2.    NET PRODUCTION
+
+                  1.2.3.     PRODUCCIÓN HIDROELÉCTRICA NETA                        14                 1.2.3.    NET HYDROELECTRIC PRODUCTION
+
+                  1.2.4.     PRODUCCIÓN TERMOELÉCTRICA NETA                        15                 1.2.4.    NET THERMOELECTRIC PRODUCTION
+
+                  1.2.5.     HIDROLOGÍA                                            17                 1.2.5.    HYDROLOGY
+
+                  1.2.6.     CONSUMO DE COMBUSTIBLES                               19                 1.2.6.    FUEL CONSUMPTION
+
+                  1.2.7.     IMPORTACIONES                                         21                 1.2.7.    IMPORTS
+
+            1.3. CARACTERÍSTICAS GENERALES DE LA OPERACIÓN                         23          1.3. GENERAL OPERATIONS CHARACTERISTICS
+
+            1.4. PRINCIPALES MANTENIMIENTOS Y CONDICIONES OPERATIVAS               25          1.4. GENERAL MAINTENANCE AND OPERATING CONDITIONS
+
+            1.5. FALLAS PRESENTADAS EN EL                                          26          1.5. SNI FAILURES
+
+                  1.5.1.     REUNIONES DEL CÓMITE DE ANÁLISIS DE FALLA             29                 1.5.1.    FAILURE ANALYSIS COMMITTEE MEETINGS
+
+            1.6. ÍNDICES DE SEGURIDAD, CALIDAD Y DESEMPEÑO DE LA OPERACIÓN         31          1.6. SECURITY, QUALITY AND OPERATION PERFORMANCE INDICATORS
+
+                  1.6.1.     ENERGÍA NO SUMINISTRADA POR CAUSAS NO                 31                 1.6.1.    UNSUPPLIED ENERGY DUE TO UNFORESEEN
+                             PROGRAMADAS                                                                        CIRCUMSTANCES
+
+                  1.6.2.     CARGA MÁXIMA DESCONECTADA, ENERGÍA NO                 31                 1.6.2.    MAXIMUM SHEDDED LOAD, UN SUPLIED
+                             SUMINISTRADA Y TIEMPO PROMEDIO DE                                                  ENERGY AND AVARAGE SERVICES
+                             REPOSICIÓN DEL SERVICIO                                                            RESTORATION TIME
+
+                  1.6.3.     DESEMPEÑO DEL CONTROL AUTOMATICO DE GENERACIÓN, AGC   32                 1.6.3.    AUTOMATIC GENERATION CONTROL (ACG) PERFORMANCE
+
+                  1.6.4.     MÁXIMA VARIACIÓN DE VOLTAJE EN 230 Kv                 33                 1.6.4.    MAXIMUM VOLTAGE DEVIATION AT 230 KV
+
+
+       2.   TRANSACCIONES COMERCIALES                                              37     2.   COMMERCIAL TRANSACTIONS
+
+
+            2.1. MONTOS TOTALES                                                    37          2.1. TOTAL AMOUNTS
+
+            2.2. CONTRATOS                                                         38          2.2. CONTRACTS
+
+                  2.2.1.     VALORES TOTALES                                       38                 2.2.1.    TOTAL AMOUNTS
+
+
+
+
+VIII
+          2.2.2.    CONTRATOS REGULADOS                                    38             2.2.2.    REGULATED CONTRACTS
+
+          2.2.3.    CONTRATO CON EL PERÚ                                   41             2.2.3.    CONTRACT WITH PERU
+
+          2.2.4.    ESTRUCTURA DE TIPO DE CONTRATOS                        42             2.2.4.    CONTRACT TYPE STRUCTURES
+
+     2.3. OTRAS TRANSACCIONES                                              44        2.3. REMAINING TRANSACTIONS
+
+     2.4. PRECIOS MEDIOS                                                   46        2.4. MEAN PRICES
+
+          2.4.1.    COSTO MARGINAL                                         46             2.4.1.    MARGINAL COSTS
+
+     2.5. GENERACIÓN NO CONVENCIONAL                                       47        2.5. NON-CONVENTIONAL GENERATION
+
+          2.5.1.    MONTOS                                                 47             2.5.1.    AMOUNTS
+
+     2.6. TRANSACCIONES INTERNACIONALES DE ELECTRICIDAD, TIE               48        2.6. INTERNATIONAL ELECTRICITY TRANSACTIONS – TIE
+
+          2.6.1.    MONTOS                                                 48             2.6.1.    AMOUNTS
+
+          2.6.2.    PRECIO MEDIO MENSUAL                                   50             2.6.2.    MEAN MONTHLY PRICE
+
+          2.6.3.    RENTAS DE CONGESTIÓN                                   50             2.6.3.    CONGESTION REVENUE
+
+     2.7 TARIFAS, PRECIOS Y COSTOS                                         51        2.7. TARIFFS, PRICES AND COSTS
+
+          2.7.1.    PRECIO UNITARIO DE POTENCIA                            51             2.7.1.    UNIT POWER PRICE
+
+          2.7.2.    TARIFA FIJA DE TRANSMISIÓN                             51             2.7.2.    FIXED TRANSMISSION TARIFF
+
+          2.7.3.    PRECIOS PROMEDIOS PONDERADOS DE COMBUSTIBLES           51             2.7.3.    FUEL PRICES
+
+          2.7.4.    COSTO DE ARRANQUE Y PARADA                             52             2.7.4.    START-UP AND SHUT-DOWN COSTS
+
+          2.7.5.    COSTOS VARIABLES DE LA PRODUCCIÓN DE REACTIVOS         52             2.7.5.    VARIABLE REACTIVE ENERGY PRODUCTION COSTS
+
+          2.7.6.    COSTOS VARIABLES DE PRODUCCIÓN                         53             2.7.6.    VARIABLE PRODUCTION COSTS
+
+     2.8. DEUDAS Y ACREENCIAS                                              53        2.8. DEBTS AND CREDITS
+
+     2.9. BALANCE COMERCIAL                                                55        2.9. COMMERCIAL BALANCE
+
+
+3.   ACTIVIDADES RELEVANTES                                                59   3.   RELEVANT ACTIVITIES
+
+
+     3.1. INCREMENTO DE LA OFERTA DE GENERACIÓN Y TRANSMISIÓN ELÉCTRICA    59        3.1. INCREASE OF GENERATION SUPPLY AND ELECTRICITY TRANSMISSION
+
+          3.1.1.    ESTUDIO DE INTERCONEXIÓN ELÉCTRICA ECUADOR - PERÚ EN   59             3.1.1.    STUDY OF ECUADOR – PERU ELECTRICITY INTERCONNECTION
+                    500 Kv, ANÁLISIS ENERGÉTICO, PERÍODO 2017 - 2026                                FOR PERIOD 2017 - 2026
+
+          3.1.2.    PROCESO DE INTEGRACIÓN REGIONAL                        59             3.1.2.    REGIONAL INTEGRATION PROCESS
+
+          3.1.3.    INCREMENTO DE LA CAPACIDAD DEL SISTEMA                 60             3.1.3     NATIONAL TRANSMISSION SYSTEM
+                    NACIONAL DE TRANSMISIÓN                                                         CAPACITY INCREASE
+
+     3.2. INCREMENTAR EL USO EFICIENTE DE LA                               60        3.2. INCREASING THE EFFICIENT USE OF ELECTRICAL
+          DEMANDA DE ENERGÍA ELÉCTRICA                                                    ENERGY DEMAND
+
+          3.2.1.    IMPLEMENTACIÓN DEL SISTEMA DE PROTECCIÓN               60             3.2.1.    IMPLEMENTATION OF THE SYSTEMIC
+                    SISTÉMATICA, SPS, PARA EL SISTEMA                                               PROTECTION SYSTEM (SPS) FOR THE NATIONAL
+                    NACIONAL INTERCONECTADO DEL ECUADOR                                             INTERCONNECTED SYSTEM OF ECUADOR
+
+     3.3. INCREMENTAR LA EFICIENCIA DE LAS EMPRESAS DE DISTRIBUCIÓN        61        3.3. INCREASING DISTRIBUTION COMPANY EFFICIENCY
+
+          3.3.1.    IMPLANTAR CENTROS DE OPERACIONES DE LAS                61             3.3.1.    THE ESTABLISHMENT OF OPERATIONS CENTERS IN CNEL EP
+                    UNIDADES DE NEGOCIO DE LA CNEL EP                                               BUSINESS UNITS
+
+     3.4. INCREMENTAR LA CALIDAD DEL SERVICIO DE ENERGÍA ELÉCTRICA         62        3.4. INCREASING THE QUALITY OF THE ELECTRICAL ENERGY SERVICE
+
+          3.4.1.    ESTUDIOS DE COMPENSACIÓN CAPACITIVA EN LA              62             3.4.1.    CAPACITIVE COMPENSATION STUDIES IN THE NORTHERN ZONE
+                    ZONA NORTE DEL SISTEMA NACIONAL INTERCONECTADO, SIN                             OF THE NATIONAL INTERCONNECTED SYSTEM, SNI
+
+          3.4.2.    AUDITORIA DE PROTECCIONES DEL SISTEMA NACIONAL         63             3.4.2.    TECHNICAL AUDIT OF ECUADOR NATIONAL TRANSMISSION
+                    DE TRANSMISIÓN DEL ECUADOR                                                      SYSTEM PROTECTION
+
+
+
+
+                                                                                                                                                           IX
+         3.4.3.    MODELACIÓN DE LOS SISTEMAS DE CONTROL                  63        3.4.3.     GENERATOR CONTROL SYSTEM MODELLING
+                   DE LOS GENERADORES
+
+         3.4.4.    ESTUDIO TÉCNICO Y LA HERRAMIENTA TECNOLÓGICA           64        3.4.4.     TECHNICAL STUDY AND THE TECHNOLOGICAL
+                   PARA DETERMINAR LA UBICACIÓN Y LA CALIBRACIÓN Y                             TOOLS FOR DETERMINING THE LOCATION AND
+                   SINTONIZACIÓN DE LOS ESTABILIZADORES DE SISTEMAS DE                         TUNING OF POWER SYSTEMS STABILIZERS (PSS
+                   POTENCIA, PSS, EN EL SIN
+
+         3.4.5.    PROYECTO DE MODELACIÓN ESTÁTICA Y DINÁMICA             65        3.4.5.     STATIC AND DYNAMIC MODELLING PROJECT FOR
+                   DE LA CARGA DEL SIN ECUATORIANO                                             THE ECUADORIAN SNI LOAD
+
+         3.4.6.    ACTUALIZACIÓN TECNOLÓGICA                              65        3.4.6.     TECHNOLOGY UPGRADING
+
+         3.4.7.    NUBE PRIVADA                                           66        3.4.7.     PRIVATE CLOUD COMPUTING
+
+         3.4.8.    IMPLEMENTACIÓN DEL CENTRO DE OPERACIONES,              67        3.4.8.     ESTABLISHMENT OF A CENACE NETWORK
+                   NOC, DE CENACE                                                              OPERATION CENTER (NOC)
+
+         3.4.9.    PROYECTO WAMS                                          68        3.4.9.     WAMS PROJECT
+
+    3.5. INCREMENTAR LA EFICIENCIA OPERACIONAL                            70   3.5. INCREASING OPERATING EFFICIENCY
+
+         3.5.1.    DETERMINACIÓN DE LA DEMANDA FIRME DE GAS NATURAL       70        3.5.1.     DETERMINING THE FIRM DEMAND FOR LIQUEFIED NATURAL
+                   LICUADO EN EL SISTEMA NACIONAL INTERCONECTADO,                              GAS BY THE NATIONAL INTERCONNECTED SYSTEM, PERIOD
+                   PERIODO ENERO 2014 - DICIEMBRE 2023                                         JANUARY 2014 – DECEMBER 2023
+
+         3.5.2.    AUDITORIA TÉCNIA PARA LA DETERMINACIÓN DE LAS CURVAS   70        3.5.2      TECHNICAL AUDIT TO DETERMINE
+                   DE RENDIMIENTO DE LAS UNIDADES TERMOELÉTRICAS                               INPUT-OUTPUT CURVES OF THE SNI
+                   DEL SISTEMA NACIONAL INTERCONECTADO, SIN                                    THERMOELECTRIC UNITS
+
+    3.6. INCREMENTAR EL DESARROLLO DEL TALENTO HUMANO                     71   3.6. INCREASING HUMAN RESOURCES TALENT DEVELOPMENT
+
+         3.6.1.    TALENTO HUMANO CENACE                                  71        3.6.1.     CENACE HUMAN RESOURCES TALENT
+
+         3.6.2.    CAPACITACIÓN A EMPRESAS DEL SECTOR ELÉCTRICO           72        3.6.2.     ELECTRICITY SECTOR COMPANY TRAINING
+
+    3.7. INCREMENTAR EL USO EFICIENTE DEL PRESUPUESTO                     73   3.7. INCREASING BUDGET USE EFFICIENCY
+
+    3.8. REDUCIR LOS IMPACTOS SOCIOAMBIENTALES DEL SISTEMA ELÉCTRICO      74   3.8. REDUCING THE SOCIO ENVIRONMENTAL IMPACT OF THE ELECTRICITY SYSTEM
+
+         3.8.1.    OPERACIÓN DEL SIN CON ENERGÍAS RENOVABLES              74        3.8.1      OPERATION OF THE SNI WITH NON-CONVENTIONAL
+                   NO CONVENCIONALES, ERNC                                                     RENEWABLE ENERGY
+
+    3.9. ACTUALIZACIÓN TECNOLÓGICA DE CENACE                              74   3.9. CENACE TECHNOLOGY UPGRADING
+
+         3.9.1.    SEGUNDA ACTUALIZACIÓN INTEGRAL DEL                     74        3.9.1.     SECOND COMPREHENSIVE UPGRADING OF THE
+                   CENTRO DE CONTROL DE CENACE                                                 CONTROL CENTER
+
+         3.9.2.    MODERNIZACIÓN DEL DATA CENTER DE CENACE                80        3.9.2.     CENACE DATA CENTER UPGRADE
+
+         3.9.3.    COMPLEMENTACIÓN DE LA INFRAESTRUCTURA                  81        3.9.3.     ENHANCEMENT OF THE CENACE DATA CENTER
+                   DE SEGURIDAD EN EL DATA CENTER DE CENACE                                    SECURITY INFRASTRUCTURE
+
+         3.9.4.    INSTALACIÓN Y CONFIGURACIÓN DEL SEGUNDO SWITCH         82        3.9.4.     INSTALLATION AND CONFIGURATION OF A SECOND 5K NEXUS
+                   NEXUS 5K DEL SISTEMA PARA DISPONER DE UNA                                   SWITCH FOR THE NM SYSTEM, FOR THE PURPOSE OF HAVING
+                   ARQUTECTURA REDUNDANTE EN EL DATA CENTER CENACE                             REDUNDANT ARCHITECTURE IN THE CENACE DATA CENTER
+
+         3.9.5.    INSTALACIÓN Y CONFIGURACIÓN DEL SEGUNDO SWITCH 6506    83        3.9.5.     INSTALLATION AND CONFIGURATION OF A SECOND CATALYST
+                   PARA DISPONER DE UNA ARQUITECTURA REDUNDANTE EN LA                          6506 SWITCH FOR THE PURPOSE OF HAVING REDUNDANT
+                   RED CORPORATIVA DE CENACE                                                   ARCHITECTURE IN THE CENACE CORPORATE NETWORK
+
+         3.9.6.    MODERNIZACIÓN INFRAESTRUCTURA DE RED PARA CONEXIÓN     84        3.9.6.     INFRASTRUCTURE UPGRADING FOR 100 Mbps
+                   DE EQUIPAMIENTO A 100Mbps Y 1 Gbps EN EL DATA CENTER                        AND 1 Gbps EQUIPMENT CONNECTION IN THE
+                   DE CENACE                                                                   CENACE DATA CENTER
+
+         3.9.7.    ACTUALIZACIÓN INTEGRAL SIMEC                           84        3.9.7.     COMPREHENSIVE SIMEC UPDATE
+
+         3.9.8.    MODERNIZACIÓN SISTEMA DE PLANIFICACIÓN, SIPLAN,        88        3.9.8.     PGRADING SIPLAN ePSR PLANNING SYSTEM
+                   ePSR A 64 BITS                                                              TO 64 BITS
+
+         3.9.9.    INTEGRACIÓN Y ACTUALIZACIÓN DEL SISTEMA DE             91        3.9.9.     CONTROL ROOM VIDEO WALL VIDEO PROJECTION
+                   VIDEOPROYECCIÓN VIDEO WALL PARA LA SALA DE CONTROL                          SYSTEM UPGRADE AND INTEGRATION
+
+         3.9.10.   PROYECTO SUMINISTRO DE INFRAESTRUCTURA Y SERVIDORES    93        3.9.10.    SERVER AND INFRASTRUCTURE SUPPLY
+                   PARA LA IMPLEMENTACIÓN DE SOLUCIÓN COMPUTACIONAL                            PROJECT FOR THE CENACE PRIVATE CLOUD
+                   DE NUBE PRIVADA EN CENACE                                                   COMPUTING SOLUTION
+
+         3.9.11.   PROYECTO ADQUISICIÓN DE BIENES Y SERVICIOS             97        3.9.11.    GOODS AND SERVICES ACQUISTION PROJECT FOR CENACE
+                   PARA LA INTEGRACIÓN DE LOS SISTEMAS DE INFORMACIÓN                          INFORMATION SYSTEMS INTEGRATION
+                   (SIMEM-SIVO) DE CENACE CON ELSISTEMA SISDAT DE                              (SIMEM-SIVO)WITH THE CONELEC SISDAT SYSTEM
+                   CONELEC
+
+
+
+
+X
+          3.9.12.   PROYECTO DE ADQUISIÓN DE PARÁMETROS DE CALIDAD DE    101             3.9.12.   QUALITY SERVICE PARAMETER ACQUISITION PROJECT
+                    SERVICIO A TRAVÉS DE SIMEC - CALIDAD DE POTENCIA                               THROUGH SIMEC – POWER QUALITY
+
+
+4.   RESULTADOS 2014                                                     105   4.   RESULTS 2014
+
+
+     4.1. CARACTERÍSTICA DE LA OPERACIÓN DEL SISTEMA NACIONAL            105        4.1. OPERATING CHARACTERISTICS OF THE NATIONAL
+          INTERCONECTADO,                                                                INTERCONNECTED SYSTEM, SNI
+
+          4.1.1.    DEMANDA                                              105             4.1.1.    DEMAND
+
+     4.2. ÍNDICES DE SEGURIDAD Y CALIDAD DE LA OPERACIÓN                 119   4.2. QUALITY OPERATION AND SECURITY INDICATORS
+
+          4.2.1.    FRECUENCIA DE FALLAS GENERACIÓN                      119             4.2.1.    FREQUENCY OF GENERATION FAILURES
+
+          4.2.2.    FRECUENCIA DE FALLAS TRANSMISIÓN                     120             4.2.2.    FREQUENCY OF TRANSMISSION FAILURES
+
+     4.3. PRINCIPALES MANTENIMIENTOS Y CONDICIONES OPERATIVAS            122        4.3. MAIN OPERATING CONDITIONS AND MAINTENANCE
+
+          4.3.1.    FRECUENCIA DE MANTENIMIENTOS POR UNIDAD DE NEGOCIO   122             4.3.1.    MAINTENANCE FREQUENCY BY GENERATION
+                    DE GENERACIÓN                                                                  BUSINESS UNIT
+
+          4.3.2.    FRECUENCIA DE MANTENIMIENTOS POR EMPRESAS DE         123             4.3.2.    FREQUENCY OF GENERATION COMPANY
+                    GENERACIÓN                                                                     MAINTENANCE JOBS
+
+          4.3.3.    FRECUENCIA DE MANTENIMIENTOS POR EMPRESA Y           124             4.3.3.    MAINTENANCE FREQUENCY BY COMPANY AND
+                    ELEMENTOS DE TRANSMISIÓN                                                       TRANSMISSION ELEMENT
+
+          4.3.4.    FRECUENCIA DE MANTENIMIENTOS POR EMPRESAS DE         124             4.3.4.    MAINTENANCE FREQUENCY BY DISTRIBUTION
+                    DISTRIBUCIÓN                                                                   COMPANIES
+
+
+5.   RESULTADOS HISTÓRICOS 1990 – 2014                                   129   5.   HISTORIC RESULTS 1990 – 2014
+
+
+     5.1. DEMANDA HISTÓRICA ANUAL DE ENERGÍA                             129        5.1. HISTORIC ANNUAL ENERGY DEMAND
+
+     5.2. PÉRDIDAS DE TRANSMISIÓN                                        129        5.2. TRANSMISSION LOSSES
+
+     5.3. DEMANDA MÁXIMA DE POTENCIA EN BORNES DE GENERACIÓN             130        5.3. MAXIMUM POWER DEMAND MEASURED AT GENERATOR TERMINALS
+
+     5.4. PRODUCCIÓN BRUTA TOTAL DE ENERGÍA DEL SNI                      130        5.4. TOTAL GROSS SNI ENERGY PRODUCTION
+
+     5.5. PRODUCCIÓN NETA TOTAL DE ENERGÍA DEL SNI                       131        5.5. TOTAL NET SNI ENERGY PRODUCTION
+
+     5.6. CAUDALES AFLUENTES A LOS EMBALSES                              131        5.6. FLOW RATES TO THE RESERVOIRS
+
+     5.7. CONSUMO DE COMBUSTIBLES                                        134        5.7. FUEL CONSUMPTION
+
+     5.8. CARACTERÍSTICAS DE LAS TRANSACCIONES COMERCIALES               137        5.8. COMMERCIAL TRANSACTION CHARACTERISTICS
+
+          5.8.1.    TRANSACCIONES DE ENERGÍA Y ECONÓMICAS EN CONTRATOS   137             5.8.1.    ENERGY AND FINANCIACL TRANSACTIONS UNDER CONTRACTS
+
+          5.8.2.    COSTO MARGINAL                                       137             5.8.2.    MARGINAL COST
+
+     5.9. GENERACIÓN NO CONVENCIONAL                                     138        5.9. NON-CONVENTIONAL GENERATION
+
+          5.9.1.    TRANSACCIONES DE ENERGÍA Y ECONÓMICAS POR            138             5.9.1.    FINANCIAL AND ENERGY TRANSACTIONS FROM
+                    GENERACIÓN NO CONVENCIONAL                                                     NON-CONVENTIONAL GENERATION
+
+     5.10. TRANSACCIONES INTERNACIONALES DE ELECTRICIDAD, TIE            139        5.10. INTERNATIONAL ELECTRICITY TRANSACTIONS, TIE
+
+          5.10.1.   IMPORTACIÓN DE ENERGÍA DE COLOMBIA                   139             5.10.1.   ENERGY IMPORTS FROM COLOMBIA
+
+          5.10.2.   EXPORTACIÓN DE ENERGÍA A COLOMBIA                    140             5.10.2.   ENERGY EXPORTS TO COLOMBIA
+
+          5.10.3.   PRECIOS PROMEDIOS PONDERADOS DE COMBUSTIBLES         141             5.10.3.   FUEL PRICES
+
+
+
+
+                                                                                                                                                        XI
+      GLOSARIO                                                                                  GLOSSARY
+
+      Análisis y Control                                                                 AC     Analysis and Control
+      Área Centro de Operaciones                                                      ACDO      Operations Control Center
+      Área de Análisis de la Operación                                                AADO      Operation Analysis Area
+      Base de Datos de la Bitácora Operativa del Sistema Nacional Interconectado      BOSNI     National Interconnected System Operations Log Database
+      Centavos de dólar                                                             ctvs. USD   US Dollar Cents
+      Comisión de Integración Energética Regional                                      CIER     Regional Energy Integration Commission
+      Comité de Operación Económica del Sistema Interconectado Nacional                COES     National Interconnected System Economic Operations Committee
+      Comité Nacional de Despacho de Carga                                             CNDC     National Load Dispatch Committee
+      Comunidad Andina de Naciones                                                      CAN     Andean Nations Community
+      Consejo Nacional de Electricidad                                              CONELEC     National Electricity Council
+      Consejo Norteamericano de Confiabilidad Eléctrica                                NERC     North American Electric Reliability Corporation
+      Control Automático de Generación                                                  AGC     Automatic Generation Control
+      Corporación Andina de Fomento                                                     CAF     Andean Development Corporation
+      Corporación Centro Nacional de Control de Energía                              CENACE     National Energy Control Corporation
+      Empresa Pública Estratégica Corporación Eléctrica del Ecuador, CELEC EP       CELEC EP    Electricity Corporation of Ecuador
+      Corporación Nacional de Electricidad, CNEL EP                                  CNEL EP    National Electricity Corporation
+      Dirección de Operaciones                                                          DOP     Operations Department
+      Dirección de Planeamiento                                                         DPL     Planning Department
+      Empresa Eléctrica                                                                 E.E.    Electric Company
+      Empresa Pública                                                                    EP     Public Company
+      Empresa Pública Metropolitana de Agua Potable y Saneamiento                   EPMAPS      Quito Municipal Potable Water and Sewage System Company
+      Energía No Servida                                                                ENS     Unsupplied Energy
+      Energy Management System                                                         EMS      Energy Management System
+      Error de Control de Área                                                          ACE     Area Control Error
+      Escuela Politécnica del Ejercito                                                 ESPE     Escuela Politecnica del Ejercito (Military Polytechnic School)
+      Esquema de Alivio de Carga                                                        EAC     Load Shedding System
+      Expertos en Mercados                                                              XM      Market Experts
+      Global Reporting Iniciative                                                       GRI     Global Reporting Iniciative
+      Instituto Ecuatoriano de Electrificación                                       INECEL     Ecuadorian Electrification Institute
+      Investigación y Desarrollo                                                         ID     Investigation and development
+      Línea de transmisión                                                              L/T     Transmission Line
+      Mecanismo de Desarrollo Limpio                                                   MDL      Clean Development Mechanism
+      Mercado Eléctrico Ecuatoriano                                                     MEE     Ecuadorian Electricity Market
+      Metros sobre el nivel del mar                                                   msnm      Meters above sea level
+      Ministerio Coordinador de Sectores Estratégicos                                 MICSE     Ministry for Coordination of Strategic Sectors
+      Ministerio de Electricidad y Energía Renovable                                  MEER      Ministry of Electricity and Renewable Energy
+      Operators Training System                                                         OTS     Operators Training System
+      Redes Inteligentes en el Ecuador                                                REDIE     Smart Grids in Ecuador
+      Reduccción de Riesgos por Desastres                                               RRD     Disaster Risk Mitigation
+      Regulación Primaria de Frecuencia                                                 RPF     Primary Frequency
+      Responsabilidad Social Empresarial                                                RSE     Corporate Social Responsibility
+      Retorno Sobre la Inversión                                                        ROI     Return on Investment
+      Secretaría Nacional de Gestión de Riesgos                                        SNGR     National Risk Management Department
+      Secretaría Nacional de Planificación y Desarrollo                            SENPLADES    National Planning and Development Department
+      Sistema de Administración de Fallas                                               SAF     Fault Management System
+      Sistema de Administración de Mantenimiento                                       SAM      Maintenance Management System
+      Sistema de Gestión de Energía                                                     SGE     Energy Management System
+      Sistema de Gestión Documental                                                     SGD     Document Management System
+      Sistema de Información del Mercado Eléctrico Mayorista                         SIMEM      Wholesale Electric Market Information System
+      Sistema de Manejo de Energía                                                    SIMAE     Energy Management System
+      Sistema de Medición Comercial                                                   SIMEC     Commercial Measurement System
+      Sistema de Potencia                                                               PSS     Power Systems
+      Sistema de Protección Sistémica                                                   SPS     Systemic Protection System
+      Sistema de Validación Operativa                                                  SIVO     Operation Validation System
+      Sistema Nacional de Transmisión                                                   SNT     National Transmission System
+      Sistema Nacional Interconectado                                                   SNI     National Interconnected System
+      Sistemas de Monitoreo de Áreas Extendidas                                       WAMS      Wide Area Monitoring System
+      Smart Grid Interoperability Panel                                                SGIP     Smart Grid Interoperability Panel
+      Subestación                                                                       S/E     Substation
+      Supervisión, Control y Adquisición de Datos                                     SCADA     Supervision, Control and Data Acquisition System
+      Transacciones Internacionales de Electricidad                                     TIE     International Electricity Transactions
+      Transformador de Corriente                                                         TC     Current transformer
+      Unidades de Medición Fasorial                                                   PMUs      Phasor Measurement Units
+      Universidad de Las Américas                                                     UDLA      Las Americas University
+      Universidad Nacional de San Juan                                                 UNSJ     San Juan National University
+
+
+
+
+XII
+ÍNDICE DE FIGURAS                                                                     FIGURE INDEX
+
+1.   CARACTERÍSTICAS DE LA OPERACIÓN DEL SISTEMA NACIONAL                        1    1.   OPERATION CHARACTERISTICS OF THE NATIONAL INTERCONNECTED
+     INTERCONECTADO, SNI                                                                   SYSTEM - SNI
+
+     1.1 Demanda histórica anual de energía (GWh).                               1         1.1. Historic Annual Energy Demand (GWh).
+     1.2 Demanda mensual de energía (GWh).                                       1         1.2. Monthly Energy Demand (GWh).
+     1.3 Participación de las Empresas Distribuidoras, Consumos Propios y        2         1.3. “Energy Demand Share for Distribution
+          exportaciones, en la demanda de energía (%).                                           Companies, Auto Consumers and Exports (%).“
+     1.4 Número de Consumos Propios participantes en la demanda mensual.         3         1.4. Number of Auto Consumers Participating in the Monthly Demand.
+     1.5 Pérdidas mensuales de energía en transmisión respecto a la generación   3         1.5. Monthly Energy Transmission Losses to Total Net
+          neta total (%).                                                                        Generation (%).
+     1.6 Demanda máxima de potencia en bornes de generación (MW).                4         1.6. Maximum Power Demand at Generating Terminals (MW).
+     1.7 Factor de carga del SNI (%).                                            5         1.7. SNI Load Factor (%).
+     1.8 Estructura de generación en la hora de punta para el día de demanda     6         1.8. “Peak Hour Generation Structure for the
+          máxima, período lluvioso (%).                                                          Maximum Power Demand Day in Rainy Season (%).“
+     1.9 Estructura de generación durante todo el día de demanda máxima,         6         1.9. Generation Structure during entire Maximum Demand Day,
+          período lluvioso (%).                                                                  Rainy Season (%).
+     1.10 Despacho de generación para el día de demanda máxima, período          6         1.10. Generation Dispatch for the Maximum Demand Day,
+          lluvioso (MW).                                                                         Rainy Season (MW).
+     1.11 Estructura de generación en la hora de punta para el día de demanda    7         1.11. “Peak Hour Generation Structure for the
+          máxima, período estiaje (%).                                                           Peak Hour of the Maximum Power Demand Day in Dry Season (%).“
+     1.12 Estructura de generación durante todo el día de demanda máxima,        7         1.12. Generation Structure during entire Maximum Demand Day,
+          período de estiaje (%).                                                                Dry Season (%).
+     1.13 Despacho de generación para el día de demanda máxima, período de       7         1.13. Maximum Demand Day Generation Dispatch,
+          estiaje (MW)                                                                           Dry Season (MW).
+     1.14 Despacho por tipo de generación para el día de demanda máxima del      8         1.14. Dispatch by Generation Type for the Annual Maximum
+          año (MW).                                                                              Demand Day (MW).
+     1.15 Estructura de generación en la hora de demanda mínima del año (%).     8         1.15. Generation Structure at the Annual Minimum Demand Hour (%).
+     1.16 Estructura de generación durante todo el día de demanda mínima del     9         1.16. Generation Structure during the entire Minimum Demand
+          año (%).                                                                               Day of the Year (%).
+     1.17 Despacho de generación para el día de demanda mínima del año (MW).     9         1.17. Generation Dispatch for the Annual Minimum Demand (MW).
+     1.18 Exportaciones de energía (GWh).                                        10        1.18. Energy Exports (GWh).
+     1.19 Producción bruta total de energía en el SNI (GWh).                     11        1.19. Total Gross Energy Production in the SNI (GWh).
+     1.20 Estructura de la generación bruta (%).                                 11        1.20. Gross Generation Structure (%).
+     1.21 Producción neta total de energía en el SNI (GWh).                      12        1.21. Total Net Energy Production in the SNI (GWh).
+     1.22 Producción neta total del SNI por tipo de generación (GWh).            13        1.22. Total Net SNI Production by Generation Type (GWh).
+     1.23 Composición de la producción total de energía neta (%).                13        1.23. Total Net Energy Production Composition (%).
+     1.24 Participación de las empresas en la producción de energía (%).         14        1.24. Company Share in Energy Production (%).
+     1.25 Producción hidroeléctrica neta (GWh).                                  15        1.25. Net Hydroelectric Production (GWh).
+     1.26 Participación de las empresas en la producción hidroeléctrica (%).     15        1.26. Percentage Share of Hydroelectric Production by Company (%).
+     1.27 Producción térmica neta (GWh).                                         16        1.27. Net Thermoelectric Production (GWh).
+     1.28 Participación de las empresas en la producción termoeléctrica (%).     17        1.28. Percentage Share of Thermoelectric Production by Companies (%).
+     1.29 Caudales medios afluentes a los embalses del SNI (m3/s).               18        1.29. Average SNI Reservoir Flow Rates (m3/s).
+     1.30 Consumo total de combustibles líquidos (%).                            19        1.30. Total Liquid Fuel Consumption (%).
+     1.31 Consumo de fuel oil más residuo (Millones de galones).                 20        1.31. Fuel Oil plus Residuum Consumption (Millions of Gallons).
+     1.32 Consumo de diesel (Millones de galones).                               20        1.32. Diesel Consumption (Millions of Gallons).
+     1.33 Consumo de gas natural (Millones de pies3).                            21        1.33. Natural Gas Consumption (Millions of Feet3).
+     1.34 Importaciones respecto al total de producción de energía bruta (%).    21        1.34. Imports in relation to Total Gross Energy Production (%).
+     1.35 Importación de energía medida en las barras del exportador (GWh).      22        1.35. Energy Imports Measured at Exporter Busbars (GWh).
+     1.36 Importaciones respecto al total de producción de energía neta (%).     22        1.36. Imports in Relationship to the Total Net Energy Production (%).
+     1.37 Importación de energía medida en barras de Ecuador (GWh).              22        1.37. Energy Imports Measured at Busbars within Ecuador (GWh).
+     1.38 Demanda de energía prevista y real en bornes de generación (GWh).      23        1.38. Forecast and Actual Energy Demand at Generator Terminals (GWh).
+     1.39 Demanda máxima de potencia prevista y real en bornes de                24        1.39. Forecast and Actual Maximum Power Demand at Generator
+          generación (MW).                                                                       Terminals (MW).
+     1.40 Indisponibilidad del parque generador (MW).                            25        1.40. Generating Capacity Unavailability (MW).
+     1.41 Ejecución de mantenimientos.                                           25        1.41. Maintenance Job Performance
+     1.42 Energía No Suministrada por Empresa de Distribución (GWh).             25        1.42. Unsupplied Energy by Distribution Company (GWh).
+     1.43 Fallas por elementos.                                                  26        1.43. Failures by Element Type.
+     1.44 Número total de fallas y Energía No Suministrada en el SNI (MWh).      27        1.44. Total Number of Failures and Unsupplied Energy in the SNI (MWh).
+
+
+
+
+                                                                                                                                                                    XIII
+           1.45 Energía No Suministrada por fallas en el SNI (MWh).                      27         1.45. Unsupplied Energy due to SNI Failures (MWh).
+           1.46 Demanda desconectada (MW) y Energía No Suministrada (MWh) por            29         1.46. “Disconnected Demand (MW) and
+                fallas relevantes.                                                                        Unsupplied Energy (MWh) caused by Relevant Failures.“
+           1.47 Carga máxima desconectada (MW).                                          32         1.47. Maximum Shedded Load (MW).
+           1.48 Energía No Suministrada (MWh).                                           32         1.48. Unsupplied Energy (MWh).
+           1.49 Cumplimiento de los criterios NERC (%).                                  33         1.49. Compliance with NERC Criteria (%).
+           1.50 Máxima variación de voltaje a nivel de 230 kV (%).                       34         1.50. Maximum Voltage Deviation at the 230 kV Level (%).
+
+      2.   TRANSACCIONES COMERCIALES                                                     37    2.   COMMERCIAL TRANSACTIONS
+
+           2.1  Transacciones comerciales mensuales totales (Millones USD).              37         2.1. Total Monthly Commercial Transactions (In Millions of US Dollars).
+           2.2  Composición porcentual de las transacciones (%).                         38         2.2. Percentage Composition of Transactions (%).
+           2.3  Monto total de transacciones mensuales en GWh y en millones USD.         38         2.3. Total Monthly Transaction Amount in GWh and in Millions of US Dollars.
+           2.4  Participación energética por tipo de contratos (%).                      43         2.4. Energy Share by Contract Type (%).
+           2.5  Participación en la liquidación por tipo de contratos (%).               43         2.5. Settlement Share by Contract Type (%).
+           2.6  Montos mensuales por otras transacciones                                 44         2.6. Monthly Amounts for Remaining Transactions
+                (Millones USD y GWh).                                                                     (in Millions of US Dollars and GWh).
+           2.7 Precios medios mensuales totales (ctvs.USD/kWh).                          46         2.7. Total Mean Monthly Prices (in US Dollar Cents/kWh).
+           2.8 Costos marginales mensuales promedio de la energía en la barra de         47         2.8. Average Marginal Energy Costs at Reference Busbar
+                referencia (ctvs.USD/kWh).                                                                (US Dollar Cents/kWh).
+           2.9 Montos mensuales por generación no convencional                           47         2.9. Monthly Amounts for Non-Conventional Generation
+                (Millones USD).                                                                           (in millions of US Dollars).
+           2.10 Ingresos por exportación de energía (Millones USD).                      49         2.10. Energy Export Income (in millions of US Dollars).
+           2.11 Egresos por importación de energía (Millones USD).                       50         2.11. Expenditure for Energy Imports (in millions of US Dollars).
+           2.13 Balance comercial (Millones de USD).                                     55         2.13. Commercial Balance (in Millions of US Dollars).
+
+      3.   ACTIVIDADES RELEVANTES                                                        59    3.   RELEVANT ACTIVITIES
+
+           3.1. Despliegues de NNMi y SiteScope.                                         68         3.1. NNMi and SiteScope Displays
+           3.2. Seminario sobre la Operación del SNI efectuado en Ambato,                72         3.2. SNI Operation Seminar, held in Ambato
+                 en abril del 2014                                                                        in April of 2014.
+           3.3. Alcance del SMA del Centro de Control.                                   75         3.3. Scope of the Control System SMA
+           3.4. Pruebas en Fábrica.                                                      80         3.4. Factory Testing
+           3.5. Data Center.                                                             81         3.5. Data Center
+           3.6. Firewall Redundante.                                                     82         3.6. Redundant Firewall
+           3.7. Nexus 5K.                                                                82         3.7. Nexus 5K
+           3.8. Arquitectura de Red.                                                     82         3.8. Network Architecture
+           3.9. Switch 6506.                                                             83         3.9. 6506 Switch.
+           3.10. Arquitectura de Red.                                                    83         3.10. Network Architecture
+           3.11. Nexus 2K.                                                               84         3.11. Nexus 2K
+           3.12. Arquitectura Funcional del SIMEC.                                       86         3.12. Operational Architecture for SIMEC
+           3.13. Arquitectura Física del SIMEC.                                          87         3.13. SIMEC Physical Architecture
+           3.14. Arquitectura de Virtualización SIMEC.                                   87         3.14. SIMEC Virtualization Architecture
+           3.15. Nueva Interfaz WEB SIMEC.                                               88         3.15. New WEB SIMEC Interface.
+           3.16. Servidores Blade G.                                                     89         3.16. Blade G Servers.
+           3.17. Almacenamiento Corporativo EVA 6350                                     89         3.17. Corporate EVA 6350 Storage
+           3.18. Equipos de Red y GPS Corporativo                                        89         3.18. Network Equipment and Corporate GPS
+           3.19. Arquitectura Física del ePSR.                                           90         3.19. ePSR Physical Architecture
+           3.20. Arquitectura de Virtualización ePSR.                                    90         3.20. ePSR Virtualization Architecture
+           3.21. Configuración del Video Wall.                                           92         3.21. Video Wall Configuration
+           3.22. Enclosure Nube Privada CENACE.                                          96         3.22. CENACE Private Cluod Enclosure
+           3.23. Arquitectura Lógica Nube Privada CENACE.                                97         3.23. CENACE Private Cloud Logic Architecture.
+           3.24. Diagrama de Contexto ESB.                                               99         3.24. ESB Context Diagram
+           3.25. Modelo de Componentes ESB.                                              100        3.25. ESB Operational Model
+           3.26 Modelo Operacional ESB.                                                  100        3.26 ESB Operational Model
+
+      4.   RESULTADOS 2014                                                               105   4.   RESULTS 2014
+
+           4.1   Participación de los Consumos Propios en la demanda de energía (GWh).   108        4.1. Share of Autoproducers in Energy Demand (GWh).
+           4.2   Monótona de costos variables de producción (ctvs.USD/kWh).              116        4.2. Variable Production Costs Graph (US Dollar Cents/kWh).
+           4.3   Frecuencia de fallas por empresa.                                       119        4.3. Failure Frequency by Company.
+           4.4   Frecuencia de fallas CELEC EP.                                          119        4.4. Frequency of CELEC EP Failures.
+
+
+
+
+XIV
+                                                                             120
+     4.5 Frecuencia de mantenimiento por central.                                       4.5. Failure Frequency by Power Plant.
+     4.6 Frecuencia de fallas en Empresa de Transmisión.                     120        4.6. Frequency of Transmission Company Failures.
+     4.7 Fallas en el SNT.                                                   121        4.7. SNT Failures.
+     4.8 Disparos de elementos según su origen.                              122        4.8. Element Failures by Origin.
+     4.9 Frecuencia de mantenimientos por unidad de negocio de generación.   122        4.9. Maintenance Frequency by Generation Business Unit.
+     4.10 Frecuencia de mantenimientos por Empresas de Generación.           123        4.10. Maintenance Frequency by Generation Company.
+     4.11 CELEC EP Unidad de Negocio Termoesmeraldas.                        123        4.11. CELEC EP Termoesmeraldas Business Unit.
+     4.12 CELEC EP Unidad de Negocio Electroguayas.                          123        4.12. CELEC EP Electroguayas Business Unit.
+     4.13 Frecuencia de Mantenimientos por Empresas y                        124        4.13. Maintenance Frequency by Company and
+          Elementos de Transmisión.                                                           Transmission Element.
+     4.14 Mantenimiento en el SNT.                                           124        4.14. SNT Maintenance Jobs.
+     4.15 Frecuencia de mantenimientos por Empresas de Distribución.         125        4.15. Maintenance Frequency by Distribution Company
+     4.16 Frecuencia de mantenimientos por cada unidad de negocio            125        4.16. Maintenance Frequency by Each CNEL EP
+          de la CNEL EP.                                                                      Business Unit.
+
+5.   RESULTADOS HISTÓRICOS 1990 - 2014                                       129   5.   HISTORIC RESULTS 1990 - 2014
+
+     5.1 Demanda de energía (GWh).                                           129        5.1. Energy Demand (GWh).
+     5.2 Pérdidas de transmisión (%).                                        129        5.2. Transmission Losses (%).
+     5.3 Demanda máxima de potencia en bornes de generación (MW).            130        5.3. Maximum Power Demand Measured at Generator Terminals (MW).
+     5.4 Producción bruta de energía (GWh).                                  130        5.4. Gross Energy Production (GWh).
+     5.5 Producción neta de energía (GWh).                                   131        5.5. Net Energy Production (GWh).
+     5.6 Caudales Máximos (m3/s).                                            133        5.6 Maximum Flow Rate (m3/s).
+     5.7 Caudales Mínimo (m3/s).                                             133        5.7 Minimum Flow Rate (m3/s).
+     5.8 Caudales Promedio (m3/s).                                           133        5.8 Averange Flow Rate (m3/s).
+     5.9 Consumo de Fuel Oil más Residuo.                                    136        5.9 Consumption of Fuel Oil plus Residuum.
+     5.10 Consumo de Diesel.                                                 136        5.10 Diesel Consumption.
+     5.11 Consumo de Nafta.                                                  136        5.11 Naphtha Consumption.
+     5.12 Consumo de Gas Natural.                                            137        5.12 Natural Gas Consumption.
+     5.13 Transacciones de energía y económicas en contratos                 137        5.13. Energy and Financial Transactions Under Contracts
+          (GWh) (Millones USD).                                                               (in GWh and in Millions of US Dollars).
+     5.14 Costos marginales mensuales promedio (ctvs.USD/kWh).               138        5.14. Averange Monthly Marginal Costs (In Millions of US Dollars)
+     5.15 Transacciones de energía y económicas por generación no            138        5.15. Energy and Financial Transactions by Non-Conventional
+          convencioal (GWh) (Millones USD).                                                   Generation (GWh) (In Millions of US Dollars).
+     5.16 Importación de energía (GWh).                                      139        5.16. Energy Imports (GWh).
+     5.17 Egresos y rentas de congestión por importación de energía          139        5.17. Expenditures and Congestion Revenue from Energy Imports
+          (Millones USD).                                                                     (in Millions of US $).
+     5.18 Exportación de energía (GWh).                                      140        5.18. Energy Exports (GWh).
+     5.19 Ingresos y rentas de congestión por exportación de energía         140        5.19. Income and Congestion Revenue from Energy Exports
+          (Millones USD).                                                                     (in Millions of US $).
+
+
+
+
+                                                                                                                                                            XV
+      INDICE DE TABLAS                                                                          TABLE INDEX
+
+      1.   CARACTERÍSTICAS DE LA OPERACIÓN DEL SISTEMA                                     1    1.   OPERATION CHARACTERISTICS OF THE NATIONAL INTERCONNECTED
+           NACIONAL INTERCONECTADO, SNI                                                              SYSTEM - SNI
+           1.1 Factores de carga del SNI.                                                  5         1.1. Load Factors of the SNI.
+           1.2 Producción bruta total de energía en el SNI (GWh).                          10        1.2. Total Gross Energy Production in the SNI (GWh).
+           1.3 Producción neta total de energía en el SNI (GWh).                           12        1.3. Total Net Energy Production in the SNI (GWh).
+           1.4 Producción neta total de energía del SNI entre                              12        1.4. Variations in the SNI total net energy production between
+                el 2013 y el 2014.                                                                         years 2013 and 2014.
+           1.5 Producción hidroeléctrica neta (GWh).                                       14        1.5. Net Hydroelectric Production (GWh).
+           1.6 Producción termoeléctrica neta (GWh).                                       16        1.6. Net Thermoelectric Production (GWh).
+           1.7 Caudales medios afluentes a los embalses del SNI (m3/s).                    17        1.7. Average Monthly SNI Reservoir Flow Rates (m3/s).
+           1.8 Vertimientos de embalses (hm3).                                             19        1.8. Reservoir Overspills (hm3).
+           1.9 Cotas al final de cada mes (msnm).                                          19        1.9. Water Levels at the End of each Month (masl).
+           1.10 Desviaciones entre la demanda prevista y real de energía y potencia (%).   23        1.10. Differences between Forecast and Actual Energy and Power Demand (%).
+           1.11 Potencia indisponible de generación mensual para                           24        1.11. “Monthly Unavailability of the Power Generating
+                demanda máxima (MW).                                                                       Capacity for Maximum Demand (MW). “
+           1.12 Fallas relevantes 2014.                                                    28        1.12. Relevant Failures 2014.
+           1.13 Detalle de las fallas relevantes 2014.                                     29        1.13. Analysis of Relevant Failures 2014.
+           1.14 Comités de Análisis de Falla.                                              30        1.14. Failure Analysis Committee Meetings
+           1.15 Cumplimiento de los criterios NERC (%).                                    33        1.15. Technical Meetings.
+
+      2.   TRANSACCIONES COMERCIALES                                                       37   2.   COMMERCIAL TRANSACTIONS
+           2.1 Pagos por energía comprada en Contratos Regulados                           39        2.1. Payments for Energy Purchased under Regulated Contracts
+                (Millones USD).                                                                            (In Millions of US Dollars).
+           2.2 Ingresos por energía vendida en Contratos Regulados                         39        2.2. Income from Energy Sold under Regulated Contracts
+                (Millones USD).                                                                            (In Millions of US Dollars).
+           2.3 Energía comprada mediante Contratos Regulados (GWh).                        40        2.3. Energy Purchased through Regulated Contracts (GWh).
+           2.4 Energía vendida mediante Contratos Regulados (GWh).                         41        2.4. Energy Sold through Regulated Contracts (GWh).
+           2.5 Transacciones con el Perú (GWh, Millones USD y ctvs.USD).                   42        2.5. Transactions with Peru (in GWh, Millions of US Dollars, and US Dollar Cents).
+           2.6 Energía por tipo de Contratos Regulados (GWh).                              43        2.6. Energy by Regulated Contract Type (GWh).
+           2.7 Liquidación de Contratos Regulados (Millones USD).                          43        2.7. Regulated Contract Settlement (in Millions of US Dollars).
+           2.8 Distribución energética de otras transacciones (GWh).                       44        2.8. Energy Distribution for the Remaining Transactions (GWh
+           2.9 Distribución de la liquidación de otras transacciones                       45        2.9. Settlement Distribution for the Remaining Transactions
+                (Millones USD).                                                                            (in Millions of US Dollars).
+           2.10 Pagos por generación no convencional, IVA de combustibles, TIE,            45        2.10. Payments for Non-conventional Generation, Fuel VAT, TIE, Fixed Rate,
+                tarifa fija, pérdidas, reactivos y reconciliaciones (Millones USD).                        Losses, Reactive Energy and Reconciliations (in millions of US Dollars).
+           2.11 Precios medios para la generación no convencional (ctvs.USD/kWh).          48        2.11. Mean Non-Conventional Generation Prices (US Dollar Cents/kWh).
+           2.12 Energía transada en las TIE (GWh).                                         49        2.12. Energy Negotiated through TIE (GWh).
+           2.13 Precios medios mensuales TIE (ctvs.USD/kWh).                               50        2.13. TIE Mean Monthly Prices (US Dollar Cents/kWh).
+           2.14 Rentas de congestión por importación de electricidad (Millones USD).       51        2.14. Congestion Revenue for Electricity Imports (in millions of US Dollars).
+           2.15 Precios de combustibles (USD/galón y USD/1000 pies3).                      51        2.15. Average Weighted Fuel Prices (US Dollars/gallon and US Dollars/1000 feet3).
+           2.16 Costo de arranque y parada de unidades turbovapor (USD).                   52        2.16. Start-up and Shut-down Costs for Turbo Steam Units (in US Dollars).
+           2.17 Costos variables de la producción de reactivos en los                      52        2.17. “Variable Costs of the Synchronous Compensators’
+                compensadores sincrónicos (ctvs.USD/kVARh).                                                Reactive Energy Production (in US Dollar Cents/kVARh).”
+           2.18 Detalle de la deuda por Distribuidora período                              53        2.18. “Distribution Company Debts,
+                enero –noviembre 2014 (Millones USD).                                                      Period January – December 2014 (in millions of US Dollars).“
+           2.19 Estado de cuenta por prelaciones, periodo enero -                          53        2.19. “Debts by order of precedence, period January –
+                noviembre 2014                                                                             December 2014 (in millions of US Dollars).“
+           2.20 Excedentes de recaudación mensual, periodo enero -                         54        2.20. “Monthly Receivables Surpluses, Period January – December 2014
+                noviembre 2014.                                                                            (in millions of US Dollars).“
+           2.21 Detalle mensual y por empresa de los excedentes de                         54        2.21. “Monthly Breakdown by Company of Receivables Surpluses
+                recaudación, periodo enero - noviembre 2014.                                               Period January – December 2014 (in Millions of US Dollars).“
+           2.22 Detalle por empresa del uso de los excedentes de recaudación,              55        2.22. Monthly Breakdown by Company showing Use of Receivables Surpluses
+                periodo enero - noviembre 2014.                                                            for Period January – December 2014 (in Millions of US Dollars).
+
+
+
+
+XVI
+3.   ACTIVIDADES RELEVANTES                                                      59    3.   RELEVANT ACTIVITIES
+     3.1. Tabla de confirguración del Video Wall                                 93         3.1. Video Wall Configuraion table
+
+4.   RESULTADOS 2014                                                             105   4.   RESULTS 2014
+     4.1 Demanda de energía (GWh) de las Empresas Distribuidoras,                105        4.1. Energy Demand (GWh) of Distribution Companies, Autoproducers
+          Consumos Propios y exportaciones.                                                      (Self Consumption), and Exports.
+     4.2 Demanda de energía (GWh) de los Consumos Propios.                       106        4.2. Energy Demand (GWh) of Autoproducers.
+     4.3 Producción hidroeléctrica neta por unidad de generación.                109        4.3. Net Hydroelectric Production by Generatoin Unit.
+     4.4 Producción termoeléctrica neta por unidad de generación.                110        4.4. Net Thermoelectric Production by Generation Unit.
+     4.5 Rendimiento de las unidades termoeléctricas.                            112        4.5. Thermoelectric Units Output.
+     4.6 Costos promedio variables de producción (ctvs.USD/kWh).                 114        4.6. Average Variable Production Costs (US Dollar Cents/kWh).
+     4.7 Consumo anual de combustibles.                                          117        4.7. Annual Fuel Consumption.
+
+5.   RESULTADOS HISTÓRICOS 1990 - 2014                                           129   5.   HISTORIC RESULTS 1990 - 2014
+     5.1 Demanda máxima de potencia en bornes de generación (MW).                130        5.1. Maximum Power Demand Measured at Generator Terminals (MW).
+     5.2 Caudal afluente al embalse Amaluza para el                              131        5.2. Flow Rate to Amaluza Reservoir for
+          período 1999 – 2010 (m3/s).                                                             Period 1999 – 2010 (m3/s).
+     5.3 Caudal afluente al embalse Mazar para el período 2010 – 2014 (m3/s).    131        5.3. Flow Rate to Mazar Reservoir for Period 2010 – 2014 (m3/s).
+     5.4 Caudal afluente al embalse Agoyán para el período 1999 – 2014 (m3/s).   132        5.4. Flow Rate to Agoyan Reservoir for Period 1999 – 2014 (m3/s).
+     5.5 Caudal afluente al embalse Pisayambo para el                            132        5.5. Flow Rate to Pisayambo Reservoir for
+          período 1999 – 2014 (m3/s).                                                             Period 1999 – 2014 (m3/s).
+     5.6 Caudal afluente al embalse Daule – Peripa para el                       132        5.6. Flow Rate to Daule-Peripa Reservoir for
+          período 2003 – 2014 (m3/s).                                                             Period 2003 – 2014 (m3/s).
+     5.7 Consumo de combustibles.                                                134        5.7. Fuel Consumption.
+     5.8 Costos marginales mensuales promedio (ctvs.USD/kWh).                    137        5.8. Average Monthly Marginal Costs (in US$ Cents/kWh).
+     5.9 Importación de energía (GWh).                                           139        5.9. Energy Imports (GWh).
+     5.10 Exportación de energía (GWh).                                          140        5.10. Energy Exports (GWh).
+     5.11 Precios anuales de combustibles (USD/galón y USD/1000pies3).           141        5.11. Annual Fuel Prices (US $/gallon and US $/1,000 feet3).
+
+
+
+
+                                                                                                                                                                XVII
+2014
+       CARACTERÍSTICAS DE LA OPERACIÓN DEL
+        SISTEMA NACIONAL INTERCONECTADO, SNI
+
+          OPERATION CHARACTERISTICS OF THE
+           NATIONAL INTERCONNECTED SYSTEM - SNI
+
+
+
+
+                   CAPÍTULO 1
+1.         CARACTERÍSTICAS DE LA OPERACIÓN DEL                                                      1.          CHARACTERISTICS OF THE                              NATONAL
+           SISTEMA NACIONAL INTERCONECTADO, SNI                                                                 INTERCONNECTED SYSTEM, SNI
+
+1.1.       DEMANDA                                                                                  1.1.        DEMAND
+
+1.1.1. DEMANDA DE ENERGÍA                                                                           1.1.1. ENERGY DEMAND
+
+Durante el 2014, la demanda de energía de las                                                       During year 2013, the energy demand from
+Empresas Distribuidoras, en subestaciones de                                                        Distribution Companies at delivery substations and
+entrega, y Consumos Propios, incluyendo las                                                         Self-Consumption, including exports to Colombia,
+exportaciones a Colombia, fue de 20 882,55 GWh,                                                     was 20,882.55 GWh, with a 7.32% increase in
+con un incremento del 7,32% con relación al 2013                                                    relation to year 2013 (Figure 1.1). Figure 5.1 of
+(figura Nº 1.1). En la figura N° 5.1 del capítulo                                                   Chapter Five shows the energy demand for the
+quinto se presenta la demanda de energía para el                                                    period 1990 – 2014.
+período 1990 – 2014.
+
+
+
+     20 222,00
+
+
+
+     15 166,50
+
+
+
+     10 111,00
+
+ GWh
+
+       5 055,50
+
+
+
+             0,00        1999      2000     2001      2002      2003     2004      2005      2006        2007    2008     2009      2010      2011     2012      2013      2014
+       Demanda anual 9 652,00 9 881,51 10 256,97 10 900,02 11 560,91 12 360,23 13 111,23 13 973,99 14 665,86 15 439,31 15 763,08 16 574,72 17 747,80 18 605,91 19 458,95 20 882,55
+
+
+
+
+                                               Figura N° 1.1: Demanda histórica anual de energía (GWh).
+                                                     Figure 1.1: Historic Annual Energy Demand (GWh).
+
+
+
+La demanda mensual de energía se puede                                                              The monthly energy demand is shown in Figure 1.2.
+observar en la figura N° 1.2.
+
+
+       1 850,00
+
+
+
+       1 775,00
+
+
+
+       1 700,00
+ GWh
+
+
+       1 625,00
+
+
+
+       1 550,00
+                         Ene.         Feb.         Mar.         Abr.        May.          Jun.           Jul.     Ago.           Sep.       Oct.        Nov.         Dic.
+
+
+
+                                                    Figura N° 1.2: Demanda mensual de energía (GWh).
+                                                          Figure 1.2: Monthly Energy Demand (GWh).
+
+
+
+
+                                                                                                                                                                                     1
+

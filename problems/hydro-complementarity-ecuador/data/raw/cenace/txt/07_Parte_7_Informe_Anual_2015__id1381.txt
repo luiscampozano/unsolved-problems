@@ -1,0 +1,429 @@
+                                                                                       Informe Anual 2015      113
+
+
+5.7.2. ADMINISTRACIÓN DE LAS TRANSACCIONES INTERNACIONALES DE 		
+       ELECTRICIDAD
+En el año 2015, CENACE valoró las transacciones de importación y exportación de electricidad desde
+Colombia y Perú. El proceso de valoración de importaciones y exportaciones de electricidad con Colombia
+se desarrolló en el marco de la normativa de la CAN, la normativa y disposiciones establecidas por la
+ARCONEL.
+Se implementó el nuevo esquema comercial de transacciones con Perú basado en contratos bilaterales,
+para lo cual fue necesario el análisis regulatorio, la elaboración de procedimientos y la implementación
+de las reglas de negocio en los sistemas comerciales diseñados para la ejecución de las liquidaciones
+comerciales.
+Entre las principales transacciones internacionales procesadas se encuentran las importaciones de
+electricidad desde Colombia. Los procesos desarrollados permitieron determinar un volumen de
+importación de 457 GWh, que significaron un monto de 48 millones de dólares.
+
+5.7.3. INCORPORACIÓN DE NUEVAS EMPRESAS E INSTALACIONES A LOS 		
+       PROCESOS COMERCIALES DEL SECTOR ELÉCTRICO EN EL ÁMBITO 		
+       MAYORISTA
+Durante el 2015 se incorporaron a los procesos comerciales del sector eléctrico en bloque a las centrales de
+generación de Hidrosanbartolo, Manduriacu, centrales de los Sistemas Aislados del Oriente Ecuatoriano,
+entre otras instalaciones. Asimismo, se incorporaron 30 empresas nuevas en calidad de consumos
+propios internos de autoproductores. Adicionalmente, se ha dado capacitación a varias empresas nuevas
+en temas relacionados con los procesos comerciales del sector eléctrico en bloque.
+
+5.7.4. PARTICIPACIÓN EN LOS COMITÉS TÉCNICOS DE SUPERVISIÓN Y CONTROL
+CENACE participa en calidad de Secretario en los Comités Técnicos de Supervisión y Control coordinados
+por Subsecretaria de Distribución y Comercialización de Energía del Ministerio de Electricidad y Energía
+Renovable, mismos que se reúnen mensualmente para la revisión de la facturación y los pagos realizados
+por las empresas eléctricas de distribución a generadores y autoproductores del sector eléctrico.
+
+5.7.5. ANÁLISIS REGULATORIO EN EL PROCESO DE LIQUIDACIÓN DE 			
+       TRANSACCIONES DEL SECTOR ELÉCTRICO
+En 2015, se ha desarrollado el análisis regulatorio de las nuevas regulaciones y disposiciones de la
+ARCONEL con el fin de incorporarlas al proceso de liquidación de las transacciones del sector eléctrico
+en bloque.
+
+5.7.6. PRIMERA REVISIÓN DEL ACUERDO COMERCIAL CON XM DE COLOMBIA
+Considerando el cambio en la naturaleza jurídica del CENACE, se gestionó la modificación del Acuerdo
+Comercial suscrito con XM de Colombia con el fin de incorporar la nueva estructura de CENACE en el
+referido instrumento.
+
+5.7.7.   GESTIÓN CON EL MINISTERIO DE FINANZAS PARA QUE SE MANTENGA
+         ESQUEMA FINANCIERO DE LAS TIE
+La LOSPEE transformó la naturaleza jurídica del CENACE, preservó sus atribuciones y amplió alguna de
+ellas como la de Administrar técnica y comercialmente las TIE en representación de los partícipes del
+sector eléctrico. Considerando que esta atribución es un tema de misión crítica de impacto nacional,
+se solicitó al Ministerio de Finanzas que autorice al CENACE mantener las cuentas bancarias en Bancos
+locales e internacionales con los cuales se viene laborando y permita continuar llevando la contabilidad
+de las TIE en el sistema de gestión financiero Institucional.
+114    Informe Anual 2015
+
+
+
+      5.8. ACTUALIZACIÓN TECNOLÓGICA DEL CENACE
+      5.8.1. ACTUALIZACIÓN INTEGRAL DE HARDWARE Y SOFTWARE DEL SCADA/EMS
+             DE CENACE
+      Antecedentes: CENACE supervisa y coordina la operación del Sistema Nacional Interconectado (SNI), a
+      través de su Centro de Control – SCADA/EMS, siendo responsable del abastecimiento de energía con
+      seguridad, calidad y economía.
+      CENACE y ABB Inc., firmaron en noviembre del 2007 el Contrato de Software Maintenance Agreement –
+      SMA (EVERGREEN) para el mantenimiento y actualización continua del Centro de Control del CENACE, el
+      mismo que tiene una duración de seis años.
+      En el año 2008 se realizó una primera actualización de la plataforma de software base y aplicaciones,
+      incluyendo software de terceros, como, PI de OSISoft, ORACLE, etc. Esta actualización no incluyó reemplazo
+      de hardware total sino únicamente la inclusión de servidores para ICCP.
+      En el año 2012 inició la segunda actualización de la plataforma de hardware y software base y
+      aplicaciones, incluyendo software de terceros, como, PI de OSISoft, ORACLE, etc. Esta actualización incluyó
+      la actualización del Sistema de Adquisición de Datos a través del reemplazo de los concentradores de
+      datos eLANs por PCU 400 Gateways.
+      En la siguiente figura se presenta la plataforma de hardware de este sistema:
+
+
+
+
+                                      Figura 5.8 Hardware del SCADA/EMS de CENACE
+
+      Objetivos:
+        •   Disponer de un SCADA/EMS actualizado para CENACE en sus componentes: hardware, software
+            base, aplicaciones y sistema de adquisición de datos, que le permita al CENACE cumplir
+            su responsabilidad de la administración técnica del Sistema Nacional Interconectado e
+            Interconexiones Internacionales.
+        •   Disponer de soporte especializado por parte del proveedor de este sistema que permita maximizar
+            su disponibilidad.
+        •   Implementar un esquema de respaldo entre los centros de control de CENACE y CELEC EP Unidad
+            de Negocio Transelectric.
+      Características: las características se encuentran detalladas mediante:
+                                                                                                                                              Informe Anual 2015        115
+
+
+Alcance del Proyecto: El proyecto de Mantenimiento y Actualización – SMA del sistema de control de
+CENACE está proyectado para un período de seis (6) años a partir de la firma del contrato y consiste en
+la actualización y mantenimiento del hardware y software del sistema central que incluye el sistema
+principal ECS, sistema de desarrollo PDS y simulador de entrenamiento OTS.
+No se incluyen las unidades terminales remotas, los concentradores de datos e-LANs ni el videowall.
+Sin embargo, respecto a los e-LAN, se realizó un cambio de Ingeniería para realizar el cambio de estos
+concentradores a los nuevos equipos desarrollados por ABB, los cuales se denominan actualmente
+PCU400 Gateway.
+En la siguiente figura se presenta la red de los PCU400 Gateways:
+
+
+                                                                   RED PCU GATEWAYS
+                                                                                            PCU FE AM
+
+                                                               CENACE
+                                                                                                                                                    COT
+                                                                     PCU GW 0102
+                                                                                     PCU GE 0104                                                            PCU
+
+                                                                                                                                                            PCU PE-AM
+                                                                     10.1.20.2         10.1.20.4
+
+      CONEXIONES - PCU
+       GATEWAY 0102
+        STA. ROSA 1
+       RED A 10.1.20.10
+              10.1.20.11
+       RCM1         RED B                            0
+                            STA. ROSA          .20.2
+                                RED A      10.1 .20.21
+                                              10.1                                                                                              CONEXIONES - PCU
+                                                 RED B
+        RTU   RTU                                                                       10.1                                          10         GATEWAY 0304
+                                                RCM2                                               10.1                                 .1.
+                                                                                                                                           20
+                                                                                          .20.4                             10                .51
+                                                                                                     .20.4
+                                                                                                                              .1.
+                                                                                            0
+                                                                                                                PASCUALES        20
+                                                                                                                                    .50             RED B
+                                                                                         RED A
+                                                                                                       1
+                               RTU      RTU
+                                                                                                                RED B                 RED A
+                                             30                                                                                                               ZHORAY
+                            QUEVEDO        0.      31
+                                        .2       0.
+                                        .1
+                                      10      .2
+                               RED A        10
+                                              .1
+                                                   RED B
+
+                                     RCM2                                                                                                     RTU            RTU
+                                                                                               RTU        RTU
+                              RTU
+                                                   RTU
+
+
+
+
+                                                           Figura 5.9 Red de los PCU400 Gateways
+
+Los servicios proporcionados a CENACE por parte de ABB, dentro de este proyecto SMA, incluyen servicios
+de mantenimiento/soporte y servicios de actualización del sistema Network Manager. Estos servicios
+están encaminados a proveer a CENACE de las últimas correcciones a la versión NM instalada, soporte
+del sistema y dos Upgrades que incluyen cambios tecnológicos tanto de software; así como, de hardware
+en el producto Network Manager.
+El Servicio de Upgrades provee de los nuevos avances en las versiones del producto NM ya que cada año
+aparece una nueva versión de Network Manager.
+ABB ha provisto los siguientes servicios de soporte:
+  •   Servicio 24/7
+  •   Visitas de especialista
+  •   Soporte Local y desde Sugar Land
+  •   Participación en reuniones de usuarios
+  •   Reuniones de Seguimiento de Proyecto
+  •   Auditorías de Sistema
+  •   Entrenamiento
+  •   Mantenimiento de Software de Terceros
+Para el año 4 del proyecto SMA y previo al Segundo Upgrade de Software, ABB y CENACE definieron
+la compra del Hardware para el reemplazo de los equipos actuales. Se definieron servidores
+116    Informe Anual 2015
+
+
+      blade G8 de HP de última generación. El Upgrade de hardware, considera tanto el reemplazo
+      total de hardware como la previsión correspondiente de repuestos (similar en alcance a la
+      proporcionada en el proyecto anterior), que permiten garantizar altos niveles de disponibilidad
+      del sistema.
+      Descripción de las funcionalidades más importantes: A continuación se indican las características de las
+      funcionalidades más importantes del SCADA /EMS:
+      Funcionalidad SCADA:
+        •   Adquisición de Datos: telemedición de datos y control remoto, procesamiento de datos, alarmas,
+            límites y cálculos, secuencia de eventos (SOE) y comunicaciones con UTRs y centros de control.
+        •   Interfaz de usuario: presentación de despliegues, niveles de autoridad de las consolas y los
+            usuarios, coloreo dinámico, gráficos y tendencias, notas del operador y bitácora.
+        •   Herramientas de monitoreo y diagnóstico del Sistema de Control y la red LAN que permiten
+            disponer información de estados dinámicos, estadísticas de funcionamiento y parámetros de
+            configuración, con el fin de mantener la disponibilidad de los equipos y programas.
+        •   Supervisión de segmentos la red eléctrica de agentes Distribuidores que afecten los sistemas de
+            alto voltaje, a fin de mejorar la seguridad.
+      Aplicaciones de Red:
+      Las principales Aplicaciones de Análisis de Red en Tiempo Real son: Procesador del Estado de Equipos,
+      Estimador de Estado, Flujo de Carga del Operador, Análisis de Contingencias, Cálculo de Factores de
+      Penalización, Monitoreo de Seguridad, Reducción de Red y Monitoreo del Cumplimiento de Despacho. Estas
+      aplicaciones permiten al operador:
+        •   Determinar las condiciones operativas actuales del sistema de potencia, así como también, prever
+            posibles contingencias.
+        •   Obtener información acerca de las acciones de control necesarias para operar con seguridad y
+            calidad el Sistema Nacional Interconectado SNI y optimizar sus recursos.
+        •   Determinar el impacto económico en términos de seguridad de las decisiones operativas.
+        •   Desarrollar estrategias para mantener el abastecimiento de energía y la seguridad del SNI previo
+            el retiro de equipos por mantenimiento.
+        •   Estimar el estado del sistema de potencia tanto a nivel de áreas internas como externas.
+        •   Evaluar de manera automática, mediante casos de estudio, el impacto de la falla de uno o más
+            equipos del sistema de potencia.
+      Control Automático de Generación – AGC:
+        •   Regula la Frecuencia del Sistema y los intercambios internacionales.
+        •   Calcula la generación requerida y ejecuta acciones de control en lazo cerrado sobre las unidades
+            de generación.
+        •   Cumple con los estándares de la North American Electric Reliability Corporation NERC y políticas
+            regionales.
+        •   Permite un esquema jerárquico de control sobre las unidades y plantas de generación.
+        •   Permite la modelación y control de unidades de ciclo combinado.
+        •   Reduce el desgaste excesivo de las unidades de generación y sus costos por mantenimiento
+            mediante el monitoreo de la respuesta de las unidades y la consideración de sus restricciones
+            operativas.
+        •   Regula la potencia de salida de las unidades de generación.
+        •   Monitorea las condiciones de reserva.
+        •   Monitorea el desempeño de las acciones de control.
+                                                                                                Informe Anual 2015         117
+
+
+Almacenamiento y Recuperación de Datos:
+  •          El Sistema Network Manager tiene integrado dentro de su plataforma al Historiador PI (fabricante
+             OSI-Soft) el cual permite de manera eficiente: la recolección, almacenamiento y recuperación de
+             la información histórica.
+  •          El Sistema de Almacenamiento y Recuperación de Información tiene las siguientes características:
+            •         Recolecta varios tipos de datos, como son: indicaciones, mediciones analógicas, mediciones
+                      de energía, datos para el análisis de redes en tiempo real, datos desde la base de datos
+                      integrada del EMS - BMS, alarmas y eventos, etc.
+            •         Dispone de algoritmos de compresión múltiple que permiten minimizar el espacio de disco
+                      requerido para el almacenamiento.
+            •         El sistema soporta hasta 32 servidores y cada punto puede ser archivado en cualquiera de
+                      ellos.
+            •         Dispone de interfaces para software comercial basado en PCs: Software de Microsoft, Interfaces
+                      “Object Data Base Connectivity” (ODBC) y lenguajes de programación para aplicaciones
+                      especiales.
+            •         Dispone de una interfaz de usuario con capacidad de crear gráficos, tendencias y resumen de
+                      datos.
+Sistema de Desarrollo (PDS):
+Con el uso de este sistema se pueden realizar pruebas de adquisición de datos, nuevo software y nuevas
+aplicaciones sin afectar la disponibilidad del sistema principal. Mediante este sistema se realizan el
+mantenimiento de la base de datos, despliegues y aplicaciones en forma previa a su inclusión en el sistema
+principal para el uso del personal de operación principalmente.
+Simulador de Entrenamiento (OTS):
+Este sistema permite recrear en un ambiente fuera de línea, en otro sistema, las mismas condiciones que
+se presentan en el sistema eléctrico de potencia para entrenar al personal de operación y agentes del
+MEM y evaluar sus decisiones y procedimientos utilizados para restauración de fallas en el SNI.
+Interfaz de Usuario:
+Permite la interacción del usuario con los componentes del Sistema Nacional Interconectado y con
+componentes del SCADA/EMS (servidores, consolas, impresoras).
+En la siguiente figura se presenta, como ejemplo, el diagrama unifilar de la Central Paute:
+
+ S/E MOLINO_A 230/138 KV (RP570)
+
+
+          ZHORAY 2        ZHORAY 1          PASCUALES   PASCUALES             RIOBAMBA                     TOTORAS
+
+
+
+
+                                                                                                CUENCA 2        CUENCA 1
+
+
+
+
+                                                        Figura 5.10 Diagrama unifilar
+118    Informe Anual 2015
+
+
+      Interfaz EMS-BMS:
+      El sistema EMS mantiene intercambio de información con el sistema BMS de CENACE entregando las
+      variables medidas o calculadas con las funciones de aplicación y recibiendo los resultados del proceso
+      de planificación operativa. En la siguiente figura se presenta, el menú de la Interfaz EMS-BMS:
+
+
+
+
+                                       Figura 5.11 Menú de la Interfaz EMS-BMS
+
+      Avance:
+        •   Adquisición y configuración de la plataforma de hardware y equipos de red.
+        •   Entrenamiento en sitio y en fábrica para el desarrollo y mantenimiento del SCADA/EMS.
+        •   Elaboración de despliegues de las centrales y subestaciones del Sistema Eléctrico
+            Ecuatoriano, incluyendo la nomenclatura de la nueva base de datos.
+        •   Conversión de la base de datos del SCADA/EMS actual versión NMR3 al nuevo sistema con
+            versión NM6.3.
+        •   Instalación del software base, aplicaciones y configuración de las mismas.
+        •   Pruebas punto a punto para probar el direccionamiento de la base de datos convertida.
+        •   Desarrollo de funcionalidades específicas del CENACE, como son: cálculo de reservas,
+            factores de penalización e interface EMS-BMS.
+        •   Pruebas de Aceptación en Fábrica – FAT.
+        •   Preparación del Data Center, incluyendo conexiones de suministro eléctrico y de red, para
+            alojar el equipamiento del nuevo sistema.Instalación y configuración de esquema de red
+            redundante de data center, pruebas de funcionamiento.
+        •   Configuración y pruebas de esquema de seguridad del sistema EMS en el esquema de data
+            center.
+        •   Embarque del nuevo SCADA/EMS.
+        •   Instalación y pruebas de todo el hardware del SCADA/EMS.
+        •   Instalación de Remote Communication Module – RCMs en las S/E Santa Rosa, Quevedo,
+            Pascuales y Zhoray.
+        •   Habilitación de los canales de comunicaciones para los RCMs.
+        •   Conversión de la base de datos de los PCU400 Gateway con la información de los eLANs.
+        •   Instalación, configuración y pruebas de los PCU400 Gateway.
+                                                                               Informe Anual 2015     119
+
+
+•   Revisión y corrección de configuraciones de base de datos de PCU GW para conexión de RTUs
+    reales.
+•   Conexión de RTUs reales en PCU GW, trabajos y pruebas conjuntas con ABB para el afinamiento
+    de parámetros de comunicación en todos los protocolos de adquisición de datos.
+•   Sintonización final de comunicación entre PCU GW y RTUs reales en los 3 protocolos.
+•   Configuración de esquema de redundancia entre PCU GW y PCU FE-CENACE; PCU FE
+    TRANSELECTRIC, pruebas de funcionamiento.
+•   Instalación de routes y firewalls para conexiones ICCP. Paso de enlaces ICCP del sistema NMR
+    al sistema NM, pruebas.
+•   Pruebas punto a punto para validación de la base de datos de PCU GW con el sistema
+    NM, para cumplir este objetivo se realizó el desplazamiento de técnicos a campo para la
+    simulación de datos de todas las instalaciones existentes en la base de datos: subestaciones
+    y centrales.
+•   Inclusión de nuevas instalaciones en el EMS NM, a fin de que los modelos NM y NMR sean
+    iguales. Para cumplir este objetivo, se realizó la modelación en SCADA y Aplicaciones de: S/E
+    y Central Baba, S/E Quinindé, AMQ Montecristi, Central Victoria II, Central Esmeraldas II, Zona
+    Electroquil-Holcim-Generoca, Nueva Línea Loja Cuenca 2, Central Guangopolo, S/E Chongón
+    y reconfiguraciones de Central Electroquil y S/Es Pascuales, Posorja, Santa Elena, inclusión
+    de nuevo transformador ATT en S/E Santo Domingo.
+•   Optimización del modelo de red en la herramienta GED, incluyendo elementos como
+    Compensadores Serie para remplazar a líneas de transmisión cortas y “small generation”
+    para remplazar a cargas que pueden ser también fuentes de inyección de generación.
+•   Verificación de parámetros de líneas, transformadores, compensadores y cargas producto de
+    la conversión de la base de datos.
+•   Verificación de la funcionalidad coloreo dinámico de seccionadores de tierra. Este tipo de
+    seccionadores no se modelan en las aplicaciones del sistema NM.
+•   Revisión y corrección de despliegues operativos en GED, a fin de que los símbolos y
+    nomenclaturas sean consistentes.
+•   Trabajo conjunto con Ventyx en la puesta en servicio de la primera alternativa de solución
+    al problema de estimación de taps y LTCs; esto es modelando un transformador de tres
+    devanados como un equivalente de tres transformadores de dos devanados.
+•   Copia de los parámetros de sintonización del AGC desde el sistema actual NMR3 al nuevo
+    sistema NM6.3.
+•   Primera sesión de entrenamiento del OTS, basada en presentaciones y el sistema de prueba
+    de ABB.
+•   Finalización de la modelación de transformadores de tres devanados.
+•   Sintonización Final de Estimador de Estado.
+•   Sintonización Final de Flujo del Operador.
+•   Sintonización Final de Análisis de Contingencias.
+•   Sintonización Final de Flujo Óptimo.
+•   Sintonización Final del Control Automático de Generación – AGC.
+•   Poner en funcionamiento la base de datos del CENACE, incluyendo las características del
+    sistema eléctrico ecuatoriano, en el OTS.
+•   Ejecución de Pruebas de Aceptación en Sitio – SAT.
+•   Ejecución de Pruebas de Desempeño.
+•   Ejecución de actividades previas al cutover del sistema anterior y el nuevo.
+120    Informe Anual 2015
+
+
+        •   Cutover del SCADA/EMS.
+        •   Ejecución de las Pruebas de Disponibilidad por 336 horas.
+        •   Aceptación Operación el 18 de diciembre de 2015.
+        •   Proyecto finalizado exitosamente.
+      Actividades Siguientes: Coordinar la ejecución del componente de CENACE dentro del Contrato de
+      Mantenimiento suscrito entre CELEC EP Unidad de Negocio Transelectric y ABB Inc. Este componente
+      incluye el mantenimiento por 4 años y actualización del software del centro de control de CENACE,
+      planificada ejecutarse en el año 2017.
+
+      5.8.2. MODERNIZACIÓN DEL SISTEMA ELÉCTRICO DE CENACE: UPSs, AIRE 		
+             ACONDICIONADO Y TABLEROS ELÉCTRICOS
+      Antecedentes: CENACE, en consideración de la criticidad de los servicios de información y operacionales
+      para el cumplimiento de sus procesos técnicos y comerciales de la cadena de valor, requiere que los
+      sistemas instalados en la “Sala Centro de Datos” presenten altos índices de disponibilidad y desempeño.
+      Desde el año 1994, CENACE disponía de dos equipos UPS de marca ABB los cuales abastecían eléctricamente
+      a ciertos equipos críticos en la Sala Centro de Datos. Considerando que estos UPS cumplieron con su
+      vida útil e introducían armónicos a la red eléctrica del edificio de CENACE, fue necesaria la ejecución
+      de un proyecto y la suscripción de un contrato para provisión y puesta en marcha de equipos UPS en
+      reemplazo de los mencionados equipos de ABB, así como también, la complementación del Sistema de
+      Aire Acondicionado y Tableros Eléctricos del Centro de Datos con la empresa SURGE Ingeniería, en julio
+      de 2015.
+      Objetivos: Considerando que CENACE debe garantizar el abastecimiento eléctrico al país a través de
+      la disponibilidad de los servicios y sistemas de información instalados en la “Sala Centro de Datos”,
+      se requiere disponer de un sistema UPS confiable, redundante y de última tecnología que asegure el
+      correcto funcionamiento de los equipos y sistemas de la sala en mención, con la provisión de energía
+      regulable e ininterrumpible.
+      Actualización de equipos de tecnología obsoleta por equipos de tecnología actual que aporten al
+      mejoramiento de la calidad de energía reflejada al Suministro del edificio de CENACE.
+      Características: El sistema de UPS provisto y puesto en marcha consta de dos equipos UPS de marca APC,
+      que trabajan en forma redundante y se componen cada uno de:
+        •   Un RACK MODULAR con una capacidad de crecimiento de hasta 100 kW, con una potencia inicial de
+            20 kW nuevos, más 30 kW existentes.
+        •   Un sistema de respaldo de baterías que tenga una operatividad de 60 minutos con la carga total
+            del sistema (35 kW), en caso de falla del suministro eléctrico del edificio.
+                                                                            X 50kW Saclable to 100kW, 208V with Staruo (SY50K100F)
+                                                                1,500
+                                                                1,000
+                                                                  800
+                                                                  600
+
+                                                                 400
+
+
+
+
+                                Tiempo de autonomía (minutos)
+                                                                 200
+
+                                                                                                                                           O
+                                                                 100
+                                                                  80                                                                       F
+                                                                  60
+                                                                                                                                           E
+                                                                  40                                 SY50K100F + (3) SYBT984
+                                                                                                 Tiempo de autonomía (minutos) 55.0
+                                                                                                           Carga (kW) 17
+
+                                                                  20
+                                                                                                                                           D
+                                                                                                                                           C
+                                                                  10                                                                       B
+                                                                   8                                                                       A
+                                                                   6
+
+                                                                   4
+                                                                        0      10               20                   30               40   50
+                                                                                                      Carga (KW)
+
+
+                                                                              Figura 5.12 Sistema de UPS
+

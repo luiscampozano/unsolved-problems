@@ -1,0 +1,1855 @@
+                                                                                                                     2 000.00                                                                                                                                                                                                                                                                                                                                                                                                                                     444
+
+
+
+
+                                                                                                                     1 500.00                                                                                                                                                                                                                                                                                                                                                                                                                                     333
+
+
+
+
+                                                                                     Energía No Suministrada (MWh)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         Número de fallas
+                                                                                                                     1 000.00                                                                                                                                                                                                                                                                                                                                                                                                                                     222
+
+
+
+
+                                                                                                                         500.00                                                                                                                                                                                                                                                                                                                                                                                                                                   111
+
+
+
+
+                                                                                                                            0.00                                                                                                                                                                                                                                                                                                                                                                                                                                  0
+                                                                                                                                                            Ene.                         Feb.                               Mar.                                Abr.                               May.                              Jun.                           Jul.                          Ago.                         Sep.                             Oct.                                   Nov.                               Dic.
+                                          ENS total en el SNI                                                                                              1 222.96 1 623.51 1 548.66 1 221.53 1 058.77 931.90 1 180.01 531.51 1 178.71 553.01 633.68 708.91
+                                          Número total de fallas                                                                                             279                              351                               394                              271                               272                               293                            247                           248                          270                               256                                     312                              318
+
+
+
+                                                                                                                         Figura N° 1.44: Número total de fallas y Energía No Suministrada en el SNI (MWh).
+                                                                                                                                Figure 1.44: Total Number of Failures and Unsupplied Energy in the SNI (MWh).
+
+De las fallas registradas a nivel de puntos de                                                                                                                                                                                                                                                                                                   Of those failures recorded at the delivery point
+entrega (3 686,26 MWh), el 92,25% se debieron                                                                                                                                                                                                                                                                                                    level (3,686.26 MWh), 92.25% of these were due
+a fallas en los sistemas de subtransmisión y                                                                                                                                                                                                                                                                                                     to Distribution Company sub transmission and
+distribución de las Empresas de Distribución.                                                                                                                                                                                                                                                                                                    distribution system failures.
+
+Adicional a los eventos indicados, CENACE                                                                                                                                                                                                                                                                                                        In addition to the above events, the CENACE
+registró 516 desconexiones por fallas en los                                                                                                                                                                                                                                                                                                     recorded 516 disconnections due to Distribution
+sistemas de subtransmisión de las Empresas                                                                                                                                                                                                                                                                                                       Company sub transmission system failures
+Distribuidoras (desconexiones mayores a 5 MW),                                                                                                                                                                                                                                                                                                   (disconnections greater than 5 MW), causing the
+que ocasionaron el no suministro de 5,82 GWh.                                                                                                                                                                                                                                                                                                    failure to supply 5.82 GWh.
+
+En el período enero – diciembre del 2014 se registró                                                                                                                                                                                                                                                                                             During the period of January – December 2014,
+un evento que produjo la actuación del Esquema                                                                                                                                                                                                                                                                                                   one event was recorded which activated the under-
+de Alivio de Carga por baja frecuencia, EAC3, a                                                                                                                                                                                                                                                                                                  frequency Load Shedding Scheme - LSS3, on the
+nivel sistémico, provocando el no suministro de                                                                                                                                                                                                                                                                                                  system level, causing the failure to supply 0.005
+0,005 GWh.                                                                                                                                                                                                                                                                                                                                       GWh.
+
+La Energía No Suministrada a consecuencia de                                                                                                                                                                                                                                                                                                     The Unsupplied Energy caused by all failures
+todas las fallas registradas en el SNI, asciende a                                                                                                                                                                                                                                                                                               recorded in the SNI reached 12.39 GWh: 0.06%
+12,39 GWh: 0,06 % del consumo anual. En la figura                                                                                                                                                                                                                                                                                                of the annual consumption. Figure 1.45 shows the
+No 1.45 se presenta, la Energía No Suministrada a                                                                                                                                                                                                                                                                                                Unsupplied Energy due to failures recorded in the
+consecuencia de fallas registradas en el SNI.                                                                                                                                                                                                                                                                                                    SNI.
+
+                                    6
+                       .5
+          30
+    21                                                   .9
+                                                                     4
+                                             57
+                                        17                                                                           1                                 8
+                                                                                               .5                                          .3
+                                                                              64                                               19
+                                                                         13                                               13
+                                                                                                                                                                          21                        05
+                                                                                                                                                             3.                         6.                                      44                              86
+                                                                                                                                                           90                   87                                  1.                     5.                                             98
+                                                                                                                                                                                                             76                          69                                   2.                                   8.
+                                                                                                                                                                                                                                                                                                                               6                           82                            17
+                                                                                                                                                                                                                                                                       56                             51                                       4.                            6.                                       96
+                                                                                                                                                                                                                                                                                                                                       45                            43                                   9.                                               44                               21
+                                                                                                                                                                                                                                                                                                                                                                                                   24                            5.                               3.                                        .9
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1                          9
+                                                                                                                                                                                                                                                                                                                                                                                                                               15                               14                               36                                 .8                          68                   15
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               12                       8.               3.
+
+
+
+
+                                         CNEL EP UNIDAD DE NEGOCIO        CNEL EP UNIDAD DE NEGOCIO                        CNEL EP UNIDAD DE NEGOCIO                             CNEL EP UNIDAD DE NEGOCIO   CNEL EP UNIDAD DE NEGOCIO
+                                                                                                                                                             E.E. QUITO
+                                                                                                                                                                                                                                                                       CNEL EP UNIDAD DE NEGOCIO         CNEL EP UNIDAD DE NEGOCIO      CNEL EP UNIDAD DE NEGOCIO     CNEL EP UNIDAD DE NEGOCIO    CNEL EP UNIDAD DE NEGOCIO                                                                     E.E. AMBATO REGIONAL CENTRO                                                   E.E. AZOGUES
+
+
+                                                                                                                                                                                                                                          E.E. REGIONAL NORTE
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                 E.E. PROVINCIAL COTOPAXI
+     CNEL EP UNIDAD DE NEGOCIO EL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        E.E. RIOBAMBA
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                E.E. REGIONAL CENTRO SUR
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                E.E. REGIONAL SUR
+
+
+
+
+                                                 GUAYAQUIL                    GUAYAS – LOS RÍOS                                     MANABÍ                                                MILAGRO                   SANTA ELENA                                                SUCUMBÍOS                        ESMERALDAS                   SANTO DOMINGO                     LOS RÍOS                    GUAYAQUIL
+                 ORO                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        NORTE
+
+
+
+                                                                                                                                                           Figura N° 1.45: Energía No Suministrada por fallas en el SNI (MWh).
+                                                                                                                                                                               Figure 1.45: Unsupplied Energy due to SNI Failures (MWh).
+
+
+3                     El EAC por baja frecuencia, determinado por el CENACE, es implementado por las Empresas Distribuidoras con la finalidad de preservar la operación del
+                      SNI ante eventos que originan pérdida de generación y subsecuentes desbalances entre la carga y la generación, que afectan a la frecuencia.
+3                     The under-frequency LSS, as determined by CENACE, has been implemented for the Distribution companies in order to maintain SNI operations in the face
+                      of events causing generation losses and subsequent imbalances between load and generation, which affect the frequency.
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              27
+                                                  Tabla N° 1.12: Fallas relevantes 2014.
+                                                   Table 1.12: Relevant Failures 2014.
+
+
+                                                               DEMANDA          EMPRESAS DE        GENERACIÓN     ENERGÍA NO
+        FECHA -                          ELEMENTO
+                        ACTOR                                DESCONECTADA       DISTRIBUCIÓN      DESCONECTADA   SUMINISTRADA
+         HORA                             DISPARO                (MW)            AFECTADAS            (MW)          (MWh)
+                                                                               CNEL EP UNIDAD
+                                                                                DE NEGOCIOS
+                                                                                 SUCUMBIOS,
+                                                                                E.E. AZOGUEZ,
+       2014-02-27    IMPORTACIÓN         Central Miel.           30.10         CNEL EP UNIDAD         380             5.30
+         03:13         COLOMBIA.                                                 DE NEGOCIO
+                                                                               GUAYAQUIL Y E.
+                                                                                E. PROVINCIAL
+                                                                                  COTOPAXI.
+                                                                               CNEL EP UNIDAD
+                                                                 51.80          DE NEGOCIO                            49.20
+                                                                              GUAYAS- LOS RÍOS.
+                      CELEC EP -     Posiciones asociadas
+       2014-03-20     UNIDAD DE      a la barra de 138 kV                      CNEL EP UNIDAD
+                                                                 90.60          DE NEGOCIO            320,8           99.70
+         20:11         NEGOCIO        de la subestación
+                    TRANSELECTRIC.        Pascuales.                            SANTA ELENA.
+                                                                               CNEL EP UNIDAD
+                                                                243.00          DE NEGOCIO                           239.00
+                                                                                 GUAYAQUIL.
+
+                                                                               CNEL EP UNIDAD
+                                                                 45.30          DE NEGOCIO                            24.90
+                                                                              GUAYAS- LOS RÍOS.
+                      CELEC EP -     Posiciones asociadas
+       2014-03-29     UNIDAD DE      a la barra de 138 kV                      CNEL EP UNIDAD
+                                                                 70.60                                140.3           51.80
+         16:27         NEGOCIO        de la subestación                         DE NEGOCIO
+                    TRANSELECTRIC.        Pascuales.                            SANTA ELENA.
+                                                                               CNEL EP UNIDAD
+                                                                216.60          DE NEGOCIO                           148.00
+                                                                                 GUAYAQUIL.
+                      CELEC EP -     Posiciones asociadas                      CNEL EP UNIDAD
+       2014-05-02     UNIDAD DE       a la barra de 69 kV       112.00          DE NEGOCIO             0              97.07
+         11:39         NEGOCIO         de la subestación                         GUAYAQUIL.
+                    TRANSELECTRIC.         Caraguay.
+                                      Subestación Nueva
+                                         Cumbayá.
+                                         Subestación
+                                          Tumbaco
+
+       2014-10-21                    Subestación Carolina.
+                      E. E. QUITO.                              117.36           E. E. QUITO.         2.07            80.89
+         15:36                       Subestación Iñaquito.
+                                         Subestación
+                                          Olimpico.
+                                       Subestación Río
+                                           Coca.
+
+
+     La Energía No Suministrada total, debido a las                         The total Unsupplied Energy due to                the
+     fallas antes anotadas fue de 795,86 MWh.                               abovementioned failures was 795.86 MWh.
+
+     La máxima potencia cortada a consecuencia de                           The maximm power of the demand cut caused by
+     una falla fue la registrada el 20 de marzo a las                       a failure was recorded on March 20 at 20:11 due
+     20:11 horas debido al disparo de las posiciones                        to the tripping of the positions associated with the
+     asociadas a la barra principal de la subestación                       Pascuales 138kV Substation main busbar, due
+     Pascuales 138 kV, por la explosión del TC de la                        to the explosion of the TC (Transformer Current)
+     fase B de la posición de transferencia de la barra                     in Phase B, causing the shedding of 385.4 MW
+     de 138 kV de la subestación Pascuales, que                             (51.8 MW in the CNEL EP Guayas-Los Rios
+     provocó la desconexión de 385,4 MW (51,8 MW                            Business Unit, 90.61 MW in the CNEL EP Santa
+     en CNEL EP Unidad de Negocio Guayas - Los                              Elena Business Unit and 243 MW in the CNEL EP
+     Ríos, 90,61 MW en CNEL EP Unidad de Negocio                            Guayaquil Business Unit). It also caused the loss
+     Santa Elena y 243 MW en CNEL EP Unidad de                              of 320.8 MW of generation at different generation
+     Negocio Guayaquil). Produjo además la pérdida de                       plants belonging to CELEC EP Electroguayas
+     320,8 MW de generación en diferentes centrales                         Business Unit, Hidalgo e Hidalgo, Electroquil
+     de generación de CELEC EP Unidad de Negocio                            and Generoca. The electricity supply service was
+     Electroguayas, Hidalgo e Hidalgo, Electroquil y                        completely restored at 21:17.
+     Generoca. El servicio del suministro eléctrico se
+     restableció totalmente a las 21:17 horas.
+
+
+
+
+28
+En la tabla No 1.13 se detallan las causas que                                 Table 1.13 details causes for those failures
+provocaron las fallas consideradas como relevantes                             considered relevant, and Figure 1.46 shows the
+y en la figura No 1.46 la demanda desconectada y                               disconnected demand and the Unsupplied Energy.
+la Energía No Suministrada.
+                                     Tabla N° 1.13: Detalle de las fallas relevantes 2014.
+                                          Table 1.13: Analysis of Relevant Failures 2014.
+
+   FECHA - HORA              ACTOR                  ELEMENTO DISPARO                          CAUSA                        CAUSANTE
+                          IMPORTACIÓN                                            Disparo de 380 MW de generación          IMPORTACIÓN
+  2014-02-27 03:13                                         Central Miel.
+                            COLOMBIA.                                                    en la central Miel.                COLOMBIA.
+                                                                                  Explosión del TC de la fase B de
+                       CELEC EP - UNIDAD            Posiciones asociadas a                                              CELEC EP - UNIDAD
+                                                                                  la posición de transferencia de la
+   2014-03-20 20:11       DE NEGOCIO                la barra de 138 kV de la                                               DE NEGOCIO
+                                                                                 barra de 138 kV de la subestación
+                        TRANSELECTRIC.              subestación Pascuales.                                               TRANSELECTRIC.
+                                                                                             Pascuales.
+                       CELEC EP - UNIDAD            Posiciones asociadas a       Explosión del TC de la fase A de la
+                                                                                                                        CNEL EP UNIDAD DE
+  2014-03-29 16:27        DE NEGOCIO                la barra de 138 kV de la      posición de transferencia de 138
+                                                                                                                       NEGOCIO GUAYAQUIL.
+                        TRANSELECTRIC.              subestación Pascuales.        kV de la subestación Pascuales.
+
+                       CELEC EP - UNIDAD            Posiciones asociadas a          No reportada por CELEC              CELEC EP - UNIDAD
+   2014-05-02 11:39       DE NEGOCIO                la barra de 69 kV de la        EP - UNIDAD DE NEGOCIO                  DE NEGOCIO
+                        TRANSELECTRIC.              subestación Caraguay.              TRANSELECTRIC.                    TRANSELECTRIC.
+
+                                                       Subestación Nueva
+                                                          Cumbayá.
+                                                    Subestación Tumbaco.
+
+  2014-10-21 15:36         E. E. QUITO.             Subestación Carolina.            Descargas atmosféircas.               E. E. QUITO.
+                                                       Subestación Iñaquito.
+                                                    Subestación Olimpico.
+                                                    Subestación Río Coca.
+
+
+                           Demanda desconectada (MW) y Energía No Servida (MWh)
+                                            Fallas Relevantes
+
+
+                           500.00
+
+                           375.00
+
+                           250.00
+
+                           125.00
+
+                             0.00
+                                          2014-02-27           2014-02-20         2014-03-29           2014-05-02         2014-10-21
+                                            03:13                20:11              16:27                11:39              15:36
+     Energía No Suministrada (MWh)           5.30                382.50             218.00                79.40              80.89
+     Demanda Desconectada (MW)              30.10                385.40             332.50                112.00            117.36
+
+
+            Figura N° 1.46: Demanda desconectada (MW) y Energía No Suministrada (MWh) por fallas relevantes.
+            Figure 1.46: Disconnected Demand (MW) and Unsupplied Energy (MWh) caused by Relevant Failures.
+
+
+
+1.5.1. REUNIONES DEL COMITÉ DE ANÁLISIS DE FALLA                               1.5.1. FAILURE ANALYSIS COMMITTEE MEETINGS
+
+Para un análisis más detallado de los eventos, de                              In order to perform a more detailed analysis of
+conformidad con lo establecido en la Regulación                                events, and according to CONELEC Regulation
+CONELEC 003/08, en el año 2014 se reunieron                                    003/08, during year 2014 meetings were held with
+los respectivos Comités de Análisis de Falla. En la                            the respective Failure Analysis Committee. Table
+tabla N° 1.14 se presenta la información sobre la                              1.14 shows the meeting date and the subject,
+fecha de realización y el Actor involucrado, entre                             among other aspects.
+otros aspectos.
+
+
+
+
+                                                                                                                                            29
+                                              Tabla N° 1.14: Comités de Análisis de Falla.
+                                           Table 1.14: Failure Analysis Committee Meetings
+
+                                                                          EVENTOS ANALIZADOS
+      No.     FECHA - HORA
+                                   ELEMENTO DISPARADO               FECHA                        ACTOR PARTICIPANTE
+                                                                                     MEER, CONELEC, CELEC EP - UNIDAD DE NEGOCIO
+                                       Posiciones en la                              TRANSELECTRIC, CELEC EP - UNIDAD DE NEGOCIO
+       1     17 de enero 10:45                                   6 y 7 de Enero
+                                    subestación Montecristi.                        TERMOESMERALDAS, CNEL EP UNIDAD DE NEGOCIO
+                                                                                                       MANABÍ.
+                                     Elementos del sistema
+                                                                                     MEER, CONELEC, CELEC EP - UNIDAD DE NEGOCIO
+                                       de subtransmisión y
+                                                                                    TRANSELECTRIC, CELEC EP - UNIDAD DE NEGOCIO
+       2     18 de febrero 10:00     distribución del sistema   Enero y Febrero
+                                                                                    TERMOPICHINCHA, E. E. QUITO, CNEL EP UNIDAD DE
+                                    de CNEL EP UNIDAD DE
+                                                                                                NEGOCIO SUCUMBÍOS.
+                                    NEGOCIO SUCUMBÍOS.
+                                    Posición EMELGUR en la                           MEER, CONELEC, CNEL EP UNIDAD DE NEGOCIO
+       3      6 de marzo 10:25                                  Enero y Febrero
+                                      subestación Milagro.                                      GUAYAS - LOS RÍOS
+                                                                                     MEER, CONELEC, CELEC EP, CELEC EP - UNIDAD
+                                                                                    DE NEGOCIO TRANSELECTRIC, CELEC EP - UNIDAD
+       4       9 de abril 10:15       Zona de Pascuales.             Marzo
+                                                                                     DE NEGOCIO TERMOGUAYAS, CNEL EP, CNEL EP
+                                                                                          UNIDAD DE NEGOCIO SANTA ELENA.
+                                      Posición Loja 2 en la                         CELEC EP - UNIDAD DE NEGOCIO TRANSELECTRIC,
+       5      16 de abril 10:15                                  6 de Febrero
+                                       subestación Loja.                                          E. E. REGIONAL SUR.
+                                                                                       CONELEC, CELEC EP - UNIDAD DE NEGOCIO
+                                     Posición Baños 2 en la
+       6      7 de mayo 10:00                                     29 de Abril        TRANSELECTRIC, CNEL EP UNIDAD DE NEGOCIO
+                                      subestación Totoras.
+                                                                                                    SUCUMBÍOS.
+                                                                                    MEER, CONELEC, CELEC EP - UNIDAD DE NEGOCIO
+                                   Posición EMELORO 1 en la     Enero, Febrero y
+       7      20 de junio 10:15                                                     TRANSELECTRIC, CNEL EP UNIDAD DE NEGOCIO EL
+                                     subestación Machala.           Marzo
+                                                                                                       ORO.
+                                    Posición LAFARGE en la       12, 14 y 16 de     MEER, CONELEC, CELEC EP - UNIDAD DE NEGOCIO
+       8      25 de julio 10:00
+                                      subestación Ibarra.             Julio            TRANSELECTRIC, LAFARGE, EMELNORTE.
+
+
+
+
+     En el año 2014 no se realizaron reuniones técnicas,                        In year 2014, technical meetings were not held
+     adicionales a los Comités de Análisis de Fallas                            in addition to the Failure Analysis Committee
+     realizados.                                                                Meetings.
+
+     Como resultado de estos Comités se establecieron                           As a result of such Committee Meetings, activities
+     actividades para gestión de CENACE, CONELEC,                               were established for CENACE, CONELEC, the
+     los Agentes involucrados y CELEC EP Unidad de                              Agents and CELEC EP Transelectric Business
+     Negocios Transelectric, que consideran, entre otros                        Unit, which among other aspects, considered the
+     aspectos, los siguientes:                                                  following:
+
+             •         Revisión y ajuste de protecciones                                •        Review and calibration of
+             en los sistemas de las Empresas de                                         systems protections for the Distribution
+             Distribución. Coordinación de protecciones                                 Companies. Coordination of protections
+             entre los sistemas de las Empresas de                                      between the Distribution Company
+             Distribución y puntos de entrega del
+                                                                                        systems and the National Transmission
+             Sistema Nacional de Transmisión.
+                                                                                        System delivery points.
+             •       Determinación e implementación                                     •        Determination                  and
+             de   acciones     para   disminuir las                                     implementation of actions needed to
+             desconexiones de demanda y de                                              reduce demand and generation shedding
+             generación en la zona de Manabí:                                           in the Manabi zone.
+                                                                                             o Implementation of breaker and
+                   o     Implementación de equipo de                                             protection equipment in the tap
+                         corte y protección en el tap de la                                      of the Manta 2 – Montecristi
+                         línea de subtransmisión Manta 2                                         sub transmission line toward the
+                         – Montecristi hacia las industrias
+                                                                                                 La Fabril and the La Moderna
+                         La Fabril y La Moderna.
+                   o     Impulso de gestiones necesarias                                         industries.
+                         para remediar la contaminación                                      o Stimulating        the    necessary
+                         ambiental presentadas en las                                            steps to remedy environmental
+                         instalaciones eléctricas de CNEL                                        pollution present at the CNEL
+                         Unidad de Negocio Manabí,                                               Manabi Business Unit electricity
+                         producto de la operación de                                             facilities, due to the operation of
+                         ciertas industrias y canteras.                                          certain industries and quarries.
+
+
+
+
+30
+         •           Determinación e implementación                •         Determination                and
+         de      acciones     para     disminuir   las             implementation of actions needed to
+         desconexiones de demanda y de                             reduce demand and generation shedding
+         generación en la zona de Sucumbíos;                       in the Sucumbios zone, among others,
+         entre otras, la definición e implementación               the definition and implementation of new
+         de nuevos ajustes en la protección de bajo                low-voltage protection calibrations at the
+         volaje de las unidades de la central Jivino               Jivino III Power plant, in order to allow
+         III, a fin de propiciar el funcionamiento en              for the operation of this power plant’s
+         isla eléctrica de esta central con parte de la            electrical island with part of the CNEL EP
+         demanda de CNEL EP Unidad de Negocio                      Sucumbios Business Unit demand, when
+         Sucumbíos, ante disparos de elementos                     there are tripped elements in the National
+         del Sistema Nacional de Transmisión.                      Transmission System.
+
+         •        Determinación e implementación                   •       Determination             and
+         de    acciones   para     disminuir las                   implementation of actions needed to
+         desconexiones de demanda en las zonas                     reduce demand disconnections in the
+         servidas por CNEL EP Unidad de Negocio                    zones served by CNEL EP Guayas-Los
+         Guayas – Los Ríos y CNEL EP Unidad de                     Rios Business Unit and CNEL EP El Oro
+         Negocio El Oro.                                           Business Unit.
+
+         •       Impulso a la consecución                          •        Stimulating the attainment of
+         de operadores para subestaciones                          operators for unattended substations
+         desatendidas en CNEL EP Unidad de                         belonging to the CNEL EP Manabi
+         Negocio Manabí y, a la consecución                        Business Unit, and the attainment of
+         de más operadores para ciertas                            more operators for some CELEC EP
+         subestaciones de CELEC EP Unidad de                       Transelectric Business Unit substations.
+         Negocio Transelectric.
+                                                                   •         Stimulating the replacement
+         •         Impulso al reemplazo de equipos                 of old protection equipment and the
+         de protección antiguos y a la consecución                 attainment of breaker equipment for the
+         de equipos de corte en las redes de                       sub transmission networks of certain
+         subtransmisión de ciertas Empresas de                     Distribution Companies, in order to obtain
+         Distribución, a fin de conseguir mayor                    higher selectivity for clearing internal
+         selectividad en el despeje de fallas                      failures within the networks of these
+         internas a las redes de estas empresas.                   companies.
+
+En el capítulo cuarto consta el detalle de las fallas     Chapter Four contains detailed information about
+con relación a Frecuencia de Fallas Generación,           the failures as they relate to Generation Failure
+figuras Nos. 4.3, 4.4 y 4.5; Frecuencia de Fallas         Frequency, Figures 4.3, 4.4 and 4.5; Transmission
+Transmisión, figuras Nos. 4.6 y 4.7. En la figura         Failure Frequency, Figures 4.6 and 4.7. Figure
+N° 4.8 consta los disparos de elementos según su          4.8 shows the tripped elements according to their
+origen.                                                   origin.
+
+1.6.   ÍNDICES DE SEGURIDAD, CALIDAD Y DESEMPEÑO DE       1.6.   SECURITY, QUALITY AND OPERATION PERFORMANCE
+       LA OPERACIÓN                                              INDICATORS
+
+1.6.1. ENERGÍA NO SUMINISTRADA POR CAUSAS NO              1.6.1. UNSUPPLIED ENERGY     DUE   TO   UNFORESEEN
+       PROGRAMADAS                                               CIRCUMSTANCES
+
+Las salidas forzadas, en el año 2014, provocaron
+12,39 GWh de Energía No Suministrada: 0,06 %              In year 2014, forced outages caused 12.39 GWh
+del consumo anual. La Energía No Suministrada             of Unsupplied Energy, which was 0.06% of the
+por fallas en el año 2014 presenta una disminución        annual consumption. The Unsupplied Energy due
+de 0,01% con respecto al año 2013 (13,21 GWh              to failures in year 2014 was 0.01% less compared
+de ENS que corresponde al 0,07% del consumo               to year 2013 (13.21 GWh of Unsupplied Energy
+anual.)                                                   corresponding to 0.07% of the annual consumption).
+
+1.6.2. CARGA MÁXIMA DESCONECTADA, ENERGÍA NO              1.6.2. MAXIMUM SHEDDED LOAD, UNSUPPLIED ENERGY
+       SUMINISTRADA Y TIEMPO PROMEDIO DE REPOSICIÓN              AND AVERAGE SERVICE RESTORATION TIME
+       DEL SERVICIO.
+                                                          Figures 1.47 and 1.48 show the service restoration
+                                                          time for the most important failures causing effects
+En las figuras Nos. 1.47 y 1.48 se muestra el tiempo
+                                                          throughout the SNI during the year, with a maximum
+de reposición del servicio para las fallas más
+                                                          shedded load greater than 50 MW.
+importantes, con una carga máxima desconectada
+mayor a 50 MW que afectaron de manera global al
+SNI durante este año.
+
+
+
+
+                                                                                                                 31
+                                         280,00
+
+
+
+
+         Tiempo promedio de reposición
+                                         210,00
+
+
+                                         140,00
+
+
+                                          70,00
+
+
+
+               del servicio (min.)
+                                           0,00
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                      Policentro - Autotransformador ATQ     Babahoyo - Autotransformador ATQ
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Santo Domingo - Autotransformador
+
+
+
+
+                                                                                                                                                                                                                                                                                                      Pascuales - Sta. Elena 138 kV                    Vicentina - Transformador T2
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         Caraguay 69 kV - Barra Principal                                               Policentro 138 kV - Barra principal
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Pascuales 138 kV - Barra Principal
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Ibarra 69 kV
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Ibarra - Pomasqui 138 kV                      Machala - Zorritos 230 kV
+                                                    Pascuales 69 kV
+                                                                                    Machala 69 kV              Milagro 69 kV
+                                                                                                                                          Dos Cerritos 69 kV
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Montecristi - San Gregorio 138 kV
+                                                                                                                                                                              Nueva Prosperina 69 kV
+                                                                                                                                                                                                                       Santo Domingo 69 kV
+                                                                                                                                                                                                                                                          Milagro - Babahoyo 138 kV
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ATR
+
+                                                                                                                                                                                                                                                                                                      CARGA MÁXIMA DESCONECTADA
+
+
+                                                                                                                                                                             Figura N° 1.47: Carga máxima desconectada (MW).
+                                                                                                                                                                                                         Figure 1.47: Maximum Shedded Load (MW).
+
+
+
+
+         Tiempo promedio de reposición
+                                           600,00
+
+
+                                           400,00
+
+
+                                           200,00
+
+
+
+
+                del servicio (min)
+                                             0,00
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                      Vicentina - Transformador T2
+                                                                                                                                                                                                                                                                                                                                                                                                     Policentro - Autotransformador
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Pascuales 138 kV - Barra               Caraguay 69 kV - Barra
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Montecristi - San Gregorio 138
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Policentro 138 kV - Barra                       Santo Domingo -
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Ibarra 69 kV
+                                                                                                                                                                                                                                                                                                                                                                                                                                           Babahoyo - Autotransformador
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       Pascuales - Sta. Elena 138 kV
+                                                                  Pascuales 69 kV
+                                                                                               Machala 69 kV              Milagro 69 kV
+                                                                                                                                                        Dos Cerritos 69 kV
+                                                                                                                                                                                                                                    Santo Domingo 69 kV
+                                                                                                                                                                                              Nueva Prosperina 69 kV                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Ibarra - Pomasqui 138 kV                   Machala - Zorritos 230 kV
+                                                                                                                                                                                                                                                                          Milagro - Babahoyo 138 kV                                                                                                                                                                                                                          Principal
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             principal
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Autotransformador ATR
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Principal
+
+                                                                                                                                                                                                                                                                                                                                                                                                                   ATQ                                 ATQ                                                                                                                 kV
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                            ENERGÍA NO SUMINISTRADA
+
+                                                                                                                                                                      Figura N° 1.48: Energía No Suministrada (MWh).
+                                                                                                                                                                                                       Figure 1.48: Unsupplied Energy (MWh).
+
+     1.6.3. DESEMPEÑO DEL CONTROL AUTOMÁTICO DE                                                                                                                                                                                                                                                                                                                                                                                      1.6.3. AUTOMATIC   GENERATION                                                                                                                                                                                                                CONTROL                                       (ACG)
+            GENERACIÓN, AGC                                                                                                                                                                                                                                                                                                                                                                                                                 PERFORMANCE
+
+     Para evaluar el desempeño del funcionamiento                                                                                                                                                                                                                                                                                                                                                                                    In order to evaluate the working performance of
+     del AGC se han utilizado los criterios del Consejo                                                                                                                                                                                                                                                                                                                                                                              the AGC, the North American Energy Reliability
+     Norteamericano de Confiabilidad Eléctrica, NERC1.                                                                                                                                                                                                                                                                                                                                                                               Corporation – NERC4 Criteria were applied.
+     En la tabla N° 1.15 y en la figura N° 1.49 se muestra                                                                                                                                                                                                                                                                                                                                                                           Table 1.15 and Figure 1.49 demonstrate compliance
+
+
+
+     4                              Criterio CPS1: Es una medición estadística de la variabilidad del Error de Control de Área, ACE, y su relación con la desviación de frecuencia. De acuerdo
+                                    al NERC, el índice tiene un cumplimiento adecuado cuando su valor es mayor o igual al 100%.
+                                    Criterio CPS2: Es una medición estadística encaminada a garantizar que la magnitud del ACE no supere los límites establecidos. De acuerdo al NERC, el
+                                    índice tiene un cumplimiento adecuado cuando su valor es mayor o igual al 90%.
+                                    Criterio Durante Disturbios: Establece los límites para la recuperación del sistema ante una contingencia; el cumplimiento con este índice requiere que en
+                                    15 minutos luego de ocurrida la contingencia, el valor del ACE retorne a cero o por lo menos al valor del ACE pre-contingencia.
+
+     4                              Criterion CPS1: Is a statistical measurement of the variance in the Area Control Error – ACE and its relationship to the frequency deviation. According to
+                                    NERC, the index shows an adequate compliance when its value is greater than or equal to 100%
+                                    Criterion CPS2: Is a statistical measurement made to guarantee that the ACE magnitude does not exceed the established limits. According to NERC the
+                                    index shows an adequate compliance when its value is greater than or equal to 90%:
+                                    Disturbance Recovery Period: Establishes the limits for system recuperation due to a contingency, compliance with this index requires that the ACE value
+                                    return to zero or at least to the pre-contingency ACE value within 15 minutes after contingency occurrence.
+
+
+
+
+32
+el cumplimiento de los criterios NERC para la                                                       with NERC criteria for the AGC performance
+evaluación del desempeño del AGC.                                                                   evaluation.
+
+                                                             Tabla N° 1.15: Cumplimiento de los criterios NERC (%).
+                                                                 Table 1.15: Compliance with NERC Criteria (%).
+
+                                     MES                             CPS1 (%)                           CPS2 (%)                         DISTURBIOS (%)
+                                     Ene.                                188.68                              99.03                                100.00
+                                     Feb.                                180.83                              98.69                                100.00
+                                     Mar.                                190.49                              99.45                                100.00
+                                     Abr.                                194.98                              98.98                                100.00
+                                     May.                                190.53                              99.56                                100.00
+                                     Jun.                                189.85                              99.32                                100.00
+                                     Jul.                                189.15                              99.44                                100.00
+                                     Ago.                                190.97                              99.39                                100.00
+                                     Sep.                                183.50                              99.20                                100.00
+                                     Oct.                                188.67                              98.88                                100.00
+                                     Nov.                                187.77                              99.23                                100.00
+                                     Dic.                                198.75                              98.80                                100.00
+
+
+
+
+                                     200.00
+
+
+
+
+        Porcentaje de cumplimiento
+                                     150.00
+
+
+                                     100.00
+
+
+                                      50.00
+
+
+                                       0.00
+                                              Ene.    Feb.        Mar.       Abr.   May.     Jun.     Jul.       Ago.   Sep.      Oct.     Nov.        Dic.
+
+                                                     CPS1 (%)                              CPS2 (%)                            DISTURBIOS (%)
+
+                                                             Figura N° 1.49: Cumplimiento de los criterios NERC (%).
+                                                                Figure 1.49: Compliance with NERC Criteria (%).
+
+
+
+
+1.6.4. MÁXIMA VARIACIÓN DE VOLTAJE EN 230 kV                                                        1.6.4. MAXIMUM VOLTAGE DEVIATION AT 230 KV
+
+Se entiende por máxima variación de voltaje en                                                      The maximum voltage deviation at 230 kV is the
+230 kV al máximo de las diferencias entre el voltaje                                                maximum of the differences between the actual
+real y el valor del rango establecido en la normativa                                               voltage and the range value established by legal
+(-5% +7%).                                                                                          regulations (-5%, +7%).
+
+En el nivel de 230 kV, el máximo desvío positivo                                                    At the 230 kV level, the maximum monthly positive
+mensual fue del 5,57% que se registró en el mes                                                     deviation of 5.57% was recorded in the month of
+de abril; el máximo desvío mensual negativo fue de                                                  April; and the maximum monthly negative deviation
+-10,11% y se registró en el mes de febrero (figura                                                  of -10.11% recorded in the month of February
+N° 1.50).                                                                                           (Figure 1.50).
+
+
+
+
+                                                                                                                                                              33
+                     5,50%
+
+
+
+
+       Desvío (%)
+                     1,50%
+
+
+
+                     -2,50%
+
+
+
+                     -6,50%
+
+
+
+                    -10,50%
+                              Ene.    Feb.    Mar.     Abr.    May.     Jun.    Jul.    Ago.     Sep.     Oct.   Nov.   Dic.
+     Desvío positivo          5,45% 5,21% 5,21% 5,57% 5,21% 5,45% 5,21% 5,33% 5,57% 5,21% 5,21% 5,57%
+     Desvío negativo -5,79% -10,11% -4,73% -4,85% -4,85% -4,97% -4,13% -4,73% -4,61% -5,67% -3,91% -3,91%
+
+                                     Figura N° 1.50: Máxima variación de voltaje a nivel de 230 kV (%).
+                                     Figure 1.50: Maximum Voltage Deviation at the 230 kV Level (%).
+
+
+
+
+34
+2014
+       TRANSACCIONES COMERCIALES
+
+         COMMERCIAL TRANSACTIONS
+
+
+
+
+                  CAPÍTULO 2
+2.     TRANSACCIONES COMERCIALES                                              2.            COMMERCIAL TRANSACTIONS
+
+2.1.   MONTOS TOTALES                                                         2.1.          TOTAL AMOUNTS
+
+Durante el año 2014, el monto total de transacciones                          During year 2014, the total volume sold in Regulated
+mediante Contratos Regulados fue de 783,30                                    Contracts was 783.30 million dollars, corresponding
+millones de dólares, correspondientes a 18 414,40                             to 18,414.40 GWh. This year, there were no
+GWh. Durante el año no existieron transacciones a                             transactions performed through Non-Regulated
+través de Contratos No Regulados.                                             Contracts.
+
+En lo referente a otras transacciones, el 2014                                In terms of the remaining transactions, 2014 had
+registra una facturación de 321,81 millones de                                an invoicing of 321.81 million dollars, related to
+dólares, que tienen relación con las Transacciones                            the International Electricity Transactions, non-
+Internacionales de Electricidad, la generación no                             conventional generation, fuel VAT (Value Added
+convencional, el IVA de combustibles, los servicios                           Tax), complementary services, and the production
+complementarios, la producción de los grupos no                               of the non-separated generators belonging to
+escindidos de las Empresas Distribuidoras, que se                             the Distribution Companies, which are settled
+liquidan con costos fijos y variables regulados y la                          with regulated fixed and variable costs, and the
+tarifa de transmisión.                                                        transmission fee.
+
+La operación del sector eléctrico en el año 2014                              The electricity sector operation in year 2014
+fue de 1 105,11 millones de dólares. El promedio                              generated 1,105.11 million dollars. The monthly
+mensual de las transacciones fue de 92,09                                     transaction average was 92.09 million dollars. The
+millones de dólares; el volumen máximo se realizó                             maximum volume was reached in November, for an
+en noviembre, por un valor de 110,19 millones de                              amount of 110.19 million dollars; and the minimum
+dólares y el mínimo en agosto, por un valor de                                in August, at 69.88 million dollars.
+69,88 millones de dólares.
+                                                                              Figure 2.1 presents the total monthly commercial
+En la figura N° 2.1 se presentan las transacciones                            transactions.
+comerciales mensuales totales.
+
+                                 120.00
+
+
+
+                                  90.00
+
+
+
+
+           Millones de dólares
+                                  60.00
+
+
+
+                                  30.00
+
+
+
+                                   0.00
+                                           Ene.   Feb.     Mar.   Abr.    May.       Jun.    Jul.   Ago.    Sep.    Oct.    Nov.    Dic.
+       CONTRATOS                          72.64   75.09   70.10   66.51   62.21    54.84    53.40   51.90   67.00   60.88   74.66   74.06
+       OTRAS TRANSACCIONES                33.19   30.29   25.30   25.19   22.13    20.34    19.57   17.97   28.94   28.07   35.52   35.30
+       TOTAL TRANSACCIONES                105.83 105.38 95.40     91.70   84.34    75.18    72.98   69.88   95.94   88.95   110.19 109.36
+
+
+
+                                 Figura N° 2.1: Transacciones comerciales mensuales totales (Millones USD).
+                                 Figure 2.1: Total Monthly Commercial Transactions (In Millions of US Dollars).
+
+
+Del total de transacciones durante el año, el 70,88%                          Of the total transactions during the year, 70.88%
+correspondió a Contratos Regulados y el 29,12% a                              corresponded to Regulated Contracts, and 29.12%
+otras transacciones. En la figura N° 2.2 se muestra                           to remaining transactions. Figure 2.2 shows the
+la composición porcentual de las transacciones.                               percentage composition of these transactions.
+
+
+
+
+                                                                                                                                            37
+                                       CONTRATOS
+                                         70.88%
+
+
+
+
+                                                                                             OTRAS TRANSACCIONES
+                                                                                                    29.12%
+
+                                           Figura N° 2.2: Composición porcentual de las transacciones (%).
+                                           Figure 2.2: Percentage Composition of Transactions (%).
+
+
+
+     2.2.      CONTRATOS                                                              2.2.        CONTRACTS
+
+     2.2.1. VALORES TOTALES                                                           2.2.1.      TOTAL AMOUNTS
+
+     En el año 2014, el monto total de los Contratos                                  In year 2014, the total Regulated Contract amount
+     Regulados fue de 783,30 millones de dólares. El                                  was 783.30 million dollars. The monthly average
+     promedio mensual de las transacciones fue de                                     for transactions came to 65.28 million dollars. The
+     65,28 millones de dólares. El volumen máximo se                                  maximum volume was reached in February for
+     realizó en febrero por un valor de 75,09 millones de                             the amount of 75.09 million dollars, whereas the
+     dólares y el mínimo en agosto por un valor de 51,90                              minimum was in August for the amount of 51.90
+     millones de dólares.                                                             million dollars.
+
+     En la figura N° 2.3 se presenta el monto total de las                            Figure 2.3 presents the total monthly transaction
+     transacciones mensuales en GWh y en millones de                                  amounts in GWh and in millions of dollars.
+     dólares.
+
+
+
+
+                      74.00                                                                                                                 1,621.00
+
+
+            Millone
+                      66.00                                                                                                                 1,514.00
+            s USD
+
+                      58.00                                                                                                                 1,407.00
+
+
+
+                      50.00                                                                                                                 1,300.00
+                               Ene.      Feb.    Mar.      Abr.    May.      Jun.     Jul.     Ago.    Sep.      Oct.     Nov.     Dic.
+            MILLONES USD       72.64     75.09   70.10    66.51    62.21    54.84    53.40     51.90   67.00    60.88    74.66    74.06
+            GWh/día           1 442.74 1 358.06 1 549.00 1 574.42 1 649.40 1 610.36 1 666.97 1 640.47 1 450.11 1 569.59 1 401.23 1 502.05
+
+
+
+                               Figura N° 2.3: Monto total de transacciones mensuales en GWh y en millones USD.
+                               Figure 2.3: Total Monthly Transaction Amount in GWh and in Millions of US Dollars.
+
+     En la figura N° 5.13 del capítulo quinto se presentan                            Figure 5.13 of Chapter Five presents the energy
+     las transacciones de energía en contratos durante                                transactions for contracts for the period 2000 to
+     el período 2000 – 2014 y las transacciones                                       2014 and the economic contract transactions for
+     económicas en contratos, en el mismo período.                                    the same period.
+
+     2.2.2. CONTRATOS REGULADOS                                                       2.2.2.      REGULATED CONTRACTS
+
+     En las tablas Nos. 2.1 y 2.2 se detallan los pagos que                           Tables 2.1 and 2.2 show the payments made by
+     realizan las Empresas Distribuidores mediante los                                Distribution Companies under Regulated Contracts,
+     Contratos Regulados y los ingresos que perciben                                  and the income received by Generating Companies
+     las Empresas Generadoras con esta modalidad                                      under this contract type. The information presented
+
+
+
+
+38
+de contratos. La información presentada sobre                                        on invoicing corresponds to amounts sold under
+facturación, corresponde a lo vendido en Contratos                                   Regulated Contracts which are to be paid by
+Regulados y cuyos pagos es responsabilidad de                                        the Distribution Agents and Self-Consumption
+los Agentes Distribuidores y Consumos Propios                                        (Demand); and therefore, are not considered within
+(Demanda); por esta razón no se considera la                                         the figures for PFR (Primary Frequency Regulation)
+facturación por RPF en la información a la que se                                    in the referenced information.
+hace referencia.
+
+                         Tabla N° 2.1: Pagos por energía comprada en Contratos Regulados (Millones USD).
+               Table 2.1: Payments for Energy Purchased under Regulated Contracts (In Millions of US Dollars).
+
+ EMPRESAS DISTRIBUIDORAS       Ene.      Feb.      Mar.     Abr.     May.     Jun.     Jul.    Ago.    Sep.    Oct.    Nov.     Dic.     Total
+   E. E. AMBATO REGIONAL
+       CENTRO NORTE
+                                2.09      2.15     1.97      1.89    1.77     1.58      1.56   1.55    2.02    1.85    2.23     2.15     22.82
+
+       E. E. AZOGUES            0.39      0.40     0.36      0.35    0.32     0.29      0.28   0.29    0.33    0.34    0.41     0.40      4.15
+    CNEL EP UNIDAD DE
+    NEGOCIO BOLÍVAR
+                                0.29      0.29     0.28      0.25    0.24     0.21      0.20   0.20    0.26    0.24    0.29     0.29      3.05
+
+ E. E. PROVINCIAL COTOPAXI      1.51      1.62     1.57      1.46    1.37     1.19      1.25   1.19    1.62    1.46    1.75     1.59     17.59
+     CNEL EP UNIDAD DE
+   NEGOCIO ESMERALDAS
+                                1.90      1.92     1.75      1.63    1.57     1.40      1.39   1.38    1.71    1.57    1.91     1.87     20.00
+
+    CNEL EP UNIDAD DE
+    NEGOCIO LOS RÍOS
+                                1.38      1.38     1.37      1.28    1.26     1.07      1.01   0.98    1.29    1.19    1.47     1.51     15.21
+
+    CNEL EP UNIDAD DE
+     NEGOCIO MANABÍ
+                                5.86      6.13     5.74      5.39    5.13     4.43      4.32   4.30    5.40    5.00    6.00     6.01     63.73
+
+    CNEL EP UNIDAD DE
+    NEGOCIO MILAGRO
+                                2.43      2.49     2.41      2.06    1.90     1.66      1.59   1.54    2.05    1.80    2.24     2.27     24.45
+
+        E. E. QUITO            14.47     14.85     13.58    12.88    12.12   10.79     10.76   10.43   13.77   12.41   15.26    14.32    155.64
+ E. E. REGIONAL CENTRO SUR      3.44      3.55     3.24      3.28    3.06     2.74      2.71   2.64    3.49    3.12    3.79     3.66     38.70
+    E. E. REGIONAL SUR          1.17      1.19     1.10      1.05    1.00     0.88      0.84   0.83    1.09    0.99    1.20     1.19     12.53
+    CNEL EP UNIDAD DE
+     NEGOCIO EL ORO
+                                3.40      3.64     3.40      3.28    3.02     2.65      2.53   2.37    3.04    2.75    3.44     3.52     37.05
+
+      E. E. RIOBAMBA            1.23      1.28     1.16      1.09    1.03     0.91      0.90   0.90    1.20    1.07    1.29     1.28     13.34
+    CNEL EP UNIDAD DE
+   NEGOCIO SANTA ELENA
+                                2.12      2.27     2.15      2.02    1.78     1.58      1.50   1.49    1.82    1.75    2.14     2.22     22.82
+
+    CNEL EP UNIDAD DE
+ NEGOCIO SANTO DOMINGO
+                                1.79      1.83     1.71      1.62    1.57     1.42      1.38   1.35    1.73    1.54    1.91     1.91     19.76
+
+     CNEL EP UNIDAD DE
+    NEGOCIO GUAYAQUIL
+                               19.67     20.14     19.11    18.31    16.83   14.72     14.05   13.45   17.33   15.70   19.27    19.73    208.30
+
+    CNEL EP UNIDAD DE
+ NEGOCIO GUAYAS-LOS RÍOS
+                                6.44      6.86     6.41      6.02    5.74     5.04      4.96   4.79    5.92    5.49    6.91     7.07     71.65
+
+   E. E. REGIONAL NORTE         1.98      2.04     1.79      1.70    1.59     1.51      1.43   1.46    1.84    1.64    1.95     1.90     20.82
+    CNEL EP UNIDAD DE
+   NEGOCIO SUCUMBÍOS
+                                1.08      1.06     1.01      0.95    0.89     0.76      0.74   0.77    1.10    0.97    1.19     1.18     11.70
+
+          TOTAL                72,64     75,09     70,10    66,51    62,21   54,84     53,40   51,90   67,00   60,88   74,66    74,06    783,30
+
+
+
+                         Tabla N° 2.2: Ingresos por energía vendida en Contratos Regulados (Millones USD).
+                      Table 2.2: Income from Energy Sold under Regulated Contracts (In Millions of US Dollars).
+
+      EMPRESAS
+    GENERADORAS
+                             Ene.      Feb.      Mar.      Abr.     May.     Jun.      Jul.    Ago.    Sep.     Oct.    Nov.      Dic.    Total
+
+   CELEC EP UNIDAD
+     DE NEGOCIO              1.93      1.90      2.10      1.97     1.98     2.23      2.37    2.49    2.48     2.47    2.42      2.44    26.79
+    HIDROAGOYÁN
+
+     ELECAUSTRO              1.08      0.96      1.00      0.93     0.87     0.85      0.85    0.77    0.97     0.86    0.96      0.96    11.07
+     ELECTROQUIL             3.37      5.56      2.93      3.81     2.24     2.63      1.86    1.69    3.32     2.56    4.76      3.46    38.20
+   CELEC EP UNIDAD
+     DE NEGOCIO              9.01      9.07      8.75      8.36     7.30     5.99      5.87    5.70    8.60     7.98    10.48    11.18    98.28
+   TERMOPICHINCHA
+
+  CELEC EP UNIDAD DE
+ NEGOCIO HIDROPAUTE
+                             4.38      4.26      4.57      5.05     5.21     5.22      5.40    5.30    4.65     5.14    4.60      4.63    58.41
+
+   CELEC EP UNIDAD
+     DE NEGOCIO              21.53     20.11     20.12     18.92    19.63    13.29     13.33   14.11   20.59   15.31    18.56    22.34   217.86
+   ELECTROGUAYAS
+
+
+
+
+                                                                                                                                                  39
+         CELEC EP UNIDAD
+           DE NEGOCIO              10.03      10.61      11.29      9.56       9.69       9.23       8.82       9.38       9.25      9.54       10.56      9.79      117.76
+        TERMOESMERALDAS
+
+         INTERVISA TRADE            2.63      5.18       2.92       1.28       1.07       1.33       1.68       0.97       1.57      2.19       5.32       2.11      28.24
+         CELEC EP UNIDAD
+           DE NEGOCIO               2.22      2.25       2.21       2.06       2.12       2.25       2.24       2.22       2.18      2.21       2.21       2.23      26.41
+          HIDRONACIÓN
+
+              EPMAPS                0.14      0.13       0.14       0.14       0.15       0.16       0.16       0.16       0.15      0.14       0.14       0.14       1.75
+        CELEC EP UNIDAD DE
+        NEGOCIO TERMOGAS            6.47      6.00       6.41       6.50       6.53       6.27       6.18       5.72       5.89      6.03       5.91       5.98      73.89
+            MACHALA
+
+              ECOLUZ                0.11      0.08       0.11       0.16       0.19       0.22       0.24       0.22       0.20      0.16       0.13       0.14       1.96
+           HIDROABANICO             0.21      0.12       0.12       0.15       0.11       0.16       0.19       0.18       0.14      0.12       0.14       0.29       1.93
+              LAFARGE               0.02      0.02       0.04       0.06       0.05       0.01       0.02       0.02       0.02      0.06       0.08       0.08       0.46
+        HIDALGO E HIDALGO           0.47      0.47       0.51       0.50       0.51       0.51       0.42       0.32       0.23      0.20       0.16       0.14       4.45
+             ENERMAX                0.27      0.30       0.32       0.31       0.33       0.28       0.26       0.11       0.04      0.03       0.01       0.02       2.29
+           TERMOGUAYAS              7.29      6.78       5.68       5.82       3.51       3.48       2.69       1.89       5.58      4.80       6.82       6.21      60.56
+             GENEROCA               1.48      1.29       0.87       0.93       0.72       0.72       0.81       0.65       1.15      1.07       1.41       1.36      12.46
+                PERÚ                0.00      0.00       0.00       0.00       0.00       0.00       0.00       0.00       0.00      0.00       0.00       0.55       0.55
+               TOTAL               72.64      75.09     70.10      66.51      62.21      54.84      53.40      51.90      67.00      60.88      74.66      74.06    783.30
+
+
+     NOTA: Los ingresos no consideran la devolución del IVA de combustible.                       NOTE: The income does not take fuel VAT refunds into account.
+
+     De igual forma, en las tablas Nos. 2.3 y 2.4 se                                              In the same manner, Tables 2.3 and 2.4, show
+     presentan la compra de energía de las Empresas                                               energy purchases by the Distribution Companies
+     Distribuidoras y la energía vendida por las Empresas                                         and energy sales by the Generating companies
+     Generadoras en los Contratos Regulados.                                                      under Regulated Contracts.
+
+                                         Tabla N° 2.3: Energía comprada mediante Contratos Regulados (GWh).
+                                           Table 2.3: Energy Purchased through Regulated Contracts (GWh).
+
+             EMPRESAS
+          DISTRIBUIDORAS
+                                  Ene.      Feb.       Mar.       Abr.       May.       Jun.        Jul.      Ago.       Sep.       Oct.       Nov.        Dic.      Total
+
+       E. E. AMBATO REGIONAL
+           CENTRO NORTE
+                                 41.51      39.00      43.64      44.69      46.85      46.29      48.65      48.65      43.90      47.71      41.99      43.64      536.51
+
+           E. E. AZOGUES          7.69      7.19       7.96       8.29       8.40       8.49       8.87       9.10       7.12       8.71       7.70       8.10       97.60
+         CNEL EP UNIDAD DE
+         NEGOCIO BOLÍVAR
+                                  5.72      5.30       6.09       6.00       6.32       6.19       6.35       6.37       5.70       6.19       5.49       5.92       71.64
+
+          E. E. PROVINCIAL
+              COTOPAXI
+                                 29.81      29.30      34.78      34.73      36.60      35.33      39.31      37.99      34.71      37.65      32.52      32.06      414.79
+
+        CNEL EP UNIDAD DE
+       NEGOCIO ESMERALDAS
+                                 37.71      34.65      38.57      38.48      41.69      41.29      43.38      43.80      36.83      40.50      35.88      38.03      470.81
+
+         CNEL EP UNIDAD DE
+         NEGOCIO LOS RÍOS
+                                 27.47      25.04      30.34      30.31      33.53      31.44      31.34      31.02      27.88      30.80      27.74      30.62      357.55
+
+         CNEL EP UNIDAD DE
+          NEGOCIO MANABÍ
+                                 116.23    110.83     126.70     127.44     136.15     130.48     135.21     136.25     116.74     128.96     112.49     121.89     1 499.38
+
+         CNEL EP UNIDAD DE
+         NEGOCIO MILAGRO
+                                 48.27      45.01      53.21      48.76      50.51      48.95      49.75      48.83      44.15      46.45      41.89      46.02      571.79
+
+             E. E. QUITO        288.16     268.46     300.24     304.89     321.22     316.15     335.09     328.84     298.90     320.16     286.83     290.33     3 659.26
+       E. E. REGIONAL CENTRO
+                 SUR
+                                 68.30      64.19      71.54      77.47      80.99      80.53      84.62      83.28      75.37      80.21      71.08      74.30      911.89
+
+         E. E. REGIONAL SUR      23.19      21.48      24.30      24.79      26.36      25.83      26.27      26.12      23.63      25.63      22.67      24.25      294.51
+         CNEL EP UNIDAD DE
+          NEGOCIO EL ORO
+                                 67.60      65.77      75.16      77.83      80.19      77.89      78.98      75.05      65.58      70.95      64.51      71.42      870.94
+
+           E. E. RIOBAMBA        24.39      23.10      25.61      25.75      27.39      26.77      28.16      28.46      25.97      27.47      24.29      25.90      313.27
+         CNEL EP UNIDAD DE
+        NEGOCIO SANTA ELENA
+                                 41.85      41.12      47.34      47.69      47.17      46.64      46.86      47.17      39.19      44.92      40.09      44.96      535.02
+
+         CNEL EP UNIDAD DE
+          NEGOCIO SANTO          35.61      33.16      37.89      38.34      41.69      41.56      43.04      42.67      37.47      39.79      35.85      38.72      465.78
+             DOMINGO
+
+        CNEL EP UNIDAD DE
+        NEGOCIO GUAYAQUIL
+                                 390.82    364.18     422.36     433.72     446.04     431.72     438.06     424.90     375.43     405.23     361.67     400.26     4 894.38
+
+         CNEL EP UNIDAD DE
+        NEGOCIO GUAYAS-LOS       127.74    124.14     141.44     142.45     152.49     148.28     155.21     151.72     127.91     141.33     129.50     143.10     1 685.30
+               RÍOS
+
+        E. E. REGIONAL NORTE     39.21      36.92      39.57      40.29      42.25      44.30      44.56      46.03      39.93      42.05      36.65      38.55      490.32
+         CNEL EP UNIDAD DE
+        NEGOCIO SUCUMBÍOS
+                                 21.46      19.21      22.25      22.49      23.59      22.23      23.26      24.23      23.70      24.86      22.40      23.99      273.67
+
+               TOTAL            1 442.74   1 358.06   1 549.00   1 574.42   1 649.40   1 610.36   1 666.97   1 640.47   1 450.11   1 569.59   1 401.23   1 502.05   18 414.40
+
+
+
+
+40
+                                    Tabla N° 2.4: Energía vendida mediante Contratos Regulados (GWh).
+                                            Table 2.4: Energy Sold through Regulated Contracts (GWh).
+
+
+ EMPRESAS GENERA-
+                        Ene.       Feb.        Mar.       Abr.      May.        Jun.         Jul.      Ago.        Sep.       Oct.       Nov.       Dic.       Total
+      DORAS
+
+ CELEC EP UNIDAD DE
+  NEGOCIO HIDROA-      179.27     142.95      225.51     145.83     145.22     238.93      270.01      293.99     250.99     230.61     198.68     210.18    2 532.17
+      GOYÁN
+
+    ELECAUSTRO         26.86      17.18       26.33      23.57      20.72      22.94        23.59      22.92      18.64      23.01      22.55      20.49      268.80
+    ELECTROQUIL        20.57      45.43       15.94      28.13       9.66      14.73        6.22        5.93      26.64      18.06      47.81      29.52      268.66
+ CELEC EP UNIDAD DE
+ NEGOCIO TERMOPI-      101.93     96.88       97.83      87.26      69.83      43.28        39.43      38.10      87.65      77.10      114.82     128.10     982.21
+      CHINCHA
+
+  CELEC EP UNIDAD
+ DE NEGOCIO HIDRO-     292.45     232.62      388.63     620.38     694.18     685.03      756.06      704.14     377.43     623.98     351.33     368.56    6 094.77
+       PAUTE
+
+ CELEC EP UNIDAD DE
+ NEGOCIO ELECTRO-      285.05     268.72      269.80     237.77     255.81     132.51      128.12      155.47     259.11     184.72     229.41     297.74    2 704.22
+      GUAYAS
+
+ CELEC EP UNIDAD DE
+ NEGOCIO TERMOES-      167.06     169.10      182.85     147.91     156.75     146.98      134.44      150.85     146.02     132.81     103.36     136.44    1 774.55
+     MERALDAS
+
+  INTERVISA TRADE      17.74      45.95       19.79       3.12       0.90       3.29        6.76        0.00       6.48      12.94      46.31      11.63      174.93
+  CELEC EP UNIDAD
+ DE NEGOCIO HIDRO-     92.77      103.06      91.53      40.18      76.05      109.60      102.63      100.05     54.27      55.24      53.13      55.35      933.87
+      NACIÓN
+
+      EPMAPS            5.93       4.41        5.58       5.64      10.04      12.37        12.49      12.33      11.24       8.89       7.97       8.85      105.73
+ CELEC EP UNIDAD DE
+  NEGOCIO TERMO-       139.78     128.40      136.29     141.14     145.80     137.02      132.78      117.90     128.31     131.66     128.49     129.93    1 597.50
+    GAS MACHALA
+
+      ECOLUZ            2.09       1.56        2.08       3.18       3.71       4.35        4.68        4.51       4.02       3.28       2.69       2.83      38.97
+   HIDROABANICO         4.12       2.42        2.32       2.95       2.08       3.10        3.76        3.83       3.01       2.48       2.95       6.21      39.25
+      LAFARGE           0.44       0.35        0.71       1.01       0.85       0.10        0.36        0.47       0.31       1.14       1.50       1.46       8.71
+ HIDALGO E HIDALGO      9.08       9.25       10.01       9.93       9.94      10.09        8.13        5.82       3.79       3.23       2.42       1.89      83.59
+     ENERMAX            5.09       5.60        6.07       5.92       6.27       5.38        4.94        2.24       0.78       0.69       0.26       0.39      43.62
+   TERMOGUAYAS         77.04      70.89       58.83      60.77      34.56      33.70        24.94      15.82      59.37      48.92      72.75      65.60      623.18
+     GENEROCA          15.50      13.28        8.90       9.74       7.02       6.97        7.62        6.10      12.03      10.83      14.80      14.15      126.94
+       PERÚ             0.00       0.00        0.00       0.00       0.00       0.00        0.00        0.00       0.00       0.00       0.00      12.72      12.72
+       TOTAL          1 442.74   1 358.06    1 549.00   1 574.42   1 649.40   1 610.36    1 666.97    1 640.47   1 450.11   1 569.59   1 401.23   1 502.05   18 414.40
+
+
+
+
+2.2.3. CONTRATO CON EL PERÚ                                                             2.2.3.       CONTRACT WITH PERU
+
+Con fecha 24 de enero del 2014 se suscribió                                             On January 24, 2014, the “Electricity Supply
+el contrato de “Suministro de electricidad entre                                        between EDEGEL S.A. (Peru) and the Public
+EDEGEL S.A.A. (Perú) y la Empresa Pública                                               Strategic Electricity Corporation of Ecuador CELEC
+Estratégica Corporación Eléctrica del Ecuador                                           EP” contract was signed in order to increase
+CELEC EP”, con el objeto de incrementar las                                             Ecuadorian electricity system reserves, given the
+reservas del sistema eléctrico ecuatoriano ante la                                      offline status of the Paute-Molino power plant for
+salida de la central Paute-Molino, para la ejecución                                    performance of interconnection works with the
+de los trabajos de interconexión con el proyecto                                        Sopladora project.
+Sopladora.
+                                                                                        To settle energy figures (kWh), measurements from
+Para la liquidación los datos energéticos (kWh),                                        the exporter busbar are used. Table 2.5 shows the
+se toma en cuenta la medición realizada en barra                                        results of energy imports in millions of dollars, as
+del exportador. En la tabla N° 2.5 se muestran los                                      well as the average price for these transactions.
+resultados de la importación en energía y millones
+de dólares, así como el precio medio de estas
+transacciones.
+
+
+
+
+                                                                                                                                                                         41
+                                  Tabla N° 2.5: Transacciones con el Perú (GWh, Millones USD y ctvs.USD).
+                            Table 2.5: Transactions with Peru (in GWh, Millions of US Dollars, and US Dollar Cents).
+
+
+
+                                                                                            PERÚ
+                 Importación
+                                               Energía (GWh)           Liquidación (Millones USD)             Precio medio ctvs.USD/kWh
+
+                     Dic.                           12.72                            0.55                                   4.32
+                   TOTAL                             12.72                           0.55                                   4.32
+
+
+
+     2.2.4. ESTRUCTURA DE TIPO DE CONTRATOS                                        2.2.4.     CONTRACT TYPE STRUCTURES
+
+     Los contratos son de naturaleza financiera y                                  The contracts are financial in nature and do not
+     no afectan al despacho económico. Se pueden                                   affect the economic dispatch. The following cost
+     comprometer los siguientes rubros: Costo Fijo,                                types can be negotiated: Fixed Cost, Variable Cost,
+     Costo Variable, Costo Variable Adicional y Potencia                           Additional Variable Cost, and Payable Power:5
+     Remunerada5.
+
+     Los Contratos Regulados son suscritos por todas                               The Regulated Contracts are signed by all
+     las Empresas Distribuidoras con las siguientes                                Distribution Companies in the following manner:
+     modalidades:
+
+           TIPO                                    RUBROS COMPROMETIDOS                                                SUSCRIPTORES
+                                                                                                                    Generadores Estatales
+             1                                       Costo Fijo + Costo Variable.                                    Generadores Privados
+                                                                                                                   Autoproductores Públicos
+             2                                               Costo Variable.                                       Autoproductores Privados
+             3                  Potencia Remunerable + Costo Variable + Costo Variable Adicional.                    Generadores Privados
+
+
+
+
+     Adicionalmente, y por fuera del esquema de                                    In addition, and outside of the regulated contract
+     contratación regulada, están los contratos de libre                           realm, are the freely agreed contracts that may be
+     acuerdo que pueden suscribir los Generadores                                  signed by the Private Generators or the Private
+     Privados o los Autoproductores Privados con los                               Autoproducers with the Major Consumers.
+     Grandes Consumidores.
+                                                                                   Table 2.6 shows the energy by contract type and
+     En la tabla N° 2.6 se presenta la energía por tipo                            Figure 2.4 shows the share of each contract type in
+     de contrato y en la figura N° 2.4 se muestra la                               the energy total.
+     participación que tiene cada tipo de contrato en el
+     total de la energía.
+
+     5   RUBROS A COMPROMETER EN CONTRATOS REGULADOS
+     •   COSTO FIJO: Se reconoce una anualidad que cubre los costos fijos (que no dependen de la producción). Esta anualidad la distribuye
+         CENACE mensualmente como parte del proceso de liquidación.
+     •   COSTO VARIABLE: Corresponde al Costo Variable de Producción, CVP, declarado mensualmente por los Generadores con apego a la
+         Regulación No. CONELEC – 003/03.
+     •   COSTO VARIABLE ADICIONAL: Es un valor propuesto por los Generadores Privados en el proceso de negociación, que es liquidado
+         de acuerdo con la producción de energía eléctrica medida. El CONELEC puede establecer valores referenciales, los mismos que serán
+         informados a los entes responsables de la negociación de los Contratos Regulados.
+     •   POTENCIA REMUNERADA: Corresponde a la Potencia Remunerable Puesta a Disposición de cada unidad o planta de generación, que es
+         calculada conforme lo establecido en la Regulación No. CONELEC - 003/04 “Cálculo de la Potencia Remunerable Puesta a Disposición”.
+
+     5   NEGOTIATED COST TYPES IN REGULATED CONTRACTS
+     •   FIXED COST: An annual fee is paid that covers the fixed costs (that do not depend on production). This annual fee is allocated monthly by
+         CENACE as part of its settlement process.
+     •   VARIABLE COST: Corresponds to the Variable Production Cost – CVP – declared on a monthly basis by the Generators according to
+         CONELEC Regulation No. 003/03 in effect, or any substitute thereof.
+     •   ADDITIONAL VARIABLE COST: Is a value proposed by the private generators during the negotiation process, which is settled according to
+         measured electric energy production. CONELEC may establish referential values, which shall be notified to all entities responsible for the
+         negotiation of regulated contracts.
+         PAYABLE POWER: Corresponds to the Payable Power Made Available of each unit or generating plant, which is calculated according to what
+         is stipulated in CONELEC Regulation No. 003/04 “Calculation for Payable Power Made Available”.
+
+
+
+
+42
+                                           Tabla N° 2. 6: Energía por tipo de Contratos Regulados (GWh).
+                                                   Table 2.6: Energy by Regulated Contract Type (GWh).
+
+
+   TIPO DE
+                    Ene.       Feb.         Mar.        Abr.       May.       Jun.       Jul.       Ago.         Sep.         Oct.          Nov.      Dic.       Total
+  CONTRATO
+
+
+ Contrato Tipo 1   1 329.39   1 254.70    1 460.08     1 480.92   1 584.97   1 546.69   1 612.53   1 601.68    1 366.79     1 499.02   1 303.86      1 409.51   17 450.14
+
+ Contrato Tipo 2    11.73       9.94        11.18       13.06      12.91      12.92      13.75       9.56        6.71         6.31          6.19       9.68      123.93
+
+ Contrato Tipo 3    101.62     93.43        77.74       80.44      51.52      50.75      40.69      29.24        76.61        64.27         91.18     82.86      840.34
+
+     Total         1 442.74   1 358.06    1 549.00     1 574.42   1 649.40   1 610.36   1 666.97   1 640.47    1 450.11     1 569.59   1 401.23      1 502.05   18 414.40
+
+
+
+
+                                           Contrato Tipo 2                                                                Contrato Tipo 3
+                                               0.67%                                                                          4.56%
+
+
+
+
+                                                                                                               Contrato Tipo 1
+                                                                                                                  94.76%
+
+
+
+                                          Figura N° 2.4: Participación energética por tipo de contratos (%).
+                                                      Figure 2.4: Energy Share by Contract Type (%).
+
+
+En la tabla N° 2.7 se presenta la liquidación por                                           Table 2.7 presents settlements by contract type,
+tipo de contrato y en la figura N° 2.5 la participación                                     and Figure 2.5, the share that each contract type
+que tiene cada tipo de contrato en el total de la                                           has in the total annual settlement.
+liquidación del año.
+
+
+                                         Tabla N° 2. 7 : Liquidación de Contratos Regulados (Millones USD)
+                                         Table 2.7: Regulated Contract Settlement (in Millions of US Dollars).
+
+   TIPO DE
+                     Ene.       Feb.        Mar.         Abr.       May.       Jun.       Jul.       Ago.        Sep.          Oct.         Nov.       Dic.       Total
+  CONTRATO
+
+    Contrato
+                     62.79      66.03        62.45       58.57      56.81      49.46      48.77      48.51        59.65        54.44         65.91     65.82
+     Tipo 1                                                                                                                                                      699.21
+    Contrato
+                      0.61       0.52        0.58         0.68       0.67       0.67       0.71       0.45        0.32          0.30         0.30       0.46       6.28
+     Tipo 2
+    Contrato
+                      9.24       8.54        7.07         7.26       4.73       4.71       3.92       2.95        7.03          6.13         8.45       7.78      77.81
+     Tipo 3
+      Total          72.64      75.09        70.10       66.51      62.21      54.84      53.40      51.90        67.00        60.88         74.66     74.06     783.30
+
+
+
+                                                                                                            Contrato Tipo 3
+                                            Contrato Tipo 2                                                     9.93%
+                                                0.80%
+
+
+
+
+                                                                                                            Contrato Tipo 1
+                                                                                                               89.26%
+
+
+
+
+                                          Figura N° 2.5: Participación energética por tipo de contratos (%).
+                                                     Figure 2.5: Settlement Share by Contract Type (%).
+
+
+                                                                                                                                                                            43
+     2.3.        OTRAS TRANSACCIONES                                                                 2.3.       REMAINING TRANSACTIONS
+
+     Durante el año 2014, el volumen total de otras                                                  During year 2014, the volume of the remaining
+     transacciones fue de 321,81 millones de dólares.                                                transactions amounted to 321.81 million dollars.
+     El promedio mensual de estas transacciones                                                      The average monthly transactions amounted to
+     corresponde a 26,82 millones de dólares. El                                                     26.82 million dollars. The maximum volume was
+     volumen máximo se realizó en noviembre por un                                                   reached in November, with an amount of 35.52
+     valor de 35,52 millones de dólares y el mínimo en                                               million dollars, and the minimum was in August at
+     agosto, que alcanzó los 17,97 millones de dólares.                                              17.97 million dollars.
+
+     En la figura N° 2.6 se presentan los valores                                                    Figure 2.6 presents the monthly amounts for the
+     mensuales de otras transacciones en GWh (desde                                                  remaining transactions in GWh (from the generation
+     el punto de vista de la generación) y en millones de                                            perspective) and in millions of dollars.
+     dólares.
+
+                                      39.00                                                                                                                   390.00
+
+
+                                      33.00                                                                                                                   330.00
+
+                           Millones
+                                                                                                                                                                       GWh
+                                      27.00                                                                                                                   270.00
+                            USD
+                                      21.00                                                                                                                   210.00
+
+
+                                      15.00                                                                                                                   150.00
+                                                 Ene.      Feb.      Mar.   Abr.     May.     Jun.     Jul.   Ago.     Sep.     Oct.      Nov.      Dic.
+                           MILLONES USD         33.19 30.29 25.30 25.19 22.13 20.34 19.57 17.97 28.94 28.07 35.52 35.30
+                           GWh/día              329.05 272.07 274.44 232.54 218.71 185.95 173.25 161.63 263.28 252.40 347.93 344.51
+
+
+
+                                      Figura N° 2. 6: Montos mensuales por otras transacciones (Millones USD y GWh).
+                            Figure 2.6: Monthly Amounts for Remaining Transactions (in Millions of US Dollars and GWh).
+
+
+
+
+     En las tablas Nos. 2.8 y 2.9 se muestra la distribución                                         Tables 2.8 and 2.9 show the monthly distribution
+     mensual que existe dentro de otras transacciones,                                               for the remaining transactions, in energy and in
+     en energía y millones de dólares, respectivamente.                                              millions of dollars, respectively.
+
+
+                                                Tabla N° 2. 8 : Distribución energética de otras transacciones (GWh).
+                                                Table 2.8: Energy Distribution for the Remaining Transactions (GWh).
+
+       OTRAS TRANSAC-
+                                        Ene.       Feb.      Mar.       Abr.       May.      Jun.     Jul.     Ago.     Sep.      Oct.       Nov.          Dic.     Total
+           CIONES
+
+                  TIE.                            81.52      60.69      28.27      21.84     22.19    22.92    16.28    84.61     63.99                             824.16
+                                       146.80                                                                                               138.38     136.67
+      Generación no conven-
+                                        33.84     44.28      50.49      51.42      48.32     47.61    55.98    66.81    68.24     69.86      66.29         65.04    668.18
+             cional.
+       Generación no escin-
+                                                                                             84.83    65.96    51.06    82.43     91.14                            1 207.81
+              dida.                    117.18    116.26     129.66     120.97   114.61                                                      116.21     117.50
+       Generación Autopro-
+                                        48.90     44.35      50.35      50.57      56.88     63.12    75.64    83.67    88.65     84.26      83.51         84.57    814.46
+         ductores (neta).
+      Excedente de Autopro-
+                                        17.66     14.34      16.75      18.70      22.95     31.80    47.25    56.19    60.66     56.85      56.45         59.27    458.86
+           ductores.
+       Consumos propios de
+                                        31.76     30.25      33.90      32.15      34.09     32.24    28.83    27.97    28.40     28.92      28.06         26.18    362.74
+         Autoproductores.
+      Déficit Autoproductores.         - 0.52     - 0.24    - 0.31     - 0.28   - 0.16      - 0.91   - 0.45   - 0.49   - 0.40    - 1.50     - 1.00     - 0.88      - 7.14
+            Déficit contratos.          0.00       0.00      0.00       0.00       0.00      0.00     0.00     0.00     0.00      0.00       0.00          0.00      0.00
+
+                 TOTAL                 329.05    272.07     274.44     232.54   218.71      185.95   173.25   161.63   263.28    252.40     347.93     344.51      3 055.75
+
+
+
+
+44
+                          Tabla N° 2. 9 : Distribución de la liquidación de otras transacciones (Millones USD).
+                     Table 2.9: Settlement Distribution for the Remaining Transactions (in Millions of US Dollars).
+
+      OTRAS
+                           Ene.      Feb.      Mar.      Abr.       May.       Jun.       Jul.      Ago.      Sep.      Oct.      Nov.      Dic.       Total
+  TRANSACCIONES
+         TIE.              14.70     9.98      6.00      6.41       5.23       5.01       3.43      2.19      8.83      8.49      12.82     12.78     95.86
+    Generación no
+                           2.55      3.11      3.55      3.76       3.45       3.95       5.00      5.73      6.51      6.62      6.66      6.60      57.49
+    convencional.
+ IVA de combustibles.      3.76      4.12      3.52      3.14       2.85       2.04       1.91      1.79      3.16      2.51      3.58      3.60      35.95
+     Servicios
+                           -0.09     -0.10     -0.11     -0.11      -0.13      -0.25      -0.31     -0.21     -0.14     -0.18     -0.16     -0.17     -1.97
+  complementarios.
+    Generación no
+                           6.97      7.75      6.86      6.50       5.22       4.09       4.04      3.03      5.17      5.24      7.04      6.77      68.68
+     escindida .
+ Tarifa de transmisión.    5.31      5.43      5.48      5.50       5.52       5.50       5.50      5.44      5.42      5.40      5.60      5.72      65.80
+        TOTAL              33.19     30.29     25.30     25.19     22.13       20.34     19.57      17.97     28.94     28.07     35.52     35.30     321.81
+
+
+En la tabla N° 2.10 constan los pagos de las                                             Table 2.10 consists of Distribution Company
+Empresas Distribuidoras y exportaciones que                                              and Exportation payments which include: Non-
+incluyen: generación no convencional, IVA de                                             conventional Generation, Fuel VAT, International
+combustibles, TIE, tarifa fija, pérdidas, reactivos y                                    Electricity Transactions - TIE, Fixed Rate, Losses,
+reconciliaciones.                                                                        Reactive Energy and Reconciliations.
+
+  Tabla N° 2. 10: Pagos por generación no convencional, IVA de combustibles, TIE, tarifa fija, pérdidas, reactivos y reconciliaciones (Millones USD).
+           Table 2.10: Payments for Non-conventional Generation, Fuel VAT, TIE, Fixed Rate, Losses, Reactive Energy and Reconciliations
+                                                                 (in millions of US Dollars).
+
+
+        EMPRESA              Ene.      Feb.      Mar.      Abr.        May.      Jun.       Jul.      Ago.      Sep.      Oct.      Nov.      Dic.     Total
+ E. E. AMBATO REGIONAL
+                              0.77      0.67      0.54      0.56        0.51      0.48       0.46      0.44      0.73      0.71      0.86      0.84     7.55
+     CENTRO NORTE
+
+      E. E. AZOGUES           0.14      0.12      0.09      0.10        0.09      0.08       0.08      0.08      0.12      0.12      0.16      0.15     1.33
+   CNEL EP UNIDAD DE
+                              0.11      0.09      0.08      0.08        0.07      0.07       0.06      0.06      0.10      0.09      0.12      0.12     1.04
+   NEGOCIO BOLÍVAR
+
+ E. E. PROVINCIAL COTO-
+                              0.55      0.48      0.40      0.40        0.37      0.34       0.35      0.33      0.58      0.55      0.67      0.63     5.64
+          PAXI
+
+ CNEL EP UNIDAD DE NE-
+                              0.69      0.58      0.46      0.45        0.43      0.40       0.38      0.37      0.60      0.59      0.73      0.72     6.40
+  GOCIO ESMERALDAS
+
+   CNEL EP UNIDAD DE
+                              0.50      0.42      0.36      0.36        0.35      0.31       0.29      0.27      0.46      0.45      0.56      0.58     4.92
+   NEGOCIO LOS RÍOS
+
+   CNEL EP UNIDAD DE
+                              2.10      1.80      1.48      1.48        1.36      1.26       1.17      1.13      1.88      1.83      2.26      2.27     20.04
+    NEGOCIO MANABÍ
+
+   CNEL EP UNIDAD DE
+                              0.87      0.74      0.62      0.57        0.51      0.47       0.44      0.43      0.73      0.67      0.85      0.86     7.75
+   NEGOCIO MILAGRO
+
+       E. E. QUITO            5.27      4.49      3.60      3.68        3.34      3.18       3.03      2.85      4.88      4.65      5.84      5.57     50.38
+ E. E. REGIONAL CENTRO
+                              1.27      1.08      0.87      0.95        0.86      0.81       0.77      0.72      1.26      1.19      1.47      1.43     12.68
+           SUR
+
+   E. E. REGIONAL SUR         0.43      0.36      0.30      0.31        0.28      0.27       0.25      0.24      0.40      0.38      0.47      0.46     4.14
+   CNEL EP UNIDAD DE
+                              1.22      1.08      0.88      0.90        0.81      0.75       0.70      0.64      1.07      1.02      1.31      1.34     11.71
+    NEGOCIO EL ORO
+
+     E. E. RIOBAMBA           0.45      0.39      0.32      0.32        0.29      0.28       0.26      0.25      0.43      0.41      0.50      0.50     4.41
+  CNEL EP UNIDAD DE
+                              0.76      0.67      0.57      0.55        0.47      0.45       0.41      0.40      0.64      0.64      0.81      0.85     7.22
+ NEGOCIO SANTA ELENA
+
+ CNEL EP UNIDAD DE NE-
+                              0.65      0.55      0.45      0.46        0.43      0.41       0.39      0.37      0.62      0.59      0.73      0.73     6.37
+ GOCIO SANTO DOMINGO
+
+   CNEL EP UNIDAD DE
+                              7.03      6.04      4.99      5.09        4.54      4.23       3.95      3.66      6.13      5.81      7.33      7.57     66.36
+  NEGOCIO GUAYAQUIL
+
+   CNEL EP UNIDAD DE
+  NEGOCIO GUAYAS-LOS          2.29      2.02      1.64      1.64        1.51      1.42       1.34      1.26      2.07      2.01      2.61      2.69     22.50
+         RÍOS
+
+  E. E. REGIONAL NORTE        0.73      0.64      0.49      0.50        0.45      0.45       0.42      0.41      0.66      0.63      0.75      0.74     6.86
+   CNEL EP UNIDAD DE
+                              0.40      0.32      0.27      0.28        0.25      0.23       0.22      0.21      0.41      0.37      0.46      0.46     3.89
+  NEGOCIO SUCUMBÍOS
+
+  EXPORTACIONES CO-
+                              0.00      0.00      0.01      0.02        0.01      0.36       0.58      0.83      0.00      0.11      0.00      0.00     1.94
+       LOMBIA
+
+         TOTAL               26.22     22.54     18.44     18.69       16.92     16.24      15.53     14.94     23.77     22.83     28.49     28.53    253.13
+
+
+
+
+                                                                                                                                                                45
+     2.4.   PRECIOS MEDIOS                                                        2.4.            MEAN PRICES
+
+     En el año 2014, el precio mensual medio para los                             In year 2014, the mean monthly price for Regulated
+     Contratos Regulados fue de 4,25 ctvs.USD/kWh y                               Contracts was 4.25 US Dollar cents/kWh and 10.70
+     de 10,70 ctvs.USD/kWh para otras transacciones.                              US Dollar Cents/kWh for all remaining transactions.
+     El mayor precio medio en Contratos Regulados                                 The highest mean price in Regulated Contracts
+     fue de 5,53 ctvs.USD/kWh, en el mes de febrero                               was 5.53 US Dollar Cents/kWh in the month of
+     y, el mínimo de 3,16 ctvs.USD/kWh, en el mes de                              February, and the lowest was 3.16 US Dollar
+     agosto; en cuanto a otras transacciones, el mayor                            Cents/kWh in the month of August, while in the
+     precio medio fue de 14,99 ctvs.USD/kWh, en el                                remaining transactions, the highest average price
+     mes de junio y, el mínimo de 8,60 ctvs.USD/kWh,                              was 14.99 US Dollar Cents/kWh in June and the
+     en el mes de diciembre.                                                      lowest was 8.60 US Dollar Cents/kWh in the month
+                                                                                  of December.
+     En la figura N° 2.7 se presentan los precios medios
+     mensuales en Contratos Regulados, y en otras                                 Figure 2.7 presents the mean monthly prices
+     transacciones, en ctvs.USD/kWh.                                              in Regulated Contracts, and in the remaining
+                                                                                  transactions, in US Dollar Cents/kWh.
+
+                             16.00
+
+
+
+                             12.00
+
+
+
+
+             ctvs. USD/kWh
+                              8.00
+
+
+
+                              4.00
+
+
+
+                              0.00
+                                     Ene.      Feb.    Mar.     Abr.   May.     Jun.       Jul.     Ago.    Sep.    Oct.    Nov.   Dic.
+        Otras transacciones          10.39     10.94   9.21    12.73   12.68   14.99     14.96      13.28   10.09   11.57   8.67   8.60
+        Contratos Regulados          5.03      5.53    4.53    4.22     3.77    3.41       3.20      3.16   4.62    3.88    5.33   4.93
+
+
+                                        Figura N° 2. 7 : Precios medios mensuales totales (ctvs.USD/kWh).
+                                            Figure 2.7 : Total Mean Monthly Prices (in US Dollar Cents/kWh).
+
+
+
+     2.4.1. COSTO MARGINAL                                                        2.4.1.          MARGINAL COSTS
+
+     El promedio del costo marginal diario en el período                          The average daily marginal costs for the period
+     enero - diciembre fue de 6,04 ctvs.USD/kWh. En la                            January - December was 6.04 US Dollar Cents/
+     figura N° 2.8 se muestra la evolución de los costos                          kWh. Figure 2.8 shows the variations in monthly
+     marginales mensuales promedio.                                               average marginal costs.
+
+     Los costos marginales en la barra de referencia                              The system marginal costs sanctioned during this
+     sancionados durante este año presentan                                       year showed differences beween the maximum
+     variaciones entre valores máximos diarios de 8,57                            daily amounts of 8.57 US Dollar Cents/kWh
+     ctvs.USD/kWh (febrero) y valores mínimos diarios                             (February) and minimum daily values of 2.84 US
+     de 2,84 ctvs.USD/kWh (julio).                                                Dollar Cents/kWh (July).
+
+
+
+
+46
+                                      9.00
+
+
+
+                                      6.00
+
+
+
+
+           ctvs. USD/kWh
+                                      3.00
+
+
+
+                                      0.00
+                                                Ene.      Feb.       Mar.     Abr.    May.     Jun.           Jul.      Ago.     Sep.   Oct.     Nov.      Dic.
+       COSTO MARGINAL                           7.58      8.57       6.92     7.13    5.32    3.65        2.84          3.20     6.81   5.27     7.91      7.28
+
+
+
+         Figura N° 2. 8: Costos marginales mensuales promedio de la energía en la barra de referencia (ctvs.USD/kWh).
+                                       Figure 2.8: Average Marginal Energy Costs at Reference Busbar (US Dollar Cents/kWh).
+
+
+
+En la tabla N° 5.8 y figura N° 5.14 del capítulo quinto                                         Table 5.8 and Figure 5.14 of Chapter Five show the
+se muestran los costos marginales mensuales                                                     average monthly Marginal Costs for the period 1999
+promedio en el período comprendido entre los años                                               through 2014.
+1999 y 2014.
+
+
+2.5.      GENERACIÓN NO CONVENCIONAL                                                            2.5.             NON-CONVENTIONAL GENERATION
+
+2.5.1. MONTOS                                                                                   2.5.1.           AMOUNTS
+
+Durante el año 2014, el volumen total transado en                                               During year 2014, the total volume sold in non-
+generación no convencional fue de 57,16 millones                                                conventional generation was 57.16 million dollars,
+de dólares, correspondiente a 671,26 GWh. El                                                    corresponding to 671.26 GWh.         The average
+promedio mensual de transacciones fue de 4,76                                                   monthly transactions correspond to 4.76 million
+millones de dólares. El volumen máximo se realizó                                               dollars. The maximum volume was reached in
+en noviembre por un valor de 6,62 millones de                                                   November for an amount of 6.62 million dollars, and
+dólares y, el mínimo, en enero que alcanzó los 2,55                                             the minimum was in January at 2.55 million dollars.
+millones de dólares.
+                                                                                                Figure 2.9 presents the monthly amounts for non-
+En la figura N° 2.9 se presentan los valores                                                    conventional generation in GWh and in millions of
+mensuales por generación no convencional en                                                     dollars, and Table 2.10 shows the average non-
+GWh y en millones de dólares, y en la tabla N° 2.10                                             conventional generation prices.
+se muestran los precios medios para la generación
+no convencional.
+
+                                              8.00                                                                                                      80.00
+
+
+                                              6.50                                                                                                      60.00
+
+                           Millones
+                                              5.00                                                                                                      40.00
+                            USD
+                                              3.50                                                                                                      20.00
+
+
+                                              2.00                                                                                                      0.00
+                                                       Ene.   Feb.     Mar.    Abr.   May.   Jun.      Jul.      Ago.     Sep.   Oct.   Nov.   Dic.
+                            MILLONES USD               2.55   3.11     3.55   3.76    3.45   3.86     4.97       5.70     6.47   6.57   6.62   6.56
+                            GWh                        34.64 44.28 50.49 51.84 48.77 47.74 56.18 66.85 68.24 69.90 66.76 65.59
+
+
+
+
+                                             Figura N° 2. 9 : Montos mensuales por generación no convencional (Millones USD).
+                                       Figure 2.9: Monthly Amounts for Non-Conventional Generation (in millions of US Dollars).
+
+
+
+
+                                                                                                                                                                  47
+                           Tabla N° 2. 11: Precios medios para la generación no convencional (ctvs.USD/kWh).
+                              Table 2.11 Mean Non-Conventional Generation Prices (US Dollar Cents/kWh).
+
+            GENERADORES           Ene.     Feb.    Mar.    Abr.         May.    Jun.       Jul.   Ago.    Sep.    Oct.    Nov.    Dic.    Total
+      ALTGENOTEC                                                                40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+      BRINEFORCORP                                                                                                40.03   40.03   40.03   40.03
+      ELECAUSTRO                  6.88     6.88    6.88    6.88         6.88    6.88       6.88   6.92    6.96    6.96    6.97    6.98    6.91
+      ECOELECTRIC                                                               9.43       9.35   9.40    9.41    9.40    9.51    9.56    9.43
+      ECUDOS                                                                               9.71   9.61    9.65    9.67    9.65    9.70    9.66
+      ELECTRISOL                           40.03   40.03   40.03        40.03   40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+      EPMAPS                               7.17    7.17    7.17         7.17    7.17       7.17   7.17    7.17    7.17    7.17    7.17    7.17
+      ENERSOL                 40.03        40.03   40.03   40.03        40.03   40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+      E. E. REGIONAL
+      NORTE                                                7.17         7.17    7.17       7.17   7.17    7.17    7.17    7.17    7.17    7.17
+      EPFOTOVOLTAICA          40.03        40.03   40.03   40.03        40.03   40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+      GENRENOTEC                                                                40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+      GRANSOLAR                                                                           40.03   40.03   40.03   40.03   40.03   40.03   40.03
+
+      CELEC EP UNIDAD DE
+      NEGOCIO GENSUR              9.13     9.13    9.13    9.13         9.13    9.13       9.13   9.13    9.13    9.13    9.13    9.13    9.13
+      GONZAENERGY                                                                                                         40.03   40.03   40.03
+      HIDROIMBABURA               7.17     7.17    7.17    7.17         7.17    7.17       7.17   7.17                    7.17    7.17    7.17
+      CELEC EP UNIDAD DE
+      NEGOCIO HIDROLI-
+      TORAL                       6.21     6.21    6.21    6.21         6.21    6.21       6.21   6.21    6.21    6.21                    6.21
+      HIDRONACIÓN                                                                                                         6.21    6.21    6.21
+      LOJAENERGY                                                                                                          40.03   40.03   40.03
+      RENOVALOJA                                                                                                          40.03   40.03   40.03
+      SANSAU                                                                    40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+      SAN CARLOS                                                                10.23     10.23   6.63    9.54    9.56    9.55    9.59    9.22
+      SABIANGO                                                                                                            40.03   40.03   40.03
+      SOLCHACRAS                                                                                                          40.03   40.03   40.03
+      SOLHUAQUI                                                                                                           40.03   40.03   40.03
+      SOLSANTROS                                                                                                          40.03   40.03   40.03
+      SANERSOL                                                                                                            40.03   40.03   40.03
+      SOLSANTONIO                                                                                                         40.03   40.03   40.03
+
+      SAN PEDRO                                                                                                           40.03   40.03   40.03
+
+      SRENERGY                                                                                                            40.03   40.03   40.03
+
+      SARACAYSOL                                                                                                          40.03   40.03   40.03
+
+      PARAGACHI               40.03        40.03   40.03   40.03        40.03   40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+
+      WILDTECSA                                                                 40.03     40.03   40.03   40.03   40.03   40.03   40.03   40.03
+               TOTAL              7.35     7.03    7.03    7.24         7.07    8.27       8.91   8.58    9.55    9.46    9.97    10.06   8.58
+
+
+     En las figura N° 5.15 del capítulo quinto constan:                                 Figure 5.15 of Chapter Five contains information
+     la energía y las transacciones económicas para la                                  regarding: energy and commercial transactions for
+     generación no convencional entre los años 2004 -                                   non-conventional generation from years 2004 to
+     2014.                                                                              2014.
+
+     2.6.     TRANSACCIONES              INTERNACIONALES           DE                   2.6.      INTERNATIONAL ELECTRICITY TRANSACTIONS, TIE
+              ELECTRICIDAD, TIE
+                                                                                        2.6.1.    AMOUNTS
+     2.6.1. MONTOS
+                                                                                        In year 2014, the energy negotiated in TIE was
+     En el año 2014, la energía transada en las TIE fue                                 824.16 GWh for imports, while exports were 46.86
+     de 824,16 GWh para las importaciones, mientras                                     GWh, as is shown in Table 2.12.
+     que para las exportaciones fue de 46,86 GWh,
+     como se muestra en la tabla N° 2.12.
+
+
+
+48
+                                                     Tabla N° 2. 12 : Energía transada en las TIE (GWh).
+                                                     Table 2.12: Energy Negotiated through TIE (GWh).
+                                  GWh                                         Importación                                Exportación
+                                  Ene.                                          146.80                                      0.02
+                                  Feb.                                             81.52                                    0.03
+                                  Mar.                                             60.69                                    0.12
+                                  Abr.                                             28.27                                    0.19
+                                  May.                                             21.84                                    0.05
+                                  Jun.                                             22.19                                    8.15
+                                  Jul.                                             22.92                                    13.87
+                                  Ago.                                             16.28                                    20.71
+                                  Sep.                                             84.61                                    0.05
+                                  Oct.                                             63.99                                    3.63
+                                  Nov.                                          138.38                                      0.00
+                                  Dic.                                          136.67                                      0.04
+                           TOTAL                                                824.16                                      46.86
+
+
+El monto total de ingresos por exportación de                                         The total amount of income for energy exports in
+energía para el 2014 fue de 1,94 millones de                                          2014 was 1.94 million dollars. The month with
+dólares. El mes con mayores ingresos fue agosto                                       the highest income was August in which 0.83
+en el cual se recibieron 0,83 millones de dólares                                     million dollars were received, and the lowest was
+y, el menor, noviembre en el que se recibieron                                        November, at 0.000049 millions of dollars (Figure
+0,000049 millones de dólares (figura Nº 2.10).                                        2.10).
+
+
+                                   0.80
+
+
+                                   0.60
+
+
+
+
+                   Millones USD
+                                   0.40
+
+
+                                   0.20
+
+
+                                   0.00
+                                              Ene.     Feb.   Mar.   Abr.   May.     Jun.   Jul.   Ago.    Sep.   Oct.     Nov.     Dic.
+             INGRESOS POR
+              EXPORTACIÓN 0.001 0.002 0.007 0.024 0.006 0.364 0.581 0.832 0.004 0.115 0.000 0.002
+
+
+                                         Figura N° 2. 10 : Ingresos por exportación de energía (Millones USD).
+                                             Figure 2.10: Energy Export Income (in millions of US Dollars).
+
+
+
+
+El monto total de egresos por importación de                                          The total amount of expenditures for energy imports
+energía para el 2014 fue de 95,86 millones de                                         for 2014 was 95.86 million dollars. The month with
+dólares. El mes con mayores egresos fue enero en                                      the highest expenditures was January, in which
+el que se pagaron 14,70 millones de dólares y el                                      14.70 million dollars was paid, and the lowest was
+menor, agosto, con 2,19 millones de dólares (figura                                   in August, at 2.19 million dollars (Figure 2.11).
+N° 2.11).
+
+
+
+
+                                                                                                                                            49
+                                                       16.00
+
+
+
+                                                       12.00
+
+
+
+
+                                        Millones USD
+                                                        8.00
+
+
+
+                                                        4.00
+
+
+
+                                                        0.00
+                                                                 Ene. Feb. Mar.    Abr.   May. Jun. Jul.          Ago. Sep. Oct.        Nov. Dic.
+                    EGRESOS POR IMPORTACIÓN 14.70 9.98                     6.00   6.41    5.23     5.01    3.43   2.19   8.83   8.49 12.82 12.78
+
+
+                                 Figura N° 2. 11: Egresos por importación de energía (Millones USD).
+                                Figure 2.11: Expenditure for Energy Imports (in millions of US Dollars).
+
+     En la tabla N° 5.9 y en la figura N° 5.16 del capítulo                               Table 5.9 and Figure 5.16 of Chapter Five provide a
+     quinto se presenta la importación de energía,                                        breakdown of energy imports for years 2003-2014.
+     detallada, para los años 2003 ̶ 2014. Para el caso                                   As for the exports, these are shown in Table 5.10
+     de las exportaciones, éstas se indican en la tabla                                   and Figure 5.18 for the same period.
+     N° 5.10 y figura N° 5.18, para el mismo periodo.
+
+
+     2.6.2   PRECIO MEDIO MENSUAL                                                         2.6.2.          MEAN MONTHLY PRICE
+
+     En la tabla N° 2.13 se muestran los precios medios                                   Table 2.13 shows the mean monthly prices for
+     mensuales en las Transacciones Internacionales                                       the International Electricity Transactions for both
+     de Electricidad tanto para las importaciones como                                    imports and exports. The mean average monthly
+     para las exportaciones. El promedio de los precios                                   price for imports was 14.34 US Dollar Cents/
+     medios mensuales en las importaciones fue de                                         kWh, the highest value was obtained in May:
+     14,34 ctvs.USD/kWh; el mayor valor se obtuvo en                                      23.94 US Dollar Cents/kWh, and the lowest was
+     el mes de mayo: 23,94 ctvs.USD/kWh y el menor,                                       in November: 9.26 US Dollar Cents/kWh; for the
+     en el mes de noviembre: 9,26 ctvs.USD/kWh.                                           exports, the mean average monthly price was 6.86
+     En las exportaciones el promedio de los precios                                      US Dollar Cents/kWh, the month with the highest
+     medios mensuales fue de 6,86 ctvs.USD/kWh; el                                        value was April: 13.02 US Dollar Cents/kWh, and
+     mes con el máximo valor fue abril: 13,02 ctvs.USD/                                   October was the lowest at 3.16 US Dollar Cents/
+     kWh y octubre el mes con el menor valor: 3,16 ctvs.                                  kWh.
+     USD/kWh.
+
+                                      Tabla N° 2. 13 : Precios medios mensuales TIE (ctvs.USD/kWh).
+                                       Table 2.13: TIE Mean Monthly Prices (US Dollar Cents/kWh).
+
+
+      ctvs.USD/
+                      Ene.    Feb.          Mar.               Abr.    May.       Jun.      Jul.           Ago.     Sep.        Oct.      Nov.      Dic.
+         kWh
+      Importación     10.02   12.24         9.88               22.68   23.94      22.57     14.96         13.44     10.43       13.27     9.26      9.35
+      Exportación     6.09    7.92          5.95               13.02   10.78      4.47      4.19           4.02      8.32       3.16      8.86      5.57
+
+
+
+
+     2.6.3. RENTAS DE CONGESTIÓN                                                          2.6.3.          CONGESTION REVENUE
+
+     Por las importaciones de energía del Ecuador se                                      0.304 Million dollars in congestion revenue were
+     generaron 0,304 millones de dólares de rentas                                        generated through Ecuador’s energy imports,
+     de congestión, de las cuales se asignaron 0,152                                      of which 0.152 million dollars were assigned to
+     millones de dólares a Ecuador, quedando a favor                                      Ecuador, leaving 0.152 million dollars in favor of
+     de Colombia 0,152 millones de dólares, el detalle                                    Colombia; this information is shown in detail in
+     se aprecia en la tabla N° 2.14.                                                      Table 2.14.
+
+
+
+
+50
+                         Tabla N° 2. 14: Rentas de congestión por importación de electricidad (Millones USD).
+                           Table 2.14: Congestion Revenue for Electricity Imports (in millions of US Dollars).
+
+                          Rentas de congestión totales      Rentas de congestión reconocidas
+                                                                                                  Rentas de congestión a favor de Co-
+        Millón USD        generadas por la importación       a Ecuador por sus importaciones
+                                                                                                 lombia por importaciones de Ecuador
+                                  de Ecuador                        desde Colombia
+ Ene.                               0.010773                           0.005386                                  0.005386
+ Feb.                               0.019712                           0.009856                                  0.009856
+ Mar.                               0.056751                           0.028376                                  0.028376
+ Abr.                               0.000000                           0.000000                                  0.000000
+ May.                               0.000000                           0.000000                                  0.000000
+ Jun.                               0.000000                           0.000000                                  0.000000
+ Jul.                               0.000000                           0.000000                                  0.000000
+ Ago.                               0.000000                           0.000000                                  0.000000
+ Sep.                               0.004693                           0.002347                                  0.002347
+ Oct.                               0.067502                           0.033751                                  0.033751
+ Nov.                               0.082650                           0.041325                                  0.041325
+ Dic.                               0.062158                           0.031079                                  0.031079
+
+
+El registro histórico de las rentas de congestión                          The historic records for congestion revenue for
+para exportación e importación en los años 2003                            both imports and exports from years 2003-2014 are
+– 2014 consta en las figuras Nos. 5.17 y 5.19 del                          shown in Figures 5.17 and 5.19 of Chapter Five.
+capítulo quinto.
+                                                                           2.7.         TARIFFS, PRICES AND COSTS
+2.7.      TARIFAS, PRECIOS Y COSTOS
+
+2.7.1. PRECIO UNITARIO DE POTENCIA                                         2.7.1.       UNIT POWER PRICE
+
+El CONELEC fijó el precio unitario de potencia en                          CONELEC established the unit power price at a
+un valor constante de 5,7 dólares por kW mes,                              constant value of 5.7 dollars per kW month for the
+durante todo el año.                                                       entire year.
+2.7.2. TARIFA FIJA DE TRANSMISIÓN
+                                                                           2.7.2.       FIXED TRANSMISSION TARIFF
+La tarifa fija de transmisión tuvo un valor constante,
+en el año, de 1,62 dólares por kW mes de demanda                           The fixed transmission tariff held a constant value
+máxima.                                                                    during the year of 1.62 dollars per kW month of
+                                                                           maximum demand.
+2.7.3. PRECIOS PROMEDIOS PONDERADOS DE
+       COMBUSTIBLES                                                        2.7.3.       FUEL PRICES
+Los precios promedio de los diferentes tipos
+                                                                           The average prices for the different types of fuel for
+de combustible para el año fueron: fuel oíl más
+residuo 0,548352 dólares/galón, diesel 0,918718                            the year were: fuel oil plus residuum: 0,548352 US
+dólares/galón, nafta 0,747929 dólares/galón y gas                          dollars/gallon, diesel: 0.918718 US dollars/gallon,
+natural 3,127617 dólares/1000 pies3. La tabla N°                           naphtha: 0.747929 US dollars/gallon, and natural
+2.15 muestra los precios promedios mensuales                               gas: 3.1275617 US Dollars/1000 feet3. Table 2.15
+ponderados de los combustibles.                                            shows average weighted monthly prices for the
+                                                                           different types of fuel.
+En la tabla N° 5.11 del capítulo quinto se presentan
+los precios anuales de combustibles para el período                        Table 5.11 of Chapter Five presents the annual fuel
+2000 − 2014.                                                               prices for the period 2000 – 2014.
+
+                     Tabla N° 2.15: Precios promedios ponderados de combustibles (USD/galón y USD/1000 pies3).
+                       Table 2.15: Average Weighted Fuel Prices (US Dollars/gallon and US Dollars/1000 feet3).
+
+                                                         RESIDUO ESME-      RESIDUO SHUS-
+             DIESEL** (USD/       FUEL OIL** (USD/                                               NAFTA *** (USD/      GAS NATURAL *
+  MES                                                    RALDAS ** (USD/    HUFINDI~ (USD/
+                 galón)               galón)                                                         galón)           (USD/1000 pies3)
+                                                             galón)             galón)
+  Ene.          0.918718              0.548352              0.445802              0.392396            0.747929              3.184258
+  Feb.          0.918718              0.548352              0.445802              0.392396            0.747929              3.184258
+  Mar.          0.918718              0.548352              0.445802              0.392396            0.747929              3.124968
+  Abr.          0.918718              0.548352              0.445802              0.392396            0.747929              3.127432
+
+
+
+
+                                                                                                                                         51
+

@@ -1,0 +1,1515 @@
+Estas aplicaciones permiten al operador:                Such applications allow the operator to:
+
+     •   Determinar las condiciones operativas               •   Determine the power system’s current
+         actuales del sistema de potencia, y prever              operating conditions, and foresee possible
+         posibles contingencias.
+     •   Obtener información acerca de las                       contingencies.
+         acciones de control necesarias para                 •   Obtain information about the control actions
+         operar con seguridad y calidad el SNI y                 necessary to operate the SNI securely and
+         optimizar sus recursos.                                 under conditions of quality to optimize its
+     •   Determinar el impacto económico en                      resources.
+         términos de seguridad de las decisiones
+         operativas.                                         •   Determine the economic impact of
+     •   Desarrollar estrategias para mantener el                operative decisios in terms of security
+         abastecimiento de energía y la seguridad            •   Develop strategies for maintaining energy
+         del SNI previo el retiro de equipos por                 supply and SNI security when equipment
+         mantenimiento.                                          goes offline for maintenance.
+     •   Estimar el estado del sistema eléctrico de
+         potencia tanto a nivel de áreas internas            •   Estimate the status of the electrical power
+         como externas.                                          system both at the internal and external
+     •   Evaluar de manera automática, mediante                  area levels.
+         casos de estudio, el impacto de la falla de         •   Using case studies, automatically evaluate
+         uno o más equipos del sistema eléctrico                 the impact of a failure on one or more
+         de potencia.
+                                                                 electrical devices in the power system.
+c)   Control Automático de Generación, AGC
+     •  Regula la frecuencia del sistema y los          c)   Automatic Generation Control (AGC)
+        intercambios internacionales.                        •   Regulates      system      frequency    and
+     •  Calcula la generación requerida y ejecuta                international exchanges.
+        acciones de control en lazo cerrado sobre
+        las unidades de generación.                          •   Calculates the generation required and
+     •  Cumple con los estándares de la North                    performs closed-loop control actions on the
+        American Electric Reliability Council,                   generating units.
+        NERC y políticas regionales.                         •   Complies with North American Electric
+     •  Permite un esquema jerárquico de                         Reliability Council (NERC) standards and
+        control sobre las unidades y plantas de
+        generación.                                              with regional policies.
+     •  Permite la modelación y control de                   •   Allows for a hierarchical control scheme
+        unidades de ciclo combinado.                             over the units and generating plants.
+     •  Reduce el desgaste excesivo de las                   •   Allows modelling and combined-cycle unit
+        unidades de generación y sus costos por
+        mantenimiento mediante el monitoreo                      control.
+        de la respuesta de las unidades y la                 •   Reduces excessive wear and tear on
+        consideración de sus restricciones                       generating units and their maintenance
+        operativas.                                              costs by monitoring unit responses and
+     •  Regula la potencia de salida de las                      taking operative restrictions into account.
+        unidades de generación.
+     •  Monitorea las condiciones de reserva.                •   Regulates the power output from the
+     •  Monitorea el desempeño de las acciones                   generating units.
+        de control.                                          •   Monitors power system reserve conditions.
+                                                             •   Monitors the performance of control
+d)   Almacenamiento y Recuperación de Datos                      actions.
+     •  El SIMAE tiene integrado dentro de su
+        plataforma al Historiador PI, el cual permite   d)   Data Storage and Recovery
+        de manera eficiente: la recolección,                 •   The SIMAE has a PI Historian integrated
+        almacenamiento y recuperación de la                      in its platform, which allows the following to
+        información histórica.                                   be done efficiently: gathering, storage and
+     •  El Sistema de Almacenamiento y                           recovery of historic information.
+        Recuperación de Información tiene las                •   The Information Storage and Recovery
+        siguientes características:                              System has the following features:
+
+         •    Recolecta varios tipos de datos,                   •    Gathers various types of data, such
+              como:    indicaciones,   mediciones
+              analógicas, mediciones de energía,                      as: signals, analog measurements,
+              datos para el análisis de redes en                      energy measurements, data for real-
+              tiempo real, datos desde la base de                     time network analysis, data from
+              datos integrada del SIMAE- BMS,                         the    SIMAE-BMS       comprehensive
+              alarmas y eventos, etc.
+         •    Dispone de algoritmos de compresión                     database, alarms and events, etc.
+              múltiple que permiten minimizar el                 •    Has multiple compression algorithms
+              espacio de disco requerido para el                      which allow minimization of disc space
+              almacenamiento.                                         required for storage.
+
+
+
+
+                                                                                                                  77
+              •   El sistema soporta hasta 32 servidores             •   The system supports up to 32 servers
+                  y cada punto puede ser archivado en                    and each point may be filed in any
+                  cualquiera de ellos.                                   one of them.
+              •   Dispone de interfaces para software                •   It has commercial software interfaces
+                  comercial basado en PCs: Software                      based on PCs: Microsoft software,
+                  de Microsoft, Interfaces “Object                       “Object Data Base Connectivity”
+                  Data Base Connectivity” (ODBC)
+                                                                         (ODBC) interfaces, and programming
+                  y lenguajes de programación para
+                  aplicaciones especiales.                               languages for special applications.
+              •   Dispone de una interfaz de usuario                 •   Has a user interface with the ability
+                  con capacidad de crear gráficos,                       to create graphics, trends and data
+                  tendencias y resumen de datos.                         summaries.
+
+     e) Sistema de Desarrollo, PDS                          e) Development System (PDS)
+     Con el uso de este sistema se pueden realizar          This system is used to perform data acquisition
+     pruebas de adquisición de datos, nuevo software        testing, new software and new application testing,
+     y nuevas aplicaciones sin afectar la disponibilidad    without affecting the main system’s availability.
+     del sistema principal. Mediante este sistema se        This system can be used to perform maintenance
+     realizan el mantenimiento de la base de datos,
+                                                            on databases, displays and applications even
+     despliegues y aplicaciones en forma previa a su
+                                                            before their inclusion in the main system to be used
+     inclusión en el sistema principal para el uso del
+     personal de operación, principalmente.                 mainly by operation personnel.
+
+     f) Simulador de Entrenamiento, DTS                     f) Dispatch Training Simulator (DTS)
+     Este sistema permite recrear en un ambiente fuera      This system can be used to recreate an offline
+     de línea, en otro sistema, las mismas condiciones      environment in another system under the same
+     que se presentan en el sistema eléctrico de potencia   conditions present in the electrical power system
+     para entrenar al personal de operación y Agentes       to be used for operations personnel and electricity
+     del sector eléctrico; y, evaluar sus decisiones y      sector Agent training, and to evaluate decisions
+     procedimientos utilizados para restauración de         and procedures used to restore SNI failures.
+     fallas en el SNI.
+                                                            g) User Interface
+     g) Interfaz de Usuario
+     Permite la interacción del usuario con los             Allows the user to interact with National
+     componentes del Sistema Nacional Interconectado        Interconnected System components and with
+     y con componentes del sistema SCADA/EMS                SCADA/EMS system components (servers,
+     (servidores, consolas, impresoras).                    consoles, printers).
+
+     h) Interfaz SIMAE-BMS                                  h) SIMAE-BMS Interface
+     El SIMAE mantiene intercambio de información           The SIMAE performs information exchange with
+     con el sistema BMS de CENACE, entregando las           the CENACE’s BMS system, sending the variables
+     variables medidas o calculadas con las funciones       measured or calculated with the application
+     de aplicación y recibiendo los resultados del
+                                                            functions and receiving results from the operative
+     proceso de planificación operativa.
+                                                            planning process.
+     Avance
+                                                            Progress
+         •    Adquisición y configuración de la
+              plataforma de hardware y equipos de red.          •    Hardware platform and network equipment
+         •    Entrenamiento en sitio y en fábrica para               acquisition and configuration.
+              el desarrollo y mantenimiento del SCADA/          •    Site and manufacturer training for SCADA/
+              EMS.                                                   EMS development and maintenance.
+         •    Elaboración de despliegues de las                 •    Creation of power plant and substation
+              centrales y subestaciones del sistema                  displays for the Ecuadorian electricity
+              eléctrico ecuatoriano, incluyendo la
+                                                                     system, including nomenclature of the
+              nomenclatura de la nueva base de datos.
+         •    Conversión de la base de datos del                     new database.
+              SCADA/EMS actual, versión NMR3, al                •    Conversion of the current SCADA/EMS
+              nuevo sistema con versión NM6.3.                       database, version NMR3, to the new
+         •    Instalación del software base, aplicaciones            version NM6.3 system.
+              y configuración de las mismas.                    •    Installation of base software, application
+         •    Pruebas, punto a punto, para probar el                 and their respective configurations.
+              direccionamiento de la base de datos
+              convertida.                                       •    Point-to-point testing to check addressing
+         •    Desarrollo de funcionalidades específicas              of the converted database.
+              de CENACE, como: cálculo de reservas,             •    Development        of     CENACE-specific
+
+
+
+
+78
+    factores de penalización e interface              features such as: reserves calculation,
+    SIMAE-BMS.                                        penalization factors, and SIMAE-BMS
+•   Pruebas de Aceptación en Fábrica, FAT.            interface.
+•   Preparación del Data Center, incluyendo       •   Factory Acceptance Testing (FAT).
+    conexiones de suministro eléctrico y de
+    red, para alojar el equipamiento del nuevo    •   Preparation of the Data Center, including
+    sistema.                                          electrical supply and network connections
+•   Embarque       y     desaduanización    del       to house the new systems equipment.
+    hardware del nuevo SCADA/EMS.                 •   Shipping and customs clearing of the new
+•   Cableado Estructurado (servidores y               SCADA/EMS software.
+    consolas).                                    •   Structured Cabling (servers and consoles).
+•   Instalación de Fibra Óptica para red SAN.
+                                                  •   Installation of Fiber Optics for the SAN
+•   Instalación de nuevos PDU’s y demás
+    instalaciones eléctricas para servidores y        network.
+    consolas.                                     •   Installation of new PDU’s and other
+•   Adecuaciones de Data Center, aire                 electrical installations for servers and
+    acondicionado y UPS.                              consoles.
+•   Recepción del equipamiento del SCADA/         •   Adjustments and improvements made
+    EMS (21 de marzo del 2014).                       to the Data Center – air conditioning and
+•   Instalación y montaje del equipamiento
+                                                      UPS.
+    del sistema .
+•   Energización de racks.                        •   Receiving of SCADA/EMS equipment (on
+•   Levantamiento de servicios y servidores.          March 21, 2014).
+•   Configuración del equipamiento de red /       •   System equipment installation and
+    clúster de switch Nexus.                          mounting.
+•   Configuración de RED SAN.                     •   Rack energization.
+•   Configuración del sistema EVA.                •   Full examination of servers and services.
+•   Configuración de sistema de respaldo de
+    información – Data Protector.                 •   SAN NETWORK configuration.
+•   Encendido / configuración de 22 consolas.     •   EVA system configuration.
+•   Afinamiento      de     infraestructura de    •   Configuration of the information backup
+    servidores, redes y almacenamiento.               system (Data Protector).
+•   Configuración de los 4 servidores PCU400      •   Startup and configuration of 22 consoles.
+    Gateway y equipamiento de red para el         •   Fine tuning of server, network and storage
+    envío de información al sistema NM.
+                                                      infrastructure.
+•   Inclusión de nuevas instalaciones en el
+    EMS NM, a fin de que los modelos NM y         •   Configuration of the 4 PCU400 Gateway
+    NMR sean iguales.                                 servers and network equipment for sending
+•   Optimización del modelo de red en la              to the NM information system.
+    herramienta GED, incluyendo elementos         •   Inclusion of new installations in the EMS
+    como SVCs para remplazar a líneas de              NM, so that the NM and NMR models are
+    transmisión cortas y “small generation”           equal.
+    para remplazar a cargas que pueden
+                                                  •   Optimization of the GED tool network
+    ser también fuentes de inyección de
+    generación.                                       model, including elements such as SVCs to
+•   Verificación de parámetros de líneas,             replace short transmission lines and “small
+    transformadores,       compensadores      y       generation” to replace loads that could also
+    cargas producto de la conversión de la            be sources of generation injection.
+    base de datos.                                •   Verification      of   line,    transformer,
+•   Verificación de la funcionalidad coloreo          compensator and load parameters after
+    dinámico de seccionadores de tierra.
+•   Culminación de la guía de estilo para los         database conversion.
+    despliegues del EMS.                          •   Verification of the dynamic color feature for
+•   Sincronización      los     parámetros  de        grounded connections.
+    sintonización del AGC desde el sistema        •   Style guide for the EMS displays.
+    actual NMR3 al nuevo sistema NM6.3.           •   Synchronization of AGC tuning parameters
+•   Primera sesión de entrenamiento del OTS,          from the current NMR3 system to the new
+    basada en presentaciones y el sistema de
+                                                      NM6.3 system.
+    prueba de Ventyx.
+•   Detección de nuevos eventos en la etapa       •   First OTS training session, based on
+    POST FAT con el sistema NM en sitio.              presentations and the Ventyx test system.
+                                                  •   Detection of new POST FAT events in the
+•   Avance en el reemplazo de eLANs                   onsite NM site.
+    por PCU400, con las siguientes                •   Progress in the PCU400 eLANs
+    actividades:                                      replacement, with the following activities:
+
+    •   Instalación de 4 servidores PCU400            •   Installation of 4 PCU400 Gateway
+        Gateway en el data center de
+                                                          servers in the CENACE data center.
+        CENACE.
+                                                      •   Installation of 5 remote RCMs: Santa
+
+
+
+                                                                                                      79
+              •   Instalación de 5 RCMs remotos: S/E                                Rosa Substation (2), Quevedo
+                  Sta. Rosa (2), S/E Quevedo (1), S/E                               Substation (1) Pascuales Substation
+                  Pascuales (1) y S/E Zhoray (1).                                   (1) and Zhoray Substation (1).
+              •   Instalación de nuevo multiplexor                              •   Installation of a new fiber optic
+                  de fibra óptica de comunicaciones,                                communications      multiplexor,     for
+                  para habilitar canales del nuevo
+                                                                                    activating the new NM system
+                  sistema NM (en coordinación con
+                  CELEC EP Unidad de Negocio                                        channels (in coordination with CELEC
+                  TRANSELECTRIC).                                                   EP TRANSELECTRIC Business
+              •   Instalación y configuración de                                    Unit).
+                  servidores PCU GW01, GW02, GW03                               •   Installation and configuration of PCU
+                  y GW04.                                                           GW01, GW02, GW03 and GW04
+              •   Instalación y configuración de RCM                                servers.
+                  remotos: Sta. Rosa, Quevedo,                                  •   Installation and configuration of
+                  Pascuales y Zhoray. Y conexiones                                  remote RCMs: Santa Rosa, Quevedo,
+                  de red entre sistema NM-PCU GW y                                  Pascuales and Zhoray.         Network
+                  RCMs.                                                             connections between NM-PCU GW
+              •   Revisión      y     corrección     de                             and RCM systems.
+                  configuraciones de base de datos
+                                                                                •   Review and correction of PCU GW
+                  de PCU GW para conexión de RTUs
+                  reales.                                                           database configurations for real RTU
+              •   Conexión de RTUs reales en PCU GW,                                connections.
+                  trabajos y pruebas para afinamiento                           •   Connection of real RTUS in PCU
+                  de parámetros de comunicación en                                  GW, fine tuning and communication
+                  todos los protocolos.                                             parameters testing in all protocols.
+              •   Pruebas punto a punto para validación                         •   Point-to-point database validation
+                  de la base de datos de PCU GW con                                 testing of PCU GW with the NM
+                  el sistema NM.                                                    system.
+
+
+
+
+                                              Figura No 3.4: Pruebas en Fábrica
+                                                  Figure 3.4: Factory Testing
+
+
+
+     3.9.2. MODERNIZACIÓN DEL DATA CENTER DE CENACE                   3.9.2. CENACE DATA CENTER UPGRADE
+
+     Objetivo                                                         Objective
+
+     Actualizar las instalaciones del actual Data Center              To update the current Data Center facilities
+     a fin de obtener su homologación a nivel de las                  obtaining official approval at the TIER standards
+     normas TIER, que es una clasificación del Uptime                 level, which is an Uptime Institute classification.
+     Institute.
+
+     Avance                                                           Progress
+
+     •        Actividades Ejecutadas:                                 •         Activities Completed:
+
+              •   Reemplazo de cielo falso.                                     •   Replacement of drop ceiling.
+
+
+
+
+80
+         •   Pintura de las paredes.                                    •   Wall painting.
+         •   Iluminación LED.                                           •   LED lighting.
+         •   Giro de racks, considerando la                             •   Rack rotation, for the creation of hot/
+             creación de pasillos calientes/fríos                           cold corridors.
+         •   Reemplazo piso falso.                                      •   Replacement of access flooring.
+         •   Adecuación          de        Sistema                      •   Fire protection system adaptation.
+             Contraincendios.                                           •   UPS relocation.
+         •   Reubicación de UPS.                                        •   Three phase PDU Installation.
+         •   Instalación de PDUs trifásicos.                            •   Installation of new air conditioning
+         •   Instalación de nuevo sistema de aire                           system.
+             acondicionado.                                             •   Installation of electrical supply
+         •   Instalación de equipos de monitoreo                            monitoring      and     environmental
+             del suministro eléctrico y condiciones                         monitoring equipment.
+             ambientales.
+
+
+
+
+                                           Figura No 3.5: Data Center
+                                            Figure 3.5: Data Center
+
+
+3.9.3. COMPLEMENTACIÓN DE LA INFRAESTRUCTURA DE              3.9.3. ENHANCEMENT OF THE CENACE DATA CENTER
+       SEGURIDAD EN EL DATA CENTER DE CENACE                        SECURITY INFRASTRUCTURE
+
+Objetivo                                                     Objective
+
+Disponer de un esquema de alta redundancia en                To have a high-redundancy system in place for the
+los equipos Firewall del Data Center de CENACE.              CENACE Data Center Firewall equipment.
+
+Avance                                                       Progress
+
+•        Actividades Ejecutadas:                             •          Activities Completed:
+
+         •   Diseño de la Arquitectura.                                 •   Architecture Design.
+         •   Instalación equipo Fwirewall 2 Data                        •   Installation of Data Center Firewall 2
+             Center.                                                        equipment.
+         •   Configuración equipos Firewalls Data                       •   Configuration of CENACE Data
+             Center de CENACE.                                              Center Firewall equipment.
+         •   Pruebas de funcionalidad en esquema                        •   Redundant-system operating tests.
+             redundante.
+
+
+
+
+                                                                                                                      81
+                                               Figura No 3.6: Firewall Redundante
+                                                 Figure 3.6: Redundant Firewall
+
+     3.9.4. INSTALACIÓN Y CONFIGURACIÓN DEL SEGUNDO SWITCH            3.9.4. INSTALLATION AND CONFIGURATION OF A SECOND
+            NEXUS 5K DEL SISTEMA NM PARA DISPONER DE UNA                     5K NEXUS SWITCH FOR THE NM SYSTEM, FOR THE
+            ARQUITECTURA REDUNDANTE EN EL DATA CENTER                        PURPOSE OF HAVING REDUNDANT ARCHITECTURE IN
+            CENACE                                                           THE CENACE DATA CENTER
+
+     Objetivo                                                         Objective
+
+     Disponer de un esquema de alta redundancia en la                 To have a high-redundancy system in the CENACE
+     arquitectura de red del Data Center de CENACE.                   Data Center network architecture.
+
+     Avance                                                           Progress
+
+     •        Actividades Ejecutadas:                                 •            Activities Completed:
+
+              •   Diseño de la Arquitectura de alta                                •   High-redundancy architecture design.
+                  redundancia.                                                     •   Installation of Nexus 5K Data Center
+              •   Instalación equipo Nexus 5K Data                                     equipment.
+                  Center.                                                          •   Configuration of Nexus 5K, Nexus 2K
+              •   Configuración de equipos Nexus 5K,                                   and CENACE Data Center Firewall
+                  Nexus 2K y Firewalls Data Center de                                  equipment.
+                  CENACE.                                                          •   Operating tests on the Data Center
+              •   Pruebas de funcionalidad en esquema                                  redundancy system.
+                  redundante de Data Center.
+
+
+
+
+                                                    Figura No 3.7: Nexus 5K
+                                                     Figure 3.7: Nexus 5K
+
+
+
+
+                                               Figura No 3.8: Arquitectura de Red
+                                                Figure 3.8: Network Architecture
+
+
+
+
+82
+3.9.5. INSTALACIÓN Y CONFIGURACIÓN DEL SEGUNDO                  3.9.5. INSTALLATION AND CONFIGURATION OF A SECOND
+       SWITCH CATALYST 6506 PARA DISPONER DE UNA                       CATALYST 6506 SWITCH FOR THE PURPOSE OF
+       ARQUITECTURA REDUNDANTE EN LA RED CORPORATIVA                   HAVING REDUNDANT ARCHITECTURE IN THE CENACE
+       DE CENACE                                                       CORPORATE NETWORK
+
+Objetivo                                                        Objective
+
+Disponer de un esquema de alta redundancia en la                To have a high-redundancy system in the CENACE
+arquitectura de red Corporativa de CENACE.                      Corporate network architecture.
+
+Avance                                                          Progress
+
+•        Actividades Ejecutadas:                                •         Activities Completed:
+         •   Instalación switch Catalyst 6506 Data                        •   Installation of the Catalyst 6506 Data
+             Center.                                                          Center switch.
+         •   Configuración de equipos Sw 6506                             •   Configuration of current SW 6506
+             actual y 7 switches de acceso a                                  equipment and 7 user access
+             usuarios.                                                        switches.
+         •   Pruebas de funcionalidad en esquema                          •   Redundant-system operating tests in
+             redundante en la red de CENACE.                                  the CENACE network.
+
+
+
+
+                                             Figura No 3.9: Switch 6506
+                                              Figure 3.9: 6506 Switch.
+
+
+
+
+                                         Figura No 3.10: Arquitectura de Red
+                                          Figure 3.10: Network Architecture
+
+
+
+                                                                                                                       83
+     3.9.6. MODERNIZACIÓN INFRAESTRUCTURA DE RED PARA                 3.9.6. INFRASTRUCTURE UPGRADING FOR 100 Mbps AND 1
+            CONEXIÓN DE EQUIPAMIENTO A 100Mbps Y 1 Gbps EN                   Gbps EQUIPMENT CONNECTION IN THE CENACE DATA
+            EL DATA CENTER DE CENACE                                         CENTER
+
+     Objetivo                                                         Objective
+
+     Actualizar el equipamiento de conectividad de red                To update network connectivity equipment in the
+     en el Data Center para conexiones a velocidades                  Data Center for connection speeds of 100 Mbps
+     de 100 Mbps y 1 Gbps mediante la adquisición de 3                and 1 Gbps through the acquisition of 3 Nexus 2K
+     Switches Nexus 2K.                                               switches.
+
+     Avance                                                           Progress
+
+     •        Actividades Ejecutadas:                                 •        Activities Completed:
+              •   Instalación equipo Nexus 2K Data                             •   Installation of Nexus 2K Data Center.
+                  Center.
+                                                                               •   Configuration of Nexus 2K, Nexus 5K
+              •   Configuración de equipos Nexus 2K,
+                  Nexus 5K del Data Center.                                        and Data Center equipment.
+              •   Pruebas de funcionalidad y esquema                           •   Operating tests and Data Center
+                  redúndate Data Center.                                           redundancy system tests.
+
+
+
+
+                                                   Figura No 3.11: Nexus 2K
+                                                     Figure 3.11: Nexus 2K
+
+     3.9.7. ACTUALIZACIÓN INTEGRAL SIMEC                              3.9.7. COMPREHENSIVE SIMEC UPDATE
+
+     Antecedente                                                      Background
+
+     El 29 de abril del 2005 se inició la operación                   On April 29 of 2005, the Commercial Measuring
+     comercial del Sistema de Medición Comercial,                     System (SIMEC) started its operations. It was
+     SIMEC, provisto por la empresa ELIOP S.A.                        provided by the company ELIOP S.A. of Spain
+     de España (actualmente NUCLEO D.F.), cuya                        (currently known as NUCLEO D.F.), whose
+     denominación comercial es CENTAX. Dicha                          commercial name is CENTAX. Said infrastructure
+     infraestructura corresponde a un concentrador que                consists of a concentrator whose basic function is
+     tiene la función básica de gestionar la medición de              to manage the hourly recorded measurements of
+     los registros horarios de energía, potencia y otros              energy, power, and other electricity parameters, in
+     parámetros eléctricos, en los puntos de generación/              the generation/delivery points of the SNI.
+     entrega del SNI.
+                                                                      Objective
+     Objetivo                                                         To ensure future reliability and availability of the
+     Asegurar la confiabilidad y disponibilidad futura                information gathering and collection system for the
+     del sistema de adquisición y recolección de                      energy measurements managed in the SIMEC,
+     mediciones de energía gestionados en el SIMEC,                   through a process of comprehensive updating of
+     a través de un proceso de actualización integral de              hardware and software, and the incorporation of
+     hardware, software y la incorporación de nuevas                  new features.
+     funcionalidades.
+                                                                      Characteristics
+     Características
+                                                                      •        Project Scope
+     •        Alcance del Proyecto                                             Since the beginning of commercial
+              Desde el inicio de la operación comercial
+                                                                               CENTAX operations, the system has not
+              de CENTAX, el sistema no ha sido objeto
+                                                                               undergone any replacement, repowering,
+              de recambio, repotenciación, migración y/o
+              mejora en ninguno de sus componentes;                            migration and/or improvement in any
+              por tanto, desde el punto de vista práctico                      of its components, and therefore, from
+              la modernización del SIMEC incluyó                               the practical point of view, the SIMEC
+              un recambio total de la plataforma de                            upgrade included a total replacement
+              equipamiento, escalamiento de versiones                          of the equipment platform, scaling of
+              del software de base y la actualización de                       base software versions and updating
+
+
+
+84
+       funciones de aplicación, incluyendo los            of application functions, including the
+       siguientes componentes:                            following components:
+
+       •    Renovación completa del Sistema               •    Complete System renewal, including
+            tanto en hardware, software comercial              hardware,       commercial      software
+            y aplicación CENTAX/SIMEC a                        and updating the CENTAX/SIMEC
+            últimas versiones.                                 application to the latest versions.
+       •    Cambio       de    arquitectura  con          •    Architecture change with server
+            virtualización de servidores.                      virtualization.
+       •    Incorporación de un sistema de pre-           •    Incorporation of a pre-production
+            producción.                                        system.
+       •    Mejoras en rendimiento, capacidad y           •    Improvements in System functioning,
+            seguridad del Sistema.                             capacity and security.
+       •    Ampliación de funcionalidad.                  •    Operational expansion.
+
+
+•      Descripción de las funcionalidades           •      Description of the most important
+más importantes del SIMEC                           SIMEC features
+
+       La arquitectura funcional del SIMEC                SIMEC operational architecture includes:
+       incluye:
+                                                          1.   Information       acquisition     and
+       1.   La adquisición y gestión de la                     management for information from
+            información de puntos de medición,                 measurement points, with the ability
+            con capacidades de: a) recepción
+            de los registros cuarto-horarios                   to: a) receive energy records every
+            de energía; eventos y parámetros                   15 minutes, as well as quality and
+            de calidad, remitidos por parte                    event parameters, sent out by the
+            de los Agentes, en un servidor                     Agents over a web server through
+            web, mediante una aplicación
+            denominada Terminal Portátil de                    an application known as Portable
+            Lectura, TPL; b) telemedición                      Reading/Data       Terminal     (PDT);
+            automática y programada de                         b) automatic and programmed
+            los datos almacenados en los                       telemeasurement of data stored in the
+            medidores-registradores y a través
+            de Internet para aquellos nodos IP;                in the meters-recorders and over the
+            c) gestión remota de los medidores-                internet for such IP nodes; c) remote
+            registradores,    para    propósitos               management of meters-recorders in
+            de sincronización y ajuste de                      order to synchronize and calibrate
+            parámetros de los transformadores
+            de potencial y corriente.                          potential and current transformer
+                                                               parameters.
+       2.   Procesamiento de la información
+            para asegurar la disponibilidad de            2.   Information processing to ensure
+            la mejor información de puntos
+            de medición. La calidad de la                      availability of the best information from
+            información depende de la ubicación                measuring points. The information
+            de la infraestructura de medición,                 quality depends on the location of
+            de las capacidades técnicas de                     the measuring infrastructure, on the
+            medidores-registradores (precisión,
+            tolerancia a fallos, capacidades de                technical ability of meters-recorders
+            registro) y de los mecanismos de                   (precision,        failure     tolerance,
+            procesamiento de información del                   recording capacity) and of the SIMEC
+            SIMEC que incluyen características                 information processing mechanisms
+            de:
+                                                               that include characteristics of:
+            •    Priorización de las fuentes de
+                 información asociadas a cada                  •    Prioritization  of    information
+                 punto de medición.                                 sources associated with each
+            •    Chequeos de validez sobre                          measuring point.
+                 los registros individuales a fin              •    Validity checks on individual
+                 de identificar que un dato no                      records in order to identify
+                 es válido cuando el registro
+                 es inexistente; o, cuando éste                     whether data is valid or not when
+                 tiene asignado con una bandera                     the record is nonexistent, or
+                 de nulidad por parte del propio                    when it is assigned a null flag by
+                 medidor/registrador.                               the same meter/recorder.
+
+
+
+
+                                                                                                           85
+                 •     Estimación de huecos en base a                                     •     Gap estimation based on
+                       información histórica.                                                   historic information.
+                 •     Estimación de períodos en el                                       •     Period estimation in the event of
+                       caso de existir más de 3 registros                                       3 or more consecutive records
+                       consecutivos sin medida.                                                 without measurement.
+
+             3.        Almacenamiento y Recuperación                                  3.        Information       Storage    and
+             de Información en una base de datos                                      Recovery on an ORACLE database
+             ORACLE que permite mantener un                                           which allows an inventory to be kept on
+             inventario de toda la infraestructura de                                 the entire measurement infrastructure and
+             medición y el expediente histórico de                                    the historic file for all measurement point
+             todos los registros de puntos de medición,                               records, for purposes of analysis and
+             para efectos de análisis y generación de                                 report generation.
+             reportes.
+
+                       Almacenamiento y Recuperación de datos                            Mantenimiento del Sistema
+
+
+
+                                                                                                  Interfaz Usuario
+                                                                                                      sinóptico
+
+                                                                                                perfiles de usuario
+
+                                                                                                      gráficos
+                              Priorización de fuentes de
+              EMS                     información                                                     pantallas
+
+
+
+                                                                                               TPL (encriptación, firma
+                                      Validación                                                digital, formato único,
+                                     (chequeo de                    Base de Datos
+                                                                                                 autoeqtiquedación)
+                              cualificacdores de datos)               (inventario y
+                                                                      registros de
+                                                                        medición)
+                               Estimación de Huecos                                                   Servidor Web
+                                                                                               (verificación firma digital,
+                                                                                                facilidades de consulta)
+
+                                 Estimación de Períodos
+
+                                                                                              telemedición, programación
+                                                                                               de llamadas, adquisición,
+                                                                                                sincronización, ajuste de
+              Sistema de                                                                              parámetros
+              Transacciones
+              Comerciales
+
+                                                    SISTEMA OPERATIVO Y SOF TW ARE DE RED
+
+
+                                          Figura No 3.12: Arquitectura Funcional del SIMEC
+                                            Figure 3.12: Operational Architecture for SIMEC
+
+     •   Arquitectura del Nuevo SIMEC                                     •     Architecture of the new SIMEC
+            La nueva arquitectura del SIMEC está
+                                                                                   The new SIMEC architecture has been
+            concebida conforme las tendencias
+            tecnológicas del momento, esto es la                                   conceived according to current technology
+            deslocalización física del hardware de los                             trends, which means the physical
+            servicios y/o lógica de negocio usando                                 relocation of service and/or business
+            las tecnologías de virtualización y cloud                              logic hardware using virtualization and
+            computing. El nuevo SIMEC dispone                                      cloud computing.       The new SIMEC
+            de dos entornos de operación: uno para                                 has these operation environments:
+            producción y otro para pre-producción.                                 one for production and the other for
+            El entorno de pre-producción posee                                     pre-production.     The pre-production
+            los mismos componentes funcionales                                     environment has the same operating
+            que el sistema de producción pero con
+                                                                                   components as the production system,
+            dimensiones más reducidas, y su principal
+            función son las pruebas y la validación de                             but with more reduced dimensions, as
+            las nuevas funcionalidades.                                            its main function is running tests and
+                                                                                   validating new operation features.
+
+
+
+
+86
+                                   Figura No 3.13: Arquitectura Física del SIMEC
+                                     Figure 3.13: SIMEC Physical Architecture.
+
+
+        Mediante el uso de la nueva plataforma                            Through the use of the new VMware
+        VMware vSphere los componentes                                    vSphere platform, the virtualized SIMEC
+        virtualizados del SIMEC cubren al                                 components currently cover nine servers
+        momento      nueve      servidores  sobre                         on a 64-bit architecture, with each server
+        una arquitectura de 64 bits; todos los                            operating on a high-availability cluster
+        servidores ejecutándose sobre un cluster                          comprised of three host servers.
+        de alta disponibilidad conformado por tres
+        servidores host.
+
+
+
+
+                                Figura No 3.14: Arquitectura de Virtualización SIMEC
+                                   Figure 3.14: SIMEC Virtualization Architecture.
+
+
+Entre las nuevas funcionalidades desarrolladas                  The following are among the new operation features
+por NUCLEO en el nuevo SIMEC, tenemos las                       developed by NUCLEO in the new SIMEC:
+siguientes:
+                                                                     •    Updating of the dynamic link libraries
+    •   Actualización de las librerías dinámicas                          (DLL’s), of the meter-recorder protocols for
+        DLL’s, de los protocolos de los medidores/                        compatibility with the latest version of the
+        registradores para compatibilidad con
+        la última versión del sistema operativo                           Windows Server operating system.
+        Windows Server.                                              •    Scaling of PDT software for compatibility
+    •   Escalamiento del software TPL para                                with 64-bit platforms for office equipment.
+        compatibilidad con plataformas de 64 bits                    •    Optimization of validation and calculation
+        para equipos de oficina.
+    •   Optimización en los algoritmos de                                 algorithms for measurement at border
+        validación y cálculo de medidas de los                            points.
+
+
+
+
+                                                                                                                         87
+              puntos de frontera.                                         •   Access to SIMEC through a WEB interface
+         •    Acceso al SIMEC a través de una interfaz                        for system operators.
+              WEB para los operadores del sistema.                        •   Performance improvements: callback
+         •    Mejoras del rendimiento: procesamiento
+              de la rellamada, recuperación de toda la                        processing, recovery of all information in
+              información en una única llamada, mejora                        a single call, improved call programming.
+              de la programación de llamadas.
+
+
+
+
+                                             Figura 3.15: Nueva Interfaz WEB SIMEC
+                                             Figure 3.15: New WEB SIMEC Interface.
+
+
+     Avance                                                          Progress
+              •    Alistamiento local de la plataforma                      •        Local registration of the hardware
+                   de hardware, equipamiento de red y                                platform, network equipment and
+                   software de base.                                                 base software.
+              •    Desarrollo de las pruebas funcionales                      •      Development of functional and
+                   y técnicas en fábrica (FAT) del nuevo                             technical factory testing (FAT) of the
+                   sistema CENTAX/SIMEC.                                             new CENTAX/SIMEC system.
+              •    Migración de la base de datos de                           •      Migration of the SIMEC measurement
+                   mediciones del SIMEC desde el                                     database from the former to the new
+                   anterior al nuevo entorno.                                        environment.
+              •    Instalación y configuración del
+                                                                              •      Installation and configuration of base
+                   software base, capa media y
+                                                                                     software and application software.
+                   aplicaciones.
+                                                                              •      Performance of site acceptance
+              •    Ejecución de las pruebas en sitio
+                                                                                     testing (SAT) of the new SIMEC, with
+                   (SAT) del nuevo SIMEC, con el
+                   soporte local del NUCLEO.                                         the local support of NUCLEO.
+              •    Ejecución exitosa del plan de                              •      Successful carrying out of the
+                   transición (cutover) por el período de                            transition (cutover) plan for the period
+                   tres semanas.                                                     of three weeks.
+              •    Inicio de la operación comercial del                       •      Beginning of the new SIMEC’s
+                   nuevo SIMEC desde el 1 de agosto                                  commercial operation since August 1,
+                   del 2013.                                                         2013.
+
+     3.9.8. MODERNIZACIÓN SISTEMA DE PLANIFICACIÓN, SIPLAN,          3.9.8. UPGRADING SIPLAN ePSR PLANNING SYSTEM TO 64
+            ePSR A 64 BITS                                                  BITS
+
+     Antecedentes                                                    Background
+     El sistema ePSR es un ambiente computacional                    The ePSR system is its own comprehensive
+     integrado, propio para el desarrollo colaborativo de            computer environment for the collaborative
+     estudios de planificación para el sector de energía             development of planning studies for the electrical
+
+
+
+
+88
+                                              Figura No 3.17: Almacenamiento        Figura No 3.18: Equipos de Red y
+    Figura No 3.16: Servidores Blade G            Corporativo EVA 6350                      GPS Corporativo
+
+       Figure 3.16: Blade G Servers.          Figure 3.17: Corporate EVA 6350     Figure 3.18: Network Equipment and
+                                                        Storage                             Corporate GPS
+
+eléctrica de corto, mediano y largo plazos. Con                   energy sector in the short, medium and long terms.
+una concepción centrada en una base de datos                      With a concept centered on a commonly-used
+relacional Oracle de uso común y una interfaz única               relational ORACLE database, and a unique access
+de acceso, la arquitectura ePSR integra totalmente                interface, the ePSR architecture fully integrates
+los productos del proveedor PSR de Brasil. El                     products from the PSR supplier from Brazil. The
+ePSR se encuentra operativo desde el año 2008.                    ePSR has been operating since year 2008.
+
+El estudio ePSR integra los siguientes productos,                 The ePSR study integrates the following products,
+aplicados todos para la planificación de la operación             all of which are applied for planning the electricity
+del sistema eléctrico: SDDP, NCP, GESS, OPTGEN                    system’s operation: SDDP, NCP, GESS, OPTGEN
+y MONALISA.                                                       and MONALISA.
+
+Objetivo                                                          Objective
+
+Asegurar la confiabilidad y disponibilidad futura del             To ensure future reliability and availability of the
+sistema para la planificación operativa energética                system for energy operations planning through a
+a través de un proceso de actualización integral de               process of comprehensive hardware and software
+hardware, software y la incorporación de nuevas                   upgrading, and the incorporation of new versions of
+versiones de sus modelos relacionados: SDDP,                      their related models: SDDP, NCP, GESS, OPTGEN
+NCP, GESS, OPTGEN y MONALISA.                                     and MONALISA.
+
+Características                                                   Characteristics
+
+•     Alcance del Proyecto                                        •      Project Scope
+
+El proyecto para la modernización del Sistema                     The ePSR System upgrade project includes the
+ePSR que incluyó los siguientes componentes:                      following components:
+
+          •    Actualización de toda la infraestructura                     •   Updating the entire hardware and
+               de hardware y software de base,                                  base software infrastructure, moving
+               pasando de la arquitectura de 32 a 64                            from 32 to 64-bit architecture.
+               bits.
+                                                                            •   Architecture change        with   server
+          •    Cambio       de    arquitectura     con                          virtualization.
+               virtualización de servidores.
+                                                                            •   Incorporation    of   a   pre-production
+          •    Incorporación de un sistema de pre-                              system.
+               producción
+                                                                            •   Migration of the NCP mode from 32 to
+          •    Migración del modelo NCP a la
+                                                                                64-bit native architecture.
+               arquitectura de 64 bits nativa.
+                                                                            •   Migration of the latest versions
+          •    Migración a las últimas versiones
+               liberadas comercialmente por PSR                                 released commercially by PSR of the
+               de los componentes: ePSR, SDDP,                                  components: ePSR, SDDP, GESS,
+               GESS, OPTGEN y MONALISA.                                         OPTGEN and MONALISA.
+
+
+
+
+                                                                                                                           89
+     •   Arquitectura del Nuevo ePSR                                                        •     New ePSR Architecture
+            La arquitectura del nuevo ePSR incorpora                                                 The architecture of the new ePSR
+            componentes de hardware y software                                                       incorporates hardware and software
+            acorde a las actuales tendencias de                                                      components according to the current IT
+            la infraestructura de TI, entre los que                                                  infrastructure trends, among which the
+            destacan: tecnologías de virtualización,                                                 following are important: virtualization
+            plataforma de almacenamiento de alta                                                     technology, high-performance storage
+            desempeño, arquitecturas nativas de 64                                                   platform, native 64-bit architecture,
+            bits, modelos con capacidad de multi-                                                    models with multi-processing capacity,
+            procesamiento, entre otros.                                                              among others.
+
+
+                      ePSR                                                                          Conexión SAN
+               Arquitectura ePSR
+              MBS   V 1.0  2013-04-05
+                     1 Arquitectura ePSR
+                                                     Servidor ePSR 1
+                                   Chasis Blade           Servidor ePSR 2
+
+
+                                                                                                                                    Cluster BD
+
+
+                                                                                                                                    Archivos
+                                                                                                                                    Casos de
+                                                                                                                                     Estudio
+
+
+
+
+                                                                                                RED CORPORATIVA
+
+
+                                                                     Puestos de Operación
+
+
+
+
+                                                                               DPL                    DOP          DTC
+
+                                                  Figura N° 3.19: Arquitectura Física del ePSR
+
+                                                    Figure 3.19: ePSR Physical Architecture.
+
+
+             Mediante el uso de la nueva plataforma                                                    By using the new VMware vSphere
+             VMware vSphere los componentes                                                            platform, the ePSR virtualized components
+             virtualizados del ePSR cubren al momento                                                  currently cover six servers on a 64-bit
+             seis servidores sobre una arquitectura de                                                 architecture, and all of the servers operate
+             64 bits; todos los servidores ejecutándose                                                on a high-availability cluster comprised of
+             sobre un cluster de alta disponibilidad                                                   two host servers.
+
+
+
+
+                                                  Bases de Datos                     Bases de Datos
+
+
+
+                                                  Aplicaciones 1                     Aplicaciones 1
+
+
+
+
+                                                  Aplicaciones 2                     Aplicaciones 2
+
+                                                                         WMware
+                                                   Servidor ePSR 1                          Servidor ePSR 2
+
+
+                                              Figura N° 3.20: Arquitectura de Virtualización ePSR
+
+                                                  Figure 3.20: ePSR Virtualization Architecture.
+
+
+90
+       conformado por dos servidores host.                Progress
+Avance                                                        •  Validation of the new base software
+   •   Validación de la nueva arquitectura de                    architecture – Windows Server 2012 and
+       software base – Windows Server 2012 y                     Oracle 12c.
+       Oracle 12c.                                            •  Installation and configuration of virtual
+   •   Instalación y configuración de máquinas                   machines,      operating     systems    and
+       virtuales, sistemas operativos y base de                  databases.
+       datos.                                                 •  Migration of the database and production
+   •   Migración de la base de datos y casos de                  case studies to the new environment.
+       estudio de producción al nuevo entorno.                •  Installation and configuration of the ePSR
+   •   Instalación y configuración del sistema                   system and the models: SDDP, NCP,
+       ePSR y los modelos: SDDP, NCP, GESS,                      GESS, MONALISA, OPTGEN and MSP to
+       MONALISA, OPTGEN y MSP a sus                              the latest commercial versions.
+       últimas versiones comerciales.                         •  Installation and configuration of physical
+   •   Instalación y configuración de llaves                     keys with USB DIRECTOR Software.
+       físicas con software USB DIRECTOR.                     •  Creation and activation of a test bed for
+   •   Elaboración y ejecución del banco de                      ePSR and related models.
+       pruebas del ePSR y modelos relacionados.               •  Successful completion of a transition plan
+   •   Ejecución exitosa del plan de transición                  (cutover) for the period of one week.
+       (cutover) por el período de una semana.                •  Beginning of commercial operations with
+   •   Inicio de la operación comercial del nuevo                the new ePSR since March 11, 2014.
+       ePSR desde el 11 de marzo del 2014.
+                                                          3.9.9. CONTROL ROOM VIDEO WALL VIDEO PROJECTION
+3.9.9. INTEGRACIÓN Y ACTUALIZACIÓN DEL SISTEMA DE                SYSTEM UPGRADE AND INTEGRATION
+       VIDEOPROYECCIÓN VIDEO WALL PARA LA SALA DE
+       CONTROL
+
+
+
+
+                                                          Background
+Antecedentes
+                                                          For the CENACE, the correct functioning of the
+Para CENACE, es factor crítico para el normal             visualization system is a critical factor for the normal
+desarrollo de las labores operativas de la Sala de        performance of its operation tasks in the Control
+Control, el correcto funcionamiento del sistema de        Room. This system contains different applications,
+visualización de los distintos aplicativos que forman     which together make up the “core” of the company
+parte del “core” de la empresa, en un esquema de          on a 24 hours, 7 days a week basis.
+24x7.
+                                                          Objective
+Objetivo
+                                                          In order to improve and update technology
+CENAC, con el objeto de mejorar y actualizar la           infrastructure, the CENACE thought it would be
+infraestructura tecnológica, consideró oportuno           a good time to extend the Control Room’s back
+ampliar el anterior Video Wall de la Sala de Control de   Video Wall, from 4x2 to 6x2 cubes, using the
+
+
+
+
+                                                                                                                     91
+     4x2 a 6x2 cubos, utilizando los cubos de proyección              SIMEM system’s Video Wall projection cubes,
+     del Video Wall del sistema SIMEM; adicionalmente                 and additionally, to perform technology updates
+     efectuar una actualización tecnológica (hardware y               (hardware and software) with LED lighting to obtain
+     software) con lámparas LED, para obtener un solo                 a single video projection (Video Wall) system for
+     sistema de video proyección “Video Wall” para la                 the Control Room with the greatest benefits and a
+     Sala de Control con las mejores prestaciones y una               larger display area, where in the same interface,
+     mayor área de despliegue, en la que se pueden                    additional applications to the EMS can be visualized.
+     visualizar en una misma interface aplicaciones                   Such applications are the frequency monitoring
+     adicionales al aplicativo EMS, como son el                       application, WAMS (phasor information), and Pi by
+     Monitoreo de frecuencia, WAMS (información                       Osisoft, among others.
+     fasorial), PI de Osisoft, entre otras.
+                                                                      Characteristics
+     Características
+                                                                      •    Project Scope
+     •   Alcance del Proyecto
+                                                                      The video projection system update and integration
+     El proyecto para la integración y actualización del              project included the following components:
+     sistema de video proyección incluyó los siguientes
+     componentes:                                                          •    Dismantling of the 2x2 SIMEM Room
+                                                                                Video Wall
+         •   Desmontaje del Video Wall 2x2 de la Sala                      •    Dismantling of the 4x2 Control Room
+             de SIMEM.
+         •   Desmontaje del Video Wall 4x2 de la Sala                           Video Wall
+             de Control.                                                   •    Integration of the video projection system
+         •   Integración del sistema de video                                   in a single 6x2 cube system, 67” each.
+             proyección en un solo sistema de 6x2                          •    Replacement of the 12 screens with
+             cubos de 67” cada uno.                                             newer ones with better features in terms
+         •   Reemplazo de las 12 pantallas por unas
+             nuevas de mejores características de                               of brightness and durability.
+             brillantez y durabilidad.                                     •    Replacement of the lighting and projection
+         •   Reemplazo de las unidades de proyección                            units with LED technology.
+             e iluminación por tecnología LED.
+                                                                      •    Video Wall Configuration
+     •   Configuración del Video Wall
+                                                                               Configuration of the new Video Wall
+             La configuración del nuevo Video Wall                             incorporated hardware and software
+             incorpora componentes de hardware y                               components according to the current IT
+             software acorde a las actuales tendencias                         infrastructure trends, among which the
+             de la infraestructura de TI, entre los que                        following are important: visualization
+             destacan: tecnologías de visualización,                           technology, high-performance image
+             plataforma de procesamiento de imágenes                           processing platform, 64-bit architecture,
+             de alto desempeño, arquitectura de 64 bits,                       model with redundant storage capacity,
+             modelo con capacidad de almacenamiento                            among others.
+             en redundancia, entre otros.
+
+
+
+
+                                         Figura Nº 3.21: Configuración del Video Wall
+
+                                             Figure 3.21: Video Wall Configuration
+
+92
+                                          Tabla N° 3. 1: Configuración del Video Wall
+                                             Table 3.1: Video Wall Configuration Table
+
+
+Name                       # graphic cards        # projection modules (Barco         # DVI imput cards     # Video imput cards
+                                                  OL(F)-x21/x10)
+
+Configuration 0             1 + DCB-100           Up to 8                             2 (= 4 DVI sources)   2 (= 32 video sources)
+
+
+Configuration 1                  1                With HD resolution: up to 4 With    2 (= 4 DVI sources)   2 (= 32 video sources)
+                                                  WXGA resolution: up to 8
+
+Configuration 2                  2                With HD resolution: up to 8 With    2 (= 4 DVI sources)   1 (= 16 video sources)
+                                                  WXGA resolution: up to 16
+
+Configuration 3                  3                With HD resolution: up to 12 With   2 (= 4 DVI sources)   1 (= 16 video sources)
+                                                  WXGA resolution: up to 24
+
+
+
+El hardware tiene los siguientes componentes:                              The hardware has the following components:
+
+     •     12 cubos OVL 67”: Upgrade cDG --> OVL-                               •     12 OVL 67” cubes: Upgrade cDG --> OVL-
+           6715.                                                                      6715.
+     •     1 Servidor Transform N-SD NGP-32.                                    •     1 Transform N-SD NGP-32 Server
+     •     3 Cables de fibra óptica que agrupan 4                               •     3 fiber optic cables that group 4 cubes
+           cubos cada una.                                                            each.
+     •     3 Dispositivos de puertos ópticos que                                •     3 optic port devices that group 4 cubes
+           agrupan 4 cubos cada uno.                                                  each.
+     •     2 Switchs de 8 puertos cada uno.                                     •     2 switches with 8 ports each
+     •     1 Pico Box para administración de los 12                             •     1 Video Screen Divider for managing the
+           cubos.                                                                     12 cubes.
+
+El Servidor Transform N-SD NGP-324, con sistema                            The Transform N-SD NGP-324 server, with
+operativo Windows 7 Ultimate Service 1, 64 bits,                           Windows 7 Ultimate operating system Service 1,
+permite el instalar nativamente el aplicativo del                          64-bits, allowed for native installation of the Energy
+Sistema de Gestión de Energía EMS, como una                                Management System (EMS) application, as yet
+consola más del sistema.                                                   another system console.
+
+Avance
+                                                                           Progress
+   •   Desmontaje e instalación de los 12 cubos
+                                                                               •  Dismantling and installation of the 12
+       en la Sala de Control, con la curvatura de
+       5 grados.                                                                  cubes in the Control Room, with a 5 degree
+   •   Instalación de 12 nuevas pantallas para la                                 curvature.
+       visualización.                                                          •  Installation of 12 viewing screens.
+   •   Instalación de las unidades de proyección                               •  Installation of projection and illumination
+       e iluminación.                                                             units.
+   •   Instalación del servidor y demás                                        •  Installation of the server and other
+       dispositivos de hardware.                                                  hardware devices.
+   •   Configuración y ajuste de geometría del                                 •  Configuration and calibration of video
+       sistema de video proyección.                                               projection system geometry.
+   •   Pruebas de integración con las
+                                                                               •  Integration testing for applications to be
+       aplicaciones a ser visualizadas.
+                                                                                  viewed.
+   •   Pruebas de visualización de entradas de
+       video.                                                                  •  Visual tests for video input.
+   •   Inicio de la operación comercial desde el                               •  Commercial operation began on November
+       20 de noviembre del 2013.                                                  20, 2013.
+
+3.9.1.0. PROYECTO SUMINISTRO DE INFRAESTRUCTURA Y                          3.9.10. SERVER AND INFRASTRUCTURE SUPPLY PROJECT FOR
+         SERVIDORES PARA LA IMPLEMENTACIÓN DE SOLUCIÓN                             THE CENACE PRIVATE CLOUD COMPUTING SOLUTION
+         COMPUTACIONAL DE NUBE PRIVADA EN CENACE
+                                                                           Background
+Antecedentes
+                                                                           In its Data Center, the CENACE has a technology
+CENACE cuenta, en su Centro de Datos, con                                  infrastructure comprised of approximately one
+una infraestructura tecnológica compuesta por                              hundred and fifty (150) physical servers (the
+aproximadamente ciento cincuenta (150) servidores                          majority of which are HP brand), and virtual servers,
+físicos (en su mayoría de la marca HP) y servidores                        which act as the foundation for the performance of
+
+
+
+
+                                                                                                                                     93
+     virtuales, que sirve de base para la ejecución de            different critical mission systems/services to meet
+     los diferentes sistemas/servicios de información de          the requirements of both internal and external
+     misión crítica para atender los requerimientos de            clients.
+     clientes internos y externos.
+                                                                  Information processing requirements are requested
+     Los requerimientos de procesamiento de información           more and more, and therefore the CENACE
+     son cada vez más solicitados, razón por la que la            technology architecture has been subjected to
+     arquitectura tecnológica de CENACE ha sido objeto            ongoing updates. For this reason, over the last few
+     de permanentes actualizaciones. Por esta razón, en           years equipment has been designed, implemented
+     los últimos años se ha diseñado, implementado y              and put into operation to satisfy such requirements,
+     puesto en operación, equipamiento para satisfacer            meeting the standardization, consolidation and
+     estos requerimientos, atendiendo los principios              visualization principles based on the BladeSystem
+     de estandarización, consolidación y virtualización,          technology as part of the following projects:
+     basados en la tecnología BladeSystem, como parte
+     de los siguientes proyectos:                                        •    Updating and enhancement of SIMEM
+                                                                              architecture (year 2010).
+            •    Actualización y complementación de la                   •    Upgrading of base technology architecture
+                 arquitectura de SIMEM (año 2010).                            (year 2011).
+            •    Modernización     de    la   arquitectura               •    Comprehensive update of SIMEC
+                 tecnológica de base (año 2011).                              Commercial Measurement system (year
+            •    Actualización integral del sistema de
+                                                                              2012).
+                 Medición Comercial SIMEC (año 2012).
+            •    Actualización integral del sistema EMS                  •    Comprehensive update of EMS (Control
+                 (Centro de Control) (año 2014).                              Center) (year 2014).
+
+     Objetivo                                                     Objective
+
+     Adquirir infraestructura y servidores para la                To acquire infrastructure and servers for
+     implementación de una solución computacional                 implementation of a Private Cloud computing
+     de Nube Privada, basada en la solución                       solution, based on the HP CloudSystem solution
+     HP CloudSystem, que permita disponer de                      with allows for having infrastructure as a service
+     infraestructura como servicio (IaaS) con capacidad
+                                                                  (IaaS) with processing capacity on a high-
+     de procesamiento bajo un esquema de alta
+     disponibilidad.                                              availability basis.
+
+     Características                                              Characteristics
+
+     •           Alcance del Proyecto                             •           Project Scope
+
+                 El proyecto de “Provisión infraestructura y                  The “Server and Infrastructure Supply
+                 servidores para la implementación de una                     Project for the Implementation of Private
+                 solución computacional de Nube Privada”,                     Cloud Computing” involved the following
+                 contempló los siguientes componentes:                        components:
+
+     CloudSystem Enterprise Starter Kit                           CloudSystem Enterprise Starter Kit
+
+                                                                      CHARACTER-                  DESCRIPTION
+          CARACTE-                  DESCRIPCIÓN
+                                                                         ISTIC
+           RÍSTICA
+                                                                      Name of the      CloudSystem Enterprise Starter Kit.
+         Nombre de la    CloudSystem Enterprise Starter Kit.
+                                                                      Solution:
+         Solución:
+                                                                      Rack:            HP Universal Rack 11642 Shock
+         Rack:           HP Universal Rack 11642 Shock Rack
+                                                                                       Rack 42 U. Factory Express Base
+                         42 U. Factory Express Base Racking
+                                                                                       Racking Service and all of its com-
+                         Service y todos sus componentes.
+                                                                                       ponents.
+         Cloud System    HP CS700x for CloudSystem Mgmt
+                                                                      Cloud System     HP CS700x for CloudSystem Mgmt
+         Enterprise:     Block.
+                                                                      Enterprise:      Block.
+                         HP CloudSystem Str (CS700x) Kit.
+                                                                                       HP CloudSystem Str (CS700x) Kit.
+         Chasis Blade:   Enclousure HP BLc7000. Con capaci-
+                                                                      Chassis Blade:   Enclosure HP BLc7000. Capacity of
+                         dad de hasta 16 servidores de media-
+                                                                                       up to 16 medium height servers or 8
+                         na altura u 8 de altura completa blade
+                                                                                       complete height C-type blade serv-
+                         tipo C. Factory integrated y todos sus
+                                                                                       ers. Factory integrated and all of its
+                         componentes.
+                                                                                       components.
+         Gestión y       Software HP para gestión y provisio-
+                                                                      Supply and       HP Software for supply and man-
+         provisiona-     namiento incluido licenciamiento para
+                                                                      Management       agement including licensing for 80
+         miento:         80 instancias.
+                                                                                       applications.
+
+
+
+
+94
+    Servicios es-    Implementación, capacitación y con-         Specialized        Implementation, training and con-
+    pecializados:    sulting.                                    Services           sulting.
+    Soporte:         Servicios de soporte HP por 3               Support:           HP Support services for 3 years, on
+                     años, 24x7 Proactive para todos los                            a proactive 24-hour, 7-days-a-week
+                     componentes.                                                   basis for all components.
+
+Plataforma servidores virtuales                 –     Tres   Virtual Servers Platform             – Three HP BL460c
+servidores HP BL460c Gen8                                    Gen8 Servers
+
+     CARACTE-                   DESCRIPCIÓN                      CHARACTER-                      DESCRIPTION
+      RÍSTICA                                                       ISTIC
+    Arquitectura:    64 bits                                     Architecture:       64 bit
+    Tipo:            HP BL460c Gen8. Factory integrated.         Type                HP BL460c Gen8. Factory integrat-
+                                                                                     ed.
+    Procesador:      2 procesadores Intel® Xeon®
+                     E5-2697v2 (2.7GHz/12-core/30M-              Processor:          2 Intel® Xeon® E5-2697v2
+                     B/130W). Factory integrated.                                    (2.7GHz/12-core/30MB/130W) Pro-
+                                                                                     cessors. Factory integrated.
+    Memoria          192GB memoria. 8 x 16GB PC3L-
+    RAM:             12800R. Factory integrated.                 RAM Memory:         192GB memory. 8 x 16GB PC3L-
+                                                                                     12800R. Factory integrated.
+    Disco Duro:      2 discos SAS de 300GB, 10krpm.
+                     Factory integrated                          Hard Drive:         2 SAS 300GB drives, 10krpm. Fac-
+                                                                                     tory integrated
+    Red:             2 puertos Ethernet a 10Gb. FlexFa-
+                     bric.                                       Network:            2 Ethernet 10Gb. Ports FlexFabric.
+                     2 puertos FC a 10Gb.                                            2 FC 10Gb. Ports
+    Servicios es-    Implementación y capacitación.              Specialized         Implementation and training.
+    pecializados:                                                Services:
+    Soporte:         Servicios de soporte HP por 3               Support.            HP Support services for 3 years, on
+                     años, 24x7 Proactive para todos los                             a proactive 24-hour, 7-days-a-week
+                     servidores.                                                     basis for all servers.
+
+Servicios Especializados de Instalación y                    Specialized          Installation     and    Configuration
+Configuración                                                Services
+
+El proyecto incluyó los servicios técnicos                   The project included specialized technical services
+especializados de instalación y configuración,
+                                                             for installation and configuration, based on a
+en base a un plan de ejecución que incluyó
+                                                             performance plan that included implementation,
+la implementación, pruebas, elaboración de
+documentación estándar y participación de                    testing, creation of standard documents, and
+personal técnico de CENACE durante el proyecto.              participation of CENACE technical personnel during
+                                                             the project.
+        a)     Instalación física de la plataforma
+               CloudSystem Enterprise Starter Kit y                  a)     Physical installation of the CloudSystem
+               todos sus componentes.                                       Enterprise Starter Kit platform and all of its
+        b)     Configuración      de     la    plataforma                   components.
+               CloudSystem Enterprise y todos sus                    b)     Configuration     of    the    CloudSystem
+               componentes.                                                 Enterprise platform and all of its
+        c)     Instalación y configuración básica de una                    components.
+               granja de servidores de virtualización con
+                                                                     c)     Installation and basic configuration of a
+               el sistema operativo host VMware Sphere
+                                                                            virtual server farm with the host operating
+               Enterprise Edition incluyendo los tres
+               servidores físicos adquiridos.                               system VMware Sphere Enterprise Edition,
+        d)     Integración de CloudSystem Enterprise                        cinluding three acquired physical servers.
+               con el sistema de almacenamiento                      d)     Integration of CloudSystem Enterprise
+               corporativo EVA.                                             with the EVA corporate storage system.
+        e)     Instalación y configuración de ocho (8)               e)     Installation and configuration of eight (8)
+               máquinas virtuales y su correspondiente                      virtual machines and their corresponding
+               sistema operativo Windows 2012 Server                        Windows 2012 Server operating system in
+               en cada uno de los servidores virtuales.                     each of the virtual servers.
+
+•              Arquitectura Plataforma Nube Privada          •              Private Cloud Platform Architecture
+
+               Como parte del proyecto de Nube Privada                      As part of the Private Cloud project a
+               se implementó un enclosure C7000 con
+
+
+
+                                                                                                                             95
+              tres (3) servidores físicos (Como parte del                     C7000 enclosure was installed with
+              Proyecto de Modernización Integral de                           three (3) physical servers (as part of
+              SIMEM, componente de infraestructura,                           the SIMEM Comprehensive Upgrade
+              se adquirieron nueve (9) adicionales). El                       Project, infrastructure component, nine
+              total de servidores que forman parte de
+                                                                              (9) additional were acquired). The server
+              la plataforma (doce (12)) se encuentran
+                                                                              total comprising the platform (twelve
+              distribuidos en ocho (8) servidores de
+              virtualización y tres (3) servidores físicos                    (12)) are distributed in eight (8) virtual
+              para bases de datos. Para el sistema                            servers and three (3) physical servers
+              Cloud y SIMEM se realizó la adquisición                         for databases. For the Cloud system
+              de veinte y cinco (25) discos para el                           and SIMEM, twenty-five (25) discs were
+              sistema de almacenamiento P6350.                                acquired for the P6350 storage system.
+
+              El siguiente gráfico muestra la solución                        The following graphic shows the blade
+              de servidores blade instalados en la                            server solution installed for the CENACE
+              plataforma de Nube Privada de CENACE.                           Private Cloud platform.
+
+
+
+
+                                        Figura N°3.22: Enclosure Nube Privada CENACE
+
+                                          Figure 3.22: CENACE Private Cloud Enclosure
+
+
+     A continuación se presenta la arquitectura lógica de            The following shows the logic architecture for the
+     la plataforma de Nube Privada.                                  Private Cloud platform.
+
+
+
+
+96
+                                Figura N° 3.23: Arquitectura Lógica Nube Privada CENACE
+
+                                  Figure 3.23: CENACE Private Cloud Logic Architecture.
+
+
+Avance                                                            Progress
+
+El proyecto finalizó en el mes de noviembre del 2014.             The project was finalized in November of 2014.
+La plataforma de Nube Privada de CENACE se                        The CENACE Private Cloud platform is available
+encuentra disponible y operativa.                                 and operating.
+
+3.9.11. PROYECTO ADQUISICIÓN DE BIENES Y SERVICIOS PARA           3.9.11. GOODS AND SERVICES ACQUISTION PROJECT FOR
+        LA INTEGRACIÓN DE LOS SISTEMAS DE INFORMACIÓN                     CENACE INFORMATION SYSTEMS INTEGRATION (SIMEM-
+        (SIMEM-SIVO) DE CENACE CON EL SISTEMA SISDAT DE
+                                                                          SIVO)WITH THE CONELEC SISDAT SYSTEM
+        CONELEC
+
+Antecedentes                                                      Background
+
+
+Las empresas, hoy en día y de manera creciente,                   In today’s world companies increasingly require
+requieren interconectar sus procesos, personas                    interconnecting their processes, personnel/contacts
+e información tanto internamente como con sus                     and information both internally and with their clients
+clientes y proveedores. En la actualidad, una                     and suppliers. At the present time, an alternative for
+alternativa ante esta problemática es la Arquitectura             this problem is Service Oriented Architecture (SOA),
+Orientada a Servicios (SOA, Service Oriented                      which allows for separating business processes
+Architectured), que permite separar los procesos de               from automated functions and to organize the
+negocio de las funciones automatizadas y organizar
+                                                                  latter into individual organized modules in a
+estas últimas en módulos individuales organizados
+en un catálogo de servicios que permiten su                       services catalogue that can be used by the entire
+utilización por parte de toda la organización. SOA no             organization. SOA is not only a technology but also
+es solamente una tecnología, sino una arquitectura                an architecture that allows one to structure business
+que permite estructurar las aplicaciones de negocio               applications and technology to respond in a fast and
+y la tecnología para responder de forma ágil y                    flexible manner to meet client demands.
+flexible a las demandas de sus clientes.
+                                                                           In this context, the National Electricity
+         En este contexto, en el año 2013, el Consejo                      Council (CONELEC), in year 2013
+         Nacional de Electricidad, CONELEC                                 requested access from the CENACE
+         efectuó, a CENACE, una petición para el
+                                                                           to technical information based on the
+         acceso a información técnica, en base a los
+         requerimientos del proyecto de “Integración                       “SISDAT-CENACE Database Integration”
+         de Bases de Datos SISDAT- CENACE”.                                project requirements.
+
+Objetivo                                                          Objective
+Implementar una Arquitectura Orientada a Servicios                To implement a Service Oriented Architecture (SOA)
+(SOA), que incluya la incorporación de un Bus de                  which includes the incorporation of an Enterprise
+
+
+
+
+                                                                                                                           97
+     Servicios Empresarial (ESB), como alternativa               Service Bus (ESB) as a comprehensive alternative,
+     integral, tanto técnica como funcional, para el             both technical and functional, for the bidirectional
+     intercambio bidireccional de información entre              information exchange between systems, at both
+     sistemas, tanto a nivel interno (sistemas internos)         the internal level (internal systems) and with
+     como con Instituciones y empresas del sector                institutions and businesses in the electricity sector
+     eléctrico (sistemas externos).                              (external systems).
+
+     Características                                             Characteristics
+
+         •       Alcance del Proyecto                                    •    Project Scope
+
+     De acuerdo con lo manifestado, el proyecto se               According to the above, the project is being carried
+     está llevando a cabo bajo la siguiente estrategia de        out according to the following implementation
+     implementación:                                             strategy:
+
+         a)      Licenciamiento de software. Se establece            a)      Software licensing. In order to maintain
+                 que para guardar consistencia con la                        consistency for the solution adopted by the
+                 solución adoptada en el Proyecto SIGDE                      MEER’s SIDGE Project, it was determined
+                 del MEER, el producto que se requiere                       the product required for implementation of
+                 para la implementación del Bus de
+                                                                             Enterprise Service Bus is Websphere IBM
+                 Servicios Empresariales es el Websphere
+                                                                             Integration Bus.
+                 IBM Integration Bus.
+         b)      Servicios para la implementación de la              b)      Services for implementing the solution that
+                 solución que permita a través del uso de                    allow using the ESB tool, allow integration
+                 la herramienta ESB, la integración de los                   of CENACE Information Systems (SIMEM
+                 Sistemas de Información (SIMEM-SIVO)                        – SIVO)        with CONELEC’s SISDAT
+                 de CENACE con el Sistema SISDAT de                          system, in the first phase.
+                 CONELEC, en una primera fase.                       c)      The     infrastructure    for  processing,
+         c)      La infraestructura de procesamiento,                        storage and networking required for ESB
+                 almacenamiento y networking requerida                       operations, will be the same as that which
+                 para el funcionamiento del ESB, será                        is currently in the implementation process
+                 la que actualmente está en proceso
+                                                                             as part of the institution’s projects in
+                 de implementación como parte de los
+                                                                             progress.
+                 proyectos en curso de la institución.
+
+             •    Descripción de las funcionalidades                     •    Description of the most important
+                  más importantes del ESB (Enterprise                         ESB (Enterprise Service Bus) features
+                  Service Bus)
+                                                                 Incorporating SOA architecture by implementing
+     La incorporación de la arquitectura SOA mediante            ESB in the CENACE’s technology infrastructure
+     la implementación del ESB en la infraestructura             will, in the first phase, bring the following results:
+     tecnológica de CENACE, en primera instancia,
+     permitirá:                                                      •       Implement a unique environment for
+                                                                             instrumenting      information   exchange
+         •       Implementar un entorno            único para                services, one that is administrable,
+                 la instrumentación de los servicios de
+                 intercambio de información, que sea                         scalable, secure and efficient, in order to
+                 administrable,      escalable,    seguro    y               cover both current and future integration
+                 eficiente, a fin de cubrir las necesidades de               needs.
+                 integraciones actuales y futuras.                   •       Achieve        interoperability   between
+         •       Disponer de la interoperabilidad entre                      CONELEC and the CENACE, to meet
+                 el CONELEC y CENACE, para atender
+                 los requerimientos planteados por el                        requirements proposed by CONELEC for
+                 CONELEC en su proyecto de “Integración                      its project “SISDAT – CENACE Database
+                 de Bases de Datos SISDAT- CENACE”.                          Integration”.
+
+     Y, en una segunda fase, a implementarse en el               And, in a second phase to be implemented in the
+     futuro, facilitará:                                         future, it will help with:
+
+     El intercambio de información operativa/estratégica         The exchange of operative/strategic information
+     entre diferentes sistemas de CENACE (SIMEM,                 between different CENACE systems (SIMEM,
+     SIMEC, ePSR, EMS, etc.), salvaguardando la                  SIMEC, ePSR, EMS, etc.), while safeguarding the
+     integridad, seguridad y el rendimiento de los mismos.       integrity, security and performance of each.
+
+
+
+
+98
+    •       Integración nativa con el ESB del Proyecto                 •       Native integration with the SIGDE Project’s
+            SIGDE para el intercambio de información                           ESB for operative/strategic information
+            operativa/estratégica,      incluyendo     el                      exchange, including the ERP System for
+            Sistema ERP para las empresas del
+                                                                               electricity sector companies, an iniciative
+            sector eléctrico, iniciativa de la cual es
+            parte CENACE.                                                      that CENACE is part of.
+    •       La migración de las actuales interfaces de                 •       The migration of current data transfer
+            transferencia de datos desarrollados bajo                          interfaces developed under the point-to-
+            el esquema punto a punto en diversos                               point scheme in different systems.
+            sistemas.
+                                                                       •       The implementation of new information
+    •       La     implementación         de     nuevos
+            requerimientos     de     intercambio     de                       exchange requirements to and from
+            información     desde/hacia        entidades                       external entities.
+            externas.
+                                                                   In this new system configuration, the CENACE will
+Bajo este nuevo esquema, CENACE generará los                       generate the services for displaying and sharing
+servicios para la exposición de la información dentro              information within an SOA architecture, which
+de una arquitectura SOA, los cuales serán publicados               will be published with the information required by
+con la información requerida por el CONELEC, sin                   CONELEC, without compromising the operation of
+comprometer el funcionamiento de los sistemas de                   the systems of origin (mainly SIVO and SIMEM).
+origen (SIVO y SIMEM en principio).
+                                                                           •    ESB     (Enterprise     Service     Bus)
+        •    Arquitectura     del   ESB     (Enterprise                         Architecture
+             Service Bus)
+                                                                   The following Context Diagram has been designed
+Como parte del proyecto se ha diseñado el siguiente                as part of the project:
+Diagrama de Contexto:
+
+
+
+
+                                          Figura Nº 3.24: Diagrama de Contexto ESB
+
+                                              Figure 3.24: ESB Context Diagram
+
+
+El Modelo de Componentes del Bus de Servicios                      The Enterprise Service Bus (ESB) model consists of
+Empresarial (ESB) consta de los siguientes                         the following components:
+componentes:
+
+
+
+
+                                                                                                                             99
+                                       Figura N°3.25: Modelo de Componentes ESB
+
+                                          Figure 3.25: ESB Components Model
+
+
+      El Modelo Operacional definido para la                      The Operational Model defined for the
+      implementación de la plataforma del Bus de                  implementation of the Enterprise Service Bus
+      Servicios Empresarial (ESB) en el siguiente:                (ESB) platform is the following:
+
+
+
+
+                                         Figura N°3.26: Modelo Operacional ESB
+
+                                           Figure 3.26: ESB Operational Model
+
+
+      Avance                                                      Progress
+
+         •     Componente 1: Licenciamiento producto                   •   Component   1:  Product   Licensing
+               Websphere   IBM     Integration  Bus.                       for Websphere IBM Integration Bus.
+               Ejecutado                                                   Completed.
+
+
+
+
+100
+    •    Componente      2:      Servicios      de            •    Component 2: Implementation services
+         implementación para la integración de los                 for Information Services integration
+         Sistemas de Información (SIMEM-SIVO)                      (CENACE’s      SIMEM-SIMo)      with
+         del CENACE con el Sistema SISDAT del                      CONELEC’s SISDAT system. Progress
+         CONELEC: En proceso de ejecución.                         10%.
+         Avance 10%.
+                                                          3.9.12. QUALITY SERVICE PARAMETER ACQUISITION PROJECT
+3.9.12. PROYECTO DE ADQUISICIÓN DE PARÁMETROS DE                  THROUGH SIMEC – POWER QUALITY
+        CALIDAD DE SERVICIO A TRAVÉS DE SIMEC – CALIDAD
+        DE POTENCIA
+                                                          Background
+Antecedentes
+                                                          Evaluation of Compliance with CONELEC Regulation
+Evaluación del Cumplimiento de la Regulación              003/08, Quality Evaluation. The quality parameter
+CONELEC 003/08, Evaluación de la Calidad. El              record is taken at 10-minute measurement intervals
+registro de parámetros de calidad se realizará en         for a period of seven consecutive days which are
+intervalos de medición de 10 minutos, durante             considered to represent the entire month. The
+un período de siete días continuos que se                 CONELEC will select the seven days of the month
+considerarán representativos de todo el mes. El           to be used for this purpose. In order to evaluate
+ente regulador hará la selección de los siete días        quality, if for 5% or more of the measurements in the
+del mes para control. Para efectos de evaluar la          seven days, one or more of the quality parameters
+calidad, si en el 5% o más de las mediciones de los
+                                                          exceeds established limits, the Transmission
+siete días, uno o más de los parámetros de calidad
+                                                          Company is considered not to have complied with
+superan los límites establecidos, se considera que
+el Transmisor incumplió con el índice de calidad.         the quality index.
+
+El Sistema de Medición Comercial, SIMEC                   The Commercial Measurement System, SIMEC
+(CENTAX), permite gestionar la medición de los            (CENTAX) allows for managing the measurement of
+registros horarios de energía, potencia y otros           hourly energy, power and other electrical parameter
+parámetros eléctricos, en los puntos de generación/
+entrega del Sistema Nacional Interconectado (SNI).        records, at the generation/delivery points of the
+                                                          National Interconnected System (SNI).
+Objetivo
+                                                          Objective
+Realizar la implementación del módulo de                  To implement the quality paramenter acquisition
+adquisición de parámetros de calidad de potencia          module for the power coming from ION meters,
+procedente de medidores ION, en el Sistema de             in CENACE’s Commercial Measurement System
+Medición Comercial (SIMEC) de CENACE.                     (SIMEC).
+
+Características
+                                                          Characteristics
+La funcionalidad y alcance han sido definidos en
+base a los siguientes términos:                           The scope and functions have been defined based
+                                                          on the following terms:
+         1.        El sistema CENTAX gestionará,
+         adicionalmente      a     la    información               1.       The CENTAX system, in addition
+         transaccional, la información de calidad                  to transactional information, shall manage
+         de potencia, residente en los registradores
+                                                                   power quality information that resides
+         de aproximadamente 100 medidores
+         ubicados fundamentalmente en los                          in the recorders of approximately 100
+         puntos de entrega de CELEC EP Unidad                      meters located mainly in the CELEC EP
+         de Negocio Transelectric a las Empresas                   Translectric Business Unit delivery points
+         de Distribución del país.                                 to the nation’s Distirbution Companies.
+         2.      El sistema CENTAX procesará
+                                                                   2.      The CENTAX system will
+         la información recibida frente a los
+         requerimientos    e    indicadores de                     process the information received given
+         cumplimiento de la Regulación CONELEC                     the requirements and indicators for
+         03/08, fundamentalmente relacionados                      compliance with CONELEC Regulation
+         con:                                                      03/08, mainly related to:
+
+               a.   Contenido armónico de voltajes.                     a.   Harmonic voltage
+               b.   Balance de voltajes.                                b.   Voltage balance
+               c.   Contenido armónico de corrientes.                   c.   Harmonic current
+               d.   Balance de corrientes.
+                                                                        d.   Current balance
+               e.   Factor de potencia de la carga.
+                                                                        e.   Load Power Factor
+
+
+                                                                                                                  101
+

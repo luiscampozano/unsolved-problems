@@ -1,0 +1,1568 @@
+       May.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+       Jun.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+        Jul.          0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+       Ago.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+       Sep.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+       Oct.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+       Nov.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+       Dic.           0.918718             0.548352               0.445802              0.392396                   0.747929               3.127617
+
+
+
+
+      (*) Fuente de Información CELEC EP Unidad de Negocio                           (*) Information source CELEC EP-Termogas Machala Business
+      Termogas Machala.                                                              Unit
+      (**) Fuente de información EP PETROECUADOR.                                    (**)Information Source EP PETROECUADOR
+      (***) Del 1 de mayo al 17 de junio se aplicó valores de la nafta               (***)From May 1 to June 17 naphtha values were applied as per
+      según Decreto 862.                                                             Decree 862.
+      (~) Precios de residuo: Shushufindi, viscosidad 7400 Segundos                  (~ )Residuum Prices: Shushufindi, Viscosity 7400 Redwood
+      Redwood y Esmeraldas, viscosidad 4500 Segundos Redwood.                        seconds, and Esmeraldas, Viscosity 4500 Redwood Seconds.
+
+
+     2.7.4. COSTO DE ARRANQUE Y PARADA                                               2.7.4.       START-UP AND SHUT-DOWN COSTS
+
+     Los valores constan en la tabla N° 2.16.                                        These values are shown in Table 2.16.
+
+                                   Tabla N° 2.16 : Costo de arranque y parada de unidades turbovapor (USD).
+                                 Table 2.16: Start-up and Shut-down Costs for Turbo Steam Units (in US Dollars).
+
+
+                                                                          INVERSIÓN                        Costo arranque - parada (USD)
+                   ACTOR                          CENTRAL                ACTUALIZADA
+                                                                             (USD)
+                                                                                                  48h < t < 360h        360h < t < 720h      > 720 h
+      CELEC EP UNIDAD DE NEGOCIO
+          TERMOESMERALDAS
+                                               ESMERALDAS                110 778 500.00                14 774.94           16 621.81         18 468.68
+
+      CELEC EP UNIDAD DE NEGOCIO
+            ELECTROGUAYAS
+                                         GONZALO ZEVALLOS (TV2)              60 302 612.00             8 042.78               9 048.13       10 053.48
+
+      CELEC EP UNIDAD DE NEGOCIO
+            ELECTROGUAYAS
+                                         GONZALO ZEVALLOS (TV3)              64 686 650.00             8 627.50               9 705.94       10 784.37
+
+      CELEC EP UNIDAD DE NEGOCIO
+            ELECTROGUAYAS
+                                                 TRINITARIA              132 211 451.00                17 633.53           19 837.73         22 041.92
+
+       CNEL EP UNIDAD DE NEGOCIO
+        GUAYAQUIL (GENERACIÓN)
+                                              ANÍBAL SANTOS                  31 841 580.08             3 628.65               4 082.23       4 535.81
+
+
+
+
+     2.7.5.     COSTOS VARIABLES DE LA PRODUCCIÓN DE REACTIVOS                       2.7.5.       VARIABLE REACTIVE ENERGY PRODUCTION COSTS
+
+     En la tabla N° 2.17 se presentan los costos                                     Table 2.17 shows the variable costs of the
+     variables de la producción de reactivos de los                                  synchronous compensators’ reactive energy
+     compensadores sincrónicos.                                                      production.
+             Tabla N° 2. 17 : Costos variables de la producción de reactivos en los compensadores sincrónicos (ctvs.USD/kVARh).
+             Table 2.17: Variable Costs of the Synchronous Compensators Reactive Energy Production (in US Dollar Cents/kVARh).
+
+                     MES                    GONZALO ZEVALLOS TG4                      SANTA ROSA U1                           SANTA ROSA U2
+      Ene.                                             2.0075                                 2.6840                               2.5961
+      Feb.                                             2.3713                                 2.7799                               2.6818
+      Mar.                                             1.7821                                 2.5922                               2.5170
+      Abr.                                             1.9102                                 2.5788                               2.5041
+      May.                                             2.0940                                 2.2661                               2.2330
+      Jun.                                             1.4573                                 2.0176                               2.0085
+      Jul.                                             1.6075                                 1.9573                               1.9125
+      Ago.                                             1.3150                                 1.9773                               1.9716
+      Sep.                                             1.9447                                 2.4632                               2.4182
+      Oct.                                             1.7267                                 2.2100                               2.2066
+      Nov.                                             2.0928                                 2.5597                               2.5395
+      Dic.                                             2.1631                                 2.5029                               2.4871
+
+
+
+52
+2.7.6. COSTOS VARIABLES DE PRODUCCIÓN                                 2.7.6.      VARIABLE PRODUCTION COSTS
+
+Los valores promedio para estos costos varían                         The average values for these costs vary between
+desde 3,51 ctvs.USD/kWh para la unidad TG02 de                        3.51 US Dollar Cents/kWh for the TG02 unit of the
+la central Machala Gas 2, a 14,88 ctvs.USD/kWh                        Machala Gas 2 power plant, to 14.88 US Dollar
+para la central Isla Puná. En el capítulo cuarto,                     Cents/kWh for the Isla Puna power plant. In Chapter
+figura N° 4.2, se presentan los costos variables de                   four, Figure 4.2, the variable costs for production
+producción ordenados de mayor a menor y en la                         are presented, arranged from highest to lowest; and
+tabla N° 4.6 se muestran, de forma detallada, los                     in Table 4.6, a breakdown is given for the average
+costos promedio variables de producción.                              variable production costs.
+
+2.8.    DEUDAS Y ACREENCIAS                                           2.8.        DEBTS AND CREDITS
+
+La información presentada corresponde a los                           The information presented corresponds to the
+reportes realizados por los administradores en                        reports drafted by administrators during the
+los Comités Técnicos de Fideicomisos de cada                          Technical Committee meetings for the Trusts of
+Empresa Eléctrica de Distribución, conforme consta                    each Electricity Distribution Company, and is shown
+de las tablas Nos. 2.18, 2.19, 2.20, 2.21 y 2.22.                     in Tables 2.18, 2.19, 2.20, 2.21 and 2.22.
+
+              Tabla N° 2. 18: Detalle de la deuda por Distribuidora período enero –noviembre 2014 (Millones USD).
+             Table 2. 18: Distribution Company Debts, Period January – December 2014 (in millions of US Dollars).
+
+                              DISTRIBUIDORAS                                    FACTURADO               PAGO              SALDO
+
+CORPORACIÓN NACIONAL DE ELECTRICIDAD - CNEL                                         509,68              441,40             68,28
+
+E. E. AMBATO REGIONAL CENTRO NORTE                                                      32,20            27,44             4,75
+
+E. E. AZOGUES                                                                           5,86             4,28              1,59
+
+E. E. REGIONAL CENTRO SUR                                                               55,39            45,36             10,02
+
+E.E. PROVINCIAL COTOPAXI                                                                24,84            21,53             3,31
+
+E.E. QUITO                                                                          218,52              188,17             30,35
+
+E. E. REGIONAL NORTE                                                                    29,68            24,05             5,62
+
+E. E. REGIONAL SUR                                                                      17,74            13,59             4,15
+
+E. E. RIOBAMBA                                                                          19,00            16,52             2,48
+
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                                 182,37              168,63             13,74
+
+                                   TOTAL                                           1 095,28             950,98            144,30
+
+
+               Tabla N° 2. 19: Estado de cuenta por prelaciones, periodo enero - noviembre 2014 (Millones USD).
+             Table 2. 19: Debts by order of precedence, period January – December 2014 (in millions of US Dollars).
+
+PRELACIONES                                                                  FACTURADO          PAGO             SALDO     % COBRO
+
+1-TRASMISIÓN                                                                    65,74           65,74             0,00        100%
+
+2A-IMPORTACIÓN DE ENERGÍA                                                       89,16           89,16             0,00        100%
+2B1-GENERACIÓN NO CONVENCIONAL CON PARTICIPACIÓN EN DEMANDA
+                                                                                51,76           51,76             0,00        100%
+MÁXIMA
+2B2-GENERACIÓN NO CONVENCIONAL SIN PARTICIPACIÓN EN DEMANDA
+                                                                                 4,96            4,96             0,00        100%
+MÁXIMA
+2C1-GENERACIÓN PRIVADA EP PETROECUADOR                                          55,44           55,44             0,00        100%
+
+2C2-GENERACIÓN PRIVADA RESTO COSTOS VARIABLES                                   64,95           64,95             0,00        100%
+
+2C3-COSTOS FIJOS GENERACIÓN PRIVADA                                             36,56           36,56             0,00        100%
+
+2D - COSTOS FIJOS GENERACIÓN ESTATAL                                            318,95          308,87            10,08       97%
+
+2E - COSTOS VARIABLES GENERACIÓN HIDROELÉCTRICA ESTATAL                         21,17           20,53             0,64        97%
+
+2F1 TERMICA ESTATAL EP PETROECUADOR                                             281,21          211,05            70,16       75%
+
+2F2 - RESTO COSTOS VARIABLES TERMOELÉCTRICA ESTATAL                             104,90          41,87             63,03       40%
+
+3- MERCADO OCASIONAL                                                             0,48            0,08             0,40        18%
+
+TOTAL                                                                          1 095,28         950,98           144,30       86%
+
+
+
+
+                                                                                                                                     53
+     NOTAS:                                                                               NOTES:
+     1.     Desde la liquidación correspondiente a la facturación del                     1.     Since the corresponding settlement of invoicing for the
+            mes de consumo de septiembre del 2014, la Empresa                                    consumption month of September 2014, the Empresa
+            Eléctrica Pública de Guayaquil, EP, pasó a ser una                                   Electrica Publica de Guayaquil (Guayaquil Public
+            Unidad de Negocio de la CNEL EP, denominándose:                                      Electricity Company) became the CNEL EP Guayaquil
+            CNEL EP Unidad de Negocio Guayaquil.                                                 Business Unit.
+     2.     El valor que se considera para las TIE es el valor                            2.     The amount considered for the TIE is the amount
+            solicitado como garantía semanal, no el valor liquidado                              requested as a monthly guarantee, and not the market
+            en el mercado.                                                                       settlement amount.
+     3.     A la fecha de este informe se han realizado los Comités
+              Técnicos hasta la facturación de noviembre del 2014.
+
+                    Tabla N° 2. 20: Excedentes de recaudación mensual, periodo enero - noviembre 2014. (Millones USD).
+                    Table 2.20: Monthly Receivables Surpluses, Period January – December 2014 (in millions of US Dollars).
+
+                                                                                                                                      PARA
+                       PRELACIONES                               EXCEDENTES                            VAD
+                                                                                                                                   PRELACIONES
+                           ENERO                                          0,00                          0,00                           0,00
+                         FEBRERO                                          0,00                          0,00                              0,00
+                           MARZO                                          0,00                          0,00                              0,00
+                           ABRIL                                          0,00                          0,00                              0,00
+                           MAYO                                           7,14                          5,78                              1,36
+                           JUNIO                                         25,85                         16,12                              9,73
+                           JULIO                                         19,10                         10,22                              8,88
+                          AGOSTO                                         16,28                          6,99                              9,29
+                        SEPTIEMBRE                                        2,93                          1,01                              1,93
+                         OCTUBRE                                          0,65                          0,00                              0,65
+                        NOVIEMBRE                                         0,00                          0,00                              0,00
+                         DICIEMBRE                                        1,57                          0,00                              1,57
+                                                                         73,52                         40,12                             33,40
+
+
+            Tabla N° 2. 21: Detalle mensual y por empresa de los excedentes de recaudación, periodo enero - noviembre 2014 (Millones USD).
+
+            Table 2.21: Monthly Breakdown by Company of Receivables Surpluses Period January – December 2014 (in Millions of US Dollars).
+
+
+
+
+                                                                             EMPRESA
+                                                                            ELÉCTRICA
+                           E. E. AMBATO              E. E.                   PÚBLICA                                                      CNEL EP
+                                                                E. E.                       E. E.                    E.E.
+                            REGIONAL       E. E.   REGIONAL               ESTRATÉGICA                                            E. E.   UNIDAD DE
+              MES                                             REGIONAL                    REGIONAL   E.E. QUITO   PROVINCIAL                         Total
+                              CENTRO    RIOBAMBA    CENTRO                CORPORACIÓN                                          AZOGUES    NEGOCIO
+                                                                SUR                        NORTE                   COTOPAXI
+                               NORTE                 SUR                   NACIONAL DE                                                   GUAYAQUIL
+                                                                          ELECTRICIDAD,
+                                                                             CNEL EP
+
+
+
+           ENERO               0,00       0,00       0,00       0,00             0,00        0,00       0,00         0,00        0,00      0,00      0,00
+
+          FEBRERO              0,00       0,00       0,00       0,00             0,00        0,00       0,00         0,00        0,00      0,00      0,00
+
+           MARZO               0,00       0,00       0,00       0,00             0,00        0,00       0,00         0,00        0,00      0,00      0,00
+
+            ABRIL              0,00       0,00       0,00       0,00             0,00        0,00       0,00         0,00        0,00      0,00      0,00
+
+            MAYO               0,10       0,07       0,13       0,00             0,00        0,00       4,57         0,26        0,00      2,00      7,14
+
+            JUNIO              0,35       0,29       0,09       0,15             5,94        0,45       7,78         0,62        0,00      10,18     25,85
+
+            JULIO              0,25       0,26       1,56       0,00             2,65        0,19       5,91         0,42        0,00      7,86      19,10
+
+           AGOSTO              0,06       0,12       1,33       0,00             1,35        0,00       5,24         0,24        0,00      7,93      16,28
+
+        SEPTIEMBRE             0,00       0,00       0,00       0,00             0,00        0,00       2,85         0,08        0,00      0,00      2,93
+
+          OCTUBRE              0,00       0,00       0,01       0,00             0,00        0,00       0,64         0,00        0,00      0,00      0,65
+
+         NOVIEMBRE             0,00       0,00       0,00       0,00             0,00        0,00       0,00         0,00        0,00      0,00      0,00
+
+         DICIEMBRE             0,00       0,00       0,00       0,00             0,00        0,00       1,57         0,00        0,00      0,00      1,57
+
+                               0,77       0,74       3,11       0,15             9,94        0,64      28,57         1,64        0,00      27,96     73,52
+
+     NOTA: Debido al incremento tarifario aplicado desde la facturación                   NOTE: Given the increased rate applied since the invoicing of
+     de mayo 2014, se han producido excedentes en el mercado.                             May 2014, surpluses have been produced in the market.
+
+
+
+
+54
+                                   Tabla N° 2. 22: Detalle por empresa del uso de los excedentes de recaudación,
+                                                             periodo enero - noviembre 2014 (Millones USD).
+                                Table 2.22: Monthly Breakdown by Company showing Use of Receivables Surpluses for
+                                                   Period January – December 2014 (in Millions of US Dollars).
+
+
+                                                                               EMPRESA
+                                                                          ELÉCTRICA PÚBLICA
+                  E. E. AMBATO             E. E.                 E. E.       ESTRATÉGICA                                                              CNEL EP UNIDAD
+                                  E. E.                                                     E. E. REGIONAL                E.E. PROVINCIAL     E. E.
+  Concepto         REGIONAL              REGIONAL              REGIONAL     CORPORACIÓN                      E.E. QUITO                                DE NEGOCIO      Total
+                               RIOBAMBA                                                          NORTE                       COTOPAXI       AZOGUES
+                 CENTRO NORTE           CENTRO SUR               SUR         NACIONAL DE                                                                GUAYAQUIL
+                                                                            ELECTRICIDAD,
+                                                                               CNEL EP
+
+    PAGO
+ PRELACIONES            0,40         0,42             0,73       0,07            5,54            0,42           9,30           1,06           0,00        14,47        32,42
+       VAD              0,36         0,33             1,40       0,07            4,40            0,22          19,27           0,57           0,00        13,49        40,12
+
+
+2.9.          BALANCE COMERCIAL                                                                    2.9.          COMMERCIAL BALANCE
+
+En la figura N° 2.13 se muestra el balance                                                         Figure 2.13 shows the commercial balance, which
+comercial. Éste se calcula considerando los valores                                                does not represent the actual values collected.
+netos totales liquidados a los diferentes Actores del                                              These are calculated by using the total net values
+Mercado Eléctrico Ecuatoriano por CENACE y no                                                      pertaining to the different Ecuadorian Electricity
+representan los valores realmente recaudados.                                                      Market Agents according to CENACE settlement.
+
+
+
+                  INGRESOS                                                                                                                     EGRESOS
+                   1 105,11                                                                                                                    1 105,11
+       Generadores Estatales Contratos Regulados         632,22                                                           783,30        Demanda Contratos Regulados
+       Generadores Privados Contratos Regulados          151,08
+                                                                                                                          91,47         Demanda Mercado de Corto Plazo
+       Generadores Estatales Mercado de Corto Plazo
+
+       Generadores Privados Mercado de Corto Plazo
+                                                          62,38
+                                                          29,09
+                                                                                MERCADO                                   65,80         Demanda por Tarifa de Transmisión
+       Generadores No Escindidios Estatales (CF+CV)       68,68                 1 105,11                                  68,68         Demanda Generación No Escindida
+       Transmisor Tarifa Fija                                                    (MILLONES DE DÓLARES)
+                                                          65,80
+                                                                                                                          95,86         Demanda por TIE
+        TIE                                               95,86
+
+
+
+
+                                                       Figura N° 2. 13: Balance comercial (Millones de USD).
+                                                   Figure 2.13: Commercial Balance (in Millions of US Dollars).
+
+
+
+
+                                                                                                                                                                               55
+2014
+       ACTIVIDADES RELEVANTES
+
+         RELEVANT ACTIVITIES
+
+
+
+
+                   CAPÍTULO 3
+3.         ACTIVIDADES RELEVANTES                            3.         RELEVANT ACTIVITIES
+
+3.1.       INCREMENTO DE LA OFERTA DE GENERACIÓN Y           3.1.       INCREASE OF GENERATION SUPPLY AND ELECTRICITY
+           TRANSMISIÓN ELÉCTRICA                                        TRANSMISSION
+
+3.1.1. ESTUDIO DE INTERCONEXIÓN ELÉCTRICA ECUADOR – PERÚ     3.1.1. STUDY OF ECUADOR – PERU ELECTRICITY
+       EN 500 kV, ANÁLISIS ENERGÉTICO, PERÍODO 2017 – 2026          INTERCONNECTION FOR PERIOD 2017 - 2026
+
+Antecedentes                                                 Background
+
+En el 2014, CENACE participó en el Estudio de                In year 2014, the CENACE participated in the
+Interconexión Ecuador – Perú en 500 kV, como                 Ecuador – Peru 500 kV Interconnection Study, as
+parte del grupo de trabajo técnico binacional                part of a bi-national study work group designated
+designado para tal fin.                                      for this purpose.
+
+Beneficios                                                   Benefits
+
+Análisis de costos marginales del                sistema     Marginal cost analysis in the Ecuadorian system,
+ecuatoriano, bajo diferentes escenarios.                     under different scenarios.
+
+Resultado                                                    Results
+
+Determinación de los flujos máximos por la                   The determination of maximum flows for the
+interconexión Ecuador – Perú.                                Ecuador – Peru interconnection.
+
+
+3.1.2. PROCESO DE INTEGRACIÓN REGIONAL                       3.1.2. REGIONAL INTEGRATION PROCESS
+
+Antecedentes                                                 Background
+
+Durante el 2014, CENACE participó en los                     The CENACE participated in the following work
+siguientes grupos de trabajo:                                groups during year 2014:
+
+       •    Comité Técnico Binacional Ecuador –                     •    Ecuador – Peru Bi-national Technical
+            Perú.                                                        Committee
+       •    Plan de Expansión de Generación del                     •    SNI Generation Expansion Plan.
+            SNI.                                                    •    GTOR – CANREL – GOPLAN.
+       •    GTOR – CANREL – GOPLAN.                                 •    Development of electricity and energy
+       •    Desarrollo de los estudios energéticos y                     studies for the synchronous Ecuador –
+            eléctricos de la interconexión sincrónica                    Peru 500 KV interconnection.
+            Ecuador - Perú 500 KV.
+                                                             Benefits
+Beneficios
+                                                                    •    Technical information benchmarking
+       •    Benchmarking de información técnica.                    •    Guide for decision-making
+       •    Orientador de decisiones.                               •    Development of regulatory framework
+       •    Desarrollo de propuestas de normativas.                      proposals.
+
+Resultados                                                   Results
+
+La interconexión eléctrica entre los países de la            The electricity interconnection between the countries
+Región Andina incrementaría los niveles de calidad           of the Andean Region will increase supply quality
+y seguridad de suministro; además posibilitaría              and security levels as well as enable important
+obtener importantes beneficios económicos,                   financial, social and environmental benefits,
+sociales y ambientales; intercambios económicos              economic electrical energy exchanges between
+de energía eléctrica entre dos o más países,                 two or more countries, thus reducing generation
+reduciendo costos de generación y mejorando la               costs and improving use, efficiency and efficacy of
+utilización, eficiencia y eficacia de sus equipos de         transmission equipment and generating plants.
+transmisión y plantas de generación.
+
+
+
+
+                                                                                                                        59
+     3.1.3. INCREMENTO DE LA CAPACIDAD DEL SISTEMA               3.1.3. NATIONAL TRANSMISSION SYSTEM CAPACITY
+            NACIONAL DE TRANSMISIÓN                                     INCREASE
+
+     Antecedentes                                                Background
+
+     CENACE realizó los análisis de seguridad,                   The CENACE has performed security, reliability
+     confiabilidad y de coordinación para la conexión            and coordination analyses for the connection
+     de las nuevas obras de transmisión al sistema, así          of transmission works to the system, as well as
+     como la incorporación en sus procesos, lo que se            their incorporation into its processes, which will
+     refleja en la mejora de calidad y continuidad del           be reflected in an improved service quality and
+     servicio al usuario final. Dentro de éstas, las más         continuity for the end user. The following is a
+     relevantes son las siguientes:                              list of the most relevant of these:
+
+            •    S/E Nueva Babahoyo.                                    •    Nueva Babahoyo Substation.
+                                                                        •    Santo Domingo ATT Substation.
+            •    S/E Santo Domingo ATT.                                 •    Ambato T2 Substation.
+            •    S/E Ambato T2.                                         •    Milagro - Machala 230 kV Transmission
+            •    L/T Milagro - Machala 230 kV.                               Line.
+                                                                        •    Lago de Chongón Substation.
+            •    S/E Lago de Chongón.
+                                                                        •    Manduriacu      -     Los     Bancos
+            •    L/T Manduriacu - Los Bancos.                                Transmission Line.
+            •    Capacitores Posorja 2x6 MVAR.                          •    Posorja 2x6 MVAR Capacitors.
+            •    Capacitores Esclusas 1x30 MVAR.                        •    Esclusas 1x30 MVAR Capacitors.
+                                                                        •    Caraguay 1x12 Mvar Capacitors.
+            •    Capacitores Caraguay 1x12 Mvar.                        •    Pomasqui - Santa Rosa II Transmission
+            •    L/T Pomasqui - Santa Rosa II.                               Line.
+     Beneficios                                                  Benefits
+     Mejora de calidad y continuidad del servicio al             Improved service quality and continuity for the
+     usuario final.                                              end user.
+     Resultados                                                  Results
+     Mejora de calidad y continuidad del servicio al             Improved service quality and continuity for the
+     usuario final.                                              end user.
+
+     3.2.        INCREMENTAR EL USO EFICIENTE DE LA DEMANDA DE   3.2.        INCREASING THE EFFICIENT USE OF ELECTRICAL
+                ENERGÍA ELÉCTRICA                                           ENERGY DEMAND
+
+     3.2.1. IMPLEMENTACIÓN DEL SISTEMA DE PROTECCIÓN             3.2.1. IMPLEMENTATION    OF     THE    SYSTEMIC
+            SISTÉMICA, SPS, PARA EL SISTEMA NACIONAL                    PROTECTION SYSTEM (SPS) FOR THE NATIONAL
+            INTERCONECTADO DEL ECUADOR                                  INTERCONNECTED SYSTEM OF ECUADOR
+
+     Antecedentes                                                Background
+
+            •    Debido al crecimiento de la demanda y
+                                                                        •    Given the growth in demand and the
+                 demora en la expansión del sistema
+                                                                             delays in expanding the generation
+                 de transmisión y generación, el SNI se
+                 expone a colapsos parciales y totales                       and transmission system, the SNI is
+                 ante contingencias dobles de las líneas                     exposed to partial and total collapses
+                 del sistema troncal de transmisión de 230                   given the double contingencies of the
+                 kV, considerando que ambos circuitos                        230 kV transmission backbone, as
+                 comparten las torres, generándose la                        both circuits share the towers, thus
+                 necesidad de la implementación de un                        generating the necessity to implement
+                 sistema que mitigue este riesgo.
+                                                                             a system to mitigate this risk.
+            •    El Ministerio de Electricidad y Energía
+                 Renovable delegó a CENACE la                           •    The Ministry of Electricity and
+                 implementación del SPS.                                     Renewable        Energy       delegated
+            •    Se conformó un equipo de trabajo con                        the implementation of SPS to the
+                 especialistas de CENACE, CELEC EP                           CENACE.
+                 Unidad de Negocio Transelectric y de la                •    A work group was formed with
+                 Empresa Eléctrica Quito.                                    specialists from the CENACE, CELEC
+            •    Durante el año 2014 se ejecutó la
+
+
+
+60
+            implementación del sistema; a la fecha                    EP Transelectric Business Unit and the
+            se encuentra operando con todas sus                       Quito Electricity Company.
+            funcionalidades, con la consideración de             •    During      year     2014     the   system’s
+            que la cadena de disparo se encuentra                     implementation was carried out, and to-
+            abierta en la subestaciones de mitigación.                date all of its features are operating.
+
+Beneficios                                                Benefits
+
+Mejora la seguridad del Sistema Nacional                  Improves the National Interconnected System’s
+Interconectado. El SNI cubierto ante eventuales           security. The SNI is covered for double-failure
+fallas dobles en el anillo troncal de 230 kV.             eventualities in the 230 kV transmission backbone.
+
+Se puede optimizar el despacho económico, sin             The financial dispatch can be optimized without
+considerar las restricciones que involucran los           having to consider the restrictions involved with
+flujos a través de las líneas de transmisión a nivel      flows through the 230 kV-level transmission lines.
+de 230 kV.
+                                                          A precise and reliable source of information for
+Fuente confiable y precisa de información para el         operative analysis, both under normal operating
+análisis operativo, tanto en condiciones normales         conditions and abnormal operating conditions.
+como ante eventos.
+                                                          A source of information for improving electricity
+Fuente de información para fortalecer la supervisión      system supervision.
+del sistema eléctrico.
+                                                          Results
+Resultados
+                                                                 •    The Systemic Protection System is fully
+       •    El Sistema de Protección Sistémica
+            completamente instalado en el Sistema                     installed in the National Interconnected
+            Nacional interconectado.                                  System.
+       •    Dos centros de control completamente                 •    Two fully redundant control centers
+            redundantes para supervisar y operar los                  for supervising and operating the SPS
+            subsistemas del SPS.
+                                                                      subsystems.
+       •    23 subestaciones involucradas por el SPS,
+            a nivel de monitoreo y/o mitigación: 12              •    23 substations involved in the SPS, at
+            pertenecientes a la CELEC EP Unidad de                    the monitoring and/or mitigation level: 12
+            Negocio Transelectric y 11 a la Empresa                   belonging to the CELEC EP Transelectric
+            Eléctrica Quito.                                          Business Unit and 11 to the Quito Electricity
+       •    Un sistema redundante y dedicado de
+                                                                      Company.
+            fibra óptica para la transmisión de la
+            información.                                         •    A dedicated and redundant fiber-optic
+       •    Tiempos menores a 200 ms, actuación                       system for information transmission.
+            del SPS en toda la cadena, monitoreo,                •    Times less than 250ms, for activating
+            detección de falla, transmisión de                        the entire SPS chain, monitoring, failure
+            información y procesamiento de la
+                                                                      detection, information transmission and
+            información.
+                                                                      information processing.
+3.3.       INCREMENTAR LA EFICIENCIA DE LAS EMPRESAS DE
+                                                          3.3.       INCREASING DISTRIBUTION COMPANY EFFICIENCY
+           DISTRIBUCIÓN
+
+                                                          3.3.1. THE ESTABLISHMENT OF OPERATIONS CENTERS IN
+3.3.1. IMPLANTAR CENTROS DE OPERACIONES DE LAS
+                                                                 CNEL EP BUSINESS UNITS
+       UNIDADES DE NEGOCIO DE LA CNEL EP
+                                                          Background
+Antecedentes
+                                                          The electrical energy Distribution Companies’
+Las Empresas Distribuidoras de energía eléctrica
+tienen la misión de proveer el servicio público           mission is that of providing public electricity
+de electricidad al área bajo su concesión, de             services within their respective concession areas in
+manera eficiente, buscando garantizar la calidad,         an efficient manner, seeking to guarantee quality,
+continuidad y seguridad del servicio eléctrico, la        security and continuity of the electrical service,
+satisfacción de sus clientes y considerando el            customer satisfaction, and attention to employee
+desarrollo de sus funcionarios.                           development.
+
+Para cumplir con su razón de ser, es necesario            In order to fulfil such a mission, they need to
+que supervise y coordine la operación de su               supervise and coordinate their electricity system
+
+
+
+                                                                                                                      61
+     sistema eléctrico así como las interconexiones          operations as well as their interconnections with
+     con el Sistema Nacional Interconectado, SNI; esta       the National Interconnected System; SNI. This
+     responsabilidad debe ser cumplida por personal          responsibility must be handled by qualified and
+     capacitado, experimentado, con los recursos             experienced personnel who have the appropriate
+     tecnológicos correspondientes y bajo una estructura     technological resources, within an organized
+     organizativa y un modelo de gestión que permita el      structure and a management model that allows
+     desarrollo, la identificación de responsabilidades,     for development, as well as for the identification
+     tiempos, evaluación, detección de oportunidades de      of responsibilities, deadlines, evaluation, and
+     mejora, etc. Siendo un conjunto de características      detection of opportunities for improvement, etc.
+     que conforman lo que se conoce como un Centro           This is a set of features that together form what we
+     de Operaciones.                                         know as an Operations Center.
+
+     CENACE ha sido delegado por el Ministerio de            The Ministry of Electricity and Renewable Energy
+     Electricidad y Energía Renovable para la coordinación   has chosen CENACE for coordinating the setup of
+     de la Implantación de los Centros de Operaciones de     Operations Centers in CNEL EP Business Units.
+     las Unidades de Negocio de CNEL EP.
+
+     Beneficios                                              Benefits
+
+     Mejorar la condición de calidad y seguridad en los      Improved quality and security conditions for the
+     proceso de operación de los sistemas eléctricos         electricity systems operating procedures under the
+     bajo el área de concesión de las Empresas
+                                                             Distribution Company concession area.
+     Distribuidoras.
+
+     Resultados                                              Results
+
+     Se encuentra en plena ejecución la hoja de ruta         The roadmap for setting up the operations centers
+     para la implantación, en coordinación con el            is now underway, together with the Ministry of
+     Ministerio de Electricidad y Energía Renovable          Electricity and Renewable Energy and the Business
+     y las Unidades de Negocio, la cual considera los
+                                                             Units, and it considers the following aspects:
+     siguientes aspectos:
+                                                             •          Management System
+     •        Sistema de Gestión.
+                                                             •          Infrastructure
+     •        Infraestructura.
+                                                             •          Human Talent
+     •        Talento humano.
+                                                             •          Organizational Structure
+     •        Estructura Organizativa.
+                                                             3.4.   INCREASING THE QUALITY OF THE ELECTRICAL ENERGY
+     3.4.   INCREMENTAR LA CALIDAD DEL SERVICIO DE ENERGÍA
+                                                                    SERVICE
+            ELÉCTRICA
+
+                                                             3.4.1. CAPACITIVE COMPENSATION STUDIES IN THE
+     3.4.1. ESTUDIOS DE COMPENSACIÓN CAPACITIVA EN LA ZONA
+                                                                    NORTHERN ZONE OF THE NATIONAL INTERCONNECTED
+            NORTE DEL SISTEMA NACIONAL INTERCONECTADO, SNI
+                                                                    SYSTEM, SNI
+     Antecedentes
+                                                             Background
+     El problema existente en la Zona Norte del SNI,
+     respecto a una deficiencia de reactivos, ha sido        The current problem in the Northern Zone of the
+     presentado por CENACE en el Plan Anual de               SNI, regarding deficiency of reactive compensation,
+     Operación y en el Análisis de Contingencias             has been presented by the CENACE in the Annual
+     N-1, a partir de los cuales se ha solicitado a la       Operation Plan and in the N-1 Contingencies
+     CELEC EP la máxima prioridad a la instalación de        Analysis, and as a result it has been requested that
+     compensación capacitiva de 100 MVAR en dicho            CELEC EP give the highest priority to the installation
+     sector del país, para mejorar las condiciones de        of 100 MVAR capacitive compensation in said sector
+     seguridad del sistema y calidad de servicio.            of the country, in order to improve the system’s
+                                                             conditions of security and quality of service.
+     Beneficios
+                                                             Benefits
+     Mantener mejores condiciones de calidad
+     y seguridad en la Zona de Norte del SNI,                To maintain improved conditions of quality and
+     contribuyendo a la economía de la operación al          security in the Northern Zone of the SNI, contributing
+     reducirse la generación forzada e importación de        to the operation’s cost-efficiency by reducing the
+     Colombia por calidad de servicio.                       forced generation and Colombia imports for quality
+                                                             of service.
+
+
+
+
+62
+Resultados                                                Results
+
+Este equipamiento será indispensable para la Zona         This equipment will be indispensable for the Northern
+Norte del SNI hasta la entrada en operación del sistema   Zone of the SNI until the 500 kV transmission
+de transmisión de 500 kV y del Proyecto Hidroeléctrico    system of the Coca-Codo Sinclair Hydroelectric
+Coca – Codo Sinclair, por lo cual se recomienda que       Project is online, and we therefore recommend that
+los bancos de capacitores sean fraccionables para         the capacitor banks be flexible in order to be able to
+poderlos reubicar en zonas radiales del SNI.              relocate them in the radial SNI zones.
+
+3.4.2. AUDITORIA DE PROTECCIONES DEL SISTEMA NACIONAL     3.4.2. TECHNICAL AUDIT OF ECUADOR            NATIONAL
+       DE TRANSMISIÓN DEL ECUADOR                                TRANSMISSION SYSTEM PROTECTION
+
+Antecedentes                                              Background
+
+Con el propósito de dar cumplimiento a la                 For the purpose of complying with the Ministerial
+Disposición Ministerial “Auditoría de procedimientos      Disposition “Procedures Audit for SNT Maintenance
+de mantenimientos y protecciones del SNT”, el             and Protections” of September 2, 2014, the
+02 de septiembre de 2014, CENACE suscribió el             CENACE signed the respective contract for
+respectivo contrato para Prestación de Servicios          the Rendering of Technical Audit Consultancy
+de Consultoría de Auditoria de Protecciones del           Services of the Ecuador National Transmission
+Sistema Nacional de Transmisión del Ecuador,
+                                                          System Protections, based on the Inter-institutional
+con base al Convenio Marco de Cooperación
+Interinstitucional 100-33-14 suscrito entre               Cooperation Framework Agreement 100-33-14
+CELEC EP y CENACE.                                        signed between CELEC EP and the CENACE.
+
+Beneficios                                                Benefits
+
+Implementar procesos de gestión que permitan              The implementation of management processes that
+mejorar el tratamiento de los sistemas de protección.     will improve protection systems management.
+
+Resultados                                                Results
+
+    •    Diagnóstico de los sistemas de protección            •      SNT protection systems diagnosis
+         del SNT.                                             •      Definition of technical standards
+    •    Definición de estándares técnicos.
+    •    Estado óptimo para el sistema de                     •      Optimal status for the SNT protection
+         protecciones del SNT.                                       system
+    •    Sistema de gestión de las protecciones               •      Protections management system with all
+         con todos los documentos formales que lo
+         componen.                                                   formal documentation
+    •    Mapa de ruta para la implementación del              •      Roadmap for establishing the protections
+         sistema de gestión de protecciones.                         management system
+    •    Plan de mantenimiento de los equipos que
+         componen los sistemas de protecciones                •      Maintenance plan for all SNT protections
+         del SNT.                                                    systems equipment
+    •    Plan de renovación de los equipos que                •      Upgrading plan for SNT protections
+         componen los sistemas de protecciones
+         del SNT.                                                    systems equipment
+    •    Metas cualitativas y cuantitativas que se            •      Obtainable Qualitative and Quantitative
+         pueden alcanzar con la implementación                       goals to implement the protection
+         del sistema de gestión de protecciones y
+                                                                     management system and the maintenance
+         los planes de mantenimiento y renovación.
+                                                                     and upgrading plans
+Auditoría en ejecución hasta fines del mes de
+                                                          The audit is currently being performed until end of
+mayo del 2015.
+                                                          May 2015.
+3.4.3. MODELACIÓN DE LOS SISTEMAS DE CONTROL DE LOS
+                                                          3.4.3. GENERATOR CONTROL SYSTEM MODELLING
+       GENERADORES
+                                                          Background
+Antecedentes
+                                                          The Short-Term SNT Reinforcement Plan, presented
+En el Plan de Reforzamiento del SNT a Corto Plazo,
+                                                          to the Undersecretariat of Energy Generation and
+presentado a la Subsecretaría de Generación y
+                                                          Transmission, established the need to perform
+Transmisión de Energía, se estableció la necesidad
+                                                          testing and determine the control system models for
+de realizar pruebas y determinar los modelos de los
+                                                          the CELEC EP generation units, in order to be able
+sistemas de control de las unidades de generación
+                                                          to perform angular and frequency stability studies.
+de CELEC EP, para estudios de estabilidad angular
+y de frecuencia.
+
+
+
+                                                                                                                   63
+     Beneficios                                               Benefits
+
+     Disponibilidad con alta precisión de los parámetros      High-precision availability of parameters and
+     y modelos de los sistemas de control de las              models for the control systems of all main
+     principales unidades generadoras del SNI, con el
+     fin de:                                                  generating units in the SNI, in order to:
+
+         •    Mejorar la validez de los estudios                  •      Improve the validity of operational and
+              operacionales y de expansión.                              expansion studies.
+         •    Identificar los problemas operacionales,            •      Identify operational problems, such as
+              tales     como     la     inestabilidad,   el              instability, and abnormal behavior of
+              comportamiento inesperado de plantas,
+                                                                         power plants, among other issues.
+              entre otros.
+         •    Verificar     el       cumplimiento       del       •      Verify     plant  behavior     compliance,
+              comportamiento de las plantas, según las                   according to connection conditions with
+              condiciones de conexión al SNI.                            the SNI.
+         •    Realizar el ajuste y sincronización de los          •      Perform calibration of power stabilizers
+              estabilizadores de potencia para mejorar                   in order to improve system damping,
+              el amortiguamiento del sistema, evitando                   thus avoiding strong oscillations in the
+              fuertes oscilaciones en las máquinas y en
+                                                                         generating units and system which
+              el sistema, las cuales pueden disminuir su
+              vida útil e implicar indisponibilidades, con               could reduce service life and result in
+              afectación al usuario final.                               unavailability which affects the end user.
+
+     Resultados                                               Results
+
+     Disponer de un levantamiento y auditoría de los          To have performed an audit and verification
+     parámetros y modelos de los sistemas de control          of control system models and parameters that
+     del parque generador representativo del Ecuador,         represent the Ecuadorian generating industry,
+     con base a actividades de pruebas en campo y
+                                                              based on field-testing activities and mathematical
+     la modelación matemática, para la ejecución de
+     estudios de la operación y de la expansión del SNI,      models, in order to perform SNI operation and
+     con una mejor exactitud en los resultados obtenidos      expansion studies with greater precision in the
+     en relación con los registros de la operación en         results obtained (related to the real-time operation
+     tiempo real y de registradores de fallas.                and failure recorders).
+
+     Modelación inicial de sistemas de control de             Control systems modelling for the following units:
+     unidades de:
+                                                                  •      Mazar.
+         •    Mazar.                                              •      Esmeraldas 1.
+         •    Esmeraldas 1.                                       •      Trinitaria.
+         •    Trinitaria.                                         •      Santa Elena 3.
+         •    Santa Elena 3.                                      •      Pucará.
+         •    Pucará.                                             •      Termogas Machala 1.
+         •    Termogas Machala 1.
+
+     3.4.4. ESTUDIO TÉCNICO Y LA HERRAMIENTA TECNOLÓGICA      3.4.4. TECHNICAL STUDY AND THE TECHNOLOGICAL TOOLS
+            PARA DETERMINAR LA UBICACIÓN Y LA CALIBRACIÓN            FOR DETERMINING THE LOCATION AND TUNING OF
+            Y SINTONIZACIÓN DE LOS ESTABILIZADORES DE                POWER SYSTEMS STABILIZERS (PSS)
+            SISTEMAS DE POTENCIA, PSS, EN EL SNI
+                                                              Background
+     Antecedentes
+     Varios análisis de CENACE evidenciaron                   Several CENACE studies have evidenced the
+     la necesidad de calibrar y sintonizar los                need for calibrating and tuning the Power System
+     Estabilizadores de Sistemas de Potencia (PSS) de         Stabilizers (PSS) of the generating units, which
+     las unidades de generación, lo cual contribuirá          would contribute to optimizing SNI operation,
+     a optimizar la operación del SNI, mejorar la
+                                                              improving stability and increasing power transfer,
+     estabilidad e incrementar la transferencia de
+     potencia, permitiendo, de esta forma, optimizar el       thus optimizing the use of resources and
+     uso de recursos y salvaguardar la seguridad del          safeguarding the system’s security.
+     sistema.
+                                                              Benefits
+     Beneficios
+                                                              Reach an adequate level of training of CENACE
+     Alcanzar un adecuado nivel de capacitación de los
+     profesionales de CENACE y CELEC EP y contar con          and CELEC EP professionals and have the
+     las herramientas computacionales, metodologías e         computational, methodological and instructive tools
+     instructivos necesarios, que permitan ejecutar en el     necessary to independently perform PSS stabilizer
+     futuro la sintonización de los estabilizadores de los    tuning in the future.
+     PSS de forma autónoma.
+
+
+
+
+64
+Resultados                                             Results
+
+Contar con los Estabilizadores de Sistemas de          To have properly calibrated and tuned Power
+Potencia (PSS) de las unidades de generación de        System Stabilizers for the CELEC EP generation
+CELEC EP calibrados y sintonizados, así como           units, as well as to be able to identify other power
+con la identificación de otras centrales donde         plants where PSS devices should be installed
+sea necesario instalar dispositivos PSS para
+                                                       to increase the system’s operative security and
+incrementar la seguridad operativa del sistema y la
+capacidad de transmisión.                              transmission capacity.
+
+3.4.5. PROYECTO DE MODELACIÓN ESTÁTICA Y DINÁMICA DE   3.4.5. STATIC AND DYNAMIC MODELLING PROJECT FOR THE
+       LA CARGA DEL SNI ECUATORIANO                           ECUADORIAN SNI LOAD
+
+Antecedentes                                           Background
+CELEC EP, como encargado de esta actividad,
+se encuentra desarrollando el Proyecto para            CELEC EP, as the entity in charge of this activity,
+la Obtención de los Modelos Dinámicos de los           is currently developing the Ecuadorian SNI Static
+Sistemas de Control de las Centrales de Generación     and Dynamic Load Modelling Assessment, by
+del Sistema Nacional de Interconectados, en            agreement with the Centro de Investigacion y
+convenio con el Centro de Investigación y
+                                                       Consumos Energéticos de España – CIRCE (Energy
+Consumos Energéticos de España – CIRCE y con
+la participación de CENACE.                            Consumption and Research Center of Spain –
+                                                       CIRCE) and with the CENACE’s participation.
+Beneficios
+                                                       Benefits
+La razón fundamental de este proyecto, que es
+realizado por la CELEC EP conjuntamente con            The main purpose of this Project, which is being
+CENACE, es la disponibilidad con alta precisión de     carried out by CELEC EP together with the
+la modelación de las cargas del SNI, con el fin de
+                                                       CENACE, is to obtain high-precision availability of
+mejorar la validez de los estudios operacionales y
+de expansión.                                          SNI load modelling, in order to improve the validity
+                                                       of the operational and expansion study.
+Resultados
+                                                       Results
+Modelación inicial de dos cargas de distribuidoras y   Modelling of two distribution company loads and
+dos cargas especiales.                                 two special loads.
+
+3.4.6. ACTUALIZACIÓN TECNOLÓGICA                       3.4.6. TECHNOLOGY UPGRADING
+
+Antecedentes                                           Background
+
+En la gestión moderna de las empresas, la estrategia   In modern company management, the growth and
+de crecimiento y sostenibilidad está respaldada        sustainability strategy is supported by intangible
+en activos intangibles que buscan preservar y
+                                                       assets which, through management models,
+desarrollar, mediante modelos de administración,
+                                                       help to develop and preserve the development of
+en la cual, el desarrollo de las Tecnologías de la
+Información, TICS y comunicación no es optativa,       information and communication technologies as a
+sino una estrategia mandatoria.                        mandatory -and not an optional- strategy.
+
+Beneficios                                             Benefits
+
+Contar con sistemas tecnológicos actualizados que      Having upgraded technology systems which adapt
+permitan adaptarse a los desafíos que impone la        to the challenges posed by the Ecuadorian electricity
+evolución del sistema eléctrico ecuatoriano y sus      system’s development and its chief projects.
+proyectos emblemáticos.
+                                                       Results
+Resultados
+
+Los sistemas actualizados durante el año 2014          The following systems were upgraded in year 2014:
+fueron:
+                                                           •      SCADA/EMS         Energy       Management
+    •    Sistema de Manejo de Energía SCADA/                      System: Hardware installation and base
+         EMS: instalación del hardware y                          software and application configuration,
+         configuración del software base y                        after performing plant testing.
+         aplicaciones, luego de las pruebas en
+         fábrica.
+
+
+
+                                                                                                               65
+         •    Sistema Adquisición de Datos mediante                •      Data Acquisition System – replacement of
+              el reemplazo de eLANs por PCU400                            eLANs with the PCU400 Gateways.
+              Gateways.                                            •      Upgrading of the CENACE Data Center
+         •    Modernización de las instalaciones                          facilities, including: replacement of raised
+              del Centro de Datos de CENACE,                              flooring system, air conditioning system,
+              incluyendo: reemplazo de piso falso, aire
+                                                                          electricity supply, drop ceiling and rack
+              acondicionado, suministro eléctrico, cielo
+              raso y alineamiento de los racks.                           alignment.
+         •    Infraestructura de networking y seguridad            •      Data Center and Corporate Systems
+              del Centro de Datos y Sistemas                              networking infrastructure and security.
+              Corporativos.                                        •      Comprehensive          upgrading   of    the
+         •    Actualización Integral Sistema de Medición                  Commercial Measurement System
+              Comercial.                                           •      Upgrading the ePSR from 32 to 64 bits.
+         •    Actualización del ePSR a 64 bits.
+                                                                   •      Base technology infrastructure
+         •    Infraestructura tecnológica de base.
+
+                                                               3.4.7. PRIVATE CLOUD COMPUTING
+     3.4.7. NUBE PRIVADA
+                                                               Background
+     Antecedentes
+                                                               In order to determine “optimum” architecture for the new
+     La administración, con la finalidad de determinar la      CENACE processing infrastructure, the administration
+     arquitectura “óptima” para la nueva infraestructura       has carried out various steps toward complying with this
+     de procesamientos de CENACE, que permita entre            objective, and has performed a technical study based
+     otras cosas:                                              on the CENACE’s current technological infrastructure
+                                                               and a technical analysis of the different market trends
+         •    Asegurar la disponibilidad de los sistemas/      and solutions. This allows for:
+              servicios alojados en esta infraestructura.
+         •    Garantizar un crecimiento ordenado de la             •      Ensuring availability of systems/services
+              infraestructura, tomando en consideración                   housed in this infrastructure.
+                                                                   •      Guaranteeing      ordered      infrastructure
+              los nuevos servicios de información.
+                                                                          growth, taking new information services
+         •    Hacer uso de nuevas tecnologías y mejores
+                                                                          into consideration.
+              prácticas de consolidación de servidores             •      Making use of new technology and better
+              y convergencia de entornos distribuidos,                    server consolidation and convergence
+              que optimicen de manera efectiva el uso                     practices for distribution environments,
+              de la capacidad de procesamiento de                         which effectively optimize the use of
+              la infraestructura (Infraestructura como                    the infrastructure’s processing capacity
+              Servicio - IaaS).                                           (Infrastructure such as the IaaS service).
+         •    Disponer de una arquitectura dinámica,               •      Having     a    dynamic,     flexible    and
+              flexible y modular, que proporcione                         modular architecture which provides
+              y    oportuna     respuesta     a    nuevos                 timely response to new infrastructure
+                                                                          requirements       derived      from      the
+              requerimientos       de      infraestructura
+                                                                          implementation of new information
+              derivados de la implementación de nuevos
+                                                                          services.
+              servicios de información.
+                                                               Benefits
+     Beneficios
+                                                               The CloudSystem Enterprise solution integrates
+     La solución CloudSystem Enterprise integra
+                                                               servers, storage, network, security and its
+     servidores, almacenamiento, red, seguridad y su
+                                                               management to automate the life cycle, from the
+     gestión para automatizar el ciclo de vida, desde la
+                                                               infrastructure to the application, including a portal
+     infraestructura a la aplicación, incluye un portal para
+                                                               for automated service infrastructure management
+     la gestión de la infraestructura de autoservicio lo
+                                                               which activates a physical and virtual infrastructure
+     que habilita un aprovisionamiento de infraestructura
+     física y virtual rápido y automático, junto con la        supply that is both fast and automatic, together
+     gestión del ciclo de vida integrado para optimizar la     with integrated life-cycle management to optimize
+     infraestructura y gestionar los grupos de recursos.       infrastructure and manage resource groups.
+
+     Está basado en la infraestructura convergente de          It is based on HP convergent infrastructure, which
+     HP, que permite gestionar múltiples hipervisores          allows the user to manage multiple hypervisors
+     (multi-hipervisor), múltiples Sistemas Operativos         (multi-hypervisor), multiple Operating Systems
+     (multi SO) e infraestructura heterogénea.                 (multi-OS) and heterogeneous infrastructure.
+
+
+
+
+66
+Resultados                                               Results
+
+Con la implementación del CloudSystem, CENACE            With the application of CloudSystem, the CENACE
+dispone de una plataforma de procesamiento
+                                                         will have a convergent, integrated and simplified
+convergente, integrada y simplificada, para facilitar
+la gestión y ofrecer flexibilidad, agilidad, rapidez y   processing platform to facilitate management and
+portabilidad.                                            offer flexibility, agility, speed and portability.
+
+3.4.8. IMPLEMENTACIÓN DEL CENTRO DE OPERACIONES, NOC,    3.4.8. ESTABLISHMENT OF A CENACE NETWORK OPERATION
+       DE CENACE                                                CENTER (NOC)
+
+Antecedentes                                             Background
+
+Con la dinámica con la que evoluciona la tecnología      Given the dynamic of technology evolution and
+y dada la necesidad de las empresas de maximizar         given the need that companies have to maximize
+el retorno de sus inversiones tecnológicas, es           the return on their technological investments, it’s of
+imprescindible formular modelos de gestión que           paramount importance to formulate management
+permitan la consolidación de operaciones TIC             models that allow for CIT (Communication and
+(Tecnologías de Información y Comunicación) a            Information Technologies) operations consolidation
+través de los denominados Centros de Operaciones         through the so-called Network Operation Center, or
+o Network Operation Center, NOC.                         NOC.
+
+La infraestructura de CENACE contempla una               The      CENACE       infrastructure  contemplates
+importante y compleja plataforma de procesamiento        an important and complex processing and
+y comunicaciones: 100 servidores físicos, 46
+                                                         communications platform: 100 physical servers,
+virtuales, 60 dispositivos de red, 3 sistemas de
+                                                         46 virtual servers, 60 network devices, 3 storage
+almacenamiento, entre otros; los mismos que
+                                                         systems, among others; all which permit availability of
+permiten la disponibilidad de los aproximadamente
+                                                         approximately 50 information and business services
+50 servicios de información y negocio que CENACE
+otorga a sus clientes; entre ellos: Programa Anual       that CENACE offers to its clients: among others,
+de Operación, Programación Semanal, Despacho             Annual Operation Planning, Weekly Operation
+Económico Programado, Gestión de la Información          Planning, Economic Dispatch, and Commercial
+de Medición Comercial de los Agentes del sector          Measurement Information Management from the
+eléctrico, etc.                                          electricity sector Agents, etc.
+
+Debido a lo manifestado, resulta indispensable           Given the above, it is therefore of utmost importance
+disponer de una solución centralizada de última          to have a centralized solution with the latest
+tecnología tipo NOC para el monitoreo de la              NOC technology for supervising the CENACE
+infraestructura del Centro de Datos de CENACE            Data Center infrastructure (processing, storage,
+(procesamiento, almacenamiento, red, bases de            network, database, applications, etc.), and for the
+datos, aplicaciones, etc.), y para la gestión de         management of business services, which allow for
+servicios de negocio, que permita tener una visión       a real-time overview of the status of components
+en tiempo real del estado de los componentes de          and information and business services in order to
+los servicios de información y de negocio a fin de       optimize the level of availability and quality, and
+optimizar el nivel de disponibilidad y calidad de        thereby improve the electricity sector’s companies
+los mismos y consecuente mejorar los índices de          satisfaction index.
+satisfacción de las empresas del sector eléctrico.
+                                                         Benefits
+Beneficios
+                                                         The following benefits will be obtained from this
+A continuación se indican los beneficios derivados
+                                                         project:
+del proyecto en mención:
+
+     •    Maximizar los índices de disponibilidad             •     Maximized availability indexes for
+          de los servicios de información que                       information services that the CENACE
+          CENACE otorga a las empresas del                          offers to Ecuadorian electricity sector
+          sector eléctrico ecuatoriano.                             companies.
+     •    Mejorar la gestión de operaciones y TI.             •     Improved operations and IT management.
+     •    Reducir los costos de operación y gestión           •     Reduced infrastructure management and
+          de infraestructura.                                       operation costs.
+     •    Reducir el tiempo promedio de resolución            •     Reduced average technical incident
+          de incidentes técnicos.                                   resolution time.
+
+
+
+
+                                                                                                                   67
+     Resultados                                                       Results
+
+     A la presente fecha CENACE cuenta con un                         The CENACE currently has a Network
+     Centro de Operaciones, NOC, a través del cual                    Operation Center – NOC, which is being used
+     se realiza la gestión y monitoreo, en tiempo real,               for management and real-time monitoring of the
+     de la plataforma de tecnológica empresarial a fin                business technological platform in order to ensure
+     de asegurar la disponibilidad de los servicios de                the availability of information services associated
+     información asociados a sistemas que soportan los                with systems that support value added processes.
+     procesos agregadores de valor.
+
+
+
+
+                                         Figura N° 3.1: Despliegues de NNMi y SiteScope
+                                            Figure 3.1: NNMi and SiteScope Displays
+
+
+     3.4.9. PROYECTO WAMS                                             3.4.9. WAMS PROJECT
+
+     Antecedentes                                                     Background
+
+     En el año 2013, CENACE finalizó la implementación                In year 2013, the CENACE finished establishing the
+     del Sistema WAProtector para la administración,                  WAProtector System for administration, monitoring
+     monitoreo y concentración de la información obtenida             and concentration of information obtained from the
+     de las unidades de medición fasorial instaladas en el
+                                                                      phasor measurement units (PMUs) installed in the
+     Sistema Nacional Interconectado, SIN.
+                                                                      National Interconnected System, SNI.
+     Sobre la base de la disponibilidad de la información
+     fasorial, CENACE realizó la implementación                       On the basis of phasor information availability,
+     de procesos de la cadena de valor corporativa                    the CENACE performed the implementation of
+     relacionados con esta nueva información. Con                     corporate value chain processes related to this
+     el desarrollo de los mencionados procesos en                     new information. With the development of the
+     cada una de las áreas corporativas, tanto de                     abovementioned processes in each of the corporate
+     planeamiento como de operaciones, el Sistema                     areas, both planning as well as operations, the
+     WAProtector se ha convertido en herramienta                      WAProtector System has become a fundamental
+     fundamental para el monitoreo y supervisión en                   tool for real-time monitoring and supervision of the
+     tiempo real del comportamiento dinámico del                      SNI’s dynamic behavior, making the permanent
+     SIN, haciéndose imprescindible la disponibilidad                 availability of electrical power system phasor
+     permanente de la información fasorial del sistema                information essential.
+     eléctrico de potencia.
+                                                                      This approach guarantees the strength of the
+     Bajo este concepto, garantizar la robustez del
+                                                                      WAMS system and the continuous and redundant
+     sistema WAMS y la disponibilidad continua
+                                                                      availability of information, and increases its
+     y redundante de la información, así como
+
+
+
+
+68
+incrementar su capacidad de monitoreo,                 monitoring, processing and storage capacity, which
+procesamiento y almacenamiento, constituyó             constitutes a fundamental project undertaken by the
+un proyecto fundamental llevado a cabo por la          institution during year 2014. This has all been for
+institución durante el 2014. Todo lo manifestado,      the purpose of improving the CENACE’s operations
+con el propósito de mejorar los procesos operativos    processes and guaranteeing an electricity service
+de CENACE y garantizar un servicio eléctrico con       that meets conditions of quality, security and
+calidad, seguridad y confiabilidad.
+                                                       reliability.
+
+Beneficios
+                                                       Benefits
+Incorporar el concepto de redundancia de sistemas
+permite disponer de la información incluso ante        Incorporating the concept of systems redundancy
+problemas en el sistema informático que administra     allows for access to information even when
+los datos. Así, ante un problema en el sistema         there are problems with the information system
+principal de WAProtector (sistema primario), el        that manages data. In this way, in the event of a
+sistema de respaldo (sistema secundario) toma          problem with the main WAProtector system (primary
+automáticamente el control de las funciones,           system), the back-up system (secondary system)
+evitando que el personal de operaciones pierda         automatically takes control of operations, preventing
+la información para la supervisión del sistema de      operations personnel from losing information
+potencia y de esta manera evitar que se generen        needed for power system supervision and thus
+escenarios de riesgo en la operación del SNI. Bajo     preventing the generation of risk scenarios in the
+esta premisa, se planteó la necesidad de incorporar
+                                                       SNI operation. It was this very situation that made
+un sistema redundante dentro de la plataforma
+                                                       it necessary to incorporate a redundant system
+WAProtector, lo cual constituyó parte fundamental
+                                                       within the WAProtector platform, which constitutes
+del presente proyecto.
+                                                       a fundamental part of this project.
+Incrementar la observabilidad del sistema, lo
+que conlleva la adquisición de más dispositivos        To increase system monitoring, which entails the
+de medición fasorial PMUs, acompañado del              acquisition of more Phasor Measurement Unit
+incremento de licencias de usuarios.                   (PMU) devices, accompanied by an increase in user
+                                                       licenses.
+Ampliar la infraestructura de almacenamiento de
+datos que se adapte a la nueva funcionalidad           To expand data storage infrastructure that adapts
+de redundancia y al incremento planificado de          to new redundancy functionality and to increased
+dispositivos de medición fasorial, considerando        phasor measurement device planning, additionally
+adicionalmente la versatilidad futura de intercambio   considering the future versatility of phasor
+de información fasorial con el sistema SCADA/EMS.      information exchange with the SCADA/EMS system.
+
+Resultados
+                                                       Results
+Los principales resultados entregados en la
+ejecución del Proyecto WAMS 2014 fueron:               The main results achieved from the performance of
+                                                       the WAMS Project 2014 were:
+         1)        Sistema               WAProtector
+         Redundante: Software con características                1)       Redundant WAProtector System:
+         de redundancia y servidor secundario                    Software with redundancy characteristics
+         para el sistema redundante.                             and secondary server for the redundant
+         2)        Sistema WAMS de mayor                         system.
+         capacidad: 10 licencias para PMUs                       2)       Higher Capacity WAMS System:
+         adicionales, habilitación de acceso a                   10 licenses for additional PMUs, activation
+         WAProtector para 9 usuarios simples y                   of WAProtector Access for 9 single users
+         3 usuarios grupales con tres accesos
+                                                                 and 3 group users with three simultaneous
+         simultáneos cada uno; y, adquisición de 9
+                                                                 accesses each; and, acquisition of 9 PMU
+         dispositivos PMUs.
+                                                                 devices.
+         3)        Discos de almacenamiento de
+         alta disponibilidad para el sistema WAMS:               3)       High-availability storage discs for
+         Bases de datos para almacenamiento de                   the WAMS system: Storage database for
+         la información fasorial                                 the phasor information.
+
+
+
+
+                                                                                                                69
+     3.5.     INCREMENTAR LA EFICIENCIA OPERACIONAL                  3.5.     INCREASING OPERATING EFFICIENCY
+
+     3.5.1.   DETERMINACIÓN DE LA DEMANDA FIRME DE GAS NATURAL       3.5.1.     DETERMINING THE FIRM DEMAND FOR LIQUEFIED
+              LICUADO EN EL SISTEMA NACIONAL INTERCONECTADO,                  NATURAL GAS BY THE NATIONAL INTERCONNECTED
+              PERIODO ENERO 2014 – DICIEMBRE 2023                             SYSTEM, PERIOD JANUARY 2014 – DECEMBER 2023
+
+     Antecedentes                                                    Background
+
+     CENACE participó, conjuntamente con la CELEC EP                 Together with CELEC EP and the Ministry of
+     y el Ministerio de Electricidad y Energía Renovable,            Electricity and Renewable Energy, the CENACE
+     en el desarrollo de un estudio cuyo objetivo fue                participated in the development of a study whose
+     estimar la demanda firme de gas natural licuado en              objective was to estimate the firm demand for
+     el Sistema Nacional Interconectado, considerando                liquefied natural gas by the National Interconnected
+     la expansión de generación basada en el desarrollo              System, considering expanded generation based
+     de proyectos hidroeléctricos, y el crecimiento de               on the development of hydroelectric projects, and
+     la demanda de energía eléctrica incluyendo la                   the growth of electrical energy demand, including
+     incorporación de cocinas de inducción.                          the national change from gas to induction cooktops.
+     Beneficios                                                      Benefits
+     Orientador de decisiones.
+                                                                     A guide for decision making.
+     Resultados
+                                                                     Results
+     La generación forzada de 500 MW en centrales que
+     utilizarían gas natural licuado garantiza un consumo            The forced generation of 500 MW in power plants
+     constante de 100 MMPCD aproximadamente. El                      that will use liquefied natural gas guarantees
+     precio de equilibrio del GNL, en el cual no habría              a constant consumption of approximately 100
+     beneficio ni perjuicio para el Sistema Nacional                 MCFPD. The break-even price for LPG is 11.25
+     Interconectado, es de 11.25 dólares (MMBTU).                    dollars (MMBTU). It should be pointed out that
+     Cabe señalar que este precio solo compensa los                  this price only compensates production costs,
+     costos de producción, por tanto no toma en cuenta
+                                                                     and therefore does not consider the investments
+     las inversiones requeridas para la conversión de
+     las unidades.                                                   required for unit conversion.
+
+     Si el precio del GNL es igual a 17.7 dólares                    If the price of LPG is equal to 17.7 dollars (MMBTU),
+     (MMBTU), el sistema tendría un sobrecosto                       the system would have an operative cost overrun
+     operativo valorado en 1 518 millones de dólares en              valued at 1,518 million dollars during the study
+     el período de estudio.
+                                                                     period.
+     Por sus características operativas, las unidades
+     de generación de Gonzalo Zevallos, Trinitaria,                  Given their operative characteristics, the Gonzalo
+     Alvaro Tinajero U1 y ciclo combinado de Termogas                Zevallos, Trinitaria, Alvaro Tinajero U1 generating
+     Machala, tendrían prioridad sobre otras centrales               units and combined cycle of Termogas Machala,
+     para su conversión hacia el uso de GNL.
+                                                                     would have priority over other generating systems
+                                                                     given their conversion to the use of LPG.
+     3.5.2.   AUDITORIATÉCNICA PARA LA DETERMINACIÓN DE LAS CURVAS
+              DE RENDIMIENTO DE LAS UNIDADES TERMOELÉCTRICAS DEL
+                                                                     3.5.2. TECHNICAL AUDIT TO DETERMINE INPUT-OUTPUT
+              SISTEMA NACIONAL INTERCONECTADO, SNI
+                                                                            CURVES OF THE SNI THERMOELECTRIC UNITS
+     Antecedentes
+                                                                     Background
+     CENACE, como operador técnico y comercial del
+     Sistema Nacional Interconectado, SNI, tiene bajo                As the technical and commercial operator of the
+     su responsabilidad la planificación y ejecución                 National Interconnected System, SNI, the CENACE
+     del despacho económico de las unidades de                       is responsible for both the performance and
+     generación, así como la liquidación de las                      planning of generating unit economic dispatching
+     transacciones comerciales.                                      and the settlement of commercial transactions.
+
+     Entre los proyectos estratégicos de CENACE
+     para el año 2014, se incluyen la ejecución de la                Among the CENACE’s strategic projects for year
+     auditoría técnica para la verificación de las curvas            2014 was the performance of a technical audit
+     de rendimiento declaradas por los Generadores, de               to verify the input-output curves declared by the
+     conformidad con lo establecido en el numeral 7 de               Generating Companies, according to numeral 7 of
+     la Regulación No. CONELEC 003/03, “Declaración                  CONELEC Regulation No. 003/03, “Declaration of
+     de Costos Variables de Producción”.                             Variable Production Costs”.
+
+
+
+70
+Beneficios                                                Benefits
+
+       •    Verificación de los parámetros declarados            •    Verification of the operation parameters
+            por las Empresas Generadoras.                             declared by Generating Companies for
+       •    Determinar el nivel de operación                          obtaining variable production costs.
+            eficiente de las centrales de generación             •    Determination of the efficient operating
+            termoeléctrica.                                           level for thermoelectric generating plants.
+
+Resultados                                                Results
+Contrato suscrito por CENACE para ejecutar la
+                                                          A contract was signed by CENACE to perform
+auditoría técnica de las curvas de rendimiento
+                                                          a technical audit of the input-output curves as
+declaradas por los Generadores del SNI.
+Complementariamente se suscribió un convenio con          declared by the SNI Generating Companies. A
+la CELEC EP y se elaboraron los procedimientos            complementary agreement was signed with CELEC
+de pruebas para las diferentes tecnologías de             EP and testing procedures were established for the
+generación.                                               different types of generation technologies.
+
+Durante el último trimestre del 2014 se ejecutaron        During the last quarter of 2014, Direct Thermal
+las pruebas de Régimen Térmico Directo, RTD, a            Regime (RTD) testing was performed on the
+las siguientes unidades del SNI: Jivino 3, Quevedo        following SNI units: Jivino 3, Quevedo 2, Victoria II
+2, Victoria II y Termoguayas.                             and Termoguayas.
+
+Hasta el segundo trimestre del 2015 se espera             The testing performance phase on all system units
+finalizar la fase de ejecución de pruebas en todas        is expected to be finished by the second quarter of
+las unidades del sistema, elaborar el informe final       2015, as is the final report and its submission to the
+y remitirlo al organismo de regulación y control del      electricity sector’s control and regulation organism.
+sector eléctrico.
+                                                          This project contributes to preserving the efficiency
+Este proyecto contribuye a preservar la eficiencia
+                                                          of generation dispatching at minimum cost to supply
+del despacho de generación de mínimo costo para
+                                                          the country’s electricity demand.
+abastecer la demanda de electricidad del país.
+
+                                                          3.6.       INCREASING HUMAN RESOURCES TALENT DEVELOPMENT
+3.6.       INCREMENTAR EL DESARROLLO DEL TALENTO HUMANO
+
+                                                          3.6.1. CENACE HUMAN RESOURCES TALENT
+3.6.1. TALENTO HUMANO CENACE
+                                                          Background
+Antecedentes
+
+Con la finalidad de garantizar, retener y alinear         In year 2014, the CENACE, for the purpose of
+los recursos humanos, financieros y optimizar             guaranteeing, retaining and aligning its human
+el uso de los mismos, durante el período 2014             and financial resources and optimizing the use of
+se realizaron varias acciones que permitieron             both, performed various activities to comply with
+el cumplimiento de estos objetivos y que han              these goals and that have maintained high levels
+mantenido elevados niveles de eficiencia y eficacia       of efficiency and efficacy in terms of internal and
+ante los requerimientos de clientes internos y            external client requirements, as well as in the
+externos; así como también en lo que se refiere al        process of transition to the public sector.
+proceso de transición hacia el sector público.
+                                                          Benefits
+Beneficios
+                                                          General-level     knowledge     about    procedures
+Conocimiento, a nivel general del procedimiento
+                                                          involving migration to the public sector, as well
+de migración hacia el sector público, además de
+                                                          as the regulations established in the Organic Law
+contar con la normativa contemplada en la Ley
+                                                          of the Public Electrical Energy Service, which
+Orgánica del Servicio Público de Energía Eléctrica,
+la misma que fue pubicada en el Registro Oficial          was published in Official Registry No. 418, Third
+N° 418, Tercer Suplemento, de 16 de enero del             Supplement, on January 16, 2015. According to
+2015. Conforme a esta Ley, el CENACE, que tenía           this Law, the CENACE, which had been operating
+la calidad de Corporación Civil de derecho privado        as a private-law Civil Corporation will become part
+pasa a ser parte del sector público, al constituirse      of the public sector, and be known as the “Strategic
+como un “órgano técnico estratégico adscrito al           Technical Authority assigned to the Ministry of
+Ministerio de Electricidad y Energía Renovable”.          Electricity and Renewable Energy”
+
+
+
+
+                                                                                                                     71
+                    Figura No 3.2: Seminario sobre la Operación del SNI efectuado en Ambato, en abril del 2014
+                                Figure 3.2: SNI Operation Seminar, held in Ambato in April of 2014.
+
+
+     Resultados                                                         Results
+
+         •    Proyecto de Transición al Sector                               •    Public Sector Transition Project:
+              Público: De manera conjunta y con el                                Together with the support of an external
+              apoyo de una firma externa, se elaboraron                           Company, different documents regarding
+              los diferentes documentos y normativa                               the respective regulations and regulations
+              respectiva, necesarios para el proceso de                           proposals were prepared, which are
+              transición hacia el sector público.                                 necessary for the transition process to the
+                                                                                  public sector.
+         •    Mejoramiento de Clima Laboral: Con
+              la participación de los Directores y                           •    Improved Work Environment:            With
+              Coordinadores, se desarrolló la Escuela                             the participation of the Directors and
+              de Liderazgo, la cual correspondía a un                             Coordinators, the Leadership School was
+              Plan de Acción resultado de la encuesta                             developed, which was part of the Action
+              realizada a todo el personal de CENACE                              Plan obtained from the survey performed on
+              en febrero del 2014; este taller fue                                all CENACE personnel in February 2014.
+              enfocado a las competencias de liderazgo                            This workshop was focused on developing
+              y comunicación.                                                     communication and leadership skills.
+
+     3.6.2. CAPACITACIÓN A EMPRESAS DELSECTOR ELÉCTRICO                 3.6.2. ELECTRICITY SECTOR COMPANY TRAINING
+
+     Antecedentes                                                       Background
+
+     CENACE, en cumplimiento a su Plan Anual de                         In compliance with its Annual Training Plan for
+     Capacitación para los Actores del Sector Eléctrico                 Ecuadorian Electricity Sector Members for year
+     Ecuatoriano del año 2014, impartió seis eventos                    2014, the CENACE gave six zonal training events,
+     de capacitación zonales, al personal de operación                  to Generating Company, Transmission Company
+     de las Empresas de Generación, Transmisión y                       and Distribution Company operations personnel in
+     Distribución del sector eléctrico, considerando su
+                                                                        the electricity sector, depending on their respective
+     ubicación geográfica y eléctrica.
+                                                                        locations.
+     Además, en la Planificación Estratégica del
+     año 2014, CENACE definió un Proyecto de                            In addition, and within the Strategic Planning for year
+     asesoramiento para la implementación de los                        2014, the CENACE established an assessment for
+     Centros de Operaciones de las Unidades de                          the implementation of Operations Centers for the
+     Negocio de la CNEL EP; una de las actividades                      CNEL EP Business Units, and one of the activities
+     de este Proyecto, fue capacitar a sus Operadores,                  that fell under this Project was training its Operators
+     en el Centro de Entrenamiento de Operadores de                     in the CENACE Operator Training Center (OTC),
+     CENACE, CEO, a través del Simulador (DTS).                         by using a simulator (DTS).
+
+
+
+
+72
+Beneficios                                                 Benefits
+
+Fortalecer las competencias del personal de                Strengthening the skills of operations personnel
+operación de las distintas empresas del sector             in the different Ecuadorian electricity sector
+eléctrico ecuatoriano, con el fin de disminuir             companies, in order to reduce electricity service
+los tiempos de restablecimiento del servicio               restoration times during the performance of
+eléctrico, durante la ejecución de maniobras por
+                                                           maintenance or failure remediation works.
+mantenimientos o fallas.
+
+Resultados                                                 Results
+
+Participaron delegados           de    las    siguientes   Delegates from the following institutions participated
+instituciones:                                             in the training:
+
+       •    E. E. Ambato Regional Centro Norte.                   •    Ambato Regional Centro Norte Electricity
+       •    E. E. Quito.                                               Company.
+       •    CNEL EP Unidad de Negocio Santo                       •    Quito Electricity Company.
+            Domingo.                                              •    CNEL EP Santo Domingo Business Unit.
+       •    CNEL EP Unidad de Negocio El Oro.                     •    CNEL EP El Oro Business Unit.
+       •    E. E. Regional Centro Sur.                            •    Regional Centro Sur Electricity Company
+       •    CNEL EP Unidad de Negocio Guayaquil.                  •    CNEL EP Guayaquil Business Unit.
+       •    ELECGALAPAGOS S.A.                                    •    ELECGALAPAGOS S.A.
+       •    Operadores Centro de Operaciones CNEL EP.             •    CNEL EP Operations Center Operators.
+
+
+
+
+                                                           3.7.       INCREASING BUDGET USE EFFICIENCY
+3.7.       INCREMENTAR EL USO EFICIENTE DEL PRESUPUESTO
+                                                           Background
+Antecedentes
+                                                           The CENACE budget is created on an annual
+El presupuesto de CENACE es elaborado
+                                                           basis after Strategic Planning and using the results
+anualmente, posterior a la Planificación Estratégica
+                                                           generated during such planning, after which it is
+con los requerimientos desprendidos de la misma y
+                                                           approved by the Board of Directors.
+su aprobación la realiza el Directorio.
+                                                           Benefits
+Beneficios
+                                                           To ensure adequate budget performance in
+Asegurar la ejecución adecuada del presupuesto
+                                                           adherence with planning.
+en coherencia con la planificación realizada.
+                                                           Results
+Resultados
+                                                           In year 2014 the CENACE used the follow-
+CENACE, con los métodos de seguimiento
+                                                           up methods defined here and has achieved
+definidos, en el año 2014, ejecutó el 95% de su
+                                                           performance of 95% of the year’s total budget.
+presupuesto total.
+
+
+
+
+                                                                                                                    73
+     3.8.       REDUCIR LOS IMPACTOS SOCIOAMBIENTALES DEL    3.8.        REDUCING THE SOCIO ENVIRONMENTAL IMPACT OF THE
+                SISTEMA ELÉCTRICO                                        ELECTRICITY SYSTEM
+
+     3.8.1. OPERACIÓN DEL SNI CON ENERGÍAS RENOVABLES NO     3.8.1       OPERATION OF THE SNI WITH NON-CONVENTIONAL
+            CONVENCIONALES, ERNC                                         RENEWABLE ENERGY
+
+     Antecedentes                                            Background
+
+     Al tratarse de nuevos tipos de tecnología en el         Given that this involves new types of technologies
+     campo de la generación de energía eléctrica,            in the electrical energy generation field, and
+     y considerando que el país no posee mayor               considering that the country does not have much
+     experiencia operativa en el manejo de generación        operating experience in the management of non-
+     no convencional, se requiere la realización de          conventional energy, electrical – energy studies are
+     estudios eléctricos - energéticos que permitan          required to analyze the impact of the incorporation
+     analizar el impacto de la incorporación de Energías     of Non-Conventional Renewable Energy (NCRE)
+     Renovables No Convencionales, ERNC, en                  in the operation, as foreseen by the National
+     operación y proyectadas por el Gobierno Nacional.       Government.
+
+     Beneficios                                              Benefits
+
+            •    Capacitación en las tecnologías de ERNC             •    Training in NCRE technologies for
+                 para diferentes tipos de tecnología y                    different types of technology and different
+                                                                          control systems.
+                 diferentes sistemas de control.
+                                                                     •    Wind and solar generation modelling in
+            •    Modelación de generación eólica y                        the DIgSILENT PowerFactory simulation
+                 fotovoltaica en el programa de simulación                program, which allowed static and
+                 DIgSILENT PowerFactory, que permita                      dynamic SNI behavior simulations to be
+                 realizar simulaciones coherentes.                        carried out.
+                                                                     •    Knowledge about the technical and
+            •    Conocimiento de requerimientos técnicos
+                                                                          regulatory requirements for starting NCRE
+                 y normativos para el ingreso de ERNC.                    operations.
+
+     Resultados                                              Results
+
+     Personal técnico ecuatoriano podrá realizar de          Ecuadorian technical personnel may independently
+     forma autónoma el análisis técnico de la inmersión      perform a technical study of the impact that non-
+     de generación no convencional en el Sistema             conventional generation would have on the
+     Nacional Interconectado del Ecuador.                    Ecuadorian National Interconnected System.
+
+     3.9.       ACTUALIZACIÓN TECNOLÓGICA DE CENACE          3.9.        CENACE TECHNOLOGY UPGRADING
+
+     3.9.1. SEGUNDA ACTUALIZACIÓN INTEGRAL DEL CENTRO DE     3.9.1. SECOND COMPREHENSIVE UPGRADING OF THE
+            CONTROL DE CENACE                                       CONTROL CENTER
+
+     Antecedentes                                            Background
+
+     CENACE, supervisa y coordina la operación del           The CENACE supervises and coordinates the
+     Sistema Nacional Interconectado (SNI) a través de       operation of the National Interconnected System
+     su Centro de Control, el mismo que cuenta con el        (SNI) through its Control Center, which uses the
+     Sistema de Manejo de Energía, SIMAE, (SCADA/            Energy Management System (SIMAE) (SCADA/
+     EMS Network Manager), fabricado por ABB Inc.            EMS Network Manager), manufactured by ABB Inc.
+
+     Para el mantenimiento y actualización continua del      In November of 2007, the CENACE and ABB Inc.
+     Centro de Control, CENACE y ABB Inc., firmaron,         signed the Software Maintenance Agreement
+     en noviembre del 2007, el Contrato de Software          (SMA) (EVERGREEN) for continuous maintenance
+     Maintenance Agreement, SMA, (EVERGREEN).                and upgrading of the Control Center.
+
+     En el 2008 se realizó la primera actualización de       In year 2008 the base software platform and
+     la plataforma de software base y aplicaciones,          applications were given their first upgrading,
+     incluyendo software de terceros, como, PI fabricado     which also included third-party software, such
+     por OSISoft, ORACLE, etc.; esta actualización           as PI manufactured by OSISoft, ORACLE, etc.
+     no incluyó el reemplazo de hardware total, sino         This upgrading did not include a total hardware
+     únicamente la inclusión de servidores para ICCP.        replacement, only the inclusion of servers for ICCP.
+
+
+
+
+74
+Objetivos                                                          Objectives
+
+Disponer de un SCADA/EMS actualizado para                          So that the CENACE can have a SCADA/EMS
+CENACE, en sus componentes: hardware, software                     that is fully updated in its components, hardware,
+base, aplicaciones y sistema de adquisición de                     base software, applications, and data acquisition
+datos; así como, disponer de soporte especializado                 system, as well as specialized support from the
+por parte del proveedor del mismo.                                 manufacturer.
+
+Implementar un esquema de respaldo entre los                       To implement a back-up plan between the CENACE
+centros de control de CENACE y CELEC EP                            and CELEC EP Transelectric Business Unit control
+Unidad de Negocio Transelectric.                                   centers.
+
+Características                                                    Characteristics
+
+Alcance del Proyecto                                               Project Scope
+
+El proyecto de SMA del Centro de Control tiene una                 The Control Center upgrading project had a
+duración de seis años a partir de la firma del contrato            duration of six years from the signing of the SMA
+y consiste en la actualización y mantenimiento                     and consisted of maintenance and updating for
+del hardware y software del Sistema Principal,                     hardware and software of the Main System, ECS,
+ECS, Sistema de Desarrollo, PDS y Simulador de                     Development System, PDS and Training Simulator,
+Entrenamiento, DTS.                                                DTS:
+
+No se incluyen las unidades terminales remotas,                    Remote terminal units are not included, nor are the
+los concentradores de datos e-LANs ni el Video                     e-LAN data concentrators and the Video Wall, as
+Wall, como se puede apreciar en la siguiente figura.               shown in the following figure. However, with regards
+Sin embargo, respecto a los e-LANs, se realizó un                  to the e-LANS, an engineering change was carried
+cambio de ingeniería para realizar el cambio de                    out to replace such terminals with new equipment
+estos terminales a los nuevos equipos desarrollados                developed by ABB Inc., which is currently known as
+por ABB Inc., los cuales se denominan actualmente                  PCU400 Gateway.
+PCU400 Gateway.
+
+
+
+                                         EVERGREEN DE
+                                          HADWARE Y
+                                           SOFTWARE
+
+
+              TRANSELECTRIC
+
+
+
+
+                                                                                      Video Wall BARCO
+
+              Unidades Terminales        Cambio de Ingeniería:      ECS y PDS
+                   Remotas                    Reemplazo de
+                                            Concentradores de       (CENACE)
+                                             Datos e-LANs por
+                                            PCU400 Gateways
+
+
+
+                                   Figura No 3.3: Alcance del SMA del Centro de Control
+                                       Figure 3.3: Scope of the Control System SMA
+
+Los servicios proporcionados, al CENACE, por                       The services provided to CENACE by ABB Inc.
+la ABB Inc. incluyen servicios de mantenimiento/
+                                                                   include support/maintenance services and SIMAE
+soporte y servicios de actualización del SIMAE.
+                                                                   upgrading services. Such services are set up to
+Estos servicios están encaminados a proveer, al
+CENACE, de las últimas correcciones a la versión                   provide the CENACE with the latest corrections
+
+
+
+
+                                                                                                                          75
+     instalada, soporte del sistema y dos upgrades que       for the installed version, system support and two
+     incluyen cambios tecnológicos tanto de software         upgrades that include technology changes such
+     así como de hardware, debido a que cada año             as software as well as hardware, given that a new
+     aparece una nueva versión. Este reporte se refiere      version appears each year. This report refers to
+     al segundo de estos upgrades.                           the second of such upgrades.
+     ABB ha provisto los siguientes servicios de soporte:    ABB has provided the following support services:
+
+          •   Servicio 24/7.                                      •   24/7 Service.
+          •   Visitas de especialistas.                           •   Online and onsite specialist assistance
+          •   Soporte local y desde la sede del                   •   Local support and support from the service
+              proveedor.                                              provider’s headquarters
+          •   Participación en reuniones de usuarios.             •   Participation in user meetings
+          •   Reuniones de seguimiento del proyecto.              •   Project follow-up meetings
+          •   Auditorías del Sistema.                             •   System audits
+          •   Entrenamiento.                                      •   Training
+          •   Mantenimiento de software de terceros.              •   Third-party software maintenance
+     Para el cuarto año del proyecto SMA y previo al         For the fourth year of the SMA project, and prior
+     segundo upgrade de software, ABB Inc. y CENACE          to the second software upgrade, ABB Inc. and
+     definieron la compra del hardware para el reemplazo     CENACE established a hardware purchase to
+     de los equipos actuales. Se definieron servidores       replace the current equipment.       The newest
+     blade G8 de HP de última generación. El upgrade         technology of Blade G8 and HP servers was
+     de hardware, considera tanto el reemplazo total de      defined. The hardware upgrade takes both total
+     hardware como la previsión correspondiente de           hardware replacement and the corresponding
+     repuestos, que permiten garantizar altos niveles de     spare parts into account, guaranteeing high levels
+     disponibilidad del sistema.                             of system availability.
+     Descripción de las funcionalidades más importantes      Description of the most important Energy
+     del Sistema de Manejo de Energía, SIMAE                 Management System (SIMAE) Features
+     A continuación se indican las características de las    The following is a description of the most important
+     funcionalidades más importantes del SIMAE:              SIMAE features:
+     a)   Funcionalidad SCADA/EMS                            a)   SCADA/EMS Features
+          •  Adquisición de datos: telemedición de
+             datos y control remoto, procesamiento                •  Data acquisition: telemeasurement of
+             de datos, alarmas, límites y cálculos,                  data, processing of data, alarms, limits
+             secuencia de eventos y comunicaciones                   and calculations, event sequencing and
+             con UTRs y centros de control del país.                 communications with UTRs and the
+          •  Interfaz de usuario: presentación de                    nation’s control centers.
+             despliegues, niveles de autoridad de las
+             consolas y los usuarios, coloreo dinámico,           •  User interface: presentation of displays,
+             gráficos y tendencias, notas del operador               authority levels of consoles and users,
+             y bitácora.                                             dynamic coloring, graphics and trends,
+          •  Herramientas de monitoreo y diagnóstico                 operator and log notes.
+             del sistema de control y la red LAN que              •  Control system and LAN network
+             permiten disponer información de estados
+             dinámicos, estadísticas de funcionamiento               diagnostic and monitoring tools which
+             y parámetros de configuración, con el                   provide availability of dynamic states,
+             fin de mantener la disponibilidad de los                operating statistics and configuration
+             equipos y programas.                                    parameters, for maintaining equipment
+          •  Supervisión de segmentos la red eléctrica               and program availability.
+             de Agentes Distribuidores que afecten los
+             sistemas de alto voltaje, a fin de mejorar la        •  To improve security, supervision of
+                                                                     Distribution Agent electric network, as this
+             seguridad.
+                                                                     affects the high-voltage systems.
+     b) Aplicaciones de Red
+     Las principales aplicaciones de análisis de red en      b) Network Applications
+     tiempo real son: Procesador del Estado de Equipos,      The main real-time network analysis applications
+     Estimador de Estado, Flujo de Carga del Operador,       are: Equipment Status, State Estimation, Load
+     Análisis de Contingencias, Cálculo de Factores de       Flow, Contingencies Analysis, Penalization Factors
+     Penalización, Monitoreo de Seguridad, Reducción         Calculator, Security Monitoring, Network Reduction
+     de Red y Monitoreo del Cumplimiento de Despacho.        and Dispatching Compliance Monitoring.
+
+
+
+
+76
+

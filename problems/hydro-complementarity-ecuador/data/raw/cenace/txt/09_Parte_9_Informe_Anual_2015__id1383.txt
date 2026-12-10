@@ -1,0 +1,275 @@
+                                                                                         Informe Anual 2015   129
+
+
+La infraestructura de procesamiento, almacenamiento y networking requerida para la implementación
+de la solución ESB, fue implementada en la plataforma de virtualización VMWARE existente en CENACE.
+
+
+
+
+      Figura 5.20 Infraestructura de procesamiento, almacenamiento y networking en la implementación ESB
+
+Avance: Implementación de la arquitectura SOA a través del despliegue de los servicios técnicos, lo
+cual incluye:
+  •   Análisis, definición de diseño, desarrollo e implementación de componentes de integración
+      (servicios).
+  •   Adquisición e implementación del licenciamiento del producto Websphere IBM Integration Bus.
+  •   Contratación de los servicios de implementación del ESB con una empresa consultora.
+  •   Construcción de componentes en servicios expuestos y reutilizables en la arquitectura SOA.
+  •   Publicación de la solución dentro del servidor de aplicaciones.
+  •   Por parte de ARCONEL, se encuentra en etapa de pruebas.
+Beneficios:
+  •   Con la implementación de una Arquitectura Orientada a Servicios (SOA), se ha logrado disponer
+      de un entorno único para la orquestación de los servicios de intercambio de información,
+      administrable, escalable, seguro y eficiente.
+  •   Interoperabilidad entre ARCONEL y CENACE.
+  •   La integración de aplicaciones se simplifica.
+  •   Servicios orientados a necesidades de negocio.
+  •   Se potencia la reutilización de la información expuesta a través de los servicios web.
+  •   Se facilita el mantenimiento de aplicaciones.
+A futuro la plataforma del Bus de Datos implementada facilitará:
+  •   El intercambio de información operativa/estratégica entre diferentes sistemas del CENACE
+      (SIMEM, SIMEC, ePSR, EMS, etc.), salvaguardando la integridad, seguridad y el rendimiento de
+      los mismos.
+  •   La integración nativa con el ESB del Ministerio de Electricidad y Energía Renovable (Proyecto
+      SIGDE) para el intercambio de información operativa/estratégica.
+  •   La migración de las actuales interfaces de transferencia de datos desarrollados bajo el esquema
+      punto a punto en diversos sistemas.
+  •   La implementación de nuevos requerimientos de intercambio de información desde/hacia
+      entidades externas.
+130    Informe Anual 2015
+
+
+
+      5.8.5. MODERNIZACIÓN DEL SISTEMA DE INFORMACIÓN DEL MERCADO ELÉCTRICO
+             MAYORISTA “SIMEM” - COMPONENTE NUEVA PLATAFORMA TECNOLÓGICA
+      Antecedentes: El SIMEM (Sistema de Información del Mercado Eléctrico Mayorista) fue desarrollado e
+      implementado en el CENACE en año 2008 por la empresa española ATOS WORLDGRID, posteriormente
+      en el año 2010 se ejecutó el proyecto de complementación del SIMEM que incluyó actualización
+      tecnológica y funcional.
+      En mayo de 2014 se realizó la conformación del equipo de trabajo para efectuar el Proyecto de
+      Modernización de SIMEM, como una necesidad de adaptación funcional para el cumplimiento de
+      cambios regulatorios que estaban previstos en la nueva Ley Eléctrica. Adicionalmente, los elementos
+      de hardware y software de base del SIMEM en producción en ese momento presentaban señales de
+      obsolescencia, siendo necesaria una actualización global (funcional y tecnológica) para el citado
+      sistema.
+      Objetivos: Efectuar la modernización integral del Sistema SIMEM, a fin de optimizar los procesos
+      de gestión comercial, integrados con la información producida por otros sistemas, en un entorno
+      transaccional seguro, flexible y más amigable para sus usuarios, sobre una plataforma tecnológica
+      de punta.
+      Características: El alcance del proyecto incluyó aspectos tanto a nivel funcional como técnicos que se detallan
+      a continuación:
+        •   Plataforma de virtualización para el funcionamiento de los nuevos servidores de aplicaciones del
+            sistema.
+        •   Nueva tecnología de administración del entorno virtual mediante una plataforma Cloud (Nube Privada).
+        •   Versiones actualizadas de los Sistemas Operativos tanto para los servidores de aplicaciones como para
+            servidores de Bases de Datos.
+        •   Motor de base de datos Oracle 12c.
+        •   Clúster de bases de datos Oracle RAC.
+        •   Seguridad, velocidad y disponibilidad de la infraestructura de red optimizada, mediante el uso de la
+            plataforma de Networking del Data Center del CENACE.
+        •   Balanceadores de carga para los servidores de aplicaciones externos e internos con la pataforma F5.
+        •   Motor de reglas de negocio ODM (Operational Decision Management).
+        •   Nueva interfaz java J2EE para el sistema.
+        •   Plataforma para la generación de certificados para el acceso externo a SIMEM.
+        •   Tecnología de punta en todos los componentes del sistema: hardware, software, red, sistemas
+            operativos, almacenamiento.
+      Descripción de las funcionalidades:
+        •   Soporte multi-navegador para los navegadores web más populares de la industria.
+        •   Nueva arquitectura del SIMEM basada en los siguientes componentes: implementación de servicios de
+            Nube Privada Cloud HP, plataforma de virtualización VMWARE, migración del motor de base de datos a
+            la versión Oracle a 12c RAC y balanceadores de carga F5.
+        •   El nuevo sistema tiene dos entornos de operación:
+            •    Producción: compuesto por 12 servidores de aplicaciones (virtuales), 2 servidores de bases de
+                 datos, todos los elementos críticos son redundantes para garantizar la alta disponibilidad del
+                 SIMEM.
+                                                                                  Informe Anual 2015    131
+
+
+
+
+                                      Figura 5.21 Producción SIMEM
+
+Pre-producción: compuesto por 4 servidores de aplicaciones (virtuales), 1 servidor de bases de datos,
+este ambiente cuenta con los mismos elementos que el entorno de Producción.
+
+
+
+
+                              Figura 5.22 Arquitectura del SIMEM - Producción
+
+Avance:
+  •   Alistamiento local de la infraestructura de hardware y software de base.
+  •   Desarrollo de las pruebas técnicas en fábrica (FAT) en el nuevo SIMEM.
+132    Informe Anual 2015
+
+
+        •   Migración de la base de datos de información comercial del SIMEM desde el anterior al nuevo
+            entorno.
+        •   Instalación y configuración de red, software de base, capa media y motor de reglas de negocio.
+        •   Ejecución de las pruebas en sitio (SAT) del nuevo SIMEM con soporte en sitio.
+        •   Inicio de la operación comercial del nuevo SIMEM desde el 1 de septiembre de 2015.
+        •   Proyecto finalizado exitosamente.
+
+
+
+
+                                                Figura 5.23 Sistema SIMEM
+
+      Beneficios:
+        •   Alto desempeño en la gestión de información del sistema SIMEM, a través de la implementación de un
+            Clúster Oracle 12c con tecnología RAC.
+        •   Optimización de la disponibilidad del sistema mediante la implementación de dos balanceadores de
+            carga F5, mejorando el acceso tanto para los usuarios internos como externos.
+        •   Flexibilidad para la creación y modificación de las reglas de negocio, a través del software ODM
+            (Operational Decision Manager).
+        •   Compatibilidad con varios navegadores como Mozilla Firefox y Google Chrome. En la versión previa de
+            SIMEM, el navegador certificado era únicamente Internet Explorer en una versión definida.
+        •   Por lo indicado, actualmente se dispone de un sistema moderno, seguro y flexible que permite la
+            administración eficaz y eficiente de las transacciones comerciales de electricidad del país.
+
+      5.8.6. IMPLEMENTACIÓN DE CÁMARAS DE MONITOREO PARA MANTENIMIENTO
+             DE CENTRALES TERMOELÉCTRICAS
+      Antecedentes: En Reunión de Directorio de CENACE de 5 de noviembre de 2013 el Sr. Ministro de Electricidad
+      y Energía Renovable, encargó al CENACE la implementación del Sistema de Supervisión vía cámaras para
+      supervisar la eficiencia de las labores de mantenimiento en las centrales de generación. (Acta 10-13)
+      El presupuesto aprobado del CENACE para el año 2015 consideró en su portafolio de proyectos conjuntos
+      el Proyecto Cámaras con una asignación de US$ 250.000; y una vez culminado el correspondiente
+      proceso de adquisición, esto es la aprobación del proceso por la Comisión Técnica del entonces
+      Directorio de CENACE, el correspondiente Concurso de Ofertas y la adjudicación del proyecto a la
+      empresa Huawei Technologies se suscribió el correspondiente contrato en enero del 2015.
+                                                                                             Informe Anual 2015   133
+
+
+La instalación, configuración y pruebas del equipamiento del sistema se realizó en el plazo de 4
+meses; la habilitación de todos los canales de comunicaciones con CELEC TRANSELECTRIC finalizó en
+noviembre del 2015 cuando se culminaron las últimas pruebas de integración y operación del sistema.
+Objetivos: Implementar un sistema de video para monitoreo y registro de actividades de
+mantenimiento en centrales de generación del SNI, que permita al CENACE supervisar y auditar la
+programación adecuada, la ejecución eficiente, el cumplimiento de los plazos establecidos así como
+la asignación de los recursos necesarios para el desarrollo de las actividades de mantenimiento.
+Alcances del Proyecto: En consideración a la importancia de la disponibilidad del parque
+termoeléctrico de generación y a los recursos disponibles el alcance del proyecto en su primera
+fase cubre las centrales de generación: Gonzalo Zevallos, Enrique García, Trinitaria y Esmeraldas 1 y
+2, pertenecientes a las Unidades de CELEC EP Unidad de Negocio Electroguayas y Termo Esmeraldas
+respectivamente. La capacidad instalada de estas instalaciones es de aproximadamente 600 MW.
+CENACE coordinó durante todas las fases del proyecto (incluida la fase previa a la contratación)
+con las Unidades Electroguayas y Termo Esmeraldas así como con TRANSELECTRIC, reuniones,
+inspecciones en sitio, levantamiento de requerimientos y definición de la ubicación de cámaras,
+necesidades de telecomunicaciones, etc. en las cinco (5) centrales consideradas en las actividades
+de mantenimiento en centrales de generación del SNI, que permita al CENACE supervisar y auditar la
+programación adecuada, la ejecución eficiente, el cumplimiento de los plazos establecidos así como
+la asignación de los recursos necesarios para el desarrollo de las actividades de mantenimiento.
+El alcance del Proyecto en su Fase 1 comprende lo siguiente:
+  •   Implementación de un sistema centralizado de gestión en CENACE para la recolección de los
+      registros de video de las instalaciones de las cinco centrales de generación. Esta grabación
+      se activará bajo demanda del operador del sistema en CENACE. Este sistema central incluye
+      la infraestructura de procesamiento, almacenamiento y presentación de la información, y
+      reproducción de registros de video.
+  •   Provisión e instalación de 49 cámaras de video de varios tipos y características (interiores,
+      exteriores, móviles) de acuerdo a los requerimientos de supervisión.
+  •   Canales de comunicación dedicados a entre CENACE y las centrales de generación (provistos
+      por TRANSELECTRIC).
+  •   Provisión e instalación de equipos de comunicaciones y red.
+Arquitectura de la Solución
+
+
+
+
+                                                                           • Activación de grabación Bajo
+                                                                             Demanda
+                                                                           • Puntos específicos
+                                                                           • Todos los puntos
+                                                                           • Reproducción y grabación
+                                                                             de videos
+
+
+
+                                 Figura 5.24 Arquitectura de la Solución
+134     Informe Anual 2015
+
+
+        •        Las cámaras se encuentran ubicadas en los sitios e instalaciones críticas para la operación
+                 y mantenimiento de las centrales. En el caso de las centrales a vapor se definen como sitios
+                 estratégicos los siguientes: turbina-generador; caldera/ quemadores, toma de agua y bombas
+                 de agua de alimentación.
+        •        Para el caso de la central Termoesmeraldas II se considera: Motores, calderas, auxiliares,
+                 estación de bombeo y subestación.
+        •        Para la central Enrique García: cuarto de máquinas, turbina - generador y tanques de
+                 combustibles.
+
+                                                           Tabla 5.8 Distribución y ubicación de Cámaras
+
+
+                                              Sistema de Supervisión de Mantenimientos en Centrales Térmicas del SNI - Fase I
+                                 Central                                                Tipo de Cámaras                                                 Cantidad
+                          Termoesmeraldas I                                             Indoor/Outdoor                                                     9
+                          Termoesmeraldas II                                            Indoor/Outdoor                                                    10
+                             Gonzalo Cevallos                                           Indoor/Outdoor                                                    10
+                                Trinitaria                                              Indoor/Outdoor                                                    14
+                              Enrique García                                            Indoor/Outdoor                                                     6
+                                                        Total de cámaras                                                                                  49
+
+
+
+                              Central: TERMOESMERALDAS I                                                                     Central: GONZALO CEVALLOS
+              Área                 Tipo        Montaje                     Cantidad                      Área                   Tipo          Montaje                   Cantidad
+        Turbo Generador             Outdoor              Pared                2                      Ingreso
+                                                                                                                       Outdoor                  Poste              1
+         Condensador                Outdoor              Techo                1                    Subestación
+
+        Bombas de Agua              Outdoor              Poste                1                  Bombas de Agua        Indoor                   Techo              1
+
+            Quemadores              Outdoor              Poste                1                 Área de Máquinas       Outdoor                  Techo              2
+
+            Calentador              Outdoor              Poste                1                 Tableros Eléctricos    Indoor                   Techo              1
+
+        Mantenimiento                 PTZ                Poste                1                      Calderas          Outdoor                  Poste              2
+
+       Torre Enfriamiento           Outdoor              Poste                1                   Toma de Agua         Outdoor                  Poste              1
+
+       Tableros Eléctricos           Indoor              Techo                1                           TG4          Outdoor                  Poste              2
+
+                               Total de cámaras                               9                                             Total de cámaras                       10
+
+
+
+                              Central: TERMOESMERALDAS II                                                                         Central: TRINITARIA
+               Área                  Tipo         Montaje                   Cantidad                            Área                    Tipo         Montaje             Cantidad
+              Motores                 Outdoor                Pared                 4                Bodega de Repuestos                  Outdoor           Poste            1
+             Calderas                 Outdoor                Pared                 2               Taller de Mantenimiento                Indoor           Techo            1
+             Auxiliares               Outdoor                Poste                 2                 Planta Desanilladora                 Indoor           Techo            1
+        Estación Bombeo               Outdoor                Poste                 1                      Toma de Agua                   Outdoor           Poste            1
+            Subestación               Outdoor                Pared                 1                     Área de Máquina                  Indoor           Techo            2
+                                 Total de cámaras                                  10                     Área de Turbina                Outdoor           Pared            1
+                                                                                                         Área de Calderas                Outdoor           Poste            7
+                                                                                                                             Total de cámaras                               14
+                                  Central: ENRIQUE GARCÍA
+                Área                    Tipo            Montaje            Cantidad
+        Cuarto de Máquinas             Outdoor            Poste                4
+              Turbinas                 Outdoor            Pared                1
+       Tanque Combustible                  PTZ            Techo                1
+                               Total de cámaras                                6
+
+
+
+      Descripción de las funcionalidades más importantes:
+      Sistema Central
+        •        Servidor central para coordinación y activación de grabaciones bajo demanda
+        •        Descarga de grabaciones
+        •        Conexión switches remotos y cámaras de sitios remotos
+        •        Conexión a cámaras locales
+        •        Configuración de HMI y despliegues de acceso a cámaras por central
+                                                                                       Informe Anual 2015   135
+
+
+Sistemas Locales
+ •    Servidor remoto para la conexión de cámaras de cada sitio.
+ •    Acceso local para las centrales: visualización de cámaras sin permiso de cambio de configuraciones
+      o activación de grabación.
+
+
+
+
+                       Figura 5.25 Monitoreo de Cámaras en Centrales Termoeléctricas
+

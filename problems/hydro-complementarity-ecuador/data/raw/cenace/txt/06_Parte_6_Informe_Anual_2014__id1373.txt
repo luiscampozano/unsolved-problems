@@ -1,0 +1,1876 @@
+               3.       El CENTAX supervisará la                      3.       The CENTAX will supervise the
+               información recibida a fin de establecer               information received in order to establish
+               la transgresión de límites de acuerdo a                transgression of limits according to the
+               los valores establecidos en la Regulación              values established by the respective
+               respectiva.
+                                                                      Regulation.
+               4.       Los    puntos     de    medición
+               derivados del proceso de supervisión del               4.      The measurement points derived
+               sistema CENTAX podrán ser analizados                   from the CENTAX system supervision
+               en mayor detalle por el Ingeniero Analista             process may be analyzed in greater detail
+               de Calidad de Potencia de DOP.                         by the DOP (Operations Department).
+
+               5.        El sistema CENTAX ofrecerá                   5.        The CENTAX system will offer
+               la facilidad de generar los reportes de                the feature for generating reports of
+               interés así como la modificación “en línea”            interest as well as “online” modification of
+               de los parámetros de calidad de potencia               power quality parameters defined in the
+               definidos en la actual Regulación.
+                                                                      current Regulation.
+               6.         El Ingeniero Analista de Calidad
+               de Potencia tendrá un perfil de acceso                 6.        The Operations Department
+               propio al sistema CENTAX con el fin de no              Specialist will have their own access
+               interferir en los procesos y actividades de            profile to the CENTAX system so as not
+               medición comercial.                                    to interfere with commercial measurement
+                                                                      processes and activities.
+               7.       La funcionalidad a implementarse
+               ofrece la oportunidad de exportar                      7.       The features to be implemented
+               información o archivos en formato Excel,               will provide the opportunity to export
+               a fin de que la misma sea procesada                    information or files in Excel format, for
+               adicionalmente.
+                                                                      their additional processing.
+      Avance
+                                                              Progress
+      •         Gestión y coordinación del proyecto.
+                                                              •        Project management and coordination.
+      •         Desarrollos: evaluación de la calidad,
+                                                              •        Developments:       quality evaluation,
+      contenido armónico de voltaje, desbalance de
+                                                              harmonic voltage, current and voltage balance,
+      voltaje y corriente, contenido armónico de corriente,
+                                                              harmonic current, load power factor, maximum
+      factor de potencia de la carga, corriente máxima,
+                                                              current, and incorporation of new quality and
+      e incorporación al IHM de CENTAX de nuevos
+                                                              service reports to the CENTAX’s IHM.
+      informes de calidad de servicio.
+                                                              •        Testing and start-up.
+      •         Pruebas y puesta en marcha.
+                                                              •        Documentation.
+      •         Documentación.
+
+
+
+
+102
+2014
+       RESULTADOS 2014
+
+         RESULTS 2014
+
+
+
+
+                   CAPÍTULO 4
+4.        RESULTADOS 2014                                                                  4.           RESULT 2014
+
+4.1.      CARACTERÍSTICAS DE LA OPERACIÓN DEL SISTEMA                                      4.1.         OPERATING CHARACTERISTICS OF THE NATIONAL
+          NACIONAL INTERCONECTADO, SNI                                                                  INTERCONNECTED SYSTEM, SNI
+
+4.1.1. DEMANDA                                                                             4.1.1. DEMAND
+
+
+
+          Tabla N° 4.1: Demanda de energía (GWh) de las Empresas Distribuidoras, Consumos Propios y exportaciones.
+          Table 4.1: Energy Demand (GWh) of Distribution Companies, Autoproducers (Self Consumption), and Exports.
+
+
+ DISTRIBUIDORES,
+ CONSUMOS PROPIOS Y       Ene.       Feb.       Mar.       Abr.       May.       Jun.           Jul.      Ago.       Sep.       Oct.       Nov.       Dic.      ANUAL
+ EXPORTACIÓN
+
+
+ E.E. PÚBLICA DE
+                         460.94     420.88     476.24     473.13     479.79     454.05       454.50      436.71     424.61      0.00       0.00       0.00      4,080.87
+ GUAYAQUIL, EP
+
+ CNEL EP UNIDAD DE
+                          0.00       0.00       0.00       0.00       0.00       0.00           0.00      0.00       0.00      445.99     436.81     478.09     1,360.90
+ NEGOCIO GUAYAQUIL
+ E. E. AMBATO
+ REGIONAL CENTRO         48.92      45.05      49.22      48.80      50.41      48.72           50.53     50.05     49.66      52.52      50.66      52.09      596.63
+ NORTE
+
+  E. E. AZOGUES           9.07       8.29       8.97       9.05       9.03       8.91           9.17      9.33       8.11       9.59       9.32       9.68      108.52
+
+ CNEL EP UNIDAD DE
+                          6.74       6.11       6.87       6.56       6.80       6.51           6.59      6.55       6.46       6.81       6.62       7.04       79.66
+ NEGOCIO BOLÍVAR
+
+ E. E. PROVINCIAL
+                         35.15      33.80      39.17      37.86      39.33      37.04           40.66     38.95     39.38      41.48      39.44      38.50      460.76
+ COTOPAXI
+
+ E. E. REGIONAL
+                         80.53      74.12      80.67      84.57      87.13      84.68           87.76     85.55     85.33      88.34      85.89      88.76      1,013.33
+ CENTRO SUR
+
+ CNEL EP UNIDAD DE
+                         44.47      40.03      43.53      42.00      44.84      43.39           44.97     44.99     41.70      44.57      43.34      45.34      523.16
+ NEGOCIO ESMERALDAS
+ CNEL EP UNIDAD DE
+ NEGOCIO GUAYAS- LOS     150.65     143.33     159.53     155.43     163.98     155.85       160.81      155.75     144.79     155.62     156.61     171.02     1,873.37
+ RÍOS
+ CNEL EP UNIDAD DE
+                         137.13     127.93     142.90     139.08     146.41     137.10       140.13      139.85     132.11     141.98     135.99     145.53     1,666.15
+ NEGOCIO MANABÍ
+
+ CNEL EP UNIDAD DE
+                         56.95      51.97      60.02      53.20      54.32      51.44           51.56     50.13     50.01      51.15      50.65      54.93      636.32
+ NEGOCIO MILAGRO
+
+
+  E. E. REGIONAL NORTE   46.23      42.66      44.61      43.99      45.46      46.59           46.25     47.33     45.19      46.32      44.21      45.96      544.80
+
+
+ CNEL EP UNIDAD DE
+                         79.73      75.95      84.73      84.90      86.25      81.84           81.86     77.04     74.25      78.11      78.00      85.27      967.93
+ NEGOCIO EL ORO
+
+
+  E. E. QUITO            339.74     310.30     338.56     332.75     345.58     332.69       347.98      338.26     338.16     352.39     346.31     346.85     4,069.58
+
+
+  E. E. RIOBAMBA         28.73      26.66      28.88      28.11      29.47      28.15           29.21     29.23     29.42      30.25      29.34      30.94      348.38
+
+
+ CNEL EP UNIDAD DE
+                         32.39      28.94      34.23      33.08      36.07      33.06           32.52     31.88     31.58      33.89      33.49      36.51      397.64
+ NEGOCIO LOS RÍOS
+
+  E. E. REGIONAL SUR     27.33      24.81      27.41      27.06      28.37      27.18           27.28     26.86     26.73      28.20      27.35      28.90      327.48
+
+ CNEL EP UNIDAD
+ DE NEGOCIO SANTO        41.98      38.32      42.75      41.85      44.85      43.70           44.66     43.85     42.42      43.80      43.29      46.19      517.65
+ DOMINGO
+
+ CNEL EP UNIDAD DE
+                         49.40      47.46      53.44      52.03      50.73      48.99           48.54     48.40     44.35      49.46      48.52      53.69      595.01
+ NEGOCIO SANTA ELENA
+
+ CNEL EP UNIDAD DE
+                         25.31      22.19      25.09      24.55      25.38      23.38           24.13     24.90     26.83      27.39      27.02      28.63      304.81
+ NEGOCIO SUCUMBÍOS
+
+ EXPORTACIÓN
+                          0.02       0.03       0.12       0.19       0.05       8.15           13.87     20.71      0.05       3.63       0.00       0.04       46.86
+ COLOMBIA + PERÚ
+
+  CONSUMOS PROPIOS       31.76      30.25      33.90      32.15      34.09      32.24           28.83     27.97     28.40      28.92      28.06      26.18      362.74
+
+  TOTAL                  1,733.16   1,599.08   1,780.84   1,750.34   1,808.34   1,733.68     1,771.84    1,734.28   1,669.53   1,760.41   1,720.92   1,820.14   20,882.55
+
+
+
+
+                                                                                                                                                                            105
+                                 Tabla N° 4.2: Demanda de energía (GWh) de los Consumos Propios.
+                                        Table 4.2: Energy Demand (GWh) of Autoproducers.
+
+           CONSUMOS PROPIOS    Ene.    Feb.    Mar.    Abr.    May.    Jun.    Jul.   Ago.    Sep.    Oct.   Nov.    Dic.    ANUAL
+      CHIRIYACU ALTO            0.06    0.05   0.06     0.06    0.06    0.05   0.06    0.06    0.06   0.06    0.06   0.07     0.70
+      ACOSA                     2.58    2.51   2.85     2.46    2.81    2.72   2.23    2.06    2.61   2.46    2.68   2.18    30.16
+      AKI TERMINAL TERRESTRE    0.09    0.09    0.11    0.10    0.10    0.10   0.10    0.09    0.09   0.10    0.09    0.11    1.17
+      ARGELIA BAJA              0.15    0.14   0.15     0.15    0.16    0.15   0.16    0.16    0.16   0.16    0.16   0.18     1.86
+      AVÍCOLA SAN ISIDRO        0.66    0.62   0.70     0.68    0.65    0.68   0.68    0.64    0.58   0.63    0.64   0.70     7.86
+      AZUCARERA VALDEZ          0.00    0.00   0.00     0.00    0.00    0.17   0.08    0.07    0.12   0.00    0.10   0.05     0.59
+      BELLA VISTA               0.08    0.07   0.08     0.07    0.08    0.07   0.08    0.08    0.07   0.08    0.08   0.08     0.92
+      BODEGA CHORRERA           0.05    0.05   0.05     0.05    0.05    0.05   0.05    0.05    0.05   0.05    0.04   0.05     0.59
+      CAMAL SANTO DOMINGO       0.29    0.27   0.29     0.29    0.31    0.30   0.32    0.31    0.31   0.32    0.27   0.31     3.60
+      CAMPAMENTO
+                               0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   0.00    0.00   0.00    0.00     0.02
+      HUAYRAPUNGO
+      CAROLINA ALTA            0.07    0.06    0.07    0.07    0.07    0.07    0.07    0.07   0.07    0.07   0.07    0.07     0.81
+      CENTRO DE DISTRIBUCIÓN   0.78    0.69    0.76    0.74    0.78    0.73    0.00    0.00   0.00    0.00   0.00    0.00     4.48
+      CODESA                   0.36    0.36    0.35    0.38    0.26    0.38    0.41    0.38   0.40    0.41   0.37    0.36     4.42
+      COLINAS ALTO             0.03    0.02    0.03    0.03    0.03    0.02    0.03    0.03   0.03    0.03   0.03    0.03     0.31
+      COLLALOMA                0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.14
+      COORDINACIÓN WRIGHT      0.01    0.00    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.06
+      DELISODA                 1.22    1.06    1.36    1.40    1.21    0.00    0.00    0.00   0.00    0.00   0.00    0.00     6.25
+      E/B CANAL DEL PISQUE     0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.02   0.01    0.00   0.00    0.00     0.04
+      E/B CHAUPICRUZ 2         0.00    0.00    0.00    0.00    0.00    0.00    0.01    0.01   0.00    0.00   0.00    0.00     0.03
+      E/B CHILLOGALLO MEDIO    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   0.00    0.00   0.00    0.00     0.02
+      E/B EL PANECILLO         0.00    0.00    0.01    0.02    0.02    0.02    0.02    0.02   0.02    0.02   0.02    0.01     0.16
+      E/B GRANDA GARCÉS        0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.01   0.01    0.01   0.00    0.00     0.03
+      E/B LIBERTAD ALTO        0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.11
+      E/B LIBERTAD MEDIO       0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.10
+      E/B SAN ANTONIO DE
+                               0.00    0.00    0.02    0.02    0.02    0.01    0.00    0.00   0.01    0.01   0.01    0.01     0.12
+      PICHINCHA
+      EBC GUAYAQUIL            2.03    1.93    2.29    2.32    2.43    2.30    2.32    2.28   2.28    2.24   2.16    2.62    27.19
+      EBC QUITO                1.64    1.63    1.79    1.69    1.83    1.71    1.69    1.74   1.71    1.78   1.68    1.84    20.73
+      EBC SANTO DOMINGO        0.52    0.46    0.51    0.54    0.43    0.47    0.54    0.56   0.55    0.60   0.57    0.62     6.38
+      ECUDOS                   0.00    0.00    0.00    0.00    0.00    0.00    0.12    0.00   0.00    0.00   0.00    0.01     0.13
+      EDIF. A NUEVO            0.03    0.03    0.03    0.03    0.03    0.03    0.03    0.03   0.03    0.03   0.03    0.04     0.38
+      EDIF. LA GRANJA TQ
+                               0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.07
+      CAROLINA BAJO
+      EDIF.A CLIENTE           0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.17
+      EDIF.B ANTIGUO           0.05    0.04    0.04    0.05    0.05    0.04    0.05    0.04   0.05    0.05   0.04    0.04     0.54
+      ESTACIÓN BOMBEO
+                               0.03    0.01    0.00    0.00    0.00    0.00    0.02    0.06   0.05    0.02   0.01    0.02     0.23
+      PEDREGAL
+      ESTACIÓN CHAUPICRUZ      0.03    0.02    0.03    0.03    0.03    0.03    0.02    0.03   0.05    0.04   0.03    0.03     0.36
+      ESTACIÓN PUENGASI        0.10    0.10    0.10    0.09    0.10    0.09    0.10    0.10   0.10    0.11   0.10    0.11     1.19
+      FAMILIA SANCELA          3.15    2.94    3.21    3.16    3.29    3.21    3.32    3.34   3.23    3.33   3.26    3.03    38.46
+      FLEXIPLAST               1.10    1.03    1.12    1.07    1.08    1.09    0.00    0.00   0.00    0.00   0.00    0.00     6.50
+      GRAN AKI MANTA           0.07    0.07    0.08    0.07    0.07    0.08    0.08    0.07   0.07    0.07   0.07    0.07     0.88
+      GUAMANÍ                  0.09    0.08    0.09    0.09    0.09    0.09    0.09    0.10   0.09    0.10   0.10    0.10     1.10
+      GUS UYUMBICHO            0.26    0.25    0.27    0.27    0.29    0.28    0.29    0.28   0.28    0.30   0.29    0.31     3.38
+      HCJB ANTENAS             0.10    0.09    0.10    0.10    0.10    0.10    0.10    0.10   0.10    0.11   0.10    0.11     1.20
+      HCJB H. VOZ ANDES        0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05   0.05    0.05   0.05    0.05     0.61
+      HCJB PICHINCHA           0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02   0.02    0.02   0.02    0.03     0.28
+      INTERFIBRA S.A           1.26    1.38    1.47    1.42    1.49    1.37    1.54    1.52   1.57    1.59   1.50    1.14    17.25
+      JUGUETÓN MALL DEL SOL    0.03    0.03    0.03    0.03    0.04    0.03    0.03    0.03   0.03    0.03   0.03    0.04     0.39
+      JUGUETÓN MANTA           0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02   0.02    0.02   0.02    0.03     0.27
+      KFC PLANTA
+                               0.01    0.01    0.02    0.02    0.02    0.02    0.02    0.02   0.02    0.02   0.02    0.02     0.21
+      AVÍCOLATAMBILLO
+      LA COCHA                 0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02   0.02    0.02   0.02    0.01     0.26
+      LABORATORIO DE
+                               0.00    0.00    0.01    0.00    0.00    0.00    0.00    0.00   0.00    0.00   0.00    0.00     0.04
+      BELLAVISTA
+      MEGAMAXI CEIBOS          0.25    0.23    0.26    0.26    0.26    0.24    0.26    0.25   0.23    0.24   0.24    0.27     2.99
+      MEGAMAXI CONDADO         0.11    0.11    0.12    0.12    0.12    0.12    0.00    0.00   0.00    0.00   0.00    0.00     0.69
+      MEGAMAXI MALL DE LOS
+                               0.09    0.08    0.09    0.09    0.10    0.09    0.09    0.09   0.09    0.09   0.09    0.09     1.08
+      ANDES
+      MEGAMAXI MALL DEL SOL    0.30    0.28    0.31    0.31    0.31    0.30    0.30    0.29   0.29    0.29   0.29    0.32     3.60
+      MEGAMAXI MALL DEL SUR    0.21    0.20    0.23    0.22    0.22    0.21    0.20    0.20   0.19    0.20   0.20    0.22     2.49
+      MEGAMAXI QUITO NORTE     0.06    0.06    0.06    0.06    0.06    0.06    0.00    0.00   0.00    0.00   0.00    0.00     0.37
+      MEGAMAXI QUITO SUR       0.12    0.11    0.13    0.13    0.14    0.14    0.00    0.00   0.00    0.00   0.00    0.00     0.76
+      MEGAMAXI SAN LUIS        0.14    0.12    0.14    0.13    0.13    0.13    0.00    0.00   0.00    0.00   0.00    0.00     0.79
+      MULTICENTRO              0.04    0.04    0.04    0.04    0.04    0.04    0.00    0.00   0.00    0.00   0.00    0.00     0.25
+      MUSEO YAKU               0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.09
+      NOVOPÁN ITULCACHI        2.88    2.64    3.15    2.53    3.18    2.97    2.89    3.11   3.02    3.20   3.12    2.29    34.99
+      PINTAG                   0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02   0.01    0.01   0.01    0.02     0.19
+      PINTEX                   0.95    1.11    1.09    1.21    1.32    1.27    1.49    1.34   1.35    1.44   1.24    0.84    14.66
+      PLAN.TRATA CONOCOTO      0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   0.00    0.00   0.01    0.01     0.01
+      PLANTA ARMENIA 1         0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   0.00    0.00   0.00    0.00     0.00
+      PLANTA CARAPUNGO (
+                               0.21    0.19    0.11    0.08    0.28    0.19    0.28    0.24   0.28    0.30   0.27    0.29     2.70
+      PUNTO 2)
+      PLANTA CHAUPIMOLINO      0.00    0.00    0.00    0.00    0.00    0.01    0.02    0.00   0.00    0.00   0.00    0.00     0.03
+      PLANTA CHILIBULO         0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.01   0.01    0.01   0.01    0.01     0.06
+      PLANTA CHIRIYACU         0.06    0.05    0.06    0.07    0.07    0.07    0.07    0.07   0.07    0.07   0.07    0.08     0.81
+      PLANTA CONOCOTO          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   0.00    0.00   0.00    0.00     0.05
+      PLANTA EL PLACER         0.04    0.04    0.04    0.04    0.04    0.04    0.03    0.04   0.04    0.04   0.04    0.04     0.47
+
+
+
+
+106
+                                  Table 4.2: Energy Demand (GWh) of Autoproducers (continued).
+                         Tabla N° 4.2: Demanda de energía (GWh) de los Consumos Propios (continuación).
+
+      CONSUMOS PROPIOS       Ene.    Feb.    Mar.    Abr.    May.    Jun.    Jul.    Ago.    Sep.    Oct.    Nov.    Dic.    ANUAL
+PLANTA EL QUINCHE             0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.05
+PLANTA EL TROJE               0.01    0.01    0.02    0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.02    0.02    0.17
+PLANTA PANIFICADORA           0.09    0.09    0.09    0.09    0.11    0.10    0.00    0.00    0.00    0.00    0.00    0.00    0.57
+PLANTA PUEMBO                 0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+PLANTA TESALIA                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.05
+PLANTA TOCTIUCO               0.00    0.00    0.01    0.01    0.00    0.00    0.00    0.00    0.00    0.01    0.00    0.00    0.05
+PLANTA YARUQUI                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.05
+PLASTICSACKS                  1.76    1.69    1.81    1.76    1.77    1.74    1.83    1.75    1.75    1.77    1.74    1.75   21.12
+POFASA                        0.13    0.13    0.14    0.11    0.14    0.13    0.00    0.00    0.00    0.00    0.00    0.00    0.79
+POZO 18 JAPÓN                 0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+POZO 3 CQROLINA               0.00    0.00    0.00    0.00    0.00    0.01    0.00    0.00    0.00    0.00    0.00    0.00    0.01
+POZO ARMENIA 4                0.00    0.00    0.00    0.01    0.01    0.00    0.01    0.01    0.00    0.00    0.00    0.00    0.05
+POZO CARCELÉN 4
+                              0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.01    0.11
+SIQUIÁTRICO
+POZO CARCELÉN EL PEAJE        0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.01
+POZO CARCELÉN
+                              0.00    0.00    0.02    0.01    0.01    0.02    0.01    0.00    0.01    0.00    0.00    0.00    0.09
+VOLQUETAS
+POZO CONDADO 1                0.02    0.01    0.03    0.03    0.03    0.03    0.03    0.03    0.03    0.03    0.01    0.00    0.27
+POZO CONDADO 2                0.02    0.05    0.05    0.05    0.06    0.05    0.06    0.05    0.05    0.03    0.04    0.05    0.58
+POZO CONOCOTO EL
+                              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+ESTADIO
+POZO DIARIO HOY               0.00    0.00    0.00    0.01    0.00    0.01    0.02    0.02    0.02    0.02    0.02    0.02    0.12
+POZO LA MOYA                  0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+POZO NO. 1 ALANGASÍ LA
+                              0.00    0.00    0.02    0.02    0.02    0.01    0.02    0.02    0.02    0.02    0.02    0.02    0.17
+COCHA
+POZO NO. 2 ALANGASÍ LA
+                              0.00    0.00    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.01    0.02    0.18
+COCHA
+POZO No. 50 OFELIA            0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+POZO No. 68 EL ROCÍO          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+POZO OFELIA                   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+POZO URINCO 1                 0.00    0.00    0.01    0.01    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.16
+POZO URINCO 2                 0.00    0.00    0.01    0.01    0.01    0.00    0.00    0.01    0.01    0.01    0.01    0.01    0.09
+ROLDOS MEDIO                  0.15    0.13    0.15    0.15    0.15    0.15    0.16    0.15    0.15    0.15    0.15    0.16    1.78
+S.S.G.G MALL DE LOS ANDES     0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.60
+S.S.G.G. CENTRO
+                              0.12    0.11    0.12    0.12    0.12    0.11    0.00    0.00    0.00    0.00    0.00    0.00    0.69
+COMERCIAL EL JARDÍN
+S.S.G.G. MEGAMAXI QUITO       0.03    0.02    0.03    0.02    0.03    0.02    0.00    0.00    0.00    0.00    0.00    0.00    0.15
+SAN ANTONIO                   0.00    0.00    0.00    0.00    0.00    0.00    0.01    0.00    0.00    0.02    0.02    0.01    0.06
+SAN CARLOS                    0.00    0.00    0.00    0.00    0.00    0.63    0.22    0.07    0.03    0.00    0.00    0.02    0.97
+SANTA ROSA LLOA               0.05    0.02    0.01    0.01    0.01    0.01    0.03    0.02    0.17    0.12    0.02    0.08    0.56
+SIGMAPLAST S.A.               3.29    3.03    3.42    3.14    3.42    3.13    3.40    3.20    3.26    3.38    3.27    2.86   38.79
+SINTOFIL                      0.99    1.10    1.20    1.08    1.19    1.12    1.15    1.07    1.03    1.05    0.96    0.64   12.56
+SUKASA CUENCA                 0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.02    0.21
+SUKASA EL BOSQUE              0.03    0.03    0.03    0.03    0.03    0.03    0.00    0.00    0.00    0.00    0.00    0.00    0.19
+SUKASA EL JARDÍN              0.07    0.06    0.07    0.07    0.07    0.06    0.00    0.00    0.00    0.00    0.00    0.00    0.39
+SUKASA MALL DEL SOL           0.11    0.09    0.11    0.10    0.10    0.10    0.11    0.10    0.10    0.11    0.12    0.12    1.27
+SUPERMAXI 12 DE OCTUBRE       0.05    0.05    0.05    0.05    0.05    0.05    0.00    0.00    0.00    0.00    0.00    0.00    0.31
+SUPERMAXI AEROPUERTO          0.05    0.05    0.05    0.05    0.05    0.05    0.00    0.00    0.00    0.00    0.00    0.00    0.31
+SUPERMAXI ALBÁN BORJA         0.10    0.10    0.12    0.13    0.14    0.13    0.11    0.11    0.11    0.13    0.13    0.14    1.46
+SUPERMAXI AMÉRICA             0.06    0.06    0.07    0.06    0.07    0.06    0.00    0.00    0.00    0.00    0.00    0.00    0.38
+SUPERMAXI AMÉRICAS            0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.05    0.63
+SUPERMAXI ARCOS               0.22    0.22    0.25    0.23    0.24    0.22    0.22    0.21    0.20    0.21    0.22    0.24    2.69
+SUPERMAXI ATAHUALPA           0.05    0.04    0.05    0.05    0.05    0.05    0.00    0.00    0.00    0.00    0.00    0.00    0.28
+SUPERMAXI CARACOL             0.04    0.04    0.04    0.04    0.04    0.04    0.04    0.04    0.04    0.04    0.04    0.04    0.47
+SUPERMAXI CARCELÉN            0.06    0.06    0.06    0.06    0.06    0.06    0.00    0.00    0.00    0.00    0.00    0.00    0.35
+SUPERMAXI CUMBAYA             0.07    0.07    0.07    0.07    0.07    0.07    0.00    0.00    0.00    0.00    0.00    0.00    0.41
+SUPERMAXI EL BOSQUE           0.11    0.10    0.11    0.10    0.11    0.10    0.00    0.00    0.00    0.00    0.00    0.00    0.63
+SUPERMAXI EL JARDÍN           0.08    0.08    0.08    0.08    0.08    0.08    0.00    0.00    0.00    0.00    0.00    0.00    0.49
+SUPERMAXI ELOY ALFARO         0.07    0.06    0.07    0.07    0.07    0.07    0.00    0.00    0.00    0.00    0.00    0.00    0.41
+SUPERMAXI GARZOTA             0.08    0.08    0.09    0.09    0.09    0.08    0.08    0.08    0.08    0.08    0.08    0.09    1.00
+SUPERMAXI IBARRA              0.09    0.08    0.09    0.09    0.09    0.08    0.08    0.09    0.08    0.09    0.09    0.09    1.04
+SUPERMAXI IÑAQUITO            0.06    0.06    0.06    0.06    0.07    0.06    0.00    0.00    0.00    0.00    0.00    0.00    0.38
+SUPERMAXI MANTA               0.10    0.09    0.10    0.10    0.10    0.10    0.10    0.09    0.09    0.10    0.09    0.10    1.16
+SUPERMAXI MIRAFLORES          0.06    0.05    0.06    0.06    0.06    0.06    0.06    0.06    0.05    0.06    0.06    0.06    0.68
+SUPERMAXI PARQUE
+                              0.06    0.06    0.07    0.06    0.06    0.06    0.06    0.05    0.06    0.06    0.06    0.07    0.73
+CALIFORNIA
+SUPERMAXI PLAZA NORTE         0.05    0.05    0.05    0.05    0.05    0.05    0.00    0.00    0.00    0.00    0.00    0.00    0.31
+SUPERMAXI PLAZA VALLE         0.05    0.05    0.05    0.05    0.05    0.05    0.00    0.00    0.00    0.00    0.00    0.00    0.30
+SUPERMAXI POLICENTRO
+                              0.07    0.07    0.08    0.03    0.00    0.00    0.04    0.07    0.07    0.07    0.07    0.07    0.65
+220
+SUPERMAXI POLICENTRO
+                              0.01    0.01    0.02    0.01    0.00    0.00    0.01    0.00    0.00    0.00    0.00    0.01    0.08
+440
+SUPERMAXI QUITUMBE            0.11    0.10    0.11    0.11    0.11    0.11    0.00    0.00    0.00    0.00    0.00    0.00    0.64
+SUPERMAXI RECREO              0.10    0.09    0.10    0.10    0.11    0.10    0.00    0.00    0.00    0.00    0.00    0.00    0.59
+SUPERMAXI SALINAS             0.09    0.08    0.10    0.10    0.09    0.07    0.07    0.07    0.07    0.07    0.07    0.09    0.96
+SUPERMAXI SANTO
+                              0.09    0.08    0.09    0.09    0.10    0.09    0.09    0.10    0.09    0.09    0.09    0.10    1.10
+DOMINGO
+SUPERMAXI TUMBACO             0.07    0.07    0.07    0.07    0.08    0.07    0.00    0.00    0.00    0.00    0.00    0.00    0.44
+SUPERMAXI VERGEL              0.06    0.06    0.06    0.06    0.06    0.06    0.06    0.06    0.06    0.06    0.06    0.06    0.73
+TODO HOGAR MANTA              0.03    0.03    0.03    0.03    0.03    0.03    0.03    0.03    0.03    0.04    0.04    0.04    0.40
+           TOTAL             31.76   30.25   33.90   32.15   34.09   32.24   28.83   27.97   28.40   28.92   28.06   26.18   362.74
+
+
+
+
+                                                                                                                                      107
+                   Figura N° 4.1: Participación de los Consumos Propios en la demanda de energía (GWh).
+                               Figure 4.1: Share of Autoproducers in Energy Demand (GWh).
+
+                                                             DEMANDA DE ENERGÍA (GWh)
+
+
+
+                                         0.00      9.00              18.00              27.00         36.00
+                          SIGMAPLAST S.A.
+                      NOVOPAN ITULCACHI
+                          EBC GUAYAQUIL
+                               EBC QUITO
+                                  PINTEX
+                       AVÍCOLASAN ISIDRO
+                     EBC SANTO DOMINGO
+                 CENTRO DE DISTRIBUCIÓN
+                   MEGAMAXI MALL DEL SOL
+                          GUS UYUMBICHO
+             PLANTA CARAPUNGO ( PUNTO 2)
+                  MEGAMAXI MALL DEL SUR
+                           ROLDOS MEDIO
+                     SUKASA MALL DEL SOL
+                      ESTACIÓN PUENGASI
+                        SUPERMAXI MANTA
+               SUPERMAXI SANTO DOMINGO
+                       SUPERMAXI IBARRA
+                            SAN CARLOS
+                              BELLA VISTA
+                           CAROLINA ALTA
+                                 POFASA
+                     MEGAMAXI QUITO SUR
+           SUPERMAXI PARQUE CALIFORNIA
+      S.S.G.G. CENTRO COMERCIAL EL JARDÍN
+                   SUPERMAXI MIRAFLORES
+                     SUPERMAXI QUITUMBE
+                    SUPERMAXI EL BOSQUE
+                S.S.G.G MALL DE LOS ANDES
+                      BODEGA CHORRERA
+                         POZO CONDADO 2
+                        SANTA ROSA LLOA
+                     SUPERMAXI EL JARDÍN
+                     SUPERMAXI CARACOL
+                     SUPERMAXI CUMBAYA
+                      TODO HOGAR MANTA
+                  JUGUETÓN MALL DEL SOL
+                      SUPERMAXI AMÉRICA
+                   MEGAMAXI QUITO NORTE
+                    SUPERMAXI CARCELÉN
+                            COLINAS ALTO
+                SUPERMAXI 12 DE OCTUBRE
+                          HCJB PICHINCHA
+                         POZO CONDADO 1
+                                LA COCHA
+              ESTACIÓN BOMBEO PEDREGAL
+              KFC PLANTA AVÍCOLATAMBILLO
+                       SUKASA EL BOSQUE
+          POZO NO. 1 ALANGASÍ LA COCHA
+                           EDIF.A CLIENTE
+                         E/B EL PANECILLO
+                              COLLALOMA
+                         POZO DIARIO HOY
+                        E/B LIBERTAD ALTO
+                       E/B LIBERTAD MEDIO
+                             MUSEO YAKU
+               SUPERMAXI POLICENTRO 440
+                   COORDINACIÓN WRIGHT
+                        PLANTA CHILIBULO
+                       PLANTA EL QUINCHE
+                        PLANTA TOCTIUCO
+                          PLANTA YARUQUI
+              LABORATORIO DE BELLAVISTA
+                        E/B CHAUPICRUZ 2
+              CAMPAMENTO HUAYRAPUNGO
+                 POZO CARCELÉN EL PEAJE
+                        POZO 3 CQROLINA
+                           POZO LA MOYA
+                       POZO No. 50 OFELIA
+                        PLANTA ARMENIA 1
+                     POZO No. 68 EL ROCÍO
+
+
+
+
+108
+                                 Tabla N° 4.3: Producción hidroeléctrica neta por unidad de generación.
+                                      Table 4.3: Net Hydroelectric Production by Generating Unit.
+
+                UNIDAD    Ene.       Feb.     Mar.     Abr.      May.       Jun.        Jul.      Ago.      Sep.      Oct.      Nov.     Dic.     ANUAL
+AGOYÁN U1                 32.33       7.60    39.21    53.19     53.52      65.19      50.60      56.20     47.21     48.79     41.30    34.67     529.82
+AGOYÁN U2                 37.29      42.94    48.57     0.03      0.46      38.23      54.74      56.00     47.36     43.41     31.96    44.26     445.24
+ALAO U1                    6.42       5.11     6.84     7.01      7.37       7.08       7.37       7.37      6.69      7.42      6.08     6.63       81.40
+AMBI U1                    1.82       1.45     2.21     1.94      2.01       2.01       1.48       1.17      1.59      1.74      1.97     1.89       21.27
+AMBI U2                    1.26       1.03     1.47     0.86      1.43       1.34       0.69       0.34      0.01      1.05      1.85     1.60       12.93
+CALOPE U1                 11.48      11.70    12.82    12.43     12.95      11.78       7.64       4.88      3.28      3.28      2.49     2.74       97.46
+CARLOS MORA U1             1.72       1.56     1.71     1.66      1.75       1.55       1.52       1.71      1.35      1.47      0.74     1.46       18.19
+CARMEN U1                  4.68       4.45     4.12     4.29      4.04       4.00       4.43       4.55      4.61      4.52      3.96     4.32       51.97
+CUMBAYÁ U1                 2.66       3.19     4.51     3.64      4.68       3.60       2.55       1.65      2.07      3.05      3.60     3.12       38.32
+CUMBAYÁ U2                 3.41       3.31     4.77     4.46      4.20       2.87       2.62       2.76      2.52      1.29      2.30     3.70       38.21
+CUMBAYÁ U3                 3.14       2.59     4.39     2.44      4.57       3.95       2.91       1.91      2.15      3.56      3.47     1.11       36.19
+CUMBAYÁ U4                 2.79       2.78     3.69     3.66      4.02       3.45       1.93       1.30      1.41      2.67      2.29     3.10       33.09
+DAULE PERIPA U1           27.50      36.08    27.76    13.54     38.86      46.71      34.22      22.35     11.84     16.58      6.86    24.57     306.88
+DAULE PERIPA U2           31.87      33.39    30.67     9.53     15.79      41.60      19.21      40.01     30.10     17.92     12.03     7.52     289.64
+DAULE PERIPA U3           33.40      33.60    33.10    17.11     21.41      21.28      49.20      37.69     12.33     20.74     34.24    23.25     337.35
+GUANGOPOLO U1              5.53       5.55     8.37     6.68      8.58       6.92       4.73       3.39      3.59      4.79      5.38     5.20       68.70
+HIDROABANICO U1            5.52       5.02     5.53     5.36      5.56       5.30       5.56       5.48      5.35      5.47      5.29     5.51       64.95
+HIDROABANICO U2            5.52       5.02     5.53     5.36      5.56       5.18       5.56       5.49      5.35      4.86      5.24     5.50       64.17
+HIDROABANICO U3            5.53       5.02     5.52     5.36      5.56       5.35       5.57       5.30      5.35      5.29      5.24     5.47       64.55
+HIDROABANICO U4            5.52       5.02     5.53     5.36      5.56       5.35       5.57       5.32      5.35      4.69      5.23     5.49       64.00
+HIDROABANICO U5            5.51       5.02     5.53     5.36      5.56       5.35       5.56       5.42      5.35      5.29      5.24     5.50       64.70
+ILLUCHI 1 U1               1.29       0.69     1.59     2.02      2.33       2.54       2.52       2.51      2.14      1.98      1.79     1.83       23.22
+ILLUCHI 2 U1               1.58       0.77     1.86     2.31      2.71       3.01       2.96       2.90      2.43      2.25      1.97     2.02       26.79
+LA PLAYA U1                0.73       0.63     0.72     0.71      0.71       0.73       0.76       0.49      0.48      0.51      0.52     0.58        7.58
+LORETO U1                  0.00       0.00     0.00     0.00      0.00       0.00       0.00       1.50      1.41      1.29      1.21     1.22        6.63
+LOS CHILLOS U1             0.56       0.02     1.33     1.29      1.33       1.29       1.32       1.17      1.06      1.08      1.24     1.13       12.82
+MAZAR U1                  20.08      19.73    24.54    37.40     45.31      44.54      51.74      26.11     27.00     41.79     25.74    24.32     388.31
+MAZAR U2                  14.21       9.45    23.27    38.51     42.99      36.95      46.53      45.15     21.16     36.76     25.42    22.91     363.32
+MOLINO U1                 16.65      11.61    40.51    47.50     53.61      49.35      58.62      55.21     22.60     44.91     22.59    25.34     448.49
+MOLINO U2                 16.58      11.30    40.98    45.73     54.37      54.16      58.36      45.67     24.87     46.31     21.16    23.64     443.13
+MOLINO U3                 18.57      13.50    41.73    44.73     50.82      54.41      56.40      54.27     23.45     45.79     20.17    19.54     443.38
+MOLINO U4                 18.61      16.37    38.78    50.53     52.35      54.49      57.85      56.60     33.58     49.01     27.66    26.19     482.03
+MOLINO U5                 47.84      43.86    50.34    51.79     54.57      50.57      58.02      57.18     48.68     54.13     48.71    34.91     600.59
+MOLINO U6                 25.70      17.25    24.42    55.05     68.92      69.26      75.32      73.83     38.38     65.04     35.83    45.09     594.08
+MOLINO U7                 19.12      16.25    24.85    61.51     68.25      64.23      75.16      72.00     31.00     63.45     33.50    36.11     565.42
+MOLINO U8                 31.20      15.67    24.44    60.73     66.96      71.25      67.89      71.75     43.65     61.00     30.47    35.35     580.34
+MOLINO U9                 33.52      37.95    28.68    61.91     67.09      65.42      74.65      72.63     31.64     59.05     27.25    33.57     593.36
+MOLINO U10                30.36      19.69    26.09    64.99     68.96      70.40      75.52      73.74     31.43     56.74     32.83    41.58     592.33
+NAYÓN U1                   5.43       5.49     6.60     6.91      7.35       6.27       5.27       3.81      3.46      4.09      4.84     5.23       64.77
+NAYÓN U2                   5.21       4.84     7.74     4.86       7.11      6.24       4.02       3.40      3.82      5.36      5.46     4.78       62.84
+PAPALLACTA U1              2.08       1.70     1.96     2.31      2.54       2.36       2.72       3.18      0.29      0.02      0.00     0.00       19.17
+PAPALLACTA U2              0.18       0.02     0.29     1.04      1.35       2.15       2.13       0.00      2.49      2.15      1.66     1.80       15.25
+PASOCHOA U1                1.91       1.51     1.68     1.99      1.69       1.72       2.12       2.14      1.90      1.98      2.08     2.19       22.91
+PENÍNSULA U1               0.25       0.08     0.93     1.29      1.50       1.52       1.81       1.24      0.37      0.52      0.23     0.11        9.86
+PENÍNSULA U3               0.00       0.00     0.00     0.00      0.00       0.01       0.00       0.00      0.01      0.00      0.00     0.00        0.02
+PENÍNSULA U4               0.00       0.00     0.00     0.00      0.00       0.02       0.00       0.00      0.00      0.00      0.00     0.00        0.02
+PUCARÁ U1                 13.37      12.81     9.99     8.22      7.38       8.28      11.27      13.61     12.06      6.62     11.59    10.92     126.12
+PUCARÁ U2                  7.74       8.17     5.87     8.61      8.07       9.05      10.97      15.49     14.70      7.84     12.61    11.17     120.30
+RECUPERADORA U1            2.45       1.02     2.81     2.69      7.37       9.69       9.50       9.26      8.24      5.88      5.37     6.04       70.34
+RÍO BLANCO U1              1.45       0.87     1.70     1.72      2.18       1.71       0.51       1.96      1.86      2.01      1.42     1.57       18.96
+SAN FRANCISCO U1          36.77      10.53    52.54    75.77     75.80      82.54      69.29      77.72     67.74     66.36     63.88    64.65     743.59
+SAN FRANCISCO U2          51.76      60.90    69.32     0.00      0.00      35.63      73.14      74.98     61.92     57.57     37.35    44.51     567.09
+SAN MIGUEL U1              1.90       1.38     2.05     1.73      2.14       1.96       1.71       0.94      1.01      1.56      2.13     2.04       20.54
+SAUCAY U1                 10.26       6.14     9.80     9.02     10.88       9.30      10.25      12.70      6.93     12.03     10.14     8.65     116.12
+SAYMIRÍN U1                6.67       3.85     8.42     7.21      5.63       8.94       8.96       5.48      1.09      3.73      1.89     1.24       63.12
+SIBIMBE U1                 9.08       9.25    10.01     9.93      9.94      10.09       8.13       5.82      3.79      3.23      2.42     1.89       83.59
+                  TOTAL   688.00     584.71   847.70   939.31   1 065.60   1 178.20   1 259.12   1 214.74   781.50   1 019.96   707.86   738.74   11 025.43
+
+
+
+
+                                                                                                                                                              109
+                                       Tabla N° 4.4: Producción termoeléctrica neta por unidad de generación.
+                                           Table 4.4: Net Thermoelectric Production by Generating Unit.
+
+                           UNIDAD   Ene.    Feb.    Mar.    Abr.    May.    Jun.    Jul.    Ago.    Sep.    Oct.    Nov.    Dic.    ANUAL
+      ANÍBAL SANTOS U1               1.15    0.01    0.00    0.00    0.00    0.00    0.00    0.00    0.54    1.80    4.57    1.12     9.19
+      ANÍBAL SANTOS U2               0.23    1.01    0.40    0.15    0.08    0.16    0.18    0.06    0.00    0.14    1.20    0.18     3.79
+      ANÍBAL SANTOS U3               0.00    2.03    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.03     2.06
+      ANÍBAL SANTOS U5               0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.14     0.14
+      ANÍBAL SANTOS U6               0.56    3.57    1.10    0.48    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00     5.70
+      ANÍBAL SANTOS V1              18.51   17.22   19.51   22.14   22.91    3.12    0.00    0.00    0.00    0.00    1.61   12.40   117.42
+      ÁLVARO TINAJERO U1            25.13   21.19   21.91   22.07    8.87    8.00    5.90    1.96   21.81   18.98   25.88   24.06   205.76
+      ÁLVARO TINAJERO U2             4.95   14.25    6.64    4.84    0.45    2.30    1.42    0.00    5.24    5.59   14.34    8.26    68.28
+      CATAMAYO U10                   0.31    0.70    0.28    0.09    0.09    0.05    0.04    0.02    0.25    0.15    0.68    0.37     3.02
+      CATAMAYO U2                    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00     0.00
+      CATAMAYO U4                    0.02    0.13    0.05    0.03    0.00    0.01    0.01    0.01    0.01    0.02    0.12    0.02     0.44
+      CATAMAYO U5                    0.01    0.12    0.04    0.01    0.01    0.01    0.01    0.00    0.00    0.00    0.07    0.02     0.29
+      CATAMAYO U6                    0.45    0.72    0.36    0.14    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00     1.67
+      CATAMAYO U7                    0.17    0.00    0.00    0.00    0.00    0.00    0.06    0.00    0.49    0.35    0.89    0.37     2.34
+      CATAMAYO U9                    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.06    0.42     0.48
+      CELSO CASTELLANOS U1           0.29    0.11    0.19    0.20    0.25    0.14    0.10    0.14    0.09    0.02    0.00    0.00     1.54
+      CELSO CASTELLANOS U2           0.22    0.16    0.10    0.16    0.20    0.09    0.10    0.07    0.07    0.02    0.00    0.00     1.20
+      CELSO CASTELLANOS U3           0.15    0.05    0.06    0.00    0.00    0.00    0.01    0.07    0.06    0.02    0.00    0.00     0.43
+      CELSO CASTELLANOS U4           0.24    0.21    0.15    0.18    0.18    0.12    0.12    0.09    0.04    0.02    0.00    0.00     1.33
+      DAYUMA U1                      0.12    0.12    0.11    0.11    0.07    0.09    0.14    0.10    0.15    0.22    0.22    0.27     1.72
+      EL DESCANSO U1                 2.78    2.42    2.73    2.58    0.03    0.00    0.00    0.10    2.46    1.93    2.72    2.99    20.73
+      EL DESCANSO U2                 2.77    2.67    2.92    2.30    2.06    1.86    1.55    1.52    2.82    2.10    2.36    2.13    27.04
+      EL DESCANSO U3                 2.17    0.00    0.00    0.00    0.00    1.22    1.32    1.49    2.46    1.08    2.84    2.62    15.21
+      EL DESCANSO U4                 2.21    2.10    2.46    2.46    2.12    1.62    1.51    1.63    2.88    2.13    2.61    2.86    26.59
+      ELECTROQUIL U1                10.71   19.13    9.13    7.70    1.49    2.66    0.72    0.56    2.77    0.00    4.84   11.86    71.57
+      ELECTROQUIL U2                 0.00    0.00    0.00    9.11    6.31    7.26    3.94    4.25   16.70    8.69   19.14    0.00    75.41
+      ELECTROQUIL U3                 3.24   12.76    0.00    0.00    0.09    4.81    1.55    1.12    7.17    9.38   23.82   14.95    78.90
+      ELECTROQUIL U4                 6.62   13.54    6.80   11.32    1.78    0.00    0.00    0.00    0.00    0.00    0.00    2.71    42.77
+      ENRIQUE GARCÍA U1             54.37   30.18   31.36   34.63   31.72    0.00    7.22    0.00   55.48    0.00   23.63   49.37   317.95
+      ESMERALDAS 2 U1                0.00    0.00    5.02    1.04    2.19    2.61    4.39   10.72   16.57    9.99   19.20   18.98    90.71
+      ESMERALDAS 2 U2                0.00    0.00    0.40    4.39    4.29    4.44    4.41   12.36   17.61   14.14   19.25   21.53   102.82
+      ESMERALDAS U1                 75.74   77.65   85.76   56.00   72.38   76.90   74.19   74.88   83.53   66.61    0.00   31.69   775.33
+      GENEROCA U1                    1.53    1.64    0.76    0.00    0.00    0.87    0.99    0.80    1.30    1.38    1.81    1.78    12.86
+      GENEROCA U2                    2.48    1.86    1.70    2.10    1.19    1.24    1.18    1.03    1.78    1.78    2.53    2.22    21.09
+      GENEROCA U3                    2.81    2.37    1.65    1.98    1.23    1.11    1.26    0.97    1.95    1.79    2.24    2.33    21.70
+      GENEROCA U4                    0.00    0.00    0.00    1.70    1.41    1.14    1.31    1.05    2.01    1.93    2.02    2.38    14.95
+      GENEROCA U5                    2.17    1.75    1.17    1.13    0.76    0.85    1.02    0.95    1.57    1.49    2.05    1.92    16.83
+      GENEROCA U6                    2.38    2.37    2.04    2.25    1.24    0.59    0.73    0.49    1.55    1.54    2.11    1.89    19.16
+      GENEROCA U7                    2.35    2.01    1.58    0.59    1.20    1.16    1.13    0.81    1.87    0.91    2.04    1.63    17.29
+      GENEROCA U8                    1.77    1.28    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00     3.05
+      GONZALO ZEVALLOSTG TG4         0.03    3.69    1.39    1.19    0.50    0.27    0.32    0.36    0.39    1.21    5.17    1.77    16.28
+      GONZALO ZEVALLOSVA TV2        46.11   40.99   38.71   24.84   40.52   41.75   40.97   39.21    6.23    0.00   30.16   45.32   394.80
+      GONZALO ZEVALLOSVA TV3        50.76   44.71   45.59   46.05   42.54   34.24   18.72    8.94   47.62   43.18   47.91   48.17   478.44
+      GUALBERTO HERNÁNDEZ U1         3.72    2.97    3.38    3.44    2.92    2.32    1.93    1.17    2.77    3.04    3.58    3.45    34.70
+      GUALBERTO HERNÁNDEZ U2         3.74    3.14    3.66    3.24    3.14    2.30    1.91    1.43    2.72    1.17    0.00    3.12    29.58
+      GUALBERTO HERNÁNDEZ U3         3.03    3.10    1.34    0.00    2.02    2.33    1.95    1.45    2.78    3.01    3.28    3.66    27.95
+      GUALBERTO HERNÁNDEZ U4         0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.67    2.88    3.48    3.65    10.69
+      GUALBERTO HERNÁNDEZ U5         2.93    0.28    3.52    3.44    3.10    2.30    1.71    1.43    2.64    3.03    3.46    3.40    31.23
+      GUALBERTO HERNÁNDEZ U6         3.18    2.78    3.31    3.30    2.91    1.99    1.82    1.32    2.57    2.55    3.17    2.98    31.86
+      GUANGOPOLO 2 U1                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    5.44    4.43    5.56    15.43
+      GUANGOPOLO 2 U2                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.95    5.49     7.44
+      GUANGOPOLO 2 U3                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    4.06    5.31     9.37
+      GUANGOPOLO 2 U4                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.80    5.14     6.95
+      GUANGOPOLO 2 U5                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.80    5.16     6.96
+      GUANGOPOLO 2 U6                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.22    5.43     6.65
+      GUANGOPOLO U1                  3.34    2.63    2.64    2.87    0.42    0.08    0.58    0.35    0.15    0.09    2.49    0.49    16.14
+      GUANGOPOLO U3                  3.63    3.19    3.06    2.92    1.87    1.43    1.34    1.42    0.67    0.12    3.38    1.97    25.00
+
+
+
+
+110
+                        Tabla N° 4.4: Producción termoeléctrica neta por unidad de generación (continuación).
+                              Table 4.4: Net Thermoelectric Production by Generating Unit (continued)
+
+                 UNIDAD     Ene.     Feb.     Mar.     Abr.     May.     Jun.      Jul.    Ago.     Sep.     Oct.     Nov.     Dic.     ANUAL
+GUANGOPOLO U4                3.35     3.10     2.98     0.00     0.43     1.39     1.24     1.38     0.62     0.49     3.45     1.78      20.20
+GUANGOPOLO U6                0.00     0.00     1.31     3.12     1.84     1.45     1.33     1.47     0.67     0.53     3.54     1.95      17.21
+GUANGOPOLO U7                0.56     0.42     0.00     0.56     0.15     0.07     0.04     0.03     0.00     0.01     0.36     0.01       2.21
+ISLA PUNÁ U1                 0.27     0.25     0.29     0.29     0.29     0.28     0.28     0.27     0.26     0.28     0.27     0.29       3.33
+JARAMIJÓ U1                 73.10    66.26    73.15    71.12    69.92    55.02    45.50    46.59    23.29    28.53    41.34    47.03    640.84
+JIVINO 1 U1                  0.07     0.17     0.04     0.06     0.07     0.00     0.00     0.00     0.00     0.00     0.00     0.00       0.42
+JIVINO 1 U2                  0.11     0.23     0.03     0.08     0.09     0.00     0.00     0.00     0.00     0.01     0.00     0.00       0.55
+JIVINO 2 U1                  2.59     1.71     1.21     1.50     0.62     0.27     0.32     0.07     1.47     1.09     1.21     1.24      13.28
+JIVINO 2 U2                  2.55     1.28     1.37     2.01     1.09     0.23     0.45     0.14     0.45     1.00     1.17     1.22      12.97
+JIVINO 3 U1                  7.14     6.05     7.02     2.02     0.72     4.86     5.54     5.10     7.14     6.62     7.22     7.28      66.72
+JIVINO 3 U2                  7.17     6.01     6.80     6.32     5.43     0.59     5.51     4.58     7.08     6.17     6.71     7.37      69.75
+JIVINO 3 U3                  6.31     5.32     6.99     6.65     5.43     5.54     0.32     4.35     7.08     6.38     6.79     7.23      68.40
+JIVINO 3 U4                  1.50     4.04     5.55     6.95     6.76     6.29     4.81     6.24     7.15     5.46     7.14     7.24      69.13
+KEPPEL B1                   14.72    13.31    14.04    13.83    13.00    12.84    12.31    11.06    12.34    13.43    14.39    14.39    159.65
+KEPPEL B2                   28.88    26.01    22.48    24.71    10.69    11.53     6.29     4.01    24.10    17.66    28.56    25.67    230.59
+KEPPEL B3                   27.92    25.08    20.60    21.86    10.66     9.13     6.16     0.75    21.96    15.67    27.06    22.73    209.60
+KEPPEL B4                    5.51     6.50     1.70     0.37     0.20     0.19     0.18     0.00     0.96     2.16     2.74     2.81      23.34
+LA PROPICIA U1               0.77     1.37     0.86     1.15     0.26     0.12     0.09     0.03     0.64     0.53     0.87     0.48       7.18
+LA PROPICIA U2               0.64     0.22     0.93     1.13     0.21     0.10     0.08     0.00     0.01     0.25     1.31     1.03       5.91
+LA PROPICIA U3               0.06     0.52     0.16     0.34     0.05     0.00     0.02     0.00     0.00     0.05     0.63     0.24       2.08
+LAFARGE U1                   0.44     0.35     0.71     1.01     0.85     0.10     0.36     0.47     0.31     1.14     1.50     1.46       8.71
+LIMÓN U1                     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.02     0.01       0.02
+LLIGUA U1                    0.02     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00       0.02
+LLIGUA U2                    0.03     0.19     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.01     0.04       0.27
+LORETO U1                    0.17     0.14     0.15     0.14     0.12     0.16     0.21     0.21     0.25     0.25     0.27     0.30       2.35
+MACAS U1                     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.02     0.01       0.03
+MACHALA 2 TG U1             14.18    12.43    13.85    11.82     4.37     9.33    11.55    13.90     4.21     6.78    12.38     8.25    123.06
+MACHALA 2 TG U2             14.40    12.83    14.40    13.10    14.63    13.69    14.25    13.77    13.69     2.56    13.95    14.61    155.90
+MACHALA 2 TG U3             14.52     5.08     9.43    13.37    14.81    14.03    13.46    13.48     4.02     6.24    11.59     4.14    124.17
+MACHALA 2 TG U4             10.74    12.99    14.41    13.14    14.47    13.72    13.41     5.68    13.93    10.01    14.35    13.59    150.44
+MACHALA 2 TG U5             14.49    12.64    14.39    11.81     3.90    10.80    14.17    11.68     6.77     9.73    10.93     3.37    124.69
+MACHALA 2 TG U6             13.54    11.43    12.42     8.64     9.30     8.87     8.97     4.98     3.61     4.45     8.40     0.46      95.07
+MACHALA TG U1               28.79    30.00    27.12    30.89    43.49    39.67    45.39    33.84    40.26    45.44    12.13    39.89    416.91
+MACHALA TG U2               29.12    31.00    30.26    38.36    40.84    26.91    11.57    20.56    41.82    46.44    44.76    45.61    407.26
+MANTA 2 U1                  10.41     9.80    10.96     8.82     5.97     5.52     4.54     5.76     1.07     9.52    10.61    10.48      93.45
+MIRAFLORES TG U1             2.91     7.33     1.37     0.58     0.37     0.38     0.48     0.00     0.81     1.15     3.64     0.72      19.74
+MIRAFLORES U10               0.04     0.19     0.11     0.07     0.06     0.05     0.03     0.02     0.01     0.04     0.17     0.04       0.82
+MIRAFLORES U11               1.18     2.21     0.94     0.83     0.30     0.21     0.00     0.00     1.03     1.00     2.15     1.31      11.15
+MIRAFLORES U12               1.65     2.43     2.71     2.24     0.53     1.31     0.53     0.44     1.37     0.73     3.23     2.64      19.82
+MIRAFLORES U13               0.16     0.16     0.06     0.01     0.02     0.03     0.02     0.00     0.00     0.04     0.14     0.04       0.69
+MIRAFLORES U14               0.19     0.18     0.06     0.03     0.02     0.06     0.03     0.01     0.02     0.04     0.14     0.04       0.81
+MIRAFLORES U15               0.04     0.23     0.11     0.07     0.07     0.05     0.04     0.02     0.01     0.04     0.16     0.04       0.89
+MIRAFLORES U16               0.01     0.15     0.06     0.03     0.03     0.06     0.02     0.00     0.01     0.04     0.13     0.04       0.58
+MIRAFLORES U18               0.01     0.14     0.06     0.03     0.03     0.06     0.02     0.00     0.02     0.04     0.13     0.04       0.59
+MIRAFLORES U22               0.01     0.14     0.06     0.02     0.03     0.03     0.02     0.00     0.01     0.04     0.14     0.04       0.55
+MIRAFLORES U8                0.11     0.13     0.05     0.01     0.02     0.02     0.02     0.01     0.00     0.03     0.12     0.04       0.57
+PAYAMINO U1                  0.03     0.08     0.03     0.01     0.02     0.01     0.11     0.00     0.06     0.04     0.03     0.03       0.45
+QUEVEDO 2 U1                61.03    53.56    55.95    48.32    43.29    19.66    16.36    11.95    52.99    42.37    54.02    57.13    516.63
+SANTA ELENA 2 U1            51.93    46.84    48.46    43.55    36.18    27.43    22.48    25.90    46.11    38.93    43.50    43.65    474.96
+SANTA ELENA 3 U1             8.98     6.20     8.66     8.31     8.27     4.91     2.67     0.00     1.89     8.05     8.20     8.60      74.73
+SANTA ELENA 3 U2             9.02     5.31     8.70     7.82     2.89     2.73     5.75     6.59     8.84     7.58     7.91     7.13      80.26
+SANTA ELENA 3 U3             9.20     8.36     8.24     6.44     8.64     6.22     3.59     5.17     6.02     3.90     6.85     8.05      80.66
+SANTA ROSA U1                0.37     2.53     0.60     0.70     0.12     0.27     0.25     0.03     0.90     0.23     0.59     0.09       6.69
+SANTA ROSA U2                0.46     2.73     0.52     0.91     0.12     0.27     0.27     0.03     0.28     0.23     0.67     0.08       6.57
+SANTA ROSA U3                0.26     2.80     0.66     1.18     0.23     0.00     0.00     0.00     0.00     0.00     0.00     0.00       5.13
+TRINITARIA U1               54.67    82.43    78.70    64.95    84.55    14.97    26.38    69.30    86.55    81.86    56.08    85.68    786.12
+VICTORIA II U1 DIESEL       17.74    45.95    19.79     3.12     0.90     3.29     6.76     0.00     6.48    12.94    46.31    11.63    174.93
+                  TOTAL     903.16   919.62   864.55   787.54   731.89   548.17   501.99   504.23   779.04   668.14   836.17   892.84   8 937.34
+
+
+
+
+                                                                                                                                                   111
+                                      Tabla N° 4.5: Rendimiento de las unidades termoeléctricas.
+                                               Table 4.5: Thermoelectric Units Output.
+
+
+                                                                                                                 RENDIMIENTO
+                                  EMPRESA                                    UNIDAD - CENTRAL      COMBUSTIBLE
+                                                                                                                  (kWh/galón)
+
+      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           SANTA ELENA 3-1             FUEL OIL            18.40
+      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           SANTA ELENA 3-2             FUEL OIL            18.35
+      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           SANTA ELENA 3-3             FUEL OIL            18.28
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 3-1                  RESIDUO             17.63
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 3-2                  RESIDUO             17.63
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 3-4                  RESIDUO             17.63
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 3-3                  RESIDUO             17.63
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 2 U1             RESIDUO             17.50
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 2 U2             RESIDUO             17.50
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 2 U3             RESIDUO             17.50
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 2 U4             RESIDUO             17.50
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 2 U5             RESIDUO             17.50
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 2 U6             RESIDUO             17.50
+      CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         ESMERALDAS 2 U1             RESIDUO             17.00
+      CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         ESMERALDAS 2 U2             RESIDUO             17.00
+      CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         JARAMIJÓ                    RESIDUO             16.80
+      E. E. QUITO                                                        GUALBERTO HERNÁNDEZ 4       RESIDUO             16.68
+      E. E. QUITO                                                        GUALBERTO HERNÁNDEZ 3       RESIDUO             16.65
+      ELECAUSTRO                                                         EL DESCANSO 3               RESIDUO             16.61
+      E. E. QUITO                                                        GUALBERTO HERNÁNDEZ 6       RESIDUO             16.61
+      E. E. QUITO                                                        GUALBERTO HERNÁNDEZ 5       RESIDUO             16.60
+      E. E. QUITO                                                        GUALBERTO HERNÁNDEZ 1       RESIDUO             16.54
+      E. E. QUITO                                                        GUALBERTO HERNÁNDEZ 2       RESIDUO             16.54
+      ELECAUSTRO                                                         EL DESCANSO 1               RESIDUO             16.52
+      ELECAUSTRO                                                         EL DESCANSO 4               RESIDUO             16.51
+      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           SANTA ELENA 2-1             FUEL OIL            16.40
+      ELECAUSTRO                                                         EL DESCANSO 2               RESIDUO             16.32
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          QUEVEDO 2                   RESIDUO             16.25
+      CELEC EP -TERMOESMERALDAS                                          MANTA 2                     RESIDUO             16.20
+      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           TRINITARIA TV1              FUEL OIL            16.19
+      LAFARGE                                                            LAFARGE CEMENTOS            RESIDUO             16.10
+      CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 12               FUEL OIL            16.00
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 2-1                  RESIDUO             16.00
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 2-2                  RESIDUO             16.00
+      CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 11               DIESEL              16.00
+      CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         ESMERALDAS                  RESIDUO             15.78
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 3                RESIDUO             15.60
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 6                RESIDUO             15.60
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 4                RESIDUO             15.60
+      CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 1                RESIDUO             15.60
+      TERMOGUAYAS                                                        KEPPEL B1                   RESIDUO             15.27
+      TERMOGUAYAS                                                        KEPPEL B2                   RESIDUO             15.20
+      TERMOGUAYAS                                                        KEPPEL B3                   RESIDUO             15.13
+      GENEROCA                                                           ROCAFUERTE 4                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 1                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 5                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 6                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 7                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 8                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 3                RESIDUO             15.10
+      GENEROCA                                                           ROCAFUERTE 2                RESIDUO             15.10
+      TERMOGUAYAS                                                        KEPPEL B4                   RESIDUO             15.06
+      E. E. REGIONAL SUR                                                 CATAMAYO 2                  DIESEL              14.67
+      E. E. REGIONAL SUR                                                 CATAMAYO 6                  DIESEL              14.57
+      E. E. QUITO                                                        LULUNCOTO 12                DIESEL              14.35
+      ELECTROQUIL                                                        ELECTROQUIL 2               DIESEL              14.34
+      ELECTROQUIL                                                        ELECTROQUIL 3               DIESEL              14.20
+      CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ÁLVARO TINAJERO 1           DIESEL              14.12
+      CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           GONZALO ZEVALLOS TV3        FUEL OIL            14.04
+      E. E. REGIONAL SUR                                                 CATAMAYO 7                  DIESEL              13.93
+      E. E. QUITO                                                        LULUNCOTO 13                DIESEL              13.90
+      E. E. QUITO                                                        LULUNCOTO 11                DIESEL              13.85
+
+
+
+
+112
+                          Tabla N° 4.5: Rendimiento de las unidades termoeléctricas (continuación).
+                                     Table 4.5: Thermoelectric Units Output (continued).
+
+
+                                                                                                            RENDIMIENTO
+                             EMPRESA                                    UNIDAD - CENTRAL      COMBUSTIBLE
+                                                                                                             (kWh/galón)
+
+ELECTROQUIL                                                        ELECTROQUIL 1                 DIESEL               13,60
+ELECTROQUIL                                                        ELECTROQUIL 4                 DIESEL               13,49
+CELEC EP -TERMOESMERALDAS                                          LA PROPICIA 2                RESIDUO               13,40
+CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           GONZALO ZEVALLOS TV2          FUEL OIL             13,18
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         LA PROPICIA 1                RESIDUO               13,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         LA PROPICIA 3                 DIESEL               13,00
+E. E. REGIONAL SUR                                                 CATAMAYO 9                    DIESEL               12,94
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          GUANGOPOLO 7                 RESIDUO               12,93
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ANÍBAL SANTOS                 FUEL OIL             12,63
+E. E. REGIONAL SUR                                                 CATAMAYO 8                    DIESEL               12,62
+E. E. REGIONAL SUR                                                 CATAMAYO 10                   DIESEL               12,54
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          CELSO CASTELLANOS 1           DIESEL               12,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          CELSO CASTELLANOS 2           DIESEL               12,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          CELSO CASTELLANOS 3           DIESEL               12,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          CELSO CASTELLANOS 4           DIESEL               12,50
+E. E. REGIONAL SUR                                                 CATAMAYO 4                    DIESEL               12,48
+E. E. RIOBAMBA                                                     RIOBAMBA                      DIESEL               12,39
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 7                  DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES TG1                DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         PEDERNALES 15                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 10                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 14                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 18                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 16                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 22                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 13                 DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                         MIRAFLORES 8                  DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          LORETO U1                     DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          LORETO U2                     DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          DAYUMA U1                     DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          DAYUMA U2                     DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          MACAS                         DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          LIMON                         DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 1-2                    DIESEL               12,00
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          JIVINO 1-1                    DIESEL               12,00
+E. E. REGIONAL SUR                                                 CATAMAYO 5                    DIESEL               11,79
+CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           ENRIQUE GARCÍA TG5            DIESEL               11,60
+E. E. AMBATO REGIONAL CENTRO NORTE                                 LLIGUA 2                      DIESEL               11,60
+E. E. AMBATO REGIONAL CENTRO NORTE                                 LLIGUA 1                      DIESEL               11,53
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          ISLA PUNÁ                     DIESEL               11,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          PAYAMINO                      DIESEL               11,50
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ÁLVARO TINAJERO 2             DIESEL               11,11
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ANÍBAL SANTOS 3               DIESEL               10,45
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ANÍBAL SANTOS 1               DIESEL               10,42
+INTERVISATRADE                                                     VICTORIA II                    NAFTA               10,36
+INTERVISATRADE                                                     VICTORIA II                   DIESEL               10,36
+CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                           GONZALO ZEVALLOS TG4          DIESEL               10,13
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ANÍBAL SANTOS 2               DIESEL                9,90
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ANÍBAL SANTOS 5               DIESEL                9,78
+CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                                ANÍBAL SANTOS 6               DIESEL                9,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          SANTA ROSA 1                  DIESEL                8,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          SANTA ROSA 2                  DIESEL                8,50
+CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                          SANTA ROSA 3                  DIESEL                8,50
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS - FA1          GAS NATURAL          11185,08
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS - FA2          GAS NATURAL          11167,22
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS 2 - TG06       GAS NATURAL          10799,74
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS 2 - TG05       GAS NATURAL          10797,66
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS 2 - TG03       GAS NATURAL          10787,76
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS 2 - TG01       GAS NATURAL          10705,48
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS 2 - TG02       GAS NATURAL          10657,13
+CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                        MACHALA GAS 2 - TG04       GAS NATURAL          10649,81
+
+
+
+
+                                                                                                                              113
+                                   Tabla N° 4.6: Costos promedio variables de producción (ctvs.USD/kWh).
+                                    Table 4.6: Average Variable Production Costs (US Dollar Cents/kWh).
+
+              UNIDAD        Ene.      Feb.     Mar.    Abr.    May.    Jun.    Jul.    Ago.    Sep.    Oct.    Nov.    Dic.    PROMEDIO
+
+      ISLA PUNÁ             15.17     15.17    15.17   15.17   15.17   15.17   15.17   13.61   13.61   13.33   15.75   16.02    14.88
+      LIMÓN                  0.00      0.00     0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   14.66    14.66
+      MACAS                  0.00      0.00     0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   14.32    14.32
+      LORETO U1             12.57     12.57    12.57   14.30   14.30   14.30   14.30   14.30   13.25   11.72   14.01   14.01    13.52
+      LORETO U2             12.57     12.57    12.57   14.30   14.30   14.30   14.30   14.30   13.25   11.72   14.01   14.01    13.52
+      DAYUMA U1             12.52     12.52    12.52   13.59   13.59   13.59   13.59   13.59   13.41   12.17   14.16   14.16    13.29
+      DAYUMA U2             12.52     12.52    12.52   13.59   13.59   13.59   13.59   13.59   13.41   12.17   14.16   14.16    13.29
+      PAYAMINO              10.64     10.64    10.64   10.95   10.95   11.81   14.29   11.87   13.26   14.71   14.82   16.15    12.56
+      CELSO CASTELLANOS 2   10.10     10.10    10.10   11.07   11.07   11.51   13.17   11.55   12.62   13.71   14.21   15.54    12.06
+      CELSO CASTELLANOS 3   10.10     10.10    10.10   11.07   11.07   11.51   13.17   11.55   12.62   13.71   14.21   15.54    12.06
+      CELSO CASTELLANOS 4   10.10     10.10    10.10   11.07   11.07   11.51   13.17   11.55   12.62   13.71   14.21   15.54    12.06
+      CELSO CASTELLANOS 1   10.10     10.10    10.10   11.07   11.07   11.51   13.17   11.55   12.62   13.71   14.21   15.54    12.06
+      JIVINO 1-1             9.17      9.17     9.17    9.68    9.68   12.08   12.08   12.08   13.19   12.51   14.48   15.81    11.59
+      JIVINO 1-2             9.08      9.08     9.08    9.59    9.59   11.89   11.89   11.89   13.01   12.36   14.29   15.62    11.45
+      ANÍBAL SANTOS 2       11.41      11.40   11.40   11.41   11.41   11.41   11.41   11.41   11.41   11.41   11.41   11.41    11.41
+      SANTA ROSA 1          10.49     10.54    10.54   10.82   10.82   10.82   11.82   11.33   11.48   11.85   12.41   13.33    11.36
+      SANTA ROSA 3          10.51     10.51    10.50   10.82   10.82   10.82   11.82   11.33   11.48   11.85   12.41   13.33    11.35
+      SANTA ROSA 2          10.46     10.51    10.50   10.82   10.82   10.82   11.82   11.33   11.48   11.85   12.41   13.33    11.35
+      CATAMAYO 5            10.80     10.80    10.84   10.83   10.83   10.84   10.84   10.84   10.84   10.84   10.84   10.84    10.83
+      MIRAFLORES 8          10.49     10.65    10.65   10.65   10.65   10.65   10.65   10.65   10.65   10.65   10.65   10.65    10.64
+      MIRAFLORES 13         10.43     10.60    10.60   10.60   10.60   10.60   10.60   10.60   10.60   10.60   10.60   10.60    10.58
+      MIRAFLORES 22         10.37     10.53    10.53   10.53   10.53   10.53   10.53   10.53   10.53   10.53   10.53   10.53    10.52
+      MIRAFLORES 16         10.34     10.50    10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50    10.48
+      MIRAFLORES 18         10.34     10.50    10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50    10.48
+      MIRAFLORES 14         10.33     10.49    10.49   10.49   10.49   10.49   10.49   10.49   10.49   10.49   10.49   10.49    10.47
+      MIRAFLORES 10         10.42     10.42    10.42   10.48   10.48   10.48   10.48   10.48   10.48   10.48   10.48   10.48    10.47
+      PEDERNALES 15         10.40     10.40    10.40   10.48   10.48   10.48   10.48   10.48   10.48   10.48   10.48   10.48    10.46
+      CATAMAYO 4            10.38     10.38    10.36   10.39   10.39   10.39   10.39   10.39   10.39   10.39   10.39   10.39    10.39
+      MIRAFLORES TG1         8.78      8.86     9.84    9.84    9.84    9.84    9.84    9.84    9.84    9.84    9.84    9.84     9.67
+      MIRAFLORES 7           9.55      9.55     9.55    9.55    9.55    9.55    9.55    9.55    9.55    9.55    9.55    9.55     9.55
+      GONZALO ZEVALLOS
+                             9.81      9.81     9.71    9.33    9.33    9.38    9.31    9.29    9.32    9.35    9.14    9.22     9.42
+      TG4
+      CATAMAYO 10            9.33      9.33     9.36    9.36    9.36    9.37    9.37    9.37    9.37    9.37    9.37    9.37     9.36
+      ANÍBAL SANTOS 1        9.26      9.25     9.25    9.25    9.25    9.25    9.25    9.25    9.25    9.25    9.25    9.25     9.25
+      LA PROPICIA 3         10.04      9.14     9.14    9.14    9.14    9.14    9.14    9.14    9.14    9.14    9.14    9.14     9.21
+      ANÍBAL SANTOS 6        9.21      9.20     9.20    9.20    9.20    9.20    9.20    9.20    9.20    9.20    9.20    9.20     9.20
+      CATAMAYO 8             9.15      9.15     9.15    9.15    9.15    9.15    9.15    9.15    9.15    9.15    9.15    9.15     9.15
+      LLIGUA 2               9.21      9.15     9.12    9.12    9.12    9.12    9.12    9.12    9.12    9.12    9.12    9.12     9.13
+      CATAMAYO 9             9.10      9.10     9.10    9.10    9.10    9.10    9.10    9.10    9.10    9.10    9.10    9.10     9.10
+      LLIGUA 1               9.19      9.19     9.07    9.07    9.07    9.07    9.07    9.07    9.07    9.07    9.07    9.07     9.09
+      ANÍBAL SANTOS 5        8.95      8.94     8.94    8.99    8.99    8.99    8.99    8.99    8.99    8.99    8.99    8.99     8.98
+      ANÍBAL SANTOS 3        8.97      8.96     8.96    8.96    8.96    8.96    8.96    8.96    8.96    8.96    8.96    8.96     8.96
+      VICTORIA 2 (diesel)    8.91      8.91     8.91    8.91    8.91    8.91    8.91    8.91    8.91    8.91    8.91    8.91     8.91
+      GUANGOPOLO 7           7.72      7.68     7.67    7.83    7.83    7.89    9.51    8.60    9.70    9.35    9.55   11.18     8.71
+
+      CATAMAYO 6             8.56      8.56     8.58    8.59    8.59    8.60    8.60    8.60    8.60    8.60    8.60    8.60     8.59
+      CATAMAYO 2             8.53      8.53     8.53    8.53    8.53    8.53    8.53    8.53    8.53    8.53    8.53    8.53     8.53
+      ELECTROQUIL 3          8.94      8.72     8.87    8.42    8.42    8.63    8.66    8.59    8.35    8.35    7.96    8.03     8.49
+      CATAMAYO 7             8.40      8.40     8.41    8.41    8.41    8.41    8.41    8.43    8.43    8.43    8.44    8.45     8.42
+      ÁLVARO TINAJERO 2      8.36      8.35     8.35    8.37    8.37    8.37    8.37    8.37    8.37    8.37    8.37    8.37     8.37
+      ELECTROQUIL 4          8.67      8.84     8.67    8.07    8.07    8.08    8.08    8.08    8.08    8.08    8.68    8.57     8.33
+      ELECTROQUIL 1          8.46      8.72     8.56    8.13    8.13    8.21    8.14    8.62    8.37    8.36    8.17    8.08     8.33
+      MIRAFLORES 11          7.99      8.25     8.25    8.25    8.25    8.25    8.25    8.25    8.25    8.25    8.25    8.25     8.22
+      E. E. RIOBAMBA         8.16      8.16     8.16    8.16    8.16    8.16    8.16    8.16    8.16    8.16    8.16    8.16     8.16
+      ELECTROQUIL 2          8.66      8.69     8.60    7.78    7.78    7.66    7.98    7.69    7.90    7.88    7.41    7.59     7.97
+      GUANGOPOLO 1           7.07      7.04     7.04    7.89    7.89    7.20    7.93    7.54    8.29    8.15    8.19    9.31     7.80
+      LULUNCOTO 11           7.58      7.58     7.58    7.58    7.58    7.58    7.58    7.58    7.58    7.58    7.58    7.58     7.58
+      LULUNCOTO 13           7.56      7.56     7.56    7.56    7.56    7.56    7.56    7.56    7.56    7.56    7.56    7.56     7.56
+      ENRIQUE GARCÍA TG5     7.47      7.53     7.52    7.51    7.51    7.51    7.61    7.61    7.68    7.68    7.51    7.51     7.55
+      VICTORIA 2 (nafta)     7.43      7.43     7.43    7.43    7.43    7.43    7.43    7.43    7.43    7.43    7.43    7.43     7.43
+      LULUNCOTO 12           7.38      7.38     7.38    7.38    7.38    7.38    7.38    7.38    7.38    7.38    7.38    7.38     7.38
+      LA PROPICIA 1          7.74      7.01     6.73    7.11    7.11    7.11    7.11    7.11    7.11    7.11    7.11    7.11     7.12
+      LA PROPICIA 2          7.64      6.89     6.62    7.11    7.11    7.11    7.11    7.11    7.11    7.11    7.11    7.11     7.10
+
+
+
+
+114
+                       Tabla N° 4.6: Costos promedio variables de producción (ctvs.USD/kWh) (continuación)
+                         Table 4.6: Average Variable Production Costs (US Dollar Cents/kWh) (continued).
+
+          UNIDAD           Ene.    Feb.   Mar.    Abr.   May.    Jun.   Jul.   Ago.    Sep.   Oct.   Nov.    Dic.   PROMEDIO
+KEPPEL B4                   6.90   6.90    6.90   6.90   6.90    6.90   6.90   6.90    6.90   6.90   6.90    6.90     6.90
+KEPPEL B3                   6.89   6.89    6.88   6.88   6.88    6.88   6.88   6.88    6.88   6.88   6.88    6.88     6.89
+KEPPEL B2                   6.87   6.87    6.87   6.87   6.87    6.87   6.87   6.87    6.87   6.87   6.87    6.87     6.87
+KEPPEL B1                   6.86   6.86    6.85   6.85   6.85    6.86   6.85   6.85    6.86   6.85   6.86    6.85     6.86
+ROCAFUERTE 2                6.85   6.85    6.85   6.85   6.85    6.85   6.85   6.85    6.85   6.85   6.85    6.85     6.85
+ROCAFUERTE 3                6.84   6.84    6.84   6.84   6.84    6.84   6.84   6.84    6.84   6.84   6.84    6.84     6.84
+JIVINO 2-1                  6.69   6.70    6.69   7.10   7.10    7.10   6.51   6.23    6.30   6.87   7.23    7.15     6.81
+JIVINO 2-2                  6.69   6.70    6.69   7.10   7.10    7.10   6.51   6.23    6.30   6.87   7.23    7.15     6.81
+ROCAFUERTE 1                6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77     6.77
+ROCAFUERTE 5                6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77     6.77
+ROCAFUERTE 6                6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77     6.77
+ROCAFUERTE 7                6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77     6.77
+ROCAFUERTE 8                6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77   6.77   6.77    6.77     6.77
+ÁLVARO TINAJERO 1           6.69   6.68    6.68   6.68   6.68    6.68   6.68   6.68    6.68   6.68   6.68    6.68     6.68
+ROCAFUERTE 4                6.51   6.51    6.51   6.59   6.59    6.59   6.59   6.59    6.59   6.59   6.59    6.59     6.57
+MIRAFLORES 12               6.09   6.46    6.46   6.46   6.46    6.46   6.46   6.46    6.46   6.46   6.46    6.46     6.43
+GUANGOPOLO 4                5.69   5.67    5.66   6.53   6.53    5.83   6.56   6.17    6.92   6.78   6.75    7.89     6.41
+GUANGOPOLO 3                5.64   5.61    5.61   6.46   6.46    5.77   6.50    6.11   6.86   6.72   6.69    7.81     6.35
+GUANGOPOLO 6                5.46   5.61    5.61   6.46   6.46    5.77   6.50    6.11   6.86   6.72   6.69    7.81     6.34
+ANÍBAL SANTOS               5.16   5.42    5.42   5.42   5.42    5.42   5.42   5.42    5.42   5.42   5.42    5.42     5.40
+GUANGOPOLO 2 U1             0.00   0.00    4.99   5.15   5.15    5.03   4.99   4.99    5.29   5.41   5.44    5.93     5.24
+GUANGOPOLO 2 U2             0.00   0.00    4.99   5.15   5.15    5.03   4.99   4.99    5.29   5.41   5.44    5.93     5.24
+GUANGOPOLO 2 U3             0.00   0.00    4.99   5.15   5.15    5.03   4.99   4.99    5.29   5.41   5.44    5.93     5.24
+GUANGOPOLO 2 U4             0.00   0.00    4.99   5.15   5.15    5.03   4.99   4.99    5.29   5.41   5.44    5.93     5.24
+GUANGOPOLO 2 U5             0.00   0.00    4.99   5.15   5.15    5.03   4.99   4.99    5.29   5.41   5.44    5.93     5.24
+GUANGOPOLO 2 U6             0.00   0.00    4.99   5.15   5.15    5.03   4.99   4.99    5.29   5.41   5.44    5.93     5.24
+JIVINO 3-3                  5.02   5.03    5.02   5.06   5.06    4.99   5.00   4.64    5.31   5.54   5.88    5.90     5.21
+JIVINO 3-1                  5.02   5.03    5.02   5.06   5.06    4.99   5.00   4.64    5.31   5.54   5.88    5.90     5.21
+JIVINO 3-2                  5.02   5.03    5.02   5.06   5.06    4.99   5.00   4.64    5.31   5.54   5.88    5.90     5.21
+JIVINO 3-4                  5.02   5.03    5.02   5.06   5.06    4.99   5.00   4.64    5.31   5.54   5.88    5.90     5.21
+ESMERALDAS 2 U1             0.00   0.00    6.58   6.55   6.55    6.55   6.55   3.83    4.03   3.94   3.67    3.67     5.19
+QUEVEDO 2                   5.07   4.94    4.87   4.84   4.84    5.13   5.08   5.51    5.50   5.46   5.42    5.42     5.17
+LAFARGE CEMENTOS            4.95   4.95    4.95   4.95   4.95    4.95   4.95   4.95    5.14   5.14   5.14    5.14     5.01
+GONZALO ZEVALLOS TV2        4.94   4.95    4.94   4.90   4.90    4.93   4.97   4.96    4.97   5.02   4.98    4.98     4.95
+SANTA ELENA 2-1             4.81   4.81    4.79   4.79   4.79    4.74   4.73   4.73    4.72   4.71   4.69    4.69     4.75
+GONZALO ZEVALLOS TV3        4.73   4.70    4.70   4.71   4.71    4.73   4.77   4.80    4.84   4.70   4.68    4.71     4.73
+MANTA 2                     4.36   4.52    4.52   4.52   4.52    4.52   4.52   4.52    4.70   4.70   4.70    4.70     4.56
+JARAMIJÓ                    3.73   3.89    4.41   4.41   4.41    4.41   4.41   4.41    4.59   4.59   4.59    4.59     4.37
+GUALBERTO HERNÁNDEZ 2       4.23   4.18    4.14   4.15   4.15    4.21   4.09   4.15    4.14   4.07   3.94    4.06     4.13
+GUALBERTO HERNÁNDEZ 1       4.23   4.18    4.14   4.15   4.15    4.21   4.09   4.15    4.14   4.07   3.94    4.06     4.13
+GUALBERTO HERNÁNDEZ 5       4.22   4.17    4.13   4.14   4.14    4.20   4.08   4.14    4.13   4.06   3.92    4.05     4.12
+GUALBERTO HERNÁNDEZ 6       4.22   4.17    4.13   4.14   4.14    4.20   4.07   4.14    4.13   4.06   3.92    4.05     4.11
+GUALBERTO HERNÁNDEZ 3       4.21   4.16    4.12   4.13   4.13    4.19   4.07   4.13    4.12   4.05   3.92    4.04     4.11
+GUALBERTO HERNÁNDEZ 4       4.20   4.16    4.11   4.13   4.13    4.18   4.06   4.13    4.12   4.05   3.91    4.04     4.10
+TRINITARIA TV1              4.04   4.04    4.06   4.03   4.03    4.07   4.08   4.08    4.12   4.10   4.06    4.08     4.07
+EL DESCANSO 1               4.04   3.98    3.96   4.11    4.11   4.10   4.11   4.07    4.05   4.03   3.48    3.51     3.96
+ESMERALDAS 2 U2             0.00   0.00    3.61   3.83   3.83    3.83   3.83   3.83    4.03   4.15   3.81    3.81     3.85
+SANTA ELENA 3-2             3.77   3.81    3.83   3.81   3.81    3.79   3.84   3.81    3.82   3.78   3.74    3.73     3.80
+SANTA ELENA 3-3             3.78   3.73    3.71   3.73   3.73    3.72   3.81   3.78    3.80   3.77   3.72    3.74     3.75
+SANTA ELENA 3-1             3.71   3.72    3.73   3.72   3.72    3.71   3.77   3.77    3.79   3.79   3.76    3.72     3.74
+EL DESCANSO 3               3.73   3.86    3.75   3.76   3.76    3.76   3.77   3.60    3.53   3.55   3.42    3.46     3.66
+EL DESCANSO 2               3.73   3.71    3.64   3.74   3.74    3.71   3.67   3.63    3.61   3.62   3.46    3.47     3.64
+ESMERALDAS                  3.63   3.64    3.64   3.64   3.64    3.64   3.64   3.64    3.64   3.64   3.64    3.64     3.63
+EL DESCANSO 4               3.68   3.67    3.63   3.64   3.64    3.65   3.66   3.63    3.56   3.58   3.44    3.49     3.61
+MACHALA GAS 2 - TG06        3.55   3.54    3.56   3.57   3.57    3.57   3.58   3.60    3.57   3.58   3.57    3.57     3.57
+MACHALA GAS - FA2           3.58   3.56    3.58   3.56   3.56    3.57   3.58   3.57    3.52   3.53   3.54    3.53     3.56
+MACHALA GAS - FA1           3.61   3.58    3.59   3.54   3.54    3.55   3.56   3.55    3.52   3.53   3.54    3.54     3.55
+MACHALA GAS 2 - TG01        3.55   3.53    3.53   3.55   3.55    3.55   3.56   3.52    3.53   3.54   3.54    3.51     3.54
+MACHALA GAS 2 - TG05        3.52   3.52    3.53   3.55   3.55    3.55   3.52   3.54    3.53   3.54   3.55    3.55     3.54
+MACHALA GAS 2 - TG03        3.56   3.54    3.54   3.52   3.52    3.53   3.53   3.53    3.54   3.54   3.54    3.54     3.53
+MACHALA GAS 2 - TG04        3.57   3.51    3.49   3.54   3.54    3.52   3.54   3.56    3.50   3.50   3.50    3.50     3.52
+MACHALA GAS 2 - TG02        3.53   3.50    3.51   3.52   3.52    3.52   3.50   3.52    3.50   3.51   3.51    3.50     3.51
+
+
+
+
+                                                                                                                               115
+      Figura N° 4.2: Monótona de costos variables de producción (ctvs.USD/kWh).
+          Figure 4.2: Variable Production Costs Graph (US Dollar Cents/kWh).
+
+                                                    Costo variable promedio (ctvs. USD/kWh)
+                                          0,00   3,50            7,00            10,50        14,00
+                                ISLA PUNÁ
+                                     LIMÓN
+                                    MACAS
+                               LORETO U1
+                               LORETO U2
+                               DAYUMA U1
+                               DAYUMA U2
+                                PAYAMINO
+                  CELSO CASTELLANOS 2
+                  CELSO CASTELLANOS 3
+                  CELSO CASTELLANOS 4
+                  CELSO CASTELLANOS 1
+                                 JIVINO 1-1
+                                 JIVINO 1-2
+                        ANÍBAL SANTOS 2
+                           SANTA ROSA 1
+                           SANTA ROSA 3
+                           SANTA ROSA 2
+                            CATAMAYO 5
+                           MIRAFLORES 8
+                         MIRAFLORES 13
+                         MIRAFLORES 22
+                         MIRAFLORES 16
+                         MIRAFLORES 18
+                         MIRAFLORES 14
+                         MIRAFLORES 10
+                         PEDERNALES 15
+                            CATAMAYO 4
+                        MIRAFLORES TG1
+                           MIRAFLORES 7
+                 GONZALO ZEVALLOS TG4
+                           CATAMAYO 10
+                        ANÍBAL SANTOS 1
+                           LA PROPICIA 3
+                        ANÍBAL SANTOS 6
+                             CATAMAYO 8
+                                  LLIGUA 2
+                              CATAMAYO 9
+                                  LLIGUA 1
+                        ANÍBAL SANTOS 5
+                        ANÍBAL SANTOS 3
+                       VICTORIA 2 (diesel)
+                         GUANGOPOLO 7
+                             CATAMAYO 6
+                            CATAMAYO 2
+                         ELECTROQUIL 3
+                             CATAMAYO 7
+                     ÁLVARO TINAJERO 2
+                         ELECTROQUIL 4
+                         ELECTROQUIL 1
+                          MIRAFLORES 11
+                          E. E. RIOBAMBA
+                         ELECTROQUIL 2
+                         GUANGOPOLO 1
+                          LULUNCOTO 11
+                          LULUNCOTO 13
+                    ENRIQUE GARCÍA TG5
+                        VICTORIA 2 (nafta)
+                          LULUNCOTO 12
+                           LA PROPICIA 1
+                           LA PROPICIA 2
+      Unidad                    KEPPEL B4
+                                KEPPEL B3
+                                KEPPEL B2
+                                KEPPEL B1
+                          ROCAFUERTE 2
+                          ROCAFUERTE 3
+                                 JIVINO 2-1
+                                 JIVINO 2-2
+                          ROCAFUERTE 1
+                          ROCAFUERTE 5
+                          ROCAFUERTE 6
+                          ROCAFUERTE 7
+                          ROCAFUERTE 8
+                     ÁLVARO TINAJERO 1
+                          ROCAFUERTE 4
+                         MIRAFLORES 12
+                         GUANGOPOLO 4
+                         GUANGOPOLO 3
+                         GUANGOPOLO 6
+                         ANÍBAL SANTOS
+                      GUANGOPOLO 2 U1
+                      GUANGOPOLO 2 U2
+                      GUANGOPOLO 2 U3
+                      GUANGOPOLO 2 U4
+                      GUANGOPOLO 2 U5
+                      GUANGOPOLO 2 U6
+                                 JIVINO 3-3
+                                 JIVINO 3-1
+                                 JIVINO 3-2
+                                 JIVINO 3-4
+                      ESMERALDAS 2 U1
+                               QUEVEDO 2
+                    LAFARGE CEMENTOS
+                 GONZALO ZEVALLOS TV2
+                        SANTA ELENA 2-1
+                 GONZALO ZEVALLOS TV3
+                                   MANTA 2
+                                JARAMIJÓ
+                GUALBERTO HERNÁNDEZ 2
+                GUALBERTO HERNÁNDEZ 1
+                GUALBERTO HERNÁNDEZ 5
+                GUALBERTO HERNÁNDEZ 6
+                GUALBERTO HERNÁNDEZ 3
+                GUALBERTO HERNÁNDEZ 4
+                          TRINITARIA TV1
+                         EL DESCANSO 1
+                      ESMERALDAS 2 U2
+                        SANTA ELENA 3-2
+                        SANTA ELENA 3-3
+                        SANTA ELENA 3-1
+                         EL DESCANSO 3
+                         EL DESCANSO 2
+                            ESMERALDAS
+                         EL DESCANSO 4
+                   MACHALA GAS 2 - TG06
+                     MACHALA GAS - FA2
+                     MACHALA GAS - FA1
+                   MACHALA GAS 2 - TG01
+                   MACHALA GAS 2 - TG05
+                   MACHALA GAS 2 - TG03
+                   MACHALA GAS 2 - TG04
+
+
+
+
+116
+                                                                                                        Tabla N° 4.7: Consumo anual de combustibles.
+                                                                                                            Table 4.7: Annual Fuel Consumption.
+
+
+                  EMPRESA                           CENTRAL            Enero          Febrero          Marzo           Abril           Mayo             Junio             Julio            Agosto        Septiembre       Octubre        Noviembre        Diciembre      Total Período
+
+
+
+      FUEL OIL + RESIDUO (galones)                                  42 101 052.76   40 211 137.71   41 390 615.02   35 781 046.58   35 339 083.22    25 484 193.84     22 560 409.94     25 232 631.32   34 412 260.44   30 922 174.87   34 265 475.19   41 232 933.18   408 933 014.06
+
+
+
+      1. FUEL OIL (galones)                                         17 363 863.00   17 515 482.08   17 659 020.02   15 444 951.00   17 325 968.10     9 798 740.00      8 627 586.80     10 798 887.92   13 457 138.40   12 222 511.97   13 815 866.98   18 068 487.16   172 098 503.43
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Gonzalo Zevallos TV2 TV3    7 470 135.00    6 660 591.08    6 492 186.57    5 536 785.00    6 549 164.90     6 057 149.70      4 806 520.50      3 889 591.82    4 072 787.88    3 302 453.43    6 037 705.14    7 326 465.45    68 201 536.47
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Trinitaria                  3 588 483.00    5 386 151.00    5 139 381.00    4 286 868.00    5 584 471.00      997 782.00       1 837 547.00      4 665 043.00    5 646 220.00    5 437 837.00    3 713 188.00    5 627 044.00    51 910 015.00
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Santa Elena 2               3 314 616.00    2 976 263.00    3 042 205.70    2 642 188.00    2 238 615.50     1 702 653.70      1 353 030.90      1 585 036.20    2 819 030.87    2 403 872.20    2 683 282.53    2 729 654.10    29 490 448.70
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Santa Elena 3               1 532 475.00    1 125 934.00    1 443 381.75    1 226 705.00    1 114 113.70      794 059.60        630 488.40        659 216.90      919 099.65     1 078 349.34    1 257 073.31    1 329 915.61    13 110 812.26
+      ELECTROGUAYAS
+         E.E. PÚBLICA DE GUAYAQUIL, EP   Aníbal Santos               1 458 154.00    1 366 543.00    1 541 865.00    1 752 405.00    1 839 603.00      247 095.00                 0.00            0.00            0.00            0.00     124 618.00     1 055 408.00     9 385 691.00
+
+
+
+      2. RESIDUO (galones)                                          24 737 189.76   22 695 655.63   23 731 595.00   20 336 095.58   18 013 115.12    15 685 453.84     13 932 823.14     14 433 743.40   20 955 122.04   18 699 662.90   20 449 608.21   23 164 446.02   236 834 510.63
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Esmeraldas 1                5 232 704.00    5 286 858.16    5 882 703.00    3 878 955.22    4 940 233.00     5 275 051.85      5 113 926.00      5 131 923.00    5 681 707.00    4 546 736.82            0.00    2 145 546.00    53 116 344.05
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Esmeraldas 2                        0.00            0.00     264 515.00      221 303.00              0.00     379 101.51        379 101.18       1 347 961.54    1 956 320.00    1 453 415.88    2 255 311.79    2 321 228.91    10 578 258.81
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         La Propicia                  101 566.32      116 480.50      130 481.43      166 963.06       30 996.00        12 705.34         10 222.00            934.54       45 713.00       57 816.48      165 929.28      112 713.43       952 521.38
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Miraflores 12                 72 481.13      110 881.44      121 835.32       94 946.88       19 170.00        48 154.61         14 351.00         15 607.46       61 937.00       27 204.27      139 892.41      101 205.81       827 667.33
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Manta 2                      693 855.00      618 194.47      730 002.61      555 632.04      362 915.00       328 290.67        260 388.00        345 189.90       67 507.00      618 561.61      703 083.48      646 204.42      5 929 824.21
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Jaramijó                    4 401 645.70    3 962 770.40    4 374 740.40    4 220 466.60    4 136 248.00     3 179 989.00      2 637 633.00      2 755 971.50    1 400 283.00    1 680 597.10    2 387 428.90    2 715 742.80    37 853 516.40
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Guangopolo 1                 588 554.00      493 165.00      508 881.00      498 404.00      214 877.00       211 699.00        206 772.00        225 449.00      113 947.00       50 047.00      683 801.59      304 814.00      4 100 410.59
+      TERMOPICHINCHA
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Guangopolo 2                                                                                                                                             0.00            0.00     279 221.00     1 033 731.78    1 867 695.31     3 180 648.09
+      TERMOPICHINCHA
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Quevedo 2                   3 587 256.70    3 240 977.10    3 288 531.60    2 577 622.50    2 491 179.20     1 002 873.50       833 109.30        614 363.00     3 165 501.40    2 381 847.80    3 231 898.40    3 281 509.20    29 696 669.70
+      TERMOPICHINCHA
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Jivino 3                    1 231 112.10    1 197 706.60    1 455 192.50    1 161 805.10     988 453.30       916 288.00        843 874.40       1 055 043.40    1 500 694.30    1 305 975.50    1 482 517.40    1 554 236.80    14 692 899.40
+      TERMOPICHINCHA
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Jivino 2                     323 192.71      181 068.68      159 001.33      221 200.42       88 202.62        28 972.59         44 652.32           6 078.86     123 129.37      125 706.81      145 118.19      148 579.54      1 594 903.44
+      TERMOPICHINCHA
+         E.E. QUITO                      Gualberto Hernández          947 465.83      676 303.00      838 244.00      740 949.00      767 608.00       612 735.00        495 228.00        368 469.00      745 278.00      825 195.00      914 462.00     1 091 862.00     9 023 798.83
+
+        ELECAUSTRO                       El Descanso                  575 435.54      415 372.92      467 601.61      421 176.10      241 136.89       259 833.76        236 540.94        260 536.20      602 668.97      410 590.64      605 191.99      615 758.79      5 111 844.36
+
+        LAFARGE                          Lafarge                      797 841.00      730 711.35      853 423.19      811 950.00      927 002.11       702 864.00        682 248.00        804 532.00      871 644.00      957 675.00      995 745.00     1 000 835.00    10 136 470.65
+
+        TERMOGUAYAS                      Keppel                      5 186 329.00    4 798 641.00    4 050 553.00    4 117 153.00    2 343 847.00     2 277 628.00      1 695 959.00      1 096 941.00    3 863 012.00    3 278 866.00    4 755 641.00    4 338 624.00    41 803 194.00
+
+        GENEROCA                         Rocafuerte                   997 750.73      866 525.00      605 889.00      647 568.66      461 247.00       449 267.02        478 817.99        404 743.00      755 780.00      700 206.00      949 855.00      917 890.00      8 235 539.40
+
+
+
+      3. DIESEL (galones)                                           12 195 443.72   16 757 882.16   10 271 163.25    9 901 765.74    5 899 057.20     3 672 976.85      3 720 465.48      1 669 924.97   10 915 056.23    6 212 376.49   16 050 276.99   12 353 657.64   109 620 046.72
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Gonzalo Zevallos TV2 TV3        3 626.00        3 777.00      10 663.00       29 286.00          874.00           162.60           1 295.40          6 907.12        2 794.45        2 038.87      17 573.83         1 806.43        80 804.70
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Trinitaria                      5 643.00         350.00         4 482.00        4 015.00         427.00           211.00           7 045.00           975.00          817.00          645.00          831.00         4 593.00        30 034.00
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Enrique García              4 839 219.00    2 650 123.80    2 810 141.60    3 112 157.10    3 005 810.40               0.00     697 393.60           2 806.00    4 951 528.51          48.24     2 099 418.39    4 447 291.19    28 615 937.83
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Gonzalo Zevallos TG4                0.00     368 524.73      144 244.02      122 750.74       51 253.42        27 409.70         34 204.56         38 274.59       38 533.99      122 922.09      513 232.76      177 524.14      1 638 874.74
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Santa Elena 2                 26 443.00       23 288.60       57 651.30      124 547.60       111 433.60      114 856.50        129 269.90         99 555.20       64 738.86       57 457.40       65 252.58       24 038.90       898 533.44
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Santa Elena 3                   3 036.00        2 020.31        2 020.31      47 222.90       16 239.20        17 299.91         12 008.68          11 517.21      15 243.39         8 395.89      28 761.14         2 877.01      166 641.95
+      ELECTROGUAYAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Esmeraldas 1                     285.00          372.00           97.81         8 645.54        7 587.00          215.18            176.00           6 621.29            0.00         254.50         1 115.03      26 757.21         52 126.56
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Esmeraldas 2                        0.00            0.00     321 234.05      120 245.00              0.00      39 752.90         39 752.76        121 419.30       58 325.00       40 493.87       47 048.70      103 174.60       891 446.18
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         La Propicia 1                 12 433.27         5 719.40       11 069.72       11 801.30        6 636.00         5 140.41          4 275.00          1 423.30        6 399.00        3 850.03        3 012.94        4 758.63        76 519.00
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         La Propicia 2 -3              12 433.27       40 863.00       12 363.00       26 648.00         3 827.00               0.00        1 963.00              0.00            0.00        4 287.98      49 231.00       19 763.00       171 379.25
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Miraflores U12                28 774.14       40 989.63       41 867.67       40 920.30       16 842.00        35 274.34         22 807.00         15 649.82       22 240.00       16 897.09       63 169.65       63 800.30       409 231.94
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Miraflores                   112 631.53      219 881.29       94 257.52       68 691.64       35 763.00        37 705.50          11 136.35          2 092.86      74 606.00       82 459.48      208 082.28      105 363.59      1 052 671.04
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Pedernales                      6 743.00      33 863.00       17 645.00       12 218.00       10 816.00          7 324.00          6 000.00          3 400.00        2 413.00        6 470.00      26 898.00         6 839.00      140 629.00
+      TERMOESMERALDAS
+         CELEC EP UNIDAD DE NEGOCIO
+                                         Miraflores TG1               233 556.00      586 208.00      110 698.00       47 220.00       30 640.00        31 046.00         39 348.00               0.00      66 066.00       91 432.00      289 732.00       57 386.00      1 583 332.00
+      TERMOESMERALDAS
+
+
+
+
+117
+118
+
+
+                                                                                                           Tabla N° 4.7: Consumo anual de combustibles.
+                                                                                                               Table 4.7: Annual Fuel Consumption.
+
+
+                EMPRESA                             CENTRAL        Enero             Febrero             Marzo              Abril              Mayo               Junio              Julio             Agosto           Septiembre          Octubre          Noviembre           Diciembre         Total Período
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Manta 2                    11 875.00           2 583.33           4 888.27           7 026.80          15 852.00          22 931.10          25 274.20          17 071.41           1 808.00           7 457.63           4 782.17           9 453.39         131 003.29
+      TERMOESMERALDAS
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Jaramijó                   35 799.10          39 352.70          43 667.90          82 649.60        109 601.00         168 325.60         107 076.00           59 302.98          26 032.00          60 707.10        133 696.20         171 411.80        1 037 621.98
+      TERMOESMERALDAS
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Guangopolo 1               69 612.00          68 444.00          94 048.00          75 963.00          81 400.00          66 102.00          81 327.00          56 677.00          21 309.00          33 629.00        135 099.35           92 308.00         875 918.35
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Guangopolo 2                                                                                                                                                          0.00               0.00         42 545.00          25 980.62           4 150.11           72 675.73
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Santa Rosa               117 544.00         819 621.20         190 163.00         293 026.00           54 550.00          57 567.00          56 023.00           7 601.00        123 120.00           47 524.00        127 107.00           17 776.00       1 911 622.20
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Isla Puná                  21 867.00          19 991.00          22 787.00          21 587.00          22 809.00          21 904.00          22 370.00          21 769.00          20 866.00          21 932.00          21 381.00          22 888.00         262 151.00
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Quevedo 2                268 953.70         132 673.30         286 963.70         545 548.00         308 430.30         291 405.00         248 774.00         177 948.10         209 887.10         359 571.40         202 805.20         367 594.20        3 400 554.00
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Jivino 3                    7 871.90           4 459.70          17 264.60          76 276.00          54 232.30          60 358.90          67 489.20          97 033.10        131 724.60         113 886.80         126 142.20         133 831.30          890 570.60
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Jivino 2                    4 871.73           6 658.76           9 872.48           9 502.34          26 679.19           8 124.35          12 528.05          16 076.83          11 546.93           8 690.61           9 224.77          10 520.18         134 296.22
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Jivino 1                   14 847.42          34 625.01           6 596.11          12 216.92          13 679.44           1 535.27           1 022.31           3 584.32             173.53             815.48                0.00               0.00          89 095.81
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Celso Castellanos          69 072.00          41 015.00          39 728.00          41 782.00          48 230.00          25 990.00          24 961.00          28 394.00          20 771.00           6 805.00             359.00                0.00        347 107.00
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Payamino                    2 223.00           6 374.00           2 982.00             685.00           2 162.00             977.00           9 512.00             544.00           5 060.00           2 860.00           2 518.00           2 460.00           38 357.00
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Loreto                     17 617.00          14 123.00          15 105.00          19 769.00          12 081.00          12 299.00          16 032.00          15 877.00          19 210.00          18 818.00          20 166.00          22 012.00         203 109.00
+      TERMOPICHINCHA
+        CELEC EP UNIDAD DE NEGOCIO
+                                         Dayuma                      9 969.00          10 896.31          10 411.00          12 066.00           6 071.00           6 622.00          11 093.00           8 128.00          11 315.00          16 268.00          16 988.00          20 499.00         140 326.31
+      TERMOPICHINCHA
+        ELECAUSTRO                       El Descanso                52 226.75          38 553.03          46 630.51          46 820.00          29 574.84          40 227.45          41 200.47          41 137.54          63 233.87          46 942.04          58 074.19          54 945.65         559 566.34
+
+         E.E. PÚBLICA DE GUAYAQUIL, EP   Aníbal Santos            233 906.00         808 453.00         199 211.00           84 409.00          10 126.00          19 444.00          21 942.00           8 438.00          55 961.00        222 527.00         591 783.00         164 660.01        2 420 860.01
+
+         E.E. PÚBLICA DE GUAYAQUIL, EP   Álvaro Tinajero        2 602 713.00       2 977 560.00       2 305 672.00       2 149 840.00         721 691.00         868 632.00         613 279.00         152 626.00       2 121 215.00       1 979 922.00       3 301 978.00       2 614 045.00       22 409 173.00
+
+         ELECTROQUIL                     Electroquil            1 529 893.00       3 402 766.00       1 214 565.00       2 101 100.00         742 732.01       1 131 153.00         482 285.00         465 173.00       1 896 982.00       1 308 866.00       3 423 727.00       2 143 536.00       19 842 778.01
+
+         INTERVISA TRADE                 Victoria II            1 548 270.00       3 979 390.00       1 820 695.00         295 807.00           91 195.00        325 424.00         652 545.00                 0.00       575 020.00       1 153 214.00       4 046 255.00       1 075 490.00       15 563 305.00
+
+         E.E. QUITO                      Gualberto Hernández      109 271.69         108 245.00         132 521.00         117 659.00         134 742.00         110 969.00         109 495.00           71 073.00        115 890.00         133 978.00         131 764.00         151 740.00        1 427 347.69
+
+         E.E. QUITO                      Luluncoto                        0.00               0.00               0.00                0.00              0.00                0.00               0.00              0.00               0.00               0.00               0.00               0.00                0.00
+
+         LAFARGE                         Lafarge                    52 406.00          85 426.12          59 021.50          60 845.00          62 921.39          56 370.00          57 544.00          56 621.00          60 598.00          87 809.00          59 732.00          79 143.00         778 437.01
+
+        TERMOGUAYAS                      Keppel                     45 975.00          27 096.00          41 537.00          39 611.00          35 752.00          44 561.00          33 499.00          42 051.00          49 074.00          48 281.00          44 556.00          42 488.00         494 481.00
+
+        GENEROCA                         Rocafuerte                  2 854.00           2 732.00           7 762.00           8 528.96           7 131.00           8 958.14           8 700.00           9 781.00           3 834.00           6 920.00             940.00           3 630.00           71 771.10
+         E.E. AMBATO REGIONAL
+                                         Lligua                      4 346.22          14 275.93                0.00                0.00              0.00                0.00               0.00              0.00               0.00               0.00               0.00          2 969.00           21 591.15
+      CENTRO NORTE
+         E.E. REGIONAL SUR               Catamayo                   76 636.00        136 587.00           60 636.18          22 679.00           9 266.11           6 699.00           9 819.00           2 376.00          66 720.00          44 755.00        151 859.00         100 134.00          688 166.28
+
+
+
+
+      4. NAFTA (galones)                                                  0.00               0.00               0.00                0.00              0.00                0.00               0.00              0.00               0.00               0.00               0.00               0.00                0.00
+
+         INTERVISA TRADE                 Victoria II                      0.00               0.00               0.00                0.00              0.00                0.00               0.00              0.00               0.00               0.00               0.00               0.00                0.00
+
+
+
+      5. GAS NATURAL (pies3)                                   1 702 797 000.00   1 498 530 000.00   1 619 851 000.00   1 632 338 000.00   1 641 332 000.00   1 531 971 000.00   1 483 973 000.00   1 355 221 000.00   1 431 082 010.00   1 481 327 430.00   1 419 623 920.00   1 478 300 940.00   18 276 347 300.00
+          CELEC EP UNIDAD DE NEGOCIO
+                                         Machala Gas 1          794 630 000.00     769 963 000.00     760 438 000.00     852 914 876.85     976 983 505.64     756 835 108.47     672 165 192.71     671 669 522.93     926 745 750.00    1 044 543 490.00    640 205 320.00     992 718 548.10     9 859 812 314.71
+      TERMOGAS MACHALA
+          CELEC EP UNIDAD DE NEGOCIO
+                                         Machala Gas 2          908 167 000.00     728 567 000.00     859 413 000.00     779 423 123.15     664 348 494.36     775 135 891.53     811 807 807.29     683 551 477.07     504 336 260.00     436 783 940.00     779 418 600.00     485 582 391.90     8 416 534 985.29
+      TERMOGAS MACHALA
+4.2.       ÍNDICES DE SEGURIDAD Y CALIDAD DE LA OPERACIÓN                                                4.2.        QUALITY OPERATION AND SECURITY INDICATORS
+
+4.2.1. FRECUENCIA DE FALLAS GENERACIÓN                                                                   4.2.1. FREQUENCY OF GENERATION FAILURES
+
+En las Empresas de Generación se registraron 2                                                           2,203 failures were recorded in the Generation
+203 fallas de las cuales, el 96,91% corresponde                                                          Companies, and 96.9% of these corresponded to
+a eventos en el Ecuador y el 3,09% a eventos en                                                          events within Ecuador while 3.09% were events in
+Colombia.                                                                                                Colombia.
+
+De los eventos registrados en el Ecuador, el 39,49%                                                      Of the events in Ecuador, 39.46% (870) correspond
+(870) corresponden a salidas forzadas (fallas) en la                                                     to forced outages (failures) in CELEC EP, and
+CELEC EP, el 10,67% (235) a Generoca y el 9,35                                                           10.67% (178) to Generoca, and 9.35% to Hidalgo-
+% a Hidalgo-Hidalgo. El resto de porcentajes se                                                          Hidalgo. The rest of the percentages are shown in
+muestra en el siguiente gráfico comparativo.                                                             the following comparison graph.
+
+
+                                                  COLOMBIA, 68
+                    E.E. PÚBLICA DE GUAYAQUIL, EP, 39             E. E. REGIONAL NORTE; 68
+
+                                ELECAUSTRO, 116                                    ECOLUZ, 43
+
+                GENEROCA, 235                                                                E. E. PROVINCIAL COTOPAXI, 30
+
+                                                                                                E. E. RIOBAMBA, 51
+                                                                                                                                                           ELECTROQUIL, 20
+
+HIDALGO E HIDALGO, 206
+
+
+
+                                                                                                                             HIDROABANICO, 51                          KEPPEL, 5
+
+            E. E. QUITO, 164                                                       CNEL EP UNIDAD DE
+                                                                                                                                                                  ECUDOS, 3
+                                                                                   NEGOCIO GUAYAQUIL, 18
+                                                                                                                                                               INTERVISA TRADE, 3
+                                                                                         Other, 133
+                                                                                                                                                               INGENIO SAN CARLOS, 1
+   E. E. REGIONAL SUR, 139
+
+
+
+                                            CELEC EP, 870                                                                                             E. E. AMBATO REGIONAL
+                                                                                                                                                          CENTRO NORTE, 3
+
+                                                                                                                                                        ENERMAX, 13
+
+                                                                                                                                                  EPMAPS, 16
+
+
+
+
+                                                            Figura N° 4.3: Frecuencia de fallas por empresa.
+                                                              Figure 4.3: Failure Frequency by Company.
+
+
+
+                                                                                                      CELEC EP UNIDAD DE
+                          CELEC EP UNIDAD DE                      CELEC EP UNIDAD DE                   NEGOCIO GENSUR
+                         NEGOCIO HIDROAGOYÁN                     NEGOCIO HIDROPAUTE                          0.11%
+                                1.49%                                   1.49%                                         CELEC EP UNIDAD DE
+                                                                                                                     NEGOCIO HIDRONACIÓN
+           CELEC EP UNIDAD DE                                                                                               3.10%
+          NEGOCIO HIDROLITORAL
+                 1.49%
+
+                         CELEC EP UNIDAD DE
+                         NEGOCIO TERMO GAS
+                             MACHALA
+                               7.13%
+
+
+
+             CELEC EP UNIDAD DE
+           NEGOCIO ELECTROGUAYAS
+                   15.29%
+
+
+
+
+          CELEC EP UNIDAD DE                                                                                                          CELEC EP UNIDAD DE
+               NEGOCIO                                                                                                              NEGOCIO TERMOPICHINCHA
+          TERMOESMERALDAS                                                                                                                    58.85%
+                11.03%
+
+
+
+                                                             Figura N° 4.4: Frecuencia de fallas CELEC EP.
+                                                             Figure 4.4: Frequency of CELEC EP Failures.
+
+
+Los gráficos siguientes muestran la frecuencia de                                                        The following graphics show maintenance frequency
+fallas en CELEC EP por central:                                                                          by power plant:
+
+
+
+
+                                                                                                                                                                                       119
+           CELEC EP UNIDAD DE
+                                                                                    27 Marcel Laniado de Wind
+         NEGOCIO HIDRONACIÓN
+           CELEC EP UNIDAD DE
+                                                                                             13 Baba
+        NEGOCIO HIDROLITORAL
+           CELEC EP UNIDAD DE
+                                                                                           1 Villonaco
+             NEGOCIO GENSUR
+           CELEC EP UNIDAD DE
+                                                                 11 San Francisco                                                     1 Pucará              2 Agoyán
+        NEGOCIO HIDROAGOYÁN
+           CELEC EP UNIDAD DE
+                                                          7 Mazar                                                                     6 Paute
+          NEGOCIO HIDROPAUTE
+           CELEC EP UNIDAD DE
+                                                                          48 Machala 2                                                               14 Machala 1
+           NEGOCIO TERMOGAS
+           CELEC EP UNIDAD DE                                                                                                                         7 S. Elena II11 Otras
+                                                          78 Santa Elena 3                                          21 G. Zevallos    16 Gas G.Zevallos
+      NEGOCIO ELECTROGUAYAS
+           CELEC EP UNIDAD DE
+                                                          54 Miraflores                                          18 La Propicia           11 Manta 2 6 Jaramijó 7 Otras
+                     NEGOCIO
+           CELEC EP UNIDAD DE
+                                      138 Dayuma                      90 Jivino 3             75 Loreto              72 Jivino 2     57 C.Castellanos39 S. Rosa 41 Otras
+      NEGOCIO TERMOPICHINCHA
+
+
+
+                    Jivino 1,2
+
+           Payamino, 6                                      Esmeraldas I, 3
+                                                                                                                Enrique García, 4
+                                        Guangopolo , 21
+
+
+
+
+                                                                                                 Esmeraldas II, 4
+                                                                                                                                                               Trinitaria, 7
+        Guangopolo II, 12                                                     CELEC EP UNIDAD DE
+                         CELEC EP UNIDAD DE                                        NEGOCIO                                             CELEC EP UNIDAD DE
+                       NEGOCIO TERMOPICHINCHA                                 TERMOESMERALDAS                                        NEGOCIO ELECTROGUAYAS
+
+
+                                              Figura N° 4.5: Frecuencia de fallas por central.
+                                              Figure 4.5: Failure Frequency by Power Plant.
+
+
+      4.2.2. FRECUENCIA DE FALLAS TRANSMISIÓN                                             4.2.2. FREQUENCY OF TRANSMISSION FAILURES
+
+      El análisis de las fallas contempla las instalaciones                               The failure analysis contemplates the transmission
+      del sistema de transmisión y puntos de conexión en                                  system facilities and connection points with the
+      el SNT, las mismas que se clasifican por elemento                                   SNT, which are classified by element and failure
+      y origen de la falla. El procesamiento estadístico de                               origin. The information’s statistical processing and
+      la información y cálculo de índices está basado en                                  the calculation of indexes are based on the method
+      la metodología establecida tanto en la Regulación                                   established by both CONELEC Regulation No.
+      CONELEC No. 003/08, como en su procedimiento                                        003/08 and the application procedure.
+      de aplicación.
+                                                                                          Of the 516 recorded entries, 97.86% (505)
+      De los 516 registros, el 97,86% (505) corresponde                                   correspond to failures in the CELEC EP-
+      a fallas en instalaciones de CELEC EP Unidad de                                     Transelectric Business Unit facilities and 2.13% to
+      Negocio Transelectric y el 2,13 % a otras empresas,                                 other companies, as is shown in Figure 4.6.
+      como se muestran en la figura N° 4.6.
+
+
+
+
+                                                                                                         CELEC EP UNIDAD DE NEGOCIO
+                                                                                                         TRANSELECTRIC, 505
+                                                                                                         ELECTROQUIL,6
+
+
+                                                                                                         CELEC EP UNIDAD DE NEGOCIO
+                                                                                                         ELECTROGUAYAS, 2
+                                                                                                         E. E. QUITO, 3
+
+
+
+
+                                    Figura N° 4.6: Frecuencia de fallas en la Empresa de Transmisión.
+                                        Figure 4.6: Frequency of Transmission Company Failures.
+
+
+
+
+120
+En el Sistema Nacional de Transmisión, desde el 1                   From January 1 to December 31, 516 failures have
+de enero hasta el 31 de diciembre del 2014 se han                   been recored in the National Transmission System,
+registrado 516 fallas, clasificadas, por elemento,                  which are classified by element in the following
+de la siguiente forma:                                              manner:
+                                                       TRAFO 230/69 kV, 5, 1%
+
+                                            LT 69 kV, 5, 1%
+
+                                        BARRAS 69 kV, 7, 2%                     TRAFO 138/46 kV, 3, 1%
+                                                                                BARRAS 138 kV, 1, 0%
+ CAMPOS DE CONEXIÓN 230 kV, 7, 2%
+            TRAFO 230/138 kV, 9, 2%
+              CAPACITORES, 11, 3%
+         INTERCONEXIONES, 17, 4%
+
+            TRAFO 138/69 kV, 18, 4%
+
+
+                   LT 230 kV, 21, 5%
+
+
+
+CAMPOS DE CONEXIÓN 138 kV, 23, 5%                                                              CAMPOS DE CONEXIÓN 69 kV, 243, 56%
+
+
+
+
+                  LT 138 kV, 61, 14%
+
+
+
+
+                                           Figura N° 4.7: Fallas en el SNT.
+                                              Figure 4.7: SNT Failures.
+
+
+
+
+Del total de las fallas registradas, más del 50% se                 Of the failures recorded, more than 50% took place
+presentaron a nivel de campos de conexión, con                      at the connection field level, with a value of 50.19%
+un valor del 50,19% (271). El mínimo número de                      (271). The minimum number of failures was recorded
+fallas se registró a nivel de transformadores de                    at the 138/23 kV transformer level (1) and at 230 kV
+138/23 kV (1) y de campos de conexión de 230                        connection field level (1). 18.02% (93) correspond to
+kV (1). El 18,02% (93) corresponden a fallas en
+                                                                    138 kV transmission line failures, and 4.46% (23) to
+líneas de transmisión de 138 kV; 4,46% (23) a
+                                                                    230 kV transmission failures, 3.88% (20) to failures
+fallas en transmisión de 230 kV; 3,88% (20) a fallas
+                                                                    of international interconnections, 10.08% (52) were
+de interconexiones internacionales; 10,08% (52) a
+                                                                    attributed to compensation element failures, 1.36%
+fallas de elementos de compensación;, 1,36 % (7)
+                                                                    (7) to 230/138 kV transformer failures, 6.98% (36)
+a fallas en transformadores de 230/138 kV; 6,98
+% (36) a transformadores de 138/69; kV, 0,78 % a                    to 138/69 kV transformers, 0.78% to 138/46 kV
+transformadores de 138 /46 kV (4); las barras de                    transformers (4). The 138 kV busbars recorded
+138 kV registraron el 0,97 % de las fallas (5) y las                0.97% of the total failures (5) and the 69 kV busbars
+barras de 69 kV registraron el 0,39% del total de                   were recorded at 0.39% of the total failures.
+disparos.
+                                                                    In terms of origin, deifned as whether such
+De acuerdo al origen, definiendo si las mismas                      failures originate with the Transmission Company
+se originaron en el transmisor o en Agente, se                      or with the Agent, the following assignation was
+establece la siguiente asignación: el 35,08% (181)                  established: 35.08% (181) of the total failures
+del total de disparos tuvieron origen en CELEC                      originated with CELEC EP Transelectric Business
+EP Unidad de Negocio Transelectric, el 63,56%                       Unit, 63.56% (328) with the Agents, 0.76% (4) with
+(328) en los Agentes, 0,76 % (4) en el Sistema                      the Interconnected System, and 0.006% (3) with
+Interconectado y el 0,006% (3) en fallas sistémicas.                systemic failures.
+
+
+
+
+                                                                                                                               121
+                            271
+        9                                                                                                                                                                                SISTEMICO
+
+
+
+                                                                                                                                                                                         SISTEMA
+                                                                                                                                                                                         INTERCONECTADO
+
+
+                                                                                                                                                                                         OTROS AGENTES
+                                                       116
+
+
+
+                                                                                                                                                                                         OTROS AGENTES
+                                                                                      50                                                    52
+                                                                                                                    20
+
+                                                                                                                           7                                                             TOTAL
+
+
+
+
+               C.CONEXIÓN
+                                      L. TRANSMISIÓN
+                                                                    TRANSPORTADORES              INTERCONECXIONES
+                                                                                                                         BARRAS
+
+                                                                                                                                                 CAPACITORES   DISPAROS DE ELEMENTOS SEGÚN SU ORIGEN
+
+
+
+
+                                                                   Figura N° 4.8: Disparos de elementos según su origen.
+                                                                          Figure 4.8: Element Failures by Origin.
+
+
+      4.3.            PRINCIPALES         MANTENIMIENTOS                              Y    CONDICIONES                            4.3.      MAIN OPERATING CONDITIONS AND MAINTENANCE
+                      OPERATIVAS
+                                                                                                                                  4.3.1. MAINTENANCE FREQUENCY BY GENERATION BUSINESS
+      4.3.1. FRECUENCIA DE MANTENIMIENTOS POR UNIDAD DE                                                                                  UNIT
+             NEGOCIO DE GENERACIÓN
+                                                                                                                                  Of the 2,133 maintenace jobs performed on
+      De los 2 133 mantenimientos ejecutados en                                                                                   generation, 50.69% (1,087) correspond to CELEC
+      generación, el 50,96% (1 087) corresponden a                                                                                EP and of the 49.04% remaining, the Quito
+      la CELEC EP y del 49,04% restante, la Empresa                                                                               Electricity Company presents the highest number
+      Eléctrica Quito presenta el mayor número de                                                                                 of maintenance jobs (186). The maintenance job
+      mantenimientos (186). El total de mantenimientos                                                                            total correspondes to scheduled maintenance,
+      corresponden a mantenimientos programados,                                                                                  emergency maintenance, and maintenance jobs
+      emergentes y sin número de registro.                                                                                        without a record number.
+
+                                                       TRAFO 230/69 kV, 2, 0%                  TRAFO 138/46 kV, 4, 1%
+                                                                                                                                     TRAFO 138/23 kV, 1, 0%
+                             BARRAS 69 kV, 2, 1%
+                                                                                                                                           BARRAS 138 kV, 5, 1%
+
+              CAMPOS DE CONEXIÓN 230 kV, 1, 0%
+
+             TRAFO 230/138 kV, 7, 1%
+
+
+
+            CAPACITORES, 52, 10%
+
+
+        INTERCONEXIONES, 20, 4%
+
+
+
+
+        TRAFO 138/69 kV, 36, 7%
+
+
+
+
+        LT 230 kV, 23, 5%                                                                                                                                          CAMPOS DE CONEXIÓN 69 kV, 259, 50%
+
+
+
+
+       CAMPOS DE CONEXIÓN 138 kV, 11, 2%
+
+
+
+
+                                    LT 138 kV, 93, 18%
+
+
+
+
+                                     Figura N° 4.9: Frecuencia de mantenimientos por unidad de negocio de generación.
+                                             Figure 4.9: Maintenance Frequency by Generation Business Unit.
+
+
+
+
+122
+4.3.2. FRECUENCIA DE MANTENIMIENTOS POR EMPRESAS DE                                              4.3.2.           FREQUENCY OF GENERATION COMPANY
+       GENERACIÓN                                                                                                 MAINTENANCE JOBS
+
+La CELEC EP registra 1 087 mantenimientos                                                        CELEC EP recorded 1,087 maintenance jobs
+ejecutados, de los cuales, el 32,01% corresponden                                                performed, of which 32.01% correspond to the
+a la empresa CELEC EP Unidad de Negocio                                                          company CELEC EP Termoesmeraldas Business
+Termoesmeraldas, el 18,40% a CELEC EP Unidad                                                     Unit, 18.40% to CELEC EP Electroguayas Business
+de negocio Electroguayas, el 17,39% a CELEC EP                                                   Unit, 17.39% to CELEC EP Termopichincha
+Unidad de Negocio Termopichincha y el 11,41% a                                                   Business Unit and 11.41% to CELEC EP
+CELEC EP Unidad de Negocio termogasmachala.                                                      Termogasmachala Business Unit.
+
+                      CELEC EP UNIDAD DE NEGOCIO GENSUR                              7
+
+             CELEC EP UNIDAD DE NEGOCIO HIDROLITORAL                                     17
+
+             CELEC EP UNIDAD DE NEGOCIO HIDRONACIÓN                                         31
+
+            CELEC EP UNIDAD DE NEGOCIO HIDROAGOYÁN                                                    80
+
+              CELEC EP UNIDAD DE NEGOCIO HIDROPAUTE                                                      90
+
+      CELEC EP UNIDAD DE NEGOCIO TERMOGAS MACHALA                                                               124
+
+         CELEC EP UNIDAD DE NEGOCIO TERMOPICHINCHA                                                                         189
+
+          CELEC EP UNIDAD DE NEGOCIO ELECTROGUAYAS                                                                             200
+
+       CELEC EP UNIDAD DE NEGOCIO TERMOESMERALDAS                                                                                                      348
+
+
+                            Figura N° 4.10: Frecuencia de mantenimientos por Empresas de Generación.
+                                   Figure 4.10: Maintenance Frequency by Generation Company.
+
+La central que registra mayor número de                                                          The power plant with the highest number of
+mantenimientos de CELEC EP Unidad de Negocio                                                     maintenance jobs at CELEC EP – Termoesmeraldas
+Termoesmeraldas, es la central Jaramijó, con 117                                                 Business Unit, was the Jaramijo plant with 117
+mantenimientos ejecutados. La central Santa                                                      maintenance jobs performed. The Santa Elena
+Elena 3, perteneciente a la CELEC EP Unidad de                                                   3 plant, belonging to CELEC EP Electroguayas
+Negocio Electroguayas registra 98 mantenimientos                                                 Business Unit, recorded 98 performed maintenance
+ejecutados.                                                                                      jobs.
+
+                     117
+                                             103
+
+
+
+
+                                                                               61
+
+
+                                                                                                                 34
+                                                                                                                                          25
+
+
+
+
+                 Jaramijó                 La Propicia                        Manta 2                          Miraflores              Esmeraldas 2
+
+                                 Figura N° 4.11: CELEC EP Unidad de Negocio Termoesmeraldas.
+                                     Figure 4.11: CELEC EP Termoesmeraldas Business Unit.
+
+                       98
+
+
+
+                                             41
+                                                                        22                           17                          14                  8
+
+                        3                    2                      llo s                        lo  s                         ria                a
+                                                                                                                                                  cí
+                     en                   en                                                     al                        ita                 G
+                        a                    a                   Ze                           Ze                       Tr                       ar
+                 El                   El                           va                            v                        in
+                 a                    a                                                                                                      ue
+             nt                   nt                         za                          al o                                            riq
+            Sa                   Sa                            lo                    on                                                 En
+                                                            on                          z
+                                                       lG                           G
+                                                      tra                       as
+                                                  en                           G
+                                                  C
+
+
+                                  Figura N° 4.12: CELEC EP Unidad de Negocio Electroguayas.
+                                      Figure 4.12: CELEC EP Electroguayas Business Unit.
+
+
+                                                                                                                                                             123
+      4.3.3. FRECUENCIA DE MANTENIMIENTOS POR EMPRESA Y                         4.3.3. MAINTENANCE FREQUENCY BY COMPANY AND
+             ELEMENTOS DE TRANSMISIÓN                                                  TRANSMISSION ELEMENT
+      De los 1 492 mantenimientos ejecutados, el 42,42%                         Of the 1,492 maintenance jobs performed, 42.42%
+      (624) corresponden a campos de conexión, el                               (624) correspond to connection fields, 25.76% (379)
+      25,76% (379) a líneas de transmisión, el 23,86%                           to transmission lines, 23.86% (351) to busbars, and
+      (351) a barras, el 5,77%(85) a elementos de                               5.77% (85) to compensation elements and 2.18%
+      compensación y el 2,18%(53) a transformadores.                            (53) to transformers.
+
+                                                                                                         Lineas de transmisión
+                                                                                                                25.76%
+               Campos de conexión
+                    42.42%
+
+
+
+
+                                                                                                           Transformadores
+                                                                                                                2.18%
+
+
+
+
+                                                                                                                       Barras
+                         Capacitores                                                                                   23.86%
+                           5.78%
+
+                      Figura N° 4.13: Frecuencia de Mantenimientos por Empresa y Elementos de Transmisión.
+                           Figure 4.13: Maintenance Frequency by Company and Transmission Element.
+
+
+      El 98,84% (1 454) de los mantenimientos en el                             98.84% (1,454) of the National Transmission
+      Sistema Nacional de Transmisión fueron realizados                         System’s maintenance jobs were performed by
+      por CELEC EP – Transelectric y el 1,16% (17) por                          CELEC EP – Transelectric and 1.16% (17) by other
+      otros Agentes.                                                            Agents.
+                              1454
+
+
+                                                 6                   4
+                                                                                      3             3
+                                                                                                                   1
+
+
+                  EC                                        Q             EC                 EC                S
+                 D EP                                         U                                             MAP
+                  E                       N                     IL       D EP               D EP
+                    N UN              EC   EG CE                          E                  E
+                     EG I               TR   O LE                           N UN
+                                                                             EG ID             N UN
+                                                                                                EG ID
+                                                                                                          EP
+                       O DA               O   C C
+                                               IO E                            O AD               O AD
+                        C D
+                         IO          EL                                         C                  C
+               C                                 H P
+                                                  ID U               C
+                                                                                 IO
+                                                                                          C
+                                                                                                    IO
+                EL                                  R NI              EL                   EL
+                                                     O D
+                                                      LI A
+                                                        TO D
+                                                          R DE
+                                                           AL
+
+
+                                              Figura N° 4.14: Mantenimientos en el SNT.
+                                                 Figure 4.14: SNT Maintenance Jobs.
+
+
+
+      4.3.4. FRECUENCIA DE MANTENIMIENTOS POR EMPRESAS DE                       4.3.4. MAINTENANCE        FREQUENCY      BY      DISTRIBUTION
+             DISTRIBUCIÓN                                                              COMPANIES
+      En las Empresas de Distribución se ejecutaron                             Among the Distribution Companies, a total of
+      un total de 485 mantenimientos, el 67,42% (327)                           485 maintenance jobs were performed, of which
+      corresponden a la CNEL EP y el 32,57% a otros                             67.42% (327) correspond to CNEL EP and 32.57%
+      Agentes.                                                                  to other Agents.
+
+
+
+
+124
+                                              E. E. REGIONAL NORTE        E. E. RIOBAMBA
+        E. E. PROVINCIAL COTOPAXI                      2.47%                    0.21%
+                   1.03%
+                                                                                                 E. E. REGIONAL SUR
+                                                                                                         1.44%
+                  E. E. QUITO
+                     2.47%
+
+
+                                                                                                              E. E. AZOGUES
+                                                                                                                   1.03%
+  E. E. REGIONAL CENTRO SUR
+             4.54%
+
+
+
+               E. E. AMBATO REGIONAL
+                    CENTRO NORTE
+                        4.74%
+
+
+
+              E.E. PÚBLICA DE GUAYAQUIL,                                  CNEL EP
+                           EP                                              67.42%
+                         14.64%
+
+
+
+
+                          Figura N° 4.15: Frecuencia de mantenimientos por Empresa de Distribución.
+                                Figure 4.15: Maintenance Frequency by Distribution Company.
+
+
+En la CNEL EP, la Unidad de Negocio Manabí                                At CNEL EP, the Manabi Business Unit was
+registra el mayor número de mantenimientos:                               recorded with the highest number of maintenance
+23,85% (78).                                                              jobs at 23.85% (78).
+
+
+                    CNEL EP UNIDAD DE NEGOCIO LOS RÍOS               12
+
+                CNEL EP UNIDAD DE NEGOCIO ESMERALDAS                  14
+
+                  CNEL EP UNIDAD DE NEGOCIO GUAYAQUIL                     17
+
+            CNEL EP UNIDAD DE NEGOCIO SANTO DOMINGO                            25
+
+                 CNEL EP UNIDAD DE NEGOCIO SUCUMBÍOS                                30
+
+                     CNEL EP UNIDAD DE NEGOCIO MILAGRO                              31
+
+           CNEL EP UNIDAD DE NEGOCIO GUAYAS- LOS RÍOS                                      39
+
+                      CNEL EP UNIDAD DE NEGOCIO EL ORO                                     39
+
+                CNEL EP UNIDAD DE NEGOCIO SANTA ELENA                                       42
+
+                      CNEL EP UNIDAD DE NEGOCIO MANABÍ                                                           78
+
+
+                 Figura N° 4.16: Frecuencia de mantenimientos por cada unidad de negocio de la CNEL EP.
+                          Figure 4.16: Maintenance Frequency by Each CNEL EP Business Unit.
+
+
+
+
+                                                                                                                              125
+
