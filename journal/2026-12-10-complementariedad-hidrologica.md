@@ -531,10 +531,10 @@ Figura `results/fig04_paute_dos_testigos.png`. Dos testigos independientes del c
 
 | Año | 2022 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|
-| Energía publicada / gemelo | 1,19 | 1,16 | 1,32 | 1,04 |
+| Energía publicada / gemelo (tras la fe de erratas) | 1,17 | 1,14 | 1,30 | 1,02 |
 | Caudal GloFAS / publicado | 1,26 | 1,40 | 1,33 | 1,00 |
 
-- La correlación entre los dos cocientes es r = 0,80, con 9 años (2016–2025, sin 2020).
+- La correlación entre los dos cocientes es r = 0,74, con 8 años (2017–2025, sin 2020; recalculada tras la fe de erratas).
 - **Por qué NO es conclusión todavía:**
   1. Los dos cocientes tienen el **mismo denominador** (el caudal publicado), así que se mueven juntos de forma mecánica.
   2. Ambos testigos tienen sesgos conocidos **en años secos**: el embalse Mazar aporta agua guardada y GloFAS subestima las sequías.
@@ -616,3 +616,8 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
   2. En los meses de déficit fuerte, la compensación real fue de ~6 % en promedio.
   3. Ni siquiera el embalse de Daule-Peripa cambia mucho esto: Marcel Laniado a plena potencia (213 MW) taparía como máximo ~11 % de un faltante amazónico del 50 %.
 - **Advertencias:** es un **indicador en agua ponderada por MW**, no energía. Supone que la producción es proporcional al caudal relativo, lo cual solo se validó para centrales de pasada (F2 v4).
+
+### Verificación final de la sesión 2
+- Se borraron todos los resultados y se corrieron de nuevo los 22 scripts y las 2 validaciones desde cero.
+- Todos los CSV salen **idénticos**, menos `fig04_paute_testigos.csv`, que cambia por la fe de erratas de Paute 2016 (esperado). Sus cifras ya están corregidas arriba.
+- Resumen de lo hecho y lo pendiente: `problems/hydro-complementarity-ecuador/REVIEW.md`.
