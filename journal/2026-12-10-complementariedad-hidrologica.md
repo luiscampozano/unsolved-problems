@@ -638,3 +638,29 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 ### Decisiones que necesito de Luis (sesión 3)
 1. **CELEC Sur:** ¿autoriza usar los datos públicos de su página de gráficas de producción (afluentes, turbinados, niveles diarios de Mazar, Molino y Sopladora; es la ref. 52 de Sterl 2026) para el balance de agua de Mazar? Es una fuente pública, pero puede ser la misma que usan los simuladores de DataLab Ec; por la regla de privacidad prefiero preguntar.
 2. **INAMHI:** ¿quiere pedir por el trámite gratuito los caudales mensuales históricos de, por ejemplo, Coca en San Rafael (H0714), Jubones DJ Minas (H0528) y las estaciones del Paute y el Daule? Con eso habría series observadas largas, desde los años 60–70.
+
+---
+
+## Sesión 2b — 2026-12-10 (17:18–19:35): datos de CELEC Sur y anuarios del INAMHI (autorizado por Luis)
+
+### F6 — CELEC Sur (datos públicos de su página de gráficas de producción)
+- **Script:** `f6a_celec_sur.py`. Corre en GitHub Actions, porque el servicio usa el puerto 8443, que no se abre desde mi entorno.
+- **Qué hay:**
+  - energía **diaria** de Mazar, Paute-Molino, Sopladora y Minas San Francisco, y el total de CELEC Sur, de 2010 a 2026;
+  - caudales y cotas **diarios** de 9 puntos de medición (se bajan mes a mes; segunda corrida en curso).
+- **Validación v03** (`f6b_celec_energia.py`): la energía anual de CELEC coincide con la de CENACE con **0,1–1,1 %** de diferencia (bruta frente a neta) en 21 de 24 comparaciones.
+- **Las 3 que no coinciden** son **errores de mi extracción de CENACE** (F1d), no de CELEC:
+  - Mazar 2025: 718 frente a 554 GWh;
+  - Sopladora 2020: 1.978 frente a 2.455;
+  - Sopladora 2025: 3.371 frente a 2.899.
+- **Consecuencia:** la validación de F2 para el Complejo Paute en 2025 usó una energía mal leída (9.627 GWh; el valor correcto según CELEC es 8.995).
+- **Decisión:** desde aquí, la energía del Complejo Paute y de Minas San Francisco se toma de **CELEC Sur**. Es una sola fuente, diaria y homogénea.
+
+### Pre-registro F2 v5 (antes de correr; hora en el commit)
+- **Centrales y energía:**
+  - Complejo Paute (Mazar + Molino + Sopladora, completo desde 2017) y Minas San Francisco (desde 2019);
+  - energía **mensual** de CELEC Sur (F6b), solo meses con ≥ 28 días de dato.
+- **Caudal:** serie maestra (F1c).
+- **Modelo:** el mismo de v4 (tope de turbinas; en Paute, término de embalse Mazar donde haya cota del mes y del mes anterior).
+- **Calibración:** 2017–2021. **Validación:** 2022–2025.
+- **Criterio:** error mensual mediano < 10 % y error anual < 5 %.

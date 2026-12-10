@@ -1,0 +1,169 @@
+central,anio,mes,gwh_celec,x,gwh_modelo,uso,error_pct
+Complejo Paute,2017,2,530.11,63506.93,462.84,cal,-12.69
+Complejo Paute,2017,3,708.87,131262.46,956.65,cal,34.95
+Complejo Paute,2017,4,768.72,144000.00,1049.48,cal,36.52
+Complejo Paute,2017,5,780.90,140740.73,1025.72,cal,31.35
+Complejo Paute,2017,6,715.66,120266.11,876.50,cal,22.47
+Complejo Paute,2017,7,704.25,148800.00,1084.46,cal,53.99
+Complejo Paute,2017,8,681.29,70569.81,514.32,cal,-24.51
+Complejo Paute,2017,9,516.22,56389.98,410.97,cal,-20.39
+Complejo Paute,2017,10,640.19,73315.70,534.33,cal,-16.54
+Complejo Paute,2017,11,517.80,50576.09,368.60,cal,-28.81
+Complejo Paute,2017,12,472.41,49701.27,362.22,cal,-23.32
+Complejo Paute,2019,2,675.09,89269.28,650.60,cal,-3.63
+Complejo Paute,2019,3,752.52,82566.99,601.75,cal,-20.04
+Complejo Paute,2019,4,751.67,88999.79,648.63,cal,-13.71
+Complejo Paute,2019,5,782.05,118678.09,864.93,cal,10.60
+Complejo Paute,2019,6,757.54,144000.00,1049.48,cal,38.54
+Complejo Paute,2019,7,770.32,148800.00,1084.46,cal,40.78
+Complejo Paute,2019,8,743.60,148800.00,1084.46,cal,45.84
+Complejo Paute,2019,9,743.68,79003.35,575.78,cal,-22.58
+Complejo Paute,2019,10,659.74,93144.57,678.84,cal,2.90
+Complejo Paute,2019,11,777.00,80290.40,585.16,cal,-24.69
+Complejo Paute,2019,12,729.14,88236.87,643.07,cal,-11.80
+Complejo Paute,2020,1,842.18,92798.25,676.32,cal,-19.69
+Complejo Paute,2020,2,763.60,72383.02,527.53,cal,-30.92
+Complejo Paute,2020,3,652.52,69186.14,504.23,cal,-22.73
+Complejo Paute,2020,4,557.72,72021.39,524.89,cal,-5.89
+Complejo Paute,2020,5,726.27,148800.00,1084.46,cal,49.32
+Complejo Paute,2020,6,769.37,121968.00,888.91,cal,15.54
+Complejo Paute,2020,7,724.83,136226.40,992.82,cal,36.97
+Complejo Paute,2020,8,819.91,90198.47,657.37,cal,-19.82
+Complejo Paute,2020,9,665.75,73836.58,538.12,cal,-19.17
+Complejo Paute,2020,10,742.54,73324.07,534.39,cal,-28.03
+Complejo Paute,2020,11,510.17,51258.69,373.58,cal,-26.77
+Complejo Paute,2020,12,552.17,60262.14,439.19,cal,-20.46
+Complejo Paute,2021,1,517.81,56295.42,410.28,cal,-20.77
+Complejo Paute,2021,2,538.34,55925.55,407.59,cal,-24.29
+Complejo Paute,2021,3,811.63,116496.35,849.03,cal,4.61
+Complejo Paute,2021,4,758.52,88395.53,644.23,cal,-15.07
+Complejo Paute,2021,5,727.02,148800.00,1084.46,cal,49.17
+Complejo Paute,2021,6,741.05,101808.00,741.98,cal,0.13
+Complejo Paute,2021,7,785.62,148800.00,1084.46,cal,38.04
+Complejo Paute,2021,8,900.77,92902.41,677.08,cal,-24.83
+Complejo Paute,2021,9,681.85,75185.31,547.95,cal,-19.64
+Complejo Paute,2021,10,678.67,86830.67,632.83,cal,-6.76
+Complejo Paute,2021,11,844.04,105192.00,766.64,cal,-9.17
+Complejo Paute,2021,12,856.65,88661.81,646.17,cal,-24.57
+Complejo Paute,2022,1,728.51,70053.71,510.55,val,-29.92
+Complejo Paute,2022,2,488.74,51735.24,377.05,val,-22.85
+Complejo Paute,2022,3,762.85,81875.61,596.71,val,-21.78
+Complejo Paute,2022,4,703.04,79923.66,582.49,val,-17.15
+Complejo Paute,2022,5,698.73,104922.05,764.68,val,9.44
+Complejo Paute,2022,6,708.84,102542.40,747.33,val,5.43
+Complejo Paute,2022,7,792.42,148800.00,1084.46,val,36.85
+Complejo Paute,2022,8,838.77,116227.68,847.07,val,0.99
+Complejo Paute,2022,9,825.58,75584.80,550.87,val,-33.28
+Complejo Paute,2022,10,626.97,66777.65,486.68,val,-22.38
+Complejo Paute,2022,11,639.27,59094.42,430.68,val,-32.63
+Complejo Paute,2022,12,574.11,61325.14,446.94,val,-22.15
+Complejo Paute,2023,1,354.52,37256.04,271.52,val,-23.41
+Complejo Paute,2023,2,313.91,34526.85,251.63,val,-19.84
+Complejo Paute,2023,3,725.03,74142.43,540.35,val,-25.47
+Complejo Paute,2023,4,714.24,80297.30,585.21,val,-18.07
+Complejo Paute,2023,5,844.67,90542.27,659.88,val,-21.88
+Complejo Paute,2023,6,809.00,95896.86,698.90,val,-13.61
+Complejo Paute,2023,7,940.55,120676.80,879.50,val,-6.49
+Complejo Paute,2023,8,737.97,94632.02,689.68,val,-6.54
+Complejo Paute,2023,9,619.94,60588.63,441.57,val,-28.77
+Complejo Paute,2023,10,605.74,66295.70,483.17,val,-20.23
+Complejo Paute,2023,11,233.85,27823.77,202.78,val,-13.28
+Complejo Paute,2023,12,253.44,30844.76,224.80,val,-11.30
+Complejo Paute,2024,1,711.11,77599.28,565.55,val,-20.47
+Complejo Paute,2024,2,648.02,67255.46,490.16,val,-24.36
+Complejo Paute,2024,3,555.12,60480.52,440.78,val,-20.60
+Complejo Paute,2024,4,438.00,49095.51,357.81,val,-18.31
+Complejo Paute,2024,5,566.04,62243.87,453.64,val,-19.86
+Complejo Paute,2024,6,765.62,89405.47,651.59,val,-14.89
+Complejo Paute,2024,7,658.28,68059.93,496.02,val,-24.65
+Complejo Paute,2024,8,604.51,61504.22,448.25,val,-25.85
+Complejo Paute,2024,9,603.39,59822.54,435.99,val,-27.74
+Complejo Paute,2024,10,332.23,33400.52,243.42,val,-26.73
+Complejo Paute,2024,11,188.75,21646.84,157.76,val,-16.42
+Complejo Paute,2024,12,223.61,27975.05,203.88,val,-8.82
+Complejo Paute,2025,1,340.31,39704.26,289.37,val,-14.97
+Complejo Paute,2025,2,556.68,89527.50,652.48,val,17.21
+Complejo Paute,2025,3,780.83,111704.16,814.10,val,4.26
+Complejo Paute,2025,4,810.09,144000.00,1049.48,val,29.55
+Complejo Paute,2025,5,751.86,148800.00,1084.46,val,44.24
+Complejo Paute,2025,6,819.22,137865.60,1004.77,val,22.65
+Complejo Paute,2025,7,1019.15,148800.00,1084.46,val,6.41
+Complejo Paute,2025,8,893.28,106596.62,776.88,val,-13.03
+Complejo Paute,2025,9,828.36,93481.42,681.30,val,-17.75
+Complejo Paute,2025,10,746.91,82905.72,604.22,val,-19.10
+Complejo Paute,2025,11,809.45,93384.00,680.59,val,-15.92
+Complejo Paute,2025,12,638.27,62483.81,455.38,val,-28.65
+Minas San Francisco,2018,11,65.00,18660.96,57.84,cal,-11.01
+Minas San Francisco,2018,12,39.92,13712.66,42.50,cal,6.46
+Minas San Francisco,2019,1,63.83,20951.78,64.94,cal,1.74
+Minas San Francisco,2019,2,104.51,32430.72,100.52,cal,-3.82
+Minas San Francisco,2019,3,124.16,35905.44,111.29,cal,-10.36
+Minas San Francisco,2019,4,108.10,34747.20,107.70,cal,-0.37
+Minas San Francisco,2019,5,84.65,35905.44,111.29,cal,31.48
+Minas San Francisco,2019,6,29.12,34747.20,107.70,cal,269.83
+Minas San Francisco,2019,7,106.64,35422.58,109.79,cal,2.96
+Minas San Francisco,2019,8,98.48,35905.44,111.29,cal,13.01
+Minas San Francisco,2019,9,51.74,15073.20,46.72,cal,-9.69
+Minas San Francisco,2019,10,70.54,21826.73,67.65,cal,-4.09
+Minas San Francisco,2019,11,63.04,18506.88,57.36,cal,-9.01
+Minas San Francisco,2019,12,107.46,35905.44,111.29,cal,3.57
+Minas San Francisco,2020,1,137.07,35905.44,111.29,cal,-18.81
+Minas San Francisco,2020,2,83.30,27144.00,84.13,cal,1.00
+Minas San Francisco,2020,3,125.34,33628.80,104.23,cal,-16.84
+Minas San Francisco,2020,4,116.61,34747.20,107.70,cal,-7.64
+Minas San Francisco,2020,5,113.14,35905.44,111.29,cal,-1.63
+Minas San Francisco,2020,6,91.15,33696.00,104.44,cal,14.58
+Minas San Francisco,2020,7,88.30,33703.20,104.47,cal,18.31
+Minas San Francisco,2020,8,45.25,15475.20,47.97,cal,6.01
+Minas San Francisco,2020,9,48.60,17424.00,54.01,cal,11.12
+Minas San Francisco,2020,10,43.93,13243.20,41.05,cal,-6.56
+Minas San Francisco,2020,11,17.66,8712.00,27.00,cal,52.93
+Minas San Francisco,2020,12,98.31,27751.20,86.02,cal,-12.50
+Minas San Francisco,2021,1,131.86,35905.44,111.29,cal,-15.60
+Minas San Francisco,2021,2,106.17,31718.40,98.31,cal,-7.40
+Minas San Francisco,2021,3,105.61,35905.44,111.29,cal,5.38
+Minas San Francisco,2021,4,118.73,34747.20,107.70,cal,-9.29
+Minas San Francisco,2021,5,157.19,35905.44,111.29,cal,-29.20
+Minas San Francisco,2021,6,96.50,29088.00,90.16,cal,-6.57
+Minas San Francisco,2021,7,94.65,35905.44,111.29,cal,17.58
+Minas San Francisco,2021,8,59.39,17484.00,54.19,cal,-8.76
+Minas San Francisco,2021,9,44.99,14832.00,45.97,cal,2.19
+Minas San Francisco,2021,10,61.19,22543.20,69.87,cal,14.19
+Minas San Francisco,2021,11,78.17,26640.00,82.57,cal,5.62
+Minas San Francisco,2021,12,116.44,35905.44,111.29,cal,-4.42
+Minas San Francisco,2022,1,76.90,25816.80,80.02,val,4.05
+Minas San Francisco,2022,2,137.91,32430.72,100.52,val,-27.11
+Minas San Francisco,2022,3,136.71,35905.44,111.29,val,-18.59
+Minas San Francisco,2022,4,45.15,34747.20,107.70,val,138.55
+Minas San Francisco,2022,5,145.73,35905.44,111.29,val,-23.63
+Minas San Francisco,2022,6,109.80,34747.20,107.70,val,-1.92
+Minas San Francisco,2022,7,119.81,35905.44,111.29,val,-7.11
+Minas San Francisco,2022,8,79.80,30355.20,94.09,val,17.90
+Minas San Francisco,2022,9,35.98,11520.00,35.71,val,-0.77
+Minas San Francisco,2022,10,58.05,17112.00,53.04,val,-8.63
+Minas San Francisco,2022,11,27.83,10008.00,31.02,val,11.45
+Minas San Francisco,2022,12,27.27,10044.00,31.13,val,14.15
+Minas San Francisco,2023,1,113.46,31843.20,98.70,val,-13.01
+Minas San Francisco,2023,2,77.99,22243.20,68.94,val,-11.60
+Minas San Francisco,2023,3,99.34,35905.44,111.29,val,12.02
+Minas San Francisco,2023,4,176.64,34747.20,107.70,val,-39.03
+Minas San Francisco,2023,5,137.11,35905.44,111.29,val,-18.83
+Minas San Francisco,2023,6,113.29,34747.20,107.70,val,-4.94
+Minas San Francisco,2023,7,84.81,25816.80,80.02,val,-5.65
+Minas San Francisco,2023,8,49.39,15326.40,47.51,val,-3.81
+Minas San Francisco,2023,9,16.97,6984.00,21.65,val,27.59
+Minas San Francisco,2023,10,30.01,10936.80,33.90,val,12.97
+Minas San Francisco,2023,11,23.47,9504.00,29.46,val,25.51
+Minas San Francisco,2023,12,79.93,33405.60,103.54,val,29.55
+Minas San Francisco,2024,1,123.07,35905.44,111.29,val,-9.57
+Minas San Francisco,2024,2,87.68,24648.84,76.40,val,-12.86
+Minas San Francisco,2024,3,46.83,29444.54,91.27,val,94.89
+Minas San Francisco,2024,4,103.93,29444.40,91.26,val,-12.19
+Minas San Francisco,2024,5,129.49,35648.02,110.49,val,-14.67
+Minas San Francisco,2024,6,81.81,23757.12,73.64,val,-9.99
+Minas San Francisco,2024,7,56.48,16618.73,51.51,val,-8.80
+Minas San Francisco,2024,8,14.66,7319.47,22.69,val,54.80
+Minas San Francisco,2024,9,12.07,6217.20,19.27,val,59.70
+Minas San Francisco,2024,10,18.76,8176.56,25.34,val,35.09
+Minas San Francisco,2024,11,4.05,4125.60,12.79,val,215.90
+Minas San Francisco,2024,12,44.38,14798.16,45.87,val,3.35
