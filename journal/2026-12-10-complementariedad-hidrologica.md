@@ -841,3 +841,26 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
   - factores de planta de NASA POWER con supuestos simples; el viento andino de NASA POWER no es válido;
   - los perfiles MSR no tienen variación entre años;
   - no se modela cambio en la operación de Mazar ni almacenamiento.
+
+### F7d — OCR de los anuarios escaneados (1963–1992): intento con tiempo acotado, NO se usa
+- **Página de prueba:** 1985, p. 140, estaciones Chimbo DJ Pangor y Chimbo en Bucay. La imagen original es JPEG de 150 ppp, impresa en matriz de puntos.
+- **Preprocesamiento probado:** ampliar ×3–×4, desenfoque gaussiano y umbral de Otsu, luego Tesseract.
+- **Resultado:** la fila de caudal medio mensual sale **parcialmente**.
+  - Valor real (leído a ojo en la imagen): 11.444 · 11.235 · (marzo vacío) · 13.036 · 17.933 · 12.008 · 6.676 · 3.289 · 8.262 · 13.111 · 9.054 · 10.454.
+  - Lo que leyó el OCR: se pierde el primer valor y "13.111 9.054" sale como "19,9054".
+- **Decisión:** la tasa de error es incompatible con la regla "ningún número sin verificación". No se usa OCR. Para 1963–1992 habría que transcribir a mano solo las filas de caudal medio de 5–6 estaciones clave (~180 filas), o pedir los datos digitales al INAMHI.
+
+### F8c — Minas San Francisco (Pacífico sur) y compensación medida en ENERGÍA
+- **Gemelo diario de Minas** (mismo método que F8a-2): Qc = 44 m³/s.
+
+| | Error mensual mediano | Error anual |
+|---|---|---|
+| Calibración | 8,7 % | — |
+| Validación | 15,5 % (**no pasa**) | 2022: +0,8 · 2023: −6,1 · 2024: +7,7 · 2025: −14,4 |
+
+  Es una central de pasada con su propio patrón de paradas; el caudal diario por sí solo explica peor su energía.
+- **¿Compensa Minas al Complejo Paute?** Con los dos gemelos, flota actual, 97 meses de 2018–2026:
+  - correlación de las anomalías mensuales de energía Paute × Minas = **+0,43**: se mueven juntas;
+  - en los meses de déficit de Paute, el excedente de Minas cubre el **3 %** del déficit;
+  - **2024:** déficit de Paute de 2.031 GWh frente a un excedente de Minas de 5 GWh.
+- **Conclusión, ahora en energía y no solo en agua:** la central del Pacífico sur no compensa a Paute. Coincide con el ~6 % estimado en agua ponderada por MW (F4c).
