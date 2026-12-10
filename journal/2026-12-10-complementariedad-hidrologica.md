@@ -864,3 +864,9 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
   - en los meses de déficit de Paute, el excedente de Minas cubre el **3 %** del déficit;
   - **2024:** déficit de Paute de 2.031 GWh frente a un excedente de Minas de 5 GWh.
 - **Conclusión, ahora en energía y no solo en agua:** la central del Pacífico sur no compensa a Paute. Coincide con el ~6 % estimado en agua ponderada por MW (F4c).
+
+### Cierre de la sesión 2c (18:30)
+- Hechos: F8a-2 (gemelo diario de Paute), F8b (MW con meta de confiabilidad, mapa por zona), F8c (Minas San Francisco y compensación en energía) y F7d (OCR probado y descartado).
+- Coca Codo con caudal diario: hay datos de CELEC en la prensa (gráficas de Primicias con fuente CELEC), pero no encontré un servicio público de CELEC Coca Codo como el de CELEC Sur. Queda pendiente.
+- Borrador de la guía para la auditoría de Gemini Hydrogen: `GUIA-AUDITORIA.md`. Solo se usará cuando Luis decida cerrar.
+- Verificación: todos los scripts nuevos se corrieron desde cero y los resultados quedan en `results/`.

@@ -1,4 +1,4 @@
-# Revisión — qué está hecho y qué no (al 2026-12-10, sesión 2b)
+# Revisión — qué está hecho y qué no (al 2026-12-10, sesión 2c)
 
 Autor: Ing. Luis Campozano, MBA · Asistente: Claude (Anthropic) · Auditoría independiente prevista: Gemini Hydrogen.
 Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
@@ -16,6 +16,7 @@ Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
 | F4c | ¿Cuánto compensa? | En meses de déficit amazónico fuerte, el Pacífico cubre en promedio ~6 % del faltante (agua ponderada por MW); techo teórico ~26 % por su poca potencia; ago–dic 2024: 0 % (el Pacífico estaba más seco) | f4c |
 | F6 | CELEC Sur (datos públicos, autorizado por Luis) | Energía diaria por central 2010–2026; coincide con CENACE 0,1–1,1 % (v03) y destapó 3 errores de lectura propios. Caudales y cotas diarios: en descarga | f6a, f6b, f6c |
 | F7 | Anuarios Hidrológicos INAMHI | 52 anuarios oficiales (1963–2016) catalogados; 1994–2013 extraídos (183 estaciones). **Segunda muestra independiente confirma**: Paute × Jubones r de anomalías 0,70 (IC 0,60–0,79), P(sequía conjunta) 0,57; Pacífico norte independiente y ligado a Niño 1+2 | f7a, f7b, f7c |
+| F8 | Gemelo diario del sistema sur y MW (pregunta 3) | Complejo Paute: 6,8 % mensual en validación 2022–2025 (Qc efectivo 105 m³/s). Para cubrir el déficit en ≥ 90 % de los meses (2011–2025): 240 MW firmes, ~420 MW eólicos (mejor sitio, MSR), ~1.130–1.210 MW solares, o ~610 MW de mezcla 50/50. 500 + 500 MW cubrirían ~91 % del déficit de 2024 (MSR; ~55 % con NASA POWER). Minas SF cubre 3 % del déficit de Paute (energía) | f8a, f8b, f8c |
 | F5 parcial | Dónde complementan sol y viento | Solar complementa por temporada en casi todo el país (r mediana −0,56); eólico en franja occidental (mín. −0,84); sep–dic 2024: viento +9 % mediana | f5a, f5b |
 
 ## Hipótesis abiertas (NO son conclusiones)
@@ -23,8 +24,10 @@ Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
 2. **Relación energía/caudal de Agoyán y San Francisco sube 5–19 % desde 2023.** ¿Rehabilitación o cambio de método de medición?
 
 ## No hecho todavía
-- Dimensionar MW de solar, eólico o generación firme para una confiabilidad dada (F5 completo). **Bloqueado** hasta que el gemelo pase su puerta para las centrales con embalse.
-- Anuarios INAMHI 1963–1992: están escaneados (impresión matricial); el OCR directo falla. Requiere preprocesar imagen y validar a ojo.
+- Dimensionamiento a escala de **sistema completo**: falta Coca Codo (sin caudal diario público 2024–2025) y la demanda. Hecho solo para el Complejo Paute (F8).
+- Viento andino: NASA POWER no sirve (Villonaco 0,05 vs 0,51 real); falta Global Wind Atlas con variación interanual.
+- Anuarios INAMHI 1963–1992: escaneados (impresión matricial); OCR probado con preprocesamiento y descartado por errores (ver diario F7d). Opción: transcripción manual de ~180 filas o pedir datos digitales al INAMHI.
+- Guía de auditoría (borrador): `GUIA-AUDITORIA.md`.
 - Coca Codo 2024–2025 mensual oficial (solo hay cifras de prensa, usadas únicamente para verificar).
 - Capítulos 2–4 del Plan Maestro 2023–2032 (descarga bloqueada).
 - Auditoría de Gemini Hydrogen y paper ES/EN (solo al final).
