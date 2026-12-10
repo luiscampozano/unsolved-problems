@@ -8,7 +8,7 @@ Puntos (identificadores 'mrid' que la propia página usa; la central de cada uno
 se deduce de los valores y queda documentada en data/raw/celec_sur/LEEME.md):
   caudal: 30538, 24811, 90537, 650538, 24812   cota: 30031, 24019, 90919, 650919
   unidades/potencia: 30503, 44822, 90503, 650503
-Consultas: tipo 2 = promedio mensual (pointValuesMesAvg) por año, 2010–2026;
+Consultas: pointValuesMesAvg = promedios DIARIOS del mes consultado (se pide mes a mes), 2010–2026;
            tipo 1 = valores crudos de una semana (para ver la estructura);
            cuenca: csrCaudCuenMesAvg; energía diaria/mensual por central (mes a mes).
 Corre en GitHub Actions (el puerto 8443 no es accesible desde el entorno de Claude).
@@ -52,33 +52,46 @@ def fecha_dmy(iso):
 
 resumen = {}
 # 1) estructura: una semana cruda de cada punto
-for m in CAUD + COTA + UNID:
+for m in ([] if (OUT / "crudo_semana_30538.json").exists() else CAUD + COTA + UNID):
     p = {"mrid": m, "fechaInicio": "2024-11-01T05:00:00.000Z", "fechaFin": "2024-11-08T05:00:00.000Z",
          "fecha": "01/11/2024 00:00:00"}
     d = get(f"{H}/sardomcsr/pointValues", p)
     guardar(f"crudo_semana_{m}.json", d)
     resumen[f"crudo_{m}"] = None if d is None else len(d.get("items", []))
-# 2) promedios mensuales, año por año
+# 2) promedios DIARIOS de cada mes (pointValuesMesAvg devuelve los días del mes
+#    que contiene 'fechaInicio'; por eso se consulta mes por mes)
 for m in CAUD + COTA:
     for y in range(2010, 2027):
-        p = {"mrid": m, "fechaInicio": f"{y}-01-01T05:00:00.000Z", "fechaFin": f"{y+1}-01-01T05:00:00.000Z",
-             "fecha": f"01/01/{y} 00:00:00"}
-        d = get(f"{H}/sardomcsr/pointValuesMesAvg", p)
-        if d and d.get("items"):
-            guardar(f"mes_{m}_{y}.json", d)
-            resumen[f"mes_{m}_{y}"] = len(d["items"])
-        time.sleep(0.5)
-# 3) caudales por cuenca (endpoint propio de la página), año por año
+        for mes in range(1, 13):
+            nombre = f"dia_{m}_{y}_{mes:02d}.json"
+            if (OUT / nombre).exists():
+                continue
+            ini = f"{y}-{mes:02d}-01T05:00:00.000Z"
+            fin = f"{y + (mes == 12)}-{mes % 12 + 1:02d}-01T05:00:00.000Z"
+            d = get(f"{H}/sardomcsr/pointValuesMesAvg", {"mrid": m, "fechaInicio": ini, "fechaFin": fin,
+                                                          "fecha": f"01/{mes:02d}/{y} 00:00:00"})
+            if d and d.get("items"):
+                guardar(nombre, d); resumen[nombre] = len(d["items"])
+            time.sleep(0.2)
+# 3) caudal por cuenca (endpoint propio de la página), mes por mes
 for y in range(2010, 2027):
-    p = {"fechaInicio": f"{y}-01-01T05:00:00.000Z", "fechaFin": f"{y+1}-01-01T05:00:00.000Z", "fecha": f"01/01/{y} 00:00:00"}
-    d = get(f"{H}/sardomcsr/csrCaudCuenMesAvg", p)
-    if d and d.get("items"):
-        guardar(f"cuenca_mes_{y}.json", d); resumen[f"cuenca_{y}"] = len(d["items"])
+    for mes in range(1, 13):
+        nombre = f"cuenca_dia_{y}_{mes:02d}.json"
+        if (OUT / nombre).exists():
+            continue
+        ini = f"{y}-{mes:02d}-01T05:00:00.000Z"
+        fin = f"{y + (mes == 12)}-{mes % 12 + 1:02d}-01T05:00:00.000Z"
+        d = get(f"{H}/sardomcsr/csrCaudCuenMesAvg", {"fechaInicio": ini, "fechaFin": fin, "fecha": f"01/{mes:02d}/{y} 00:00:00"})
+        if d and d.get("items"):
+            guardar(nombre, d); resumen[nombre] = len(d["items"])
+        time.sleep(0.2)
 # 4) energía mensual por central (el servicio recibe una fecha)
 for cen, ruta in [("maz", "sardommaz/mazEnerMes"), ("mol", "sardommol/molEnerMes"),
                   ("sop", "sardomsop/sopEnerMes"), ("msf", "sardommsf/msfEnerMes"), ("csr", "sardomcsr/csrEnerMes")]:
     for y in range(2010, 2027):
         for mes in range(1, 13):
+            if (OUT / f"ener_{cen}_{y}_{mes:02d}.json").exists():
+                continue
             d = get(f"{H}/{ruta}", {"fecha": f"01/{mes:02d}/{y} 00:00:00"})
             if d and d.get("items"):
                 guardar(f"ener_{cen}_{y}_{mes:02d}.json", d); resumen[f"ener_{cen}_{y}_{mes:02d}"] = len(d["items"])
