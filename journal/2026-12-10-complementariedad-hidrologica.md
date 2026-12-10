@@ -1,0 +1,280 @@
+# Diario — Complementariedad hidrológica entre vertientes (Ecuador)
+
+**Autor del proyecto:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090)
+**Asistente:** Claude (Anthropic)
+**Carpeta de código:** `problems/hydro-complementarity-ecuador/`
+**Horas:** hora de Ecuador (UTC−5)
+
+---
+
+## Sesión 1 — 2026-12-10 (≈ 13:00–15:30): disección, literatura y hoja de ruta
+
+**En esta sesión no se calculó nada.** Solo se leyó, se ordenó el problema y se planificó.
+Las cifras que aparecen abajo **no son nuestras**: cada una dice de qué fuente viene.
+
+### Regla de privacidad (recordatorio)
+- El modelo, la calibración y los "cerebros" de DataLab Ec y de los simuladores (embalse Mazar y sistema eléctrico) **no se leyeron, copiaron ni usaron**.
+- Este trabajo se arma de cero, con datos públicos y métodos documentados aquí.
+- Los informes de auditoría de Luis a empresas tampoco se usan.
+
+---
+
+## 1. Disección del problema en lenguaje sencillo
+
+### 1.1 Cómo está armado el parque de generación
+
+Piensa en el sistema eléctrico como una **planta con varias líneas de producción** que tienen que entregar, minuto a minuto, exactamente lo que piden los clientes (la *demanda*).
+
+**Central de pasada** (*run-of-river*)
+- Una hidroeléctrica casi sin embalse: turbina el agua que llega en el momento.
+- Es como una línea que trabaja "a pedido del proveedor": si el río trae poco, produce poco, y no tiene bodega.
+- Ejemplos: Coca Codo Sinclair (1.500 MW, la más grande), Agoyán, San Francisco, Sopladora, Minas San Francisco, Delsitanisagua, Toachi-Pilatón.
+
+**Central de embalse**
+- Tiene un lago detrás de la presa que funciona como **bodega de materia prima**: guarda agua de los meses lluviosos para los secos.
+- **Mazar** es el embalse grande del complejo Paute. Aguas abajo, Paute-Molino tiene el embalse Amaluza, que es pequeño.
+- En la vertiente del Pacífico, **Daule-Peripa** (central Marcel Laniado, 213 MW) tiene unos 6.000 millones de m³ (dato de Sterl et al. 2026). Es el embalse más grande del país, pero su central es pequeña.
+
+**Complejo Paute**
+- Es una **cascada** (*cascade*): una central aguas abajo de la otra, que reusa la misma agua.
+- Orden: Mazar → Paute-Molino → Sopladora.
+
+**Térmicas**
+- Queman diésel, búnker o gas.
+- Son la "línea de respaldo" cara y contaminante. Muchas son viejas y no siempre están disponibles.
+
+**Interconexiones**
+- Hay líneas con Colombia y con Perú, que funcionan como **comprar a otra planta** cuando a ti te falta.
+- Colombia también depende del agua, y en sequía regional deja de vender. Eso pasó el 30 de septiembre de 2024.
+- El enlace grande de 1.000 MW con Perú está planificado, no terminado (Sterl et al. 2026, ref. 54).
+
+**Las dos vertientes**
+- Los Andes parten el país en dos. Los ríos del lado oriental van al Amazonas; los del lado occidental van al Pacífico.
+- **Estiaje** (*dry season*, la temporada de poco caudal) en la vertiente amazónica: aproximadamente de **octubre a marzo**. Carvajal et al. (2017) la definen como oct–feb.
+- En la vertiente del Pacífico, la lluvia fuerte cae de enero a mayo.
+
+### 1.2 Qué es la complementariedad hidrológica y cómo se mide
+
+**Complementariedad**
+- Es que cuando un río baja, el otro suba.
+- Analogía: dos proveedores de la misma materia prima con temporadas de cosecha distintas. Si uno cosecha en marzo y el otro en septiembre, tu bodega nunca se vacía.
+
+Formas de medirla (todas con datos mensuales de caudal o de energía):
+
+| Medida | Qué es | Cómo se lee |
+|---|---|---|
+| **Correlación de Pearson** | Qué tanto se mueven juntas dos series (de −1 a +1). | −1: perfectamente opuestas (complementarias). +1: suben y bajan juntas. |
+| **Correlación de Spearman** | Lo mismo, pero con rangos (ordena de menor a mayor). | Menos sensible a meses extremos. |
+| **Correlación de anomalías** | Correlación después de quitar el ciclo estacional promedio. | Distingue dos cosas: "son opuestas por temporada" (lo esperado) y "en un año malo, ¿ambas fallan juntas?" (lo que importa para la seguridad). |
+| **Índice de Beluco** | Combina tres cosas: desfase entre los picos, diferencia entre máximos y mínimos, y diferencia de amplitudes. | Va de 0 (nada complementarias) a 1 (perfectas). |
+| **Complementariedad temporal total κt** (Canales et al., 2020) | Versión del índice de Beluco para series largas, año por año. | Revisado en Jurasz et al. (2020). |
+| **Coeficiente de estabilidad Cstab** (Sterl et al., 2018) | Cuánto se reduce la variabilidad cuando sumas las fuentes. | Si la mezcla es más pareja que cada fuente por separado, hay complementariedad útil. |
+| **Energía firme** (*firm energy*) | La energía que el sistema puede garantizar incluso en el peor período seco registrado. | Es la "capacidad garantizada" de la planta, no la promedio. |
+| **Potencia garantizada P90/P95** | La potencia que se supera el 90 % o el 95 % del tiempo. | Igual idea, en MW. |
+| **LOLE** (*loss of load expectation*) | Número esperado de horas o días al año en que no alcanza la generación para la demanda. | Es la "tasa de pedidos no despachados". |
+
+**Clave:** una correlación estacional negativa **no garantiza** nada en un año seco. Lo que importa es si las **sequías** de ambas vertientes ocurren a la vez. Esa es la pregunta 2 de Luis.
+
+### 1.3 Qué pasó en 2024 y por qué importa
+
+- **2023:** el río Paute trajo poco caudal y el embalse del complejo bajó (Sterl et al. 2026).
+- **2024:** fue todavía más seco. Según Sterl et al. (2026, Fig. 2), **la complementariedad estacional Amazonía–Pacífico desapareció en el sur del país**: el Jubones (Pacífico) también se secó.
+- **Julio de 2024:** CENACE reportó caudales mínimos históricos en Mazar y Minas San Francisco (El Mercurio, 15-08-2024).
+- **Sept–dic 2024:** hubo apagones de hasta 12–14 horas diarias.
+- **Déficit:** Sterl et al. (2026) estiman un déficit de capacidad de **1.210 MW** a fines de 2024. La cifra oficial que citan es 1.298 MW.
+- **Confiabilidad:** Energies (2025) reporta una LOLE de más de 90 días en 2024.
+- **Por qué importa:** el argumento "el Pacífico compensa al Amazonas" sirvió de tranquilizante y **falló justo cuando más se necesitaba**. Además, hoy (oct–dic 2026) el país vuelve a tener estiaje en Paute y un El Niño en curso (Primicias, oct–dic 2026). La pregunta es actual.
+
+### 1.4 Diagrama del flujo
+
+```mermaid
+flowchart LR
+    A[Lluvia<br/>ERA5-Land · CHIRPS · INAMHI] --> B[Caudal por cuenca<br/>CENACE afluentes · GloFAS]
+    E[ENSO<br/>ONI · Niño 1+2 · Modoki] -.influye.-> A
+    B --> C[Energía por central<br/>curva caudal→MWh · embalse]
+    C --> D[Déficit del sistema<br/>demanda − hidro − térmica − importación]
+    D --> F[Capacidad complementaria<br/>solar · eólica · firme<br/>para una LOLE meta]
+    G[Perfiles solar/eólico<br/>NASA POWER · GSA · GWA · ERA5] --> F
+    C -.validar contra.-> H[(Energía mensual<br/>publicada por CENACE)]
+```
+
+---
+
+## 2. Revisión de literatura (fuentes verificadas)
+
+**Leído completo** = abrí y leí el texto entero. **Resumen/página** = solo resumen, página del editor o metadatos (Crossref).
+
+### 2.1 Ecuador: hidroeléctricas, estiaje y 2024
+
+1. **Sterl, Pineda, Mast, Rodríguez, Muñoz, Thiery (2026)**. *Variable renewables fortify Ecuador's power system against recurrences of drought-driven energy crises.* Nature Water 4(5). doi:10.1038/s44221-026-00617-w. Acceso abierto: PMC13197224. **Leído completo** (XML de Europe PMC).
+   - **Qué hace:** usa el modelo abierto REVUB para hibridar el complejo Paute con solar y eólica.
+   - **Datos:** caudales de CELEC para Paute y Jubones; para las otras centrales, informes anuales de CENACE 2012–2024. Perfiles solares y eólicos del dataset MSR (Global Solar Atlas + Global Wind Atlas + ERA5). Período de referencia 2011–2024.
+   - **Resultados:**
+     - escenarios de 367 MW solo solar (S2), 270 MW solar + 270 MW eólica (S3) y 613 + 613 MW (S4);
+     - los meses críticos de 2024 bajan de ocho a menos;
+     - el déficit de capacidad baja de 1.210 a 580 MW (−52 %) y el de energía de 200 a 20 GWh (−90 %) con hibridación y operación prudente;
+     - acuñan el término "**extreme-year synergy**".
+   - **Lo que dice de nuestra pregunta:**
+     - la complementariedad Amazonía–Pacífico existe en años normales (picos desfasados varios meses);
+     - en 2024 desapareció en el sur, pero solo lo **muestra con una figura** (Paute vs Jubones);
+     - no calcula índices multi-cuenca ni probabilidad de co-ocurrencia de sequías;
+     - modela todo con la flota de 2024 y solo hibrida Paute;
+     - Marcel Laniado se modela con S1; las centrales de pasada turbinan todo lo que llega; Toachi-Pilatón no se modela.
+   - **Insumos públicos:** Zenodo doi:10.5281/zenodo.18268875 (CC-BY 4.0), con caudales de Paute, Minas SF, Coca Codo, Delsitanisagua, Daule-Peripa y Agoyán; batimetría; carga; factores de planta solar y eólico.
+   - **Consecuencia para nosotros:** la pregunta 3 (cuánta solar/eólica para 2024) **ya está bastante respondida para Paute**. No debemos repetirla. Nuestra novedad debe estar en otro lado (ver sección 3).
+2. **Carvajal, Anandarajah, Mulugetta, Dessens (2017)**. Climatic Change 144:611–624. doi:10.1007/s10584-017-2055-4. **Leído completo** (PDF de UCL).
+   - **Qué hace:** 10 estaciones en 6 ríos de ambas vertientes; caudales mensuales de CENACE 1971–2000; clima CRU TS; escenarios de cambio climático.
+   - **Resultado:** Paute y Agoyán mantienen producción en un escenario seco de −1 desviación estándar gracias al almacenamiento.
+   - **Lo que no hace:** no calcula complementariedad entre vertientes.
+3. **Carvajal & Li (2019)**. *Challenges for hydropower-based nationally determined contributions: a case study for Ecuador.* Climate Policy. **Leído completo** (PDF de UCL).
+   - La participación hidro en 2050 varía entre 53 % y 81 % según el clima.
+   - *Pendiente:* confirmar el DOI en Crossref.
+4. **Quishpe-Vásquez et al. (2019)**. Int. J. Climatol. 39:3895–3914. doi:10.1002/joc.6047. **Resumen/página.**
+   - 45 estaciones hidrológicas, 1979–2015.
+   - La temperatura del mar del Pacífico y ENSO modulan los caudales estacionales.
+   - El Niño Modoki pesa en feb–abr; el El Niño canónico pesa en jun–ago.
+   - Es la base para la pregunta 2, pero **no** está planteada para energía ni para co-ocurrencia de sequías.
+5. **Guamán, Benalcázar, Córdova-García, Torres (2025)** (ESPOL). Energy Conversion and Management: X 28:101297. doi:10.1016/j.ecmx.2025.101297. **Resumen/página.**
+   - Factores de disponibilidad hidro con Monte Carlo y expansión 2025–2040 con un modelo de 24 barras.
+   - La ruta 100 % renovable sale de menor costo y con menos energía no servida.
+6. **Energies (2025)**. *Reliability assessment of Ecuador's power system.* doi:10.3390/en18123059. **Resumen/página.**
+   - Hidro fue 67,4 % de la mezcla en 2024; LOLE de más de 90 días en 2024; la interconexión con Colombia fue clave.
+7. **Sustainability (2026)**. Modelo LEAP de la crisis 2023–2024. doi:10.3390/su18042112. **Resumen/página.** Déficit de unos 1.200 MW.
+8. **Tapia, Heinemann, Ballari, Zondervan (2022)**. Renewable Energy 189:1176–1193 (versión abierta en ris.utwente.nl). **Resumen/página.**
+   - Sinergias solar/eólica–hidro en Ecuador: 22 subregiones solares y 10 eólicas; datos 1998–2018.
+   - Reportan "fuerte complementariedad espacio-temporal" con el recurso hídrico.
+   - La tesis doctoral (Bremen) existe, pero su PDF está bloqueado desde mi entorno.
+9. **Campo-Carrera, Cedeño-Villarroel et al.** Sistema de apoyo a decisiones del río Guayas / Daule-Peripa, revista Tecnología y Ciencias del Agua (revistatyca.org.mx). **Resumen/página.** Modelo hidrológico horario calibrado 2019–2021; Nash-Sutcliffe de 0,62 (diario) en Daule-Peripa.
+10. **Plan Maestro de Electricidad 2023–2032** (MEM, publicado en agosto de 2024).
+    - Capacidad de 8.247 a 15.651 MW al 2032; 37 centrales.
+    - **No leído aún** en la parte de supuestos sobre la vertiente del Pacífico. Solo vi un resumen y la ubicación del capítulo 1.
+    - **Pendiente para la sesión 2.**
+11. **Prensa, como contexto y no como dato:**
+    - Primicias (2026): los El Niño de 1991-92, 2009-10, 2015-16 y 2023-24 trajeron estiaje al Austro.
+    - El Mercurio (15-08-2024): mínimos históricos en Mazar y Minas SF.
+    - Wikipedia "2024 Ecuador electricity crisis".
+
+### 2.2 Brasil, Colombia y Latinoamérica
+
+12. **Jurasz, Canales, Kies, Guezgouz, Beluco (2020)**. *A review on the complementarity of renewable energy sources.* Solar Energy 195:703–724. doi:10.1016/j.solener.2019.11.087. **Resumen/página.** Es el mapa de métricas (Pearson, Spearman, Beluco, κt, Cstab, etc.).
+13. **Cantão et al. (2017)**. Renewable Energy 101:1215–1225. Mapas de correlación hidro–eólica en Brasil. **Resumen/página.** *Pendiente:* confirmar DOI.
+14. **Complementariedad entre regiones hidro de Brasil** (SciELO, Braz. Arch. Biol. Technol.). Correlaciones de hasta −0,97 entre regiones. **Resumen/página.**
+15. **Borba et al. (2023)**, TU Delft. Hidro + eólica marina para resiliencia a sequías en Brasil. **Resumen/página.**
+16. **Paredes & Ramírez (2017)**, BID. Complementariedad hidro/renovables variables en Colombia. doi:10.18235/0012823. **Resumen/página.**
+17. **Viviescas et al. (2019)**. Renewable and Sustainable Energy Reviews 113. Complementariedad en Latinoamérica. Monografía BID doi:10.18235/0012825. **Resumen/página.**
+
+### 2.3 Datos globales: qué tan buenos son en los Andes
+
+18. **GloFAS-ERA5** (Harrigan et al. 2020; verificación v5 de ECMWF): caudales diarios a 0,05° desde 1979.
+    - Su desempeño **varía mucho entre cuencas** y depende sobre todo de la calidad de la lluvia del reanálisis (Li et al. 2026, HESS 30:6115).
+    - No encontré todavía una evaluación específica en cuencas ecuatorianas.
+    - **Tendremos que validarlo nosotros** contra los caudales de CENACE.
+19. **ERA5 en la sierra.** En el proyecto de corrosividad vimos que ERA5 es más húmedo en la sierra. Es un sesgo esperado también para la lluvia. *Pendiente:* conseguir una referencia publicada para los Andes ecuatorianos.
+
+### 2.4 Qué está hecho y qué no (estado del arte)
+
+| Pregunta | ¿Hecho por otros? | Hueco que queda |
+|---|---|---|
+| ¿Son opuestas en temporada las dos vertientes? | **Sí, cualitativamente** (Sterl 2026; Quishpe-Vásquez 2019). | No hay **índices numéricos multi-cuenca** publicados (correlación de anomalías, κt, Cstab) para las cuencas con centrales. |
+| ¿Se secan a la vez en años malos? | **Parcial:** una figura de 2024 para Paute vs Jubones (Sterl 2026); vínculos ENSO–caudal (Quishpe-Vásquez 2019). | **Probabilidad de co-ocurrencia** de sequías entre cuencas con energía, condicionada a ENSO (ONI, Niño 1+2, Modoki), con series de unos 40 años. |
+| ¿Cuánta solar/eólica para un año como 2024? | **Sí, para Paute** (Sterl 2026, unos 500 MW de cada una); Tapia 2022 mapea zonas complementarias. | **Sistema completo**, con una **meta de confiabilidad** (LOLE) y **muchos años secos** (no solo 2024), además de las zonas que mejor complementan a toda la hidro amazónica (incluido Coca Codo). |
+| ¿Reproduce alguien la energía publicada por CENACE con datos abiertos? | REVUB reproduce Paute contra CELEC. | Ninguna **reconstrucción abierta por central** validada contra la energía mensual publicada por CENACE. |
+| ¿Qué supone el Plan Maestro de la vertiente del Pacífico? | — | **Por leer** (sesión 2). |
+
+---
+
+## 3. Subproblemas candidatos
+
+| # | Subproblema | Qué sería nuevo | Datos | ¿Bastan los públicos? | Prob. de éxito |
+|---|---|---|---|---|---|
+| **SP1** | **"Gemelo público" de la energía mensual por central**: reconstruir la energía mensual de cada hidroeléctrica grande a partir del caudal publicado, y validarla contra la energía publicada por CENACE. | Primera reconstrucción abierta, reproducible y validada por central. Es la base de todo lo demás. | Informes anuales CENACE 2012–2024 (caudal medio mensual y producción por central); insumos REVUB en Zenodo. | Sí, si los informes traen tablas mensuales. Hay que extraerlas de PDF. | **Alta (≈ 80 %)** |
+| **SP2** | **Complementariedad Amazonía–Pacífico medida con datos**: índices por pares de cuencas (Paute, Coca, Pastaza, Zamora vs Daule, Jubones, Toachi), por mes y en años secos, en caudal y en energía. | Primeros índices numéricos multi-cuenca con intervalo de confianza; separa "opuestas por temporada" de "fallan juntas". | SP1 + GloFAS (vía API Open-Meteo Flood, sin clave) 1984–2025 corregido contra CENACE; ERA5-Land y CHIRPS como control. | Sí; el riesgo es la calidad de GloFAS en cuencas andinas pequeñas. | **Media-alta (≈ 70 %)** |
+| **SP3** | **¿Se secan juntas? Sequías y ENSO**: índice de sequía de caudal por cuenca, probabilidad conjunta, y su dependencia de ONI, Niño 1+2 y Modoki. | Probabilidad cuantificada de "año seco simultáneo" y cuánto la sube cada tipo de El Niño. Responde directo a la pregunta 2. | SP2 + índices NOAA. | Sí. | **Media (≈ 65 %)** |
+| **SP4** | **Capacidad complementaria a escala de sistema**: cuánta solar, eólica u otra firme para una LOLE meta en años secos tipo 2024 (y peores), y en qué zonas. | A diferencia de Sterl 2026: todo el sistema (no solo Paute), muchos años secos y meta de confiabilidad explícita. | SP1–SP3 + demanda horaria CENACE + NASA POWER, GSA, GWA, ERA5 o el dataset MSR de Zenodo. | Mayormente; la demanda horaria pública puede ser limitada. | **Media (≈ 50 %)** |
+| SP5 | **Daule-Peripa como bodega estacional**: cuánta energía firme podría mover Marcel Laniado hacia el estiaje amazónico. | Cuantificaría la "compensación" real que sí puede dar el Pacífico. | Niveles y caudales de Daule-Peripa; reglas de operación (riego y agua potable). | Dudoso: la operación multipropósito no es pública. | Baja (≈ 40 %) |
+
+---
+
+## 4. Recomendación: qué atacar primero
+
+**Primero SP1**, como "puerta de calidad". Es justo lo que pidió Luis: *reproducir la energía mensual publicada por CENACE antes de extrapolar.*
+
+- Si no podemos reproducir lo que ya pasó, ningún "año seco hipotético" merece confianza.
+- Es como **calibrar el instrumento antes de medir**.
+
+**Luego SP2 + SP3 juntos.** Son el corazón del paper y responden las preguntas 1 y 2. Esa es la parte donde la literatura deja el hueco más claro.
+
+**SP4 queda como segunda etapa**, y solo si SP1–SP3 salen bien. Debe diferenciarse explícitamente de Sterl 2026 y usar sus insumos abiertos como punto de comparación.
+
+---
+
+## 5. Hoja de ruta (fases, criterio de "hecho" y tiempos)
+
+Tiempos estimados: **horas de sesión de Claude** y **horas-máquina de GitHub Actions**. Tope de 8 máquinas a la vez para este problema.
+
+| Fase | Qué se hace | Criterio de "hecho" | Claude | Actions |
+|---|---|---|---|---|
+| **F0** Inventario y descarga | Bajar al repo: informes anuales CENACE 2012–2024 (PDF), insumos REVUB (Zenodo), ONI y Niño 1+2 (NOAA), GloFAS por toma de central (Open-Meteo Flood). El sitio de CENACE no responde desde mi entorno, así que la descarga corre en Actions. | Cada archivo con URL, fecha de descarga y hash en `data/FUENTES.md`. | 2–3 h | ≈ 1 h (1–2 máquinas) |
+| **F1** Digitalizar tablas | Extraer de los PDF el caudal medio mensual y la producción mensual por central (pdfplumber o camelot). | Las sumas por central cuadran con los totales del propio informe (error < 0,5 %); cada número de tabla tiene su página de origen. | 4–6 h | < 1 h |
+| **F2** Gemelo público (SP1) | Curva caudal→energía por central (física simple ρ·g·Q·H·η con tope de turbinado, más el embalse en Paute y Daule). Se calibra con 2012–2019 y se valida con 2020–2024 **sin tocar**. | Error mensual mediano < 10 % y anual < 5 % en los años de validación, en las centrales que suman ≥ 80 % de la energía hidro. Los meses con salidas forzadas (p. ej. erosión en Coca Codo) se marcan, no se esconden. | 4–6 h | 1–2 h |
+| **F3** Series largas | GloFAS 1984–2025 en cada toma, con corrección de sesgo por cuantiles contra los caudales de CENACE; contraste con ERA5-Land y CHIRPS. | KGE mensual ≥ 0,5 en validación en la mayoría de las tomas; donde no se cumpla, esa cuenca se excluye de las estadísticas largas. | 5–7 h | 8 máquinas × ≈ 0,5 h |
+| **F4** Complementariedad, sequías y ENSO (SP2 + SP3) | Índices (Pearson y Spearman de anomalías, κt, Cstab), índice de sequía por cuenca, probabilidad conjunta, condicionamiento a ENSO. | Cada número con intervalo de confianza por bootstrap y su script; los resultados con datos observados (2012–2024) y con series largas se reportan por separado. | 4–6 h | 1–2 h |
+| **F5** Capacidad complementaria (SP4, opcional) | Balance horario con perfiles solar y eólico por zona; Monte Carlo sobre unos 40 años hidrológicos; LOLE meta. | Reproduce el orden de magnitud del déficit de 2024 (≈ 1.200 MW) antes de dimensionar; se compara con los escenarios de Sterl 2026. | 6–8 h | 8 máquinas × 1–2 h |
+| **F6** Guía de auditoría, revisión y paper | REVIEW.md, guía para Gemini Hydrogen, respuesta a la auditoría, paper ES/EN en LaTeX. | Gemini audita y todo hallazgo queda respondido; los PDF compilan sin advertencias. | 6–8 h | < 1 h |
+
+**Total estimado:** unas **31–44 h de Claude** y unas **15–30 horas-máquina** de Actions, sin pasar nunca de 8 máquinas simultáneas. Sin F5 baja a unas 25–36 h de Claude.
+
+Oracle no hace falta por ahora: todo cabe en Actions.
+
+---
+
+## 6. Recursos
+
+**Datos y fuentes**
+
+| Dato | Fuente | Formato | ¿Digitalizar PDF? |
+|---|---|---|---|
+| Caudal y producción mensual por central 2012–2024 | CENACE, informes anuales (cenace.gob.ec/biblioteca) | PDF | **Sí** |
+| Caudales de 6 centrales 2011–2024 (Paute, Minas SF, Coca Codo, Delsitanisagua, Daule-Peripa, Agoyán), batimetría, carga, factores de planta solar/eólica | Zenodo 10.5281/zenodo.18268875 (Sterl, CC-BY 4.0) | XLSX | No |
+| Caudal diario 1984–2025 | GloFAS v4 vía API Open-Meteo Flood (sin clave) o EWDS de Copernicus | JSON / NetCDF | No |
+| Lluvia | ERA5-Land (Open-Meteo), CHIRPS (UCSB), anuarios INAMHI | NetCDF / JSON / PDF | INAMHI: sí, si hace falta |
+| ENSO | NOAA ONI, Niño 1+2 (ERSSTv5), índice Modoki (JAMSTEC) | TXT | No |
+| Solar y eólica | NASA POWER, Global Solar Atlas, Global Wind Atlas, ERA5; dataset MSR (Zenodo 10.5281/zenodo.10650822) | CSV / GeoTIFF / RAR | No |
+| Supuestos de planificación | Plan Maestro de Electricidad 2023–2032 | PDF | Solo leer |
+
+**Herramientas:** Python (numpy, pandas, scipy, xarray, pdfplumber o camelot, matplotlib) y GitHub Actions con el mismo patrón de 8 shards que en corrosividad.
+
+**Lo que Claude necesita de Luis:** nada obligatorio por ahora. Si el sitio de CENACE también bloquea a GitHub Actions, Claude pediría que Luis baje a mano los informes anuales (son públicos) y los suba.
+
+---
+
+## 7. Riesgos y plan B
+
+| Riesgo | Efecto | Plan B |
+|---|---|---|
+| Series de caudal cortas (CENACE en línea solo desde unos 2012) | Pocos años secos para estadística | Extender con GloFAS corregido (F3), reportado aparte. Carvajal 2017 cita caudales CENACE desde 1971: buscar si hay informes viejos públicos. |
+| Informes solo en PDF, con formato que cambia de un año a otro | Digitalización lenta | Extracción semiautomática más un control de sumas; insumos REVUB como respaldo para 6 centrales. |
+| Algunos años solo traen el caudal medio anual (lo advierte Sterl 2026) | Huecos mensuales | Marcar los años; no rellenarlos para los índices observados; usar GloFAS solo como serie larga separada. |
+| Cambios en el parque (Sopladora 2016, Coca Codo 2016, Minas SF y Delsitanisagua 2019, Toachi 2025) | Comparaciones injustas entre años | Trabajar en **caudal** (no cambia con el parque) y en energía con "parque fijo 2024". |
+| Salidas forzadas (erosión del Coca, sedimentos) | Energía baja que no es sequía | Excluir esos meses del ajuste caudal→energía y documentarlos. |
+| Sesgo húmedo de ERA5 y GloFAS en la sierra | Caudales simulados inflados | Corregir contra caudal observado; nunca usar GloFAS sin corregir para conclusiones. |
+| cenace.gob.ec inaccesible por TLS desde el sandbox | No se puede descargar aquí | Descargar desde Actions; si falla, pedirle los PDF a Luis. |
+| Que SP2–SP3 confirmen lo que ya mostró Sterl | Novedad menor | Novedad en la **cuantificación** (probabilidades, intervalos, multi-cuenca, ENSO por tipo), que nadie publicó. |
+
+---
+
+## 8. Calculado / supuesto / hipotético (al cierre de la sesión 1)
+
+- **Calculado por nosotros:** nada todavía.
+- **Supuesto:**
+  - que los informes anuales de CENACE traen caudal y producción mensual por central (Sterl 2026 dice que sí, con huecos);
+  - que GloFAS corregido sirve para extender las series.
+- **Hipotético:**
+  - que la complementariedad estacional se rompe en años El Niño de tipo "Pacífico central";
+  - que Daule-Peripa podría aportar energía firme en el estiaje amazónico.
+
+## 9. Próximos pasos (sesión 2, cuando Luis apruebe)
+
+1. Leer los supuestos del Plan Maestro sobre la vertiente del Pacífico.
+2. F0: workflow de descarga (CENACE, Zenodo, NOAA, Open-Meteo Flood).
+3. F1: digitalizar el informe CENACE 2024 como piloto.
