@@ -1,0 +1,33 @@
+central,anio,uso,gwh_cenace,gwh_modelo,nota,error_pct
+Agoyán,2018,cal,912.12,927.26,,1.66
+Agoyán,2019,cal,988.23,995.58,,0.74
+Agoyán,2020,cal,945.55,938.09,,-0.79
+Agoyán,2021,cal,1030.30,1029.05,,-0.12
+Agoyán,2022,cal,901.10,887.31,,-1.53
+Agoyán,2023,val,962.81,886.63,,-7.91
+Agoyán,2024,val,830.53,800.97,,-3.56
+Agoyán,2025,val,1094.49,1012.56,,-7.49
+San Francisco,2018,cal,962.33,1121.07,,16.49
+San Francisco,2021,cal,1338.55,1243.90,,-7.07
+San Francisco,2022,cal,1137.17,1073.08,,-5.64
+San Francisco,2023,val,1271.09,1072.07,,-15.66
+San Francisco,2024,val,1126.23,968.94,,-13.97
+San Francisco,2025,val,1405.30,1223.78,,-12.92
+Coca Codo Sinclair,2021,cal,6599.58,6892.56,,4.44
+Coca Codo Sinclair,2022,cal,6828.15,6535.17,,-4.29
+Coca Codo Sinclair,2023,val,8032.90,6704.22,,-16.54
+Delsitanisagua,2021,cal,835.75,837.00,,0.15
+Delsitanisagua,2022,cal,755.17,753.92,,-0.17
+Delsitanisagua,2024,val,831.62,714.85,,-14.04
+Delsitanisagua,2025,val,797.79,800.11,,0.29
+Marcel Laniado,2021,cal,1052.04,1052.04,,0.00
+Marcel Laniado,2023,val,1122.82,1495.20,,33.16
+Marcel Laniado,2024,val,1003.57,1110.72,,10.68
+Marcel Laniado,2025,val,1267.26,1025.97,,-19.04
+Complejo Paute,2018,cal,7705.08,7930.45,,2.92
+Complejo Paute,2019,cal,8750.97,9404.92,,7.47
+Complejo Paute,2021,cal,8815.29,8984.36,,1.92
+Complejo Paute,2022,cal,8362.79,7314.41,,-12.54
+Complejo Paute,2023,val,7130.92,6412.40,,-10.08
+Complejo Paute,2024,val,6274.80,4945.11,,-21.19
+Complejo Paute,2025,val,9626.88,9691.27,,0.67

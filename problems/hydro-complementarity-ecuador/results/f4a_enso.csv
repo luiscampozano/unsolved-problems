@@ -1,0 +1,85 @@
+central,vertiente,indice,desfase_meses,n,r
+Paute natural,Amazonía,oni,0,168,0.021
+Paute natural,Amazonía,oni,1,168,0.016
+Paute natural,Amazonía,oni,2,168,0.009
+Paute natural,Amazonía,oni,3,168,-0.002
+Paute natural,Amazonía,oni,4,168,-0.017
+Paute natural,Amazonía,oni,5,168,-0.026
+Paute natural,Amazonía,oni,6,168,-0.040
+Paute natural,Amazonía,n12_anom,0,168,0.035
+Paute natural,Amazonía,n12_anom,1,168,0.021
+Paute natural,Amazonía,n12_anom,2,168,0.023
+Paute natural,Amazonía,n12_anom,3,168,0.015
+Paute natural,Amazonía,n12_anom,4,168,0.010
+Paute natural,Amazonía,n12_anom,5,168,-0.007
+Paute natural,Amazonía,n12_anom,6,168,-0.028
+Coca Codo Sinclair,Amazonía,oni,0,96,-0.219
+Coca Codo Sinclair,Amazonía,oni,1,96,-0.207
+Coca Codo Sinclair,Amazonía,oni,2,96,-0.168
+Coca Codo Sinclair,Amazonía,oni,3,96,-0.103
+Coca Codo Sinclair,Amazonía,oni,4,96,-0.012
+Coca Codo Sinclair,Amazonía,oni,5,96,0.091
+Coca Codo Sinclair,Amazonía,oni,6,96,0.182
+Coca Codo Sinclair,Amazonía,n12_anom,0,96,-0.077
+Coca Codo Sinclair,Amazonía,n12_anom,1,96,-0.111
+Coca Codo Sinclair,Amazonía,n12_anom,2,96,-0.137
+Coca Codo Sinclair,Amazonía,n12_anom,3,96,-0.145
+Coca Codo Sinclair,Amazonía,n12_anom,4,96,-0.155
+Coca Codo Sinclair,Amazonía,n12_anom,5,96,-0.086
+Coca Codo Sinclair,Amazonía,n12_anom,6,96,-0.011
+Agoyán,Amazonía,oni,0,168,0.073
+Agoyán,Amazonía,oni,1,168,0.082
+Agoyán,Amazonía,oni,2,168,0.085
+Agoyán,Amazonía,oni,3,168,0.080
+Agoyán,Amazonía,oni,4,168,0.066
+Agoyán,Amazonía,oni,5,168,0.051
+Agoyán,Amazonía,oni,6,168,0.032
+Agoyán,Amazonía,n12_anom,0,168,0.078
+Agoyán,Amazonía,n12_anom,1,168,0.059
+Agoyán,Amazonía,n12_anom,2,168,0.058
+Agoyán,Amazonía,n12_anom,3,168,0.075
+Agoyán,Amazonía,n12_anom,4,168,0.069
+Agoyán,Amazonía,n12_anom,5,168,0.049
+Agoyán,Amazonía,n12_anom,6,168,0.035
+Delsitanisagua,Amazonía,oni,0,84,-0.052
+Delsitanisagua,Amazonía,oni,1,84,-0.015
+Delsitanisagua,Amazonía,oni,2,84,-0.001
+Delsitanisagua,Amazonía,oni,3,84,-0.018
+Delsitanisagua,Amazonía,oni,4,84,-0.038
+Delsitanisagua,Amazonía,oni,5,84,-0.041
+Delsitanisagua,Amazonía,oni,6,84,-0.036
+Delsitanisagua,Amazonía,n12_anom,0,84,-0.152
+Delsitanisagua,Amazonía,n12_anom,1,84,-0.077
+Delsitanisagua,Amazonía,n12_anom,2,84,-0.031
+Delsitanisagua,Amazonía,n12_anom,3,84,-0.050
+Delsitanisagua,Amazonía,n12_anom,4,84,-0.026
+Delsitanisagua,Amazonía,n12_anom,5,84,-0.003
+Delsitanisagua,Amazonía,n12_anom,6,84,-0.010
+Daule-Peripa,Pacífico,oni,0,168,0.448
+Daule-Peripa,Pacífico,oni,1,168,0.388
+Daule-Peripa,Pacífico,oni,2,168,0.311
+Daule-Peripa,Pacífico,oni,3,168,0.233
+Daule-Peripa,Pacífico,oni,4,168,0.165
+Daule-Peripa,Pacífico,oni,5,168,0.110
+Daule-Peripa,Pacífico,oni,6,168,0.062
+Daule-Peripa,Pacífico,n12_anom,0,168,0.590
+Daule-Peripa,Pacífico,n12_anom,1,168,0.620
+Daule-Peripa,Pacífico,n12_anom,2,168,0.562
+Daule-Peripa,Pacífico,n12_anom,3,168,0.487
+Daule-Peripa,Pacífico,n12_anom,4,168,0.414
+Daule-Peripa,Pacífico,n12_anom,5,168,0.338
+Daule-Peripa,Pacífico,n12_anom,6,168,0.253
+Minas San Francisco,Pacífico,oni,0,84,-0.128
+Minas San Francisco,Pacífico,oni,1,84,-0.089
+Minas San Francisco,Pacífico,oni,2,84,-0.066
+Minas San Francisco,Pacífico,oni,3,84,-0.061
+Minas San Francisco,Pacífico,oni,4,84,-0.058
+Minas San Francisco,Pacífico,oni,5,84,-0.053
+Minas San Francisco,Pacífico,oni,6,84,-0.056
+Minas San Francisco,Pacífico,n12_anom,0,84,-0.120
+Minas San Francisco,Pacífico,n12_anom,1,84,-0.043
+Minas San Francisco,Pacífico,n12_anom,2,84,-0.003
+Minas San Francisco,Pacífico,n12_anom,3,84,-0.020
+Minas San Francisco,Pacífico,n12_anom,4,84,0.016
+Minas San Francisco,Pacífico,n12_anom,5,84,0.009
+Minas San Francisco,Pacífico,n12_anom,6,84,-0.000

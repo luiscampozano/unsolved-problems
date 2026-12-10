@@ -281,7 +281,7 @@ Oracle no hace falta por ahora: todo cabe en Actions.
 
 ---
 
-## Sesión 2 — 2026-12-10 (15:34–≈18:45): datos públicos, digitalización y primera "puerta de calidad"
+## Sesión 2 — 2026-12-10 (15:34–19:35): datos públicos, digitalización, gemelo, series largas e índices
 
 Luis aprobó la hoja de ruta y dio 4 horas. Se hizo F0, F1 y un piloto de F2.
 
@@ -373,3 +373,19 @@ Luis aprobó la hoja de ruta y dio 4 horas. Se hizo F0, F1 y un piloto de F2.
 2. Conseguir el caudal de Coca Codo 2024–2025 (CELEC, reportes diarios de CENACE o, en último caso, GloFAS corregido).
 3. Gemelo F2 v2, con los cambios declarados antes de correr: tope de turbinas en todas las centrales, exclusión de meses con indisponibilidad publicada y calibración solo con energía bruta.
 4. Si F2 v2 pasa la puerta, F3 (series largas con GloFAS) y F4 (índices).
+
+### Pre-registro del gemelo F2 v2 (escrito a las 16:05, ANTES de correrlo)
+Cambios respecto de v1, decididos por razones físicas o de consistencia, no por el resultado:
+1. **Una sola definición de energía:** solo la energía **neta** de los anexos de Producción (Parte 2/3). Se descartan los valores que venían de la tabla de factor de planta en MWh (bruta), como el de Delsitanisagua 2023.
+2. **Tope de turbinas en todas las centrales,** incluidas las de embalse: Marcel Laniado 408 m³/s; Complejo Paute 200 m³/s (caudal de diseño de Paute-Molino, por donde pasa toda el agua del complejo). Los valores salen de los insumos públicos de Sterl 2026.
+3. **Calibración y validación sin cambios:** calibración ≤ 2022; validación 2023, 2024 y 2025.
+4. **No** se excluyen años por indisponibilidad: no hay una fuente anual homogénea de indisponibilidad por central. Queda como limitación.
+Criterio de "hecho": igual que antes, error anual < 5 % en validación.
+
+### F3 — cambio de regla de selección de celda GloFAS (16:15, declarado aquí)
+- **Qué pasó:** con la regla v1 (máximo KGE sin corregir), en **Paute natural** se eligió una celda en la **esquina** de la ventana (−2,825; −78,825), a unos 35 km de la presa. Es muy probable que esté en otra cuenca: el KGE sin corregir fue de 0,12 y la correlación de anomalías en calibración, 0,47.
+- **Por qué falla:** el KGE sin corregir premia que la celda tenga una media parecida, no que siga el mismo ritmo que el río.
+- **Regla v2 (física, no ajustada al resultado):**
+  - entre las celdas con media entre 0,5× y 2× la observada, elegir la de **mayor correlación de Pearson mensual** en calibración;
+  - se excluyen las celdas del borde de la ventana.
+- **Aviso honesto:** ya había visto la validación de Paute con la regla v1 (KGE corregido 0,78; error en 2024 de +32 %). Para las otras seis centrales, la regla v2 se aplica sin haber visto su validación.
