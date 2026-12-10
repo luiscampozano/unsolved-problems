@@ -21,10 +21,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
       - run: pip install -r problems/hydro-complementarity-ecuador/requirements.txt
       - name: ejecutar
         working-directory: problems/hydro-complementarity-ecuador
         run: ${{ inputs.comando }}
+      - name: PDF crudos de CENACE como Release (no van al git)
+        working-directory: problems/hydro-complementarity-ecuador
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          if ls data/raw/cenace/pdf/*.pdf >/dev/null 2>&1; then
+            gh release view datos-cenace >/dev/null 2>&1 || gh release create datos-cenace --title "Datos crudos públicos: CENACE (complementariedad hidrológica)" --notes "PDF públicos descargados de cenace.gob.ec/biblioteca. Hash SHA-256 en problems/hydro-complementarity-ecuador/data/raw/registro.csv" --latest=false
+            gh release upload datos-cenace data/raw/cenace/pdf/*.pdf --clobber
+          fi
       - name: guardar
         working-directory: problems/hydro-complementarity-ecuador
         run: |

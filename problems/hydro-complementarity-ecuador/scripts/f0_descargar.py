@@ -74,36 +74,40 @@ def bajar(url, dest, nota=""):
 
 
 def cenace():
-    import urllib3
+    """Informes anuales e informes operativos anuales de CENACE.
+    La página /biblioteca/ lista los documentos con un gestor de descargas
+    (download.php?id=N); se toman los títulos 'Informe Anual' e
+    'Informe Operativo Anual'. Los PDF van a data/raw/cenace/pdf/ (fuera de git,
+    se publican como Release); el texto extraído (pdftotext -layout) va a
+    data/raw/cenace/txt/ (en git)."""
+    import html, subprocess, urllib3
     urllib3.disable_warnings()
     d = RAW / "cenace"
-    d.mkdir(parents=True, exist_ok=True)
-    paginas = ["https://www.cenace.gob.ec/biblioteca/",
-               "https://www.cenace.gob.ec/informe-anual/",
-               "https://www.cenace.gob.ec/informes-anuales/"]
-    enlaces = set()
-    for p in paginas:
+    (d / "pdf").mkdir(parents=True, exist_ok=True)
+    (d / "txt").mkdir(parents=True, exist_ok=True)
+    p = "https://www.cenace.gob.ec/biblioteca/"
+    r, _ = get(p)
+    lista = [(int(i), html.unescape(x).strip()) for i, x in
+             re.findall(r'download\.php\?id=(\d+)&(?:amp;)?force=0" title="Ver ([^"]+)"', r.text)]
+    sel = [(i, x) for i, x in lista
+           if re.search(r"informe (operativo )?anual", x, re.I)
+           and not re.search(r"LOTAIP|cuentas|certificado", x, re.I)]
+    with open(d / "catalogo_biblioteca.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["id", "titulo"]); w.writerows(sel)
+    print(len(lista), "documentos en la biblioteca;", len(sel), "informes anuales/operativos")
+    for i, x in sel:
+        nombre = re.sub(r"[^0-9A-Za-z]+", "_", x).strip("_") + f"__id{i}.pdf"
+        dest = d / "pdf" / nombre
+        u = f"https://www.cenace.gob.ec/wp-content/plugins/download-monitor/download.php?id={i}&force=1"
         try:
-            r, _ = get(p)
+            bajar(u, dest, x)
         except Exception as e:
-            print("sin acceso", p, e)
-            continue
-        (d / ("pagina_" + re.sub(r"\W+", "_", p)[-40:] + ".html")).write_bytes(r.content)
-        for h in re.findall(r'href=["\']([^"\']+)["\']', r.text, flags=re.I):
-            u = urljoin(p, h)
-            if u.lower().endswith(".pdf"):
-                enlaces.add(u)
-    (d / "enlaces_pdf.txt").write_text("\n".join(sorted(enlaces)))
-    anuales = sorted(u for u in enlaces if re.search(r"informe[-_ ]?anual", unquote(u), re.I))
-    # el de 2024 lo cita Sterl et al. (2026), ref. 51
-    anuales.append("https://www.cenace.gob.ec/wp-content/uploads/downloads/2025/04/"
-                   "Informe-Anual-CENACE-2024-vf-1-88_c.pdf")
-    print(len(enlaces), "PDF en las páginas;", len(set(anuales)), "parecen informes anuales")
-    for u in sorted(set(anuales)):
-        try:
-            bajar(u, d / Path(unquote(u)).name.replace(" ", "_"))
-        except Exception as e:
-            print("FALLÓ", u, e)
+            print("FALLÓ", i, x, e); continue
+        if dest.read_bytes()[:4] != b"%PDF":
+            print("NO ES PDF", dest.name); continue
+        t = d / "txt" / (dest.stem + ".txt")
+        if not t.exists():
+            subprocess.run(["pdftotext", "-layout", str(dest), str(t)], check=False)
 
 
 def zenodo():
