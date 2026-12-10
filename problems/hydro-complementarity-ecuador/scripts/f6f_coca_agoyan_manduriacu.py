@@ -98,3 +98,17 @@ print("\n3) 2024, GWh: déficit frente a la mediana mensual")
 print(y["deficit"].round(0).to_string()); print("totales déficit:", y["deficit"].sum().round(0).to_dict())
 print("excedente Manduriacu 2024:", round(y["excedente"].get("Manduriacu", pd.Series(dtype=float)).sum(), 1))
 print("años por central:", em.groupby("central").anio.agg(["min", "max", "nunique"]).to_dict("index"))
+
+# 4) caudal mensual de Coca Codo en 2024 frente a la mediana 2017–2025 (descriptivo, no pre-registrado)
+q = d.q_coca.dropna(); q = q[q > 0]
+mm = q.resample("MS").mean()
+ref = mm[(mm.index.year >= 2017) & (mm.index.year <= 2025)]
+clim = ref.groupby(ref.index.month).median()
+y4 = mm[mm.index.year == 2024]
+t = pd.DataFrame({"q_2024": y4.values, "mediana_2017_2025": clim.reindex(y4.index.month).values}, index=y4.index.month)
+t["razon"] = t.q_2024 / t.mediana_2017_2025
+t.to_csv(BASE / "results/f6f_coca_2024_mensual.csv", float_format="%.2f")
+print("\n4) Coca Codo 2024 (m³/s)\n", t.round(2).to_string())
+print(f"media 2024 = {q[q.index.year == 2024].mean():.1f} m³/s; media 2017–2025 = {q[(q.index.year >= 2017) & (q.index.year <= 2025)].mean():.1f}; "
+      f"días de 2024 bajo 100 m³/s = {(q[q.index.year == 2024] < 100).sum()}; mínimo 2024 = {q[q.index.year == 2024].min():.1f} "
+      f"({q[q.index.year == 2024].idxmin():%Y-%m-%d})")

@@ -876,3 +876,9 @@ Figura `results/fig05_paute_cuatro_fuentes.png`. Cada fuente como fracción de s
 - Otros datos encontrados: informe anual CENACE 2024 da Coca Codo 2024 = 274,88 m³/s vs 294,28 histórico 2011–2024 (0,93); anuarios INAMHI traen niveles diarios (no caudales) de "Coca en San Rafael" (H714) — se podrían convertir con aforos, queda como opción.
 - Descartado por método: no se usan trazas de error de servidores ni código de repositorios ajenos; solo páginas y servicios publicados.
 - Reglas pre-registradas para F6f (antes de ver datos): ver docstring de scripts/f6f_coca_agoyan_manduriacu.py (validación < 10 % contra CENACE; pares diarios como F6d; déficit 2024 en energía).
+- Resultados F6f (run de Actions 48672297739; 1.522 archivos):
+  - Cobertura diaria: Coca Codo 2016-06 → 2026-12; Agoyán 2016-02 →; Manduriacu 2017-08 →.
+  - Regla 1 PASA: Coca CELEC vs CENACE, 84 meses, mediana |dif| 0,2 %, r = 1,00. Media 2024 = 275,1 vs 274,88 de CENACE.
+  - Regla 2: Coca–Mazar r 0,57 (0,51–0,62), P 0,53 (0,46–0,59); Coca–Agoyán r 0,69, P 0,57; Mazar–Manduriacu r 0,37, P 0,39; Coca–Manduriacu r 0,19 (0,11–0,26), P 0,32 (0,26–0,35).
+  - Regla 3 (energía 2024, déficit frente a mediana mensual): Paute-Molino 1.405 GWh, Coca Codo 602, Agoyán 156; excedente de Manduriacu 22 GWh. Ojo: parte del déficit de Coca en abr–may no es hidrológico (caudal normal esos meses: posibles paradas por sedimentos o mantenimiento).
+  - Coca 2024 mes a mes: ene–jun normal o alto; jul 0,82, ago 0,58, sep 0,57, oct 0,76, nov 0,61, dic 0,82 de la mediana 2017–2025; mínimo 84,5 m³/s el 2024-11-13.
