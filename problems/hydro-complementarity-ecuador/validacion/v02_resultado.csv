@@ -1,0 +1,5 @@
+central,anio,uso,gwh_cenace,gwh_modelo_solo_caudal,cota_dic_anterior,cota_dic,dV_hm3,c_gwh_por_m3s_h,gwh_almacen,gwh_modelo_con_almacen,err_solo_caudal_pct,err_con_almacen_pct
+Complejo Paute,2023,val,7130.92,6066.52,2120.26,2141.96,120.52,0.01,-239.79,5826.73,-14.93,-18.29
+Complejo Paute,2024,val,6274.80,4678.38,2141.96,2126.22,-91.07,0.01,181.19,4859.57,-25.44,-22.55
+Marcel Laniado,2023,val,1122.82,1501.26,71.42,73.01,275.74,0.00,-31.71,1469.55,33.70,30.88
+Marcel Laniado,2024,val,1003.57,1050.13,73.01,73.17,28.68,0.00,-3.30,1046.83,4.64,4.31

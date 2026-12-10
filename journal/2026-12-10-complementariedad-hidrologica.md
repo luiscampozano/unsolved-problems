@@ -278,3 +278,98 @@ Oracle no hace falta por ahora: todo cabe en Actions.
 1. Leer los supuestos del Plan Maestro sobre la vertiente del Pacífico.
 2. F0: workflow de descarga (CENACE, Zenodo, NOAA, Open-Meteo Flood).
 3. F1: digitalizar el informe CENACE 2024 como piloto.
+
+---
+
+## Sesión 2 — 2026-12-10 (15:34–≈18:45): datos públicos, digitalización y primera "puerta de calidad"
+
+Luis aprobó la hoja de ruta y dio 4 horas. Se hizo F0, F1 y un piloto de F2.
+
+### Plan Maestro (pendiente de la sesión 1)
+- **PME 2023–2032, capítulo 1** (leído completo; PDF alojado por Teleamazonas):
+  - **no** afirma de forma explícita que la vertiente del Pacífico compense a la amazónica;
+  - menciona un estudio de CELEC (2017) de "potencial eólico **complementario**" al estiaje hidroeléctrico: unos 500 MW en la Costa y algunos sitios de la Sierra;
+  - pide 400 MW de "generación firme" térmica desde octubre de 2024 y otros 300 MW desde octubre de 2025.
+- **PME anterior, capítulo 4** (recursosyenergia.gob.ec; leído por WebFetch, solo la primera mitad):
+  - modela la hidrología con SDDP/OPTGEN y unos 100 escenarios hidrológicos equiprobables;
+  - exige un 10 % de reserva de energía en hidrología seca (90 % de probabilidad de excedencia).
+- **Los capítulos 2–4 del PME 2023–2032** no están disponibles para descarga (HTTP 403). Queda pendiente.
+- **CENACE sí lo afirma**, en el Informe Anual 2024 (p. 73): "*se puede apreciar la cuasi complementariedad existente entre las vertientes oriental y occidental*". **Esa es la afirmación oficial que vamos a poner a prueba.**
+
+### F0 — Descarga (hecho)
+- `scripts/f0_descargar.py` y el workflow `.github/workflows/complementariedad-hidrologica.yml` (1 máquina).
+- **Zenodo** 10.5281/zenodo.18268875 (insumos REVUB de Sterl 2026, CC-BY 4.0): 6 archivos en `data/raw/zenodo_revub/`.
+- **NOAA:** ONI y Niño 1+2 en `data/raw/noaa/`.
+- **CENACE:**
+  - la biblioteca lista 2.506 documentos; se bajaron los **52** con título "Informe Anual" o "Informe Operativo Anual" (2012–2025);
+  - 4 de ellos resultaron páginas HTML con extensión .pdf y no PDF; no se usan;
+  - los PDF están en el **Release `datos-cenace`** del repo (fuera de git, por tamaño) y su texto (pdftotext) en `data/raw/cenace/txt/`;
+  - URL, fecha y SHA-256 de cada archivo: `data/raw/registro.csv`;
+  - desde mi entorno cenace.gob.ec no responde, pero desde GitHub Actions sí.
+
+### F1 — Digitalización (hecho en parte)
+
+| Script | Qué saca | Cobertura lograda |
+|---|---|---|
+| `f1a_revub_mensual.py` | Caudal mensual de 6 centrales, desde los insumos de Sterl | 2011–2024 |
+| `f1b_cenace_caudales.py` | Caudal medio mensual afluente, desde los informes CENACE | 2012–2025 (ver huecos abajo) |
+| `f1c_serie_maestra.py` | Serie única: CENACE primero; Sterl solo donde CENACE no publica y el año no es sintético | 13 series |
+| `f1d_cenace_energia.py` | Energía neta anual por central (anexos) | 2018–2025, con huecos |
+| `f1e_cenace_cotas.py` | Cota de fin de mes de 5 embalses | 2020, 2022–2024 |
+
+**Validación v01** (`validacion/v01_revub_vs_cenace.py`): los caudales de Sterl coinciden con los que extrajimos de CENACE en **533 de 660 meses** (diferencia ≤ 0,5 %). Esto confirma que la extracción del PDF lee bien.
+- Las diferencias pequeñas en Paute y Minas SF se explican porque Sterl usó datos de CELEC para esas dos centrales, no de CENACE.
+- **Hallazgo verificable:** varios años de los insumos de Sterl son **sintéticos**, es decir, el patrón mensual medio reescalado. Sterl lo advierte en sus Métodos.
+  - Años: Agoyán 2018; Coca Codo 2018, 2022, 2023 y 2024; Delsitanisagua 2019–2021. Detalle en `results/revub_anios_sinteticos.csv`.
+  - Para 2018, 2022 y 2023, nuestra extracción del Informe Operativo Anual de CENACE trae los **meses reales**.
+- **Huecos que quedan:**
+  - caudal de Coca Codo en 2024 y 2025: CENACE solo lo muestra en un gráfico sin números, y en Sterl ese año es sintético;
+  - Sopladora y Amaluza en algunos años;
+  - energía por central incompleta antes de 2021;
+  - cotas solo para 2020 y 2022–2024.
+
+### Figura 01 (descriptiva, no es un resultado)
+- **Qué muestra** (`results/fig01_caudales_2023_2025.png`): caudal mensual de 2023–2025 frente al "normal" del mismo mes (promedio 2012–2022).
+- **Lo que se ve en los datos publicados:**
+  - en 2024, las centrales amazónicas bajaron a entre el 58 % y el 76 % de lo normal (media anual);
+  - **Daule-Peripa, en el Pacífico, sí tuvo agua (108 % de lo normal)**, pero **Minas San Francisco, en el Pacífico sur, cayó al 61 %**, igual que Paute (58 %). CENACE reporta lo mismo: Daule 1,00 y Mazar 0,52 frente a su histórico 2011–2024.
+- **Hipótesis para F4 (no calculada):**
+  - la "compensación" falló por dos razones distintas: el Pacífico sur se secó junto con el Amazonas, y el Pacífico norte sí tuvo agua pero tiene poca capacidad instalada (Marcel Laniado tiene 213 MW);
+  - hay que separar "falta de agua" de "falta de turbinas".
+
+### F2 piloto — gemelo anual (hecho; **NO pasa la puerta**)
+- **Modelo** (`scripts/f2_gemelo_anual.py`): E = c · Σ min(Q, Q_turbinas) · horas. Hay un solo parámetro c por central, calibrado hasta 2022 y validado en 2023–2025 sin tocarlo.
+- **Resultado en validación:** n = 16; error anual mediano de **13,7 %**; máximo de 33,7 %. **El criterio de "hecho" es < 5 %: no se cumple.**
+
+| Central | Errores de validación | Comentario |
+|---|---|---|
+| Agoyán | −8 %, −4 %, −8 % | El mejor caso |
+| Marcel Laniado | 2023: +34 % | Probablemente vertimiento con caudales de 5× lo normal |
+| Complejo Paute | 2024: −25 % | — |
+| Coca Codo Sinclair | 2023: −17 % | 2021–2022 tuvieron salidas forzadas por erosión y sedimentos, que contaminan la calibración |
+
+- **Diagnóstico v02** (`validacion/v02_diagnostico_almacenamiento.py`): el cambio de volumen del embalse Mazar entre diciembres explica solo unos ±200 GWh. **El almacenamiento anual no explica el error de Paute.**
+  - Usa supuestos marcados como tales: las curvas volumen–nivel de Sterl y las cotas máximas de 2.153 msnm (Mazar) y 85 msnm (Daule), ambas por verificar.
+- **Causas probables, por probar en la sesión 3:**
+  1. mezcla de energía neta y bruta entre tablas de distintos años;
+  2. pocos años de calibración (2 a 5 por central);
+  3. indisponibilidades (mantenimiento, erosión) que no son sequía;
+  4. tope de turbinas y vertimiento en las centrales con embalse.
+- **Disciplina:** no se ajustó el modelo después de ver la validación. Cualquier cambio (p. ej. ponerle tope de turbinas a Marcel) se declara aquí **antes** de correrlo y se valida con años que no se hayan usado.
+
+### Calculado / supuesto / hipotético (al cierre de la sesión 2)
+- **Calculado (con script):**
+  - extracción de caudales, energía y cotas;
+  - v01 (533/660 meses coinciden);
+  - años sintéticos de REVUB;
+  - figura 01;
+  - error del gemelo F2 (13,7 % de mediana);
+  - diagnóstico de almacenamiento v02.
+- **Supuesto:** las curvas volumen–nivel y las cotas máximas de v02; que la última columna de los anexos es la energía anual neta.
+- **Hipotético:** que la compensación falló por "Pacífico sur seco + Pacífico norte con poca capacidad".
+
+### Próximos pasos (sesión 3)
+1. Unificar energía **bruta** por central (tabla de factor de planta, años 2023–2025) y buscar las estadísticas de ARCERNNR/ARCONEL, que podrían traer energía mensual por central en tablas.
+2. Conseguir el caudal de Coca Codo 2024–2025 (CELEC, reportes diarios de CENACE o, en último caso, GloFAS corregido).
+3. Gemelo F2 v2, con los cambios declarados antes de correr: tope de turbinas en todas las centrales, exclusión de meses con indisponibilidad publicada y calibración solo con energía bruta.
+4. Si F2 v2 pasa la puerta, F3 (series largas con GloFAS) y F4 (índices).
