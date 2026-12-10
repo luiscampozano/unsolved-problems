@@ -23,13 +23,16 @@ AMAZ = ["Paute natural", "Mazar", "Coca Codo Sinclair", "Agoyán", "Delsitanisag
 PACI = ["Daule-Peripa", "Minas San Francisco"]
 
 val = pd.read_csv(R / "f3b_validacion.csv")
-ok = set(val[(val.periodo.str.startswith("val")) & (val.kge_corregido >= 0.5)].central)
+# criterio doble (diario): KGE corregido ≥ 0,5 en validación Y r de anomalías ≥ 0,5 en calibración
+ok_v = set(val[(val.periodo.str.startswith("val")) & (val.kge_corregido >= 0.5)].central)
+ok_c = set(val[(val.periodo.str.startswith("cal")) & (val.r_anomalias >= 0.5)].central)
+ok = ok_v & ok_c
 g = pd.read_csv(R / "glofas_mensual_corregido.csv")
 g = g[g.central.isin(ok) & g.anio.between(1984, 2025)]
 w = g.pivot_table(index=["anio", "mes"], columns="central", values="q_glofas_corr")
 Z = w.apply(lambda s: (s - s.groupby(level="mes").transform("mean")) / s.groupby(level="mes").transform("std"))
 amaz = [c for c in AMAZ if c in w]; paci = [c for c in PACI if c in w]
-print("Centrales que pasan F3 (KGE ≥ 0,5):", sorted(ok))
+print("Centrales que pasan F3 (KGE val ≥ 0,5 y r_anom cal ≥ 0,5):", sorted(ok))
 
 
 def stats(df, a, p):

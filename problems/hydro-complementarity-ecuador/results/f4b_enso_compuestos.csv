@@ -1,0 +1,9 @@
+central,vertiente,condicion,n_anios,anios,z_sepdic_medio,ic05,ic95
+Delsitanisagua,Amazonía,El Niño (ONI),10,"1997,2002,2004,2006,2009,2014,2015,2018,2019,2023",0.165,-0.231,0.627
+Delsitanisagua,Amazonía,La Niña (ONI),11,"1998,1999,2000,2007,2010,2011,2017,2020,2021,2022,2025",0.032,-0.379,0.405
+Delsitanisagua,Amazonía,Neutro (ONI),8,"2001,2003,2005,2008,2012,2013,2016,2024",-0.250,-0.601,0.098
+Delsitanisagua,Amazonía,Niño costero (Niño1+2 ≥ 1),4,"1997,2006,2015,2023",-0.345,-0.621,0.021
+Minas San Francisco,Pacífico,El Niño (ONI),10,"1997,2002,2004,2006,2009,2014,2015,2018,2019,2023",-0.140,-0.446,0.191
+Minas San Francisco,Pacífico,La Niña (ONI),11,"1998,1999,2000,2007,2010,2011,2017,2020,2021,2022,2025",0.357,0.076,0.661
+Minas San Francisco,Pacífico,Neutro (ONI),8,"2001,2003,2005,2008,2012,2013,2016,2024",-0.316,-0.569,-0.017
+Minas San Francisco,Pacífico,Niño costero (Niño1+2 ≥ 1),4,"1997,2006,2015,2023",-0.306,-0.643,0.031

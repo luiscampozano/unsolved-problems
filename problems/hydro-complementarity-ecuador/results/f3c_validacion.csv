@@ -1,0 +1,19 @@
+central,desfase_meses,n,r_crudo,r_anomalias
+Paute natural,0,180,0.007,0.169
+Paute natural,1,180,0.224,0.086
+Paute natural,2,180,0.328,-0.069
+Coca Codo Sinclair,0,96,0.219,-0.033
+Coca Codo Sinclair,1,96,0.402,0.158
+Coca Codo Sinclair,2,96,0.377,0.040
+Agoyán,0,180,-0.048,0.070
+Agoyán,1,180,0.185,0.038
+Agoyán,2,180,0.378,-0.049
+Delsitanisagua,0,84,-0.179,0.088
+Delsitanisagua,1,84,0.029,0.092
+Delsitanisagua,2,84,0.204,-0.049
+Daule-Peripa,0,180,0.885,0.558
+Daule-Peripa,1,180,0.768,0.336
+Daule-Peripa,2,180,0.482,0.324
+Minas San Francisco,0,84,0.414,0.215
+Minas San Francisco,1,84,0.403,-0.030
+Minas San Francisco,2,84,0.296,-0.054
