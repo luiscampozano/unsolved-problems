@@ -1,0 +1,11 @@
+coca,recurso,cf_medio,MW_90,MW_95,cubre_2024_1000MW,cubre_2024_2000MW
+obs,"firme (CF 0,90)",0.900,296.533,430.105,1.000,1.000
+obs,solar MSR mejor sitio,0.189,1282.741,2045.384,0.564,0.861
+obs,eólico MSR mejor sitio,0.536,512.407,803.649,0.942,1.000
+obs,mezcla 50/50 MSR,0.362,728.739,1160.887,0.818,1.000
+obs,solar NASA POWER mejor celda,0.157,1750.814,2305.484,0.460,0.810
+dis,"firme (CF 0,90)",0.900,330.908,498.967,1.000,1.000
+dis,solar MSR mejor sitio,0.189,1597.969,2221.368,0.427,0.748
+dis,eólico MSR mejor sitio,0.536,635.044,910.954,0.820,1.000
+dis,mezcla 50/50 MSR,0.362,892.072,1288.101,0.718,0.914
+dis,solar NASA POWER mejor celda,0.157,1991.758,3102.288,0.349,0.626
