@@ -903,3 +903,6 @@ Reglas pre-registradas ANTES de correr (no se cambian sin declararlo aquí):
 - F9e resultados:
   (a) Paute en Paute frente a afluentes altos del Coca/Napo (INAMHI 1994–2013): Cosanga r anom 0,22 (0,10–0,37), P 0,17 (0,00–0,39); Quijos DJ Oyacachi r anom 0,35 (0,15–0,55), P 0,38 (0,12–0,67); Jatunyacu r anom 0,42 (0,29–0,57), P 0,50 (0,27–0,83). Relación positiva pero más débil que Coca–Mazar 2016–2026 (0,57); muestras cortas (8–11 años) e IC anchos. Las cuencas altas son pequeñas frente a la del Coca en la captación (3.600 km²).
   (b) ENSO 2016–2026: |r| ≤ 0,21 para Coca, Agoyán, Mazar y Manduriacu con ONI y Niño 1+2 (desfases 0–6). ENSO explica poco la variación mensual en este período.
+### Cierre de la sesión 3
+- Reproducibilidad: se borraron y regeneraron los 13 archivos de resultados de F6f y F9 (f6f → f9a → f9a v2 → f9b → f9c → f9e): idénticos (md5).
+- Pendiente para una próxima sesión: Daule-Peripa (energía diaria pública), demanda del sistema, serie larga del Coca (pedido al INAMHI), y, cuando Luis lo decida, auditoría de Gemini Hydrogen y paper ES/EN.
