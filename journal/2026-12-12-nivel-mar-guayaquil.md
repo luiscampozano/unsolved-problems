@@ -380,3 +380,73 @@ Luis pidió avanzar las otras fases con tope de 3 horas. Los datos de Copernicus
   - Coherencia ≥ 0,30, apilamiento con ≥ 40 interferogramas por píxel.
   - Referencia a la mediana de la escena; sensibilidad con la caja de cerros del oeste.
   - Sin corrección atmosférica.
+
+### Resultados F1 — tendencias (`results/f1_tendencias.csv`, `scripts/f1_tendencias.py`)
+Modelo M1/M2 con errores ARMA(1,1). La cifra entre paréntesis es el IC 95 %. Unidades: mm/año.
+
+| Estación | Ventana | M1 | M2a Niño1+2 ERSST | M2a Niño1+2 CPC | M2a ONI | M2b sin Niño fuerte |
+|---|---|---|---|---|---|---|
+| La Libertad III | 1993–2024 | 3,0 (±2,2) | 2,8 (±0,9) | 2,9 (±1,1) | 2,9 (±1,4) | 3,5 (±1,7) |
+| La Libertad III | 1982–2024 | 2,3 (±1,4) | 2,2 (±0,7) | 2,2 (±0,8) | 2,4 (±0,9) | 2,9 (±1,2) |
+| La Libertad III | 1949–2024 | 5,3 (±0,9) | 4,9 (±0,7) | — | 5,3 (±0,7) | 5,3 (±0,8) |
+| Baltra-B | 1985–2024 | 2,6 (±1,9) | 2,1 (±1,0) | 2,1 (±1,1) | 2,5 (±0,9) | 2,7 (±1,7) |
+| Santa Cruz | 1978–2024 | 1,6 (±1,7) | 1,4 (±0,7) | 1,5 (±0,9) | 1,8 (±0,8) | 2,0 (±1,3) |
+
+- Separar El Niño **no cambia** la tendencia de 1993–2024 (2,8–3,5 según el método), pero **reduce a la mitad** su incertidumbre.
+- Sensibilidad del nivel del mar a El Niño (M2a, lag 0): **32–45 mm por °C** de anomalía Niño 1+2 en las tres estaciones.
+
+**Hallazgo importante: escalones de dátum en La Libertad** (`results/f1_escalones.txt`, `results/f1b_*`)
+- Las dos versiones públicas del mismo mareógrafo (PSMSL 544, con control de dátum, y PSMSL 2348, copia del UHSLC) difieren en escalones: 206 mm (1949–69), 151 (1970–80), 11 (1981–84) y −80 (1985–94).
+- Contra vecinos (Santa Cruz, Puerto Bolívar, Talara), la 2348 muestra un salto de unos +12 cm en 1981 que la 544 no tiene.
+- Por eso la tendencia larga de La Libertad **no está determinada** con los datos públicos:
+  - 544, 1949–1994: −1,0 (±1,3) mm/año;
+  - 2348 sin corregir: +5,3 mm/año;
+  - 2348 con escalones libres: +2,2 a +3,1 mm/año (salto estimado en 1981: +12,4 cm).
+- La tendencia confiable es la de **1993–2024**, posterior a los escalones.
+- Para la serie larga hace falta el historial de nivelaciones del INOCAR. Coincide con la tesis de Wong (2011), que obtuvo −0,6 mm/año con datos del INOCAR.
+- Según el pre-registro (M1.3), el escalón no documentado **no** se corrige en la estimación principal; se reporta.
+
+### Resultados M4 — huella de El Niño (`results/f1_eventos.csv`; sensibilidad con base 1993–2024 en `results/f1c_*`)
+
+| Evento | La Libertad pico (cm), mes | Meses ≥ 10 cm | Baltra pico | Santa Cruz pico |
+|---|---|---|---|---|
+| 1982–83 | 34 (ene-1983) | 11 | — | 35 |
+| 1997–98 | 34–37 (dic-1997) | 11–14 | 38 | 38–39 |
+| 2015–16 | 15–17 (nov-2015) | 2 | 25 | 22 |
+| 2023–24 | 12–15 (may-2023) | 1–4 | 17 | 16–17 |
+| **2026 (en curso)** | **33–38 (oct-2026, último mes con dato)** | 3–6 hasta ahora | — | — |
+
+- En 2026 la anomalía mensual de La Libertad subió así: mayo 11, agosto 15, septiembre 25, octubre 33 cm. En 1997 iba con alrededor de un mes de retraso: octubre 28, noviembre 33, diciembre 37.
+- El ERFEN reportó 40 cm el 20 de agosto de 2026. Nuestra media mensual de agosto es 15 cm. Lo más probable es que la diferencia venga de la climatología de referencia y de comparar picos diarios con medias mensuales. **Queda por aclarar** y no se usa la cifra del ERFEN en nuestros cálculos.
+
+### Resultados GNSS (parte de F2; SIRGAS2022, `data/raw/sirgas/`)
+Velocidad vertical (positivo = el suelo sube), ±1σ formal:
+
+| Antena | Dónde | Tramo | Vertical (mm/año) |
+|---|---|---|---|
+| SEEC | 400 m del mareógrafo de La Libertad | 2012–abr 2016 | −1,5 ± 1,1 |
+| SEEC | ídem | abr 2016–2022 (tras el sismo de Pedernales) | **+2,9 ± 1,4** |
+| GYEC | edificio del IGM, Guayaquil | 2008–2014 | **−1,8 ± 0,7** |
+| GLPS | Santa Cruz, Galápagos | 2012–2022 | −1,1 ± 0,3 |
+
+- El suelo de La Libertad **cambió de bajar a subir** después del sismo de 2016. Eso complica la prueba de cierre: la velocidad del suelo no fue constante en 1993–2024.
+- GYEC está sobre un edificio de 3 pisos: mide ese edificio, no necesariamente los rellenos.
+- Pendiente: la altimetría (Copernicus) para cerrar el balance.
+
+### Resultados F5 — proyecciones AR6 (`results/f5_ar6_*.csv`)
+- El AR6 no incluye la estación 2348; usa la 544, en el mismo lugar.
+- Mediana del ascenso relativo respecto a 1995–2014, en La Libertad:
+
+| | 2050 | 2100 |
+|---|---|---|
+| SSP1-2.6 | 16 cm | 39 cm |
+| SSP2-4.5 | 17 cm | 49 cm |
+| SSP5-8.5 | 21 cm | 71 cm |
+
+- El AR6 supone que el suelo de La Libertad **sube** (−8 cm de contribución a 2100).
+- **Variante hipotética:** cambiar ese suelo por el hundimiento medido en GYEC (−1,8 mm/año, supuesto constante hasta 2100) da en Guayaquil, con SSP2-4.5, **30 cm a 2050 y 75 cm a 2100** (rango 53–96 cm). Es una extrapolación con un supuesto fuerte, no una predicción.
+
+### Resultados F4a — pleamares en La Libertad (exploratorio, `results/f4a_*`)
+- Tendencias 1993–2024: nivel medio +3,2 (±2,0) mm/año; media de las pleamares más altas +1,9 (±2,8); percentil 99 +1,5 (±2,9).
+- Las pleamares **no** suben más rápido que el nivel medio (dentro de la incertidumbre).
+- Componentes de marea (utide, con corrección nodal) estables en 1993–2026: M2 de 77 a 80 cm, S2 de 22 a 24 cm. La marea en sí no ha cambiado en La Libertad.

@@ -23,6 +23,7 @@ FUENTES = [
     ("uhslc", "h091_fast.csv", f"{UH}/fast/hourly/h091.csv", "UHSLC entrega rápida horario La Libertad (incluye 2025-2026)"),
     ("uhslc", "d091_fast.csv", f"{UH}/fast/daily/d091.csv", "UHSLC entrega rápida diario La Libertad"),
     ("sirgas", "SIRGAS2022_NEH.VEL.gz", "https://www.sirgas.org/archive/gps/SIRGAS/SIRGAS2022/SIRGAS2022_NEH.VEL.gz", "SIRGAS2022 velocidades N/E/Up por tramo (DGFI-TUM), IGb14"),
+    ("sirgas", "SIRGAS2022_NEH.CRD.gz", "https://www.sirgas.org/archive/gps/SIRGAS/SIRGAS2022/SIRGAS2022_NEH.CRD.gz", "SIRGAS2022 coordenadas lat/lon/h por tramo"),
     ("noaa", "sstoi.indices", "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices", "NOAA CPC anomalías TSM Niño 1+2, 3, 4, 3.4"),
     ("noaa", "nina12_ersstv6_psl.data", "https://psl.noaa.gov/data/correlation/nina1.data", "NOAA PSL Niño 1+2 absoluto, ERSST v6, desde 1948 (CPC empieza en 1982)"),
     ("noaa", "oni.ascii.txt", "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", "NOAA CPC ONI"),
