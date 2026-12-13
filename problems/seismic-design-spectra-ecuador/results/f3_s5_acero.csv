@@ -1,0 +1,3 @@
+sistema,R,Ta_banda,demanda_max,frac_supera_elastico,frac_requiere_ductilidad,n
+porticos_especiales_acero_laminado,8.0,"[0.166, 1.094]",0.05110758350457998,0.0,0.0,211
+acero_conformado_frio_2pisos,2.5,"[0.166, 1.094]",0.015971119845181243,0.0,0.0,211

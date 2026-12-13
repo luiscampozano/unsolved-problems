@@ -1,0 +1,7 @@
+obspy==1.5.2
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+pillow
+# openquake.engine==3.26.2 instalado con --no-deps, más: h5py toml pyzmq psutil shapely numba docutils decorator alpha_shapes h3 pyproj fiona rtree

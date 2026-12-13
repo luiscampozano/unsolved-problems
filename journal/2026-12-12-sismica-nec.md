@@ -617,3 +617,89 @@ El rumbo es 20° (paralelo a la fosa). Se usan Rrup, Rjb y Rx de ese plano.
 **Qué NO se va a afirmar:**
 - nada sobre el campo cercano de Pedernales, porque no hay registros públicos a menos de 150 km;
 - nada sobre los Fa/Fd/Fs (S4), porque no hay Vs30 medidos públicos para estas estaciones.
+
+### 9.3 Desviación del pre-registro (decidida antes de calcular S1/S3) y su motivo
+
+Al procesar F1 apareció algo raro: en Pedernales, EC.ARNL (a 435 km) daba una PGA de 0,037 g, mayor que IU.OTAV (a 164 km). Revisé los metadatos y el factor de escala del acelerógrafo de ARNL resultó ser 213.909 cuentas/(m/s²), frente a 855.637 en las demás estaciones con el mismo sensor (Güralp CMG-5T).
+
+Para comprobarlo, comparé cada acelerógrafo con el **sismómetro de banda ancha de la misma estación**, que es un sensor independiente. Ambos se pasan a aceleración, se filtran en la misma banda (0,5–5 Hz) y se escalan solo con su sensibilidad. Medianas por estación de la razón HN/HH:
+
+| Estación | N | E |
+|---|---|---|
+| EC.ARNL | 2,07 | 1,99 |
+| EC.BOSC | 0,33 | 0,48 |
+| EC.COHC | 0,48 | 0,52 |
+| EC.SALI | 0,50 | 0,22 |
+| EC.ZUMB | 0,30 | 0,31 |
+| IU.OTAV | 1,08 | 1,06 |
+| CM.TUM | 1,01 | 0,98 |
+
+**Conclusión:** en la red EC, al menos uno de los dos sensores tiene la ganancia mal declarada en IRIS, y no hay forma de saber cuál. En cambio, la estación IU (red global del USGS) y la colombiana CM son coherentes.
+
+**Regla añadida (F1b, `scripts/f1b_control_sensores.py`):** un registro es "absoluto verificable" solo si la razón HN/HH está entre 0,8 y 1,25 en las dos componentes. Resultado: **48 registros verificables** (46 de IU.OTAV y 2 de CM.TUM), de 47 sismos, con Mw de 5,0 a 6,2 y distancias de 32 a 434 km.
+
+El registro de Pedernales en OTAV **no pasa**: el acelerógrafo da 0,007 g y el sismómetro principal (BH 00) 0,017 g. Por tanto, **ningún registro público verificable tiene Mw > 6,2**.
+
+Consecuencia para cada subproblema:
+- **S1, S3 y S5** (amplitud absoluta) usan solo los registros verificables.
+- **S2** (forma espectral) usa todas las estaciones, porque la razón Sa/PGA se calcula por componente y la ganancia del canal se cancela.
+
+Una corrección menor de parámetros: Parker 2020 en OpenQuake exige `saturation_region`. Se usó "SA_N" (norte de Sudamérica), la que corresponde al Ecuador. Esto no cambia la lista cerrada de GMPE.
+
+**Faltó del pre-registro:**
+- Kanno 2006 no existe en OpenQuake 3.26 con ese nombre, así que no se evaluó.
+- Bindi 2009 no se incluyó.
+
+### 9.4 Resultados (cada número sale de `results/f3_resumen.json`, `f3_s3_ranking.csv` y `f3_s3_residuos.csv`)
+
+**S1: registros frente a la NEC-15.**
+- En los 382 pares registro–periodo verificables, la razón Sa_obs/Sa_NEC máxima es **0,0064**. Ningún registro supera el espectro de diseño, ni con suelo C, ni con D, ni con el de pendiente.
+- Era esperable: son sismos moderados (M ≤ 6,2) y lejanos. **Estos datos no sirven para probar la NEC donde importa** (campo cercano de sismos grandes).
+- Entre los registros **no verificables**, el máximo es EC.ARNL en Balao 2023 (Mw 6,8, 88 km): Sa(0,3 s) = 0,97 g frente a 0,864 g de diseño (R = 1,12). Pero el acelerógrafo de ARNL mide unas 2 veces más que su sismómetro. Si el correcto es el sismómetro, sería ~0,5 g (R ≈ 0,56). **Queda sin resolver.**
+
+**S3: GMPE** (residuos ln(obs/pred), sesgo medio sobre las 11 medidas de intensidad; "Holm" es el número de periodos con sesgo significativo de 11):
+
+| Tipo | Mejor por LLH | Sesgo | Holm | Las de la era NEC |
+|---|---|---|---|---|
+| Interfase (27 registros) | BC Hydro 2015/16 (LLH 1,83) | −0,39 | 3/11, solo en PGA–0,1 s | Youngs 1997 −1,77; Zhao 2006 −1,65; McVerry −1,66; Lin y Lee −1,49 (**sobreestiman 4–6 veces**); AB2003 +0,99 (subestima ~2,7 veces) |
+| Intraplaca (16) | Montalva 2017 (2,73) | −0,50 | 3/11 | Youngs −2,61; Zhao −2,15; Lin y Lee −2,41; McVerry −2,87; AB2003 −0,46 |
+| Cortical (5 registros, 4 sismos: muy pocos) | Chiou y Youngs 2014 (5,26) | −1,70 | 10/11 | Akkar y Bommer 2010 −2,25; Boore y Atkinson 2008 −2,59 |
+
+- **Arteta 2021 (interfase)** tiene un sesgo medio pequeño (−0,27), pero por **compensación**: −1,7 a −2,0 en periodos cortos y +1,5 a +2,1 en T ≥ 1,5 s. Su sesgo es significativo en los 11 periodos.
+- **La dirección general** (los modelos globales y de la era NEC sobreestiman) coincide con dos fuentes:
+  - la observación de Arteta et al. 2021: movimientos de subducción del orden de la mitad en el norte de Sudamérica;
+  - la tesis SISMA: los modelos globales sobreestiman en el norte de Nazca.
+- **No se puede separar del efecto de sitio de OTAV** (estación de trasarco a 3.533 m). Con una sola estación, el término de sitio δS2S y el sesgo regional se confunden.
+
+**S2: forma espectral.** ρ = Sa(0,1 s)/PGA observado (mediana, IC95 por bootstrap de eventos):
+
+| Región | Estaciones | n registros | ρ mediana (IC95) | η de la NEC |
+|---|---|---|---|---|
+| Costa | ARNL, SALI | 31 | 1,33 (1,15–1,44) | 1,80 |
+| Sierra | OTAV, COHC | 61 | 1,20 (1,14–1,28) | 2,48 |
+| Oriente | BOSC, ZUMB | 6 | 1,96 (1,46–2,89) | 2,60 |
+
+Las GMPE modernas predicen un ρ mediano de 1,55 para los registros verificables.
+
+**Lectura** (según la advertencia pre-registrada): el η de la NEC sale de espectros de peligro uniforme. Los sismos moderados y lejanos tienen ρ menor. Los datos **no** muestran que la costa tenga una forma espectral más pronunciada que la sierra: costa 1,33 frente a sierra 1,20, con intervalos casi contiguos. Sin embargo, la NEC le asigna a la costa el η más bajo del país. **No es una prueba contra η**, pero tampoco hay en estos datos nada que justifique la diferencia de 1,80 frente a 2,48 entre costa y sierra.
+
+**S5: acero.** En la banda de periodos de edificios de acero de 3–30 m (Ta = 0,17–1,09 s), la demanda máxima Sa_obs/(Sa_NEC/R) es 0,051 con R = 8 y 0,016 con R = 2,5. Ningún registro verificable exigió ductilidad. Igual que en S1, es esperable con estos datos.
+
+### 9.5 Qué queda abierto y por qué
+
+1. **El campo cercano de Pedernales** (APED, AMNT, ACHN y otras) sigue sin datos públicos. Sin esos registros no se puede responder si la NEC se quedó corta en la costa.
+2. **Los metadatos de la red EC en IRIS tienen errores de ganancia** de factor 0,2–6. Es un hallazgo útil en sí mismo para quien use esos datos, pero un error de metadatos así lo debe corregir el operador.
+3. Con datos públicos no hay Vs30 medidos de estas estaciones, así que S4 (Fa/Fd/Fs) no se puede hacer.
+
+### 9.6 Verificación y cierre (21:12)
+
+- `./reproducir.sh` desde cero: **TODO OK (9 de 9)**. Todos los archivos de resultados salen idénticos a la primera corrida, salvo diferencias de redondeo de 10⁻¹⁵.
+- **Sabotajes que el sistema detecta:**
+  - si se quita la interpolación de los espectros, falla v02b;
+  - si se cambia Fa del suelo D en la zona V, falla v01.
+- **Paper en español e inglés** (`paper/`, 7 páginas cada uno), fechado el 12 de diciembre de 2026. Autor único Luis; Claude y Gemini Hydrogen en la sección de Contribuciones.
+- **Archivos para la auditoría:** `REVIEW.md` (revisión adversarial propia) y `GUIA-AUDITORIA.md`. El prompt para Gemini Hydrogen está en el Project (`claude/prompt-gemini-auditoria-sismica.md`).
+- **Cómputo:** todo en la sesión, sin GitHub Actions ni Oracle. La descarga más todo el procesamiento tarda ~15 min.
+- **Pendiente:**
+  - la auditoría de Gemini Hydrogen;
+  - después, la publicación, que hará otra sesión.

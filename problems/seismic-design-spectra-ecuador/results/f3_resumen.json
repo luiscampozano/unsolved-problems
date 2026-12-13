@@ -1,0 +1,145 @@
+{
+ "registros": 136,
+ "eventos": 82,
+ "verificables": 48,
+ "verificables_por_estacion": {
+  "CM.TUM": 2,
+  "IU.OTAV": 46
+ },
+ "tipos_verificables": {
+  "cortical": 5,
+  "interfase": 27,
+  "intraplaca": 16
+ },
+ "S1": {
+  "C": {
+   "n_pares": 382,
+   "max_R": 0.0063884479380724975,
+   "frac_R_mayor_1": 0.0,
+   "max_R_registro": {
+    "fecha": "2012-02-08T10:54:42",
+    "estacion": "IU.OTAV",
+    "T": "0.5",
+    "sa_obs": "0.0076048084254815",
+    "sa_nec": "1.1904"
+   }
+  },
+  "D": {
+   "n_pares": 382,
+   "max_R": 0.0063884479380724975,
+   "frac_R_mayor_1": 0.0,
+   "max_R_registro": {
+    "fecha": "2012-02-08T10:54:42",
+    "estacion": "IU.OTAV",
+    "T": "0.5",
+    "sa_obs": "0.0076048084254815",
+    "sa_nec": "1.1904"
+   }
+  },
+  "pendiente": {
+   "n_pares": 382,
+   "max_R": 0.0063884479380724975,
+   "frac_R_mayor_1": 0.0,
+   "max_R_registro": {
+    "fecha": "2012-02-08T10:54:42",
+    "estacion": "IU.OTAV",
+    "T": "0.5",
+    "sa_obs": "0.0076048084254815",
+    "sa_nec": "1.1904"
+   }
+  }
+ },
+ "S1_todos_no_verificables_max_R": 1.1237605158776507,
+ "S1_eps_mediana_verificables": -1.0234036664536825,
+ "S2": {
+  "costa": {
+   "n": 31,
+   "n_ev": 28,
+   "estaciones": [
+    "EC.ARNL",
+    "EC.SALI"
+   ],
+   "mediana_rho": 1.329126696139619,
+   "ic95": [
+    1.149769778217073,
+    1.4415593543410847
+   ],
+   "eta_nec": 1.8
+  },
+  "oriente": {
+   "n": 6,
+   "n_ev": 6,
+   "estaciones": [
+    "EC.BOSC",
+    "EC.ZUMB"
+   ],
+   "mediana_rho": 1.9598058255470767,
+   "ic95": [
+    1.462921216804043,
+    2.8867963098410705
+   ],
+   "eta_nec": 2.6
+  },
+  "sierra": {
+   "n": 61,
+   "n_ev": 60,
+   "estaciones": [
+    "EC.COHC",
+    "IU.OTAV"
+   ],
+   "mediana_rho": 1.1994270478172218,
+   "ic95": [
+    1.1381383441535935,
+    1.2755319803421705
+   ],
+   "eta_nec": 2.48
+  }
+ },
+ "S2_rho_predicho_modernas_mediana": 1.5466346951358771,
+ "S5": [
+  {
+   "sistema": "porticos_especiales_acero_laminado",
+   "R": 8.0,
+   "Ta_banda": [
+    0.166,
+    1.094
+   ],
+   "demanda_max": 0.05110758350457998,
+   "frac_supera_elastico": 0.0,
+   "frac_requiere_ductilidad": 0.0,
+   "n": 211
+  },
+  {
+   "sistema": "acero_conformado_frio_2pisos",
+   "R": 2.5,
+   "Ta_banda": [
+    0.166,
+    1.094
+   ],
+   "demanda_max": 0.015971119845181243,
+   "frac_supera_elastico": 0.0,
+   "frac_requiere_ductilidad": 0.0,
+   "n": 211
+  }
+ ],
+ "S3_mejor_por_tipo": {
+  "cortical": {
+   "gmpe": "ChiouYoungs2014",
+   "llh_medio": "5.257445356554409",
+   "sesgo_medio": "-1.6982707574543194",
+   "imt_con_sesgo": "10"
+  },
+  "interfase": {
+   "gmpe": "AbrahamsonEtAl2015SInter",
+   "llh_medio": "1.8341928624339199",
+   "sesgo_medio": "-0.3883662950770987",
+   "imt_con_sesgo": "3"
+  },
+  "intraplaca": {
+   "gmpe": "MontalvaEtAl2017SSlab",
+   "llh_medio": "2.7339557287403506",
+   "sesgo_medio": "-0.5021852920894988",
+   "imt_con_sesgo": "3"
+  }
+ }
+}

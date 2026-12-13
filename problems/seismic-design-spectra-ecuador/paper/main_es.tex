@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\setlocalecaption{spanish}{figure}{Figura}
+\usepackage{icomma}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/seismic-design-spectra-ecuador}}
+\graphicspath{{../figuras/}}
+
+\title{¿Reproducen los espectros de diseño de la NEC y sus ecuaciones de atenuación los sismos registrados en el Ecuador?\\ Una prueba reproducible con acelerogramas públicos (2012--2026)}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{12 de diciembre de 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+La Norma Ecuatoriana de la Construcción (NEC-SE-DS, 2015, vigente) fija espectros elásticos de diseño construidos con un mapa nacional de peligro y con ecuaciones de predicción del movimiento del suelo (GMPE) que no fueron calibradas con registros ecuatorianos. Tras el terremoto de Pedernales de 2016 ($M_w$~7,8), varios estudios locales reportaron que los espectros registrados superaron al de la norma, pero usaron pocas estaciones, programas cerrados y tipos de suelo supuestos, y ninguno es reproducible. Aquí probamos la norma y sus GMPE solo con datos que cualquiera puede descargar. Obtuvimos del archivo público IRIS/EarthScope 145 acelerogramas de 3 componentes de sismos $M\geq5$ (2012--2026), los procesamos con código abierto (espectros de Nigam--Jennings validados contra soluciones analíticas e independientes) y fijamos los criterios en un pre-registro guardado antes de procesar cualquier registro. El primer hallazgo es sobre los datos mismos: en las cinco estaciones ecuatorianas (red EC) con acelerógrafo público, el acelerógrafo y el sismómetro de banda ancha de la misma estación difieren en amplitud por factores de 0,2 a 6; por eso las amplitudes absolutas solo son verificables en la estación de la red global IU.OTAV (Otavalo) y en la colombiana CM.TUM (48 registros, $M$~5,0--6,2, a 32--434~km). Con esos registros: (i) ningún espectro registrado supera al espectro de diseño de la NEC (razón máxima 0,64~\%), lo que no dice nada del campo cercano, del que no hay registros públicos; (ii) las GMPE de subducción usadas para el mapa de la NEC (Youngs 1997, Zhao 2006, McVerry 2006, Lin y Lee 2008) sobreestiman los registros de 4 a 18 veces, y Atkinson y Boore 2003 los subestima; entre las modernas, BC~Hydro (interfase) y Montalva~2017 (intraplaca) ajustan mejor; (iii) la forma espectral $Sa(0{,}1\,\mathrm{s})/PGA$ observada en la costa (1,33) no es menor que en la sierra (1,20), aunque la norma asigna a la costa el factor de amplificación más bajo del país ($\eta=1{,}80$ frente a 2,48). Todo descansa en una sola estación verificable y en sismos moderados, y decimos exactamente lo que no se puede concluir. El código, los productos de datos y un script de reproducción completa son públicos.
+\end{abstract}
+
+\section{Introducción}
+El Ecuador está sobre la subducción de la placa de Nazca. El terremoto de Pedernales ($M_w$~7,8) rompió el mismo segmento que el de 1942 \cite{nocquet2017}. Las estructuras se diseñan con el espectro elástico de la NEC-SE-DS \cite{nec2015}: un techo $Sa=\eta Z F_a$ hasta $T_C=0{,}55F_sF_d/F_a$ y una bajada $(T_C/T)^r$, donde $Z$ es el factor de zona (aceleración en roca de 475 años, saturada en 0,50\,g en la costa), $F_a,F_d,F_s$ son coeficientes de suelo y $\eta$ una amplificación regional (1,80 en la costa salvo Esmeraldas; 2,48 en sierra, Esmeraldas y Galápagos; 2,60 en el oriente). El anexo de la norma indica que el mapa usó, para subducción, las GMPE de Youngs et al.\ (1997), Atkinson y Boore (2003), Kanno et al.\ (2006), McVerry et al.\ (2006), Lin y Lee (2008) y Zhao et al.\ (2006), y que el peligro real de 475 años en la zona VI supera 0,50\,g, pero se saturó ``por razones de tipo económico'' \cite{nec2015}.
+
+Lo que se sabe: Beauval et al.\ \cite{beauval2017} compararon 69 registros de Pedernales con cuatro GMPE de interfase y encontraron que BC~Hydro \cite{bchydro2016} y Ghofrani y Atkinson ajustan el sismo principal, con mayor atenuación en el trasarco; pero los registros de la RENAC y buena parte de la información de sitio no son públicos. Arteta et al.\ \cite{arteta2021} construyeron un modelo regional con 539 registros de Colombia y Ecuador y reportan que los movimientos de subducción en el norte de Sudamérica son del orden de la mitad que en otras regiones. Beauval et al.\ \cite{beauval2018} publicaron un nuevo modelo de peligro tras 2016. Las comparaciones locales de Pedernales con la NEC \cite{aguiar2017} concluyen que el espectro costero es bajo, pero no son reproducibles y comparan registros sueltos con un espectro de 475 años sin contexto probabilista.
+
+Lo abierto, y lo que hacemos: nadie había probado el espectro de la NEC y las GMPE de su propio mapa con un procedimiento reproducible sobre datos que cualquiera pueda obtener. Lo hacemos y decimos qué permiten los datos públicos y qué no.
+
+\section{Datos}
+\paragraph{Sismos.} USGS ComCat, $M\geq5$, latitud $[-5{,}5;\,2{,}5]$, longitud $[-82;\,-75]$, del 2012-01-01 al 2026-12-12: 133 eventos.
+\paragraph{Registros.} Todos los canales de acelerómetro (HN?, HL?, EN?) que IRIS/EarthScope lista en la región: EC.ARNL, EC.BOSC, EC.COHC, EC.MCRA, EC.SALI, EC.ZUMB (Instituto Geofísico de la EPN), IU.OTAV, CM.TUM y CM.FLO2, a distancia epicentral $\le450$\,km. 703 consultas, 145 registros. Las estaciones de la RENAC cercanas a Pedernales (APED, AMNT, etc.) no están en ningún archivo público que hayamos encontrado, y el ShakeMap del USGS del evento no contiene estaciones de la RENAC.
+\paragraph{Norma.} La NEC-SE-DS vuelta a publicar por el Ministerio de Infraestructura y Transporte en marzo de 2026 es técnicamente idéntica a la de 2015. Existe un borrador de 2024 cuyo texto no es público, así que se prueba la NEC-15.
+\paragraph{Sitio.} No hay Vs30 medido público para estas estaciones; se usa el indicador por pendiente de Wald y Allen \cite{wald2007} (regiones activas) con los mosaicos de elevación Terrarium de AWS, y se repite la comparación con suelo C y D en todas las estaciones.
+
+\section{Métodos}
+\paragraph{Pre-registro.} Periodos, procesamiento, reglas de suelo y de tipo de sismo, lista cerrada de GMPE, métricas y corrección por comparaciones múltiples se guardaron en el diario (commit \texttt{a958bdba}) antes de procesar los registros.
+\paragraph{Procesamiento.} Se quita la sensibilidad, la media y la tendencia; ventana coseno del 5~\%; filtro Butterworth acausal de 4 polos con pasa-alto 0,10/0,20/0,30\,Hz para $M\geq6{,}5$ / $5{,}5\leq M<6{,}5$ / $M<5{,}5$ y pasa-bajo 25\,Hz; periodos útiles $T\le 1/(1{,}25 f_{pa})$; relación señal/ruido (Konno--Ohmachi) $\ge3$ en $f=1/T$ en ambas horizontales. Se aceptan 136 registros.
+\paragraph{Espectros.} Pseudo-aceleración al 5~\% por la recursión exacta de Nigam--Jennings, en RotD50 \cite{boore2010}. Validación: respuesta armónica estacionaria (error $<4\times10^{-4}$), integrador independiente de Newmark ($<2\times10^{-3}$) e identidad de RotD50 con componentes iguales (exacta). La validación descubrió una subestimación del 2,5~\% a 0,05\,s, porque el oscilador solo se muestreaba a 100\,Hz; el código ahora interpola la señal (lineal a tramos) para que $\Delta t\le T/20$.
+\paragraph{Control de sensores (añadido tras F1 y antes de cualquier comparación).} Cada acelerógrafo se compara con el sismómetro de banda ancha de su estación, ambos llevados a aceleración solo con su sensibilidad total y filtrados en 0,5--5\,Hz. Un registro es ``verificable'' si la razón está en $[0{,}8;\,1{,}25]$ en ambas horizontales.
+\paragraph{GMPE.} Implementaciones de \texttt{openquake.hazardlib} 3.26. Interfase e intraplaca: las de la era NEC (Youngs 1997, Atkinson--Boore 2003, Zhao 2006, McVerry 2006, Lin--Lee 2008) y modernas (BC~Hydro, Montalva 2017 \cite{montalva2017}, Parker 2020 \cite{parker2022} con la región de saturación del norte de Sudamérica, Kuehn 2020, Abrahamson--Gülerce 2020 región Sudamérica, Arteta 2021 con Vs30). Corticales: Boore--Atkinson 2008, Akkar--Bommer 2010, Boore 2014, Chiou--Youngs 2014, Abrahamson 2014, Arteta 2023. Tipo de sismo: intraplaca si la profundidad es $>50$\,km; interfase si es menor y al oeste de 79,2$^\circ$O; cortical en otro caso. Planos finitos centrados en el hipocentro (dimensiones de Strasser o de Wells--Coppersmith, rumbo 20$^\circ$). Trasarco: al este de 78,7$^\circ$O y al norte de 2,5$^\circ$S.
+\paragraph{Métricas.} Residuos totales $\ln(\mathrm{obs}/\mathrm{pred})$; términos de evento por efectos aleatorios con los $\tau,\phi$ del modelo; sesgo con intervalo del 95~\% por bootstrap de eventos; puntaje LLH \cite{scherbaum2009}; corrección de Holm sobre las 11 medidas. Para la norma: $R(T)=Sa_{\mathrm{obs}}/Sa_{\mathrm{NEC}}$ y la forma $\rho=Sa(0{,}1\,\mathrm{s})/PGA$, que la norma define como $\eta$; $\rho$ se calcula por componente, de modo que una ganancia equivocada se cancela. Para edificios de acero: $T_a=C_t h_n^{\alpha}$ con $h_n=3$--30\,m y la demanda $Sa_{\mathrm{obs}}/(Sa_{\mathrm{NEC}}/R)$ con $R=8$ (pórticos especiales de acero) y $R=2{,}5$ (acero conformado en frío).
+
+\section{Resultados}
+\subsection{Los metadatos públicos de los acelerógrafos ecuatorianos no son coherentes}
+Medianas de la razón acelerógrafo/banda ancha (N, E): ARNL 2,07 y 1,99; BOSC 0,33 y 0,48; COHC 0,48 y 0,52; SALI 0,50 y 0,22; ZUMB 0,30 y 0,31; IU.OTAV 1,08 y 1,06; CM.TUM 1,01 y 0,98. En las estaciones EC al menos uno de los dos sensores tiene la ganancia mal declarada, y no se puede saber cuál. Solo 48 registros son verificables (46 en OTAV, 2 en TUM), de 47 sismos con $M$~5,0--6,2 a 32--434\,km; el registro de Pedernales en OTAV no pasa el control.
+
+\subsection{Registros frente al espectro de la NEC}
+En 382 pares registro--periodo verificables, el mayor $R(T)$ es 0,0064, con cualquiera de los tres supuestos de suelo (Fig.~\ref{fig:s1}). Es lo esperable en sismos moderados y lejanos, y \emph{no} demuestra que la norma sea adecuada donde importa. Entre los registros no verificables, el mayor es EC.ARNL en Baláo 2023 ($M_w$~6,8, 88\,km): $Sa(0{,}3\,\mathrm{s})=0{,}97$\,g frente a 0,864\,g ($R=1{,}12$); como ese acelerógrafo marca unas dos veces más que su sismómetro, el valor real podría estar cerca de $R\approx0{,}56$.
+
+\begin{figure}[t]\centering\includegraphics[width=0.85\textwidth]{fig_s1_razon_nec.png}
+\caption{Aceleración espectral registrada sobre la de diseño. Azul: registros verificables; rojo: registros EC con metadatos incoherentes (solo referencia).}\label{fig:s1}\end{figure}
+
+\subsection{Ecuaciones de atenuación}
+\begin{table}[h]\centering\small
+\begin{tabular}{L{2.2cm}L{3.6cm}rrL{4.6cm}}\toprule
+Tipo (registros) & Mejor por LLH & Sesgo & Holm & Modelos de la era NEC (sesgo medio)\\\midrule
+Interfase (27) & BC Hydro (LLH 1,83) & $-0{,}39$ & 3/11 & Youngs $-1{,}77$, Zhao $-1{,}65$, McVerry $-1{,}66$, Lin--Lee $-1{,}49$, AB2003 $+0{,}99$\\
+Intraplaca (16) & Montalva 2017 (2,73) & $-0{,}50$ & 3/11 & Youngs $-2{,}61$, Zhao $-2{,}15$, Lin--Lee $-2{,}41$, McVerry $-2{,}87$, AB2003 $-0{,}46$\\
+Cortical (5) & Chiou--Youngs 2014 (5,26) & $-1{,}70$ & 10/11 & Akkar--Bommer $-2{,}25$, Boore--Atkinson $-2{,}59$\\\bottomrule
+\end{tabular}
+\caption{Sesgo medio $\ln(\mathrm{obs}/\mathrm{pred})$ sobre las 11 medidas; ``Holm'': medidas con sesgo significativo tras la corrección de Holm.}\label{tab:gmpe}\end{table}
+
+Las GMPE de subducción de la era NEC sobreestiman los registros verificables por factores de $e^{1{,}49}\approx4{,}4$ a $e^{2{,}87}\approx18$ (Tabla~\ref{tab:gmpe}, Fig.~\ref{fig:res}). BC~Hydro no tiene sesgo significativo para $T\ge0{,}2$\,s. Arteta~2021 (interfase) tiene un sesgo medio pequeño ($-0{,}27$) solo porque compensa: cerca de $-2$ en periodos cortos y de $+1{,}5$ a $+2{,}1$ en $T\ge1{,}5$\,s, significativo en las 11 medidas; además se calibró en parte con datos ecuatorianos, así que no es una prueba independiente \cite{mak2017}. La dirección general (sobreestimación) coincide con la observación de Arteta et al.\ \cite{arteta2021}. Con prácticamente una sola estación, el efecto de sitio y el regional no se pueden separar.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig_residuos_interfase.png}
+\caption{Residuo medio por periodo, sismos de interfase; líneas discontinuas: modelos usados para el mapa de la NEC.}\label{fig:res}\end{figure}
+
+\subsection{Forma espectral y el factor regional $\eta$}
+Mediana de $\rho$ (intervalo del 95~\% por bootstrap de eventos): costa (ARNL, SALI; 31 registros) 1,33 (1,15--1,44); sierra (OTAV, COHC; 61) 1,20 (1,14--1,28); oriente (BOSC, ZUMB; 6) 1,96 (1,46--2,89). Las GMPE modernas predicen 1,55 para los registros verificables. El $\eta$ de la norma sale de espectros de peligro uniforme, así que en sismos moderados y lejanos se espera un $\rho$ menor; pero nada en estos datos sostiene que la costa tenga menos amplificación espectral que la sierra (Fig.~\ref{fig:eta}).
+
+\begin{figure}[t]\centering\includegraphics[width=0.6\textwidth]{fig_s2_eta.png}
+\caption{$Sa(0{,}1\,\mathrm{s})/PGA$ observado por región (cajas) y $\eta$ de la NEC (rojo).}\label{fig:eta}\end{figure}
+
+\subsection{Edificios de acero}
+En la banda de periodos de edificios de acero de 3 a 30\,m ($T_a=0{,}17$--1,09\,s), la demanda máxima $Sa_{\mathrm{obs}}/(Sa_{\mathrm{NEC}}/R)$ es 0,051 con $R=8$ y 0,016 con $R=2{,}5$: ningún registro verificable exigió ductilidad. Como en la comparación con la norma, esto refleja los datos, no la norma.
+
+\section{Discusión y limitaciones}
+\begin{enumerate}
+\item La pregunta que más importa (si el movimiento cercano a la fuente en la costa, en sismos grandes de interfase, supera el espectro de la NEC) no se puede responder con datos públicos: no hay registros públicos de campo cercano de Pedernales, y ningún registro verificable supera $M$~6,2.
+\item Las ganancias incoherentes de los acelerógrafos EC en el archivo público son, por sí mismas, un hallazgo útil para cualquiera que use esos datos; las debe corregir el operador de la red.
+\item El ranking de GMPE descansa en una estación de trasarco a 3533\,m; la geometría aproximada, la regla simple de tipo de sismo y el Vs30 por pendiente añaden incertidumbre. Su dirección coincide con evidencia regional independiente.
+\item Los coeficientes de sitio $F_a,F_d,F_s$ no se pudieron probar (no hay Vs30 medidos públicos).
+\end{enumerate}
+\paragraph{Qué cerraría el problema.} Los registros de campo cercano de la RENAC de la secuencia de 2016 y de sismos costeros posteriores, con metadatos corregidos y Vs30 medidos, pasados por el procedimiento público de este trabajo. Todo lo demás está listo.
+
+\section*{Contribuciones y uso de IA}
+El Ing.\ Luis Campozano, MBA, concibió el proyecto, fijó su alcance, sus reglas y el estándar de verificación (solo datos públicos, pre-registro, ningún dato de auditorías privadas), aportó los recursos de cómputo y aprobó cada fase. Claude (Anthropic, Claude Opus 5.5) hizo la revisión de literatura, escribió el código, procesó los datos, corrió los análisis, llevó el diario del proyecto y redactó este artículo bajo la dirección del autor. A Gemini Hydrogen (Google) se le encarga la auditoría independiente antes de publicar. Las IA no son autoras.
+
+\section*{Disponibilidad de datos y código}
+\repo. \file{reproducir.sh} vuelve a correr todo desde las fuentes públicas y comprueba los números principales. Los registros crudos provienen de IRIS/EarthScope (redes EC, IU y CM) y se redistribuyen en miniSEED para la reproducibilidad, según la política abierta del archivo.
+
+\begin{thebibliography}{99}\small
+\bibitem{nec2015} MIDUVI. NEC-SE-DS: Peligro sísmico, diseño sismo resistente. Norma Ecuatoriana de la Construcción, 2015 (Acuerdos Ministeriales 0028 y 0047, 2014); reeditada por el Ministerio de Infraestructura y Transporte, 2026.
+\bibitem{beauval2017} C.~Beauval et al. Comparison of observed ground-motion attenuation for the 16 April 2016 $M_w$~7.8 Ecuador megathrust earthquake and its two largest aftershocks with existing GMPEs. \emph{Seismol. Res. Lett.} 88(2A):287--299, 2017. doi:10.1785/0220160150.
+\bibitem{beauval2018} C.~Beauval et al. A new seismic hazard model for Ecuador. \emph{Bull. Seismol. Soc. Am.} 108(3A):1443--1464, 2018. doi:10.1785/0120170259.
+\bibitem{nocquet2017} J.-M.~Nocquet et al. Supercycle at the Ecuadorian subduction zone revealed after the 2016 Pedernales earthquake. \emph{Nature Geoscience} 10:145--149, 2017. doi:10.1038/ngeo2864.
+\bibitem{bchydro2016} N.~Abrahamson, N.~Gregor, K.~Addo. BC Hydro ground motion prediction equations for subduction earthquakes. \emph{Earthq. Spectra} 32:23--44, 2016. doi:10.1193/051712EQS188MR.
+\bibitem{montalva2017} G.A.~Montalva, N.~Bastías, A.~Rodriguez-Marek. Ground-motion prediction equation for the Chilean subduction zone. \emph{Bull. Seismol. Soc. Am.} 107:901--911, 2017. doi:10.1785/0120160221.
+\bibitem{parker2022} G.A.~Parker et al. NGA-subduction global ground motion models with regional adjustment factors. \emph{Earthq. Spectra} 38:456--493, 2022. doi:10.1177/87552930211034889.
+\bibitem{arteta2021} C.A.~Arteta et al. Ground-motion model for subduction earthquakes in northern South America. \emph{Earthq. Spectra} 37:2419--2452, 2021. doi:10.1177/87552930211027585.
+\bibitem{mak2017} S.~Mak, F.~Cotton, D.~Schorlemmer. Measuring the performance of ground-motion models: the importance of being independent. \emph{Seismol. Res. Lett.} 88:1212--1217, 2017. doi:10.1785/0220170097.
+\bibitem{scherbaum2009} F.~Scherbaum, E.~Delavaud, C.~Riggelsen. Model selection in seismic hazard analysis: an information-theoretic perspective. \emph{Bull. Seismol. Soc. Am.} 99:3234--3247, 2009. doi:10.1785/0120080347.
+\bibitem{wald2007} T.I.~Allen, D.J.~Wald. Topographic slope as a proxy for seismic site-conditions ($V_{S30}$) and amplification around the globe. USGS Open-File Report 2007-1357. doi:10.3133/ofr20071357.
+\bibitem{boore2010} D.M.~Boore. Orientation-independent, nongeometric-mean measures of seismic intensity from two horizontal components of motion. \emph{Bull. Seismol. Soc. Am.} 100:1830--1835, 2010. doi:10.1785/0120090400.
+\bibitem{aguiar2017} R.~Aguiar F. Artículo con encabezado ``Peligrosidad sísmica de la costa\ldots'' (registros de Pedernales frente a la NEC-15). \emph{Revista Geofísica} 67, IPGH, 2017. \url{https://revistasipgh.org/index.php/regeofi/article/download/159/166/313}.
+\end{thebibliography}
+\end{document}
