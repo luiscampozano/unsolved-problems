@@ -21,7 +21,7 @@ BASE = "ar6-regional-confidence/regional/confidence_output_files/medium_confiden
 ARCH = {f"total_{s}": f"{s}/total_{s}_medium_confidence_values.nc" for s in ("ssp126", "ssp245", "ssp585")}
 ARCH["vlm"] = "ssp245/verticallandmotion_ssp245_medium_confidence_values.nc"
 PSMSL = {2348: "La Libertad III", 544: "La Libertad II", 1645: "Baltra-B", 1472: "Santa Cruz"}
-ANIOS = [2030, 2050, 2100]
+ANIOS = [2020, 2030, 2050, 2100]
 Q = [0.17, 0.5, 0.83]
 
 

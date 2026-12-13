@@ -1,4 +1,7 @@
 psmsl,estacion,variable,anio,cuantil,mm
+544,La Libertad II,total_ssp126,2020,0.17,20.0
+544,La Libertad II,total_ssp126,2020,0.5,40.0
+544,La Libertad II,total_ssp126,2020,0.83,64.0
 544,La Libertad II,total_ssp126,2030,0.17,52.0
 544,La Libertad II,total_ssp126,2030,0.5,77.0
 544,La Libertad II,total_ssp126,2030,0.83,110.0
@@ -8,6 +11,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 544,La Libertad II,total_ssp126,2100,0.17,232.0
 544,La Libertad II,total_ssp126,2100,0.5,388.0
 544,La Libertad II,total_ssp126,2100,0.83,599.0
+544,La Libertad II,total_ssp245,2020,0.17,21.0
+544,La Libertad II,total_ssp245,2020,0.5,40.0
+544,La Libertad II,total_ssp245,2020,0.83,63.0
 544,La Libertad II,total_ssp245,2030,0.17,52.0
 544,La Libertad II,total_ssp245,2030,0.5,78.0
 544,La Libertad II,total_ssp245,2030,0.83,110.0
@@ -17,6 +23,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 544,La Libertad II,total_ssp245,2100,0.17,329.0
 544,La Libertad II,total_ssp245,2100,0.5,494.0
 544,La Libertad II,total_ssp245,2100,0.83,738.0
+544,La Libertad II,total_ssp585,2020,0.17,24.0
+544,La Libertad II,total_ssp585,2020,0.5,40.0
+544,La Libertad II,total_ssp585,2020,0.83,59.0
 544,La Libertad II,total_ssp585,2030,0.17,57.0
 544,La Libertad II,total_ssp585,2030,0.5,80.0
 544,La Libertad II,total_ssp585,2030,0.83,112.0
@@ -26,6 +35,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 544,La Libertad II,total_ssp585,2100,0.17,523.0
 544,La Libertad II,total_ssp585,2100,0.5,709.0
 544,La Libertad II,total_ssp585,2100,0.83,1002.0
+544,La Libertad II,vlm,2020,0.17,-19.0
+544,La Libertad II,vlm,2020,0.5,-13.0
+544,La Libertad II,vlm,2020,0.83,-8.0
 544,La Libertad II,vlm,2030,0.17,-31.0
 544,La Libertad II,vlm,2030,0.5,-22.0
 544,La Libertad II,vlm,2030,0.83,-13.0
@@ -35,6 +47,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 544,La Libertad II,vlm,2100,0.17,-119.0
 544,La Libertad II,vlm,2100,0.5,-84.0
 544,La Libertad II,vlm,2100,0.83,-48.0
+1645,Baltra-B,total_ssp126,2020,0.17,28.0
+1645,Baltra-B,total_ssp126,2020,0.5,50.0
+1645,Baltra-B,total_ssp126,2020,0.83,76.0
 1645,Baltra-B,total_ssp126,2030,0.17,65.0
 1645,Baltra-B,total_ssp126,2030,0.5,95.0
 1645,Baltra-B,total_ssp126,2030,0.83,131.0
@@ -44,6 +59,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 1645,Baltra-B,total_ssp126,2100,0.17,289.0
 1645,Baltra-B,total_ssp126,2100,0.5,460.0
 1645,Baltra-B,total_ssp126,2100,0.83,684.0
+1645,Baltra-B,total_ssp245,2020,0.17,30.0
+1645,Baltra-B,total_ssp245,2020,0.5,51.0
+1645,Baltra-B,total_ssp245,2020,0.83,75.0
 1645,Baltra-B,total_ssp245,2030,0.17,66.0
 1645,Baltra-B,total_ssp245,2030,0.5,96.0
 1645,Baltra-B,total_ssp245,2030,0.83,132.0
@@ -53,6 +71,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 1645,Baltra-B,total_ssp245,2100,0.17,390.0
 1645,Baltra-B,total_ssp245,2100,0.5,568.0
 1645,Baltra-B,total_ssp245,2100,0.83,828.0
+1645,Baltra-B,total_ssp585,2020,0.17,32.0
+1645,Baltra-B,total_ssp585,2020,0.5,50.0
+1645,Baltra-B,total_ssp585,2020,0.83,72.0
 1645,Baltra-B,total_ssp585,2030,0.17,70.0
 1645,Baltra-B,total_ssp585,2030,0.5,98.0
 1645,Baltra-B,total_ssp585,2030,0.83,135.0
@@ -62,6 +83,9 @@ psmsl,estacion,variable,anio,cuantil,mm
 1645,Baltra-B,total_ssp585,2100,0.17,594.0
 1645,Baltra-B,total_ssp585,2100,0.5,789.0
 1645,Baltra-B,total_ssp585,2100,0.83,1095.0
+1645,Baltra-B,vlm,2020,0.17,-13.0
+1645,Baltra-B,vlm,2020,0.5,-4.0
+1645,Baltra-B,vlm,2020,0.83,5.0
 1645,Baltra-B,vlm,2030,0.17,-22.0
 1645,Baltra-B,vlm,2030,0.5,-7.0
 1645,Baltra-B,vlm,2030,0.83,9.0

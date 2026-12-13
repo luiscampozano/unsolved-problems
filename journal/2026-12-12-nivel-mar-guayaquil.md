@@ -533,3 +533,50 @@ Datos nuevos: predicciones oficiales del INOCAR de pleamares y bajamares (26-oct
    - La transferencia se calibra con 7 semanas de **predicciones**, no de mediciones.
    - El caudal del río (crecidas) no entra.
    - c = 1 es un supuesto.
+
+### Resultados F4b — frecuencia de pleamares sobre umbral en Guayaquil-Río (`scripts/f4b_transferencia.py`)
+
+**1. Dátum (`results/f4b_datum.csv`):**
+- El modelo armónico de La Libertad (UHSLC) y la predicción del INOCAR coinciden en 95 pleamares y 94 bajamares.
+- Diferencia de nivel: −1,167 m, con dispersión de 2–3 cm. Rango medio: 1,64 m (INOCAR) frente a 1,61 m (utide). Desfase: 2–3 min.
+- Queda establecido el enlace UHSLC → MLWS en La Libertad.
+
+**2. Transferencia (`results/f4b_transferencia.csv`):**
+- H_GYE = 1,52 + 1,225·H_LL. La pleamar llega a Guayaquil unas 3,5 h después que a La Libertad.
+- **Validación** con 47 pleamares no usadas para ajustar: error cuadrático medio de 18 cm, máximo de 35 cm. Es una incertidumbre importante frente a umbrales separados 20 cm.
+
+**3–4. Días por año con al menos una pleamar estimada sobre cada umbral** (c = 1; `results/f4b_dias_umbral.csv`):
+
+| Año | ≥ 4,3 m | ≥ 4,5 m | ≥ 4,7 m | ≥ 4,9 m | ≥ 4,5 m solo marea astronómica |
+|---|---|---|---|---|---|
+| 1997 (El Niño) | 166 | 97 | 39 | 4 | 48 |
+| 1998 (El Niño) | 154 | 78 | 29 | 9 | 45 |
+| 2015 (El Niño) | 180 | 80 | 34 | 4 | 56 |
+| 2023 (El Niño) | 154 | 66 | 24 | 2 | 38 |
+| 2024 | 95 | 42 | 16 | 0 | 45 |
+| 2025 | 108 | 41 | 12 | 1 | 42 |
+| **2026 (hasta el 31-oct)** | **154** | **89** | **37** | **5** | 42 |
+
+- En años normales hay unos 30–60 días con pleamar ≥ 4,5 m. En años de El Niño ese número se duplica, porque el mar entero está más alto.
+- **2026 ya superó a 1997 en días ≥ 4,5 m, con dos meses por contar.**
+- Con c = b (la anomalía también se amplifica) 2026 da 97 días; el resultado no cambia.
+- Lectura práctica: durante El Niño, el agua real en el río sube por encima de lo que dice la tabla de mareas del INOCAR, que solo predice la marea astronómica.
+
+**5. Futuro** (`results/f4b_futuro.csv`): días por año ≥ umbral, con la variabilidad de 2005–2024 llevada al nivel de 2024 y desplazada por el ascenso del AR6 (medianas):
+
+| Caso | Ascenso desde 2024 | ≥ 4,3 m | ≥ 4,5 m | ≥ 4,7 m | ≥ 4,9 m |
+|---|---|---|---|---|---|
+| Nivel 2024 | 0 | 134 | 60 | 18 | 1 |
+| 2050 SSP2-4.5 | 12 cm | 193 | 98 | 39 | 7 |
+| 2050 SSP2-4.5 + hundimiento GYEC (hipotético) | 19 cm | 227 | 129 | 56 | 16 |
+| 2050 SSP5-8.5 | 15 cm | 210 | 111 | 47 | 10 |
+| 2100 SSP2-4.5 | 44 cm | 318 | 249 | 154 | 72 |
+| 2100 SSP5-8.5 | 65 cm | 353 | 322 | 255 | 161 |
+
+**Limitaciones:**
+- La transferencia sale de 7 semanas de predicciones, no de mediciones, y tiene un error de 18 cm.
+- No incluye el caudal del río ni la lluvia.
+- c = 1 es un supuesto.
+- El hundimiento de GYEC es de un solo edificio y se supone constante.
+- Los umbrales son una familia documentada en prensa, no un umbral oficial.
+- **Validación pendiente:** comparar con la serie medida del mareógrafo de Guayaquil cuando se consiga.

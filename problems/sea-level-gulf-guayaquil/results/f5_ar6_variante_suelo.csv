@@ -1,37 +1,49 @@
 lugar,suelo,vh_mm_a,sigma_mm_a,ssp,anio,ar6_mediana_mm,ar6_suelo_mediana_mm,variante_mediana_mm,variante_17_mm,variante_83_mm
+La Libertad,SEEC 2012-2016,-1.47,1.11,ssp126,2020,40.0,-13.0,75.0,47.0,103.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp126,2030,77.0,-22.0,136.0,96.0,176.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp126,2050,162.0,-40.0,268.0,192.0,344.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp126,2100,388.0,-84.0,612.0,400.0,823.0
+La Libertad,SEEC 2012-2016,-1.47,1.11,ssp245,2020,40.0,-13.0,75.0,48.0,102.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp245,2030,78.0,-22.0,137.0,97.0,177.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp245,2050,174.0,-40.0,280.0,205.0,355.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp245,2100,494.0,-84.0,718.0,488.0,948.0
+La Libertad,SEEC 2012-2016,-1.47,1.11,ssp585,2020,40.0,-13.0,75.0,51.0,99.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp585,2030,80.0,-22.0,139.0,100.0,178.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp585,2050,206.0,-40.0,312.0,234.0,391.0
 La Libertad,SEEC 2012-2016,-1.47,1.11,ssp585,2100,709.0,-84.0,933.0,671.0,1194.0
+La Libertad,SEEC 2016-2022,2.88,1.4,ssp126,2020,40.0,-13.0,10.0,-21.0,40.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp126,2030,77.0,-22.0,27.0,-18.0,72.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp126,2050,162.0,-40.0,72.0,-13.0,158.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp126,2100,388.0,-84.0,198.0,-28.0,425.0
+La Libertad,SEEC 2016-2022,2.88,1.4,ssp245,2020,40.0,-13.0,10.0,-20.0,39.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp245,2030,78.0,-22.0,28.0,-17.0,73.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp245,2050,174.0,-40.0,84.0,0.0,168.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp245,2100,494.0,-84.0,304.0,60.0,548.0
+La Libertad,SEEC 2016-2022,2.88,1.4,ssp585,2020,40.0,-13.0,10.0,-18.0,37.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp585,2030,80.0,-22.0,30.0,-15.0,75.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp585,2050,206.0,-40.0,116.0,29.0,204.0
 La Libertad,SEEC 2016-2022,2.88,1.4,ssp585,2100,709.0,-84.0,519.0,245.0,793.0
+"Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp126,2020,40.0,-13.0,80.0,55.0,104.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp126,2030,77.0,-22.0,144.0,110.0,178.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp126,2050,162.0,-40.0,283.0,217.0,349.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp126,2100,388.0,-84.0,642.0,446.0,838.0
+"Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp245,2020,40.0,-13.0,80.0,56.0,103.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp245,2030,78.0,-22.0,145.0,111.0,179.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp245,2050,174.0,-40.0,295.0,230.0,359.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp245,2100,494.0,-84.0,748.0,532.0,964.0
+"Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp585,2020,40.0,-13.0,80.0,59.0,100.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp585,2030,80.0,-22.0,147.0,114.0,180.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp585,2050,206.0,-40.0,327.0,258.0,395.0
 "Guayaquil (GYEC, sin mareógrafo; base La Libertad)",GYEC 2008-2014,-1.79,0.72,ssp585,2100,709.0,-84.0,963.0,714.0,1212.0
+Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp126,2020,50.0,-4.0,70.0,46.0,94.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp126,2030,95.0,-7.0,129.0,95.0,162.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp126,2050,195.0,-12.0,255.0,190.0,320.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp126,2100,460.0,-26.0,588.0,388.0,787.0
+Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp245,2020,51.0,-4.0,71.0,48.0,94.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp245,2030,96.0,-7.0,130.0,96.0,163.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp245,2050,208.0,-12.0,268.0,204.0,332.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp245,2100,568.0,-26.0,696.0,475.0,916.0
+Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp585,2020,50.0,-4.0,70.0,50.0,90.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp585,2030,98.0,-7.0,132.0,99.0,165.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp585,2050,240.0,-12.0,300.0,233.0,368.0
 Galápagos (Baltra),GLPS 2012-2022,-1.07,0.27,ssp585,2100,789.0,-26.0,917.0,665.0,1168.0
