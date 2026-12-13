@@ -1,0 +1,15 @@
+{
+ "marco": "040D_09102_131313",
+ "portal": 2672,
+ "seleccionados": 1319,
+ "usados": 626,
+ "fallidos": 678,
+ "pixeles_validos": 39066,
+ "pixeles": 160000,
+ "vel_escena_p5_p50_p95": [
+  -125.66797523926485,
+  -0.5671579885714334,
+  26.36300739863465
+ ],
+ "minutos": 67.1
+}
