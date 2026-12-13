@@ -1,4 +1,4 @@
-# Revisión — qué está hecho y qué no (al 2026-12-10, sesión 3)
+# Revisión — qué está hecho y qué no (al 2026-12-12, sesión 4)
 
 Autor: Ing. Luis Campozano, MBA · Asistente: Claude (Anthropic) · Auditoría independiente prevista: Gemini Hydrogen.
 Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
@@ -19,6 +19,7 @@ Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
 | F8 | Gemelo diario del sistema sur y MW (pregunta 3) | Complejo Paute: 6,8 % mensual en validación 2022–2025 (Qc efectivo 105 m³/s). Para cubrir el déficit en ≥ 90 % de los meses (2011–2025): 240 MW firmes, ~420 MW eólicos (mejor sitio, MSR), ~1.130–1.210 MW solares, o ~610 MW de mezcla 50/50. 500 + 500 MW cubrirían ~91 % del déficit de 2024 (MSR; ~55 % con NASA POWER). Minas SF cubre 3 % del déficit de Paute (energía) | f8a, f8b, f8c |
 | F6f | Río Coca (Coca Codo), Agoyán y Manduriacu, diario 2016–2026 (CELEC) | Validado contra CENACE (0,2 %). Coca y Mazar se secan juntos: r anomalías diarias 0,57 (0,51–0,62), P = 0,53. Manduriacu (Pacífico norte) casi independiente del Coca (r 0,19; P 0,32) y su excedente 2024 fue 22 GWh. Coca 2024: media normal (0,91), pero ago–nov al 57–76 % | f6e, f6f |
 | F9 | Sistema amazónico completo (Paute + Coca + Agoyán) y MW (pregunta 3) | Gemelo Agoyán pasa (6,2 %); Coca Codo no pasa (cambio de régimen desde 2022) → se usa su potencial hidrológico con dos supuestos que acotan. Déficit 2024: 2.300–2.975 GWh. Para ≥ 90 % de los meses (2017–2025): 300–330 MW firmes, 510–635 MW eólicos MSR, 730–890 MW mezcla 50/50, 1.280–1.600 MW solares MSR. 500+500 MW cubren 72–82 % de 2024; 1.000+1.000 MW, 91–100 %. El Pacífico (Minas SF + Manduriacu) cubre 4–5 % (1 % en 2024). Afluentes altos del Coca 1994–2013 también se secaban con el Paute (r anom 0,22–0,42). ENSO: |r| ≤ 0,21 en 2016–2026 | f9a–f9e |
+| F10 | Robustez antes de la auditoría | MW P90 cambian ≤ 16 % con otro "normal" (media/mediana, 2017–2023/2025); jackknife por años no mueve las correlaciones diarias; déficit 2024 con energía observada 2.400 GWh (dentro del rango de F9b) | f10 |
 | F5 parcial | Dónde complementan sol y viento | Solar complementa por temporada en casi todo el país (r mediana −0,56); eólico en franja occidental (mín. −0,84); sep–dic 2024: viento +9 % mediana | f5a, f5b |
 
 ## Hipótesis abiertas (NO son conclusiones)
@@ -30,7 +31,8 @@ Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
 - Gemelo de Coca Codo: no pasa su puerta por cambio de régimen de la planta; el déficit de Coca se reporta como rango.
 - Viento andino: NASA POWER no sirve (Villonaco 0,05 vs 0,51 real); falta Global Wind Atlas con variación interanual.
 - Anuarios INAMHI 1963–1992: escaneados (impresión matricial); OCR probado con preprocesamiento y descartado por errores (ver diario F7d). Opción: transcripción manual de ~180 filas o pedir datos digitales al INAMHI.
-- Guía de auditoría (borrador): `GUIA-AUDITORIA.md`.
+- Guía de auditoría lista (versión 2026-12-12): `GUIA-AUDITORIA.md`. Falta que Luis la pase a Gemini Hydrogen.
+- Solicitud de datos al INAMHI: borrador entregado a Luis (2026-12-12); pendiente de envío y respuesta.
 - Coca Codo 2024–2025 mensual oficial (solo hay cifras de prensa, usadas únicamente para verificar).
 - Capítulos 2–4 del Plan Maestro 2023–2032 (descarga bloqueada).
 - Auditoría de Gemini Hydrogen y paper ES/EN (solo al final).

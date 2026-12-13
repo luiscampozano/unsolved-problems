@@ -11,3 +11,7 @@ Reglas pre-registradas ANTES de correr F10 (pruebas de robustez):
   - F10b ROBUSTO: Coca–Mazar r 0,55–0,59, P 0,49–0,55; Mazar–Minas r 0,82–0,85, P 0,66–0,69; Coca–Manduriacu r 0,15–0,21, P 0,28–0,34.
   - F10c OK: déficit amazónico 2024 con energía observada = 2.400 GWh (12 meses), dentro del rango F9b. Además se ve por qué no se usa energía observada como base: 2021 sale con 2.092 GWh de "déficit" y 2025 con 1.123, años con caudal normal o alto pero paradas de Coca Codo (erosión/sedimentos). El gemelo/potencial separa hidrología de paradas.
 - GUIA-AUDITORIA.md reescrita completa (afirmaciones A1–E6 con cifra, archivo y script; revisiones declaradas; 10 preguntas para romper; formato del informe). Al verificarla contra los archivos se corrigió: A2 (r crudo INAMHI es +0,03 a +0,69, no +0,34), F6d ahora guarda results/f6d_mazar_minas.csv (antes solo imprimía), D4 pasó a script (F10d: Coca en meses secos 3,93 MW por m³/s en 2016–2021 y 3,81 en 2022+; el "~3,9" de la sesión 3 era cálculo aproximado con 30,4 días). requirements.txt: + pyshp, shapely.
+- Borrador de solicitud al INAMHI entregado a Luis (correo oficial servicio@inamhi.gob.ec según gob.ec; el trámite de reportes de parámetros puede tener proforma y pago — corrige lo dicho el 2026-12-10 de que era gratis).
+### Cierre de la sesión 4
+- Reproducibilidad: f6d y f10 regenerados desde cero, resultados idénticos (md5). REVIEW actualizado.
+- Siguiente: Luis pasa GUIA-AUDITORIA.md a Gemini Hydrogen; con su informe en Markdown se corrige y luego se escribe el paper ES/EN.
