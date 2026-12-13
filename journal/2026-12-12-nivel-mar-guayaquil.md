@@ -507,3 +507,29 @@ Motivo: en M7 (apilamiento simple) la ascendente y la descendente se contradicen
 - No era un límite del servidor. Desde 2025, parte de los interferogramas, sobre todo los antiguos, está en el archivo CEDA (`data.ceda.ac.uk/neodc/comet/...`) y no en `LiCSAR_products.public`.
 - La página de cada interferograma indica la ubicación real. `f3d_recortes.py` ahora la lee, igual que LiCSBAS. Prueba de humo: 8 de 8 interferogramas guardados.
 - Por eso las corridas M7 de la sesión 2 usaron solo los interferogramas alojados en `.public`, sesgados hacia los más recientes.
+
+### Pre-registro v5 — F4 por transferencia (escrito antes de calcular, 23:20)
+Datos nuevos: predicciones oficiales del INOCAR de pleamares y bajamares (26-oct a 13-dic-2026) para Guayaquil-Río y La Libertad, entre otros puertos. Es el plan B de F4 previsto en la sesión 1: predicción armónica + transferencia desde La Libertad.
+
+1. **Dátum en La Libertad:**
+   - Modelo armónico (utide) ajustado a UHSLC 091 horario 2016–2025.
+   - Se predice para el 26-oct al 13-dic-2026 y se emparejan sus extremos con los del INOCAR en La Libertad (ventana ±2 h).
+   - Desplazamiento UHSLC→MLWS = mediana de (INOCAR − utide) en pleamares.
+   - Se reporta la diferencia de amplitud como control.
+2. **Transferencia de pleamares:**
+   - Cada pleamar del INOCAR en Guayaquil-Río se empareja con la pleamar de La Libertad inmediatamente anterior (2 a 6 h antes).
+   - Ajuste H_GYE = a + b·H_LL por mínimos cuadrados con las del 26-oct al 19-nov.
+   - **Validación** con las del 20-nov al 13-dic: error cuadrático medio y error máximo.
+3. **Serie histórica estimada de pleamares en Guayaquil:**
+   - Para cada pleamar medida en La Libertad (máximo de cada ciclo de 12,42 h, UHSLC 1993–2026): H_GYE = a + b·H_astro + c·(H_medida − H_astro).
+   - H_astro es la pleamar armónica predicha. **Supuesto c = 1:** la anomalía no mareal (El Niño, etc.) llega igual a Guayaquil. Sensibilidad: c = b.
+   - Se pasa a MLWS con el desplazamiento del paso 1.
+4. **Frecuencia (M5):** días por año con al menos una pleamar estimada ≥ 4,3 / 4,5 / 4,7 / 4,9 m. Todos se reportan.
+5. **Futuro (M6 + M5):**
+   - Pleamares estimadas 2005–2024, con su tendencia retirada hasta el nivel de 2024, más el ascenso AR6 a 2050 y 2100 (SSP2-4.5 y SSP5-8.5, medianas, en La Libertad).
+   - Variante con el hundimiento GYEC (hipotética).
+   - Días por año sobre cada umbral.
+6. **Limitaciones declaradas:**
+   - La transferencia se calibra con 7 semanas de **predicciones**, no de mediciones.
+   - El caudal del río (crecidas) no entra.
+   - c = 1 es un supuesto.

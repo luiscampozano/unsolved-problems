@@ -9,3 +9,7 @@ Cada descarga se registra con URL, fecha (UTC) y SHA-256 del archivo. Solo fuent
 
 Pendiente para F0: PSMSL 2348, 1645 y 1472 (RLR mensual), UHSLC 091 (horario y diario), NOAA CPC ONI y Niño 1+2.
 Pendiente de terceros: serie horaria Guayaquil-Río (INOCAR, por solicitud) y CMEMS L4 (cuenta Copernicus Marine de Luis).
+
+## Predicciones de marea del INOCAR (entregadas por Luis, 2026-12-12)
+- `data/raw/inocar/prediccion_mareas_2026-10-26_2026-12-13.csv`: **predicción** oficial del INOCAR de pleamares y bajamares (no mediciones). Período 26-oct a 13-dic-2026. Hora de Ecuador. Metros sobre MLWS. Puertos: Guayaquil-Río (cp 374), La Libertad (71), Manta, Esmeraldas, Puerto Bolívar, Bahía de Caráquez y Santa Cruz.
+- Origen: servicio público de predicción de mareas del INOCAR. Lo guardaron los robots de DataLab Ec. Es solo el dato crudo público: no se usa ningún modelo ni cálculo de DataLab.
