@@ -1,0 +1,8 @@
+# Control de escalones: La Libertad II (544) menos La Libertad III (2348), mm
+meses comunes: 514  (1949-09 a 1994-12)
+mediana de la diferencia: 152.0 mm   desviación estándar: 120.5 mm
+meses con mediana móvil de 12 meses desviada >= 30 mm: 371
+tramos de >= 12 meses seguidos con esa desviación: 360 meses
+  primeros/últimos meses afectados: 1950-03 ... 1994-07
+
+# Empalme 2348 + UHSLC entrega rápida (d091): 873 meses comunes, desplazamiento 4618.0 mm, dispersión 0.3 mm; meses añadidos: 2025-01 a 2026-10
