@@ -25,6 +25,7 @@ PUB = "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products.pu
 CAJA = (-80.10, -2.35, -79.70, -1.95)
 CERROS = (-79.99, -2.18, -79.95, -2.13)
 LAMBDA_MM = 55.465763
+ERRORES = []
 DESDE, HASTA, MAXDT, MINCC, MINN, ML = "20160101", "20261130", 48, 0.30, 40, 2
 
 
@@ -41,7 +42,8 @@ def leer(url):
                 a = r.read(1, window=win).astype("float32")
                 tr = r.window_transform(win)
             return a, tr
-        except Exception:
+        except Exception as e:
+            ERRORES.append(f"{url.rsplit('/', 1)[-1]}: {str(e)[:100]}")
             time.sleep(3 * (intento + 1))
     return None, None
 
@@ -96,6 +98,8 @@ def main():
                 ic = caja_idx(tr0, sh, CERROS)
             if d.shape != sh:
                 fallidos.append(p); continue
+            if (i + 1) % 50 == 0:
+                print(f"  procesados {i+1}/{len(sel)}, usados {usados}, errores {len(ERRORES)}, {time.time()-t0:.0f} s", flush=True)
             v = np.isfinite(d)
             if v.sum() < 0.05 * d.size:
                 continue
@@ -104,7 +108,7 @@ def main():
             sum_g += np.where(v, dg, 0); sum_c += np.where(v & np.isfinite(dc), dc, 0)
             sum_dt += np.where(v, dty, 0); n += v; sum_cc += np.nan_to_num(cc)
             usados += 1
-            if i % 100 == 0:
+            if usados % 100 == 0:
                 print(f"  {i}/{len(sel)}  {time.time()-t0:.0f} s", flush=True)
 
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -124,6 +128,7 @@ def main():
                    pixeles_validos=int(np.isfinite(vel_g).sum()), pixeles=int(vel_g.size),
                    vel_escena_p5_p50_p95=[float(np.nanpercentile(vel_g, q)) for q in (5, 50, 95)],
                    minutos=round((time.time() - t0) / 60, 1))
+    resumen["errores_ejemplo"] = ERRORES[:10]
     (OUT / f"f3_{marco}_resumen.json").write_text(json.dumps(resumen, indent=1))
     print(json.dumps(resumen, indent=1))
 
