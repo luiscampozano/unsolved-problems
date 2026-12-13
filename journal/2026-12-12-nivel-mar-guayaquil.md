@@ -456,3 +456,8 @@ Velocidad vertical (positivo = el suelo sube), ±1σ formal:
 - Se añade el marco descendente **040D_09302_131313**, que cubre el sur, **con las mismas reglas de M7**. Ninguna otra regla cambia.
 - Corrida de 040D_09102 (Actions 49052692561): 626 interferogramas usados y 678 fallidos por límites del servidor de LiCSAR.
 - Resultado preliminar: la velocidad referida a la mediana de la escena sale sesgada por píxeles de baja coherencia (manglar, campo abierto al este). Se presentará con máscara de coherencia ≥ 0,4 y con la referencia de cerros, como estaba previsto.
+- **Error encontrado y corregido (22:05):**
+  - En `f3_insar.py`, la variante "referencia de cerros" dividía por el Δt de todos los interferogramas, aunque la caja de referencia no tuviera dato en algunos. Eso sesgaba esa variante hacia 0.
+  - Se corrigió el script para corridas futuras.
+  - Para las corridas ya lanzadas, `f3b_vertical.py` aplica la referencia de cerros a posteriori (velocidad de la escena menos la mediana en la caja).
+  - La estimación principal (mediana de la escena) no estaba afectada.
