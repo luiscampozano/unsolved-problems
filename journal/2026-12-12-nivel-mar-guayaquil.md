@@ -1,0 +1,353 @@
+# Diario — Nivel del mar en el Golfo de Guayaquil y el estuario del Guayas
+
+**Autor del proyecto:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090)
+**Asistente:** Claude (Anthropic). Auditoría independiente prevista: Gemini Hydrogen.
+**Carpeta de código:** `problems/sea-level-gulf-guayaquil/`
+**Horas:** hora de Ecuador (UTC−5)
+
+---
+
+## Sesión 1 — sábado 2026-12-12 (≈ 20:10–21:30): disección, literatura y hoja de ruta
+
+**En esta sesión no se calculó ninguna tendencia.** Solo se leyó, se ordenó el problema, se hizo un inventario de qué datos existen y se dejó el método fijado por escrito (pre-registro, sección 8).
+
+- Las cifras de las secciones 1 a 3 **no son nuestras**: cada una dice de qué fuente viene.
+- La única salida de cómputo de hoy es el inventario de estaciones, `results/f0_inventario.txt`, generado por `scripts/f0_inventario.py`. Solo lista estaciones y cuenta meses con dato; no saca tendencias.
+
+### Regla de privacidad (recordatorio)
+- El modelo, la calibración y los "cerebros" del clima de DataLab Ec **no se leyeron, copiaron ni usaron**.
+- Los datos familiares de Luis o de la ciudad que no sean públicos no se usan.
+- Solo entran fuentes públicas citadas aquí.
+
+### Un hecho que cambia el contexto
+Mientras escribimos esto **hay un El Niño fuerte en curso (2026–27)**.
+- El comité CN-ERFEN informó el 20 de agosto de 2026 una anomalía del nivel medio del mar de unos 40 cm en las estaciones costeras, 10 cm más que 15 días antes (Primicias, 26-08-2026).
+- Del 14 al 16 de agosto registró 14 inundaciones ligadas a oleajes y aguajes, 7 de ellas en Guayas (misma fuente).
+
+Consecuencia para el método: los últimos meses de cualquier serie están "inflados" por El Niño. Eso se trata aparte en el pre-registro (sección 8, regla M1.4).
+
+---
+
+## 1. Disección del problema en lenguaje sencillo
+
+### 1.1 Qué es el nivel medio del mar
+- El mar nunca está quieto: sube y baja con la **marea** dos veces al día, con las olas cada pocos segundos, con el viento y con la presión del aire.
+- El **nivel medio del mar** es el promedio de todo eso en un período largo: un mes, un año o 19 años.
+- **Analogía de planta:** un tanque de proceso con agitador. El nivel "salta" todo el tiempo, pero si promedias la lectura del indicador de nivel (LT) cada mes, ves si el tanque se está llenando de verdad.
+- La pregunta del problema es esa: ¿el "tanque" del Pacífico frente a Ecuador se está llenando, a qué ritmo, y cuánto de lo que vemos es oleaje lento (El Niño) y cuánto es llenado de fondo?
+
+### 1.2 Mareógrafo frente a satélite
+**Mareógrafo** (*tide gauge*)
+- Un sensor fijo en un muelle que mide la altura del agua cada pocos minutos.
+- Mide el agua **respecto al muelle**. Si el muelle se hunde 5 mm, el mareógrafo "ve" que el mar subió 5 mm aunque el mar no haya cambiado.
+- Es como un indicador de nivel atornillado a un tanque que se está asentando sobre su base: la lectura mezcla el nivel real con el asentamiento.
+- Ecuador tiene uno muy largo en **La Libertad** (Santa Elena), instalado en 1948. Es la estación patrón del dátum vertical del país (Alavera y Nath, 2013).
+
+**Altimetría satelital** (*satellite altimetry*)
+- Satélites (TOPEX/Poseidón desde 1992, luego Jason, Sentinel-6) que miden con radar la distancia al mar desde el espacio, respecto al centro de la Tierra.
+- No les importa si un muelle se hunde.
+- Desventajas: empiezan en 1993, ven mal la franja de los primeros kilómetros junto a la costa y **no entran** al estuario angosto del Guayas.
+
+**Movimiento vertical del terreno** (*vertical land motion*, VLM)
+- Se mide con **GNSS** (antenas tipo GPS de precisión milimétrica fijas en un edificio).
+- O con **InSAR**: radar satelital que compara imágenes de distintas fechas y detecta si el suelo se movió unos milímetros. Cubre ciudades enteras.
+
+### 1.3 Nivel "relativo" y por qué es el que importa a la ciudad
+- **Nivel relativo del mar** = cuánto sube el agua **respecto al suelo donde estás parado**.
+- En fórmula: relativo = absoluto (lo que ve el satélite) − movimiento del suelo (positivo si sube).
+- Si el mar sube 3 mm/año y el suelo de un barrio se hunde 5 mm/año, para ese barrio el mar sube **8 mm/año**.
+- A Guayaquil le importa el relativo: un relleno que se asienta pierde altura contra el río aunque el océano no cambiara.
+- **Prueba de cierre** (la que propones): mareógrafo ≈ satélite − movimiento del suelo. Es como un **balance de masa en planta**: entrada = salida + acumulación. Si no cierra, alguna medición está mal o falta un término.
+
+### 1.4 Cómo afecta El Niño a la costa ecuatoriana
+- Normalmente los vientos alisios empujan el agua cálida hacia Asia; en el lado de Asia el mar queda ~40 cm más alto que en el de América.
+- En **El Niño** los alisios se debilitan y esa agua cálida vuelve hacia el este en forma de **ondas Kelvin** (ondas internas lentas que cruzan el Pacífico en unos 2 meses).
+- Al llegar a Ecuador, el agua caliente se expande (el agua tibia ocupa más volumen) y el nivel del mar **sube decenas de centímetros durante meses**.
+- **Analogía:** como abrir de golpe una válvula aguas arriba. El nivel del tanque sube por un buen rato y luego baja. No es la tendencia de fondo, es un **transitorio**.
+
+Magnitudes publicadas (no calculadas por nosotros):
+- **1997–98:** +25 cm en La Libertad en julio de 1997 (resumen de AMS, ponencia INOCAR). La prensa, citando al ERFEN, da 42–47 cm en el pico.
+- **1982–83 y 1997–98:** anomalías positivas de hasta ~0,5 m en promedio (tesis ESPOL de Wong, 2011).
+- **2023–24:** unos 20 cm sobre lo normal en la costa continental e insular (ERFEN, 11-01-2024, vía Teleamazonas).
+- **2026 (en curso):** 40 cm (ERFEN, 20-08-2026).
+- **La Niña:** el nivel baja; hasta ~−0,2 m (Wong, 2011).
+
+**Por qué complica la tendencia:** si una serie corta termina en un El Niño, la recta de tendencia sale más empinada de lo real. Si termina en La Niña, sale más plana. Por eso hay que fijar **antes** de calcular cómo se separa una cosa de la otra (sección 8).
+
+### 1.5 Cómo se combinan marea, lluvia y río en una inundación de Guayaquil
+- **Marea amplificada:** el golfo funciona como un embudo. La marea crece al entrar: en Guayaquil es aproximadamente el doble que en la boca del golfo (Barrera Crespo et al., 2019). En el río frente al Malecón llega con frecuencia a 4–5 m sobre el nivel de referencia de las tablas del INOCAR.
+- **Pujas y aguajes:**
+  - **Aguaje** (marea de *sicigia*): luna nueva o llena; la marea es más alta.
+  - **Puja** (marea de *cuadratura*): cuartos de luna; la marea es más baja.
+  - Hay además un ciclo de **18,6 años** de la órbita lunar (*ciclo nodal*), que sube o baja un poco todas las pleamares durante una década (Thompson et al., 2021).
+- **Lluvia y drenaje:** los colectores pluviales desfogan por gravedad al río y al Estero Salado.
+  - Si la marea está alta, la salida queda "tapada" (como una descarga de bomba contra una válvula de retención cerrada) y el agua de lluvia se acumula en la calle.
+  - INOCAR habla de **inundaciones compuestas**: varios factores a la vez (Primicias, 2023).
+- **Caudal del río:** los ríos Daule y Babahoyo se unen y forman el Guayas. Con crecida, el nivel del río sube y se suma a la marea.
+  - El embalse Daule-Peripa regula el Daule.
+  - Barrera Crespo et al. (2019) muestran que la presa redujo el "lavado" de sedimentos por crecidas y que los rellenos camaroneros aumentaron la asimetría de la marea. El río se está sedimentando.
+- **Marea alta en día seco:** hay registros públicos de calles inundadas sin lluvia.
+  - Pleamar de 4,9 m el 21-03-2023 (Primicias).
+  - 4,45 m el 9-11-2026, coincidiendo con inundaciones en el Suburbio (Vistazo).
+  - El propio INOCAR aclara que "4 m" por sí solo no implica inundación (El Comercio).
+  - Por eso el umbral se trata con cuidado en el pre-registro (M5).
+
+### 1.6 Diagrama del flujo
+
+```mermaid
+flowchart LR
+  G["Tendencia global<br/>(deshielo + expansión térmica)"] --> R["Nivel medio regional<br/>frente a Ecuador"]
+  P["Variabilidad del Pacífico<br/>(PDO, décadas)"] --> R
+  E["El Niño / La Niña<br/>(meses, ±decenas de cm)"] --> R
+  R --> L["Nivel medio RELATIVO<br/>en Guayaquil"]
+  S["Movimiento del suelo<br/>(subsidencia, GNSS/InSAR)"] -->|"− si el suelo baja"| L
+  T["Marea astronómica amplificada<br/>(aguaje, ciclo 18,6 años)"] --> W["Nivel del agua hora a hora<br/>en el río Guayas / Estero Salado"]
+  L --> W
+  Q["Caudal Daule + Babahoyo<br/>(lluvia en la cuenca)"] --> W
+  W --> U{"¿Supera el umbral<br/>de inundación?"}
+  LL["Lluvia sobre la ciudad<br/>+ drenaje tapado por la marea"] --> U
+  U --> F["Frecuencia de inundación<br/>(días/año) hoy y en 2050/2100"]
+```
+
+---
+
+## 2. Revisión de literatura (fuentes abiertas y leídas)
+
+**Cómo leer la columna "Leído":**
+- **Completo:** abrimos el texto y extrajimos los datos.
+- **Resumen:** solo el resumen o la ficha (texto completo cerrado o no descargable hoy).
+- **Ficha:** página de estación o catálogo.
+
+### 2.1 Datos y redes de medición en Ecuador
+
+| Fuente | Qué dice (relevante) | Leído |
+|---|---|---|
+| PSMSL, ficha La Libertad II (id 544) — psmsl.org/data/obtaining/stations/544.php | Serie RLR 1948–1994, 94 % completa. Los datos UHSLC desde 1995 se separaron a otra estación. Hay mareógrafo mecánico y digitales de respaldo desde 1985. | Ficha |
+| PSMSL, ficha La Libertad III (id 2348) — psmsl.org/data/obtaining/stations/2348.php | Serie UHSLC 1949–2018 en la ficha, 96 % completa. Se cargó aparte para evitar confusiones con la 544. | Ficha |
+| PSMSL, ficha Baltra-B (id 1645) — psmsl.org/data/obtaining/stations/1645.php | RLR 1985–2024, 90 % completa. Cambio de sensor en 1991. El banco de nivel UH2 se movió un poco; desde 2004 la referencia estable es el banco 1. Última nivelación en 2014. | Ficha |
+| PSMSL, Esmeraldas (1498) y Manta B (1359) | **Solo series "métricas"**: el PSMSL advierte que no son de calidad de investigación ni aptas para tendencias. | Ficha |
+| PSMSL, Puerto Bolívar (1277) | RLR 1970–1991, 75 % completa; estación histórica, sin datos desde 1991. | Ficha |
+| GLOSS, informes nacionales de Ecuador 2009 y 2017 | INOCAR opera 13 estaciones, 3 de ellas del UHSLC. La serie histórica completa de cualquier estación **se pide por correo** a inocar@inocar.mil.ec. | Resumen |
+| INOCAR, informe a la COI 2025 (oceanexpert.net/downloadFile/58311) | Las tablas de marea están referidas a un nivel oficial llamado MLWS (bajamar media de sicigia). Desde 2018 hay sensores autónomos de alta resolución. Las estaciones transmiten a la red de la COI (VLIZ). | Resumen |
+| Alavera y Nath (2013), *Int. Hydrographic Review* — "Establishment of the 2010 Vertical Datum for Ecuador" | El dátum vertical del país se calcula con La Libertad. Para el nivel medio incluyen los años El Niño/La Niña, sin sacarlos. | Resumen |
+| SIRGAS, ficha GNSS SEEC (sirgas.org, log 2025-05-09) | Antena GNSS de la red REGME (IGM) en el laboratorio oceanográfico de la Armada, **a 400 m del mareógrafo de La Libertad**. Es clave para la prueba de cierre. | Ficha |
+| SIRGAS, fichas GNSS GYEC y GQEC (Guayaquil) | GYEC está sobre un edificio de 3 pisos del IGM en Guayaquil. GQEC también está en Guayaquil. | Ficha |
+
+**Inventario propio** (`scripts/f0_inventario.py` → `results/f0_inventario.txt`, consultado el 2026-12-13 01:15 UTC):
+- Series RLR con dato hasta 2024: **La Libertad III** (877 meses con dato, 1949–2024), **Baltra-B** (433 meses, 1985–2024) y **Santa Cruz** en Galápagos (535 meses, 1978–2024).
+- **No existe en el PSMSL ninguna serie del río Guayas / Guayaquil**, ni RLR ni métrica.
+- El NGL (Nevada) **no procesa** GYEC, GQEC ni SEEC. En la caja Guayaquil–península solo apareció CSEC, que está en Manabí, fuera de la zona.
+
+### 2.2 Tendencias del nivel del mar en Ecuador y el Pacífico oriental
+
+| Fuente | Qué dice | Leído |
+|---|---|---|
+| Wong Chang (2011), tesis de Oceanógrafo, ESPOL (dspace.espol.edu.ec, D-90920) | Regresión lineal sobre medias diarias de INOCAR. Tendencias en mm/año: Baltra +1,6, Puerto Bolívar +1,8, La Libertad −0,6, Esmeraldas −1,3 (el texto dice que sube; **contradicción interna** a revisar). Sin El Niño 82-83 y 97-98: La Libertad −0,8, Esmeraldas +0,7. **Sin incertidumbres, sin corrección del movimiento del suelo** y con Esmeraldas, que es métrica. | Completo (primera mitad) |
+| Contreras López et al. (2014), *La Técnica* (doaj.org) | Manta: +1,1 mm/año (serie del mareógrafo). | Resumen |
+| Losada et al. (2013), *Global and Planetary Change* 104:34–50, DOI 10.1016/j.gloplacha.2013.02.006 | En la costa pacífica tropical domina la variabilidad interanual. Una regresión simple con el índice Niño3 explica más del 65 % de la varianza del nivel medio en un punto representativo de Perú. | Resumen |
+| Reguero et al. (2015), *PLoS ONE* 10:e0133409, DOI 10.1371/journal.pone.0133409 | En la costa pacífica tropical, la exposición a mitad de siglo ante un evento como El Niño 1998 sería comparable a la del ascenso relativo de fin de siglo bajo RCP4.5. | Resumen |
+| Han et al. (2017), *Surveys in Geophysics*, DOI 10.1007/s10712-016-9386-y | Desde inicios de los 90, el ascenso en el Pacífico tropical oeste fue ~3 veces el global; en el **este casi no varió**, por el patrón de la PDO y los vientos. | Resumen |
+| Hamlington et al. (2016), *JGR Oceans* | La PDO "frenó" el ascenso en el Pacífico oriental durante dos décadas; se esperaba un cambio de fase. | Resumen |
+
+**Lectura conjunta:** los estudios ecuatorianos publicados son tesis o notas con tendencias sin incertidumbre, sin separar El Niño de forma reproducible y sin restar el movimiento del suelo. Además, el Pacífico oriental tiene una tendencia "frenada" por la PDO. Una serie corta puede dar casi cero aunque el océano global suba unos 3 mm/año.
+
+### 2.3 Subsidencia en Guayaquil
+
+| Fuente | Qué dice | Leído |
+|---|---|---|
+| Cuervas-Mons, Domínguez-Cuesta y Carrillo (2021), *Geogaceta* 69:47–50, DOI 10.55407/geogaceta102382 | InSAR Envisat, solo 8 imágenes, febrero 2003 a agosto 2005. Tres zonas: suroeste de Guayaquil (rellenos sobre manglar y arcillas estuarinas) de −19,2 a +8,3 mm/año en la línea de vista del satélite; vía a la Costa; Durán noreste. Los propios autores lo llaman **preliminar**: sin corrección atmosférica, con posible error de desenvolvimiento de fase. | Completo |
+| Espín Bedón et al. (2025), *J. South American Earth Sciences* 163:105588, DOI 10.1016/j.jsames.2025.105588 | Campo de velocidades InSAR+GNSS 2017–2023. Señala "subsidencia urbana" en Guayaquil de "+~8 mm/yr". **El signo del resumen es ambiguo** (lo llaman subsidencia pero escriben "+"). El PDF no se pudo abrir hoy y la tesis asociada está embargada hasta 2027. | Resumen |
+| Hallegatte et al. (2013), *Nature Climate Change* 3:802–806, DOI 10.1038/nclimate1979 | Pérdidas por inundación en 136 ciudades costeras. Guayaquil aparece entre las más vulnerables por aumento relativo de pérdidas. La subsidencia entra con supuestos genéricos para ciudades en deltas, no medidos en Guayaquil. | Resumen |
+
+**Hueco claro:** no hay una serie de subsidencia de Guayaquil **validada con GNSS** y publicada con datos abiertos. Lo existente es un análisis preliminar de 2003–05 y una cifra regional con signo por confirmar.
+
+### 2.4 Estuario del Guayas, marea e inundaciones
+
+| Fuente | Qué dice | Leído |
+|---|---|---|
+| Barrera Crespo et al. (2019), *HESS* 23:2763–2778, DOI 10.5194/hess-23-2763-2019 | Marea en Guayaquil ~2× la de la boca del golfo; amplitud de ~1,6 a ~1,9 m a lo largo del río. Estaciones usadas: La Libertad, Posorja, Puerto Bolívar, Puerto Marítimo, Guayaquil. Su escenario de +50 cm (≈2100 con RCP4.5) aumenta la entrada de sedimento. **No modela inundación.** | Completo (página del artículo) |
+| Resumen AGU 2011 (ui.adsabs.harvard.edu, 2011AGUFMOS33A1638M) | La cresta de marea llega a la cabecera del estuario 1,5 a 2 h después que a la boca. El nivel medio de cada mareógrafo del estuario difiere del de La Libertad y hubo que nivelarlos. | Resumen |
+| Thompson et al. (2021), *Nature Climate Change* 11:584–590, DOI 10.1038/s41558-021-01077-8 | Método de referencia para "inundación por marea alta": contar días sobre un umbral, con ciclo nodal de 18,6 años y ascenso del mar. Hecho para EE. UU. | Resumen |
+| Prensa con datos del INOCAR (Primicias, Vistazo, El Comercio, Expreso; 2023–2026) | Pleamares con inundaciones documentadas: 4,9 m (21-03-2023), 4,45 m (9-11-2026). La mañana del 22-03-2023 se esperaban 5,15 m; el municipio identificó 32 sectores vulnerables (2023). | Completo (notas) |
+
+### 2.5 Proyecciones
+- **IPCC AR6**, herramienta de NASA (sealevel.nasa.gov/data_tools/17): da proyecciones 2020–2150 para cada escenario SSP, en una malla global y **en cada mareógrafo**, con la contribución de cada proceso.
+- Incluye un término de movimiento del suelo de fondo estimado, no medido localmente. Leído: ficha.
+
+### 2.6 Qué está hecho y qué no
+
+| Pregunta de Luis | Estado en la literatura |
+|---|---|
+| Tendencia por mareógrafo con incertidumbre | **No hecho con rigor.** Hay tendencias sin incertidumbre (Wong 2011, Manta 2014). Nadie ha usado la serie RLR La Libertad III hasta 2024 con incertidumbre y separación de ENSO pre-registrada. |
+| Concordancia mareógrafo = satélite − suelo | **No hecho para Ecuador** (no lo encontramos). Ya existe la antena GNSS SEEC a 400 m del mareógrafo. |
+| Cuánto añade y cuánto dura cada El Niño | Hecho a medias: hay cifras sueltas por evento (prensa, ERFEN, tesis). Falta una comparación sistemática de 1982-83, 1997-98, 2015-16, 2023-24 y 2026 con el mismo método. |
+| Subsidencia de Guayaquil | Preliminar (Envisat 2003–05) y una cifra regional 2017–23 con signo por aclarar. **Sin validación con GNSS ni mapa abierto.** |
+| Frecuencia de mareas sobre un umbral de inundación en Guayaquil | **No encontrado.** No hay serie pública del río y no hay umbral oficial documentado. |
+| Proyecciones AR6 locales | Disponibles para La Libertad, pero sin el movimiento del suelo medido ni traslado al estuario. |
+
+---
+
+## 3. Subproblemas candidatos
+
+Para cada uno: qué sería un aporte nuevo, qué datos necesita, si alcanzan los públicos y qué tan probable es lograrlo.
+
+### SP1 — Balance cerrado del nivel del mar en La Libertad (y Baltra como control)
+- **Aporte nuevo:** la primera tendencia con incertidumbre honesta para Ecuador (errores autocorrelacionados, separación de ENSO pre-registrada), validada con la prueba de cierre: mareógrafo = altimetría − movimiento del suelo (GNSS SEEC).
+- **Datos:**
+  - PSMSL RLR 2348 y 1645 (descarga directa, ya verificada).
+  - Altimetría CMEMS (cuenta gratuita de Copernicus Marine).
+  - Posiciones GNSS de SEEC (SIRGAS publica soluciones semanales y velocidades; **por verificar** que SEEC tenga serie suficiente).
+  - Índices ENSO de NOAA.
+- **¿Alcanzan los públicos?** Sí para el mareógrafo y el satélite. El GNSS de SEEC depende de SIRGAS/IGM.
+- **Probabilidad:** alta para la tendencia; media-alta para el cierre.
+
+### SP2 — Huella de El Niño en el nivel del mar
+- **Aporte nuevo:** cuánto sube y cuánto dura cada evento fuerte (1982-83, 1997-98, 2015-16, 2023-24 y el de 2026 en curso), con un solo método y la misma referencia. Más una relación pública "cm por °C de Niño 1+2" con incertidumbre.
+- **Datos:** PSMSL mensual, UHSLC diario/horario de La Libertad, índices Niño 1+2 y ONI de NOAA.
+- **¿Alcanzan?** Sí.
+- **Probabilidad:** alta. Riesgo: el evento de 2026 queda incompleto (se trata aparte).
+
+### SP3 — Subsidencia de Guayaquil con InSAR Sentinel-1 validada con GNSS
+- **Aporte nuevo:** primer mapa abierto y reproducible 2016–2026 del movimiento vertical en Guayaquil, Durán y Samborondón, contrastado con GYEC/GQEC, y aclarar el signo de la cifra de Espín Bedón et al. (2025).
+- **Datos:** productos LiCSAR de COMET (interferogramas Sentinel-1 ya procesados; **por verificar** cobertura sobre Guayaquil) y serie GNSS de GYEC/GQEC (SIRGAS).
+- **¿Alcanzan?** Probablemente, pero el cómputo es más pesado. El riesgo técnico es alto: manglar, agua y vegetación pierden coherencia, y hay que separar la parte vertical de la horizontal.
+- **Probabilidad:** media.
+
+### SP4 — Frecuencia de pleamares sobre un umbral de inundación en Guayaquil
+- **Aporte nuevo:** primera curva "días al año sobre X m" para el río Guayas, hoy y en las próximas décadas.
+- **Datos:** serie horaria del mareógrafo Guayaquil-Río. **No es pública en el PSMSL**: hay que pedirla al INOCAR. Alternativa: tablas de predicción públicas de INOCAR más una función de transferencia desde La Libertad (horaria en UHSLC).
+- **Umbral:** no hay uno oficial; se usarán varios umbrales documentados (M5).
+- **¿Alcanzan?** Solo parcialmente sin el INOCAR.
+- **Probabilidad:** media-baja sin la serie del INOCAR; media-alta con ella.
+
+### SP5 — Proyección local AR6 + suelo medido + El Niño
+- **Aporte nuevo:** las proyecciones AR6 en La Libertad, con el movimiento del suelo medido (SP1/SP3) en lugar del supuesto, trasladadas a Guayaquil y convertidas en frecuencia de inundación (SP4).
+- **Datos:** AR6 (público) más los resultados de SP1–SP4.
+- **Probabilidad:** alta como cálculo; su utilidad depende de SP3 y SP4.
+
+---
+
+## 4. Recomendación
+
+**Empezar por SP1, con SP2 dentro** (la separación de El Niño es parte del cálculo de la tendencia).
+
+- Cumple tu preferencia: es un **balance cerrado y verificable**. Tres mediciones independientes (mareógrafo, satélite, GNSS) tienen que cuadrar.
+- Usa datos que **ya verificamos** que se descargan: la descarga del PSMSL funcionó hoy desde aquí.
+- Es la base de todo lo demás. Sin una tendencia y una huella de El Niño confiables, la frecuencia de inundación no tiene sentido.
+- Aplicación práctica para Guayaquil: da la cifra "fuera de la ciudad". Luego SP3 añade lo que pone el suelo de la ciudad.
+
+**Orden propuesto:** SP1+SP2 → SP3 → SP4 → SP5.
+
+**En paralelo, desde ya:** pedir al INOCAR la serie horaria de Guayaquil-Río. Es el cuello de botella de SP4 y puede tardar semanas. Puedo redactarte el correo.
+
+---
+
+## 5. Hoja de ruta por fases
+
+Tiempos: horas de sesión de Claude (h-C) y horas-máquina de GitHub Actions (h-GA). Tope del problema: **4 máquinas simultáneas** mientras corra la complementariedad hidrológica.
+
+| Fase | Pasos concretos | Terminado cuando… | h-C | h-GA |
+|---|---|---|---|---|
+| **F0 Datos y pre-registro** | Inventario (hecho hoy). Descargar PSMSL 2348, 1645 y 1472, UHSLC 091 horario/diario, ONI y Niño 1+2. Registrar hash y fecha en `data/FUENTES.md`. Congelar el pre-registro (sección 8). | Todos los archivos con hash; pre-registro con commit anterior a cualquier tendencia. | 2–3 | ~0,5 |
+| **F1 Tendencias y El Niño (SP1a+SP2)** | Control de calidad (saltos de referencia, meses con bandera). Tendencias M1 y M2 por estación y ventana. Huella de cada El Niño (M4). | Tabla de tendencias con IC 95 % y de eventos. Prueba de humo: el script reproduce La Libertad 544 y 2348 en sus años comunes. | 3–4 | ~1 |
+| **F2 Satélite y suelo (cierre SP1)** | CMEMS L4 en las celdas cercanas (M3). Serie o velocidad GNSS de SEEC (SIRGAS) y, si existe, de Baltra/Santa Cruz. Prueba de cierre. | Cierre dentro de 2σ combinada, o bien explicación documentada de por qué no cierra. | 3–5 | 1–2 |
+| **F3 Subsidencia Guayaquil (SP3)** | Bajar interferogramas LiCSAR de 2–3 marcos. Series temporales con LiCSBAS. Descomponer en vertical y este–oeste. Comparar con GYEC/GQEC. | Mapa vertical con incertidumbre; diferencia con GNSS dentro de 2σ en las estaciones. | 6–10 | 10–30 (≤4 a la vez → ~3–8 h de reloj) |
+| **F4 Frecuencia de pleamares (SP4)** | Con datos INOCAR: conteo de días sobre umbrales (M5), con ciclo nodal. Sin ellos: predicción armónica (utide) + transferencia desde La Libertad, validada en los días con dato público. | Curvas de días/año por umbral, reproducibles, con validación. | 4–6 | 1–2 |
+| **F5 Proyecciones (SP5)** | AR6 en La Libertad (SSP1-2.6, 2-4.5, 5-8.5) con VLM medido. Traslado al río. Días/año sobre umbral en 2030, 2050 y 2100. | Tabla y figura con mediana y rango 17–83 %. | 2–3 | <1 |
+| **F6 Cierre** | `REVIEW.md` (qué está hecho y qué no), `GUIA-AUDITORIA.md` para Gemini Hydrogen, respuesta a la auditoría, paper ES/EN. | Auditoría respondida y todo reproducible desde cero en Actions. | 6–8 | ~1 |
+| **Total** | | | **26–39 h-C** | **~15–37 h-GA** |
+
+**Calendario realista:** F0–F2 caben en 2 sesiones. F3 en 2–3 sesiones. F4 depende de cuándo responda el INOCAR.
+
+---
+
+## 6. Recursos
+
+| Recurso | De dónde | Formato | Notas |
+|---|---|---|---|
+| Medias mensuales RLR | PSMSL (psmsl.org) | texto `;` | Descarga directa verificada hoy. |
+| Horario y diario La Libertad (UHSLC 091), Baltra (003), Santa Cruz | UHSLC (uhslc.soest.hawaii.edu) | CSV/NetCDF | Ruta exacta por confirmar en F0. |
+| Serie horaria Guayaquil-Río, Puerto Marítimo, Posorja | **INOCAR, por solicitud** (inocar@inocar.mil.ec) | por definir | Necesita carta o correo tuyo. |
+| Tiempo real (último mes) | COI/VLIZ (ioc-sealevelmonitoring.org) | web/CSV | Solo sirve para eventos recientes. |
+| Altimetría L4 | Copernicus Marine (CMEMS, SEALEVEL_GLO_PHY_L4) | NetCDF | **Cuenta gratuita** a tu nombre; la clave va como *secret* de GitHub. |
+| GNSS SEEC, GYEC, GQEC | SIRGAS (soluciones semanales y multianuales), IGM-REGME | SINEX/texto | El NGL no los procesa (inventario). |
+| InSAR | COMET LiCSAR (interferogramas Sentinel-1) | GeoTIFF | Cobertura por verificar. Plan B: ASF + procesamiento propio (mucho más pesado). |
+| Índices ENSO | NOAA CPC (ONI, Niño 1+2) | texto | Públicos. |
+| Proyecciones | IPCC AR6 / NASA (PO.DAAC) | NetCDF | Públicas, por mareógrafo del PSMSL. |
+| Lluvia (solo si F4 lo necesita) | INAMHI (público) | — | Sin datos ni modelos de DataLab Ec. |
+
+**Herramientas:** Python 3, pandas, numpy, xarray, statsmodels (regresión con errores ARMA), utide (análisis armónico de marea), copernicusmarine (cliente oficial), LiCSBAS (InSAR), matplotlib.
+
+**Cómputo:** GitHub Actions, máx. 4 máquinas. Oracle Always Free solo si algo excede los límites de Actions (no se prevé).
+
+**Lo que necesito de ti:**
+1. Crear la cuenta gratuita de Copernicus Marine y cargar usuario y clave como *secrets* del repo (te guío paso a paso).
+2. Enviar (o autorizarme a redactar) el correo al INOCAR pidiendo la serie horaria de Guayaquil-Río y su dátum.
+3. Visto bueno al orden SP1+SP2 → SP3 → SP4 → SP5 y al pre-registro.
+
+---
+
+## 7. Riesgos y plan alternativo
+
+| Riesgo | Señal | Plan alternativo |
+|---|---|---|
+| Cambios de referencia del mareógrafo (sensor nuevo, banco de nivel movido; ya documentado en Baltra 2004) | Escalón en la diferencia con una estación vecina o con el satélite | Detección de escalones pre-registrada (M1.3). Comparar La Libertad 544 y 2348. Documentar y no "arreglar" a ojo. |
+| Series con vacíos (Baltra 90 % completa) | Meses faltantes | Regla de completitud fija (M1.2). No se rellena para tendencias. |
+| El Niño confundido con la tendencia | La tendencia cambia mucho según dónde empiece o termine la ventana | Dos métodos fijados de antemano (M2a regresión con índice; M2b ventanas sin eventos) y ventana principal que no termina en 2026. Reportar ambos. |
+| Pocas estaciones GNSS; SEEC sin serie pública suficiente | SIRGAS sin datos o serie < 3 años | Plan B: diferencia mareógrafo − altimetría como estimador del suelo (pierde independencia y se dice). Plan C: velocidades publicadas de SIRGAS. |
+| PDO: tendencia "frenada" 1993–2012 | Tendencia de altimetría local < global | No es un error; se reporta con la ventana larga 1949–2024. |
+| Signo y magnitud de la subsidencia de Guayaquil (Espín Bedón 2025) | Contradicción entre texto y signo | SP3 lo resuelve con datos. Si no se puede, se dice. |
+| INOCAR no entrega la serie de Guayaquil | Sin respuesta en ~4 semanas | Predicción armónica + transferencia (F4 plan B), con advertencia de mayor incertidumbre. |
+| Umbral de inundación no oficial | — | Familia de umbrales fijada (M5); sin elegir el que "da mejor". |
+| InSAR sin coherencia en manglar y agua | Pocos puntos fiables | Restringir a zona urbana consolidada; reportar cobertura. |
+
+---
+
+## 8. Pre-registro de métodos (versión 1, congelado con este commit)
+
+**Regla:** este bloque se escribe **antes** de calcular cualquier tendencia. Si después hace falta cambiar algo, se agrega una "versión 2" con fecha y motivo, sin borrar la versión 1, y se reportan **ambos** resultados.
+
+**M1 — Tendencia del mareógrafo**
+1. Datos: PSMSL RLR mensual. Estación principal: La Libertad III (2348). Controles: Baltra-B (1645) y Santa Cruz (1472).
+2. Completitud: se usan los meses válidos (sin código −99999). No se rellenan huecos. Un año entra en el ajuste si tiene ≥ 9 meses válidos.
+3. Escalones: se comparan 544 y 2348 en su período común y cada estación contra la altimetría (desde 1993). Un salto ≥ 3 cm sostenido ≥ 12 meses y documentado en la ficha se modela como escalón conocido. Uno no documentado se reporta, pero **no** se corrige en la estimación principal.
+4. Ventanas fijas:
+   - (a) registro completo hasta diciembre 2024;
+   - (b) 1993–2024 (era satelital);
+   - los meses de 2025–2026 (El Niño en curso) **no** entran en las ventanas principales y se analizan solo en M4.
+5. Modelo: nivel = a + b·t + ciclo anual + ciclo semestral + error, con error ARMA(1,1). Ajuste por máxima verosimilitud (statsmodels). La tendencia b se reporta con IC 95 %.
+
+**M2 — Separación de El Niño (los dos se reportan siempre)**
+- **M2a:** M1 añadiendo como regresor la anomalía de temperatura del mar Niño 1+2 (NOAA CPC, base 1991–2020), mismo mes. Sensibilidades **fijadas de antemano** y todas reportadas: desfases 0, 1, 2 y 3 meses, y ONI en lugar de Niño 1+2. No se escoge "el mejor desfase".
+- **M2b:** M1 excluyendo las ventanas de El Niño fuerte (ONI ≥ 1,5 °C al menos 3 meses seguidos) más 6 meses posteriores.
+
+**M3 — Prueba de cierre** (mareógrafo frente a satélite + suelo)
+- Altimetría CMEMS L4: promedio de las celdas oceánicas dentro de 30 km del mareógrafo, en los mismos meses válidos.
+- VLM estimado = tendencia(altimetría − mareógrafo).
+- Cierre si |VLM estimado − VLM GNSS| ≤ 2·√(σ₁² + σ₂²).
+
+**M4 — Huella de cada El Niño**
+- Anomalía = serie menos la tendencia M1(a) y menos el ciclo estacional.
+- Para 1982-83, 1997-98, 2015-16, 2023-24 y 2026: pico mensual (cm), mes del pico, y duración (meses consecutivos con anomalía ≥ +10 cm).
+- Umbral fijo de 10 cm; sensibilidad con 5 y 15 cm.
+
+**M5 — Frecuencia de pleamares sobre umbral**
+- Familia fija de umbrales en el dátum de las tablas del INOCAR: 4,3 / 4,5 / 4,7 / 4,9 m. El rango está documentado en prensa con datos del INOCAR (4,45 m con inundación en 2026, 4,9 m en 2023).
+- Se reportan días/año para **todos**; no se elige un umbral "oficial" nuestro.
+- Si el INOCAR o el municipio publican un umbral, se añade como versión 2.
+
+**M6 — Proyecciones**
+- AR6 en el mareógrafo PSMSL más cercano a Guayaquil, SSP1-2.6, SSP2-4.5 y SSP5-8.5, confianza media, mediana y rango 17–83 %.
+- Variante: sustituir el término de VLM del AR6 por el medido (M3/SP3) y reportar ambas.
+
+---
+
+## 9. Estado al cierre de la sesión 1
+- [x] Disección y diagrama.
+- [x] Revisión de literatura con fuentes abiertas (columna "Leído").
+- [x] Subproblemas, recomendación, hoja de ruta, recursos y riesgos.
+- [x] Inventario de estaciones (`results/f0_inventario.txt`).
+- [x] Pre-registro v1.
+- [ ] Descargas con hash (F0) — próxima sesión.
+- [ ] Cuenta Copernicus Marine y correo al INOCAR — pendientes de Luis.
+- [ ] Ninguna tendencia calculada todavía (a propósito).

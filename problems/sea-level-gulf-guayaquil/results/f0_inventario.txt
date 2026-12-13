@@ -1,0 +1,27 @@
+# Inventario F0 — 2026-12-13 01:15 UTC
+
+## PSMSL, series RLR (aptas para tendencias)
+id | nombre | lat | lon | meses válidos | primer mes | último mes
+475 | TALARA | -4.617 | -81.283 | 336 | 1942.0417 | 1969.9583
+544 | LA LIBERTAD II | -2.200 | -80.917 | 532 | 1948.7917 | 1994.9583
+555 | LA LIBERTAD | -2.200 | -80.917 | 247 | 1948.875 | 1969.9583
+639 | TUMACO | 1.833 | -78.733 | 204 | 1953.0417 | 1969.9583
+927 | SAN CRISTOBAL | -0.900 | -89.617 | 102 | 1960.0417 | 1968.4583
+1277 | PUERTO BOLIVAR | -3.267 | -80.000 | 197 | 1970.0417 | 1991.9583
+1472 | SANTA CRUZ | -0.750 | -90.317 | 535 | 1978.875 | 2024.9583
+1645 | BALTRA-B | -0.433 | -90.283 | 433 | 1985.2917 | 2024.9583
+2186 | TALARA B | -4.582 | -81.282 | 285 | 1988.0417 | 2014.9583
+2348 | LA LIBERTAD III | -2.200 | -80.917 | 877 | 1949.7083 | 2024.9583
+
+## PSMSL, solo métricas (el PSMSL advierte: no aptas para tendencias)
+1226 | BALTRA-A | -0.433 | -90.283
+1359 | MANTA B | -0.950 | -80.433
+1498 | ESMERALDAS | 0.983 | -79.950
+1503 | MANTA | -0.950 | -80.733
+1539 | PAITA | -5.083 | -81.167
+1737 | PAITA-B | -5.083 | -81.167
+
+## NGL (GNSS) en el golfo de Guayaquil y la península
+estación | lat | lon | inicio | fin | nº soluciones
+CSEC | -1.0531 | -80.7284 | 2009-01-01 | 2026-06-22 | 4559
+(Si la tabla está vacía: el NGL no procesa ninguna estación en esa caja.)

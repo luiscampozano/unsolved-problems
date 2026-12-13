@@ -1,0 +1,24 @@
+# Nivel del mar en el Golfo de Guayaquil y el estuario del Guayas
+
+**Autor:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Asistencia: Claude (Anthropic); auditoría independiente prevista: Gemini Hydrogen.
+
+## Pregunta
+¿Cuánto está subiendo el nivel del mar en el Golfo de Guayaquil y en el estuario del Guayas? ¿Qué parte es tendencia de fondo, qué parte es El Niño / La Niña y qué parte es hundimiento del terreno? ¿Cómo cambia, con eso, la frecuencia de pleamares que superan un umbral de inundación en Guayaquil, hoy y bajo los escenarios del IPCC AR6?
+
+## Estado
+- **Sesión 1 (2026-12-12):** disección, literatura, inventario de datos, hoja de ruta y pre-registro de métodos (v1). Todavía no hay ninguna tendencia calculada. Diario: `journal/2026-12-12-nivel-mar-guayaquil.md`.
+
+## Reglas del proyecto
+- Solo datos públicos y métodos documentados en esta carpeta. No se usa ningún modelo, calibración ni dato privado (DataLab Ec, informes de auditoría, datos familiares).
+- Ningún número sin script reproducible. Se separa lo calculado, lo supuesto y lo hipotético.
+- Los métodos para separar tendencia y El Niño están **pre-registrados** en el diario (sección 8) antes de calcular.
+- Cómputo: GitHub Actions, máximo 4 máquinas simultáneas para este problema.
+
+## Estructura
+```
+data/        FUENTES.md (URL, fecha, hash); descargas crudas públicas
+scripts/     f0_..., f1_..., uno por paso, reproducibles
+results/     salidas de los scripts
+validacion/  prueba de cierre mareógrafo = satélite − suelo
+paper/       borradores ES/EN (solo al final)
+```
