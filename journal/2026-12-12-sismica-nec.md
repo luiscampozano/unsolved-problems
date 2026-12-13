@@ -534,3 +534,86 @@ El borrador de la carta está en `problems/seismic-design-spectra-ecuador/SOLICI
   - `problems/seismic-design-spectra-ecuador/SOLICITUD-IGEPN.md`.
 - **Sin cálculo**, sin máquinas de Actions y sin Oracle.
 - **Siguiente paso:** cuando Luis apruebe, ejecutar F0 (a–f). Luis envía la solicitud al IG-EPN.
+
+---
+
+## 9. Sesión 1, continuación (20:27–00:30, tope de 4 h): todas las fases solo con datos públicos
+
+**Cambio de plan pedido por Luis (20:27):**
+- No se envía ningún correo ni se le pide nada a nadie. La carta al IG-EPN queda archivada sin usar.
+- Se hacen todas las fases con lo que es **público y descargable**.
+
+### 9.1 Hallazgos de datos [EXPLORACIÓN, con script]
+
+- **Hay acelerogramas públicos en IRIS/EarthScope** (FDSN): 9 estaciones con canales de acelerómetro en la región. Son EC.ARNL, EC.BOSC, EC.COHC, EC.MCRA, EC.SALI, EC.ZUMB (red del IG-EPN), IU.OTAV (Otavalo), CM.TUM y CM.FLO2 (Colombia).
+- `scripts/f0_descarga_iris.py` busca los 133 sismos M ≥ 5 del USGS (2012–2026) a menos de 450 km. Hizo **703 consultas y obtuvo 145 registros de 3 componentes**.
+- El sismo de Pedernales lo grabaron en IRIS **ARNL, BOSC, ZUMB y OTAV**, todas a más de 150 km. Las estaciones cercanas (APED, AMNT, etc.) no son públicas.
+- **NEC oficial:** el Ministerio de Infraestructura y Transporte (MIT) volvió a publicar en marzo de 2026 la NEC-SE-DS **con el mismo contenido de 2015**. Por tanto, la norma vigente sigue siendo la de 2015.
+- El anexo 10.1 confirma las **GMPE que usó el mapa de la NEC**:
+  - subducción: Youngs et al. 1997; Atkinson y Boore 2003; Kanno et al. 2006; McVerry et al. 2006; Lin y Lee 2008; Zhao et al. 2006;
+  - corticales: Boore y Atkinson 2008; Akkar y Bommer 2010; Kanno 2006; Bindi 2009.
+- El mismo anexo reconoce que el peligro real de 475 años en la zona VI **es mayor que 0,50 g** y que se saturó a ese valor "por razones de tipo económico". El anexo 10.1.2 dice que η salió de normalizar los espectros de peligro uniforme en roca.
+- **Borrador NEC-24:** no hay texto público. La tesis UPS-GT007485 reporta 1,050 g de techo para Guayaquil en suelo D. Con 2,4·Z·Fa y los Fa de 2015 saldría 1,152 g. Esto **implica que el borrador también cambia Z o Fa**. **Decisión:** el borrador queda fuera del análisis principal, porque no se puede reconstruir sin su texto.
+- **Vs30:** el servidor del USGS niega la descarga del raster global (403). Los ShakeMap traen valores por defecto (760) para casi todas las estaciones EC. **Decisión:** calcular el Vs30 por pendiente con el método de Wald y Allen (2007), con los rangos de la Tabla 2 del USGS OFR 2007-1357 para regiones tectónicamente activas (DOI 10.3133/ofr20071357). La topografía viene de los mosaicos públicos Terrarium de AWS (zoom 7, ~1,2 km por píxel, cercano a los 30″ del método).
+
+### 9.2 PRE-REGISTRO (congelado en el commit siguiente, antes de procesar ningún registro)
+
+**Registros:**
+- Canales HN?, HL? y EN? de IRIS.
+- Sismos USGS M ≥ 5, 2012–2026, distancia epicentral ≤ 450 km.
+- Se descarta un registro si:
+  - le falta una componente horizontal;
+  - está **recortado**: |cuentas| ≥ 0,95·2²³ en alguna componente;
+  - o no tiene ruido previo suficiente: menos de 15 s antes de la P.
+
+**Procesamiento:**
+1. Quitar la sensibilidad (StationXML), restar la media y quitar la tendencia lineal.
+2. Aplicar una ventana coseno del 5 %.
+3. Filtrar con un Butterworth acausal de 4 polos:
+   - pasa-alto: 0,10 Hz si M ≥ 6,5; 0,20 Hz si 5,5 ≤ M < 6,5; 0,30 Hz si M < 5,5;
+   - pasa-bajo: 25 Hz.
+4. Periodo útil: T ≤ 1/(1,25·f_pa).
+5. Relación señal/ruido: espectros de Fourier suavizados (Konno–Ohmachi, b = 40) de la ventana de señal (desde la P) y de la de ruido (antes de la P, misma duración o la disponible). Se enmascaran los periodos donde la relación sea menor que 3 en f = 1/T en cualquiera de las dos componentes. La PGA se acepta si la relación es ≥ 3 en algún punto entre 1 y 20 Hz.
+
+**Medidas de intensidad:**
+- PGA en RotD50.
+- PSA RotD50 al 5 % en T = {0,05; 0,1; 0,2; 0,3; 0,5; 0,75; 1; 1,5; 2; 3} s.
+
+**Sitio:**
+- Vs30 por pendiente (Wald y Allen 2007, regiones activas), con el centro de cada rango: 165, 210, 270, 330, 425, 555, 690 y 760 m/s (el último para > 760).
+- Clase NEC por Tabla 2.
+- **Sensibilidad obligatoria:** repetir S1 con suelo C y con suelo D en todas las estaciones.
+
+**Z y η:** la población de la Tabla 19 de la NEC más cercana a cada estación, con la región según su provincia (ver `src/nec.py`). Las estaciones colombianas no se comparan con la NEC.
+
+**Tipo de sismo [regla simple, fijada ahora]:**
+- profundidad > 50 km → **intraplaca**;
+- profundidad ≤ 50 km y longitud < −79,2 → **interfase**;
+- en otro caso → **cortical**.
+
+**Geometría y distancias:** plano finito centrado en el hipocentro, con dimensiones de las relaciones de escala de OpenQuake:
+- interfase: Strasser 2010, buzamiento 20°;
+- intraplaca: Strasser 2010, buzamiento 45°;
+- cortical: Wells y Coppersmith 1994, buzamiento 60°.
+
+El rumbo es 20° (paralelo a la fosa). Se usan Rrup, Rjb y Rx de ese plano.
+
+**Trasarco:** la estación está al este del frente volcánico, definido aquí como longitud > −78,7 y latitud > −2,5. Con esta regla, OTAV es de trasarco y las demás estaciones EC son de antearco.
+
+**GMPE (lista cerrada; clases de openquake.hazardlib 3.26):**
+- *Las de la era NEC* (las que cita su anexo, si existen en OpenQuake): Youngs 1997, Atkinson y Boore 2003, Zhao 2006, Kanno 2006, McVerry 2006, Lin y Lee 2008; en corticales, Boore y Atkinson 2008, Akkar y Bommer 2010.
+- *Las modernas:* BC Hydro (Abrahamson 2015/2016), Montalva 2017, Parker 2020 (región Sudamérica), Kuehn 2020 (SAM), Abrahamson y Gülerce 2020 (SAM), Arteta 2021 (interfase e intraplaca, con Vs30); en corticales, Boore 2014, Chiou y Youngs 2014, Abrahamson 2014 y Arteta 2023.
+- Se usa cada GMPE solo con su tipo de sismo.
+
+**Métricas:**
+
+| Subproblema | Métrica |
+|---|---|
+| **S1** | R(T) = Sa_obs/Sa_NEC15; fracción de registros con R > 1 por periodo; máximo de R. Además ε_ens(T) = [ln obs − ⟨ln μ_g⟩] / ⟨σ_g⟩ sobre las GMPE modernas del tipo |
+| **S2** | ρ = Sa(0,1 s)/PGA observado frente a η de la NEC (la NEC define η como Sa(T = 0,1 s)/PGA). Mediana por región de la estación, con intervalo de confianza del 95 % por bootstrap de eventos. Se compara además con el ρ que predicen las GMPE modernas para los mismos registros. **Advertencia fijada de antemano:** el η de la NEC sale del espectro de peligro uniforme, no de sismos individuales; un desacuerdo indica una pregunta, no un error demostrado |
+| **S3** | Residuos totales; descomposición δB/δW por efectos aleatorios (máxima verosimilitud iterativa); sesgo = media de δB con intervalo por bootstrap de eventos; **LLH** de Scherbaum et al. 2009 sobre los periodos disponibles. Ranking por LLH medio. "Sin sesgo" si, tras la corrección de Holm sobre los 11 periodos, ningún sesgo es significativo (α = 0,05) |
+| **S5** | Ta = Ct·hn^α para acero (hn = 3–30 m). En esa banda, demanda Sa_obs/(Sa_NEC/R) con R = 8 (pórticos especiales de acero) y R = 2,5 (acero conformado en frío): si es mayor que R, el registro superó el espectro elástico; si es mayor que 1, se requirió ductilidad |
+
+**Qué NO se va a afirmar:**
+- nada sobre el campo cercano de Pedernales, porque no hay registros públicos a menos de 150 km;
+- nada sobre los Fa/Fd/Fs (S4), porque no hay Vs30 medidos públicos para estas estaciones.

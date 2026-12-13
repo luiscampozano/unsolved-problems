@@ -1,0 +1,134 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2012-01-10T18:07:12.990Z,-0.74,-80.28,49.5,5,mb,171,46.7,,1.07,us,usp000jdan,2022-05-03T15:26:20.594Z,"7 km NW of Tosagua, Ecuador",earthquake,,5.4,,116,reviewed,us,us
+2012-02-08T10:54:42.290Z,0.658,-79.258,64.5,5.2,mwc,450,41,,0.91,us,usp000jepf,2025-12-22T16:12:16.822Z,"near the coast of Ecuador",earthquake,,,,,reviewed,us,gcmt
+2012-04-03T03:08:08.020Z,-5.18,-80.583,63.9,5.4,mb,411,62,,0.82,us,usp000jh61,2025-12-22T16:23:47.810Z,"5 km ENE of Piura, Peru",earthquake,,4.5,,299,reviewed,us,us
+2012-07-03T13:47:03.190Z,-4.035,-76.15,115.4,5.1,mb,383,78.2,,0.82,us,usp000jnja,2015-03-24T02:29:01.544Z,"69 km SSE of Alianza Cristiana, Peru",earthquake,,,,257,reviewed,us,us
+2012-09-30T16:31:35.970Z,1.929,-76.362,170,7.3,mww,934,15.5,,0.87,us,usp000jta1,2022-05-03T15:51:10.914Z,"11 km WNW of San Agustín, Colombia",earthquake,,,,,reviewed,us,us
+2012-11-13T01:56:46.760Z,-1.736,-81.577,47.4,5.1,mb,342,40,,0.8,us,usp000jvgg,2025-12-22T16:34:28.306Z,"87 km NW of Salinas, Ecuador",earthquake,,4,,260,reviewed,us,us
+2012-11-28T03:09:48.720Z,-4.522,-76.101,118.3,5.6,mww,647,20.2,,0.85,us,usp000jw5y,2024-06-17T20:40:04.078Z,"72 km ENE of Barranca, Peru",earthquake,,3.9,,,reviewed,us,us
+2013-02-09T14:16:07.880Z,1.135,-77.393,145,6.9,mww,562,23.7,,0.91,us,usc000f4ij,2022-07-24T17:45:19.488Z,"2 km NNE of Yacuanquer, Colombia",earthquake,,,,,reviewed,us,us
+2013-08-12T09:49:32.360Z,-5.3962,-81.9268,10,6.2,mww,,26,3.913,1.27,us,usb000j10u,2022-07-25T20:19:53.266Z,"96 km WSW of Paita, Peru",earthquake,,1.7,,,reviewed,us,us
+2013-11-25T19:43:01.120Z,-3.1694,-79.885,85.43,5,mb,,87,3.675,0.8,us,usb000l6bc,2014-02-11T02:18:59.000Z,"12 km NE of Machala, Ecuador",earthquake,,4.1,0.044,,reviewed,us,us
+2013-12-14T01:41:16.460Z,-2.8312,-80.5869,55.69,5,mb,,50,3.721,0.69,us,usc000lkg7,2014-02-21T23:00:54.000Z,"31 km SW of Playas, Ecuador",earthquake,,5.4,0.035,,reviewed,us,us
+2014-01-26T05:10:27.220Z,-3.8506,-80.8578,11,5.3,mwb,,26,4.081,0.99,us,usb000m8ad,2022-07-26T05:59:23.166Z,"25 km WNW of Cañaveral, Peru",earthquake,,1.6,0.071,19,reviewed,us,us
+2014-03-09T20:29:52.590Z,1.6575,-79.3537,6,5.6,mww,,62,1.674,0.84,us,usc000n62j,2022-07-26T08:59:44.963Z,"61 km NW of Valdez, Ecuador",earthquake,,1.1,,,reviewed,us,us
+2014-03-25T09:56:31.080Z,-2.2524,-79.2803,35,5.3,mb,,45,4.93,1.1,us,usc000npis,2022-07-26T10:28:45.435Z,"17 km ESE of Coronel Marcelino Maridueña, Ecuador",earthquake,,1.9,0.028,444,reviewed,us,us
+2014-06-16T06:39:32.260Z,1.6444,-79.2557,14.97,5.7,mww,,51,4.802,0.98,us,usc000rfye,2022-07-26T17:11:14.783Z,"51 km NW of Pampanal de Bolívar, Ecuador",earthquake,,2.9,,,reviewed,us,us
+2014-08-03T21:02:39.950Z,-3.9248,-80.9204,16.03,5.4,mwb,,53,8.969,0.64,us,usb000rzpi,2022-07-26T21:25:32.072Z,"24 km NE of Máncora, Peru",earthquake,,3.3,0.041,58,reviewed,us,us
+2014-08-12T19:58:00.130Z,-0.018,-78.3219,11.88,5.1,mb,,43,0.284,1.01,us,usb000s27f,2022-08-07T01:06:57.014Z,"20 km WSW of Cayambe, Ecuador",earthquake,,3.1,0.028,426,reviewed,us,us
+2014-10-20T19:33:21.830Z,0.6623,-77.8895,10,5.6,mwb,,27,0.702,0.95,us,usb000sp80,2022-07-27T05:26:07.751Z,"7 km NE of El Ángel, Ecuador",earthquake,5.5,1.7,0.054,33,reviewed,us,us
+2014-12-03T12:59:27.930Z,-2.1563,-76.7712,153.41,5.3,mb,,50,2.911,0.98,us,usb000t2ev,2025-12-22T17:02:27.964Z,"142 km ESE of Palora, Ecuador",earthquake,5,4.6,0.027,485,reviewed,us,us
+2015-01-16T11:39:23.460Z,-3.3787,-79.9723,79.03,5.1,mb,,43,3.9,1.03,us,usc000tgde,2025-12-22T17:03:06.315Z,"7 km N of Santa Rosa, Ecuador",earthquake,4.9,4.6,0.033,315,reviewed,us,us
+2015-02-01T23:33:00.050Z,-3.9127,-76.6179,115.65,5.1,mb,,57,3.657,0.81,us,usc000tktr,2025-12-22T17:03:33.040Z,"52 km SSW of Alianza Cristiana, Peru",earthquake,7.8,4.8,0.024,591,reviewed,us,us
+2015-03-19T11:52:00.680Z,-3.3029,-80.5664,61.04,5,mb,,55,4.103,0.87,us,us10001ntk,2022-07-28T03:08:38.931Z,"31 km NNW of Tumbes, Peru",earthquake,8,5.6,0.031,334,reviewed,us,us
+2015-03-27T21:59:39.270Z,-1.2012,-77.5836,195.03,5.5,mww,,25,1.671,0.68,us,us10001rcr,2022-07-28T04:53:32.195Z,"34 km SE of Tena, Ecuador",earthquake,7.2,3.6,,,reviewed,us,us
+2015-04-28T11:19:50.500Z,-2.0856,-79.6231,89,5.4,mwb,,35,2.588,1.22,us,us200029t7,2025-12-22T17:06:38.026Z,"6 km NNW of Milagro, Ecuador",earthquake,7.9,1.8,0.051,37,reviewed,us,us
+2015-05-20T22:34:29.690Z,-3.0826,-77.5501,8.45,5.1,mb,,36,5.024,0.84,us,us10002azw,2022-05-03T17:22:45.347Z,"97 km SE of Sucúa, Ecuador",earthquake,8,3.3,0.039,212,reviewed,us,us
+2015-05-30T06:26:05.000Z,1.22,-79.57,13,5.3,mww,,,,0.88,us,us20002kha,2022-07-31T10:15:01.779Z,"30 km NNE of Esmeraldas, Ecuador",earthquake,7.2,3.2,,,reviewed,qui,us
+2015-10-15T10:07:28.140Z,-2.5015,-78.7623,97.13,5.4,mww,,26,2.738,1.03,us,us10003nud,2022-08-01T11:28:06.725Z,"20 km ENE of Cañar, Ecuador",earthquake,7.7,4.5,,,reviewed,us,us
+2016-03-06T00:54:41.400Z,-1.4279,-80.4011,10,5.1,mb,,46,2.557,0.86,us,us10004vl0,2022-08-07T10:09:41.880Z,"14 km NNE of Paján, Ecuador",earthquake,6.9,1.7,0.041,196,reviewed,us,us
+2016-04-16T23:58:36.980Z,0.3819,-79.9218,20.59,7.8,mww,,15,1.44,0.94,us,us20005j32,2025-08-01T09:59:30.614Z,"27 km SSE of Muisne, Ecuador",earthquake,5.7,3.2,,,reviewed,us,us
+2016-04-17T00:29:31.380Z,-0.2648,-80.4644,15.49,5.5,mb,,44,2.008,0.88,us,us20005j3i,2022-05-03T17:44:23.901Z,"near the coast of Ecuador",earthquake,6.3,3.5,0.041,205,reviewed,us,us
+2016-04-17T07:14:00.760Z,-0.3852,-80.2013,23.95,5.8,mww,,36,1.728,0.94,us,us20005j62,2022-05-03T17:44:25.150Z,"34 km NE of Bahía de Caráquez, Ecuador",earthquake,4,3.6,,,reviewed,us,us
+2016-04-17T09:23:41.020Z,-0.2344,-80.6943,10,5.6,mwb,,45,2.212,1.06,us,us20005j6q,2024-06-16T23:46:48.478Z,"50 km NW of Bahía de Caráquez, Ecuador",earthquake,6.4,1.7,0.04,61,reviewed,us,us
+2016-04-19T22:22:25.480Z,0.5783,-80.0247,11,5.6,mwb,,47,1.609,0.68,us,us20005jyu,2022-05-03T18:51:32.306Z,"3 km S of Muisne, Ecuador",earthquake,6,1.7,0.038,66,reviewed,us,us
+2016-04-20T08:33:47.330Z,0.639,-80.2104,14,6.2,mww,,48,1.804,0.83,us,us20005k37,2022-05-03T18:51:48.134Z,"21 km W of Muisne, Ecuador",earthquake,5.1,1.3,,,reviewed,us,us
+2016-04-20T08:35:10.620Z,0.7079,-80.0352,10,6,mwb,,78,1.651,1.43,us,us20005kb6,2024-06-16T23:46:53.301Z,"10 km N of Muisne, Ecuador",earthquake,6.9,1.8,0.042,54,reviewed,us,us
+2016-04-22T03:03:41.720Z,-0.2921,-80.5039,10,6,mww,,44,2.025,0.91,us,us20005kqh,2022-05-03T18:01:56.425Z,"34 km NNW of Bahía de Caráquez, Ecuador",earthquake,5.8,1.7,,,reviewed,us,us
+2016-04-22T03:20:13.380Z,-0.2814,-80.5039,10.29,5.9,mww,,44,2.024,0.86,us,us20005kqp,2022-05-03T17:45:16.361Z,"36 km NNW of Bahía de Caráquez, Ecuador",earthquake,6.1,3,,,reviewed,us,us
+2016-04-22T04:31:34.170Z,-0.4209,-80.5435,10,5,mb,,60,2.05,1.15,us,us20005krb,2022-08-02T19:42:23.204Z,"23 km NW of Bahía de Caráquez, Ecuador",earthquake,5.8,1.8,0.031,337,reviewed,us,us
+2016-04-23T01:24:33.900Z,0.6128,-80.2522,10,5.7,mww,,36,1.839,0.9,us,us20005l3v,2024-06-16T23:46:58.140Z,"26 km W of Muisne, Ecuador",earthquake,5.6,1.1,,,reviewed,us,us
+2016-04-26T21:58:34.720Z,-0.1943,-80.7309,10,5.4,mww,,47,2.265,0.75,us,us10005bsh,2022-08-02T20:19:19.844Z,"56 km NW of Bahía de Caráquez, Ecuador",earthquake,5.8,1.8,,,reviewed,us,us
+2016-05-18T07:57:02.650Z,0.4261,-79.7899,16,6.7,mww,,21,1.352,1.13,us,us10005i5t,2022-05-03T18:52:34.877Z,"32 km SE of Muisne, Ecuador",earthquake,6.5,1.7,,,reviewed,us,us
+2016-05-18T16:46:43.860Z,0.4947,-79.616,29.95,6.9,mww,,17,1.192,1.09,us,us10005i9n,2022-05-03T17:48:55.829Z,"24 km NW of Rosa Zarate, Ecuador",earthquake,6.6,3,,,reviewed,us,us
+2016-07-08T04:28:43.320Z,-0.4071,-80.8075,7.1,5.5,mwb,,30,2.218,0.87,us,us100061tj,2022-05-03T17:53:40.822Z,"47 km WNW of Bahía de Caráquez, Ecuador",earthquake,5.1,2.7,0.06,27,reviewed,us,us
+2016-07-11T02:01:09.950Z,0.5874,-79.6358,17,5.9,mww,,47,1.234,1.1,us,us100062hd,2022-05-03T17:54:03.504Z,"33 km NNW of Rosa Zarate, Ecuador",earthquake,6.1,1.6,,,reviewed,us,us
+2016-07-11T02:11:04.800Z,0.5812,-79.638,21,6.3,mww,,37,1.235,1.01,us,us100062hg,2022-05-03T17:54:05.104Z,"33 km NNW of Rosa Zarate, Ecuador",earthquake,4.4,1.5,,,reviewed,us,us
+2016-07-20T01:20:23.640Z,-0.9356,-80.4271,10,5.1,mb,,41,1.653,0.99,us,us20006g0u,2016-09-17T01:27:51.040Z,"2 km ESE of Rocafuerte, Ecuador",earthquake,6,1.8,0.024,560,reviewed,us,us
+2016-12-12T15:54:00.240Z,0.8529,-79.7855,34.94,5.2,mww,,48,1.44,0.75,us,us20008088,2022-05-03T18:05:37.620Z,"18 km SW of Esmeraldas, Ecuador",earthquake,5.7,5.7,,,reviewed,us,us
+2016-12-19T07:11:39.570Z,0.8754,-79.7079,10,5.4,mwr,,24,1.474,0.95,us,us200082i5,2022-05-03T18:06:20.965Z,"11 km SSW of Esmeraldas, Ecuador",earthquake,5.9,1.5,0.073,18,reviewed,us,us
+2017-01-02T13:13:48.710Z,-4.895,-76.3675,106,5.9,mww,,31,3.002,0.82,us,us10007p7n,2022-05-03T18:56:43.725Z,"34 km ESE of Barranca, Peru",earthquake,7.1,1.9,,,reviewed,us,us
+2017-01-31T14:22:38.700Z,0.702,-79.6769,10,5.5,mww,,62,1.31,0.78,us,us10007wew,2022-05-03T18:10:13.603Z,"28 km S of Esmeraldas, Ecuador",earthquake,6,1.8,,,reviewed,us,us
+2017-04-18T17:49:55.790Z,-2.7118,-75.3035,14,5.9,mww,,16,3.682,1.2,us,us10008iq5,2022-05-03T18:16:11.821Z,"151 km NE of Alianza Cristiana, Peru",earthquake,6.1,1.7,0.041,56,reviewed,us,us
+2017-06-05T11:34:11.290Z,-4.072,-80.3583,49,5.6,mww,,25,0.596,1.05,us,us20009kr6,2022-05-03T18:31:20.458Z,"Peru-Ecuador border region",earthquake,7.3,1.9,0.045,47,reviewed,us,us
+2017-06-30T22:29:45.140Z,-0.2849,-80.4927,13,6,mww,,27,1.953,0.84,us,us100095nr,2022-05-03T18:32:30.829Z,"35 km NNW of Bahía de Caráquez, Ecuador",earthquake,5.5,1.7,0.048,42,reviewed,us,us
+2017-07-11T12:09:15.560Z,0.7164,-79.7006,17,5.4,mww,,25,1.337,1,us,us100098s3,2022-05-03T18:33:24.701Z,"27 km S of Esmeraldas, Ecuador",earthquake,5.6,1.7,0.066,22,reviewed,us,us
+2017-10-07T09:26:13.120Z,-1.7015,-77.9133,137.9,5.2,mww,,30,0.977,1.08,us,us2000b2fc,2025-12-22T17:27:07.583Z,"5 km E of Palora, Ecuador",earthquake,6.7,4.1,0.05,38,reviewed,us,us
+2017-11-04T00:16:35.270Z,2.4828,-76.0318,157.28,5.1,mww,,24,1.65,0.82,us,us2000bi7p,2025-12-22T17:27:51.038Z,"8 km SSE of Inzá, Colombia",earthquake,6.2,4,0.052,35,reviewed,us,us
+2017-11-17T13:40:41.310Z,-2.4428,-79.8202,78.05,5.4,mww,,31,0.562,0.96,us,us2000bqc4,2025-12-22T16:52:57.577Z,"28 km SSE of Guayaquil, Ecuador",earthquake,5.6,3.5,0.056,31,reviewed,us,us
+2017-11-18T04:23:46.830Z,-2.9657,-79.707,35,5.5,mww,,59,0.669,1.15,us,us2000bqvz,2022-05-03T18:40:48.008Z,"13 km ESE of Baláo, Ecuador",earthquake,6.6,1.5,0.06,27,reviewed,us,us
+2017-11-28T02:04:26.700Z,-2.0618,-79.9736,70.02,5,mb,,79,0.82,0.73,us,us2000bv8q,2018-02-20T09:06:05.040Z,"13 km NNE of Santa Lucía, Ecuador",earthquake,5.1,4.8,0.029,381,reviewed,us,us
+2017-12-03T11:19:05.440Z,-0.47,-80.3101,17,6.1,mww,,47,1.763,1.04,us,us1000bkjh,2022-05-03T18:42:02.735Z,"18 km NE of Bahía de Caráquez, Ecuador",earthquake,5.6,1.7,0.045,48,reviewed,us,us
+2018-01-31T23:13:21.400Z,-1.7441,-77.672,20.54,5.2,mb,,29,1.222,0.65,us,us1000cdgu,2020-07-10T15:40:17.607Z,"32 km E of Palora, Ecuador",earthquake,4.8,3.7,0.042,192,reviewed,us,us
+2018-05-22T13:36:19.270Z,0.497,-78.4272,33.37,5,mb,,116,0.316,0.93,us,us1000e9ww,2022-05-03T19:13:55.851Z,"28 km NW of Cotacachi, Ecuador",earthquake,5.5,1.3,0.034,276,reviewed,us,us
+2018-09-07T02:12:06.280Z,-2.2532,-78.7903,110.5,6.2,mww,,26,1.541,0.95,us,us2000ha13,2022-05-03T20:03:40.275Z,"8 km SE of Alausí, Ecuador",earthquake,6.7,1.8,0.043,51,reviewed,us,us
+2018-09-08T14:38:56.980Z,-4.3674,-81.5144,10,5.1,mww,,58,1.657,0.69,us,us2000hb2g,2022-05-03T19:29:39.123Z,"34 km WSW of El Alto, Peru",earthquake,6.8,1.7,0.075,17,reviewed,us,us
+2018-10-21T21:08:56.040Z,-1.8538,-79.874,68.88,5.1,mww,,42,0.865,0.94,us,us1000hfc9,2025-12-22T17:51:45.685Z,"13 km NE of El Triunfo, Ecuador",earthquake,8.7,4.4,0.061,26,reviewed,us,us
+2019-01-18T21:27:01.530Z,-3.2663,-76.818,103,5.7,mww,,25,2.562,0.72,us,us2000j63c,2025-12-22T18:01:55.510Z,"48 km WNW of Alianza Cristiana, Peru",earthquake,7,1.8,0.037,72,reviewed,us,us
+2019-02-04T17:45:48.100Z,-2.4081,-79.8348,70,5.8,mww,,47,0.579,1.04,us,us2000jd8d,2025-12-22T18:02:40.159Z,"24 km SSE of Guayaquil, Ecuador",earthquake,7.2,1.5,0.04,61,reviewed,us,us
+2019-02-22T10:17:23.770Z,-2.1862,-77.0505,145,7.5,mww,,15,2.045,1.12,us,us2000jlfv,2025-12-22T18:03:48.343Z,"115 km ESE of Palora, Ecuador",earthquake,6.2,1.8,0.026,144,reviewed,us,us
+2019-02-22T10:40:40.250Z,-2.2377,-79.7366,70.89,5.5,mb,,32,0.529,1.08,us,us2000jlh2,2025-12-22T18:03:49.459Z,"14 km ESE of Eloy Alfaro, Ecuador",earthquake,7.1,3.5,0.026,509,reviewed,us,us
+2019-03-20T16:23:22.850Z,-2.7612,-77.3293,32.28,5.1,mb,,45,1.948,0.85,us,us1000jjan,2025-12-22T18:56:36.794Z,"99 km ESE of Sucúa, Ecuador",earthquake,6.2,3.9,0.028,405,reviewed,us,us
+2019-03-31T07:04:04.795Z,-1.9446,-80.8101,18,6.2,mww,,36,1.635,0.83,us,us2000k7vu,2025-12-22T18:56:28.127Z,"31 km N of Santa Elena, Ecuador",earthquake,6.8,1.8,0.034,81,reviewed,us,us
+2019-03-31T07:27:13.353Z,-1.9695,-80.7188,10,5.1,mb,,106,1.541,0.66,us,us2000k7w6,2019-06-08T20:51:26.040Z,"32 km NNE of Santa Elena, Ecuador",earthquake,5.1,1.6,0.034,286,reviewed,us,us
+2019-03-31T07:28:50.636Z,-1.9363,-80.7342,18.62,5.5,mww,,36,1.566,0.81,us,us2000k7w8,2025-12-22T18:00:37.446Z,"34 km NNE of Santa Elena, Ecuador",earthquake,3.5,3.2,0.066,22,reviewed,us,us
+2019-04-17T15:01:00.938Z,-5.0706,-78.1327,49.33,5.1,mww,,64,2.067,0.74,us,us700037tm,2025-12-22T18:08:00.639Z,"68 km NNE of La Peca, Peru",earthquake,7.2,6,0.103,9,reviewed,us,us
+2019-08-18T09:28:29.560Z,-2.3237,-79.2769,84.69,5,mww,,125,0.142,0.83,us,us600056nv,2025-12-22T18:15:06.547Z,"13 km NNE of La Troncal, Ecuador",earthquake,8.3,6.2,0.073,18,reviewed,us,us
+2020-01-30T22:10:10.125Z,-3.6423,-75.3493,10,5.1,mb,,30,4.073,1.02,us,us60007kt4,2025-12-22T18:27:30.986Z,"121 km E of Alianza Cristiana, Peru",earthquake,6.4,1.7,0.023,604,reviewed,us,us
+2020-02-05T07:57:20.260Z,-4.4768,-77.4566,10,5.1,mww,,92,2.687,1.01,us,us70007ixw,2025-12-22T18:27:50.479Z,"95 km WNW of Barranca, Peru",earthquake,6.4,1.8,0.055,32,reviewed,us,us
+2020-03-16T03:53:28.778Z,1.1616,-78.5752,42.22,5,mb,,78,0.926,0.67,us,us60008gaz,2025-12-22T18:31:10.309Z,"32 km ESE of San Lorenzo de Esmeraldas, Ecuador",earthquake,10.3,7,0.032,306,reviewed,us,us
+2020-03-30T09:09:05.891Z,0.2895,-77.6885,130.93,5.2,mww,,43,0.764,0.74,us,us70008ikp,2025-12-22T18:31:55.730Z,"30 km ESE of Pimampiro, Ecuador",earthquake,6.4,4.7,0.041,56,reviewed,us,us
+2020-06-07T10:31:19.221Z,-4.038,-76.9635,110,5.4,mww,,77,3.39,0.76,us,us6000a7gb,2025-12-22T18:35:53.727Z,"85 km SW of Alianza Cristiana, Peru",earthquake,7.4,1.9,0.044,49,reviewed,us,us
+2020-06-24T15:38:34.463Z,-1.6022,-77.5274,169.38,5.1,mww,,29,1.3,0.73,us,us6000ahvl,2025-12-22T18:37:03.940Z,"49 km ENE of Palora, Ecuador",earthquake,8.1,4.4,0.075,17,reviewed,us,us
+2020-08-25T05:18:11.310Z,-4.0329,-80.815,28,5.5,mww,,30,3.911,0.67,us,us7000bcgc,2025-12-22T18:40:56.459Z,"9 km WNW of Papayal, Peru",earthquake,6.3,1.3,0.057,30,reviewed,us,us
+2020-10-18T06:58:28.688Z,-3.9177,-81.8157,8,5.5,mww,,56,4.585,0.67,us,us6000c950,2025-12-22T17:59:05.685Z,"76 km WNW of El Alto, Peru",earthquake,5.7,1.7,0.039,62,reviewed,us,us
+2021-02-09T01:40:57.296Z,-5.4381,-77.3268,20.72,5.1,mb,,53,1.992,0.75,us,us6000dfsf,2025-12-22T18:49:37.288Z,"61 km N of Segunda Jerusalén - Azunguillo, Peru",earthquake,2.7,4.1,0.026,495,reviewed,us,us
+2021-02-13T05:18:32.727Z,-4.1517,-80.2554,69.06,5.3,mww,,148,1.948,0.78,us,us6000dhav,2025-12-22T18:50:05.124Z,"33 km W of Celica, Ecuador",earthquake,8.4,5.4,0.055,32,reviewed,us,us
+2021-02-18T10:51:30.548Z,-3.9543,-78.8053,99.92,5.2,mb,,113,1.545,0.98,us,us6000dimv,2021-04-23T21:04:54.040Z,"14 km SSW of Yantzaza, Ecuador",earthquake,8.2,7.2,0.028,410,reviewed,us,us
+2021-07-30T17:10:19.554Z,-4.9149,-80.6156,34,6.2,mww,,18,3.121,0.81,us,us6000f0qr,2025-12-22T22:12:45.291Z,"7 km E of Sullana, Peru",earthquake,3.5,1.7,0.041,58,reviewed,us,us
+2021-08-13T19:03:52.739Z,-1.5106,-80.9299,39.55,5.1,mww,,95,2.553,0.8,us,us6000f5tm,2025-12-22T22:13:38.761Z,"42 km WSW of Jipijapa, Ecuador",earthquake,6.2,6.3,0.093,11,reviewed,us,us
+2021-08-15T05:40:02.588Z,-3.6911,-77.0504,96.44,5.4,mww,,89,3.277,0.68,us,us6000f6ge,2025-12-22T22:13:46.831Z,"72 km WSW of Alianza Cristiana, Peru",earthquake,8.4,5.7,0.039,63,reviewed,us,us
+2021-11-28T10:52:14.579Z,-4.4667,-76.8126,126,7.5,mww,,40,4.951,0.61,us,us7000fxq2,2025-12-22T22:21:01.900Z,"43 km NNW of Barranca, Peru",earthquake,4.9,1.9,0.033,87,reviewed,us,us
+2021-12-06T06:30:48.660Z,-2.7621,-77.1961,10,5.1,mb,,126,2.401,0.56,us,us6000g9ew,2025-12-22T22:21:39.530Z,"113 km ESE of Macas, Ecuador",earthquake,8.9,1.8,0.025,519,reviewed,us,us
+2022-02-03T15:58:57.367Z,-4.4661,-76.9283,110,6.5,mww,,22,3.026,0.72,us,us7000ghm5,2022-04-15T17:57:16.040Z,"49 km NW of Barranca, Peru",earthquake,6.6,1.8,0.059,28,reviewed,us,us
+2022-03-27T04:28:12.421Z,0.9038,-79.6109,19,5.8,mww,,37,1.335,1.08,us,us7000gxlu,2022-06-04T20:42:08.040Z,"7 km SE of Esmeraldas, Ecuador",earthquake,6.1,1.8,0.038,67,reviewed,us,us
+2022-03-27T05:53:07.155Z,0.8462,-79.6219,35.14,5.2,mww,,132,1.317,0.51,us,us7000gxm3,2022-06-04T20:42:08.040Z,"12 km SSE of Esmeraldas, Ecuador",earthquake,2.8,5.8,0.062,25,reviewed,us,us
+2022-03-27T20:17:07.324Z,0.9583,-79.552,21.81,5.2,mww,,48,1.313,0.98,us,us7000gxqu,2022-06-04T20:42:11.040Z,"11 km E of Esmeraldas, Ecuador",earthquake,4.3,3.8,0.06,27,reviewed,us,us
+2022-06-03T06:24:56.012Z,-2.0507,-81.0444,10,5.2,mww,197,139,1.778,0.78,us,us7000hekd,2022-08-06T22:13:22.040Z,"20 km NNW of Salinas, Ecuador",earthquake,8.2,1.9,0.098,10,reviewed,us,us
+2022-07-14T22:30:11.448Z,-2.0369,-79.7903,73,5.7,mww,168,40,1.067,1.14,us,us6000i2j3,2022-09-24T21:25:36.040Z,"11 km SW of Samborondón, Ecuador",earthquake,6.09,1.67,0.041,56,reviewed,us,us
+2022-07-25T13:33:28.666Z,0.676,-77.8293,2.544,5.7,mww,81,73,0.058,0.38,us,us7000htbb,2022-10-26T18:08:47.776Z,"9 km N of San Gabriel, Ecuador",earthquake,5.31,4.021,0.045,47,reviewed,us,us
+2022-08-21T10:28:01.017Z,-0.2372,-80.6958,13,5.5,mww,120,120,2.103,0.56,us,us6000icif,2022-11-01T15:12:40.040Z,"50 km NW of Bahía de Caráquez, Ecuador",earthquake,6.91,1.85,0.044,49,reviewed,us,us
+2022-10-05T08:26:19.474Z,-4.8548,-80.5995,35,5.8,mww,114,36,1.403,0.94,us,us6000ir0b,2022-12-12T03:03:50.779Z,"1 km S of Huangala, Peru",earthquake,5.09,1.563,0.073,18,reviewed,us,us
+2022-10-31T13:22:44.105Z,-2.4103,-76.2393,149.348,5.6,mww,90,84,2.677,0.57,us,us7000ilgs,2023-01-12T23:10:46.040Z,"119 km N of Alianza Cristiana, Peru",earthquake,9.16,6.247,0.035,77,reviewed,us,us
+2022-11-09T01:15:10.413Z,-4.2315,-80.5466,54.125,5.1,mww,258,49,2.261,0.61,us,us7000ine5,2024-01-18T17:20:10.790Z,"27 km SE of Papayal, Peru",earthquake,7.59,5.163,0.066,22,reviewed,us,us
+2022-11-17T04:19:50.414Z,-1.9348,-78.0817,138.881,5,mww,166,45,2.189,0.7,us,us7000iqb6,2023-01-28T19:58:20.040Z,"28 km SSW of Palora, Ecuador",earthquake,3.21,4.085,0.065,23,reviewed,us,us
+2022-12-17T09:46:31.195Z,1.4701,-79.3053,12.73,5.3,mww,132,79,6,0.52,us,us6000j9z0,2023-02-28T23:06:21.040Z,"43 km NW of Valdez, Ecuador",earthquake,8.45,3.759,0.043,53,reviewed,us,us
+2023-02-01T21:14:57.755Z,-1.9108,-81.428,22.807,5.1,mww,143,82,1.891,0.52,us,us6000jkue,2023-04-13T21:53:16.040Z,"62 km WNW of Salinas, Ecuador",earthquake,7.75,3.922,0.089,12,reviewed,us,us
+2023-03-18T17:12:52.481Z,-2.7834,-79.8518,68,6.8,mww,308,23,0.664,0.92,us,us7000jl3s,2025-03-20T16:43:44.035Z,"14 km NNW of Baláo, Ecuador",earthquake,6.49,1.818,0.038,68,reviewed,us,us
+2023-04-21T23:10:40.876Z,-5.0803,-77.3303,37.683,5,mww,161,81,3.125,0.5,us,us6000k68a,2023-07-03T02:46:45.040Z,"northern Peru",earthquake,7.54,4.877,0.093,11,reviewed,us,us
+2023-04-25T05:36:00.112Z,-2.8231,-79.8374,68.886,5.2,mww,95,83,0.756,0.72,us,us7000jvqd,2023-07-11T01:45:27.040Z,"10 km NNW of Baláo, Ecuador",earthquake,6.22,5.802,0.098,10,reviewed,us,us
+2023-05-08T00:51:55.882Z,-2.7506,-78.9272,90.32,5.2,mww,125,39,1.25,0.66,us,us6000kaam,2025-01-13T02:32:21.138Z,"8 km W of Azogues, Ecuador",earthquake,5.46,3.78,0.053,34,reviewed,us,us
+2023-06-18T09:10:28.964Z,-0.6767,-77.5799,26.6,5.1,mww,84,121,6.378,0.49,us,us7000k9bu,2023-08-26T20:54:22.040Z,"36 km NE of Archidona, Ecuador",earthquake,3.46,4.951,0.086,13,reviewed,us,us
+2023-06-27T14:07:27.441Z,0.5974,-79.9871,35,5,mww,129,92,0.959,0.67,us,us6000knee,2023-09-08T14:18:23.040Z,"3 km ESE of Muisne, Ecuador",earthquake,2.51,1.84,0.08,15,reviewed,us,us
+2023-08-21T05:24:12.006Z,-3.1989,-79.9653,40.35,5.4,mww,310,138,2.017,0.78,us,us7000kpt4,2023-11-07T03:46:54.494Z,"6 km N of Machala, Ecuador",earthquake,8.08,4.788,0.05,39,reviewed,us,us
+2023-11-07T03:33:46.457Z,-0.9016,-79.2503,25.049,5,mww,130,81,0.701,0.64,us,us7000l99x,2024-01-13T23:10:20.040Z,"5 km NNW of La Maná, Ecuador",earthquake,1.61,3.722,0.089,12,reviewed,us,us
+2023-11-25T12:59:52.776Z,-2.0798,-77.281,155.521,5.1,mww,134,110,0.945,0.59,us,us6000lqpg,2024-02-01T15:13:44.040Z,"86 km ESE of Palora, Ecuador",earthquake,8.87,5.018,0.054,33,reviewed,us,us
+2024-05-21T02:43:10.935Z,-3.7141,-79.6819,84.173,5.1,mww,117,44,2.35,0.67,us,us6000mzyb,2024-08-06T02:09:45.040Z,"3 km S of Piñas, Ecuador",earthquake,7.52,3.61,0.083,14,reviewed,us,us
+2024-06-18T02:22:10.098Z,-3.8928,-76.671,106.228,5.5,mww,154,33,2.741,0.54,us,us7000mt41,2024-08-30T18:17:09.040Z,"53 km SSW of Alianza Cristiana, Peru",earthquake,7.83,3.247,0.034,83,reviewed,us,us
+2024-11-08T10:37:42.623Z,-1.4492,-77.4738,190.812,5.1,mww,244,76,0.553,0.6,us,us7000nqkx,2025-01-24T19:51:23.040Z,"58 km E of Puyo, Ecuador",earthquake,8.99,5.677,0.065,23,reviewed,us,us
+2025-01-13T02:20:54.549Z,-2.2781,-79.7517,90.55,5,mww,177,54,0.528,0.61,us,us6000pjm2,2025-05-14T21:24:28.768Z,"16 km SE of Eloy Alfaro, Ecuador",earthquake,8.36,4.371,0.061,26,reviewed,us,us
+2025-01-31T23:02:28.845Z,-0.8609,-78.0956,8,5.5,mww,96,64,0.3,0.68,us,us7000pahy,2025-04-15T20:55:26.040Z,"32 km W of Archidona, Ecuador",earthquake,4.95,1.863,0.043,51,reviewed,us,us
+2025-03-08T05:37:41.913Z,-1.3443,-77.5464,191.941,5.3,mww,176,72,0.501,0.77,us,us6000pxlb,2025-05-16T17:30:02.040Z,"48 km SE of Tena, Ecuador",earthquake,9.23,5.694,0.06,27,reviewed,us,us
+2025-04-25T11:44:52.634Z,1.0835,-79.5319,18,6.3,mww,208,32,0.715,1.12,us,us7000pv06,2025-07-11T15:46:20.040Z,"19 km NE of Esmeraldas, Ecuador",earthquake,5.62,1.724,0.032,96,reviewed,us,us
+2025-05-08T11:22:40.880Z,-3.8399,-80.7011,45,5.4,mww,109,31,1.985,0.82,us,us7000pxx7,2025-07-24T21:30:11.040Z,"12 km NNW of Cañaveral, Peru",earthquake,7.87,1.888,0.053,34,reviewed,us,us
+2025-06-17T02:46:26.793Z,-0.9126,-78.2111,10,5,mww,95,87,0.209,0.78,us,us6000qkr0,2025-08-22T20:26:03.040Z,"44 km ENE of San Miguel de Salcedo, Ecuador",earthquake,7.67,1.874,0.066,22,reviewed,us,us
+2025-06-21T19:18:48.533Z,-2.6158,-79.6742,49.966,5.2,mww,83,126,0.442,0.93,us,us6000qlnk,2025-09-02T21:23:40.040Z,"8 km NW of Naranjal, Ecuador",earthquake,8.01,5.104,0.073,18,reviewed,us,us
+2025-09-03T14:56:45.140Z,-1.5015,-77.856,161.773,5.3,mww,377,25,0.169,0.69,us,us7000qthm,2025-11-30T23:39:38.040Z,"16 km E of Puyo, Ecuador",earthquake,8.91,4.134,0.063,24,reviewed,us,us
+2025-09-05T17:42:32.285Z,-1.821,-81.0466,3.061,5.4,mww,177,39,1.533,0.86,us,us7000qu91,2025-11-30T23:40:09.040Z,"44 km NNW of Salinas, Ecuador",earthquake,5.95,1.103,0.051,37,reviewed,us,us
+2025-10-22T00:05:44.495Z,-3.6137,-79.8408,77.13,5.5,mww,102,28,1.28,0.53,us,us6000rik7,2026-01-15T22:46:45.040Z,"19 km WNW of Piñas, Ecuador",earthquake,6.32,4.537,0.041,56,reviewed,us,us
+2025-12-19T21:59:54.472Z,-0.7716,-77.9623,10,5.1,mww,72,43,0.429,1.03,us,us6000rw3h,2026-03-19T13:56:06.040Z,"22 km NW of Archidona, Ecuador",earthquake,5.06,1.789,0.098,10,reviewed,us,us
+2026-01-08T05:17:50.354Z,-4.0453,-77.8303,109.868,5.5,mww,197,91,2.119,0.79,us,us7000rndf,2026-04-10T15:20:40.040Z,"105 km ESE of Yantzaza, Ecuador",earthquake,8.66,5.721,0.052,35,reviewed,us,us
+2026-02-22T06:43:52.602Z,-4.6719,-76.4374,115.085,5,mb,92,31,3.533,0.79,us,us6000sara,2026-05-12T17:28:07.040Z,"31 km NE of Barranca, Peru",earthquake,9.2,5.952,0.026,488,reviewed,us,us
+2026-04-21T02:22:20.976Z,0.3397,-78.2699,123.657,5.2,mww,207,23,0.392,0.6,us,us6000srr2,2026-07-03T01:38:39.040Z,"4 km N of Cotacachi, Ecuador",earthquake,7.44,3.677,0.045,47,reviewed,us,us
+2026-06-13T06:35:39.995Z,-4.5468,-80.0698,80.617,5.1,mww,118,39,0.992,0.96,us,us7000ssms,2026-08-31T21:43:57.040Z,"8 km WSW of Suyo, Peru",earthquake,9.17,4.684,0.098,10,reviewed,us,us
+2026-09-10T06:42:40.383Z,-3.8661,-77.5004,10,5.3,mww,68,101,2.239,0.74,us,us7000tg8v,2026-12-04T17:21:58.040Z,"126 km WSW of Alianza Cristiana, Peru",earthquake,8.39,1.883,0.056,31,reviewed,us,us
