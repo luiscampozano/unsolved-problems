@@ -28,9 +28,22 @@ w = d.pivot_table(index=["anio", "mes"], columns="codigo", values="q_m3s")
 Z = w.apply(lambda s: (s - s.groupby(level="mes").transform("mean")) / s.groupby(level="mes").transform("std"))
 
 
+def marcar_sequia(df, a, p):
+    """R1 (auditoría, hallazgo 3): sequía = caudal < percentil 20 EMPÍRICO de su mes calendario,
+    en la muestra común del par; y anomalía logarítmica (log Q − media del log del mes)."""
+    m = df.index.get_level_values("mes")
+    for c, s in [(a, "sa"), (p, "sp")]:
+        q20 = df[c].groupby(m).transform(lambda x: x.quantile(0.2))
+        df[s] = df[c] < q20
+        lg = np.log(df[c].clip(lower=1e-3))
+        df["l" + s[1]] = lg - lg.groupby(m).transform("mean")
+    return df
+
+
 def stats(df, a, p):
-    da, dp = df.za < U, df.zp < U
+    da, dp = df.sa, df.sp   # R1: percentil 20 empírico por mes calendario
     return dict(r_crudo=np.corrcoef(df[a], df[p])[0, 1], r_anom=np.corrcoef(df.za, df.zp)[0, 1],
+                r_anom_log=np.corrcoef(df.la, df.lp)[0, 1],
                 p_P_dado_A=(da & dp).sum() / max(da.sum(), 1))
 
 
@@ -39,6 +52,7 @@ filas = []
 for a in AMAZ:
     for p in PACI:
         df = pd.concat([w[[a, p]], Z[a].rename("za"), Z[p].rename("zp")], axis=1).dropna()
+        df = marcar_sequia(df, a, p)
         anios = df.index.get_level_values("anio").unique().to_numpy()
         if len(df) < 48:
             continue

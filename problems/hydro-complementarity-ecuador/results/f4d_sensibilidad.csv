@@ -2,27 +2,27 @@ fuente,amazonia,pacifico,n_meses,percentil_sequia,r_anom,p_P_dado_A,p_si_indepen
 todas,Paute natural,Daule-Peripa,168,10,0.053,0.133,0.100
 todas,Paute natural,Daule-Peripa,168,20,0.053,0.143,0.200
 todas,Paute natural,Daule-Peripa,168,30,0.053,0.294,0.300
-todas,Paute natural,Minas San Francisco,84,10,0.559,0.000,0.100
-todas,Paute natural,Minas San Francisco,84,20,0.559,0.300,0.200
-todas,Paute natural,Minas San Francisco,84,30,0.559,0.469,0.300
-todas,Coca Codo Sinclair,Daule-Peripa,96,10,-0.024,0.000,0.100
-todas,Coca Codo Sinclair,Daule-Peripa,96,20,-0.024,0.000,0.200
-todas,Coca Codo Sinclair,Daule-Peripa,96,30,-0.024,0.308,0.300
-todas,Coca Codo Sinclair,Minas San Francisco,72,10,0.472,1.000,0.100
-todas,Coca Codo Sinclair,Minas San Francisco,72,20,0.472,0.500,0.200
-todas,Coca Codo Sinclair,Minas San Francisco,72,30,0.472,0.500,0.300
+todas,Paute natural,Minas San Francisco,75,10,0.827,0.200,0.100
+todas,Paute natural,Minas San Francisco,75,20,0.827,0.722,0.200
+todas,Paute natural,Minas San Francisco,75,30,0.827,0.733,0.300
+todas,Coca Codo Sinclair,Daule-Peripa,92,10,0.030,0.000,0.100
+todas,Coca Codo Sinclair,Daule-Peripa,92,20,0.030,0.111,0.200
+todas,Coca Codo Sinclair,Daule-Peripa,92,30,0.030,0.364,0.300
+todas,Coca Codo Sinclair,Minas San Francisco,63,10,0.359,1.000,0.100
+todas,Coca Codo Sinclair,Minas San Francisco,63,20,0.359,0.250,0.200
+todas,Coca Codo Sinclair,Minas San Francisco,63,30,0.359,0.474,0.300
 todas,Agoyán,Daule-Peripa,168,10,0.085,0.091,0.100
 todas,Agoyán,Daule-Peripa,168,20,0.085,0.091,0.200
 todas,Agoyán,Daule-Peripa,168,30,0.085,0.358,0.300
-todas,Agoyán,Minas San Francisco,84,10,0.423,0.000,0.100
-todas,Agoyán,Minas San Francisco,84,20,0.423,0.318,0.200
-todas,Agoyán,Minas San Francisco,84,30,0.423,0.500,0.300
+todas,Agoyán,Minas San Francisco,75,10,0.668,0.000,0.100
+todas,Agoyán,Minas San Francisco,75,20,0.668,0.579,0.200
+todas,Agoyán,Minas San Francisco,75,30,0.668,0.643,0.300
 todas,Delsitanisagua,Daule-Peripa,84,10,-0.038,0.000,0.100
 todas,Delsitanisagua,Daule-Peripa,84,20,-0.038,0.050,0.200
 todas,Delsitanisagua,Daule-Peripa,84,30,-0.038,0.259,0.300
-todas,Delsitanisagua,Minas San Francisco,72,10,0.722,0.000,0.100
-todas,Delsitanisagua,Minas San Francisco,72,20,0.722,0.158,0.200
-todas,Delsitanisagua,Minas San Francisco,72,30,0.722,0.423,0.300
+todas,Delsitanisagua,Minas San Francisco,72,10,0.719,0.200,0.100
+todas,Delsitanisagua,Minas San Francisco,72,20,0.719,0.526,0.200
+todas,Delsitanisagua,Minas San Francisco,72,30,0.719,0.692,0.300
 solo CENACE,Paute natural,Daule-Peripa,156,10,0.056,0.154,0.100
 solo CENACE,Paute natural,Daule-Peripa,156,20,0.056,0.167,0.200
 solo CENACE,Paute natural,Daule-Peripa,156,30,0.056,0.298,0.300

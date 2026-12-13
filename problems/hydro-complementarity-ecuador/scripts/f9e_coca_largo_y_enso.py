@@ -2,7 +2,7 @@
 (a) ¿Los afluentes altos del Coca se secaban junto con el Paute? INAMHI 1994–2013:
     H0731 Cosanga AJ Quijos, H0719 Quijos DJ Oyacachi, H0721 Jatunyacu DJ Iloculín (alto Napo)
     frente a H0894 Paute en Paute. Índices como F7c (r crudo, r de anomalías, P(B seco | A seco)
-    con z < −0,84 ≈ percentil 20), IC 90 % por bootstrap de años (2000, semilla 20261210).
+    con percentil 20 empírico por mes calendario; corregido por la auditoría, R1), IC 90 % por bootstrap de años (2000, semilla 20261210).
 (b) Anomalías mensuales estandarizadas de Coca Codo, Agoyán y Mazar (CELEC diario → mensual,
     2016–2026) frente a ONI y Niño 1+2, desfase 0–6 meses.
 Salidas: results/f9e_pares_inamhi.csv, results/f9e_enso_celec.csv
@@ -20,9 +20,22 @@ w = d.pivot_table(index=["anio", "mes"], columns="codigo", values="q_m3s")
 Z = w.apply(lambda s: (s - s.groupby(level="mes").transform("mean")) / s.groupby(level="mes").transform("std"))
 
 
+def marcar_sequia(df, a, p):
+    """R1 (auditoría, hallazgo 3): sequía = caudal < percentil 20 EMPÍRICO de su mes calendario,
+    en la muestra común del par; y anomalía logarítmica (log Q − media del log del mes)."""
+    m = df.index.get_level_values("mes")
+    for c, s in [(a, "sa"), (p, "sp")]:
+        q20 = df[c].groupby(m).transform(lambda x: x.quantile(0.2))
+        df[s] = df[c] < q20
+        lg = np.log(df[c].clip(lower=1e-3))
+        df["l" + s[1]] = lg - lg.groupby(m).transform("mean")
+    return df
+
+
 def stats(df, a, b):
-    da, db = df.za < U, df.zb < U
+    da, db = df.sa, df.sp   # R1: percentil 20 empírico por mes calendario
     return dict(r_crudo=np.corrcoef(df[a], df[b])[0, 1], r_anom=np.corrcoef(df.za, df.zb)[0, 1],
+                r_anom_log=np.corrcoef(df.la, df.lp)[0, 1],
                 p_B_dado_A=(da & db).sum() / max(da.sum(), 1))
 
 
@@ -30,6 +43,7 @@ rng = np.random.default_rng(SEMILLA); filas = []
 for a in SUR:
     for b in NORTE:
         df = pd.concat([w[[a, b]], Z[a].rename("za"), Z[b].rename("zb")], axis=1).dropna()
+        df = marcar_sequia(df, a, b)
         anios = df.index.get_level_values("anio").unique().to_numpy()
         if len(df) < 48:
             print("pocos datos:", b, len(df)); continue

@@ -9,8 +9,8 @@ que ambas tienen dato:
   r_anom      correlación de las ANOMALÍAS estandarizadas (z = (Q − media del
               mes)/desv. del mes). Positiva = cuando a una le va mal en un mes,
               a la otra también: los años malos coinciden.
-  p_ambas     fracción de meses en que AMBAS están en sequía (z < −0,84, es
-              decir, en el 20 % más bajo de su mes calendario).
+  p_ambas     fracción de meses en que AMBAS están en sequía (caudal bajo el percentil
+              20 empírico de su mes calendario; corregido por la auditoría, R1).
   p_indep     lo que se esperaría si fueran independientes (pA · pP).
   p_P_dado_A  probabilidad de que el Pacífico esté en sequía dado que la
               Amazonía lo está. Si fuera independiente, ≈ 0,20.
@@ -45,11 +45,24 @@ def z(s):
 Z = w.apply(z)
 
 
+def marcar_sequia(df, a, p):
+    """R1 (auditoría, hallazgo 3): sequía = caudal < percentil 20 EMPÍRICO de su mes calendario,
+    en la muestra común del par; y anomalía logarítmica (log Q − media del log del mes)."""
+    m = df.index.get_level_values("mes")
+    for c, s in [(a, "sa"), (p, "sp")]:
+        q20 = df[c].groupby(m).transform(lambda x: x.quantile(0.2))
+        df[s] = df[c] < q20
+        lg = np.log(df[c].clip(lower=1e-3))
+        df["l" + s[1]] = lg - lg.groupby(m).transform("mean")
+    return df
+
+
 def stats(df, a, p):
     x, y, za, zp = df[a], df[p], df["za"], df["zp"]
-    da, dp = za < UMBRAL, zp < UMBRAL
+    da, dp = df["sa"], df["sp"]
     pa, pp = da.mean(), dp.mean()
     return dict(r_crudo=np.corrcoef(x, y)[0, 1], r_anom=np.corrcoef(za, zp)[0, 1],
+                r_anom_log=np.corrcoef(df["la"], df["lp"])[0, 1],
                 p_ambas=(da & dp).mean(), p_indep=pa * pp,
                 p_P_dado_A=(da & dp).sum() / max(da.sum(), 1))
 
@@ -60,6 +73,7 @@ for a in AMAZ:
     for p in PACI:
         df = pd.concat([w[[a, p]], Z[a].rename("za"), Z[p].rename("zp")], axis=1).dropna()
         df = df[df.groupby(level="anio")[a].transform("size") == 12]   # solo años completos
+        df = marcar_sequia(df, a, p)
         anios = df.index.get_level_values("anio").unique().to_numpy()
         if len(anios) < 4:
             continue

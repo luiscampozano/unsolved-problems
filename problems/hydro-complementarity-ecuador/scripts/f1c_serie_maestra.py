@@ -63,6 +63,9 @@ clave = ["central", "anio", "mes"]
 falta = rv.merge(cen[clave], on=clave, how="left", indicator=True)
 falta = falta[falta._merge == "left_only"].drop(columns="_merge")
 m = pd.concat([cen, falta[clave + ["q_m3s", "fuente"]]]).sort_values(clave)
+# R1b (sesión 6, tras la auditoría): REVUB trae caudal 0 en meses previos a la operación
+# (Coca Codo ene–abr 2016, Minas San Francisco ene–sep 2018). No son observaciones: se quitan.
+m = m[m.q_m3s > 0]
 m.to_csv(R / "caudal_mensual_maestra.csv", index=False, float_format="%.3f")
 
 print("Años sintéticos en REVUB (no se usan):")
