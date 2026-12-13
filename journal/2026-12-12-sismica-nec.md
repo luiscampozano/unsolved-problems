@@ -703,3 +703,25 @@ Las GMPE modernas predicen un ρ mediano de 1,55 para los registros verificables
 - **Pendiente:**
   - la auditoría de Gemini Hydrogen;
   - después, la publicación, que hará otra sesión.
+
+### 9.7 Revisión de la página de la NEC en el MIT (23:30), pedida por Luis
+
+- **Página revisada:** <https://www.mit.gob.ec/norma-ecuatoriana-de-la-construccion/>.
+- **Qué publica:** los 25 capítulos y guías vigentes, subidos en marzo de 2026. La NEC-SE-DS es la edición de 2015, que es la que ya usamos.
+- **Sobre el borrador:** el único documento de consulta pública de la página (informe MIT-SHDU-DHEP-2026-051-INF, del 17-sep-2026) trata **solo de Eficiencia Energética (NEC-HS-EE)**. **No hay texto público del borrador NEC-SE-DS 2024.**
+- **Capítulos relacionados que sí están y podrían servir en S5:**
+  - NEC-SE-AC (Estructuras de Acero);
+  - la Guía práctica para el diseño de estructuras de acero;
+  - NEC-SE-GC (Geotecnia);
+  - NEC-SE-RE (Riesgo sísmico).
+- **Reconstrucción parcial del borrador** [PUBLICADO en tesis]: la tesis UPS TTS2229 (Quito, 2025, <https://dspace.ups.edu.ec/bitstream/123456789/30735/1/TTS2229.pdf>) trae los parámetros del borrador **para un sitio en Quito**:
+  - Z = 0,47 (frente a 0,40 en la NEC-15);
+  - η = 2,40 único;
+  - suelo C: Fa 1,23, Fd 1,08, Fs 1,17;
+  - suelo D: Fa 1,25, Fd 1,15, Fs 1,32;
+  - suelo E: Fa 1,10, Fd 1,52, Fs 1,94.
+
+  **Comprobación:** con Tc = 0,45·Fs·Fd/Fa y TL = 2,4·Fd se reproducen los números de la tesis. Para el suelo C: Tc = 0,462, TL = 2,592 y Sa(0,649 s) = 2,4·0,47·1,23·(0,462/0,649) = 0,988 g.
+
+  Conclusión: el borrador usa un **Z propio de cada sitio** (no por zonas) y tablas Fa/Fd/Fs nuevas. **Sin el texto completo no se puede calcular para nuestras estaciones** (Otavalo, Arenillas, etc.).
+- **Lo que de verdad falta** para cerrar la pregunta central no es la norma, sino los **registros de campo cercano** de la RENAC y **metadatos correctos** de la red EC.
