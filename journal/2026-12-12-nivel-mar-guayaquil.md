@@ -351,3 +351,16 @@ Tiempos: horas de sesión de Claude (h-C) y horas-máquina de GitHub Actions (h-
 - [ ] Descargas con hash (F0) — próxima sesión.
 - [ ] Cuenta Copernicus Marine y correo al INOCAR — pendientes de Luis.
 - [ ] Ninguna tendencia calculada todavía (a propósito).
+
+---
+
+## Sesión 1 (cont.) — 2026-12-12 ≈ 20:25–20:40: Luis aprueba las fases; F0 parcial
+
+- Luis aprueba la hoja de ruta (F0–F6) y dice que **ya tiene los datos de Copernicus Marine e INOCAR**. Todavía no están en el repo: se le preguntó cómo los entrega.
+- `scripts/f0_descargar.py` bajó los datos públicos a `data/raw/`, con hash en `data/raw/registro.csv`:
+  - PSMSL RLR 2348, 544, 1645 y 1472;
+  - UHSLC 091 horario y diario (calidad investigación y entrega rápida);
+  - NOAA ONI y Niño 1+2.
+- La serie horaria de entrega rápida de La Libertad llega hasta el 31-10-2026, así que cubre el El Niño en curso.
+- **Lectura, no cálculo:** el archivo `sstoi.indices` de NOAA da una anomalía Niño 1+2 de +5,68 °C en noviembre de 2026.
+- Sigue sin calcularse ninguna tendencia. El pre-registro v1 queda congelado en el commit 71ad4014, anterior a estas descargas.

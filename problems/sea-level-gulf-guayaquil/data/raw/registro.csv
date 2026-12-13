@@ -1,0 +1,11 @@
+archivo,url,fecha_utc,sha256,bytes,descripcion
+psmsl/rlr_2348_la_libertad_iii.txt,https://psmsl.org/data/obtaining/rlr.monthly.data/2348.rlrdata,2026-12-13 01:25,4314e9083e97f13fc7a977d7cecced4917ed0b08c48afa32cb4e739a50fa1d89,23504,PSMSL RLR mensual La Libertad III
+psmsl/rlr_544_la_libertad_ii.txt,https://psmsl.org/data/obtaining/rlr.monthly.data/544.rlrdata,2026-12-13 01:25,273adecf3b199ece546a44cf2eba389e8ddddcad7271b7bd64ff6eced6cbdb7a,14430,PSMSL RLR mensual La Libertad II (control de escalones)
+psmsl/rlr_1645_baltra_b.txt,https://psmsl.org/data/obtaining/rlr.monthly.data/1645.rlrdata,2026-12-13 01:25,1d8ef4e1ac4dea35c009c0f688e9515887ab7a55808ca0dee98237d1a336a770,12402,PSMSL RLR mensual Baltra-B
+psmsl/rlr_1472_santa_cruz.txt,https://psmsl.org/data/obtaining/rlr.monthly.data/1472.rlrdata,2026-12-13 01:25,18bee02608e9104f32760549b2f9312e73907876290ff986d7d1509f21fc7045,14404,PSMSL RLR mensual Santa Cruz (Galápagos)
+uhslc/h091a_rq.csv.gz,https://uhslc.soest.hawaii.edu/data/csv/rqds/pacific/hourly/h091a.csv,2026-12-13 01:25,1f807592c6fcd4c799a7b8a6cbba05391f99252c18697e03f0cf3d3453340682,11623144,UHSLC calidad investigación horario La Libertad
+uhslc/d091a_rq.csv,https://uhslc.soest.hawaii.edu/data/csv/rqds/pacific/daily/d091a.csv,2026-12-13 01:25,b8e8f2f6aa64c4eb7d53715d9e3ba2e6efee7c82a5bdc4df56908a4c4c4d9573,413362,UHSLC calidad investigación diario La Libertad
+uhslc/h091_fast.csv.gz,https://uhslc.soest.hawaii.edu/data/csv/fast/hourly/h091.csv,2026-12-13 01:26,2f0a97f17e8af11b0957fb16b13f242e5e47b8666dd1b9f071e98cce3e65f4bf,11903896,UHSLC entrega rápida horario La Libertad (incluye 2025-2026)
+uhslc/d091_fast.csv,https://uhslc.soest.hawaii.edu/data/csv/fast/daily/d091.csv,2026-12-13 01:26,c70a9cde2fcdfad8b5b47e1545a1c05b90390dfbcb51deb3b47a51ac7579f21f,423332,UHSLC entrega rápida diario La Libertad
+noaa/sstoi.indices,https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices,2026-12-13 01:26,9e562a689c1ae1ca81553f571b81b6056cf0a4db3859a70537d22eaf2536ddbc,39418,"NOAA CPC anomalías TSM Niño 1+2, 3, 4, 3.4"
+noaa/oni.ascii.txt,https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt,2026-12-13 01:26,437ecb9a1775e8954a4cb88abbf52d6f436077b0e3799c637228d364768c14e8,23075,NOAA CPC ONI
