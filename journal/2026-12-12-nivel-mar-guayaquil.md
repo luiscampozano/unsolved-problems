@@ -502,3 +502,8 @@ Motivo: en M7 (apilamiento simple) la ascendente y la descendente se contradicen
 4. **Referencia común:** a cada interferograma se le resta la mediana de los píxeles con coherencia media ≥ 0,5 en **las dos** geometrías dentro de la caja. Sensibilidad: caja de cerros del oeste.
 5. **Vertical/este** con E y U de LiCSAR (`f3b_vertical.py`). Se reporta la diferencia con GYEC sabiendo que GYEC termina en 2014. No se exige que coincidan; se informa.
 6. Se reporta lo que salga, incluso si la ascendente y la descendente siguen sin cuadrar.
+
+**Causa de los fallos de lectura (23:10):**
+- No era un límite del servidor. Desde 2025, parte de los interferogramas, sobre todo los antiguos, está en el archivo CEDA (`data.ceda.ac.uk/neodc/comet/...`) y no en `LiCSAR_products.public`.
+- La página de cada interferograma indica la ubicación real. `f3d_recortes.py` ahora la lee, igual que LiCSBAS. Prueba de humo: 8 de 8 interferogramas guardados.
+- Por eso las corridas M7 de la sesión 2 usaron solo los interferogramas alojados en `.public`, sesgados hacia los más recientes.

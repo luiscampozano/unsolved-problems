@@ -28,6 +28,14 @@ jobs:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: ${{ inputs.comando }}
+      - name: recortes InSAR como Release (no van al git)
+        working-directory: problems/sea-level-gulf-guayaquil
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          if ls cache/recortes_*.npz >/dev/null 2>&1; then
+            gh release view datos-insar >/dev/null 2>&1 || gh release create datos-insar --title "Datos derivados públicos: recortes LiCSAR sobre Guayaquil (nivel del mar)" --notes "Recortes de interferogramas LiCSAR (COMET, Copernicus Sentinel-1) sobre Guayaquil, generados por problems/sea-level-gulf-guayaquil/scripts/f3d_recortes.py" --latest=false
+            gh release upload datos-insar cache/recortes_*.npz --clobber
+          fi
       - name: guardar
         working-directory: problems/sea-level-gulf-guayaquil
         run: |
