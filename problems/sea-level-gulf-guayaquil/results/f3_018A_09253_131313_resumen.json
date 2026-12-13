@@ -1,0 +1,15 @@
+{
+ "marco": "018A_09253_131313",
+ "portal": 6531,
+ "seleccionados": 1999,
+ "usados": 625,
+ "fallidos": 1372,
+ "pixeles_validos": 74524,
+ "pixeles": 160000,
+ "vel_escena_p5_p50_p95": [
+  -95.13116991391105,
+  -4.080149951346504,
+  29.319079272983213
+ ],
+ "minutos": 123.4
+}
