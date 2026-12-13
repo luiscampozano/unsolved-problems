@@ -461,3 +461,30 @@ Velocidad vertical (positivo = el suelo sube), ±1σ formal:
   - Se corrigió el script para corridas futuras.
   - Para las corridas ya lanzadas, `f3b_vertical.py` aplica la referencia de cerros a posteriori (velocidad de la escena menos la mediana en la caja).
   - La estimación principal (mediana de la escena) no estaba afectada.
+
+### F3 — estado al cierre de la sesión 2 (≈ 23:00), PRELIMINAR
+
+| Corrida (Actions) | Marco | Interferogramas usados / seleccionados | Estado |
+|---|---|---|---|
+| 49052691014 | 018A_09253 (ascendente) | 625 / 1999 (1372 fallidos por el servidor) | terminada |
+| 49052692561 | 040D_09102 (descendente norte) | 626 / 1319 (678 fallidos) | terminada |
+| 49058665416 | 040D_09302 (descendente sur) | — | en curso; guarda sus resultados sola al terminar |
+
+Mapas LOS por marco y medianas por zona: `scripts/f3c_mapas_los.py` → `results/f3c_*`.
+
+- **Ascendente (cubre toda la ciudad):** el sur (zona Guasmo/Trinitaria, aproximada) se aleja del satélite unos 4,5 mm/año más que el centro y el norte (mediana −6,9 frente a −2,4 y −1,1 mm/año LOS). El signo concuerda con la subsidencia del suroeste de Cuervas-Mons et al. (2021).
+- **No interpretable todavía:**
+  - Durán sale con +24 mm/año en la ascendente y −5 en la descendente.
+  - El norte sale −1 en la ascendente y +7 en la descendente.
+  - Lo más probable son saltos de desenvolvimiento de fase entre zonas separadas por el río, más la referencia a la mediana de una escena dominada por píxeles poco coherentes. **No se afirma ninguna cifra de hundimiento de Guayaquil a partir de esto.**
+- **Pendiente para la próxima sesión:**
+  1. Integrar el marco descendente sur.
+  2. Comprobar los saltos de fase con cierres de triángulos de interferogramas (como hace LiCSBAS).
+  3. Usar una referencia común coherente para las dos geometrías.
+  4. Descomponer en vertical/este (`f3b_vertical.py`) y comparar con GYEC. Ojo: GYEC solo tiene datos hasta 2014.
+  5. Bajar la carga al servidor de LiCSAR (menos hilos, reintentos más largos) para no perder más de la mitad de los interferogramas.
+
+### Cierre de la sesión 2
+- Hecho: F1 completa, M4, GNSS (parte de F2), F5, F4a; F3 en marcha con resultados preliminares.
+- Bloqueado: F2 cierre (credenciales de Copernicus) y F4 (serie del INOCAR).
+- Máquinas usadas en Actions: hasta 3 a la vez (tope 4). No se canceló ninguna corrida.
