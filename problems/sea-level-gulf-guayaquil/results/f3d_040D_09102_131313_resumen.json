@@ -1,0 +1,11 @@
+{
+ "marco": "040D_09102_131313",
+ "seleccionados": 1319,
+ "guardados": 1318,
+ "sin_descargar": 1,
+ "errores_ejemplo": [
+  "20210615_20210721.geo.cc.tif: HTTP response code: 502",
+  "20210615_20210721.geo.cc.tif: HTTP response code: 502"
+ ],
+ "minutos": 33.7
+}
