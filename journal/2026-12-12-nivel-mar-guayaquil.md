@@ -364,3 +364,19 @@ Tiempos: horas de sesión de Claude (h-C) y horas-máquina de GitHub Actions (h-
 - La serie horaria de entrega rápida de La Libertad llega hasta el 31-10-2026, así que cubre el El Niño en curso.
 - **Lectura, no cálculo:** el archivo `sstoi.indices` de NOAA da una anomalía Niño 1+2 de +5,68 °C en noviembre de 2026.
 - Sigue sin calcularse ninguna tendencia. El pre-registro v1 queda congelado en el commit 71ad4014, anterior a estas descargas.
+
+---
+
+## Sesión 2 — sábado 2026-12-12 (20:27–23:27 tope): F1, GNSS, F5 y arranque de F3
+
+Luis pidió avanzar las otras fases con tope de 3 horas. Los datos de Copernicus e INOCAR siguen sin llegar, así que el orden fue F1 → GNSS (parte de F2) → F5 → F3.
+
+### Pre-registro v2 (agregado, sin borrar la v1)
+- **M2a:** el archivo CPC `sstoi.indices` empieza en 1982, de modo que el Niño 1+2 CPC **no cubre** la ventana completa 1949–2024. Se añade el Niño 1+2 de ERSST v6 (NOAA PSL, desde 1948), con anomalía respecto a 1991–2020 (la misma base que CPC). Se reportan **ambos** donde existen. Se añade además la ventana 1982–2024, donde CPC sí cubre. La regla de no escoger el mejor desfase se mantiene.
+- **M7 (InSAR, escrito antes de correr):** ver el encabezado de `scripts/f3_insar.py`.
+  - Marcos LiCSAR 018A_09253_131313 y 040D_09102_131313.
+  - Caja de Guayaquil, multilook 2×2.
+  - Interferogramas 2016–2026 con separación ≤ 48 días.
+  - Coherencia ≥ 0,30, apilamiento con ≥ 40 interferogramas por píxel.
+  - Referencia a la mediana de la escena; sensibilidad con la caja de cerros del oeste.
+  - Sin corrección atmosférica.

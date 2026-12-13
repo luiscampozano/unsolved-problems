@@ -1,7 +1,11 @@
 requests
 pandas
 numpy
+scipy
 xarray
+netCDF4
 statsmodels
 utide
 matplotlib
+rasterio
+remotezip
