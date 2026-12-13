@@ -20,6 +20,7 @@ Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
 | F6f | Río Coca (Coca Codo), Agoyán y Manduriacu, diario 2016–2026 (CELEC) | Validado contra CENACE (0,2 %). Coca y Mazar se secan juntos: r anomalías diarias 0,57 (0,51–0,62), P = 0,53. Manduriacu (Pacífico norte) casi independiente del Coca (r 0,19; P 0,32) y su excedente 2024 fue 22 GWh. Coca 2024: media normal (0,91), pero ago–nov al 57–76 % | f6e, f6f |
 | F9 | Sistema amazónico completo (Paute + Coca + Agoyán) y MW (pregunta 3) | Gemelo Agoyán pasa (6,2 %); Coca Codo no pasa (cambio de régimen desde 2022) → se usa su potencial hidrológico con dos supuestos que acotan. Déficit 2024: 2.300–2.975 GWh. Para ≥ 90 % de los meses (2017–2025): 300–330 MW firmes, 510–635 MW eólicos MSR, 730–890 MW mezcla 50/50, 1.280–1.600 MW solares MSR. 500+500 MW cubren 72–82 % de 2024; 1.000+1.000 MW, 91–100 %. El Pacífico (Minas SF + Manduriacu) cubre 4–5 % (1 % en 2024). Afluentes altos del Coca 1994–2013 también se secaban con el Paute (r anom 0,22–0,42). ENSO: |r| ≤ 0,21 en 2016–2026 | f9a–f9e |
 | F10 | Robustez antes de la auditoría | MW P90 cambian ≤ 16 % con otro "normal" (media/mediana, 2017–2023/2025); jackknife por años no mueve las correlaciones diarias; déficit 2024 con energía observada 2.400 GWh (dentro del rango de F9b) | f10 |
+| F11 | Demanda y racionamientos (CENACE) | Racionamiento oficial 2024 = 1.923 GWh = 65–83 % del déficit hidroeléctrico amazónico; 2023 = 130 GWh = 10 % (cubierto por térmica e importación). Firme P90 ≈ 9–10 % de la demanda media 2024 | f11 |
 | F5 parcial | Dónde complementan sol y viento | Solar complementa por temporada en casi todo el país (r mediana −0,56); eólico en franja occidental (mín. −0,84); sep–dic 2024: viento +9 % mediana | f5a, f5b |
 
 ## Hipótesis abiertas (NO son conclusiones)
@@ -27,7 +28,7 @@ Diario completo: `journal/2026-12-10-complementariedad-hidrologica.md`.
 2. **Relación energía/caudal de Agoyán y San Francisco sube 5–19 % desde 2023.** ¿Rehabilitación o cambio de método de medición?
 
 ## No hecho todavía
-- Sistema completo: hecho para la Amazonía (F9) con 9 años (2017–2025); la meta 95 % depende de pocos meses. Falta Daule-Peripa (sin energía diaria pública), la demanda, y una serie larga del Coca (pedir al INAMHI).
+- Sistema completo: hecho para la Amazonía (F9) con 9 años (2017–2025); la meta 95 % depende de pocos meses. Falta Daule-Peripa (sin energía diaria pública) y una serie larga del Coca (pedir al INAMHI). Demanda: hecha a escala mensual (F11).
 - Gemelo de Coca Codo: no pasa su puerta por cambio de régimen de la planta; el déficit de Coca se reporta como rango.
 - Viento andino: NASA POWER no sirve (Villonaco 0,05 vs 0,51 real); falta Global Wind Atlas con variación interanual.
 - Anuarios INAMHI 1963–1992: escaneados (impresión matricial); OCR probado con preprocesamiento y descartado por errores (ver diario F7d). Opción: transcripción manual de ~180 filas o pedir datos digitales al INAMHI.

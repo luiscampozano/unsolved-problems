@@ -46,7 +46,7 @@ Entorno: Python 3.11+, `pip install -r requirements.txt`; `poppler-utils` (pdfto
 2. CELEC: `f6b` → `f6c` → `f6d` → `f6f`.
 3. INAMHI: `f7a` (baja y verifica SHA-256) → `f7b` → `f7c`.
 4. Complementariedad e índices: `f4a` → `f4c` → `f4d` (y `f3*`, `f4b` para GloFAS/CHIRPS, opcional).
-5. Gemelos y MW: `f8a` → `f8b` → `f8c` → `f9a` → `f9a v2` → `f9b` → `f9c` → `f9e`.
+5. Gemelos y MW: `f8a` → `f8b` → `f8c` → `f9a` → `f9a v2` → `f9b` → `f9c` → `f9e` → `f11`.
 6. Robustez: `f10_robustez.py`.
 
 Los resultados de F6f, F9 y F10 se regeneraron desde cero el 2026-12-10 y 2026-12-12 y salieron idénticos (md5).
@@ -97,6 +97,13 @@ Cada fila: qué se afirma, cifra, archivo de resultado y script. "IC" = interval
 | E5 | Robustez frente a la definición de "normal" | cambio máximo 16 % en P90 (media vs mediana; referencia 2017–2023 vs 2017–2025) | `f10a_mw_sensibilidad.csv` | f10 |
 | E6 | Solo Complejo Paute (fase anterior) | 240 / 418 MW firmes; mezcla 612 / 1.083 MW | `f8b_*.csv` | f8b |
 
+### F. Demanda y racionamientos
+| # | Afirmación | Cifra | Archivo | Script |
+|---|---|---|---|---|
+| F1 | Racionamiento oficial (CENACE, texto del informe anual) frente al déficit amazónico | 2024: 1.923 GWh = 65–83 % del déficit; 2023: 130 GWh = 10 % | `f11_racionamiento.csv` | f11 |
+| F2 | Estimación propia del racionamiento 2024 con la demanda mensual | 2.376 GWh (+24 % frente al oficial; sesgo por exportaciones incluidas en 2023) | salida de f11 | f11 |
+| F3 | Capacidad firme como fracción de la demanda | P90 ≈ 9–10 % de la demanda media servida 2024 (3.392 MW) | `f11_racionamiento.csv` | f11 |
+
 ## 6. Revisiones declaradas después de ver datos (revisar que estén justificadas)
 
 | Fase | Cambio | Motivo declarado |
@@ -118,7 +125,7 @@ Cada fila: qué se afirma, cifra, archivo de resultado y script. "IC" = interval
 5. **Coca Codo.** ¿Los dos supuestos (4,58 MW por m³/s con tope 145, y 6,76 con tope 222) acotan de verdad el déficit hidrológico? ¿Es correcta la lectura de "cambio de régimen" desde 2022?
 6. **Identificación de puntos CELEC.** ¿24811 es el caudal que llega a Molino/Amaluza? ¿100037 es caudal del río en la captación de Coca Codo y no caudal turbinado?
 7. **Perfiles MSR.** No varían de un año a otro dentro de cada año disponible de Sterl 2026; ¿se subestima el riesgo de que el viento también falle en un año seco?
-8. **Sistema incompleto.** Sin Daule-Peripa ni demanda, ¿se puede hablar de "sistema"? ¿Cambia la conclusión de que el Pacífico no compensa?
+8. **Sistema incompleto.** Sin Daule-Peripa y con demanda solo mensual (F11; la definición publicada por CENACE cambia entre años), ¿se puede hablar de "sistema"? ¿Cambia la conclusión de que el Pacífico no compensa?
 9. **Extracción de PDF.** Elegir 10 valores al azar de `cenace_caudal_mensual.csv` y 10 de `inamhi_caudal_mensual.csv` y compararlos con el PDF original (la página está registrada).
 10. **Privacidad.** Confirmar que no hay rastros de DataLab Ec, de sus simuladores ni de informes de auditoría a empresas.
 

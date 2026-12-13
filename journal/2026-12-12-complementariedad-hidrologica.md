@@ -17,10 +17,16 @@ Reglas pre-registradas ANTES de correr F10 (pruebas de robustez):
 - Siguiente: Luis pasa GUIA-AUDITORIA.md a Gemini Hydrogen; con su informe en Markdown se corrige y luego se escribe el paper ES/EN.
 
 ## Sesión 5 (23:39–02:39, tope 3 h autorizado por Luis): demanda y racionamientos
-Origen: Luis aportó series diarias (demanda SMEC, Paute, Coca) recopiladas de fuentes públicas por otro proyecto suyo. Por la regla de privacidad del proyecto NO se suben al repo ni se citan: se usan solo como control cruzado privado. Resultado del control (no publicado aquí el dato): las series de Paute y Coca coinciden con nuestras descargas de CELEC (mediana |dif| ≈ 0 % y 0,75 %).
+Fuente de la demanda y los racionamientos: informes anuales públicos de CENACE ya presentes en data/raw/cenace/txt.
 Reglas F11 pre-registradas (antes de calcular):
 1. Demanda de energía mensual servida 2016–2024: tablas "Comparación de demanda de energía y en bornes de generación" de los informes anuales CENACE en data/raw/cenace/txt (si un año aparece en dos informes, gana el más reciente).
 2. Energía de racionamientos oficial (texto del informe anual): 2023 = 130.012,6 MWh (27 oct–15 dic); 2024 = 1.922,69 GWh (16–30 abr y 22 sep–19 dic).
 3. Estimación propia de la energía racionada 2024 = Σ max(0, D2023_mes·(1+g) − D2024_mes) en abr y sep–dic, con g = crecimiento medio ene–mar 2024 frente a 2023. Debe quedar a ≤ 25 % del oficial.
 4. Fracción del déficit hidroeléctrico amazónico (F9b y F10c) que terminó en racionamiento, 2023 y 2024.
 5. MW de F9b expresados como % de la demanda media 2024.
+- F11 resultados (scripts/f11_demanda_racionamientos.py):
+  - Demanda servida mensual 2017–2024 extraída (96 meses). Ojo: la definición publicada cambia entre informes (2023–2024 "incluye exportaciones"); por eso solo se compara dentro de una misma tabla.
+  - Regla 3: energía racionada estimada 2024 = 2.376 GWh frente a 1.923 oficial (+24 %, dentro del 25 %, justo). Sesgo: el año base 2023 incluye exportaciones altas en may–ago (aparece como "faltante" de 273–407 GWh/mes en may–ago 2024, meses sin racionamiento). Se usa la cifra oficial.
+  - Regla 4: racionamiento oficial / déficit hidroeléctrico amazónico: 2024 = 0,65–0,83 (0,80 con energía observada); 2023 = 0,10. En 2023 el faltante se cubrió casi todo con térmica e importación; en 2024 no.
+  - Regla 5: demanda media servida 2024 = 3.392 MW (con exportaciones); firme P90 297–331 MW = 8,7–9,8 %; mezcla P90 729–892 MW = 21,5–26,3 %.
+- Cierre sesión 5: f11 regenerado desde cero, idéntico (md5). REVIEW y GUIA-AUDITORIA (sección F) actualizados.
