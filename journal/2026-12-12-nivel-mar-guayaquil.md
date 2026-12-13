@@ -580,3 +580,33 @@ Datos nuevos: predicciones oficiales del INOCAR de pleamares y bajamares (26-oct
 - El hundimiento de GYEC es de un solo edificio y se supone constante.
 - Los umbrales son una familia documentada en prensa, no un umbral oficial.
 - **Validación pendiente:** comparar con la serie medida del mareógrafo de Guayaquil cuando se consiga.
+
+### Resultados F3 robusto (M7b; `f3d_recortes.py`, `f3e_sbas.py` → `results/f3e_*`)
+- **Descarga completa:** 1999/1999 interferogramas (ascendente), 1318/1319 (descendente norte), 1108/1108 (descendente sur). Recortes en el Release `datos-insar`.
+- **Saltos de fase:** 3.852, 1.879 y 1.800 triángulos revisados; se descartaron el 9 %, 7 % y 17 % de los valores píxel-interferograma.
+- **Referencia común:** 14.147 píxeles con coherencia ≥ 0,5 en ambas geometrías, el núcleo urbano. Por construcción, **las velocidades son relativas a ese núcleo, no absolutas**. GYEC sugiere que el núcleo mismo podría bajar unos 2 mm/año (dato 2008–2014).
+
+Mediana LOS por zona, en mm/año, con coherencia media ≥ 0,4 (negativo = se aleja del satélite, compatible con hundimiento):
+
+| Zona (aproximada) | Ascendente | Descendente norte | Descendente sur |
+|---|---|---|---|
+| Sur (Guasmo/Trinitaria) | −1,0 | sin cobertura | −1,7 |
+| Centro | +0,2 | sin cobertura | −0,4 |
+| Norte (Urdesa/Kennedy) | −0,7 | +0,8 | −0,3 |
+| **Samborondón (La Puntilla)** | **−9,3** | **−5,8** | **−4,1** |
+| Durán | −2,3 | −5,3 (29 px) | **+29,4 (inconsistente)** |
+
+**Lectura:**
+- **Samborondón se aleja del satélite en las tres series** (−4 a −9 mm/año respecto al núcleo urbano). Es la única señal consistente entre geometrías independientes y es compatible con hundimiento de rellenos.
+- El resto de Guayaquil queda dentro de ±2 mm/año del núcleo.
+- La cifra preliminar de "Durán +24" de la sesión 2 era un artefacto: en la ascendente robusta sale −2,3.
+- Durán en el descendente sur (+29) sigue inconsistente; probable salto de fase sistemático a través del río en ese marco. **No se usa.**
+- Pendiente:
+  - descomposición vertical/este con las nuevas velocidades (adaptar `f3b_vertical.py` a `f3e_*`);
+  - paso de relativo a absoluto con una referencia GNSS contemporánea, que no existe en el período 2016–2026;
+  - mapa final.
+
+### Cierre de la sesión 3 (00:50)
+- Hecho: F4b completa y validada; F3 robusto con descarga completa y primer resultado consistente (Samborondón).
+- Errores encontrados y corregidos: ubicación CEDA de los interferogramas (causa de los fallos de la sesión 2).
+- Máquinas: hasta 4 a la vez (tope). La corrida obsoleta M7 del marco sur (49058665416) terminó sola; no se canceló nada.

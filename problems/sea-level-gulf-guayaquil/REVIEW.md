@@ -16,11 +16,10 @@ Estado al final de la sesión 2 (2026-12-12). Diario: `journal/2026-12-12-nivel-
 | F4a pleamares La Libertad | Las pleamares no suben más rápido que el nivel medio; la marea es estable | `f4a_pleamares_la_libertad.py` |
 
 ## En curso
-- **F3 InSAR Guayaquil (preliminar):** ascendente y descendente norte terminados; descendente sur en curso.
-  - En la ascendente, el sur de la ciudad se aleja del satélite unos 4,5 mm/año más que el centro y el norte.
-  - Las cifras de Durán y Samborondón no son consistentes entre geometrías (probables saltos de fase entre zonas separadas por el río).
-  - **Todavía no hay una cifra de hundimiento de Guayaquil que se pueda afirmar.**
-  - Se corrigió un error en la variante de referencia de cerros (ver diario).
+- **F3 InSAR robusto:** descarga completa de los tres marcos, revisión de saltos de fase y referencia común (núcleo urbano).
+  - **Samborondón (La Puntilla) se aleja del satélite en las tres series (−4 a −9 mm/año respecto al núcleo):** compatible con hundimiento.
+  - El resto de Guayaquil queda dentro de ±2 mm/año del núcleo.
+  - Falta: componente vertical, paso a valor absoluto (no hay GNSS contemporáneo) y Durán (inconsistente en un marco).
 
 ## No hecho y por qué
 - **Prueba de cierre (F2):** el script `f2_altimetria.py` está listo, pero el repo no tiene las credenciales de Copernicus Marine con los nombres esperados (la prueba del 2026-12-13 01:58 UTC lo confirmó).
