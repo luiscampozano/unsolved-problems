@@ -128,3 +128,11 @@ dist = 0 if lo <= d24 <= hi else min(abs(d24 - lo) / lo, abs(d24 - hi) / hi)
 print(f"\nF10c — déficit 2024 con energía observada: {d24:.0f} GWh ({n24} meses); rango F9b {lo}–{hi} → "
       f"{'DENTRO' if dist == 0 else f'fuera por {100 * dist:.0f} %'} ({'OK' if dist <= 0.25 else 'REVISAR F9b'})")
 print("déficit observado por año:", O.groupby(level=0).deficit.sum().round(0).to_dict())
+
+# ---------- F10d (descriptivo, documenta D4 de la guía de auditoría) ----------
+v = pd.read_csv(R / "f9a_validacion_v2.csv"); v = v[(v.central == "Coca Codo Sinclair") & (v.q_medio < 180)].copy()
+v["dias"] = [pd.Period(f"{a}-{m:02d}").days_in_month for a, m in zip(v.anio, v.mes)]
+v["mw_por_m3s"] = v.gwh * 1000 / (24 * v.dias) / v.q_medio
+t = v.groupby(np.where(v.anio >= 2022, "2022 en adelante", "2016–2021")).mw_por_m3s.describe()
+t.to_csv(R / "f10d_coca_meses_secos.csv", float_format="%.3f")
+print("\nF10d — Coca Codo, meses con caudal medio < 180 m³/s: MW por m³/s\n", t.round(2).to_string())

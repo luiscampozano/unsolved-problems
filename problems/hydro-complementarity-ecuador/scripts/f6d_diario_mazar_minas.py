@@ -35,3 +35,7 @@ bs = np.array([st(pd.concat([x[x.anio == y] for y in rng.choice(an, len(an))])) 
 print(f"días={len(x)} años={len(an)} ({an.min()}-{an.max()}) | r anomalías diarias = {r:.2f} "
       f"(IC90 {np.quantile(bs[:,0],.05):.2f}–{np.quantile(bs[:,0],.95):.2f}) | P(Minas seco | Mazar seco) = {p:.2f} "
       f"(IC90 {np.quantile(bs[:,1],.05):.2f}–{np.quantile(bs[:,1],.95):.2f}); independencia = 0,20")
+pd.DataFrame([dict(par="Mazar–Minas San Francisco", dias=len(x), anios=f"{an.min()}–{an.max()}", r=r,
+                   r_ic05=np.quantile(bs[:, 0], .05), r_ic95=np.quantile(bs[:, 0], .95), p=p,
+                   p_ic05=np.quantile(bs[:, 1], .05), p_ic95=np.quantile(bs[:, 1], .95))]).to_csv(
+    Path(__file__).resolve().parents[1] / "results/f6d_mazar_minas.csv", index=False, float_format="%.3f")
