@@ -488,3 +488,17 @@ Mapas LOS por marco y medianas por zona: `scripts/f3c_mapas_los.py` → `results
 - Hecho: F1 completa, M4, GNSS (parte de F2), F5, F4a; F3 en marcha con resultados preliminares.
 - Bloqueado: F2 cierre (credenciales de Copernicus) y F4 (serie del INOCAR).
 - Máquinas usadas en Actions: hasta 3 a la vez (tope 4). No se canceló ninguna corrida.
+
+---
+
+## Sesión 3 — 2026-12-12 22:57 → ~00:57: F3 robusto
+
+### Pre-registro v4 (M7b), escrito antes de correr
+Motivo: en M7 (apilamiento simple) la ascendente y la descendente se contradicen en Durán y Samborondón, y más de la mitad de las lecturas fallaron. Se cambia la arquitectura y se mantienen las mismas reglas de selección de M7: marcos, caja, fechas, Δt ≤ 48 días, coherencia ≥ 0,30, multilook 2×2.
+
+1. **Recortes guardados** (`f3d_recortes.py`): cada interferograma recortado se guarda como desplazamiento LOS en mm (float16) y coherencia. Los archivos van a un Release del repo (`datos-insar`), no al git. Descarga con 4 hilos, 6 reintentos con espera creciente y una segunda pasada por los fallidos.
+2. **Detección de saltos de fase** (`f3e_sbas.py`): para cada triángulo de interferogramas (A–B, B–C, A–C) presente en la red, residuo por píxel r = d_AB + d_BC − d_AC. Si |r| > λ/4 ≈ 13,9 mm (media vuelta de fase), los tres valores de ese píxel quedan marcados. Un interferograma se descarta en un píxel si está marcado en ≥ 50 % de sus triángulos.
+3. **Inversión** por píxel, mínimos cuadrados de la velocidad sobre la red (d_ij = v·(t_j − t_i)), con ≥ 40 interferogramas válidos y error estándar por residuos.
+4. **Referencia común:** a cada interferograma se le resta la mediana de los píxeles con coherencia media ≥ 0,5 en **las dos** geometrías dentro de la caja. Sensibilidad: caja de cerros del oeste.
+5. **Vertical/este** con E y U de LiCSAR (`f3b_vertical.py`). Se reporta la diferencia con GYEC sabiendo que GYEC termina en 2014. No se exige que coincidan; se informa.
+6. Se reporta lo que salga, incluso si la ascendente y la descendente siguen sin cuadrar.
