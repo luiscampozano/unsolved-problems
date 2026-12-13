@@ -84,7 +84,7 @@ def main():
         d = np.where(ok, -unw * LAMBDA_MM / (4 * np.pi), np.nan)
         return p, (multilook(d), multilook(np.where(np.isfinite(cc), cc, np.nan)), dty, tr)
 
-    sum_g = sum_c = sum_dt = n = sum_cc = None
+    sum_g = sum_c = sum_dt = sum_dtc = n = sum_cc = None
     usados, fallidos, t0 = 0, [], time.time()
     with cf.ThreadPoolExecutor(hilos) as ex:
         for i, (p, res) in enumerate(ex.map(tarea, sel)):
@@ -93,7 +93,7 @@ def main():
             d, cc, dty, tr = res
             if sum_g is None:
                 sh = d.shape
-                sum_g, sum_c, sum_dt, n, sum_cc = (np.zeros(sh) for _ in range(5))
+                sum_g, sum_c, sum_dt, sum_dtc, n, sum_cc = (np.zeros(sh) for _ in range(6))
                 tr0 = tr
                 ic = caja_idx(tr0, sh, CERROS)
             if d.shape != sh:
@@ -106,14 +106,15 @@ def main():
             dg = d - np.nanmedian(d)
             dc = d - (np.nanmedian(d[ic]) if np.isfinite(d[ic]).sum() > 20 else np.nan)
             sum_g += np.where(v, dg, 0); sum_c += np.where(v & np.isfinite(dc), dc, 0)
-            sum_dt += np.where(v, dty, 0); n += v; sum_cc += np.nan_to_num(cc)
+            sum_dt += np.where(v, dty, 0); sum_dtc += np.where(v & np.isfinite(dc), dty, 0)
+            n += v; sum_cc += np.nan_to_num(cc)
             usados += 1
             if usados % 100 == 0:
                 print(f"  {i}/{len(sel)}  {time.time()-t0:.0f} s", flush=True)
 
     with np.errstate(invalid="ignore", divide="ignore"):
         vel_g = np.where(n >= MINN, sum_g / sum_dt, np.nan)
-        vel_c = np.where(n >= MINN, sum_c / sum_dt, np.nan)
+        vel_c = np.where((n >= MINN) & (sum_dtc > 0), sum_c / sum_dtc, np.nan)  # corregido: antes dividía por sum_dt
         cc_m = sum_cc / max(usados, 1)
     # vectores unitarios de la línea de vista (metadata del marco)
     enu = {}

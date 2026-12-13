@@ -11,12 +11,28 @@ import numpy as np, pandas as pd
 
 R = pathlib.Path(__file__).resolve().parents[1]
 OUT, RAW = R / "results", R / "data" / "raw"
-A, D = "018A_09253_131313", "040D_09102_131313"
+A, D = "018A_09253_131313", ["040D_09102_131313", "040D_09302_131313"]
+
+
+CERROS = (-79.99, -2.18, -79.95, -2.13)
+MINCC = 0.4   # máscara de coherencia media para presentar (M7: sensibilidad declarada)
 
 
 def cargar(m):
     z = np.load(OUT / f"f3_{m}_los.npz")
-    return {k: z[k] for k in z.files}
+    d = {k: z[k] for k in z.files}
+    t = d["transform"]
+    d["vel_escena"] = np.where(d["cc_media"] >= MINCC, d["vel_escena"], np.nan)
+    # Referencia de cerros aplicada a posteriori (las corridas de Actions de 2026-12-12 tenían un error en
+    # vel_cerros: dividían por todo el Δt aunque la caja de referencia no tuviera dato). Restar la mediana
+    # de la velocidad en la caja es equivalente salvo por diferencias en el conjunto válido de cada píxel.
+    c0, c1 = sorted((int((CERROS[0] - t[0]) / t[1]), int((CERROS[2] - t[0]) / t[1])))
+    r0, r1 = sorted((int((CERROS[3] - t[3]) / t[5]), int((CERROS[1] - t[3]) / t[5])))
+    caja = d["vel_escena"][max(r0, 0):r1, max(c0, 0):c1]
+    ref = np.nanmedian(caja) if np.isfinite(caja).sum() >= 20 else np.nan
+    d["vel_cerros"] = d["vel_escena"] - ref
+    d["ref_cerros_mm_a"] = ref
+    return d
 
 
 def gnss():
@@ -28,24 +44,53 @@ def gnss():
     return pts
 
 
+def a_malla(arr, t_src, t_ref, shape):
+    """Lleva una grilla LiCSAR a la malla de referencia por desplazamiento entero (misma resolución)."""
+    out = np.full(shape, np.nan, dtype="float64")
+    dx = int(round((t_src[0] - t_ref[0]) / t_ref[1])); dy = int(round((t_src[3] - t_ref[3]) / t_ref[5]))
+    h, w = arr.shape
+    for r in range(h):
+        rr = r + dy
+        if 0 <= rr < shape[0]:
+            c0, c1 = max(dx, 0), min(w + dx, shape[1])
+            if c1 > c0:
+                out[rr, c0:c1] = arr[r, c0 - dx:c1 - dx]
+    return out
+
+
+def descendente(t_ref, shape, ref):
+    """Mosaico de los dos marcos descendentes; el sur se empata al norte por la mediana en la zona común."""
+    marcos = [m for m in D if (OUT / f"f3_{m}_los.npz").exists()]
+    capas = []
+    for m in marcos:
+        d = cargar(m)
+        capas.append({k: a_malla(d[k], d["transform"], t_ref, shape) for k in (ref, "E", "U")})
+    mos = capas[0]
+    empalme = []
+    for c in capas[1:]:
+        com = np.isfinite(mos[ref]) & np.isfinite(c[ref])
+        off = np.nanmedian(c[ref][com] - mos[ref][com]) if com.sum() > 50 else 0.0
+        empalme.append((int(com.sum()), float(off)))
+        hueco = ~np.isfinite(mos[ref]) & np.isfinite(c[ref])
+        mos[ref] = np.where(hueco, c[ref] - off, mos[ref])
+        for k in ("E", "U"):
+            mos[k] = np.where(np.isfinite(mos[k]), mos[k], c[k])
+    return mos, marcos, empalme
+
+
 def main():
-    a, d = cargar(A), cargar(D)
-    ta, td = a["transform"], d["transform"]
-    # alinear por coordenadas (las dos mallas son de 0,0005° x ML; pueden estar desplazadas en enteros)
-    dx = round((td[0] - ta[0]) / ta[1]); dy = round((td[3] - ta[3]) / ta[5])
-    resultados = {}
+    a = cargar(A)
+    ta, sh = a["transform"], a["vel_escena"].shape
+    resultados, info = {}, {}
     for ref in ("vel_escena", "vel_cerros"):
-        va, vd = a[ref], d[ref]
-        h, w = va.shape
-        vd_al = np.full_like(va, np.nan); Ed = np.full_like(va, np.nan); Ud = np.full_like(va, np.nan)
-        ys, xs = slice(max(dy, 0), min(h, h + dy)), slice(max(dx, 0), min(w, w + dx))
-        ys2, xs2 = slice(max(-dy, 0), max(-dy, 0) + (ys.stop - ys.start)), slice(max(-dx, 0), max(-dx, 0) + (xs.stop - xs.start))
-        vd_al[ys, xs] = vd[ys2, xs2]; Ed[ys, xs] = d["E"][ys2, xs2]; Ud[ys, xs] = d["U"][ys2, xs2]
-        Ea, Ua = a["E"], a["U"]
+        d, marcos, empalme = descendente(ta, sh, ref)
+        info[ref] = (marcos, empalme)
+        va, vd, Ea, Ua, Ed, Ud = a[ref], d[ref], a["E"], a["U"], d["E"], d["U"]
         det = Ea * Ud - Ed * Ua
-        vu = (Ea * vd_al - Ed * va) / det
-        ve = (va * Ud - vd_al * Ua) / det
+        vu = (Ea * vd - Ed * va) / det
+        ve = (va * Ud - vd * Ua) / det
         resultados[ref] = (vu, ve)
+    print("marcos descendentes y empalmes (píxeles comunes, desplazamiento mm/a):", info)
     vu, ve = resultados["vel_escena"]
     vu_c, _ = resultados["vel_cerros"]
     np.savez_compressed(OUT / "f3b_vertical.npz", vu_escena=vu.astype("float32"), ve_escena=ve.astype("float32"),
