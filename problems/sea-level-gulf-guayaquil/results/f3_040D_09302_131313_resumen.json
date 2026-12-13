@@ -1,0 +1,27 @@
+{
+ "marco": "040D_09302_131313",
+ "portal": 4258,
+ "seleccionados": 1108,
+ "usados": 511,
+ "fallidos": 597,
+ "pixeles_validos": 72778,
+ "pixeles": 160000,
+ "vel_escena_p5_p50_p95": [
+  -133.29803581588234,
+  0.21189005692033147,
+  25.822364515279617
+ ],
+ "minutos": 103.7,
+ "errores_ejemplo": [
+  "20160131_20160319.geo.unw.tif: HTTP response code: 403",
+  "20160131_20160224.geo.unw.tif: HTTP response code: 403",
+  "20160224_20160412.geo.unw.tif: HTTP response code: 403",
+  "20160224_20160319.geo.unw.tif: HTTP response code: 403",
+  "20160319_20160412.geo.unw.tif: HTTP response code: 403",
+  "20160319_20160424.geo.unw.tif: HTTP response code: 403",
+  "20160131_20160224.geo.unw.tif: HTTP response code: 403",
+  "20160131_20160319.geo.unw.tif: HTTP response code: 403",
+  "20160224_20160412.geo.unw.tif: HTTP response code: 403",
+  "20160224_20160319.geo.unw.tif: HTTP response code: 403"
+ ]
+}
