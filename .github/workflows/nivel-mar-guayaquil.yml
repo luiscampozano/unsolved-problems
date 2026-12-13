@@ -24,6 +24,9 @@ jobs:
       - run: pip install -r problems/sea-level-gulf-guayaquil/requirements.txt
       - name: ejecutar
         working-directory: problems/sea-level-gulf-guayaquil
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: ${{ inputs.comando }}
       - name: guardar
         working-directory: problems/sea-level-gulf-guayaquil

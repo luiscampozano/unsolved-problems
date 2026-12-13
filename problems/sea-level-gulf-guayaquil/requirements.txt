@@ -9,3 +9,4 @@ utide
 matplotlib
 rasterio
 remotezip
+copernicusmarine
