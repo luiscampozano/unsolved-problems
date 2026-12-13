@@ -450,3 +450,9 @@ Velocidad vertical (positivo = el suelo sube), ±1σ formal:
 - Tendencias 1993–2024: nivel medio +3,2 (±2,0) mm/año; media de las pleamares más altas +1,9 (±2,8); percentil 99 +1,5 (±2,9).
 - Las pleamares **no** suben más rápido que el nivel medio (dentro de la incertidumbre).
 - Componentes de marea (utide, con corrección nodal) estables en 1993–2026: M2 de 77 a 80 cm, S2 de 22 a 24 cm. La marea en sí no ha cambiado en La Libertad.
+
+### Pre-registro v3 (M7), 2026-12-12 ≈ 22:00
+- El marco 040D_09102 tiene datos válidos solo al norte de una diagonal (latitud −2,10 a −2,17). Su recuadro nominal llega hasta −2,44, pero no cubre el centro, el sur, el Suburbio ni la antena GYEC.
+- Se añade el marco descendente **040D_09302_131313**, que cubre el sur, **con las mismas reglas de M7**. Ninguna otra regla cambia.
+- Corrida de 040D_09102 (Actions 49052692561): 626 interferogramas usados y 678 fallidos por límites del servidor de LiCSAR.
+- Resultado preliminar: la velocidad referida a la mediana de la escena sale sesgada por píxeles de baja coherencia (manglar, campo abierto al este). Se presentará con máscara de coherencia ≥ 0,4 y con la referencia de cerros, como estaba previsto.
