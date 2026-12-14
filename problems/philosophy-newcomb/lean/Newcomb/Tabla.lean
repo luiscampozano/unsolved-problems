@@ -33,6 +33,27 @@ def tablaAlfa (α zA zB : ℚ) : Opcion → Opcion → ℚ
   | .B,  .AB => (1 - α) * zB
   | .B,  .B  => α * zB
 
+
+/-- Fidelidad: toda tabla (de entradas ≥ 0) cuyo predictor acierta con exactitud α en el soporte
+([WB] apéndice, p. 20: P(g | y) = αδ + (1 − α)(1 − δ) para P(y) ≠ 0) ES la tabla α con
+zAB = P(AB) y zB = P(B). Así `lema_WB` no supone nada más que lo que dice el texto. -/
+theorem representacion_alfa (P : Opcion → Opcion → ℚ) (α : ℚ) (hnn : ∀ y g, 0 ≤ P y g)
+    (hacc : ∀ y g, 0 < PC P y → condFC P y g = if g = y then α else 1 - α) :
+    ∀ y g, P y g = tablaAlfa α (PC P AB) (PC P B) y g := by
+  intro y g
+  by_cases h : 0 < PC P y
+  · have e := hacc y g h
+    rw [condFC, div_eq_iff (ne_of_gt h)] at e
+    rw [e]
+    cases y <;> cases g <;> simp [tablaAlfa]
+  · have h0 : PC P y = 0 :=
+      le_antisymm (not_lt.mp h) (by simp only [PC]; linarith [hnn y AB, hnn y B])
+    have hyg : P y g = 0 := by
+      simp only [PC] at h0
+      cases g <;> linarith [hnn y AB, hnn y B]
+    rw [hyg]
+    cases y <;> cases g <;> simp [tablaAlfa, h0]
+
 /-! ## 2. Fórmula propia: el desvío de la independencia es ±D -/
 
 /-- En toda tabla 2×2 que suma 1, cada celda difiere del producto de sus marginales
