@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-Guayaquil se inunda cuando coinciden lluvia y pleamar, y es una de las ciudades costeras con mayor aumento esperado de pérdidas por inundación. Aun así, no existe una cifra reproducible de cuánto sube el mar frente a ella, qué parte es tendencia de fondo, qué parte es El Niño y qué parte es hundimiento del suelo. Respondemos con datos públicos y métodos pre-registrados: mareógrafos (PSMSL, UHSLC), altimetría satelital (C3S), GNSS (SIRGAS2022), interferometría radar Sentinel-1 (LiCSAR), índices ENSO (NOAA), predicciones de marea del INOCAR y proyecciones del IPCC AR6. (i) En La Libertad, el nivel medio relativo subió $+2{,}8$~mm/año (IC~95~\% $\pm0{,}9$) en 1993--2024, una vez separado El Niño. La tendencia desde 1949 no está determinada: las dos versiones públicas del mismo mareógrafo difieren en escalones de dátum de hasta 29~cm entre 1969 y 1985. (ii) Mareógrafo, satélite y GNSS cierran el balance dentro de $2\sigma$ en todas las ventanas con GNSS. En 1993--2023 el océano frente a La Libertad subió $+2{,}4$~mm/año, el muelle bajó $0{,}9\pm0{,}5$~mm/año y el mar relativo subió $+3{,}3$~mm/año. (iii) Los El Niño fuertes elevan el nivel medio mensual 34--39~cm durante unos 11--14 meses; el de 2026 llegó a 33--38~cm en octubre, a la par de 1997. (iv) El radar muestra, respecto al núcleo urbano y entre 2016 y 2026, hundimiento de unos $-9$~mm/año en Samborondón y de unos $-7$~mm/año en la margen del Estero Salado, al suroeste; el resto de Guayaquil está dentro de $\pm1$~mm/año. (v) Una transferencia de pleamares La Libertad$\to$Guayaquil, validada con predicciones del INOCAR (error 18~cm), indica 30--60 días por año con pleamar $\geq4{,}5$~m en años normales y el doble con El Niño; en 2026 hubo 89 días hasta octubre. Con el ascenso mediano del AR6 (SSP2-4.5) serían unos 98 días por año hacia 2050. Todo el código, los datos crudos y un script de reproducción completa son públicos.
+Guayaquil se inunda cuando coinciden lluvia y pleamar, y es una de las ciudades costeras con mayor aumento esperado de pérdidas por inundación. Aun así, no existe una cifra reproducible de cuánto sube el mar frente a ella, qué parte es tendencia de fondo, qué parte es El Niño y qué parte es hundimiento del suelo. Respondemos con datos públicos y métodos pre-registrados: mareógrafos (PSMSL, UHSLC), altimetría satelital (C3S), GNSS (SIRGAS2022), interferometría radar Sentinel-1 (LiCSAR), índices ENSO (NOAA), predicciones de marea del INOCAR y proyecciones del IPCC AR6. (i) En La Libertad, el nivel medio relativo subió $+2{,}8$~mm/año (IC~95~\% $\pm0{,}9$) en 1993--2024, una vez separado El Niño. La tendencia desde 1949 no está determinada: las dos versiones públicas del mismo mareógrafo difieren en escalones de dátum de hasta 29~cm entre 1969 y 1985. (ii) Mareógrafo, satélite y GNSS cierran el balance dentro de $2\sigma$ en todas las ventanas con GNSS. En 1993--2023 el océano frente a La Libertad subió $+2{,}4$~mm/año, el muelle bajó $0{,}9\pm0{,}5$~mm/año y el mar relativo subió $+3{,}3$~mm/año. (iii) Los El Niño fuertes elevan el nivel medio mensual 34--39~cm durante unos 11--14 meses; el de 2026 llegó a 33--38~cm en octubre, a la par de 1997. (iv) El radar, validado con una antena GNSS independiente (diferencia $-0{,}2\pm0{,}8$~mm/año), muestra entre 2016 y 2026 hundimiento absoluto de unos $-9$~mm/año en Samborondón y de unos $-7$~mm/año en la margen del Estero Salado, al suroeste; el resto de Guayaquil está dentro de $\pm1{,}3$~mm/año. (v) Una transferencia de pleamares La Libertad$\to$Guayaquil, validada con predicciones del INOCAR (error 18~cm), indica 30--60 días por año con pleamar $\geq4{,}5$~m en años normales y el doble con El Niño; en 2026 hubo 89 días hasta octubre. Con el ascenso mediano del AR6 (SSP2-4.5) serían unos 98 días por año hacia 2050. Todo el código, los datos crudos y un script de reproducción completa son públicos.
 \end{abstract}
 
 \section{Introducción}
@@ -157,7 +157,13 @@ Respecto al núcleo urbano coherente (Fig.~\ref{fig:insar}), en 2016--2026:
 \item El sur, el centro y el norte de Guayaquil quedan entre $-1{,}0$ y $+0{,}4$~mm/año.
 \item Durán no es confiable: los dos marcos descendentes discrepan en 35~mm/año, probablemente por saltos de fase a través del río.
 \end{itemize}
-Son velocidades \emph{relativas}. La antena GYEC, dentro del núcleo, bajaba $1{,}8\pm0{,}7$~mm/año en 2008--2014. Si ese ritmo siguiera, los valores absolutos serían unos 1,8~mm/año más negativos, pero no hay GNSS contemporáneo para comprobarlo.
+\paragraph{Validación con GNSS y paso a valores absolutos.} La antena GUEC, en el sur de Guayaquil, está en SIRGAS2022 con datos de 2014--2020 y no se usó en ningún paso del radar. Ahí el radar da $-1{,}9$~mm/año relativo y el GNSS mide $-2{,}1\pm0{,}8$~mm/año. La diferencia ($-0{,}2\pm0{,}8$) muestra que el radar coincide con el GNSS y que la referencia común es prácticamente estable. Con ese ancla, las velocidades absolutas son:
+\begin{itemize}
+\item Samborondón: $-9{,}3$~mm/año (el foco de La Puntilla, $-10{,}4$);
+\item margen del Estero Salado: $-7{,}0$ a $-7{,}4$~mm/año;
+\item sur, centro y norte de Guayaquil: $-1{,}3$ a $+0{,}2$~mm/año.
+\end{itemize}
+La antena GYEC bajaba $1{,}8\pm0{,}9$~mm/año en 2008--2014; el radar da $-0{,}05$ en 2016--2026. No son períodos contemporáneos, y la diferencia está dentro de $2\sigma$.
 
 \begin{figure}[ht]\centering
 \includegraphics[width=0.8\linewidth]{f3f_mapa_vertical.png}
@@ -193,8 +199,8 @@ La tendencia de fondo frente al Ecuador (unos 2,4--3~mm/año en 1993--2023) es m
 \begin{itemize}
 \item La transferencia a Guayaquil se calibró con 7 semanas de \emph{predicciones}, no de mediciones. Su error de 18~cm es comparable a la separación entre umbrales.
 \item No incluye el caudal del río ni la lluvia, y no predice inundaciones: cuenta pleamares sobre umbrales.
-\item El radar no corrige la atmósfera y da velocidades relativas.
-\item GYEC mide un edificio, no los rellenos.
+\item El radar no corrige la atmósfera, y su paso a valores absolutos descansa en una sola antena GNSS (GUEC).
+\item GYEC y GUEC miden monumentos puntuales, no necesariamente los rellenos.
 \item La altimetría C3S usada termina en septiembre de 2023.
 \item No logramos reproducir los 40~cm que el ERFEN reportó para agosto de 2026: con los datos públicos de La Libertad, distintas definiciones de anomalía dan 20--33~cm.
 \item Un modelo armónico propio de Guayaquil ajustado solo con pleamares y bajamares predichas fue peor que la transferencia lineal (33 frente a 18~cm de error).
@@ -208,7 +214,7 @@ Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/
 \item los scripts de cada paso;
 \item los recortes de radar, en el Release \texttt{datos-insar};
 \item el diario con el pre-registro y sus desviaciones;
-\item \file{reproducir.sh}, que recalcula 26 archivos de resultados y los compara con los publicados (0 diferencias).
+\item \file{reproducir.sh}, que recalcula 29 archivos de resultados y los compara con los publicados (0 diferencias).
 \end{itemize}
 Las predicciones del INOCAR y la altimetría C3S son datos públicos que guardaron los robots de DataLab~Ec; no se usó ningún modelo de DataLab~Ec.
 

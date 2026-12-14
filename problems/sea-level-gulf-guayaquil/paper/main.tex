@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Guayaquil floods when rain coincides with high tide, and it ranks among the coastal cities with the largest projected increase in flood losses. Yet there is no reproducible figure for how fast the sea is rising there, nor for how much of it is background trend, El Niño or land subsidence. We answer with public data and pre-registered methods: tide gauges (PSMSL, UHSLC), satellite altimetry (C3S), GNSS (SIRGAS2022), Sentinel-1 radar interferometry (LiCSAR), ENSO indices (NOAA), INOCAR tide predictions and IPCC AR6 projections. (i) At La Libertad, relative mean sea level rose $+2.8$~mm/yr (95\% CI $\pm0.9$) over 1993--2024 once El Niño is removed. The trend since 1949 is undetermined: the two public versions of the same gauge differ by datum steps of up to 29~cm between 1969 and 1985. (ii) Tide gauge, satellite and GNSS close the budget within $2\sigma$ in every window with GNSS. Over 1993--2023 the ocean off La Libertad rose $+2.4$~mm/yr, the pier sank $0.9\pm0.5$~mm/yr and relative sea level rose $+3.3$~mm/yr. (iii) Strong El Niños raise the monthly mean level by 34--39~cm for about 11--14 months; the 2026 event reached 33--38~cm in October, on a par with 1997. (iv) Radar shows, relative to the urban core and over 2016--2026, subsidence of about $-9$~mm/yr in Samborondón and about $-7$~mm/yr along the Estero Salado margin in the south-west; the rest of Guayaquil is within $\pm1$~mm/yr. (v) A La Libertad$\to$Guayaquil high-water transfer, validated against INOCAR predictions (error 18~cm), implies 30--60 days per year with high water $\geq4.5$~m in normal years and twice as many during El Niño; 2026 had 89 such days up to October. With the AR6 median rise (SSP2-4.5) this becomes about 98 days per year by 2050. All code, raw data and a full reproduction script are public.
+Guayaquil floods when rain coincides with high tide, and it ranks among the coastal cities with the largest projected increase in flood losses. Yet there is no reproducible figure for how fast the sea is rising there, nor for how much of it is background trend, El Niño or land subsidence. We answer with public data and pre-registered methods: tide gauges (PSMSL, UHSLC), satellite altimetry (C3S), GNSS (SIRGAS2022), Sentinel-1 radar interferometry (LiCSAR), ENSO indices (NOAA), INOCAR tide predictions and IPCC AR6 projections. (i) At La Libertad, relative mean sea level rose $+2.8$~mm/yr (95\% CI $\pm0.9$) over 1993--2024 once El Niño is removed. The trend since 1949 is undetermined: the two public versions of the same gauge differ by datum steps of up to 29~cm between 1969 and 1985. (ii) Tide gauge, satellite and GNSS close the budget within $2\sigma$ in every window with GNSS. Over 1993--2023 the ocean off La Libertad rose $+2.4$~mm/yr, the pier sank $0.9\pm0.5$~mm/yr and relative sea level rose $+3.3$~mm/yr. (iii) Strong El Niños raise the monthly mean level by 34--39~cm for about 11--14 months; the 2026 event reached 33--38~cm in October, on a par with 1997. (iv) Radar, validated against an independent GNSS antenna (difference $-0.2\pm0.8$~mm/yr), shows absolute subsidence over 2016--2026 of about $-9$~mm/yr in Samborondón and about $-7$~mm/yr along the Estero Salado margin in the south-west; the rest of Guayaquil is within $\pm1.3$~mm/yr. (v) A La Libertad$\to$Guayaquil high-water transfer, validated against INOCAR predictions (error 18~cm), implies 30--60 days per year with high water $\geq4.5$~m in normal years and twice as many during El Niño; 2026 had 89 such days up to October. With the AR6 median rise (SSP2-4.5) this becomes about 98 days per year by 2050. All code, raw data and a full reproduction script are public.
 \end{abstract}
 
 \section{Introduction}
@@ -152,7 +152,13 @@ Relative to the coherent urban core (Fig.~\ref{fig:insar}), over 2016--2026:
 \item Southern, central and northern Guayaquil lie between $-1.0$ and $+0.4$~mm/yr.
 \item Durán is unreliable: the two descending frames disagree by 35~mm/yr, probably because of phase jumps across the river.
 \end{itemize}
-These velocities are \emph{relative}. The GYEC antenna, inside the core, sank $1.8\pm0.7$~mm/yr in 2008--2014. If that rate continued, absolute values would be about 1.8~mm/yr more negative, but no contemporary GNSS exists to check it.
+\paragraph{GNSS validation and absolute values.} The GUEC antenna, in southern Guayaquil, is in SIRGAS2022 with 2014--2020 data and was not used anywhere in the radar processing. There the radar gives $-1.9$~mm/yr relative, and GNSS measures $-2.1\pm0.8$~mm/yr. The difference ($-0.2\pm0.8$) shows that the radar agrees with GNSS and that the common reference is practically stable. With that anchor, absolute velocities are:
+\begin{itemize}
+\item Samborondón: $-9.3$~mm/yr (the La Puntilla hotspot, $-10.4$);
+\item Estero Salado margin: $-7.0$ to $-7.4$~mm/yr;
+\item southern, central and northern Guayaquil: $-1.3$ to $+0.2$~mm/yr.
+\end{itemize}
+The GYEC antenna sank $1.8\pm0.9$~mm/yr in 2008--2014; the radar gives $-0.05$ for 2016--2026. The periods are not contemporaneous, and the difference is within $2\sigma$.
 
 \begin{figure}[ht]\centering
 \includegraphics[width=0.8\linewidth]{f3f_mapa_vertical.png}
@@ -188,8 +194,8 @@ The background trend off Ecuador (about 2.4--3~mm/yr over 1993--2023) is lower t
 \begin{itemize}
 \item The transfer to Guayaquil was calibrated on 7 weeks of \emph{predictions}, not measurements. Its 18~cm error is comparable to the spacing between thresholds.
 \item It does not include river discharge or rain, and it does not predict floods: it counts high waters above thresholds.
-\item The radar has no atmospheric correction and gives relative velocities.
-\item GYEC measures a building, not the fills.
+\item The radar has no atmospheric correction, and its absolute anchoring rests on a single GNSS antenna (GUEC).
+\item GYEC and GUEC measure point monuments, not necessarily the fills.
 \item The C3S altimetry used ends in September 2023.
 \item We could not reproduce the 40~cm that ERFEN reported for August 2026: with public La Libertad data, different anomaly definitions give 20--33~cm.
 \item A Guayaquil harmonic model fitted to predicted high and low waters only did worse than the linear transfer (33 versus 18~cm error).
@@ -203,7 +209,7 @@ Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/ma
 \item the script for each step;
 \item the radar crops, in the \texttt{datos-insar} Release;
 \item the journal with the pre-registration and its deviations;
-\item \file{reproducir.sh}, which recomputes 26 result files and compares them with the published ones (0 differences).
+\item \file{reproducir.sh}, which recomputes 29 result files and compares them with the published ones (0 differences).
 \end{itemize}
 The INOCAR predictions and the C3S altimetry are public data saved by the DataLab~Ec robots; no DataLab~Ec model was used.
 

@@ -22,4 +22,5 @@ python scripts/f4c_transferencia_armonica.py
 python scripts/f1d_erfen_agosto2026.py
 python scripts/f3e_sbas.py
 python scripts/f3f_vertical.py
+python scripts/f3g_absoluto_guec.py
 python scripts/verificar_reproduccion.py /tmp/resultados_repo results

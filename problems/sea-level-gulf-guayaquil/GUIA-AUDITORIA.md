@@ -10,7 +10,7 @@ pip install -r requirements.txt
 ./reproducir.sh          # ≈ 3 min + descarga de ~0,7 GB (Release datos-insar) y ~370 MB (AR6, Zenodo)
 ```
 
-- Recalcula 26 archivos de `results/` desde los datos crudos (`data/raw/`, con hash en `data/raw/registro.csv`) y los compara con los guardados.
+- Recalcula 29 archivos de `results/` desde los datos crudos (`data/raw/`, con hash en `data/raw/registro.csv`) y los compara con los guardados.
 - Debe terminar en `0 con diferencias`. Tolerancia: 0,01 + 0,5 %.
 - Lo que no se recalcula está listado al final: son corridas históricas o exploratorias (M7 sin filtrar, inventario).
 - **Prueba de sabotaje sugerida:** cambia un valor de `data/raw/psmsl/rlr_2348_la_libertad_iii.txt` o el umbral `UMBRAL` de `scripts/f3e_sbas.py` y vuelve a correr. El verificador debe marcar archivos como `DIFIERE`.
@@ -27,6 +27,7 @@ pip install -r requirements.txt
 | A6 | Escalón en (altimetría − mareógrafo) en La Libertad al ocurrir el sismo de 2016 (**descriptivo**, no prueba) | +7 a +14 mm; control Santa Cruz ≈ 0 | `f2c_escalon_sismo.py` |
 | A7 | GNSS SIRGAS2022: GYEC (Guayaquil) −1,8 ± 0,7; SEEC −1,5 → +2,9 tras el sismo; GLPS −1,1 ± 0,3 mm/año | — | `data/raw/sirgas/SIRGAS2022_NEH.VEL.gz` |
 | A8 | Hundimiento InSAR 2016–2026 **relativo al núcleo urbano**: Samborondón −9,1 mm/año; suroeste (margen del Estero Salado) ~−7; resto de Guayaquil ±1; Durán no confiable | ver tabla | `f3e_sbas.py`, `f3f_vertical.py` → `f3f_zonas.csv`, `f3f_focos.csv`, `f3f_mapa_vertical.png` |
+| A8b | Validación del radar con GNSS GUEC (no usada como referencia): radar −1,9 frente a GNSS −2,1 ± 0,8 mm/año; valores absolutos Samborondón −9,3, Estero Salado −7,0 a −7,4 | — | `f3g_absoluto_guec.py` → `f3g_absoluto.json`, `f3g_zonas_absoluto.csv` |
 | A9 | Enlace de dátum UHSLC → MLWS en La Libertad con la predicción del INOCAR | −1,167 m, dispersión 2 cm | `f4b_transferencia.py` → `f4b_datum.csv` |
 | A10 | Transferencia de pleamares La Libertad → Guayaquil-Río, validada fuera de muestra | H_GYE = 1,52 + 1,225·H_LL; error 18 cm (máx. 35) | `f4b_transferencia.csv` |
 | A11 | Días/año con pleamar estimada ≥ 4,5 m en Guayaquil: 30–60 en años normales, 66–97 con El Niño, 89 en 2026 (hasta oct.) | ver tabla | `f4b_dias_umbral.csv` |
@@ -61,6 +62,6 @@ pip install -r requirements.txt
 
 ## 3. Lo que NO afirma este trabajo
 - No da una tendencia larga (desde 1949) de La Libertad: los datos públicos no la determinan.
-- No da hundimiento **absoluto** de Guayaquil: no hay GNSS contemporáneo a 2016–2026.
+- El hundimiento absoluto descansa en una sola antena GNSS contemporánea (GUEC, 2014–2020).
 - No predice inundaciones: cuenta pleamares sobre umbrales. La lluvia y el drenaje no están modelados.
 - No usa ningún modelo, calibración ni dato privado de DataLab Ec. Los archivos que entregó Luis son datos públicos crudos (predicción del INOCAR, altimetría C3S), con su origen en `data/FUENTES.md`.

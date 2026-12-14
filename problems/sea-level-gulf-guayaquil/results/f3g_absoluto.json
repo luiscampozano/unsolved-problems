@@ -1,0 +1,15 @@
+{
+ "GUEC_lonlat": [
+  -79.90398503379998,
+  -2.2716637132
+ ],
+ "GUEC_gnss": -2.09,
+ "GUEC_sigma": 0.78,
+ "pixeles_ventana": 7,
+ "insar_rel_mediana_GUEC": -1.8869603872299194,
+ "desplazamiento_rel_a_abs": -0.2030395269393921,
+ "sigma_desplazamiento": 0.8124860253056313,
+ "GYEC_insar_absoluto": -0.046336233615875244,
+ "GYEC_gnss_2008_2014": -1.79,
+ "GYEC_sigma": 0.87
+}

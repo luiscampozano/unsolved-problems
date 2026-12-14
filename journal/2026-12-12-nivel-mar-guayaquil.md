@@ -743,3 +743,19 @@ El objetivo es ver qué definición se acerca a los 40 cm reportados.
 - Absoluto = relativo + desplazamiento. Incertidumbre del ancla = √(σ_GUEC² + (1,4826·MAD/√n)²).
 - **Control independiente:** el valor absoluto resultante en GYEC se compara con su GNSS de 2008–2014 (−1,79 ± 0,72). No es contemporáneo, así que solo es indicativo.
 - **Supuesto declarado:** el monumento de GUEC se mueve como el terreno de los píxeles de su entorno y el ritmo de 2014–2020 vale para 2016–2026.
+
+### Resultados v9 — radar en valores absolutos (`scripts/f3g_absoluto_guec.py` → `results/f3g_*`)
+- **Validación independiente:**
+  - En GUEC (no usada como referencia) el radar da −1,89 mm/año relativo (7 píxeles fiables en ~550 m); el GNSS da −2,09 ± 0,78 (2014–2020).
+  - Diferencia: −0,20 ± 0,81 mm/año. **El radar coincide con el GNSS** y la referencia común (núcleo urbano) es prácticamente estable en términos absolutos.
+- En GYEC el absoluto da −0,05 mm/año (2016–2026), frente a −1,79 ± 0,87 del GNSS de 2008–2014. No es contemporáneo; la diferencia (1,7) está dentro de 2σ combinada.
+- **Velocidad vertical absoluta 2016–2026, en mm/año (ancla ±0,8):**
+
+| Zona | mm/año |
+|---|---|
+| Sur | −1,3 |
+| Centro | +0,2 |
+| Norte | −0,2 |
+| **Samborondón** | **−9,3** |
+| Foco La Puntilla (3,7 km²) | −10,4 |
+| Focos del suroeste, margen del Estero Salado | −7,0 a −7,4 |

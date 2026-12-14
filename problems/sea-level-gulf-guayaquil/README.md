@@ -9,7 +9,7 @@
 - **Hecho:** tendencia y El Niño (F1); prueba de cierre mareógrafo = satélite − suelo (F2); hundimiento InSAR (F3); frecuencia de pleamares sobre umbral en Guayaquil (F4); proyecciones AR6 (F5).
 - **Paper:** borrador ES/EN en `paper/`.
 - **Auditoría:** guía en `GUIA-AUDITORIA.md`; la de Gemini Hydrogen está pendiente.
-- **Reproducción completa:** `./reproducir.sh` (26 archivos de resultados, 0 diferencias).
+- **Reproducción completa:** `./reproducir.sh` (29 archivos de resultados, 0 diferencias).
 - **Detalle:** qué está hecho y qué no en `REVIEW.md`; diario en `journal/2026-12-12-nivel-mar-guayaquil.md`.
 
 ## Reglas del proyecto
