@@ -19,11 +19,16 @@
 
 \title{¿Cuánto sube el mar en Guayaquil? Tendencia, El Niño, hundimiento del suelo y frecuencia de pleamares en el Golfo de Guayaquil con datos públicos (1949--2026)}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{14 de diciembre de 2026\\[2pt] Borrador para auditoría (DOI pendiente)}
+\date{14 de diciembre de 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25210828}{10.5281/zenodo.25210828}}
 
 \begin{document}
 \sloppy
 \maketitle
+\begin{center}\small
+\emph{Revisión de literatura, código, cálculos y redacción:} Claude Opus 5.5 (Anthropic)\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google)\\
+\emph{Código y datos:} \texttt{problems/sea-level-gulf-guayaquil}
+\end{center}
 
 \begin{abstract}
 Guayaquil se inunda cuando coinciden lluvia y pleamar, y es una de las ciudades costeras con mayor aumento esperado de pérdidas por inundación. Aun así, no existe una cifra reproducible de cuánto sube el mar frente a ella, qué parte es tendencia de fondo, qué parte es El Niño y qué parte es hundimiento del suelo. Respondemos con datos públicos y métodos pre-registrados: mareógrafos (PSMSL, UHSLC), altimetría satelital (C3S), GNSS (SIRGAS2022), interferometría radar Sentinel-1 (LiCSAR), índices ENSO (NOAA), predicciones de marea del INOCAR y proyecciones del IPCC AR6. (i) En La Libertad, el nivel medio relativo subió $+2{,}8$~mm/año (IC~95~\% $\pm0{,}9$) en 1993--2024, una vez separado El Niño. La tendencia desde 1949 no está determinada: las dos versiones públicas del mismo mareógrafo difieren en escalones de dátum de hasta 29~cm entre 1969 y 1985. (ii) Mareógrafo, satélite y GNSS cierran el balance dentro de $2\sigma$ en todas las ventanas con GNSS. En 1993--2023 el océano frente a La Libertad subió $+2{,}4$~mm/año, el muelle bajó $0{,}9\pm0{,}5$~mm/año y el mar relativo subió $+3{,}3$~mm/año. (iii) Los El Niño fuertes elevan el nivel medio mensual 34--37~cm en La Libertad (hasta 39~cm en Galápagos) durante unos 11--14 meses; el de 2026 llegó a 33--38~cm en octubre, a la par de 1997. (iv) Con radar Sentinel-1 (2016--2026), contrastado en un punto con una antena GNSS independiente, el único hundimiento robusto frente al método de procesamiento está en el suroeste de Guayaquil, en la margen del Estero Salado: unos 10~km$^2$ que bajan 5--7~mm/año. El centro y el norte están estables, y el hundimiento de Samborondón que sugería el método principal ($-9$~mm/año) no es robusto: depende del filtrado de saltos de fase. (v) Una transferencia de pleamares La Libertad$\to$Guayaquil, validada con predicciones del INOCAR (error 18~cm), indica una mediana de 44 días por año con pleamar $\geq4{,}5$~m en años sin El Niño fuerte y 66--97 con El Niño fuerte; en 2026 hubo 89 días hasta octubre. Con el ascenso mediano del AR6 (SSP2-4.5) serían unos 98 días por año hacia 2050. Todo el código, los datos crudos y un script de reproducción completa son públicos.
@@ -196,7 +201,7 @@ La tendencia de fondo frente al Ecuador (unos 2,4--3~mm/año en 1993--2023) es m
 
 \begin{itemize}
 \item \textbf{El Niño.} Un El Niño fuerte sube el mar 35~cm durante un año: el equivalente a más de un siglo de tendencia. En esos años los días con pleamar alta en el río se duplican, y lo hacen \emph{por encima} de lo que anuncian las tablas de marea, que solo predicen la parte astronómica. Para la operación de la ciudad (alertas, compuertas, bombeo) importa sumar la anomalía de El Niño a la tabla de mareas.
-\item \textbf{Hundimiento.} El hundimiento local puede duplicar o triplicar el ascenso del mar: en la margen del Estero Salado, $-5$ a $-7$~mm/año, frente a +2,4~mm/año del océano.
+\item \textbf{Hundimiento.} Donde hay hundimiento local, este es 2 a 3 veces mayor que el ascenso del océano: en la margen del Estero Salado, $-5$ a $-7$~mm/año, frente a +2,4~mm/año del océano.
 \item \textbf{Tendencia larga.} No puede afirmarse con datos públicos mientras no se aclaren los escalones de dátum de La Libertad. El historial de nivelaciones del INOCAR lo resolvería.
 \end{itemize}
 
@@ -224,11 +229,7 @@ Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/
 Las predicciones del INOCAR y la altimetría C3S son datos públicos que guardaron los robots de DataLab~Ec; no se usó ningún modelo de DataLab~Ec.
 
 \section{Contribuciones y uso de inteligencia artificial}
-\begin{itemize}
-\item \textbf{Ing.\ Luis Campozano, MBA}, único autor: planteó el problema, decidió el alcance y las prioridades, aportó las predicciones del INOCAR y la altimetría C3S, y es responsable del contenido.
-\item \textbf{Claude} (Anthropic, modelo Claude Opus 5.5): bajo su dirección, hizo la revisión de literatura, el pre-registro, el código, los cálculos y la redacción del borrador.
-\item \textbf{Gemini Hydrogen} (Google): hizo la auditoría independiente (14-dic-2026): reprodujo los resultados, hizo dos pruebas de sabotaje y calificó cada afirmación (12 correctas, 6 dudosas, 0 incorrectas). Las 6 dudosas se corrigieron o se matizaron en esta versión; el informe y la respuesta punto por punto están en \file{auditoria/}.
-\end{itemize}
+El autor planteó el problema, decidió el alcance y las prioridades, aportó las predicciones del INOCAR y la altimetría C3S, puso el criterio de ingeniería y revisó el resultado. Claude (Anthropic, Claude Opus 5.5), bajo su dirección, hizo la revisión de literatura, el pre-registro, el código, los cálculos y la redacción. Gemini Hydrogen (Google) auditó el trabajo de forma independiente (14 de diciembre de 2026): reprodujo los resultados, hizo dos pruebas de sabotaje y calificó cada afirmación (12 correctas, 6 dudosas y ninguna incorrecta); las 6 dudosas se corrigieron o se matizaron en esta versión (informe y respuesta punto por punto en \file{auditoria/}). El autor es responsable del contenido. Ningún modelo de IA figura como autor.
 
 \begin{thebibliography}{99}\small
 \bibitem{barrera2019} Barrera Crespo, P.~D., et al. (2019). Sediment budget analysis of the Guayas River using a process-based model. \emph{Hydrol. Earth Syst. Sci.}, 23, 2763--2778. \href{https://doi.org/10.5194/hess-23-2763-2019}{doi:10.5194/hess-23-2763-2019}

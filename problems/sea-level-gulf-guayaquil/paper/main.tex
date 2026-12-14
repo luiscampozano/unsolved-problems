@@ -14,11 +14,16 @@
 
 \title{How fast is the sea rising at Guayaquil? Trend, El Niño, land subsidence and high-water frequency in the Gulf of Guayaquil from public data (1949--2026)}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{14 December 2026\\[2pt] Draft for audit (DOI pending)}
+\date{14 December 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25210828}{10.5281/zenodo.25210828}}
 
 \begin{document}
 \sloppy
 \maketitle
+\begin{center}\small
+\emph{Literature review, code, computations and drafting:} Claude Opus 5.5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Code and data:} \texttt{problems/sea-level-gulf-guayaquil}
+\end{center}
 
 \begin{abstract}
 Guayaquil floods when rain coincides with high tide, and it ranks among the coastal cities with the largest projected increase in flood losses. Yet there is no reproducible figure for how fast the sea is rising there, nor for how much of it is background trend, El Niño or land subsidence. We answer with public data and pre-registered methods: tide gauges (PSMSL, UHSLC), satellite altimetry (C3S), GNSS (SIRGAS2022), Sentinel-1 radar interferometry (LiCSAR), ENSO indices (NOAA), INOCAR tide predictions and IPCC AR6 projections. (i) At La Libertad, relative mean sea level rose $+2.8$~mm/yr (95\% CI $\pm0.9$) over 1993--2024 once El Niño is removed. The trend since 1949 is undetermined: the two public versions of the same gauge differ by datum steps of up to 29~cm between 1969 and 1985. (ii) Tide gauge, satellite and GNSS close the budget within $2\sigma$ in every window with GNSS. Over 1993--2023 the ocean off La Libertad rose $+2.4$~mm/yr, the pier sank $0.9\pm0.5$~mm/yr and relative sea level rose $+3.3$~mm/yr. (iii) Strong El Niños raise the monthly mean level by 34--37~cm at La Libertad (up to 39~cm in Galápagos) for about 11--14 months; the 2026 event reached 33--38~cm in October, on a par with 1997. (iv) With Sentinel-1 radar (2016--2026), checked at one point against an independent GNSS antenna, the only subsidence that is robust to the processing method is in south-western Guayaquil, along the Estero Salado margin: about 10~km$^2$ sinking 5--7~mm/yr. The centre and north are stable, and the Samborondón subsidence suggested by the main method ($-9$~mm/yr) is not robust: it depends on phase-jump filtering. (v) A La Libertad$\to$Guayaquil high-water transfer, validated against INOCAR predictions (error 18~cm), implies a median of 44 days per year with high water $\geq4.5$~m in years without a strong El Niño and 66--97 with a strong El Niño; 2026 had 89 such days up to October. With the AR6 median rise (SSP2-4.5) this becomes about 98 days per year by 2050. All code, raw data and a full reproduction script are public.
@@ -191,7 +196,7 @@ The background trend off Ecuador (about 2.4--3~mm/yr over 1993--2023) is lower t
 
 \begin{itemize}
 \item \textbf{El Niño.} A strong El Niño raises the sea by 35~cm for a year: the equivalent of more than a century of trend. In those years the number of high-water days in the river doubles, and they come \emph{above} what tide tables announce, since tables predict only the astronomical part. For city operations (warnings, gates, pumping) the El Niño anomaly should be added to the tide table.
-\item \textbf{Subsidence.} Local subsidence can double or triple the sea-level rise: along the Estero Salado margin, $-5$ to $-7$~mm/yr, against +2.4~mm/yr for the ocean.
+\item \textbf{Subsidence.} Where local subsidence occurs, it is 2 to 3 times larger than the ocean rise: along the Estero Salado margin, $-5$ to $-7$~mm/yr, against +2.4~mm/yr for the ocean.
 \item \textbf{Long-term trend.} It cannot be stated from public data until the La Libertad datum steps are resolved. The INOCAR levelling history would settle it.
 \end{itemize}
 
@@ -219,11 +224,7 @@ Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/ma
 The INOCAR predictions and the C3S altimetry are public data saved by the DataLab~Ec robots; no DataLab~Ec model was used.
 
 \section{Contributions and use of artificial intelligence}
-\begin{itemize}
-\item \textbf{Ing.\ Luis Campozano, MBA}, sole author: posed the problem, set the scope and priorities, supplied the INOCAR predictions and the C3S altimetry, and is responsible for the content.
-\item \textbf{Claude} (Anthropic, Claude Opus 5.5 model): under his direction, carried out the literature review, the pre-registration, the code, the computations and the drafting.
-\item \textbf{Gemini Hydrogen} (Google): performed the independent audit (14 Dec 2026): it reproduced the results, ran two sabotage tests and graded every claim (12 correct, 6 doubtful, 0 incorrect). The 6 doubtful claims were corrected or qualified in this version; the report and the point-by-point response are in \file{auditoria/}.
-\end{itemize}
+The author posed the problem, set the scope and priorities, supplied the INOCAR predictions and the C3S altimetry, provided the engineering judgement and reviewed the result. Claude (Anthropic, Claude Opus 5.5), under his direction, carried out the literature review, the pre-registration, the code, the computations and the writing. Gemini Hydrogen (Google) audited the work independently (14 December 2026): it reproduced the results, ran two sabotage tests and graded every claim (12 correct, 6 doubtful and none incorrect); the 6 doubtful claims were corrected or qualified in this version (report and point-by-point response in \file{auditoria/}). The author is responsible for the content. No AI model is listed as an author.
 
 \begin{thebibliography}{99}\small
 \bibitem{barrera2019} Barrera Crespo, P.~D., et al. (2019). Sediment budget analysis of the Guayas River using a process-based model. \emph{Hydrol. Earth Syst. Sci.}, 23, 2763--2778. \href{https://doi.org/10.5194/hess-23-2763-2019}{doi:10.5194/hess-23-2763-2019}
