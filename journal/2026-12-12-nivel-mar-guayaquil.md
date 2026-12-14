@@ -793,3 +793,21 @@ El objetivo es ver qué definición se acerca a los 40 cm reportados.
 - Paper, guía y REVIEW actualizados en consecuencia.
 
 - Reproducción en GitHub Actions (corrida 49328926039, 14-dic 11:08 hora Ecuador): 37/37 archivos idénticos.
+
+### Pre-registro v12 (14-dic 11:30, antes de calcular): ¿por qué sesga el filtro?
+Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ninguna cifra del paper.
+- Para cada zona (las 5 de `f3f`) y cada marco, sobre los píxeles de la zona con dato, separar las observaciones (píxel × interferograma) en **descartadas** por el filtro de cierre de triángulos y **conservadas**.
+- Comparar la tasa media (desplazamiento / Δt, mm/año, positiva = acercamiento al satélite) de ambos grupos.
+- Calcular la fracción descartada según el mes de la primera fecha del interferograma.
+- **Hipótesis:** en Samborondón ascendente, el filtro descarta sobre todo observaciones de tasa positiva, concentradas en algunos meses (por ejemplo, la temporada lluviosa, ene–abr). Si fuera así, el sesgo es un efecto de selección del filtro y no un hundimiento real.
+- Script: `scripts/f3j_diagnostico_filtro.py` → `results/f3j_diagnostico.csv`, `results/f3j_por_mes.csv`.
+
+### Resultados v12 (`f3j_diagnostico_filtro.py`)
+- **Samborondón** (coherencia 0,25–0,28):
+  - El filtro descarta el 14–26 % de las observaciones: el 32–67 % en ene–mar y solo el 2–22 % en jul–nov.
+  - Las descartadas tienen tasa +34 (ascendente) y +33 (descendente sur) mm/año; las conservadas, −23 a −26.
+  - **Se confirma la hipótesis:** el filtro se queda con la época seca y fabrica hundimiento.
+  - Es compatible con el sesgo de fase de interferogramas cortos multivista (Maghsoudi et al. 2022, doi:10.1016/j.rse.2022.113022, verificado).
+- **Foco robusto suroeste** (caja ±0,015°, coherencia 0,53–0,67): descarta < 2 %, sin patrón estacional. El hallazgo robusto queda reforzado.
+- **Limitación agregada al paper:** no corregimos el sesgo de fase, que también puede afectar a la versión sin filtro.
+- Paper ES/EN actualizado (10 páginas) y guía con la afirmación A8c.

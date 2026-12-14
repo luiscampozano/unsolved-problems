@@ -166,6 +166,8 @@ Santa Cruz & 2012--2022 & $-0{,}6\pm0{,}6$ & GLPS $-1{,}1\pm0{,}3$ & sí\\\botto
 \item \textbf{Sur en general:} indeterminado ($-1{,}0$ y $-4{,}0$).
 \end{itemize}
 
+\paragraph{Por qué falla el filtro en Samborondón (diagnóstico descriptivo, v12).} En Samborondón la coherencia media es de solo 0,25--0,28. Allí el filtro descarta el 14--26~\% de las observaciones, pero no al azar: en enero--marzo descarta el 32--67~\% y en julio--noviembre solo el 2--22~\%. Las observaciones descartadas tienen tasas de $+33$ a $+34$~mm/año (acercamiento al satélite) en dos de los tres marcos, y las conservadas, de $-23$ a $-26$. Es decir, el filtro se queda sobre todo con la época seca, y eso fabrica un ``hundimiento''. Es compatible con el sesgo de fase conocido de los interferogramas cortos y multivista, ligado a la humedad del suelo y la vegetación \cite{maghsoudi2022}. En el foco robusto del suroeste la coherencia es 0,53--0,67, el filtro descarta menos del 2~\% y no hay patrón estacional (\file{results/f3j\_diagnostico.csv}).
+
 \paragraph{Validación con GNSS.} La antena GUEC, en el sur de Guayaquil (SIRGAS2022, 2014--2020), no se usó en ningún paso del radar. Mide $-2{,}1\pm0{,}8$~mm/año. El radar da $-1{,}9$ con filtro y $-4{,}6$ sin filtro: en ese punto coincide mejor la versión con filtro, y con ella la referencia común resulta prácticamente estable en términos absolutos (ancla $-0{,}2\pm0{,}8$~mm/año). Por eso las cifras de arriba se pueden leer, con esa incertidumbre, como absolutas. GYEC bajaba $1{,}8\pm0{,}9$~mm/año en 2008--2014 (no contemporáneo).
 
 \begin{figure}[ht]\centering
@@ -194,7 +196,7 @@ La tendencia de fondo frente al Ecuador (unos 2,4--3~mm/año en 1993--2023) es m
 
 \begin{itemize}
 \item \textbf{El Niño.} Un El Niño fuerte sube el mar 35~cm durante un año: el equivalente a más de un siglo de tendencia. En esos años los días con pleamar alta en el río se duplican, y lo hacen \emph{por encima} de lo que anuncian las tablas de marea, que solo predicen la parte astronómica. Para la operación de la ciudad (alertas, compuertas, bombeo) importa sumar la anomalía de El Niño a la tabla de mareas.
-\item \textbf{Hundimiento.} El hundimiento local puede triplicar el ascenso del mar: en la margen del Estero Salado, $-5$ a $-7$~mm/año, frente a +2,4~mm/año del océano.
+\item \textbf{Hundimiento.} El hundimiento local puede duplicar o triplicar el ascenso del mar: en la margen del Estero Salado, $-5$ a $-7$~mm/año, frente a +2,4~mm/año del océano.
 \item \textbf{Tendencia larga.} No puede afirmarse con datos públicos mientras no se aclaren los escalones de dátum de La Libertad. El historial de nivelaciones del INOCAR lo resolvería.
 \end{itemize}
 
@@ -202,7 +204,7 @@ La tendencia de fondo frente al Ecuador (unos 2,4--3~mm/año en 1993--2023) es m
 \begin{itemize}
 \item La transferencia a Guayaquil se calibró con 7 semanas de \emph{predicciones}, no de mediciones. Su error de 18~cm es comparable a la separación entre umbrales.
 \item No incluye el caudal del río ni la lluvia, y no predice inundaciones: cuenta pleamares sobre umbrales.
-\item El radar no corrige la atmósfera, su paso a valores absolutos descansa en una sola antena GNSS (GUEC), y en zonas de baja coherencia el resultado depende del filtrado de saltos de fase: por eso solo afirmamos lo robusto a ambas versiones.
+\item El radar no corrige la atmósfera, su paso a valores absolutos descansa en una sola antena GNSS (GUEC), y en zonas de baja coherencia el resultado depende del filtrado de saltos de fase: por eso solo afirmamos lo robusto a ambas versiones. Tampoco corregimos el sesgo de fase de los interferogramas cortos \cite{maghsoudi2022}, que puede afectar también a la versión sin filtro.
 \item GYEC y GUEC miden monumentos puntuales, no necesariamente los rellenos.
 \item La altimetría C3S usada termina en septiembre de 2023.
 \item No logramos reproducir los 40~cm que el ERFEN reportó para agosto de 2026: con los datos públicos de La Libertad, distintas definiciones de anomalía dan 20--33~cm.
@@ -217,7 +219,7 @@ Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/
 \item los scripts de cada paso;
 \item los recortes de radar, en el Release \texttt{datos-insar};
 \item el diario con el pre-registro y sus desviaciones;
-\item \file{reproducir.sh}, que recalcula 37 archivos de resultados y los compara con los publicados (0 diferencias).
+\item \file{reproducir.sh}, que recalcula 39 archivos de resultados y los compara con los publicados (0 diferencias).
 \end{itemize}
 Las predicciones del INOCAR y la altimetría C3S son datos públicos que guardaron los robots de DataLab~Ec; no se usó ningún modelo de DataLab~Ec.
 
@@ -237,6 +239,7 @@ Las predicciones del INOCAR y la altimetría C3S son datos públicos que guardar
 \bibitem{han2017} Han, W., et al. (2017). Spatial patterns of sea level variability associated with natural internal climate modes. \emph{Surveys in Geophysics}, 38, 217--250. \href{https://doi.org/10.1007/s10712-016-9386-y}{doi:10.1007/s10712-016-9386-y}
 \bibitem{hamlington2016} Hamlington, B.~D., et al. (2016). An ongoing shift in Pacific Ocean sea level. \emph{J. Geophys. Res. Oceans}, 121, 5084--5097. \href{https://doi.org/10.1002/2016JC011815}{doi:10.1002/2016JC011815}
 \bibitem{cuervas2021} Cuervas-Mons, J., Domínguez-Cuesta, M.~J., Carrillo, J. (2021). Análisis de movimientos del terreno en Guayaquil (Ecuador) mediante G-POD (A-DInSAR). \emph{Geogaceta}, 69, 47--50. \href{https://doi.org/10.55407/geogaceta102382}{doi:10.55407/geogaceta102382}
+\bibitem{maghsoudi2022} Maghsoudi, Y., Hooper, A.~J., Wright, T.~J., Lazecký, M., Ansari, H. (2022). Characterizing and correcting phase biases in short-term, multilooked interferograms. \emph{Remote Sensing of Environment}, 275, 113022. \href{https://doi.org/10.1016/j.rse.2022.113022}{doi:10.1016/j.rse.2022.113022}
 \bibitem{espin2025} Espín Bedón, P.~A., Elliott, J.~R., Wright, T.~J., et al. (2025). Deformation of the Ecuadorian Inter-Andean valley and surroundings from a combined InSAR-GNSS velocity field 2017--2023. \emph{J. South Am. Earth Sci.}, 163, 105588. \href{https://doi.org/10.1016/j.jsames.2025.105588}{doi:10.1016/j.jsames.2025.105588}
 \bibitem{thompson2021} Thompson, P.~R., et al. (2021). Rapid increases and extreme months in projections of United States high-tide flooding. \emph{Nature Climate Change}, 11, 584--590. \href{https://doi.org/10.1038/s41558-021-01077-8}{doi:10.1038/s41558-021-01077-8}
 \bibitem{foxkemper2021} Fox-Kemper, B., et al. (2021). Ocean, cryosphere and sea level change. En \emph{Climate Change 2021: The Physical Science Basis} (IPCC AR6 WG1), cap.~9. \href{https://doi.org/10.1017/9781009157896.011}{doi:10.1017/9781009157896.011}

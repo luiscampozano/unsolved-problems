@@ -10,7 +10,7 @@ pip install -r requirements.txt
 ./reproducir.sh          # ≈ 3 min + descarga de ~0,7 GB (Release datos-insar) y ~370 MB (AR6, Zenodo)
 ```
 
-- Recalcula 37 archivos de `results/` desde los datos crudos (`data/raw/`, con hash en `data/raw/registro.csv`) y los compara con los guardados.
+- Recalcula 39 archivos de `results/` desde los datos crudos (`data/raw/`, con hash en `data/raw/registro.csv`) y los compara con los guardados.
 - Debe terminar en `0 con diferencias`. Tolerancia: 0,01 + 0,5 %.
 - Lo que no se recalcula está listado al final: son corridas históricas o exploratorias (M7 sin filtrar, inventario).
 - **Prueba de sabotaje sugerida:** cambia un valor de `data/raw/psmsl/rlr_2348_la_libertad_iii.txt` o el umbral `UMBRAL` de `scripts/f3e_sbas.py` y vuelve a correr. El verificador debe marcar archivos como `DIFIERE`.
@@ -28,6 +28,7 @@ pip install -r requirements.txt
 | A7 | GNSS SIRGAS2022: GYEC (Guayaquil) −1,8 ± 0,7; SEEC −1,5 → +2,9 tras el sismo; GLPS −1,1 ± 0,3 mm/año | — | `data/raw/sirgas/SIRGAS2022_NEH.VEL.gz` |
 | A8 | Hundimiento InSAR 2016–2026 **robusto** (< −3 mm/año con y sin filtro de saltos de fase): suroeste de Guayaquil, margen del Estero Salado, ~10 km² a −5,3 / −7,1 mm/año. Centro y norte estables. **Samborondón indeterminado** (−9,1 con filtro, +3,2 sin filtro). Durán no confiable | ver tabla | `f3e_sbas.py`, `f3f_vertical.py` (dos versiones), `f3i_robustez.py` → `f3i_zonas.csv`, `f3i_focos_robustos.csv`, `f3i_mapa_robusto.png` |
 | A8b | Validación del radar con GNSS GUEC (no usada como referencia): con filtro −1,9, sin filtro −4,6, GNSS −2,1 ± 0,8 mm/año; ancla relativo → absoluto −0,2 ± 0,8 | — | `f3g_absoluto_guec.py`, `f3i_robustez.py` → `f3g_absoluto.json`, `f3i_guec.json` |
+| A8c | Diagnóstico v12 (descriptivo): en Samborondón el filtro descarta 32–67 % de las observaciones en ene–mar y 2–22 % en jul–nov; las descartadas tienen tasa +33/+34 mm/año (2 de 3 marcos) y las conservadas −23 a −26. En el foco robusto suroeste descarta < 2 % sin patrón estacional | — | `f3j_diagnostico_filtro.py` → `f3j_diagnostico.csv`, `f3j_por_mes.csv` |
 | A9 | Enlace de dátum UHSLC → MLWS en La Libertad con la predicción del INOCAR | −1,167 m, dispersión 2 cm | `f4b_transferencia.py` → `f4b_datum.csv` |
 | A10 | Transferencia de pleamares La Libertad → Guayaquil-Río, validada fuera de muestra | H_GYE = 1,52 + 1,225·H_LL; error 18 cm (máx. 35) | `f4b_transferencia.csv` |
 | A11 | Días/año con pleamar estimada ≥ 4,5 m en Guayaquil: 30–60 en años normales, 66–97 con El Niño, 89 en 2026 (hasta oct.) | ver tabla | `f4b_dias_umbral.csv` |

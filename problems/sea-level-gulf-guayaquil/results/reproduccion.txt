@@ -24,6 +24,8 @@ OK     f3h_series.csv
 OK     f3i_focos_robustos.csv 
 OK     f3i_guec.json 
 OK     f3i_zonas.csv 
+OK     f3j_diagnostico.csv 
+OK     f3j_por_mes.csv 
 OK     f4a_anual.csv 
 OK     f4a_armonicos.csv 
 OK     f4a_tendencias.csv 
@@ -36,5 +38,5 @@ OK     f4c_validacion.csv
 OK     f5_ar6_proyecciones.csv 
 OK     f5_ar6_variante_suelo.csv 
 
-Total: 37 archivos recalculados y comparados, 0 con diferencias.
+Total: 39 archivos recalculados y comparados, 0 con diferencias.
 No recalculados por este flujo (históricos o exploratorios, se conservan tal cual): f0_inventario.txt, f3_018A_09253_131313_resumen.json, f3_040D_09102_131313_resumen.json, f3_040D_09302_131313_resumen.json, f3b_resumen.csv, f3c_zonas.csv, f3d_018A_09253_131313_resumen.json, f3d_040D_09102_131313_resumen.json, f3d_040D_09302_131313_resumen.json
