@@ -610,3 +610,21 @@ Mediana LOS por zona, en mm/año, con coherencia media ≥ 0,4 (negativo = se al
 - Hecho: F4b completa y validada; F3 robusto con descarga completa y primer resultado consistente (Samborondón).
 - Errores encontrados y corregidos: ubicación CEDA de los interferogramas (causa de los fallos de la sesión 2).
 - Máquinas: hasta 4 a la vez (tope). La corrida obsoleta M7 del marco sur (49058665416) terminó sola; no se canceló nada.
+
+---
+
+## Sesión 4 — lunes 2026-12-14 (≈ 10:25): prueba de cierre con altimetría C3S
+
+### Pre-registro v6 (M3 adaptado al dato recibido), escrito antes de calcular
+Luis entregó altimetría **C3S vDT2021** (no CMEMS L4), diaria, de 1993-01 a 2023-09. La celda de La Libertad está a unos 15 km del mareógrafo. Cambios frente a M3 v1, todos forzados por el dato:
+
+1. **Producto:** C3S "two-satellite" en lugar de CMEMS L4. Es el recomendado para tendencias, así que la regla de cierre no cambia.
+2. **Serie de altimetría:** media mensual de la celda más cercana, que está dentro de los 30 km de M3. **Sensibilidad:** la media de 1°.
+3. **Ventana:** meses comunes de 1993-01 a 2023-08 con el mareógrafo (PSMSL 2348 en La Libertad; 1472 en Santa Cruz, sensibilidad 1645 Baltra).
+4. **Suelo estimado:** VLM_est = tendencia(altimetría − mareógrafo), con el mismo modelo ARMA(1,1) + ciclos de M1. Positivo = el suelo sube.
+5. **Comparación con GNSS:**
+   - Santa Cruz: GLPS 2012–2022 (un tramo), con la diferencia calculada en la ventana completa y en 2012–2022.
+   - La Libertad: SEEC tiene dos tramos separados por el sismo del 16-abr-2016. Se calcula la diferencia en 2012-01..2016-03 y en 2016-05..2022-04 y se compara cada una con su tramo GNSS.
+   - En la ventana completa no hay GNSS contemporáneo: se reporta el VLM estimado sin "cierre".
+   - Regla de cierre: |VLM_est − VLM_GNSS| ≤ 2·√(σ₁² + σ₂²).
+6. **Limitación declarada:** el DUACS quita el efecto de presión y viento (DAC) y el mareógrafo no; no se corrige. Se espera un efecto pequeño en tendencias.
