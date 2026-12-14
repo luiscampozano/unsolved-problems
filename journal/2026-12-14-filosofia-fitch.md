@@ -1,0 +1,332 @@
+# Diario: la paradoja de la cognoscibilidad de Fitch con el método "formalizar para resolver" (tercer problema de filosofía)
+
+- **Fecha:** 2026-12-14 (hora de Ecuador, UTC−5).
+- **Autor del proyecto:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090).
+- **Sesión 1:** Claude (Opus 5.5), desde las 16:30. Disección, revisión de literatura, recomendación y hoja de ruta. **No se ha formalizado nada todavía.**
+- **Carpeta propuesta:** `problems/philosophy-fitch-knowability/`. Se crea cuando Luis apruebe la recomendación.
+- **Método, marcas y vocabulario base:** los del diario de la Bella Durmiente (`journal/2026-12-14-filosofia-bella-durmiente.md`). También leí el de Newcomb. No toqué los archivos de ninguno de los dos.
+
+> **Marcas** (las mismas de los otros diarios):
+> - **[PUBLICADO]**: sale de una fuente leída en esta sesión, con su enlace o DOI. Todos los DOI se comprobaron hoy en Crossref.
+> - **[SUPUESTO]**: es una decisión nuestra.
+> - **[HIPÓTESIS]**: es lo que se espera encontrar.
+> - **[NO VERIFICADO]**: es una afirmación lógica que todavía no compiló en ningún demostrador. Hoy **todas** las afirmaciones lógicas de este diario están en este estado.
+> - **[NO LEÍDO COMPLETO]**: la fuente existe (DOI comprobado), pero solo leí su resumen o lo que dice de ella la *Stanford Encyclopedia of Philosophy* (SEP), porque es de pago.
+
+---
+
+## 0. Vocabulario adicional (con analogías de planta)
+
+| Término | Qué es | Analogía |
+|---|---|---|
+| **Proposición** | Lo que una oración afirma, que puede ser verdadero o falso. Ejemplo: "el tanque 3 tiene 52 % de nivel" | Una lectura concreta del tablero de control |
+| **K** (operador de conocimiento) | Kp se lee "alguien sabe (en algún momento) que p" | Que la lectura quedó registrada en la bitácora |
+| **◇** (posibilidad) y **□** (necesidad) | ◇p: "es posible que p"; □p: "necesariamente p" (en toda situación posible) | ◇: "en alguna corrida posible pasa"; □: "en toda corrida posible pasa" |
+| **Cognoscibilidad (KP)** | "Toda verdad se puede llegar a saber": para todo p, si p entonces ◇Kp | "Todo lo que ocurre en la planta se *podría* registrar con algún instrumento" |
+| **No omnisciencia (NonO)** | "Hay alguna verdad que nadie sabe": existe p tal que p y no Kp | "Hay cosas que ocurren en la planta y que nadie ha medido" |
+| **Factividad** | Kp ⊢ p: solo se puede saber lo que es verdad | La bitácora no puede registrar algo que no pasó (si fuera un registro perfecto) |
+| **Distribución** | K(p ∧ q) ⊢ Kp ∧ Kq: quien sabe una conjunción sabe cada parte | Si registraste "presión alta *y* temperatura alta", registraste las dos cosas |
+| **Necesitación** | Si algo se demuestra sin supuestos, es necesariamente verdad: ⊢ p entonces ⊢ □p | Una ley de conservación vale en toda corrida posible, no solo en la de hoy |
+| **Oración de Moore** | "p es verdad y nadie sabe que p" (p ∧ ¬Kp). Puede ser verdadera, pero nadie puede saberla sin volverla falsa | "Hay una fuga que nadie ha detectado": en el momento en que la detectas, la frase deja de ser cierta |
+| **Antirrealismo (semántico)** | La tesis de que la verdad está atada a lo que se puede verificar (Dummett, el constructivismo matemático, el positivismo lógico) | "Un valor solo cuenta como dato si existe un método de medición para obtenerlo" |
+| **Lógica intuicionista** | Lógica sin el tercero excluido y sin la doble negación: "no es cierto que no-p" no basta para concluir p | Exigir la medición y no aceptar "no puede ser que no haya fuga" como prueba de que hay fuga |
+| **Paraconsistente** | Lógica donde una contradicción no hace que todo se siga | Un sistema de control que tolera dos sensores contradictorios sin apagar toda la planta |
+| **Anuncio público** (lógica epistémica dinámica) | Modela cómo cambia el conocimiento cuando se anuncia algo verdadero a todos | Publicar un resultado del laboratorio en el tablero: después todos lo saben y el estado de la planta "de conocimiento" cambia |
+| **Cuantificar sobre proposiciones** | Decir "para toda proposición p" dentro de la lógica misma | Una regla que vale "para todo instrumento", no solo para uno concreto |
+
+---
+
+## 1. Disección
+
+### 1.1 La pregunta **[PUBLICADO]**
+
+Hay teorías serias según las cuales la verdad no puede estar más allá de todo conocimiento posible. La SEP pone como ejemplos el antirrealismo semántico de Dummett, el constructivismo matemático, el positivismo lógico, Kant y Berkeley (SEP, entrada "Fitch's Paradox of Knowability", Brogaard y Salerno, revisión sustantiva del 7-may-2025, <https://plato.stanford.edu/entries/fitch-paradox/>).
+
+Todas comparten un principio intermedio: no "toda verdad es sabida" (eso sería absurdo), sino "toda verdad es **sabible**":
+
+> **KP:** para toda p, si p es verdad, entonces es posible saber que p: ∀p (p → ◇Kp).
+
+La prueba de Fitch muestra que, con reglas lógicas muy modestas, KP implica "toda verdad **es sabida**": ∀p (p → Kp). La posición intermedia colapsa en la absurda. Según la SEP, la paradoja (en la formulación de Kvanvig 2006 y de Brogaard y Salerno) es que **el antirrealismo moderado parece no poder expresarse** como una tesis más débil que el idealismo ingenuo.
+
+### 1.2 La prueba, paso a paso **[PUBLICADO: reconstrucción de la SEP; NO VERIFICADO por máquina]**
+
+Cuatro reglas, que la SEP llama (A)–(D):
+- **(A) distribución:** K(p ∧ q) ⊢ Kp ∧ Kq;
+- **(B) factividad:** Kp ⊢ p;
+- **(C) necesitación:** si ⊢ p, entonces ⊢ □p;
+- **(D)** □¬p ⊢ ¬◇p.
+
+| Paso | Qué se afirma | Por qué |
+|---|---|---|
+| 1 | Supongamos una verdad desconocida: p ∧ ¬Kp | NonO |
+| 2 | (p ∧ ¬Kp) → ◇K(p ∧ ¬Kp) | KP aplicado **a la oración de Moore** (p ∧ ¬Kp), no a p |
+| 3 | ◇K(p ∧ ¬Kp) | 1 y 2 |
+| 4 | Aparte, supongamos K(p ∧ ¬Kp) | Para reducir al absurdo |
+| 5 | Kp ∧ K¬Kp | 4 y (A) |
+| 6 | Kp ∧ ¬Kp: contradicción | 5 y (B) aplicada a K¬Kp |
+| 7 | ¬K(p ∧ ¬Kp) es un teorema | 4–6, por reducción al absurdo |
+| 8 | □¬K(p ∧ ¬Kp) | 7 y (C) |
+| 9 | ¬◇K(p ∧ ¬Kp) | 8 y (D) |
+| 10 | 3 contradice 9 | Luego KP y NonO no pueden ser verdad juntas |
+| 11 | ∀p (p → Kp) | Negar NonO y pasar a la forma universal (aquí se usa lógica **clásica**) |
+
+**Analogía de planta.** Si "todo lo que ocurre se puede registrar" vale para *cualquier* hecho, vale también para el hecho "ocurrió X y nadie lo registró". Pero ese hecho es imposible de registrar: en cuanto lo registras, deja de ser verdad que nadie lo registró. Entonces no puede haber hechos sin registrar, y todo ya está registrado.
+
+**Origen [PUBLICADO, según la SEP]:**
+- La prueba aparece como "Teorema 5" en Fitch (1963), "A logical analysis of some value concepts", *J. Symbolic Logic* 28(2):135–142, DOI [10.2307/2271594](https://doi.org/10.2307/2271594). **[NO LEÍDO COMPLETO]**: el número de página exacto del Teorema 5 está pendiente de cotejar con el texto.
+- Se la sugirió un árbitro anónimo en 1945, que en 2005 se identificó como Alonzo Church. Sus informes están en Church (2009), "Referee reports on Fitch's 'A Definition of Value'", en Salerno (ed.), *New Essays on the Knowability Paradox*, OUP, pp. 13–20, DOI [10.1093/acprof:oso/9780199285495.003.0002](https://doi.org/10.1093/acprof:oso/9780199285495.003.0002) **[NO LEÍDO COMPLETO]**.
+- Fitch mismo no la consideraba paradójica.
+- La redescubrieron Hart y McGinn (1976, *J. Philosophical Logic* 5, DOI [10.1007/BF00248729](https://doi.org/10.1007/BF00248729)) y la leyeron como una refutación del verificacionismo.
+
+### 1.3 Las posiciones: qué abandona cada una **[PUBLICADO: SEP, Wójcik 2026, Fan 2026; el "precio" es nuestra lectura, NO VERIFICADO]**
+
+Wójcik (2026) agrupa las respuestas en tres familias. Le agrego una cuarta: reinterpretar los operadores.
+
+| Familia | Salida | Quién | Qué abandona o cambia | Precio que se le reprocha |
+|---|---|---|---|---|
+| **1. Aceptar el resultado** | KP es falsa; no es paradoja sino "vergüenza" del antirrealismo | Hart (1979), Mackie (1980), Williamson (2000, según la SEP) | KP | El antirrealista pierde su tesis central |
+| **2. Revisar la lógica** | Intuicionista: el paso 11 no vale sin la doble negación | Williamson (1982), Percival (1990), DeVidi y Solomon; Artemov y Protopopescu (IEL) | Lógica clásica (doble negación) | Queda ∀p (p → ¬¬Kp), y cuesta expresar "no somos omniscientes" (Percival) |
+| | Paraconsistente: la contradicción del paso 6 no lo arrastra todo | Beall (2000), Priest (2009) | Lógica clásica (explosión) | Aceptar contradicciones verdaderas |
+| | Relevante constructiva | Wansing (2002) | Lógica clásica | Una lógica mucho más compleja |
+| **3. Restringir KP** | Cartesiana: KP solo para p tales que Kp no es inconsistente | Tennant (1997) | Generalidad de KP | "Ad hoc" (Hand y Kvanvig 1999); contraejemplo de Williamson (2000) |
+| | Solo enunciados básicos; la verdad de los compuestos se define por inducción | Dummett (2001) | Generalidad de KP | Ídem; réplica de Brogaard y Salerno (2002) |
+| | Estable: KP solo para proposiciones que no cambian de valor al descubrirlas | Artemov y Protopopescu (2013); Wójcik (2026, "localmente estable") | Generalidad de KP | Hay que justificar la "estabilidad" |
+| | Restringir la **instanciación** del cuantificador proposicional (el dominio de proposiciones no está cerrado bajo conjunción) | Fan (2026) | Que toda combinación de proposiciones sea una proposición | Qué cuenta como proposición "captable" |
+| **4. Reinterpretar los operadores** | Actualidad: lo sabible es "que en lo actual p" | Edgington (1985); Rabinowicz y Segerberg (1994) | La lectura simple de ◇K | Exige conocimiento "desde otro mundo" (Williamson 1987) |
+| | ◇K no es "posible que se sepa", sino capacidad de saber | Fara (2010); Fuhrmann (2014) | Descomponer "sabible" en ◇ más K | Hay que dar la lógica de la capacidad |
+| | Dinámica: sabible es "sabido después de algún anuncio" | van Benthem (2004); Balbiani et al. (2008); van Ditmarsch et al. (2012) | El ◇ estático | Las oraciones de Moore se vuelven falsas al anunciarlas, así que no todo es sabible así |
+| | Tipos: K de distinto orden para distintas proposiciones | Linsky (2009); en contra, Paseau (2008) | Un K único | Jerarquía de tipos |
+| | Falacia modal: "alguien sabe" no es rígido | Kvanvig (2006) | La sustitución dentro de ◇ | Williamson responde que confunde rigidez con indexicalidad |
+
+### 1.4 Por qué sigue abierto **[PUBLICADO]**
+
+- La SEP dice expresamente que **no hay consenso** sobre si la prueba falla ni dónde.
+- Cada salida tiene una respuesta: un contraejemplo, una "paradoja de venganza" (una versión nueva del problema que reaparece dentro de la salida) o la acusación de ser ad hoc. Ejemplos:
+  - Brogaard y Salerno (2002) arman un argumento estilo Fitch que esquiva la restricción cartesiana;
+  - Florio y Murzi (2009) plantean la paradoja de la idealización contra la salida intuicionista;
+  - Humberstone (1985) plantea una variante con varios agentes.
+- Sigue publicándose: Wójcik (2026, *Logic and Logical Philosophy*), Fan (2026, arXiv), Heylen (2025, *Synthese*) y San (en prensa, *J. Philosophy*).
+
+### 1.5 Tipo de salida probable **[HIPÓTESIS]**
+
+- **Nivel 1 (la prueba en sí):** salida **(a)**, resuelta. La prueba es válida en cualquier lógica modal normal clásica con K factivo y distributivo; se espera certificarla en minutos.
+- **Nivel 2 (qué hacer con ella):** salida **(c)**, como sospecha Luis. Cada salida es una elección coherente que paga un precio distinto.
+- **Matiz que el computador puede añadir:** algunas salidas podrían **no** ser coherentes con lo que prometen. Por ejemplo, una restricción que en realidad no bloquea una variante de venganza. En ese caso, para esa salida, el resultado sería (a): queda descartada.
+
+---
+
+## 2. Revisión de literatura (fuentes verificadas)
+
+### 2.1 Textos del debate (DOI comprobados hoy en Crossref)
+
+| Obra | Referencia | Estado |
+|---|---|---|
+| Fitch 1963 | *JSL* 28:135–142, [10.2307/2271594](https://doi.org/10.2307/2271594) | NO LEÍDO COMPLETO (pago) |
+| Church 2009 (informes de 1945) | Salerno (ed.), pp. 13–20, [10.1093/acprof:oso/9780199285495.003.0002](https://doi.org/10.1093/acprof:oso/9780199285495.003.0002) | NO LEÍDO COMPLETO |
+| Salerno 2009, "Knowability Noir: 1945–1963" | pp. 29–48, [10.1093/acprof:oso/9780199285495.003.0004](https://doi.org/10.1093/acprof:oso/9780199285495.003.0004) | NO LEÍDO COMPLETO |
+| Hart y McGinn 1976 | *J. Phil. Logic* 5, [10.1007/BF00248729](https://doi.org/10.1007/BF00248729) | NO LEÍDO COMPLETO |
+| Mackie 1980 | *Analysis* 40:90–92, [10.1093/analys/40.2.90](https://doi.org/10.1093/analys/40.2.90) | NO LEÍDO COMPLETO |
+| Williamson 1982, "Intuitionism disproved?" | *Analysis* 42:203–207, [10.1093/analys/42.4.203](https://doi.org/10.1093/analys/42.4.203) | NO LEÍDO COMPLETO |
+| Edgington 1985 | *Mind* 94:557–568, [10.1093/mind/XCIV.376.557](https://doi.org/10.1093/mind/XCIV.376.557) | NO LEÍDO COMPLETO |
+| Humberstone 1985 | *Phil. Studies* 48:401–423, [10.1007/BF01305399](https://doi.org/10.1007/BF01305399) | NO LEÍDO COMPLETO |
+| Williamson 1987 | *Mind* 96:256–261, [10.1093/mind/XCVI.382.256](https://doi.org/10.1093/mind/XCVI.382.256) | NO LEÍDO COMPLETO |
+| Percival 1990 | *Analysis* 50:182–187, [10.1093/analys/50.3.182](https://doi.org/10.1093/analys/50.3.182) | NO LEÍDO COMPLETO |
+| Rabinowicz y Segerberg 1994 | *Topoi* 13:101–115, [10.1007/BF00763509](https://doi.org/10.1007/BF00763509) | NO LEÍDO COMPLETO |
+| Tennant 1997/2002, *The Taming of the True* (cap. 8) | OUP, [10.1093/acprof:oso/9780199251605.001.0001](https://doi.org/10.1093/acprof:oso/9780199251605.001.0001) | NO LEÍDO COMPLETO |
+| Williamson 2000, "Tennant on knowable truth" | *Ratio* 13:99–114, [10.1111/1467-9329.00113](https://doi.org/10.1111/1467-9329.00113) | NO LEÍDO COMPLETO |
+| Beall 2000 | *AJP* 78:241–247, [10.1080/00048400012349521](https://doi.org/10.1080/00048400012349521) | NO LEÍDO COMPLETO |
+| Dummett 2001, "Victor's error" | *Analysis* 61:1–2, [10.1093/analys/61.1.1](https://doi.org/10.1093/analys/61.1.1) | NO LEÍDO COMPLETO |
+| Tennant 2001, réplica a Williamson | *Ratio* 14:263–280, [10.1111/1467-9329.00162](https://doi.org/10.1111/1467-9329.00162) | NO LEÍDO COMPLETO |
+| Brogaard y Salerno 2002 | *Analysis* 62:143–150, [10.1093/analys/62.2.143](https://doi.org/10.1093/analys/62.2.143) | NO LEÍDO COMPLETO |
+| Wansing 2002 | *J. Phil. Logic* 31:591–612, [10.1023/A:1021256513220](https://doi.org/10.1023/A:1021256513220) | NO LEÍDO COMPLETO |
+| van Benthem 2004, "What one may come to know" | *Analysis* 64:95–105, [10.1093/analys/64.2.95](https://doi.org/10.1093/analys/64.2.95) | NO LEÍDO COMPLETO |
+| Kvanvig 2006, *The Knowability Paradox* | OUP, [10.1093/0199282595.001.0001](https://doi.org/10.1093/0199282595.001.0001) | NO LEÍDO COMPLETO |
+| Paseau 2008 | *NDJFL* 49:153–176, [10.1215/00294527-2008-005](https://doi.org/10.1215/00294527-2008-005) | NO LEÍDO COMPLETO |
+| Balbiani, Baltag, van Ditmarsch et al. 2008, "'Knowable' as 'known after an announcement'" | *Rev. Symb. Logic* 1:305–334, [10.1017/S1755020308080210](https://doi.org/10.1017/S1755020308080210) | Leída la introducción (copia abierta en pure.uva.nl) |
+| Salerno (ed.) 2009, *New Essays on the Knowability Paradox* | OUP, [10.1093/acprof:oso/9780199285495.001.0001](https://doi.org/10.1093/acprof:oso/9780199285495.001.0001) | NO LEÍDO COMPLETO |
+| Linsky 2009 | ídem, pp. 163–180, [10.1093/acprof:oso/9780199285495.003.0012](https://doi.org/10.1093/acprof:oso/9780199285495.003.0012) | NO LEÍDO COMPLETO |
+| Florio y Murzi 2009, "The paradox of idealization" | *Analysis* 69:461–469, [10.1093/analys/anp069](https://doi.org/10.1093/analys/anp069) | NO LEÍDO COMPLETO |
+| Fara 2010 (en línea 2009), "Knowability and the capacity to know" | *Synthese* 173:53–73, [10.1007/s11229-009-9676-8](https://doi.org/10.1007/s11229-009-9676-8) | Leído el resumen |
+| van Ditmarsch, van der Hoek e Iliev 2012, "Everything is knowable" | *Theoria* 78:93–114, [10.1111/j.1755-2567.2011.01119.x](https://doi.org/10.1111/j.1755-2567.2011.01119.x) | Leído un fragmento de la copia abierta |
+| Artemov y Protopopescu 2013, "Discovering knowability" | *Synthese* 190:3349–3376, [10.1007/s11229-012-0168-x](https://doi.org/10.1007/s11229-012-0168-x) | Leído el resumen |
+| Maffezioli, Naibo y Negri 2013 (teoría estructural de la prueba) | *Synthese* 190:2677–2716, [10.1007/s11229-012-0061-7](https://doi.org/10.1007/s11229-012-0061-7) | NO LEÍDO COMPLETO |
+| Fuhrmann 2014, "Knowability as potential knowledge" | *Synthese* 191:1627–1648, [10.1007/s11229-013-0340-y](https://doi.org/10.1007/s11229-013-0340-y) | NO LEÍDO COMPLETO |
+| Schlöder 2019, "Counterfactual knowability revisited" | *Synthese* 198:1123–1137, [10.1007/s11229-019-02087-y](https://doi.org/10.1007/s11229-019-02087-y) | Leído el resumen (acceso abierto) |
+| Xu 2021, "Everything is learnable, once it is settled" | *Synthese* 199:4795–4817, [10.1007/s11229-020-03003-5](https://doi.org/10.1007/s11229-020-03003-5) | Leído el resumen |
+| Liu, Fan, van Ditmarsch y Kuijer 2022, "Logics for knowability" | *LLP* 31:385–426, [10.12775/LLP.2021.018](https://doi.org/10.12775/LLP.2021.018) | Leído el resumen (acceso abierto) |
+| Heylen 2025, "The dynamic approach to knowability" | *Synthese* 206, [10.1007/s11229-025-05159-4](https://doi.org/10.1007/s11229-025-05159-4) | No se pudo abrir (falló el servidor) |
+| **Wójcik 2026, "Fitch's paradox in fusions of epistemic and alethic logics"** | *LLP* 35:461–497, [10.12775/LLP.2025.027](https://doi.org/10.12775/LLP.2025.027) | **Leído** (acceso abierto) |
+| **Fan 2026, "Taming Fitch's and Humberstone's paradoxes"** | arXiv [2611.29149](https://arxiv.org/abs/2611.29149) (preprint) | **Leído** |
+| SEP, Brogaard y Salerno, revisión 2025 | <https://plato.stanford.edu/entries/fitch-paradox/> | **Leído** |
+
+**Lo que aportan las dos lecturas completas más recientes [PUBLICADO]:**
+- **Wójcik (2026)** arma la lógica mínima de Fitch como **fusión** de una lógica epistémica (K factivo) y una alética (□ normal). Da su semántica y prueba corrección y completitud a mano:
+  - con KP, cada mundo queda "epistémicamente aislado" y se deriva la omnisciencia por vía semántica, sin la oración de Moore;
+  - propone la **cognoscibilidad localmente estable** (LSK), restringida a fórmulas "localmente estables" e inspirada en Artemov y Protopopescu, y da su condición de marco. La fórmula exacta de LSK, con sus operadores, se cotejará en F1: en mi lectura de hoy no la pude transcribir con seguridad.
+  - **No usa computador.**
+- **Fan (2026)** sostiene que Fitch (y Humberstone) dependen de un supuesto oculto: que el dominio de proposiciones está cerrado bajo conjunción.
+  - Da un **contramodelo de 3 estados** donde KP vale y la omnisciencia falla, si solo se instancia el cuantificador con fórmulas "especiales" (hechas con ¬ y K).
+  - **No usa computador**: los contramodelos se revisan a mano.
+
+### 2.2 Formalizaciones por máquina (búsqueda del 14-dic-2026)
+
+**Lo que existe [PUBLICADO]:**
+1. **Ninguna entrada del Archive of Formal Proofs (Isabelle) sobre cognoscibilidad.** El tema "Logic / Philosophical aspects" del AFP, leído hoy, tiene 16 entradas: argumentos ontológicos (Gödel, Scott, Anselmo, Lowe), Gewirth, la inferencia de Boolos, mereología, la silogística de Aristóteles, metasemántica modal y regresos causales. Ninguna es sobre Fitch.
+2. **Hagemeier (2021), tesis de licenciatura "Intuitionistic Epistemic Logic in Coq"** (Saarland, <https://www.ps.uni-saarland.de/~hagemeier/files/thesis.pdf>):
+   - mecaniza en Coq la metateoría de la lógica epistémica intuicionista (IEL de Artemov y Protopopescu): eliminación del corte, decidibilidad y completitud;
+   - en el capítulo 7 trata la paradoja de Church–Fitch y la de idealización, pero según el propio texto **la derivación de Church–Fitch y la paradoja de idealización son informales**;
+   - lo único mecanizado del capítulo es el Lema 7.2: IEL deriva los tres teoremas de Percival.
+   Es el antecedente más cercano y hay que citarlo.
+3. **Infraestructura reutilizable de Benzmüller y colegas:**
+   - la metodología LogiKEy de "inmersión semántica superficial" (*shallow semantical embedding*) de lógicas modales en la lógica de orden superior (HOL), ahora también en Lean 4 (arXiv [2609.26806](https://arxiv.org/abs/2609.26806), Gödel y Scott en Lean 4 y TPTP);
+   - la automatización de la lógica de anuncios públicos (Benzmüller y Reiche, *J. Logic Comput.* 33:1243–1269, [10.1093/logcom/exac029](https://doi.org/10.1093/logcom/exac029));
+   - el demostrador Leo-III con lógicas modales nativas.
+   Ninguno de estos trabajos formaliza Fitch: el capítulo docente de LogiKEy de 2026 (arXiv [2610.08214](https://arxiv.org/abs/2610.08214)), leído hoy, **no** menciona cognoscibilidad.
+4. **Trabajos formales hechos a mano:**
+   - teoría estructural de la prueba (Maffezioli, Naibo y Negri 2013);
+   - semánticas y completitud (Wójcik 2026; Liu et al. 2022; Artemov y Protopopescu 2013);
+   - contramodelos (Fan 2026).
+
+**Lo que NO encontré:**
+- ninguna formalización por máquina de la prueba de Fitch, salvo como ejercicio trivial;
+- ninguna comparación verificada de las salidas;
+- ninguna verificación por máquina de las paradojas de venganza (Brogaard y Salerno, Florio y Murzi, Humberstone) ni de los contramodelos recientes (Wójcik, Fan).
+
+**Límite de la búsqueda [SUPUESTO]:** busqué en la web, en el AFP, en arXiv, en Crossref y en GitHub. Podría existir un trabajo no indexado, una tesis o código suelto. Si aparece, cambia el aporte (ver riesgos).
+
+---
+
+## 3. Recomendación: el aporte nuevo concreto
+
+**Propuesta:** el primer **mapa de costos verificado por máquina** de las salidas a la paradoja de Fitch.
+
+En una sola formalización con parámetros, cada salida es una "configuración" de la misma planta:
+- qué lógica se usa (clásica, intuicionista o paraconsistente);
+- qué propiedades tiene K;
+- cómo se lee "sabible";
+- qué proposiciones admite KP.
+
+Para cada configuración, el computador responde con un **teorema compilado** o un **contramodelo** a una batería fija de preguntas (los "desiderata"). Es una prueba de banco: todos los equipos se prueban con el mismo protocolo.
+
+| Código | Pregunta de la batería | Por qué importa |
+|---|---|---|
+| D1 | ¿Se bloquea la prueba de Fitch (KP + NonO consistentes)? | Es el objetivo mínimo |
+| D2 | ¿Se puede **expresar** "no somos omniscientes" y que sea verdad? | La objeción de Percival a la salida intuicionista |
+| D3 | ¿KP vale para **todas** las proposiciones o solo para algunas? | La acusación de "ad hoc" |
+| D4 | ¿Se conservan la factividad y la distribución de K? | El "precio epistémico" |
+| D5 | ¿Se conserva la lógica clásica? | El "precio lógico" |
+| D6 | ¿Sobrevive al contraejemplo de Williamson (2000) contra Tennant? | Venganza 1 |
+| D7 | ¿Sobrevive al argumento de Brogaard y Salerno (2002)? | Venganza 2 |
+| D8 | ¿Sobrevive a la paradoja de la idealización (Florio y Murzi 2009)? | Venganza 3 |
+| D9 | ¿Sobrevive a la variante de varios agentes de Humberstone (1985)? | Venganza 4 |
+| D10 | ¿Qué teoremas **nuevos** e indeseados aparecen? (por ejemplo, el "aislamiento" de Wójcik) | Lo que sí ve el computador y a mano se escapa: análogo al colapso modal de Gödel |
+
+**Además, en el núcleo:** encontrar con el computador los **subconjuntos mínimos** de reglas (A)–(D), KP, NonO y lógica clásica que bastan para la paradoja. Esa lista es el "menú exacto" de lo que hay que abandonar: quitar al menos una pieza de cada subconjunto mínimo. Es la versión formal de la sospecha (c).
+
+**Herramientas [SUPUESTO]:**
+- **Lean 4** con una inmersión superficial de la lógica modal (mundos posibles como tipo y proposiciones como funciones a `Prop`), sin Mathlib si no hace falta, para que compile rápido. Certifica los teoremas.
+- **Z3** (desde Python) para buscar **contramodelos finitos** (modelos de Kripke de pocos mundos) y los subconjuntos mínimos.
+- **Isabelle/HOL con Nitpick**, como **segundo motor independiente** solo para los resultados clave. Es la lección de Oppenheimer y Zalta: un solo codificado puede tener un artefacto.
+
+**Qué NO prometemos:** "resolver" la paradoja en el sentido de elegir la salida correcta. La elección entre salidas es filosofía y se argumenta aparte (fase F8). Lo nuevo es que **el precio de cada salida queda medido y certificado**, no solo afirmado.
+
+---
+
+## 4. Hoja de ruta (con tiempos)
+
+**Tope de cómputo:** 4 máquinas a la vez para este problema (`max-parallel: 4`), con un workflow propio, `filosofia-fitch.yml`, que no comparte archivos con los de la Bella Durmiente ni Newcomb. Nunca más de 16 máquinas en total entre todas las corridas de Luis: antes de lanzar se revisa cuántas corren.
+
+| Fase | Qué se hace | Criterio de "terminado" | Sesión de Claude | GitHub Actions |
+|---|---|---|---|---|
+| **F0. Herramientas** | Carpeta `problems/philosophy-fitch-knowability/`, proyecto Lean 4, Z3 en Python, workflow con `max-parallel: 4` y rechazo de `sorry`. Isabelle solo si se aprueba el segundo motor | Un archivo trivial compila en Actions | 1–2 h | ~0,5 máq-h |
+| **F1. Textos y citas** | Por cada salida, el pasaje exacto que se va a formalizar (autor, obra, página). Prioridad a textos abiertos; los de pago se piden (§5) | `textos/citas.md`: salida → cita → página → fórmula prevista | 3–4 h | 0 |
+| **F2. Pre-registro** | Congelar el §7 de este diario con lo de F1 | Commit con fecha anterior a F3 | 1 h | 0 |
+| **F3. Núcleo** | (i) La prueba de Fitch y el Teorema 5 en Lean; (ii) Z3 halla los subconjuntos mínimos de {A, B, C, D, KP, NonO, clásica}; (iii) Lean certifica cada uno y un contramodelo para cada pieza quitada | Teoremas sin `sorry` más tabla de mínimos | 4–6 h | 1–2 máq-h |
+| **F4. Salidas** | 10–12 configuraciones: Tennant, Dummett, intuicionista (con ¬¬K), paraconsistente (Beall), estable (Artemov y Protopopescu; Wójcik), instanciación restringida (Fan), actualidad (Edgington), dinámica (anuncios), tipos (Linsky) y capacidad (Fara/Fuhrmann, si se deja formalizar). Para cada una, D1 | Cada salida: teorema o contramodelo para D1 | 10–14 h | 3–6 máq-h |
+| **F5. Batería D2–D10** | Correr la batería sobre cada salida, incluidas las paradojas de venganza | Matriz salida × desideratum, con cada celda enlazada a su archivo | 6–8 h | 2–4 máq-h |
+| **F6. Abogado del diablo** | La **mejor versión** de cada posición rival: la réplica de Tennant (2001) a Williamson, la defensa de Kvanvig, la versión de Fan con dominio semántico y la lectura realista de Williamson ("no es paradoja"). Si una celda de F5 sale mal para una salida, se busca la formulación más caritativa y se vuelve a correr | Cada réplica formalizada y comparada | 5–7 h | 1–2 máq-h |
+| **F7. Segundo motor** | Repetir en Isabelle/Nitpick los 10–15 resultados clave | Mismos veredictos en ambos motores | 3–4 h | 1–2 máq-h |
+| **F8. Clasificación** (aparte) | Argumentar en prosa (a), (b) o (c), separado de lo probado | Documento que distingue "teorema" de "lectura" | 2 h | 0 |
+| **F9. Revisión y auditoría** | `REVIEW.md` adversarial, `GUIA-AUDITORIA.md` con sabotajes (quitar una premisa, cambiar una cita) y `reproducir.sh` | Todo corre desde cero | 3 h | ~0,5 máq-h |
+| **F10. Paper ES/EN** | Para público culto no especialista, con anexo técnico. Autor único: Luis. Contribuciones de Claude y Gemini Hydrogen en su párrafo | PDF compilado → auditoría de Gemini Hydrogen → respuesta → Zenodo (otra sesión) | 6–8 h | 0 |
+| **Total** | | | **≈ 44–59 h** | **≈ 9–17 máq-h** (nunca más de 4 a la vez) |
+
+**Versión corta posible:** F0–F3, más 5 salidas en F4 (Tennant, intuicionista, paraconsistente, Fan y dinámica), más D1–D5, F8, F9 y F10. Serían unas **28–36 h** de sesión y **4–8 máq-h**. Ya sería la primera comparación verificada.
+
+**Cómo se cuenta el tiempo de máquina:** compilar Lean sin Mathlib toma minutos. Lo que más consume es Z3 buscando contramodelos de hasta 5–6 mundos con varios operadores, e Isabelle, cuya instalación sola son unos 10 minutos por corrida. Por eso las estimaciones son rangos.
+
+---
+
+## 5. Recursos y qué necesito de Luis
+
+**Recursos:**
+- GitHub Actions del repo, con 4 máquinas como máximo para este problema.
+- Lean 4, Z3 e Isabelle: todos gratuitos.
+- Oracle Always Free, solo si Isabelle resulta lento en Actions.
+- No hace falta ningún pago.
+
+**Lo que necesito de Luis:**
+1. **Aprobar el tema y el alcance:** la versión completa (≈ 44–59 h) o la corta (≈ 28–36 h).
+2. **Aprobar el segundo motor (Isabelle).** Recomiendo que sí, por la lección de Oppenheimer y Zalta.
+3. **Textos de pago, si tiene acceso** (por ejemplo, por la biblioteca de la ESPOL o la UEES):
+   - Fitch 1963;
+   - Tennant 1997, cap. 8;
+   - Kvanvig 2006;
+   - el volumen de Salerno 2009 (incluye los informes de Church);
+   - Williamson 1982, 1987 y 2000;
+   - Edgington 1985.
+   Sin ellos, F1 cita a través de la SEP y de lo que se pueda leer abierto, y lo marca como cita indirecta. Eso **debilita la fidelidad**, que es el punto frágil del método.
+4. **Opcional:** si conoce a algún filósofo o lógico (por ejemplo, en la ESPOL), su lectura de `textos/citas.md` en F1 sería la mejor defensa contra formalizar una "versión de paja".
+
+---
+
+## 6. Riesgos y plan alternativo
+
+| Riesgo | Qué tan probable | Qué hacemos |
+|---|---|---|
+| **Formalizar una versión de paja** de alguna salida | Media: muchos textos son de pago | Cita textual con página en F1; fase de abogado del diablo (F6); marcar las citas indirectas; ofrecer el `citas.md` a un filósofo |
+| **Resultado trivial:** la prueba de Fitch son 10 líneas | Alta para el núcleo, baja para el mapa | El valor está en la matriz F5 y en las venganzas, no en la prueba. Si la matriz no muestra nada que no esté ya dicho a mano, se reporta tal cual: un "mapa certificado" sigue siendo nuevo, pero el paper lo dirá con honestidad |
+| **Trabajo ya publicado** | Baja según la búsqueda de hoy (§2.2) | Repetir la búsqueda antes de F10; citar a Hagemeier 2021; si aparece una comparación verificada, reenfocar a las salidas que no cubra |
+| **Artefacto de codificación** (como Oppenheimer y Zalta) | Media | Dos motores (Lean/Z3 e Isabelle) y sabotajes en la guía de auditoría |
+| **Riesgo técnico clave:** la inmersión en HOL toma como proposición **cualquier conjunto de mundos**, y ese dominio está automáticamente cerrado bajo conjunción. La salida de Fan (2026) consiste justamente en negar esa clausura | Seguro que aparece | Para Fan hay que modelar un **dominio de proposiciones explícito** (un "marco general"). Es una decisión de diseño que se pre-registra en F2. Lo mismo vale para los cuantificadores proposicionales en general (Fine 1970, *Theoria* 36:336–346, [10.1111/j.1755-2567.1970.tb00432.x](https://doi.org/10.1111/j.1755-2567.1970.tb00432.x)) |
+| **Salidas difíciles de formalizar:** capacidad (Fara) y anuncios arbitrarios (APAL) | Alta | APAL es indecidible (Balbiani et al.), así que se usará la versión con anuncios concretos o acotados. "Capacidad" se formaliza solo si se encuentra una semántica publicada; si no, se deja como "no formalizable con lo publicado" |
+
+**Plan alternativo:**
+1. Si el mapa sale trivial o ya está hecho, se reduce el paper al **núcleo y las venganzas**: la primera verificación por máquina de las paradojas de venganza y de los contramodelos de Wójcik y Fan. Es más corto, pero nuevo según la búsqueda de hoy.
+2. Si todo el tema estuviera ya cubierto, de los tres temas de reemplazo que propuso Luis recomiendo **la paradoja del examen sorpresa**, por dos razones:
+   - tiene la misma estructura epistémica, así que se reutilizan las herramientas;
+   - su debate tiene una componente de lógica epistémica dinámica que encaja con la infraestructura existente.
+   McTaggart exige primero una lógica temporal metafísica más discutible, y el sorites, elegir entre teorías de la vaguedad que ya tienen mucha formalización. **[HIPÓTESIS: no revisé hoy la literatura de esos tres.]**
+
+---
+
+## 7. Borrador de pre-registro (se congela en F2, después de F1)
+
+**Qué espero [HIPÓTESIS]:**
+1. **Núcleo:**
+   - Lean certifica que KP + NonO es inconsistente en una lógica modal normal clásica con K factivo (A, B, C, D);
+   - Z3 encuentra que **cada** una de las piezas {A, B, C, KP, NonO, doble negación clásica} es necesaria en al menos un subconjunto mínimo;
+   - D por sí sola es una definición y no debería poder quitarse sin cambiar ◇.
+2. **Salidas:** cada salida de F4 bloquea D1 (tiene un modelo con KP restringida + NonO), salvo quizás alguna formulación simple de la restricción cartesiana frente a Brogaard y Salerno (D7).
+3. **Clasificación esperada:** (c) en el nivel de las salidas, con algunas celdas (a) negativas, es decir, alguna salida que cae ante una venganza.
+
+**Qué contaría como cada salida:**
+- **(a) resuelto:** solo una configuración pasa toda la batería D1–D9 sin perder nada que sus propios defensores consideren esencial.
+- **(b) queda un hecho por saber:** la elección depende de un hecho no lógico; por ejemplo, si el dominio real de proposiciones está cerrado bajo conjunción (Fan), lo cual sería una pregunta de metafísica de las proposiciones.
+- **(c) elección entre axiomas:** dos o más configuraciones pasan D1 con precios distintos e incomparables, y el mapa dice exactamente cuáles.
+
+**Lo que no se cambiará después de ver resultados sin declararlo:**
+- la lista D1–D10;
+- las fórmulas de cada salida fijadas en F1.
+Cualquier cambio se registra con fecha como desviación.
+
+---
+
+## 8. Estado al cierre de la sesión 1
+
+- Hecho: disección, revisión de literatura (35 referencias con DOI comprobado en Crossref, más el preprint de Fan y la SEP; 3 fuentes leídas completas y varias por resumen), recomendación, hoja de ruta, riesgos y borrador de pre-registro.
+- **No se formalizó nada**, como pidió Luis.
+- **Pendiente de Luis:**
+  - versión completa o corta;
+  - el segundo motor (Isabelle);
+  - si puede conseguir los textos de pago.
