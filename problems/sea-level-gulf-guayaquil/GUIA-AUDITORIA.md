@@ -10,7 +10,7 @@ pip install -r requirements.txt
 ./reproducir.sh          # ≈ 3 min + descarga de ~0,7 GB (Release datos-insar) y ~370 MB (AR6, Zenodo)
 ```
 
-- Recalcula 23 archivos de `results/` desde los datos crudos (`data/raw/`, con hash en `data/raw/registro.csv`) y los compara con los guardados.
+- Recalcula 26 archivos de `results/` desde los datos crudos (`data/raw/`, con hash en `data/raw/registro.csv`) y los compara con los guardados.
 - Debe terminar en `0 con diferencias`. Tolerancia: 0,01 + 0,5 %.
 - Lo que no se recalcula está listado al final: son corridas históricas o exploratorias (M7 sin filtrar, inventario).
 - **Prueba de sabotaje sugerida:** cambia un valor de `data/raw/psmsl/rlr_2348_la_libertad_iii.txt` o el umbral `UMBRAL` de `scripts/f3e_sbas.py` y vuelve a correr. El verificador debe marcar archivos como `DIFIERE`.
@@ -31,6 +31,7 @@ pip install -r requirements.txt
 | A10 | Transferencia de pleamares La Libertad → Guayaquil-Río, validada fuera de muestra | H_GYE = 1,52 + 1,225·H_LL; error 18 cm (máx. 35) | `f4b_transferencia.csv` |
 | A11 | Días/año con pleamar estimada ≥ 4,5 m en Guayaquil: 30–60 en años normales, 66–97 con El Niño, 89 en 2026 (hasta oct.) | ver tabla | `f4b_dias_umbral.csv` |
 | A12 | AR6 en La Libertad (mediana, respecto a 1995–2014): SSP2-4.5 17 cm (2050) y 49 cm (2100) | — | `f5_ar6.py` → `f5_ar6_proyecciones.csv` |
+| A14 | La transferencia armónica (solo extremos) no mejora a la lineal; los 40 cm del ERFEN (ago-2026) no se reproducen (20–33 cm según la definición) | 33 cm frente a 18 cm | `f4c_transferencia_armonica.py`, `f1d_erfen_agosto2026.py` |
 | A13 | Días/año ≥ 4,5 m en 2050 (SSP2-4.5): ~98; ~129 con hundimiento GYEC constante (**hipotético**) | — | `f4b_futuro.csv` |
 
 ## 2. Puntos que pedimos revisar especialmente

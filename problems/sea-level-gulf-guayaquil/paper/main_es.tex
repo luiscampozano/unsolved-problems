@@ -196,6 +196,8 @@ La tendencia de fondo frente al Ecuador (unos 2,4--3~mm/año en 1993--2023) es m
 \item El radar no corrige la atmósfera y da velocidades relativas.
 \item GYEC mide un edificio, no los rellenos.
 \item La altimetría C3S usada termina en septiembre de 2023.
+\item No logramos reproducir los 40~cm que el ERFEN reportó para agosto de 2026: con los datos públicos de La Libertad, distintas definiciones de anomalía dan 20--33~cm.
+\item Un modelo armónico propio de Guayaquil ajustado solo con pleamares y bajamares predichas fue peor que la transferencia lineal (33 frente a 18~cm de error).
 \end{itemize}
 La validación pendiente más importante es la serie \emph{medida} del mareógrafo de Guayaquil, que no es pública.
 
@@ -206,7 +208,7 @@ Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/
 \item los scripts de cada paso;
 \item los recortes de radar, en el Release \texttt{datos-insar};
 \item el diario con el pre-registro y sus desviaciones;
-\item \file{reproducir.sh}, que recalcula 23 archivos de resultados y los compara con los publicados (0 diferencias).
+\item \file{reproducir.sh}, que recalcula 26 archivos de resultados y los compara con los publicados (0 diferencias).
 \end{itemize}
 Las predicciones del INOCAR y la altimetría C3S son datos públicos que guardaron los robots de DataLab~Ec; no se usó ningún modelo de DataLab~Ec.
 

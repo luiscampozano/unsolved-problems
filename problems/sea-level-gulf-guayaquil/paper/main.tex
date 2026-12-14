@@ -191,6 +191,8 @@ The background trend off Ecuador (about 2.4--3~mm/yr over 1993--2023) is lower t
 \item The radar has no atmospheric correction and gives relative velocities.
 \item GYEC measures a building, not the fills.
 \item The C3S altimetry used ends in September 2023.
+\item We could not reproduce the 40~cm that ERFEN reported for August 2026: with public La Libertad data, different anomaly definitions give 20--33~cm.
+\item A Guayaquil harmonic model fitted to predicted high and low waters only did worse than the linear transfer (33 versus 18~cm error).
 \end{itemize}
 The most important pending validation is the \emph{measured} series of the Guayaquil tide gauge, which is not public.
 
@@ -201,7 +203,7 @@ Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/ma
 \item the script for each step;
 \item the radar crops, in the \texttt{datos-insar} Release;
 \item the journal with the pre-registration and its deviations;
-\item \file{reproducir.sh}, which recomputes 23 result files and compares them with the published ones (0 differences).
+\item \file{reproducir.sh}, which recomputes 26 result files and compares them with the published ones (0 differences).
 \end{itemize}
 The INOCAR predictions and the C3S altimetry are public data saved by the DataLab~Ec robots; no DataLab~Ec model was used.
 
