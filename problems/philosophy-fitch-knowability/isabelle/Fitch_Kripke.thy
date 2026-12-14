@@ -49,9 +49,10 @@ proof -
     moreover have "K rk p y" unfolding K_def using a by simp
     ultimately show False by simp
   qed
-  have "\<not> Dia rm (K rk (\<lambda>u. p u \<and> \<not> K rk p u)) x"
+  have d: "\<not> Dia rm (K rk (\<lambda>u. p u \<and> \<not> K rk p u)) x"
     unfolding Dia_def using nk by simp
-  thus ?thesis using h by blast
+  show ?thesis
+    using d h by (auto intro!: exI[of _ "\<lambda>u. p u \<and> \<not> K rk p u"])
 qed
 
 text \<open>D7: Brogaard y Salerno (SEP \<section>5.3), con KK = transitividad.\<close>
