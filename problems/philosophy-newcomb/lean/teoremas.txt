@@ -16,3 +16,10 @@ Newcomb.WB3_temeroso
 Newcomb.WB5_realista
 Newcomb.H6_escenario1
 Newcomb.H6_escenario2
+Newcomb.dominancia_AB
+Newcomb.UE_diferencia
+Newcomb.conflicto
+Newcomb.CDT_sin_conflicto
+Newcomb.Delta_EDT
+Newcomb.EDT_conflicto_iff_D
+Newcomb.Delta_alfa
