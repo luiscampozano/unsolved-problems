@@ -20,7 +20,7 @@ theorem fitch:
   assumes refl: "\<forall>x. rk x x" and kp: "KP rk rm"
   shows "\<forall>p x. p x \<longrightarrow> K rk p x"
 proof (intro allI impI)
-  fix p x assume px: "p x"
+  fix p :: \<sigma> and x :: w assume px: "p x"
   show "K rk p x"
   proof (rule ccontr)
     assume nk: "\<not> K rk p x"
@@ -51,7 +51,21 @@ theorem brogaard_salerno:
     and skp_p: "p x \<longrightarrow> Dia rm (K rk p) x"
     and skp_Kp: "Dia rm (K rk (K rk p)) x \<longrightarrow> K rk p x"
   shows "\<not> (p x \<and> \<not> K rk p x)"
-  using assms unfolding Dia_def K_def by metis
+proof
+  assume h: "p x \<and> \<not> K rk p x"
+  then obtain v where rv: "rm x v" and kv: "K rk p v"
+    using skp_p unfolding Dia_def by blast
+  have "K rk (K rk p) v"
+    unfolding K_def
+  proof (intro allI impI)
+    fix u z assume "rk v u" "rk u z"
+    hence "rk v z" using trans by blast
+    thus "p z" using kv unfolding K_def by blast
+  qed
+  hence "Dia rm (K rk (K rk p)) x" using rv unfolding Dia_def by blast
+  hence "K rk p x" using skp_Kp by blast
+  thus False using h by blast
+qed
 
 text \<open>D6: el argumento de Williamson contra Tennant es válido (En rígida).\<close>
 theorem williamson_valido:

@@ -1,4 +1,4 @@
 session Fitch = HOL +
-  options [document = false, timeout = 1200]
+  options [document = false, timeout = 600]
   theories
     Fitch_Kripke
