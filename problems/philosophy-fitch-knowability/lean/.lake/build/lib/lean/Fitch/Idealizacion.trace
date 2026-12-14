@@ -1,7 +1,7 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["d64704a4ffc2957f.olean"],
+ {"o": ["32e9fabcfdc3f8a5.olean"],
   "m": false,
   "i": "cae8a93eca5d14e2.ilean",
   "c": "6d5c5fb56794e6d3.c"},
@@ -21,10 +21,10 @@
   ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
    "0051240b7c23c453"],
   ["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch/Idealizacion.lean",
-   "46efacf9a9533cc0"],
+   "48d1f40ce90c68dd"],
   ["options", "00000000000006bb"],
   ["isModule: false", "feefd2a0d3a1847e"],
   ["Module.name: Fitch.Idealizacion", "3a7072b5cfed32c0"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "7b70019d69abbbf3"}
+ "depHash": "2b594eece6fcfa8c"}

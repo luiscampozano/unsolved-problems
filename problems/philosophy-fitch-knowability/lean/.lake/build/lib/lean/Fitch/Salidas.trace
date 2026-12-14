@@ -14,7 +14,7 @@
    [["fitch/Fitch:extraDep", [["@fitch:extraDep", "00000000000006bb"]]],
     ["imports",
      [["Fitch.Kripke transitive imports (legacy)", "00000000000006bb"],
-      ["Fitch.Kripke:importAllArts", "0b25a1b71828b176"],
+      ["Fitch.Kripke:importAllArts", "46f1a3c7a9c44829"],
       ["Fitch.General transitive imports (legacy)", "00000000000006bb"],
       ["Fitch.General:importAllArts", "776cf11ddda8837f"],
       ["Fitch.Contramodelos transitive imports (legacy)", "00000000000006bb"],
@@ -33,4 +33,4 @@
   ["Module.name: Fitch.Salidas", "91f0423152c81657"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "507f8d9bb867dced"}
+ "depHash": "d2b32cd43f45dbe7"}

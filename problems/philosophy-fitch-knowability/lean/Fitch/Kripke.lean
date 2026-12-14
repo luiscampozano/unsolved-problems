@@ -85,4 +85,12 @@ theorem nono_satisfacible :
     ∃ (p : Bool → Prop) (w : Bool), p w ∧ ¬ K (fun _ _ => True) p w :=
   ⟨fun b => b = true, true, rfl, fun h => Bool.noConfusion (h false trivial)⟩
 
+/-- Variante de la oración de Moore: si φ implica p en todo mundo, nadie sabe φ ∧ ¬Kp.
+Cubre las 14 fórmulas que violan KP en el modelo de `z3/tennant_sintactico.py`: todas tienen
+la forma (algo que implica p) ∧ ¬Kp. Por eso ninguna es cartesiana. -/
+theorem moore_variante_no_se_sabe (Rk : W → W → Prop) (refl : ∀ w, Rk w w) (φ p : W → Prop)
+    (h : ∀ u, φ u → p u) (w : W) : ¬ K Rk (fun u => φ u ∧ ¬ K Rk p u) w := by
+  intro hk
+  exact (hk w (refl w)).2 (fun v hv => h v (hk v hv).1)
+
 end Fitch.Kripke

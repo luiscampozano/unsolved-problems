@@ -490,3 +490,14 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 **Isabelle (segundo motor):** la primera corrida falló al **descargar** Isabelle: el servidor de TUM redirige a http, puerto 80, y Actions no conectó. Ahora el workflow prueba https y dos espejos. La teoría `isabelle/Fitch_Kripke.thy` contiene:
 - Fitch, el Teorema 5, Brogaard y Salerno y Williamson, demostrados;
 - dos búsquedas de Nitpick que deben encontrar contramodelo (sin factividad; y Fan con KP global).
+
+## 16. Tennant con sintaxis, versión acotada (18:05–18:15)
+
+`z3/tennant_sintactico.py` (Python puro):
+- **Qué hace:** genera todas las fórmulas con una letra p, ¬, ∧, K y ◇ hasta profundidad 3 (1.317 fórmulas). Llama "cartesiana" a φ si Kφ es satisfacible en algún modelo de ≤ 2 mundos con K reflexivo; salen 759. Después busca un modelo M con una verdad desconocida donde TKP valga para todas las cartesianas.
+- **Resultado:** **hay un modelo de 3 mundos** (R_K: 0→{0}, 1→{1}, 2→{1,2}; R_□: 0→{0}, 1→{0,1}, 2→{0,2}; p = {0,2}), y lo mismo pasa con profundidad 1 y 2.
+- **Robustez:**
+  - Las 14 fórmulas que violan KP en M no se vuelven cartesianas aunque se busquen modelos de hasta 3 mundos.
+  - Las 14 tienen la forma "(algo que implica p) ∧ ¬Kp". Lean demuestra en general que esas fórmulas nunca son cartesianas (`moore_variante_no_se_sabe`, sin axiomas).
+- **Límite [declarado]:** es evidencia **acotada**, por profundidad ≤ 3, una sola letra y modelos chicos. No es una prueba de que TKP + NonO sea consistente para todas las fórmulas. Esa prueba (por ejemplo, con un modelo canónico) queda como tarea de una sesión posterior.
+- **Desviación:** esta búsqueda acotada no estaba en el plan de F4. Se agrega porque la versión semántica de Tennant era solo una aproximación.

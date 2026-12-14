@@ -61,3 +61,4 @@ Fitch.Idealizacion.lsk_todas
 Fitch.Idealizacion.fan_premisas
 Fitch.Idealizacion.fan_dominio
 Fitch.Idealizacion.fan_conj_fuera
+Fitch.Kripke.moore_variante_no_se_sabe

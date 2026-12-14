@@ -1,7 +1,7 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["d4b0622bcddb4c78.olean"],
+ {"o": ["59b96e9e5ef084f9.olean"],
   "m": false,
   "i": "77dc3f8e85201717.ilean",
   "c": "c6b05a7f439bf073.c"},
@@ -14,8 +14,8 @@
    [["fitch/Fitch:extraDep", [["@fitch:extraDep", "00000000000006bb"]]],
     ["imports",
      [["Fitch.Kripke transitive imports (legacy)", "00000000000006bb"],
-      ["Fitch.Kripke:importAllArts", "0b25a1b71828b176"],
-      ["Fitch.Salidas transitive imports (legacy)", "67895de770c24ed3"],
+      ["Fitch.Kripke:importAllArts", "46f1a3c7a9c44829"],
+      ["Fitch.Salidas transitive imports (legacy)", "6e33c24ab22c2420"],
       ["Fitch.Salidas:importAllArts", "feb472d635e90f51"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
@@ -31,4 +31,4 @@
   ["Module.name: Fitch.Venganzas", "718d3624fdc93cce"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "7b7a24c4359140c9"}
+ "depHash": "79281c368f5834d3"}
