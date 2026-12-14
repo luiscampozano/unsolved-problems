@@ -379,3 +379,57 @@ Pueden darse (b) y (c) a la vez: eso es lo que espero.
 | `dispuesto`, en un caso cualquiera | No rompe nada de A1–A5 |
 
 En todos los casos espero que A1, A3 y A4 se mantengan.
+
+## 14. F5 — Resultado del análisis de sensibilidad
+
+`z3/f5_sensibilidad.py` → `resultados/f5_sensibilidad.md`. **Las 7 predicciones de §13 se cumplieron todas:**
+
+| Celda invertida | A1 | A2 | A3 | A4 | A5 |
+|---|---|---|---|---|---|
+| (base) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `paraQue` en el lazo con avalancha | ✅ | ✅ | ✅ | ✅ | ❌ |
+| `cadenaOK` en la trampilla | ✅ | ✅ | ✅ | ✅ | ❌ |
+| `cadenaOK` en el trasplante | ✅ | ❌ (PPH ya no implica las 7) | ✅ | ✅ | ❌ |
+| `cadenaOK` en el conductor | ✅ | ❌ (ídem) | ✅ | ✅ | ❌ |
+| `cadenaOK` en tres opciones | ✅ | ✅ | ✅ | ✅ | ❌ |
+| `fuerza` en el trasplante | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `dispuesto` en el desvío | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+**Lectura:**
+- **Robustos frente a todos los supuestos:**
+  - A1: el principio de Thomson 1985 implica las 7 intuiciones;
+  - A3: todos los choques son pares;
+  - A4: el costo del consecuencialismo es el puente y el trasplante.
+- **Frágil:** A5, que DDE = DTE = PPH dan los mismos veredictos. Depende de cómo se llenen celdas que la fuente secundaria no fija. En el paper irá **como resultado condicionado**, no como hallazgo firme.
+- **A2 para PPH** depende de dos celdas [SUPUESTO] (conductor y trasplante en la prueba causal de Kamm). Hace falta leer a Kamm 2007 para fijarlas: queda como limitación.
+
+## 15. F7 — Clasificación [INTERPRETACIÓN; se argumenta aparte de lo probado]
+
+**Pregunta 1: ¿existe un principio que explique todos los veredictos comunes sin contradicción?**
+
+**Sí, y no uno solo.** Con los 12 casos y las 7 intuiciones de este estudio:
+- el principio de desvío de Thomson (1985) las **implica** en todas las lecturas;
+- el doble efecto, el triple efecto y el daño permisible de Kamm las implican, cada uno con una lectura concreta del lazo o de los casos dudosos.
+
+Esto contradice la imagen habitual de que "cada principio falla en algún caso". Eso pasa con los casos de la literatura (desprendimiento, plataforma, avalancha), pero **no con las intuiciones que tienen respaldo de encuesta**.
+
+**Por qué el problema sigue abierto, según el mapa:** las intuiciones con datos **no alcanzan para elegir** entre esos principios. Hay dos motivos:
+1. Tres de ellos (DDE, DTE, PPH), en sus lecturas buenas, dan veredictos idénticos en todos los casos. Este hallazgo es frágil (§14).
+2. El cuarto (DESVIO) se separa del trío solo en casos **sin datos de encuesta**: el lazo con avalancha, la trampilla, el camión, el desprendimiento y la plataforma.
+
+**Clasificación:**
+- **(b) queda un hecho empírico por saber**, para la pregunta "¿qué principio reproduce las intuiciones comunes?". Hay que saber qué opina la gente en los casos cruciales (§12, hallazgo 5), sobre todo en **el lazo con avalancha**, donde DESVIO y el trío dan veredictos **opuestos** en todas las lecturas. Un estudio con esos casos decidiría cuál de los dos grupos describe la intuición común. Los datos fijarían qué es "común", **no** qué es correcto.
+- **(b) también una cuestión de descripción, no de principios:** que el doble efecto o el triple efecto funcionen depende de **cómo se describa el lazo** (L1, L5). Ese es el viejo debate entre "para que" y "porque" (Kamm; Otsuka 2008; Liao, según BB14 p. 262), y el mapa lo aísla en una sola celda.
+- **(c) elección entre principios igual de coherentes**, para la pregunta de fondo "¿qué principio es el correcto?". El mapa tiene 15 posiciones coherentes máximas y ninguna es contradictoria. Cada una paga un costo exacto:
+  - el consecuencialismo paga el puente y el trasplante;
+  - Thomson 2008 (con Foot) paga el desvío y los dos lazos;
+  - la prohibición del "mero medio" paga el lazo;
+  - el desvío de Thomson 1985 paga la coherencia con el doble efecto, el triple efecto, Kamm y la prohibición del medio, porque choca con todos ellos.
+
+  Elegir entre estas posiciones es elegir qué rasgo moral importa, y eso no lo decide la lógica.
+
+**Qué NO afirmamos:**
+- No decimos qué principio es correcto.
+- No formalizamos las versiones finas de Quinn (1989) ni de Kamm (2007) leyendo los originales (no leídos; se usó la fuente secundaria BB14).
+- La igualdad DDE = DTE = PPH es condicional a celdas [SUPUESTO].
+- Los rasgos son booleanos: una sola casilla por caso. Una descripción más fina de los casos podría separar principios que aquí coinciden.
