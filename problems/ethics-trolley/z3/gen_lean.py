@@ -94,7 +94,7 @@ def cuerpo_prueba(W, S, conds, concl_tiene_P=False):
     rev = " ".join(f"v_{c}" for c in vs)
     hc = "hc; revert " if conds else ""
     return (f"  have h' := mono _ _ _ [{', '.join(C(c) for c in W)}] h\n"
-            f"  revert h'\n  {SIMP}\n"
+            f"  revert h'; clear h\n  {SIMP}\n"
             f"  all_goals ({gens}; revert {rev}; revert {hc}l1 l2 l3 l4 l5; decide)\n")
 
 
@@ -269,7 +269,7 @@ for X in ["DESVIO", "DDE", "DTE", "PPH"]:
                    f"    cumple ⟨l1, l2, l3, l4, l5⟩ [.{X}] P todos = true → {concl} := by\n"
                    f"  intro l1 l2 l3 l4 l5{' hc' if condp else ''} P h\n"
                    f"  have h' := mono _ _ _ [{', '.join(C(c) for c in W)}] h\n"
-                   f"  revert h'\n  {SIMP}\n"
+                   f"  revert h'; clear h\n  {SIMP}\n"
                    f"  all_goals ({gens}; revert {rev}; revert {'hc; revert ' if condp else ''}l1 l2 l3 l4 l5; decide)\n")
         nombres.append(nm)
 
