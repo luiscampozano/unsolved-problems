@@ -826,3 +826,4 @@ Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ning
   - Cierre SEEC 2012–2016: de "−4,0 ± 2,6" pasa a **"−3,9 ± 2,6"**.
   - Las demás cifras citadas (tabla de tendencias, cierre 1993–2023, picos de El Niño, 31–46 mm/°C) no cambian al redondear.
 - Se actualizan los resultados guardados de f1, f1b, f1c y f2b, y se relanza la reproducción en Actions para confirmar que coincide entre procesadores.
+- Reproducción en GitHub Actions tras v13 (corrida 49342555596, 14-dic): **39/39 idénticos**, en otro procesador.
