@@ -117,7 +117,7 @@
     "IND": true,
     "T2>0": true,
     "E1": true,
-    "¬COND-L": false
+    "¬COND-L": true
    }
   }
  },

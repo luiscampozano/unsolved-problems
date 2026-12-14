@@ -42,7 +42,7 @@ for nombre, cuerpo in re.findall(r'noncomputable def (\w+) : Cred where\n(.*?)\n
     for neg, p in afirma:
         z = evalua(M.PRINCIPIOS[L2Z[p]][0], valores)
         esperado = not bool(neg)
-        detalle[('¬' if neg else '') + L2Z[p]] = z
+        detalle[('¬' if neg else '') + L2Z[p]] = (not z) if neg else z  # valor de la afirmación tal como la escribe Lean
         if z != esperado:
             fallos.append(f'cruce {nombre}: Lean afirma {"¬" if neg else ""}{p}, Z3 evalúa {z}')
     cruce[nombre] = {'valores': {k: str(v) for k, v in valores.items()}, 'principios': detalle}

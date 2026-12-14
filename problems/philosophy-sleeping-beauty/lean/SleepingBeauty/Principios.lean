@@ -34,6 +34,8 @@ structure Cred where
   wt2 : ℝ
   pm_nn : 0 ≤ pm
   pm_le : pm ≤ 1
+  pp_nn : 0 ≤ pp
+  pp_le : pp ≤ 1
   dh1_nn : 0 ≤ dh1
   dh2_nn : 0 ≤ dh2
   dt1_nn : 0 ≤ dt1
@@ -56,13 +58,14 @@ def NADA_SUENO : Prop := c.dh1 + c.dh2 = c.pm
 def MITAD : Prop := c.wh1 = 1/2
 /-- IND: P(T1) = P(T2). Elga 2000, p. 144; Lewis 2001, p. 173, (1). -/
 def IND : Prop := c.wt1 = c.wt2
-/-- SUEÑO-IND: P*(H1) = P*(H2) y P*(T1) = P*(T2). Ackermans 2026, §3.1. -/
+/-- SUEÑO-IND: P*(H1) = P*(H2) y P*(T1) = P*(T2). Ackermans 2026, §3.1, segunda ruta
+(indiferencia restringida de Elga 2004). -/
 def SUENO_IND : Prop := c.dh1 = c.dh2 ∧ c.dt1 = c.dt2
 /-- SUEÑO-INDEP: P*(H1) = P*(H)·P*(M). Ackermans 2026, §3.2. -/
 def SUENO_INDEP : Prop := c.dh1 = (c.dh1 + c.dh2) * (c.dh1 + c.dt1)
 /-- SUEÑO-H2>0: P*(H2) > 0. Ackermans 2026, §2.2. -/
 def SUENO_H2 : Prop := 0 < c.dh2
-/-- T2>0: P(T2) > 0. Halpern 2004/05, §3.1. -/
+/-- T2>0: P(T2) > 0. Halpern 2004, §1, p. 3 (darle 0 a e3 "seems quite unreasonable"). -/
 def T2_POS : Prop := 0 < c.wt2
 /-- COND-L: P⁺(H) = P(H | H1 ∨ T1). Lewis 2001, p. 173, (2). -/
 def COND_L : Prop := 0 < c.wh1 + c.wt1 ∧ c.pp * (c.wh1 + c.wt1) = c.wh1
@@ -177,6 +180,8 @@ noncomputable def tercerista : Cred where
   wh1 := 1/3; wt1 := 1/3; wt2 := 1/3
   pm_nn := by norm_num
   pm_le := by norm_num
+  pp_nn := by norm_num
+  pp_le := by norm_num
   dh1_nn := by norm_num
   dh2_nn := by norm_num
   dt1_nn := by norm_num
@@ -201,6 +206,8 @@ noncomputable def lewis_sin_nada_sueno : Cred where
   wh1 := 1/2; wt1 := 1/4; wt2 := 1/4
   pm_nn := by norm_num
   pm_le := by norm_num
+  pp_nn := by norm_num
+  pp_le := by norm_num
   dh1_nn := by norm_num
   dh2_nn := by norm_num
   dt1_nn := by norm_num
@@ -226,6 +233,8 @@ noncomputable def lewis_h2_cero : Cred where
   wh1 := 1/2; wt1 := 1/4; wt2 := 1/4
   pm_nn := by norm_num
   pm_le := by norm_num
+  pp_nn := by norm_num
+  pp_le := by norm_num
   dh1_nn := by norm_num
   dh2_nn := by norm_num
   dt1_nn := by norm_num
@@ -249,6 +258,8 @@ noncomputable def lewis_sin_cond_d : Cred where
   wh1 := 1/2; wt1 := 1/4; wt2 := 1/4
   pm_nn := by norm_num
   pm_le := by norm_num
+  pp_nn := by norm_num
+  pp_le := by norm_num
   dh1_nn := by norm_num
   dh2_nn := by norm_num
   dt1_nn := by norm_num
@@ -274,6 +285,8 @@ noncomputable def doble_mitad : Cred where
   wh1 := 1/2; wt1 := 1/4; wt2 := 1/4
   pm_nn := by norm_num
   pm_le := by norm_num
+  pp_nn := by norm_num
+  pp_le := by norm_num
   dh1_nn := by norm_num
   dh2_nn := by norm_num
   dt1_nn := by norm_num

@@ -5,10 +5,10 @@
   "NADA-SUEÑO": "Ackermans 2026 §2.1 (L1 aplicado al sueño)",
   "MITAD": "Lewis 2001 p.174 L2",
   "IND": "Elga 2000 p.144; Lewis 2001 p.173 (1)",
-  "SUEÑO-IND": "Ackermans 2026 §3.1 (indiferencia restringida de Elga)",
+  "SUEÑO-IND": "Ackermans 2026 §3.1, 2ª ruta (indiferencia restringida, Elga 2004)",
   "SUEÑO-INDEP": "Ackermans 2026 §3.2",
   "SUEÑO-H2>0": "Ackermans 2026 §2.2",
-  "T2>0": "Halpern 2004/05 §3.1",
+  "T2>0": "Halpern 2004 §1, p.3",
   "COND-L": "Lewis 2001 p.173 (2)",
   "E1": "Elga 2000 p.145; Lewis 2001 p.173 E1",
   "COND-D": "Ackermans 2026 §2.3 ec. (1)"
@@ -431,7 +431,11 @@
   "H-B  doble mitadista {AZAR,NADA-NUEVO,MITAD,IND,E1,T2>0} consistente": true,
   "H-C  {AZAR,NADA-SUEÑO,SUEÑO-H2>0,COND-D} ⊢ P(H)<1/2": true,
   "H-C  {AZAR,NADA-SUEÑO,SUEÑO-H2>0,COND-D,MITAD} inconsistente": true,
-  "H-C  §3 completo ⊢ P(H)=1/3": true,
+  "H-C  §3 completo ⊢ P(H)=1/3": true
+ },
+ "exploratorios": {
+  "Ruta simetría simple: {AZAR,NADA-SUEÑO,COND-D} + P*(M)=1/2 NO basta para P(H)=1/3": true,
+  "Ruta simetría simple + SUEÑO-INDEP ⊢ P(H)=1/3 (ahí §3.2 sí hace falta)": true,
   "H-C  SIN SUEÑO-INDEP: {AZAR,NADA-SUEÑO,SUEÑO-IND,COND-D} ⊢ P(H)=1/3": true,
   "H-C  SIN NADA-SUEÑO: {SUEÑO-IND,SUEÑO-INDEP,COND-D} ⊢ P(H)=1/3": false,
   "Escape lewisiano: {AZAR,NADA-SUEÑO,COND-D,MITAD,IND,COND-L,T2>0} (sin SUEÑO-H2>0 ni SUEÑO-IND) consistente": true,

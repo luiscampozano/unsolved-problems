@@ -8,9 +8,12 @@ Todo esto vale dentro del modelo finito de credibilidades sobre mundos centrados
 
 - **P1.** {IND, COND-L, E1} ⊢ P(H) = 1/3. Y {COND-L, E1, MITAD, T2>0} es inconsistente, sin usar la indiferencia. Teoremas `elga_tercio` y `choque_A'`.
 - **P2.** {MITAD, IND, COND-L} ⊢ P⁺(H) = 2/3. Teorema `lewis_dos_tercios`.
-- **P3.** El argumento de Ackermans (2026, §2) es válido: {AZAR, NADA-SUEÑO, SUEÑO-H2>0, COND-D} ⊢ P(H) < 1/2 (`ackermans_menor_mitad`). Su §3 da 1/3 **sin** la independencia del §3.2, que es consecuencia de la indiferencia del §3.1 (`indep_redundante`, `ackermans_tercio`).
+- **P3.** El argumento de Ackermans (2026, §2) es válido: {AZAR, NADA-SUEÑO, SUEÑO-H2>0, COND-D} ⊢ P(H) < 1/2 (`ackermans_menor_mitad`). Para su §3 ofrece dos rutas a P\*(M) = 1/2:
+  - por la **indiferencia restringida** (Elga 2004), el tercio sale **sin** la independencia del §3.2, que queda redundante (`indep_redundante`, `ackermans_tercio`);
+  - por **simetría simple**, la independencia del §3.2 **sí** hace falta (chequeo exploratorio de Z3).
+  Matiz agregado tras la auditoría de Gemini Hydrogen.
 - **P4.** El choque no necesita la moneda justa: {NADA-NUEVO, NADA-SUEÑO, SUEÑO-H2>0, COND-D} ⊢ P(T2) = 0. Teorema `ackermans_sin_azar`.
-- **P5.** Mapa completo de 12 principios: 25 choques mínimos y 20 posiciones coherentes máximas (Z3, los 4096 subconjuntos).
+- **P5.** Mapa completo de 12 principios. Todo lo que sigue vale **dentro de ese espacio formalizado**: la objeción de desanalogía y la racionalidad no ideal (RAEA, Ackermans §5) quedan fuera, ver O4. 25 choques mínimos y 20 posiciones coherentes máximas (Z3, los 4096 subconjuntos).
   - Para quien conserva NADA-NUEVO, MITAD, COND-L e IND (el lewisiano) hay exactamente tres salidas coherentes, cada una con su modelo en Lean: rechazar NADA-SUEÑO, rechazar COND-D, o rechazar a la vez SUEÑO-H2>0 y SUEÑO-IND. (SUEÑO-INDEP también queda fuera de esa salida, pero no pesa, por P3.)
   - La posición tercerista que acepta todo salvo NADA-NUEVO y MITAD es coherente.
 - **P6.** Las frecuencias 1/2 (por corrida) y 1/3 (por despertar) son ambas reales. Simulación con 10⁶ corridas.

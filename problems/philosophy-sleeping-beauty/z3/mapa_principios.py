@@ -45,10 +45,10 @@ PRINCIPIOS = {
     'NADA-SUEÑO':  (DH1 + DH2 == Pm, 'Ackermans 2026 §2.1 (L1 aplicado al sueño)'),
     'MITAD':       (WH1 == mitad, 'Lewis 2001 p.174 L2'),
     'IND':         (WT1 == WT2, 'Elga 2000 p.144; Lewis 2001 p.173 (1)'),
-    'SUEÑO-IND':   (And(DH1 == DH2, DT1 == DT2), 'Ackermans 2026 §3.1 (indiferencia restringida de Elga)'),
+    'SUEÑO-IND':   (And(DH1 == DH2, DT1 == DT2), 'Ackermans 2026 §3.1, 2ª ruta (indiferencia restringida, Elga 2004)'),
     'SUEÑO-INDEP': (DH1 == (DH1 + DH2) * (DH1 + DT1), 'Ackermans 2026 §3.2'),
     'SUEÑO-H2>0':  (DH2 > 0, 'Ackermans 2026 §2.2'),
-    'T2>0':        (WT2 > 0, 'Halpern 2004/05 §3.1'),
+    'T2>0':        (WT2 > 0, 'Halpern 2004 §1, p.3'),
     'COND-L':      (And(WH1 + WT1 > 0, Pp * (WH1 + WT1) == WH1), 'Lewis 2001 p.173 (2)'),
     'E1':          (Pp == mitad, 'Elga 2000 p.145; Lewis 2001 p.173 E1'),
     'COND-D':      (And(DH2 < 1, WH1 * (1 - DH2) == DH1, WT1 * (1 - DH2) == DT1,
@@ -103,7 +103,14 @@ def main():
         'H-C  {AZAR,NADA-SUEÑO,SUEÑO-H2>0,COND-D} ⊢ P(H)<1/2': implica(['AZAR', 'NADA-SUEÑO', 'SUEÑO-H2>0', 'COND-D'], WH < mitad),
         'H-C  {AZAR,NADA-SUEÑO,SUEÑO-H2>0,COND-D,MITAD} inconsistente': res[frozenset(['AZAR', 'NADA-SUEÑO', 'SUEÑO-H2>0', 'COND-D', 'MITAD'])] == 'unsat',
         'H-C  §3 completo ⊢ P(H)=1/3': implica(['AZAR', 'NADA-SUEÑO', 'SUEÑO-H2>0', 'COND-D', 'SUEÑO-IND', 'SUEÑO-INDEP'], WH == Q(1, 3)),
-        # Hallazgo a revisar: ¿hace falta la independencia (§3.2)?
+    }
+    exploratorios = {
+        # No pre-registrados: se agregaron tras ver F3 (desviación declarada en el diario, §9 y §10)
+        # Auditoría de Gemini Hydrogen (F5): Ackermans §3.1 da dos rutas a P*(M)=1/2.
+        'Ruta simetría simple: {AZAR,NADA-SUEÑO,COND-D} + P*(M)=1/2 NO basta para P(H)=1/3':
+            estado(['AZAR', 'NADA-SUEÑO', 'COND-D'], And(DH1 + DT1 == mitad, WH1 != Q(1, 3))) == 'sat',
+        'Ruta simetría simple + SUEÑO-INDEP ⊢ P(H)=1/3 (ahí §3.2 sí hace falta)':
+            estado(['AZAR', 'NADA-SUEÑO', 'COND-D', 'SUEÑO-INDEP'], And(DH1 + DT1 == mitad, WH1 != Q(1, 3))) == 'unsat',
         'H-C  SIN SUEÑO-INDEP: {AZAR,NADA-SUEÑO,SUEÑO-IND,COND-D} ⊢ P(H)=1/3': implica(['AZAR', 'NADA-SUEÑO', 'SUEÑO-IND', 'COND-D'], WH == Q(1, 3)),
         'H-C  SIN NADA-SUEÑO: {SUEÑO-IND,SUEÑO-INDEP,COND-D} ⊢ P(H)=1/3': implica(['SUEÑO-IND', 'SUEÑO-INDEP', 'COND-D'], WH == Q(1, 3)),
         # Salida lewisiana en la variante del sueño
@@ -115,9 +122,9 @@ def main():
 
     lewis = {'NADA-NUEVO', 'MITAD', 'COND-L', 'IND'}
     salidas = [sorted(set(NOMBRES) - c, key=NOMBRES.index) for c in mss if lewis <= c]
-    chequeos['P5  salidas del lewisiano: exactamente 3, todas rechazan E1'] = (
+    exploratorios['P5  salidas del lewisiano: exactamente 3, todas rechazan E1'] = (
         len(salidas) == 3 and all('E1' in s for s in salidas))
-    chequeos['P5  tercerista completo (rechaza solo NADA-NUEVO y MITAD) es una MSS'] = (
+    exploratorios['P5  tercerista completo (rechaza solo NADA-NUEVO y MITAD) es una MSS'] = (
         frozenset(set(NOMBRES) - {'NADA-NUEVO', 'MITAD'}) in mss)
 
     def ordenar(lista):
@@ -129,6 +136,7 @@ def main():
         'inconsistentes': len(unsat_), 'consistentes': len(sat_),
         'MUS': ordenar(mus), 'MSS': ordenar(mss),
         'chequeos': chequeos,
+        'exploratorios': exploratorios,
         'salidas_lewisianas_rechazan': sorted(salidas),
     }
     with open(os.path.join(SAL, 'f3_mapa.json'), 'w', encoding='utf-8') as f:
@@ -144,6 +152,8 @@ def main():
         lineas.append(f'{i+1}. rechaza {{{", ".join(fuera)}}}')
     lineas += ['', '## Chequeos del pre-registro', '']
     lineas += [f'- {"SÍ" if v else "NO"}: {k}' for k, v in chequeos.items()]
+    lineas += ['', '## Chequeos exploratorios (agregados después de ver F3; no pre-registrados)', '']
+    lineas += [f'- {"SÍ" if v else "NO"}: {k}' for k, v in exploratorios.items()]
     with open(os.path.join(SAL, 'f3_mus_mss.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lineas) + '\n')
     print('\n'.join(lineas))

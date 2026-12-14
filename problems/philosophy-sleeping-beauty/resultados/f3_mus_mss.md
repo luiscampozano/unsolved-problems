@@ -66,6 +66,11 @@ Subconjuntos revisados: 4096 · consistentes: 3187 · inconsistentes: 909
 - SÍ: H-C  {AZAR,NADA-SUEÑO,SUEÑO-H2>0,COND-D} ⊢ P(H)<1/2
 - SÍ: H-C  {AZAR,NADA-SUEÑO,SUEÑO-H2>0,COND-D,MITAD} inconsistente
 - SÍ: H-C  §3 completo ⊢ P(H)=1/3
+
+## Chequeos exploratorios (agregados después de ver F3; no pre-registrados)
+
+- SÍ: Ruta simetría simple: {AZAR,NADA-SUEÑO,COND-D} + P*(M)=1/2 NO basta para P(H)=1/3
+- SÍ: Ruta simetría simple + SUEÑO-INDEP ⊢ P(H)=1/3 (ahí §3.2 sí hace falta)
 - SÍ: H-C  SIN SUEÑO-INDEP: {AZAR,NADA-SUEÑO,SUEÑO-IND,COND-D} ⊢ P(H)=1/3
 - NO: H-C  SIN NADA-SUEÑO: {SUEÑO-IND,SUEÑO-INDEP,COND-D} ⊢ P(H)=1/3
 - SÍ: Escape lewisiano: {AZAR,NADA-SUEÑO,COND-D,MITAD,IND,COND-L,T2>0} (sin SUEÑO-H2>0 ni SUEÑO-IND) consistente

@@ -375,3 +375,14 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
   - `GUIA-AUDITORIA.md` trae 4 pruebas de sabotaje;
   - el prompt para Gemini Hydrogen está en el Project: `claude/prompt-gemini-auditoria-bella-durmiente.md`.
 - **Pendiente:** la auditoría de Gemini Hydrogen. Después vienen la respuesta punto por punto y la publicación, que hace la sesión de Zenodo.
+
+## 10. Auditoría de Gemini Hydrogen y respuesta (17:21–)
+
+- **Informe:** `auditoria/2026-12-14-gemini-hydrogen.md`. Aprobado con observaciones menores: de 26 afirmaciones, 19 correctas, 6 dudosas y 1 incorrecta.
+- **Respuesta punto por punto:** `auditoria/RESPUESTA.md`. Comprobé cada observación antes de corregir, y todas resultaron ciertas.
+- **Desviaciones que faltaba declarar** (señaladas por la auditoría, I3):
+  1. **PE y UN-ESPACIO** (Luna) estaban en la tabla de 16 principios y en H-D, pero **no entraron** al mapa de Z3. No son restricciones sobre las credibilidades de una sola Bella, sino sobre la estructura del espacio de probabilidad. H-D se trató aparte con `luna_nucleo` y quedó parcial.
+  2. **Los chequeos agregados después de ver F3 no estaban pre-registrados.** Son: "P5 exactamente 3 salidas" (16:40), "tercerista completo es MSS", "SIN SUEÑO-INDEP", "SIN NADA-SUEÑO", los dos del escape lewisiano y, desde ahora, los dos de la "ruta de simetría simple". `mapa_principios.py` los reporta en una sección aparte, "exploratorios".
+- **Cita corregida:** T2>0 pasa a Halpern 2004, §1, p. 3 (antes decía §3.1, por error). Ese mismo pasaje ya observaba en prosa lo que aquí es `choque_A'`, y ahora se le reconoce.
+- **Matiz sobre Ackermans:** la independencia del §3.2 sobra solo en la ruta de la indiferencia (Elga 2004), no en la de simetría simple. Lo confirman dos chequeos exploratorios de Z3.
+- **Verificación tras los cambios:** Lean recompila con 19 teoremas y 0 `sorry`, incluidas las cotas nuevas de `pp`. Los conteos de Z3 no cambian (4096; 25 MUS; 20 MSS). El cruce y los 8 sabotajes pasan.

@@ -4,7 +4,11 @@
 #      SIN_LEAN=1 bash reproducir.sh (solo Z3 y simulación, ~30 s)
 set -euo pipefail
 cd "$(dirname "$0")"
-pip install -q z3-solver==5.4.1.0 numpy==2.5.3 2>/dev/null || true
+# Versiones con que se generaron los resultados: z3-solver 5.4.1.0, numpy 2.5.3.
+# La auditoría reprodujo 0 diferencias también con z3-solver 5.5.0.0 y numpy 2.1.3.
+if ! python3 -c "import z3, numpy" 2>/dev/null; then
+  pip install -q z3-solver==5.4.1.0 numpy==2.5.3
+fi
 for f in z3/mapa_principios.py z3/cruce_lean_y_sabotaje.py sim/frecuencias.py; do
   echo "== $f"; python3 -I "$f" > /dev/null
 done
