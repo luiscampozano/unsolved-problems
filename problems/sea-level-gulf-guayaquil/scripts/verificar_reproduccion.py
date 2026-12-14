@@ -35,6 +35,13 @@ for f in sorted(ORIG.glob("*")):
             oks = [comparar(A[c].values, B[c].values) for c in A.columns if c in B.columns]
             ok = all(o for o, _ in oks) and list(A.columns) == list(B.columns)
             msg = "; ".join(m for o, m in oks if not o)
+            if not ok:  # detalle: hasta 6 celdas distintas (guardado → nuevo)
+                det = []
+                for c in A.columns:
+                    if c in B.columns and A[c].dtype.kind in "fiu" and B[c].dtype.kind in "fiu" and len(A) == len(B):
+                        bad = ~np.isclose(A[c].astype(float), B[c].astype(float), rtol=0.005, atol=0.01, equal_nan=True)
+                        det += [f"fila {i} {c}: {A[c].iloc[i]} → {B[c].iloc[i]}" for i in np.where(bad)[0]]
+                msg += " | " + "; ".join(det[:6])
         elif f.suffix == ".json":
             A, B = json.loads(f.read_text()), json.loads(g.read_text())
             claves = [k for k in A if k not in ("minutos", "errores_ejemplo")]
