@@ -628,3 +628,21 @@ Luis entregó altimetría **C3S vDT2021** (no CMEMS L4), diaria, de 1993-01 a 20
    - En la ventana completa no hay GNSS contemporáneo: se reporta el VLM estimado sin "cierre".
    - Regla de cierre: |VLM_est − VLM_GNSS| ≤ 2·√(σ₁² + σ₂²).
 6. **Limitación declarada:** el DUACS quita el efecto de presión y viento (DAC) y el mareógrafo no; no se corrige. Se espera un efecto pequeño en tendencias.
+
+### Resultados F2 — cierre (`scripts/f2b_cierre_c3s.py` → `results/f2b_*`; `scripts/f2c_escalon_sismo.py`)
+En mm/año. Suelo estimado = tendencia(altimetría − mareógrafo), positivo = sube; ±1σ para el suelo y IC 95 % para las tendencias.
+
+| Sitio | Ventana | Altimetría | Mareógrafo | Suelo estimado | GNSS | ¿Cierra (2σ)? |
+|---|---|---|---|---|---|---|
+| La Libertad | 1993–2023 | +2,4 (±2,1) | +3,3 (±2,3) | **−0,9 ± 0,5** | (no hay GNSS contemporáneo) | — |
+| La Libertad | dic-2012 a mar-2016 | | | −4,0 ± 2,6 | SEEC −1,5 ± 1,1 | sí |
+| La Libertad | may-2016 a abr-2022 | | | −0,5 ± 1,2 | SEEC +2,9 ± 1,4 | sí, justo (diferencia 3,4; límite 3,6) |
+| Santa Cruz | 1993–2023 | +2,2 (±2,4) | +2,1 (±2,8) | +0,1 ± 0,4 | — | — |
+| Santa Cruz | 2003–2022 | | | 0,0 ± 0,6 | GLPS −1,1 ± 0,5 | sí |
+| Santa Cruz | nov-2012 a abr-2022 | | | −0,6 ± 0,6 | GLPS −1,1 ± 0,3 | sí |
+
+- **Cierra en todas las ventanas con GNSS** (también con la media de 1° y con Baltra-B en lugar de Santa Cruz; ver CSV).
+- **Balance de La Libertad 1993–2023:** el mar sube +2,4 mm/año respecto al centro de la Tierra (satélite), el suelo del mareógrafo baja −0,9 ± 0,5 mm/año, y para la costa el mar sube +3,3 mm/año. Los números cuadran: 2,4 + 0,9 ≈ 3,3.
+- **Tensión:** después del sismo de 2016, SEEC indica que el suelo sube 2,9 mm/año, pero el mareógrafo frente al satélite da −0,5 ± 1,2. Cierra solo en el límite. Posibles causas: SEEC (sobre un edificio, a 400 m) no se mueve igual que el muelle del mareógrafo, o la serie posterior al sismo es corta (6 años, con El Niño 2023 al final).
+- **Escalón en el sismo (descriptivo, no pre-registrado como prueba):** la diferencia altimetría − mareógrafo en La Libertad sube 13,5 ± 5,9 mm (12 meses a cada lado) o 7,3 ± 4,0 mm (24 meses) entre antes y después de abril de 2016. En Santa Cruz, que sirve de control lejano, no cambia (+2,9 ± 6,6 y −1,0 ± 4,5 mm). Es compatible con un levantamiento cosísmico del mareógrafo de alrededor de 1 cm, pero sugerente, no concluyente.
+- **Consecuencia para Guayaquil:** la tendencia "de fondo" del océano frente a Ecuador en 1993–2023 es de unos 2,4 mm/año, con IC ±2,1. El resto del ascenso que ve cada lugar depende de su propio suelo.

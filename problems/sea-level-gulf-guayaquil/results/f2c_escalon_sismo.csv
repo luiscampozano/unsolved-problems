@@ -1,0 +1,7 @@
+serie,meses_cada_lado,escalon_mm,error_estandar_mm,n_antes,n_despues
+La Libertad|sla_m,12,13.5,5.9,12,12
+La Libertad|sla_m,24,7.3,4.0,24,24
+La Libertad|sla_media_1grado_m,12,11.7,5.7,12,12
+La Libertad|sla_media_1grado_m,24,5.7,3.9,24,24
+Santa Cruz|sla_m,12,2.9,6.6,12,12
+Santa Cruz|sla_m,24,-1.0,4.5,24,24
