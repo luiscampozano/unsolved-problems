@@ -1,0 +1,42 @@
+# Problema del tranvía (ética, "formalizar para resolver"): compila Lean y corre Z3 + el mapa en Python.
+# Tope: 4 máquinas a la vez para este problema (regla de Luis). No comparte archivos con otros workflows.
+name: etica-tranvia
+on:
+  workflow_dispatch:
+  push:
+    paths: ['problems/ethics-trolley/**', '.github/workflows/etica-tranvia.yml']
+concurrency:
+  group: etica-tranvia
+  cancel-in-progress: false
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      max-parallel: 4
+      matrix:
+        parte: [lean, z3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.parte == 'z3'
+        with: {python-version: '3.12'}
+      - name: Z3 y mapa
+        if: matrix.parte == 'z3'
+        working-directory: problems/ethics-trolley
+        run: |
+          pip install z3-solver
+          if ls z3/f*.py >/dev/null 2>&1; then for f in z3/f*.py; do python3 -I $f; done; else echo "sin scripts Z3 todavía"; fi
+      - name: Lean + Mathlib (caché precompilada)
+        if: matrix.parte == 'lean'
+        working-directory: problems/ethics-trolley/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+          lake build
+          { echo 'import Tranvia'; while read -r n; do [ -n "$n" ] && echo "#print axioms $n"; done < teoremas.txt; } > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.out
+          ! grep -q sorryAx /tmp/ax.out
+          ! grep -rn --include=*.lean -w sorry Tranvia Tranvia.lean
+          echo "TEOREMAS: $(grep -c 'depends on axioms' /tmp/ax.out)"
