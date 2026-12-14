@@ -1,0 +1,49 @@
+# Paradoja de Fitch (filosofía, "formalizar para resolver"): compila Lean 4 (sin Mathlib), corre Z3 y, si hay teorías, Isabelle.
+# Tope: 4 máquinas a la vez para este problema (regla de Luis). No comparte archivos con filosofia-sb.yml ni filosofia-newcomb.yml.
+name: filosofia-fitch
+on:
+  workflow_dispatch:
+  push:
+    paths: ['problems/philosophy-fitch-knowability/**', '.github/workflows/filosofia-fitch.yml']
+concurrency:
+  group: filosofia-fitch
+  cancel-in-progress: false
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        parte: [lean, z3, isabelle]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.parte == 'z3'
+        with: {python-version: '3.12'}
+      - name: Z3
+        if: matrix.parte == 'z3'
+        working-directory: problems/philosophy-fitch-knowability
+        run: |
+          pip install z3-solver==5.4.1.0
+          if ls z3/*.py >/dev/null 2>&1; then for f in z3/*.py; do echo "== $f"; python3 -I $f; done; else echo "sin scripts Z3 todavía"; fi
+      - name: Lean 4 (sin Mathlib)
+        if: matrix.parte == 'lean'
+        working-directory: problems/philosophy-fitch-knowability/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH=$HOME/.elan/bin:$PATH
+          lake build
+          { echo 'import Fitch'; while read -r n; do [ -n "$n" ] && echo "#print axioms $n"; done < teoremas.txt; } > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.out
+          ! grep -q sorryAx /tmp/ax.out
+          ! grep -rn --include=*.lean -w sorry Fitch Fitch.lean
+      - name: Isabelle/HOL (Nitpick), segundo motor
+        if: matrix.parte == 'isabelle'
+        working-directory: problems/philosophy-fitch-knowability/isabelle
+        run: |
+          if ! ls *.thy >/dev/null 2>&1; then echo "sin teorías Isabelle todavía"; exit 0; fi
+          curl -sSfL https://isabelle.in.tum.de/dist/Isabelle2025_linux.tar.gz -o /tmp/isa.tgz
+          tar -xzf /tmp/isa.tgz -C /tmp
+          /tmp/Isabelle2025/bin/isabelle build -v -D .

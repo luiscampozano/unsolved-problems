@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "fitch",
+ "options": {},
+ "name": "Fitch",
+ "isModule": false,
+ "importArts":
+ {"Fitch.Basico":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Basico.olean"]]},
+ "dynlibs": []}

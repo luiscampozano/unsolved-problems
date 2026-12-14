@@ -1,0 +1,30 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["f99135e73c44add3.olean"],
+  "m": false,
+  "i": "21a4186623e451a6.ilean",
+  "c": "420e8bb0f0dc198b.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch/Basico.lean -o /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Basico.olean -i /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Basico.ilean -c /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch/Basico.c --setup /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch/Basico.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["fitch/Fitch:extraDep", [["@fitch:extraDep", "00000000000006bb"]]],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "0051240b7c23c453"],
+  ["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch/Basico.lean",
+   "e064b6fc5d6e6020"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Fitch.Basico", "d866fe122e8798f0"],
+  ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "3c3b1e826c213485"}
