@@ -1,0 +1,43 @@
+# Guía de auditoría — paradoja de Fitch
+
+**Cómo reproducir:** `./reproducir.sh`, dentro de esta carpeta. Necesita elan (Lean 4.33.1) y Python con `z3-solver==5.4.1.0`.
+- El script regenera todos los resultados de Z3 y los archivos de Lean generados.
+- Compila Lean, revisa los axiomas de cada teorema de `lean/teoremas.txt` y falla si hay `sorry` o si algún resultado cambia respecto a lo guardado en git.
+- Debe terminar en "OK: todo reproduce idéntico (64 teoremas revisados, sin sorry)".
+
+El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.github/workflows/filosofia-fitch.yml`.
+
+## Afirmaciones a auditar
+
+| ID | Afirmación | Respaldo |
+|---|---|---|
+| F1 | KP + K factivo ⊢ omnisciencia (lógica clásica), en Kripke y en la forma de la SEP (A–D) | `Kripke.fitch`, `General.fitch_sep`; Isabelle `fitch` |
+| F2 | Sin lógica clásica solo se obtiene p → ¬¬Kp; la prueba no usa ningún axioma | `Kripke.fitch_intuicionista` |
+| F3 | KP + ∃p (p ∧ ¬Kp) es inconsistente aun sin lógica clásica | `Kripke.kp_nono_inconsistentes` |
+| F4 | Teorema 5 | `Kripke.teorema5`; Isabelle `teorema5` |
+| F5 | (C) + (D) solo aportan ◇⊥ = ⊥; con {A, B, ◇⊥=⊥, KP, clásica} basta | `General.CD_implica_DiaBot`, `General.fitch_minimo` |
+| F6 | Cada pieza A, B, C, D, KP y CL es necesaria | `z3/menu_piezas.py`; `Contramodelos.cert_sin_*` |
+| F7 | Salida de Fan: contramodelo publicado (local) y otro con KP global | `Salidas.fan_*`, `Salidas.fanG_*`; `z3/fan_global.py`; Nitpick `fan_global_sin_omnisciencia` |
+| F8 | Paraconsistente: no funciona en LP de 3 valores; sí desde 5 valores | `z3/paraconsistente.py`; `General.kp_sin_ignorancia_total`; `Paraconsistente.cert_paraconsistente` |
+| F9 | Williamson (D6) y la réplica de Tennant son ambos válidos | `Venganzas.williamson_valido`, `Venganzas.tennant_replica`; Isabelle `williamson_valido` |
+| F10 | Brogaard y Salerno (D7) es válido y la restricción cartesiana no lo bloquea | `Venganzas.brogaard_salerno`, `Venganzas.kp_cartesiana_si_p`; Isabelle `brogaard_salerno` |
+| F11 | Idealización (D8): válida sin lógica clásica; LSK y Fan la bloquean | `Agentes.idealizacion_*`; `Idealizacion.*`; `z3/idealizacion.py` |
+| F12 | Humberstone (D9): válido; Fan lo bloquea | `Agentes.humberstone`, `Agentes.fh_*`; `z3/fan_humberstone.py` |
+| F13 | LSK (Wójcik): corrección de la condición de marco, modelo con NonO | `Estable.*` |
+| F14 | Tennant con sintaxis, acotado (profundidad ≤ 3, una letra) | `z3/tennant_sintactico.py`; `Kripke.moore_variante_no_se_sabe` |
+
+## Sabotajes probados (14-dic-2026)
+
+1. **Quitar KP de la búsqueda de Z3** (comentar `s.add([le(x, Dx(K(x))) ...])` en `z3/menu_piezas.py`). Resultado: `reproducir.sh` falla, porque Lean ya no puede certificar los contramodelos regenerados. **Detectado.**
+2. **Romper un paso de la prueba** (en `Kripke.moore_no_se_sabe`, reemplazar la última línea por `exact hw.1.elim`). Resultado: Lean no compila. **Detectado.**
+
+## Qué revisar con más cuidado
+
+- **Fidelidad:** `textos/citas.md` marca cada fórmula como DIRECTA o INDIRECTA. Las indirectas (vía la SEP) son las de Fitch, Tennant, Dummett, Williamson, Edgington, Beall, Kvanvig y Brogaard y Salerno.
+- **Lectura semántica de "cartesiana"** (`Salidas.CartesianaEnModelo`): es una aproximación. La versión con sintaxis está acotada.
+- **Desviaciones después de ver datos,** fechadas en el diario:
+  - `fan_global.py`;
+  - el rango de cadenas en `paraconsistente.py`;
+  - las condiciones de no trivialidad en `idealizacion.py`;
+  - `tennant_sintactico.py`.
+- La interpretación (a), (b) o (c) está en `textos/clasificacion.md` y **no** está probada.

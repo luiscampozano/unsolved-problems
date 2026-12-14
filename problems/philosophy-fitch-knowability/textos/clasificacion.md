@@ -1,0 +1,45 @@
+# F8 — Clasificación (a), (b) o (c): **INTERPRETACIÓN**, separada de lo probado
+
+Borrador del 14-dic-2026, sesión 2. Lo que está **probado** está en `lean/` y en `resultados/matriz.md`.
+Este documento **argumenta**: ninguna frase de aquí es un teorema. Cada afirmación remite al teorema en que se apoya.
+
+## 1. Nivel 1: la prueba de Fitch → (a), resuelto
+
+- La prueba es válida en la lectura de la SEP (`Kripke.fitch`, `General.fitch_sep`) y lo confirma un segundo motor (Isabelle, `isabelle/Fitch_Kripke.thy`, cuando compile).
+- Queda resuelto, además, **qué usa exactamente**:
+  - distribución de K;
+  - factividad, solo en la forma K¬Kp ⊢ ¬Kp;
+  - "lo imposible no es posible" (◇⊥ = ⊥);
+  - KP sin restricciones;
+  - lógica clásica, solo en el último paso.
+- Cada pieza es necesaria (`Contramodelos.cert_sin_*`).
+- Ninguna salida puede decir que la prueba "tiene un error": todas tienen que negar una de esas piezas o cambiar su significado.
+
+## 2. Nivel 2: qué hacer con la prueba → (c), elección entre definiciones igual de coherentes
+
+Argumento:
+1. Varias salidas **pasan D1** con modelos certificados: intuicionista (con ¬∀), paraconsistente (con al menos 5 valores), estable (LSK), dominio restringido (Fan), actualidad (Edgington), no rigidez (Kvanvig), dinámica para hechos y Tennant (aproximación y versión acotada). Ninguna es incoherente.
+2. Cada una paga un precio distinto, y la matriz lo hace visible (`resultados/matriz.md`):
+   - la intuicionista no puede decir ∃p (p ∧ ¬Kp) y cae ante la idealización;
+   - las restricciones (Tennant, Dummett, LSK, Fan, dinámica) pierden la generalidad de KP;
+   - Edgington y Kvanvig vuelven trivial el conocimiento de lo actual;
+   - la paraconsistente necesita más de dos grados de falsedad.
+3. Los precios son **incomparables** sin un criterio externo: ¿qué vale más, la lógica clásica o la generalidad de KP? El computador no puede decidir eso.
+4. En al menos un punto la disputa se reduce **literalmente** a una definición: Williamson contra Tennant. Los dos argumentos son válidos (`williamson_valido`, `tennant_replica`), y el veredicto depende de si "cartesiana" significa consistencia lógica o consistencia necesaria. Es el análogo exacto del "colapso modal" de Gödel/Scott: el computador no elige, pero señala con precisión la bifurcación.
+
+## 3. Lo que se cae (resultados (a) negativos dentro del mapa)
+
+- **La salida por tipos en una semántica extensional** colapsa (`tipos_colapso_extensional`). Para funcionar necesita proposiciones hiperintensionales o un dominio restringido, y entonces es la salida de Fan con otro nombre.
+- **La lectura dinámica irrestricta** no salva KP (`din_kp_irrestricta_falla`). Solo sobrevive restringida a hechos.
+- **La salida paraconsistente en la LP mínima** no da ignorancia de verdades ordinarias (Z3 más `kp_sin_ignorancia_total`).
+- **La intuicionista no escapa de la idealización** (`idealizacion_venganza`, sin lógica clásica), como sostienen Florio y Murzi.
+
+## 4. ¿Hay algo de (b)?
+
+Sí, en un punto: si la elección entre la salida de Fan (dominio de proposiciones no cerrado bajo ∧) y las demás depende de **qué son las proposiciones**, eso es una pregunta de metafísica de las proposiciones. No se resuelve con lógica.
+
+## 5. Advertencias
+
+- Las citas de textos de pago son indirectas (SEP).
+- La versión fiel de Tennant está acotada (§16 del diario).
+- Capacidad (Fara, Fuhrmann) y la versión sintáctica de Dummett no están formalizadas.
