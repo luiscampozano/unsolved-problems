@@ -147,9 +147,9 @@ theorem H2a :
   · norm_num [condFC, PC, tablaPura]
   · norm_num [condFC, PC, tablaPura]
   · intro y g hg
-    cases y <;> cases g <;> norm_num [condCF, PF, PC, tablaPura] at hg ⊢
+    cases y <;> cases g <;> simp_all [condCF, PF, PC, tablaPura]
   · rintro ⟨y, g, hy, hne⟩
-    cases y <;> cases g <;> norm_num [condFC, PF, PC, tablaPura] at hy hne
+    cases y <;> cases g <;> simp_all [condFC, PF, PC, tablaPura]
 
 /-- H-2b: con elección mixta (zAB, zB > 0) y exactitud α > 1/2, la premisa (5) es falsa.
 Es decir: en el caso mixto la incompatibilidad que afirma [LZ] sí se da. -/
@@ -185,6 +185,7 @@ theorem H1_identidad (a b c d : ℚ) (hAB : 0 < a + b) (hB : 0 < c + d) :
   have e2 : (c + d) * ((0 * c + 1000000 * d) / (c + d)) = 0 * c + 1000000 * d := by
     field_simp
   rw [e1, e2]
+  ring
 
 /-- El −40 del ejemplo de Jeffrey (nota 6 de [LZ]) no es la UE de ninguna estrategia mixta:
 toda mezcla de −10 y −30 queda entre −30 y −10. -/
