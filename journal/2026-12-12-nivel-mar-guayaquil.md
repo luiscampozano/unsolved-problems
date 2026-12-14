@@ -759,3 +759,9 @@ El objetivo es ver qué definición se acerca a los 40 cm reportados.
 | **Samborondón** | **−9,3** |
 | Foco La Puntilla (3,7 km²) | −10,4 |
 | Focos del suroeste, margen del Estero Salado | −7,0 a −7,4 |
+
+### Pre-registro v10 (descriptivo, escrito antes de calcular): series de tiempo por zona
+- Para cada marco y cada zona (las cajas de `f3f`) y por cada interferograma: mediana del desplazamiento LOS en los píxeles fiables de la zona, menos la mediana de la referencia común (igual que en M7b).
+- Serie temporal por fecha con la inversión SBAS clásica (mínimos cuadrados de incrementos entre fechas consecutivas, primera fecha = 0, sin regularización). Si la red tiene componentes desconectadas, se usa la componente más grande.
+- Se reporta la curva de desplazamiento acumulado por zona y geometría y la pendiente lineal. Se compara con la velocidad de `f3e`; deberían coincidir.
+- Solo se mira si la subsidencia es aproximadamente lineal o tiene saltos. No cambia ninguna cifra principal.
