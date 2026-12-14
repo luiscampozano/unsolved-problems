@@ -1,5 +1,7 @@
 # Revisión honesta — qué está hecho y qué no
 
+**Actualizado 2026-12-14:** reproducción completa en GitHub Actions 23/23 sin diferencias; prueba de sabotaje detectada; paper ES/EN en borrador; guía de auditoría lista. Falta la auditoría de Gemini Hydrogen.
+
 Estado al final de la sesión 2 (2026-12-12). Diario: `journal/2026-12-12-nivel-mar-guayaquil.md`.
 
 ## Hecho (calculado, con script y datos públicos en el repo)

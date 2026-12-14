@@ -697,3 +697,6 @@ Mediana vertical por zona, en mm/año, **relativa al núcleo urbano coherente**:
 - Versiones de librerías fijadas en `requirements.txt`.
 - `GUIA-AUDITORIA.md`: 13 afirmaciones con su script y archivo, puntos a revisar y lo que el trabajo NO afirma.
 - **Paper (sesión 5):** borrador completo ES y EN (`paper/main_es.tex`, `paper/main.tex`; 9 páginas cada uno; 4 figuras de `results/`; 19 referencias). Los DOI se verificaron uno por uno contra Crossref, DataCite o doi.org.
+- **Reproducción en GitHub Actions** (corrida 49323231931, máquina limpia, desde los datos crudos y el Release): **23/23 archivos idénticos**, 0 diferencias.
+- **Prueba de sabotaje:** en una copia aparte del proyecto se subió +300 mm un solo mes de La Libertad (2010-01). El verificador marcó como `DIFIERE` los 4 archivos que recalcula `f1_tendencias.py` (tendencias, anomalías, eventos, escalones). La verificación detecta cambios en los datos.
+- Prompt de auditoría para Gemini Hydrogen guardado en el proyecto de Claude (`claude/prompt-gemini-auditoria-nivel-mar.md`).
