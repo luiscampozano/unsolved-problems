@@ -736,3 +736,10 @@ El objetivo es ver qué definición se acerca a los 40 cm reportados.
 - La cifra baja de M4 (15 cm) se debe sobre todo a que la tendencia de la ventana completa (5,3 mm/año) está inflada por los escalones de dátum. Extrapolada a 2026, sube la línea base.
 - Para eventos recientes, la base 1993–2024 (`f1c`) es la más adecuada; está reportada como sensibilidad.
 - Con definiciones simples se llega a 25–33 cm. Los 40 cm del ERFEN pueden venir de otra climatología, de otra estación costera o de valores diarios u horarios máximos. **No se puede reproducir con los datos públicos de La Libertad**, y queda dicho.
+
+### Pre-registro v9 (escrito antes de calcular): radar relativo → absoluto con GUEC
+- SIRGAS2022 incluye **GUEC** (sur de Guayaquil, 2,2717° S, 79,9040° O), con −2,09 ± 0,61 mm/año (2014-10 a 2019-05) y −2,09 ± 0,78 (2019-05 a 2020-09). Se solapa con el radar 2016–2026.
+- **Ancla:** desplazamiento = v_GUEC − mediana(v_radar,rel) en una ventana de 5 × 5 píxeles (~550 m) centrada en GUEC, con píxeles fiables (v7b).
+- Absoluto = relativo + desplazamiento. Incertidumbre del ancla = √(σ_GUEC² + (1,4826·MAD/√n)²).
+- **Control independiente:** el valor absoluto resultante en GYEC se compara con su GNSS de 2008–2014 (−1,79 ± 0,72). No es contemporáneo, así que solo es indicativo.
+- **Supuesto declarado:** el monumento de GUEC se mueve como el terreno de los píxeles de su entorno y el ritmo de 2014–2020 vale para 2016–2026.
