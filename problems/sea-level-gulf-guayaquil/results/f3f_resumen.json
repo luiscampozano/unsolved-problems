@@ -1,0 +1,13 @@
+{
+ "desplazamiento_solape_desc_norte_menos_sur_LOS": 0.8566707223653793,
+ "pixeles_solape": 7800,
+ "pixeles_con_vertical": 18449,
+ "vertical_global_p10_p50_p90": [
+  -5.151978552784916,
+  -0.16151619491043173,
+  4.716229477680736
+ ],
+ "GYEC_vertical_radar_relativo_5x5": 0.15670329082545043,
+ "GYEC_pixeles": 25,
+ "GYEC_gnss_2008_2014": -1.79
+}

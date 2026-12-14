@@ -664,3 +664,28 @@ En mm/año. Suelo estimado = tendencia(altimetría − mareógrafo), positivo = 
    - mapa;
    - comparación con GYEC, sabiendo que GYEC es de 2008–2014 y el radar de 2016–2026, y que ambos están en marcos de referencia distintos: relativo frente a absoluto.
 6. **Durán** se reporta, pero se marca como no confiable si los dos marcos descendentes difieren en más de 10 mm/año LOS en esa zona.
+
+### Resultados F3 — velocidad vertical (`scripts/f3f_vertical.py` → `results/f3f_*`)
+- Mosaico descendente: el desplazamiento norte − sur en el solape es +0,9 mm/año LOS (7.800 píxeles). Cerca de 0, como se esperaba.
+- 18.449 píxeles con velocidad vertical (unos 110 m cada uno).
+- **Filtro v7b (agregado DESPUÉS de ver los datos; motivo declarado):**
+  - Apareció un foco de −60 mm/año en el suroeste (2,238° S, 79,923° O) que solo veía la ascendente, con 97 interferogramas y error de ±52 mm/año. La descendente, con 467, daba +2,6 ± 6.
+  - Se añadió como filtro de fiabilidad: error vertical ≤ 5 mm/año y mismo signo en ambas geometrías cuando |LOS| > 3 mm/año.
+  - Se reportan las dos versiones (`f3f_zonas.csv`). El filtro no cambia ninguna zona confiable; solo elimina ese artefacto y Durán.
+
+Mediana vertical por zona, en mm/año, **relativa al núcleo urbano coherente**:
+
+| Zona | Sin filtro | Con filtro v7b | Píxeles | ¿Confiable (regla v7.6)? |
+|---|---|---|---|---|
+| Sur (Guasmo/Trinitaria aprox.) | −1,2 | −1,0 | 2.555 / 2.419 | sí |
+| Centro | +0,4 | +0,4 | 610 | sí |
+| Norte (Urdesa/Kennedy aprox.) | 0,0 | 0,0 | 1.869 | sí |
+| **Samborondón (La Puntilla aprox.)** | **−9,1** | **−9,1** | 504 | sí |
+| Durán | +16,9 | (19 px) | 1.472 | **no**: los dos marcos descendentes discrepan en 35 mm/año |
+
+**Focos de hundimiento** (descriptivo: grupos conectados de ≥ 20 píxeles fiables con < −5 mm/año; `f3f_focos.csv`):
+1. Samborondón, alrededor de 2,036° S, 79,869° O: 3,7 km², mediana −10,2 mm/año (p10 −15,4).
+2. Suroeste de Guayaquil, en la margen del Estero Salado (2,219° S, 79,941° O y 2,218° S, 79,925° O): 2,9 + 2,5 km², alrededor de −7 mm/año. Concuerda en lugar y signo con la zona "Suroeste de Guayaquil" de Cuervas-Mons et al. (2021, Envisat 2003–05).
+3. Focos menores al norte de Samborondón y cerca de Durán (0,3–1 km²).
+
+**Sobre GYEC:** el radar da +0,2 mm/año en GYEC respecto al núcleo; es lógico, porque GYEC está dentro del núcleo de referencia. GNSS 2008–2014 da −1,8 mm/año absoluto. **Si** ese hundimiento del núcleo siguiera igual en 2016–2026 (supuesto no verificable sin GNSS contemporáneo), los valores absolutos serían unos 1,8 mm/año más negativos: Samborondón alrededor de −11 mm/año.
