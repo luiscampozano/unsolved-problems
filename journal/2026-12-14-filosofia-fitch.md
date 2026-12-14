@@ -473,3 +473,20 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 **Desviaciones:**
 - La búsqueda paraconsistente recorre cadenas de 3 a 9 valores en vez de solo LP. Se decidió después de ver que LP daba "unsat" y se declara.
 - Que no exista modelo en LP (para todo N con d = 1) lo dice Z3 y lo explica el teorema general `kp_sin_ignorancia_total`. No hay un certificado de Lean caso por caso.
+
+## 15. F5 — Venganzas con agentes y matriz de costos (17:35–17:45)
+
+**Archivos:** `lean/Fitch/Agentes.lean`, `lean/Fitch/Idealizacion.lean`, `z3/fan_humberstone.py`, `z3/idealizacion.py` y `resultados/matriz.md` (la matriz salida × pregunta).
+
+- **D8, idealización (Florio y Murzi 2009, §3):**
+  - el paso (4) y la venganza son válidos **sin lógica clásica** (`idealizacion_insabible` y `idealizacion_venganza`, sin axiomas). La salida intuicionista **no** la evita, como sostienen los autores;
+  - Z3 + Lean muestran que **LSK** y **Fan** sí la bloquean: hay modelos de 3 estados con las premisas (2) y (3), q verdadera, desconocida y sabible, y la salida cumplida.
+  - **Desviación declarada:** la primera búsqueda dio modelos triviales (nada posible desde 0, o P = {⊥, ⊤}). Después de verlos agregué tres condiciones de no trivialidad: ◇ serial, q desconocida y q sabible.
+- **D9, Humberstone (vía Fan):**
+  - el argumento es válido con lógica clásica (`humberstone`);
+  - Z3 + Lean encuentran un modelo de 3 estados, al estilo de Fan, donde todo lo de P lo sabe uno de los dos agentes y en algún estado ninguno lo sabe todo (`fh_*`). Confirma lo que Fan afirma.
+- **Matriz:** `resultados/matriz.md`. Cada celda remite a un teorema verificado o queda marcada NV.
+
+**Isabelle (segundo motor):** la primera corrida falló al **descargar** Isabelle: el servidor de TUM redirige a http, puerto 80, y Actions no conectó. Ahora el workflow prueba https y dos espejos. La teoría `isabelle/Fitch_Kripke.thy` contiene:
+- Fitch, el Teorema 5, Brogaard y Salerno y Williamson, demostrados;
+- dos búsquedas de Nitpick que deben encontrar contramodelo (sin factividad; y Fan con KP global).
