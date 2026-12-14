@@ -410,3 +410,20 @@ Archivo `lean/Newcomb/Tabla.lean`, con 18 teoremas (lista en `lean/teoremas.txt`
 
 - **¿Y si la (6) de LZ se lee "para todo C y F" en vez de "existe"?** Con elección pura, la (6) universal también es falsa, porque es todavía más exigente que la existencial. H-2a se mantiene. [Razonamiento; la versión universal implica la existencial.]
 - **¿Y si LZ entienden "muy exacto" como P(F\|C) = δ y no como P(F\|C) ≠ P(F)?** Entonces su premisa ya no sería la (6), y su paso (7)–(8) (modus tollens) no se aplica. Es justo la corrección que propone H-2a: la exactitud debe escribirse como δ, y con δ más una elección pura **no hay contradicción** (teorema `H2a`, primera parte).
+
+## 18. ADENDA AL PRE-REGISTRO para F5 (16:40, antes de formalizar F5)
+
+Estas hipótesis **no** estaban en el pre-registro de §12. Las agrego aquí, con hora y antes de probarlas. Así se distingue lo previsto de lo exploratorio.
+
+**Marco:** una teoría de la decisión aplica el principio de utilidad esperada de Nozick (N-1, p. 118) con unos **pesos** w(g | y), es decir, cuánto cree que el predictor predijo g si ella elige y.
+- **EDT** (decisión evidencial) usa como pesos la probabilidad condicional P(g | y).
+- **CDT** (decisión causal) usa pesos que no dependen del acto: w(g | y) = P(g).
+- **Δ** = w(b | B) − w(b | AB): cuánto sube, según esos pesos, la probabilidad de que la caja opaca esté llena si eliges solo B.
+
+| # | Hipótesis [NO VERIFICADO] | Confirmación | Refutación |
+|---|---|---|---|
+| H-7 | **Teorema del conflicto:** para cualesquiera pesos (filas que suman 1), la utilidad esperada prefiere B sobre AB si y solo si Δ > 1/1000, y empata si Δ = 1/1000. La dominancia (N-2) prefiere siempre AB. **El conflicto de Nozick existe si y solo si Δ > 0,001.** | Teorema en Lean | Contraejemplo en Z3 |
+| H-7b | CDT (Δ = 0) nunca entra en conflicto con la dominancia. EDT con la tabla α tiene Δ = 2α − 1, así que entra en conflicto si y solo si α > 0,5005, lo que coincide con H-5. | Teoremas en Lean | — |
+| H-8 | **Puente con la fórmula D:** en una tabla conjunta con P(AB) > 0 y P(B) > 0, el Δ de EDT vale exactamente D / (P(AB)·P(B)). Por tanto, EDT y la dominancia chocan si y solo si D > P(AB)·P(B)/1000. | Teorema en Lean | Contraejemplo |
+
+**Qué contaría como salida:** si se confirman, todo el desacuerdo entre una caja y dos queda reducido a un solo número: la dependencia Δ que la teoría le **permite** a la predicción respecto del acto. Que se deba permitir esa dependencia es la elección de axiomas, la salida (c). La lógica sola no la decide.
