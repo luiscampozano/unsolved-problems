@@ -488,3 +488,23 @@ Estas hipótesis **no** estaban en el pre-registro de §12. Las agrego aquí, co
   3. paper ES/EN (F9);
   4. otra sesión lo sube a Zenodo.
 - **Opcional y gratis:** pedirle a D. Wolpert el PDF publicado, para cerrar la reserva (b) de H-1.
+
+---
+
+# Sesión 2, parte C — Auditoría de Gemini Hydrogen (17:27) y respuesta
+
+## 22. Auditoría y respuesta
+
+- **Auditoría:** `problems/philosophy-newcomb/auditoria/AUDITORIA-GEMINI-2026-12-14.md`.
+  - 25 teoremas fieles, 1 dudoso (`H6_escenario2`) y 0 infieles.
+  - 23 de 23 comprobaciones en Z3 pasan; 3 de 3 sabotajes en Z3 detectados.
+  - El auditor no pudo correr Lean.
+- **Respuesta:** `auditoria/RESPUESTA-AUDITORIA.md`.
+  - **Correcciones en Lean:**
+    - `H6_escenario2_completo` deriva la forma producto a partir de la intersección de estrategias;
+    - `WB5_ventaja` prueba la igualdad 1000·(1 − h).
+    - Corrida 49408878139 ✅: **28 teoremas**, sin `sorry` y con los axiomas estándar.
+  - **Reserva (b) de H-1:** el auditor dice que el *working paper* SFI 11-08-032 numera la fórmula como (1) con el mismo contenido. **No pude verificarlo** (sin PDF accesible). Queda como "según la auditoría" [NO VERIFICADO POR NOSOTROS].
+  - **Pre-registro de F5:** se reconoce que pasaron solo 40 s entre la adenda y el código. Su valor como evidencia es débil, y lo atenúa que H-7 y H-8 son identidades exactas.
+  - **CDT con Δ = 0:** se precisa que vale para el problema estándar, no para el aparato contrafáctico completo de Gibbard y Harper o de Lewis.
+- **Siguiente:** F9, el paper en español e inglés.
