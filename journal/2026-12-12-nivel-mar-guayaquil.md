@@ -689,3 +689,10 @@ Mediana vertical por zona, en mm/año, **relativa al núcleo urbano coherente**:
 3. Focos menores al norte de Samborondón y cerca de Durán (0,3–1 km²).
 
 **Sobre GYEC:** el radar da +0,2 mm/año en GYEC respecto al núcleo; es lógico, porque GYEC está dentro del núcleo de referencia. GNSS 2008–2014 da −1,8 mm/año absoluto. **Si** ese hundimiento del núcleo siguiera igual en 2016–2026 (supuesto no verificable sin GNSS contemporáneo), los valores absolutos serían unos 1,8 mm/año más negativos: Samborondón alrededor de −11 mm/año.
+
+**Precisión (sesión 5):** la sensibilidad a El Niño reportada en la sesión 2 como "32–45 mm por °C" es, revisada en `f1_tendencias.csv`, de **31–46 mm/°C** con Niño 1+2 (ERSST y CPC, lag 0, todas las estaciones y ventanas). Con el ONI sale 51–77 mm/°C, porque es otro índice y con menor amplitud frente a Ecuador.
+
+### Reproducibilidad y guía de auditoría (sesión 5)
+- `reproducir.sh` → `scripts/reproducir_todo.sh` → `scripts/verificar_reproduccion.py`: recalcula 23 archivos de resultados desde los datos crudos y los compara con los guardados. En local: **23/23 idénticos** dentro de la tolerancia (0,01 + 0,5 %).
+- Versiones de librerías fijadas en `requirements.txt`.
+- `GUIA-AUDITORIA.md`: 13 afirmaciones con su script y archivo, puntos a revisar y lo que el trabajo NO afirma.
