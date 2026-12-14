@@ -1,6 +1,6 @@
 # El problema de Newcomb: formalizar para resolver
 
-**Estado (2026-12-14, 16:45):** F0–F7 hechas. **26 teoremas verificados en Lean 4 + Mathlib (sin `sorry`) y 23 comprobaciones en Z3.** Resultado: el lema de Wolpert y Benford es correcto; la prueba de Li y Zenker es un caso particular, porque no cubre elecciones puras; y todo el conflicto entre una y dos cajas se reduce a UE(B) − UE(AB) = 10⁶·Δ − 1000. Pendiente: auditoría de Gemini Hydrogen (`GUIA-AUDITORIA.md`) y paper. Diario: [`journal/2026-12-14-filosofia-newcomb.md`](../../journal/2026-12-14-filosofia-newcomb.md). Reproducir: `./reproducir.sh`.
+**Estado (2026-12-14, 17:50):** terminado y auditado. **28 teoremas verificados en Lean 4 + Mathlib (sin `sorry`) y 23 comprobaciones en Z3**; Gemini Hydrogen calificó 25 de los 26 teoremas de entonces como fieles, 1 como dudoso (ya completado) y 0 como infieles. Resultado: el lema de Wolpert y Benford es correcto; la prueba de Li y Zenker es un caso particular, porque no cubre elecciones puras; y todo el conflicto entre una y dos cajas se reduce a UE(B) − UE(AB) = 10⁶·Δ − 1000. Paper ES/EN: [`papers/newcomb-formalizacion/`](../../papers/newcomb-formalizacion/) (pendiente el DOI de Zenodo). Diario: [`journal/2026-12-14-filosofia-newcomb.md`](../../journal/2026-12-14-filosofia-newcomb.md). Reproducir: `./reproducir.sh`.
 
 **Pregunta** (Nozick 1969): frente a un predictor casi infalible, ¿tomas una caja o las dos?
 

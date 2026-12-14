@@ -12,7 +12,7 @@ Nada de esto está verificado todavía: es el **plano** antes de construir. Las 
 |---|---|---|---|
 | **N69** | Nozick, R. (1969). *Newcomb's Problem and Two Principles of Choice*. En Rescher (ed.), *Essays in Honor of Carl G. Hempel*, pp. 114–146. DOI 10.1007/978-94-017-1466-2_7 | escaneo de la edición original | las del libro |
 | **WB** | Wolpert, D. H. y Benford, G. (2013). *The lesson of Newcomb's paradox*. Synthese 190: 1637–1646. DOI 10.1007/s11229-011-9899-3 | **preprint arXiv 0904.2540v3** (archivo fuente "newcomb.arxiv.for.synthese.tex"), 22 pp. | las del **preprint v3** |
-| **LZ** | Li, Z. y Zenker, F. (2021). *A probabilistic approach to Newcomb's problem* (título según la revista). Synthese 199: 5125–5143. DOI 10.1007/s11229-020-03018-y | versión publicada, acceso abierto | las de la revista |
+| **LZ** | Li, Z. y Zenker, F. (2021). *Newcomb's problem isn't a choice dilemma*. Synthese 199: 5125–5143. DOI 10.1007/s11229-020-03018-y | versión publicada, acceso abierto | las de la revista |
 
 **Sobre WB.** La versión publicada en Synthese es de pago, y no la compramos (decisión de Luis del 14-12-2026: no hay presupuesto y no es imprescindible). Usamos el preprint v3, que es el texto preparado para Synthese. Hay una consecuencia que dejamos escrita desde ya: LZ critican la "fórmula (1)" de la sección 2 de la versión publicada. En el preprint v3, la fórmula de la sección 2 **no lleva número**, y la ecuación (1) del preprint (p. 9) es otra: la factorización general de una red bayesiana. Por eso todo lo que digamos sobre esa crítica (hipótesis H-1) se dirá "según el preprint v3". [SUPUESTO] Damos por hecho que la fórmula de la sección 2 no cambió de contenido entre el preprint y la versión publicada.
 

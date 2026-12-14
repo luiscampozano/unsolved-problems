@@ -508,3 +508,13 @@ Estas hipótesis **no** estaban en el pre-registro de §12. Las agrego aquí, co
   - **Pre-registro de F5:** se reconoce que pasaron solo 40 s entre la adenda y el código. Su valor como evidencia es débil, y lo atenúa que H-7 y H-8 son identidades exactas.
   - **CDT con Δ = 0:** se precisa que vale para el problema estándar, no para el aparato contrafáctico completo de Gibbard y Harper o de Lewis.
 - **Siguiente:** F9, el paper en español e inglés.
+
+## 23. F9 — Paper en español e inglés (hecho)
+
+- **Carpeta:** `papers/newcomb-formalizacion/`.
+  - Fuentes: `paper.es.tex` y `paper.tex`.
+  - PDFs: `Campozano_2026_Newcomb_formalizado_ES.pdf` y `Campozano_2026_Newcomb_formalized_EN.pdf`, de 8 páginas cada uno.
+  - Figura: `make_figures.py`, que dibuja las curvas exactas de `D_alfa` y `UE_diferencia`.
+- **Corrección al hacerlo:** el título real de Li y Zenker (verificado en Crossref) es *"Newcomb's problem isn't a choice dilemma"*. Se corrigió en el paper y en `textos/pasos.md`.
+- **DOI verificados en Crossref:** Lean 4 (10.1007/978-3-030-79876-5_37), Mathlib (10.1145/3372885.3373824) y Z3 (10.1007/978-3-540-78800-3_24).
+- **Pendiente (otra sesión):** subirlo a Zenodo y poner el DOI en la portada. No toqué `papers/README.md`.

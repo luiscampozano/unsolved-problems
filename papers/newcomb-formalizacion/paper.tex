@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{One box or two?\\
+\large Newcomb's problem arbitrated by machine: what is proved, what is not, and a single number that separates the two camps}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{December 14, 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Formalization, code and writing:} claude-opus-5-5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Code and proofs:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/philosophy-newcomb}{\texttt{problems/philosophy-newcomb}}
+\end{center}
+
+\begin{abstract}
+An almost infallible predictor puts \$1{,}000 in a transparent box and, in an opaque box, a million dollars
+only if it predicted that you would take the opaque box alone. Do you take one box or both? Since Nozick
+(1969) the question has divided philosophers: in the 2020 PhilPapers survey, 31\% chose one box and 39\% two.
+One line of work holds that the problem is ill-posed because it mixes two incompatible probability
+structures. Wolpert and Benford proved this in 2013, and Li and Zenker (2021) claimed to have corrected their
+proof. We wrote both proofs in the Lean~4 proof assistant and checked them, together with a formulation of
+our own, in 28 machine-verified theorems and 23 independent checks with the Z3 solver.
+
+\textbf{Results:}
+\begin{itemize}
+\item \textbf{Wolpert and Benford's proof is correct.}
+\item \textbf{Li and Zenker's does not correct it: it is a special case.} It holds only when the agent is not
+  yet fully decided. Once the agent has decided, which is exactly the optimal strategy of both camps, their
+  premise that ``the forecast is very accurate'' turns out false even with a perfect predictor.
+\item \textbf{Their ``crucial correction'' to Wolpert and Benford's formula does not stand}, at least on the
+  version of the text we could read: the criticized formula is the expected utility of a mixed strategy, and
+  Li and Zenker use the same one.
+\item \textbf{The whole disagreement fits in one number.} For any decision theory, the advantage of taking one
+  box is $10^6\,\Delta - 1000$ dollars, where $\Delta$ is how much the theory takes your act to change the
+  probability that the million is in the box. One box wins if and only if $\Delta > 0.001$.
+\end{itemize}
+
+Logic fixes that threshold. Which $\Delta$ a theory is allowed is not fixed by logic: it is a choice between
+equally coherent axioms. We do not settle whether one should take one box or two; we show exactly where the
+boundary lies.
+\end{abstract}
+
+\section{The problem}
+
+\subsection{The story}
+A being that is almost always right (the \emph{predictor}) puts two boxes in front of you. Box A, transparent,
+holds \$1{,}000. Box B, opaque, holds a million dollars (Nozick's ``\$M'') if the predictor foresaw that you
+would take only B, and nothing if it foresaw that you would take both. The prediction has already been made
+and the boxes are already filled. You may take only B or both (AB) \cite[pp.~114--115]{nozick}.
+
+\subsection{The two clashing principles}
+Nozick stated two decision rules that recommend opposite things here \cite[p.~118]{nozick}:
+\begin{itemize}
+\item \textbf{Expected utility:} do what leaves you with the most money on average. If the predictor is almost
+  always right, those who take only B usually walk away with a million and those who take both with
+  \$1{,}000. This recommends \emph{one} box.
+\item \textbf{Dominance:} if an option leaves you better off whatever has already happened, take it. The
+  contents of the boxes are already fixed, and AB gives you \$1{,}000 more in every case. This recommends
+  \emph{both}.
+\end{itemize}
+
+\textbf{A plant analogy.} It is like deciding whether to recalibrate a piece of equipment when an inspector
+who almost never errs has already written the report. One rule says: ``those who recalibrate almost always get
+a favorable report''. The other: ``the report is already written; recalibrating will not change it, and
+skipping recalibration saves the cost''.
+
+\subsection{Why it is still open}
+In the 2020 PhilPapers survey (1{,}071 responses), 31.2\% chose one box, 39.0\% two, and the rest were
+undecided or rejected the question. Among decision-theory specialists, 10 of 48 chose one box
+\cite{philpapers}. There are four main positions:
+\begin{itemize}
+\item the \textbf{evidential} one, which picks one box \cite{jeffrey,ahmed};
+\item the \textbf{causal} one, which picks two \cite{gibbard,lewis};
+\item the \textbf{functional} one, which picks one in the standard case \cite{fdt};
+\item the view that the problem is \textbf{ill-posed} \cite{wb,lz}.
+\end{itemize}
+
+\subsection{The dispute we arbitrate}
+Wolpert and Benford \cite{wb,wbarxiv} argue that each principle assumes a different \emph{Bayes net}, that
+is, a different account of what depends on what:
+\begin{itemize}
+\item In the ``Fearful'' net you set $P(y)$, the probability of each choice, and the predictor sets
+  $P(g\mid y)$, the probability of each prediction given your choice.
+\item In the ``Realist'' net the predictor sets $P(g)$, and you choose without changing what it did.
+\end{itemize}
+Their central lemma (appendix, p.~20 of the preprint) proves that the two nets cannot both hold if the
+predictor is right more than half of the time and your choice is not pure.
+
+Li and Zenker \cite{lz} accept the thesis but claim to offer ``a crucial correction'' of the formal proof.
+They give their own proof by \emph{modus tollens} (\S5, pp.~5139--5140) and criticize Wolpert and Benford's
+expected-utility formula (footnote~6, p.~5136). No one had checked by machine which of the two proofs is
+correct, or whether the correction was needed.
+
+\section{Method: formalize to resolve}
+
+\subsection{The tools}
+\begin{itemize}
+\item \textbf{Lean~4 with the Mathlib library} \cite{lean4,mathlib}: a \emph{proof assistant}. It is a program
+  that accepts a proof only if each step follows from the previous ones. If a theorem compiles without the
+  word \lean{sorry}, which marks a gap, it is proved.
+\item \textbf{Z3} \cite{z3}: a solver that searches for counterexamples. If it answers \emph{unsat}, none
+  exists. We use it as an independent second opinion.
+\end{itemize}
+
+\subsection{Rules we imposed on ourselves}
+\begin{enumerate}
+\item \textbf{Every step, with its quotation.} Before formalizing, we listed the 32 steps of the texts, each
+  with its short verbatim quotation and its page (file \texttt{textos/pasos.md}).
+\item \textbf{Pre-registration.} Before proving anything, we recorded in the public log (commit
+  \texttt{73710fea}) what we expected to find and what would count as confirmation or refutation. New
+  hypotheses were recorded in an addendum (commit \texttt{1425e62b}) before their proof.
+\item \textbf{No division tricks.} In Lean, dividing by zero gives zero instead of an error. So every
+  conditional probability carries the explicit hypothesis that its denominator is positive. In addition, a
+  fidelity theorem (\lean{representacion\_alfa}) proves that our starting table adds no assumptions to those
+  of the text.
+\item \textbf{What is proved, apart from what is interpreted.} The classification of the result
+  (\S\ref{sec:clasif}) is argued separately.
+\end{enumerate}
+
+\subsection{Which text we used}
+We used Li and Zenker's published text (open access). For Wolpert and Benford we used the arXiv preprint
+0904.2540v3, which is the text prepared for \emph{Synthese}. The published version is paywalled and we did not
+buy it. This affects only the result in \S\ref{sec:h1}.
+
+\section{A formulation of our own: the number $D$}
+
+We write the situation as a $2\times2$ table with the probability of each combination of choice and
+prediction:
+\[
+a=P(AB,\,ab),\quad b=P(AB,\,b),\quad c=P(B,\,ab),\quad d=P(B,\,b),
+\]
+where lowercase letters denote the prediction. Let $D=a\,d-b\,c$. We prove:
+
+\begin{itemize}
+\item \textbf{Every cell departs from ``choice and prediction independent'' by exactly $+D$ or $-D$}
+  (\lean{formula\_D}). Hence there is independence if and only if $D=0$ (\lean{independencia\_iff\_D}).
+\item \textbf{With a predictor that is right with probability $\alpha$}, and a choice that takes AB with
+  probability $z_{AB}$ and B with $z_B$ (\lean{D\_alfa}):
+  \[
+  D=(2\alpha-1)\,z_{AB}\,z_B .
+  \]
+\end{itemize}
+
+$D$ is zero in three cases and only in them: the predictor guesses at random ($\alpha=\tfrac12$), or your
+choice is pure one way or the other ($z_B=0$ or $z_{AB}=0$). The surprising case is the last one: \textbf{once
+you are decided, the prediction is statistically independent of your choice even if the predictor is
+perfect}, because there is no variation to read (Figure~\ref{fig}a).
+
+\textbf{A plant analogy.} A perfect sensor wired to a variable that never changes has zero correlation with
+it, and that is not the sensor's fault.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_en.pdf}
+\caption{(a) The dependence $D$ between your choice and the prediction is zero at the ends (pure choice) even
+with a perfect predictor. That is why Li and Zenker's premise fails exactly there. (b) For any decision theory,
+the advantage of taking one box is a straight line in $\Delta$ that crosses zero at $\Delta=0.001$. Causal
+decision theory (CDT) sits at $\Delta=0$. Both curves are the exact formulas of theorems \lean{D\_alfa} and
+\lean{UE\_diferencia}.}
+\label{fig}
+\end{figure}
+
+\section{Machine-verified results}
+
+\subsection{Wolpert and Benford's lemma is correct}
+\lean{lema\_WB}: if the predictor is right with $\alpha\in(\tfrac12,1]$ and the probability of your choice
+does not depend on the prediction, your choice is pure. Independence of a single row is even enough, so the
+lemma is somewhat stronger than its authors state. The controls \lean{control\_pura} and \lean{control\_azar}
+confirm that the hypotheses are necessary. With $D$, the proof reduces to $(2\alpha-1)\,z_{AB}\,z_B=0$.
+
+\subsection{Li and Zenker's proof is a special case}
+Their argument uses two premises: (5) ``the choice is independent of the forecast'', $P(C\mid F)=P(C)$; and
+(6) ``the forecast is very accurate'', written as $P(F\mid C)\neq P(F)$.
+\begin{itemize}
+\item \textbf{It is valid when all predictions have positive probability} (\lean{LZ\_valida}). With a mixed
+  choice and $\alpha>\tfrac12$, premise (5) is false (\lean{H2b}).
+\item \textbf{It does not cover pure choices} (\lean{H2a}). If you always take one box and the predictor is
+  perfect, the predictor is right 100\% of the time, premise (5) is \emph{true} and (6) is \emph{false}.
+  Premise (6) does not express ``the predictor is accurate''; it expresses ``the prediction varies with your
+  choice'', and that is impossible if your choice does not vary.
+\end{itemize}
+The pure choice is exactly the optimum of both camps (\lean{WB3\_temeroso}, \lean{WB5\_realista}). Wolpert
+and Benford's lemma covers it: it is their conclusion. Li and Zenker's result therefore does not correct Wolpert
+and Benford's; it is its restriction to the mixed case.
+
+\subsection{The criticism of Wolpert and Benford's formula does not stand}\label{sec:h1}
+Li and Zenker's footnote~6 says that Wolpert and Benford's formula ``states only the sum'' of the two actions'
+utilities, and illustrates this with an example from Jeffrey: $-10+(-30)=-40$. We prove the following:
+\begin{itemize}
+\item Wolpert and Benford's formula, which weights the four cells by the joint probability, is exactly
+  $P(AB)\,\mathrm{eu}(AB)+P(B)\,\mathrm{eu}(B)$, the expected utility of the mixed strategy
+  (\lean{H1\_identidad}).
+\item The $-40$ is not the expected utility of any strategy: every mixture of $-10$ and $-30$ lies between
+  those values (\lean{H1\_jeffrey}).
+\item Li and Zenker define expected utility with the same joint weighting (p.~5135).
+\end{itemize}
+
+\textbf{Caveat.} This was verified on the v3 preprint, where the formula is unnumbered. According to the
+independent audit, the SFI working paper 11-08-032 (2011) numbers it ``(1)'' with the same content; we could
+not check this directly.
+
+\subsection{Wolpert and Benford's combined scenarios}
+\begin{itemize}
+\item With a perfect predictor, your choice fixes the distribution of the prediction
+  (\lean{H6\_escenario1}).
+\item If your strategies are the Fearful ones and the predictor's are the Realist ones, the only common
+  distribution is the product, that is, the Realist's game (\lean{H6\_escenario2\_completo}).
+\end{itemize}
+Both claims are from \cite[\S4.3]{wbarxiv}.
+
+\subsection{The conflict theorem: a single number}
+A decision theory applies expected utility with some \emph{weights} $w(g\mid y)$: how strongly it believes
+the predictor foresaw $g$ if you choose $y$. We define
+\[
+\Delta=w(b\mid B)-w(b\mid AB),
+\]
+how much, according to the theory, choosing only B raises the probability that the million is in the box. We
+prove, for arbitrary weights (\lean{UE\_diferencia}, \lean{conflicto}):
+\[
+\boxed{\;\mathrm{EU}(B)-\mathrm{EU}(AB)=10^6\,\Delta-1000\;}
+\]
+Hence expected utility picks one box if and only if $\Delta>0.001$, with a tie at $\Delta=0.001$. Dominance
+always picks two (\lean{dominancia\_AB}). \textbf{The two rules clash if and only if $\Delta>0.001$.}
+\begin{itemize}
+\item \textbf{Causal theory} (weights that do not depend on the act): $\Delta=0$, AB wins and there is never a
+  conflict (\lean{CDT\_sin\_conflicto}). This represents causal theory in the standard problem, where the
+  box is causally independent of the act; it does not formalize its full counterfactual machinery
+  \cite{gibbard,lewis}.
+\item \textbf{Evidential theory} (weights $P(g\mid y)$): $\Delta=D/(P(AB)\,P(B))$ (\lean{Delta\_EDT}), and
+  with an $\alpha$-accurate predictor $\Delta=2\alpha-1$ (\lean{Delta\_alfa}). There is a conflict if and only
+  if $\alpha>0.5005$ (\lean{H5\_umbral}).
+\end{itemize}
+A predictor that is right 50.05\% of the time is enough for evidential theory to pick one box.
+
+\textbf{A plant analogy.} It is a valve with a trip point. $\Delta$ is the signal: how much the theory believes
+your act moves the contents of the box. $0.001$ is the trip point: the ratio between the sure \$1{,}000 and
+the million at stake (Figure~\ref{fig}b).
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Group & Theorems (Lean~4) & Source \\
+\midrule
+Formula $D$ & \lean{formula\_D}, \lean{independencia\_iff\_D}, \lean{D\_alfa}, \lean{representacion\_alfa} & own \\
+WB lemma & \lean{lema\_WB}, \lean{control\_pura}, \lean{control\_azar} & \cite{wbarxiv}, p.~20 \\
+LZ proof & \lean{LZ\_valida}, \lean{H2a}, \lean{H2b} & \cite{lz}, pp.~5139--40 \\
+LZ footnote~6 & \lean{H1\_identidad}, \lean{H1\_jeffrey} & \cite{lz}, p.~5136 \\
+WB nets & \lean{WB3\_temeroso}, \lean{WB5\_realista}, \lean{WB5\_ventaja}, \lean{H5\_umbral}, \lean{H5\_empate} & \cite{wbarxiv}, pp.~4--5 \\
+WB scenarios & \lean{H6\_escenario1}, \lean{H6\_escenario2}, \lean{H6\_escenario2\_completo} & \cite{wbarxiv}, p.~14 \\
+Conflict & \lean{dominancia\_AB}, \lean{UE\_diferencia}, \lean{conflicto}, \lean{CDT\_sin\_conflicto}, \lean{Delta\_EDT}, \lean{EDT\_conflicto\_iff\_D}, \lean{Delta\_alfa} & own; \cite{nozick}, p.~118 \\
+Environment & \lean{prueba\_entorno} & --- \\
+\bottomrule
+\end{tabularx}
+\caption{The 28 verified theorems (Lean identifiers are in Spanish). All compile without \lean{sorry} and
+depend only on Lean's three standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}).}
+\label{tab}
+\end{table}
+
+\section{Classifying the result}\label{sec:clasif}
+\emph{This section interprets; it is not part of what was verified.}
+
+\textbf{The dispute between Wolpert and Benford and Li and Zenker is resolved.} The former's lemma is correct.
+The latter's proof is its restriction to mixed choices, with a premise that does not express what it claims to
+express. Their criticism of the formula rests on a misreading. The two proofs are, at bottom, the same
+computation: $(2\alpha-1)\,z_{AB}\,z_B$. One minor caveat remains: the comparison with the 2013 published text
+(\S\ref{sec:h1}).
+
+\textbf{The underlying question, one box or two, is a choice between equally coherent axioms, now with an exact
+boundary.} Theories that read the prediction as \emph{evidence} about your act have $\Delta>0.001$ and pick one
+box; those that treat it as \emph{already fixed and independent} have $\Delta=0$ and pick two. Each position
+has a consistent model; it is only contradictory to combine them on the same table with a mixed choice.
+Deciding which $\Delta$ is legitimate means deciding what counts as an act's ``influence'', and logic does not
+settle that.
+
+\textbf{What we do not claim:}
+\begin{itemize}
+\item We do not settle whether one should take one box or two.
+\item We do not formalize functional decision theory \cite{fdt}. That it falls on the $\Delta>0$ side in this
+  problem is an unverified interpretation.
+\item We do not present the conflict identity as a mathematical discovery: it is elementary algebra. The
+  auditor did not find it written in this unified form, but the literature review was limited. The
+  contribution is the formulation that makes the dispute checkable, and its verification.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Wolpert and Benford's text} is the v3 preprint, not the published version (\S\ref{sec:h1}).
+\item \textbf{The pre-registration of the addendum} (the hypotheses of the conflict theorem) preceded their
+  proof by only minutes, within the same work session. Its evidential value is weak. This is mitigated by the
+  hypotheses being exact identities, with no parameters to tune.
+\item \textbf{Texts we did not read in full}, such as Ahmed (2014) and Lewis (1981), are cited only for their
+  general position.
+\end{itemize}
+
+\section{Reproducibility}
+All code is at \url{https://github.com/luiscampozano/unsolved-problems}, folder
+\texttt{problems/philosophy-newcomb}:
+\begin{itemize}
+\item steps with quotation and page;
+\item 23 Z3 checks;
+\item 28 theorems in Lean~4 with Mathlib;
+\item log with the pre-registration;
+\item audit and response.
+\end{itemize}
+The script \texttt{reproducir.sh} runs everything and ends with \texttt{TODO OK}. Full verification runs on
+GitHub Actions on every change. The run backing this text is 49408878139 (commit \texttt{c6693430} and
+later). At most two machines were used at a time, for less than one hour of compute in total.
+
+\section*{Contributions and use of artificial intelligence}
+Ing.\ Luis Campozano, MBA, is the sole author. He chose the problem, set the method and the rules
+(pre-registration, machine verification, quotations with pages, keeping what is proved apart from what is
+interpreted), approved the pre-registration and each stage, and is responsible for the content. The
+formalization in Lean and Z3, the formulation in terms of $D$ and $\Delta$, the analysis of the texts and the
+writing were done by the language model claude-opus-5-5 (Anthropic), under his direction. The independent
+audit was done by Gemini Hydrogen (Google). It rated 25 of the 26 theorems that existed then as faithful and
+one as doubtful; that theorem was later completed (\lean{H6\_escenario2\_completo}). Neither AI is an author.
+
+\begin{thebibliography}{99}
+\bibitem{nozick} Nozick, R. (1969). Newcomb's problem and two principles of choice. In N.~Rescher (ed.),
+  \emph{Essays in Honor of Carl G.\ Hempel}, pp.~114--146. Reidel.
+  \href{https://doi.org/10.1007/978-94-017-1466-2_7}{doi:10.1007/978-94-017-1466-2\_7}
+\bibitem{wb} Wolpert, D.\,H. and Benford, G. (2013). The lesson of Newcomb's paradox. \emph{Synthese}
+  190(9): 1637--1646. \href{https://doi.org/10.1007/s11229-011-9899-3}{doi:10.1007/s11229-011-9899-3}
+\bibitem{wbarxiv} Wolpert, D.\,H. and Benford, G. What does Newcomb's paradox teach us? Preprint
+  \href{https://arxiv.org/abs/0904.2540v3}{arXiv:0904.2540v3} (version prepared for \emph{Synthese}).
+\bibitem{lz} Li, Z. and Zenker, F. (2021). Newcomb's problem isn't a choice dilemma. \emph{Synthese}
+  199: 5125--5143. \href{https://doi.org/10.1007/s11229-020-03018-y}{doi:10.1007/s11229-020-03018-y}
+\bibitem{gibbard} Gibbard, A. and Harper, W. (1978). Counterfactuals and two kinds of expected utility. In
+  Hooker, Leach and McClennen (eds.), \emph{Foundations and Applications of Decision Theory}, pp.~125--162.
+  \href{https://doi.org/10.1007/978-94-015-1121-6_5}{doi:10.1007/978-94-015-1121-6\_5}
+\bibitem{lewis} Lewis, D. (1981). Causal decision theory. \emph{Australasian Journal of Philosophy} 59:
+  5--30. \href{https://doi.org/10.1080/00048408112340011}{doi:10.1080/00048408112340011}
+\bibitem{jeffrey} Jeffrey, R.\,C. (1983). \emph{The Logic of Decision}, 2nd ed. University of Chicago Press.
+\bibitem{ahmed} Ahmed, A. (2014). \emph{Evidence, Decision and Causality}. Cambridge University Press.
+  \href{https://doi.org/10.1017/CBO9781139107990}{doi:10.1017/CBO9781139107990}
+\bibitem{fdt} Yudkowsky, E. and Soares, N. (2017). Functional decision theory.
+  \href{https://arxiv.org/abs/1710.05060}{arXiv:1710.05060}
+\bibitem{philpapers} Bourget, D. and Chalmers, D.\,J. (2023). Philosophers on philosophy: the 2020 PhilPapers
+  survey. \emph{Philosophers' Imprint} 23. \href{https://doi.org/10.3998/phimp.2109}{doi:10.3998/phimp.2109}.
+  Results: \url{https://survey2020.philpeople.org/survey/results/4886}
+\bibitem{lean4} de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language.
+  \emph{CADE-28}, LNCS 12699: 625--635.
+  \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}
+\bibitem{mathlib} The mathlib Community (2020). The Lean mathematical library. \emph{CPP 2020}: 367--381.
+  \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}
+\bibitem{z3} de Moura, L. and Bjørner, N. (2008). Z3: an efficient SMT solver. \emph{TACAS 2008}, LNCS 4963:
+  337--340. \href{https://doi.org/10.1007/978-3-540-78800-3_24}{doi:10.1007/978-3-540-78800-3\_24}
+\end{thebibliography}
+
+\end{document}
