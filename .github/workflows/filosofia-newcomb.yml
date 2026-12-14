@@ -35,7 +35,7 @@ jobs:
           export PATH=$HOME/.elan/bin:$PATH
           lake exe cache get
           lake build
-          printf 'import Newcomb\n#print axioms Newcomb.prueba_entorno\n' > /tmp/ax.lean
+          { echo 'import Newcomb'; while read -r n; do [ -n "$n" ] && echo "#print axioms $n"; done < teoremas.txt; } > /tmp/ax.lean
           lake env lean /tmp/ax.lean | tee /tmp/ax.out
           ! grep -q sorryAx /tmp/ax.out
           ! grep -rn --include=*.lean -w sorry Newcomb Newcomb.lean
