@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\K}{\mathsf{K}}
+
+\title{La paradoja de la cognoscibilidad de Fitch, formalizada: un mapa verificado por máquina de qué cuesta cada salida}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{Borrador del 14 de diciembre de 2026 (pendiente de auditoría independiente)}
+
+\begin{document}
+\sloppy
+\maketitle
+\begin{center}\small
+\emph{Revisión de literatura, formalización, código y redacción:} Claude Opus 5.5 (Anthropic)\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google), pendiente\\
+\emph{Código:} \texttt{problems/philosophy-fitch-knowability}
+\end{center}
+
+\begin{abstract}
+Si toda verdad se puede llegar a saber, entonces toda verdad ya es sabida. Esta deducción, publicada por Fitch en 1963 a partir de una sugerencia de Alonzo Church, amenaza a toda teoría que ate la verdad a lo que se puede conocer, desde el antirrealismo de Dummett hasta el constructivismo matemático. Seis décadas después no hay consenso sobre qué premisa abandonar. Aplicamos el método \emph{formalizar para resolver}: escribimos cada premisa y cada salida propuesta como fórmulas con su fuente, verificamos qué se sigue de qué con un demostrador de teoremas (Lean~4, 66 teoremas sin pasos pendientes) y un buscador de modelos (Z3), y clasificamos el desenlace. Resultados principales: (i)~la prueba usa exactamente cinco piezas (distribución del conocimiento, factividad aplicada a ``no se sabe que $p$'', ``lo imposible no es posible'', cognoscibilidad irrestricta y lógica clásica), y cada una es indispensable; (ii)~sin lógica clásica solo se obtiene $p\to\neg\neg\K p$, con una prueba que no usa ningún axioma; (iii)~el contramodelo publicado de Fan (2026) vale en un solo estado, pero hallamos otro que vale en todos; (iv)~la salida paraconsistente no funciona en la Lógica de la Paradoja de tres valores y sí desde cinco; (v)~el contraejemplo de Williamson contra Tennant y la réplica de Tennant son ambos válidos, y la disputa se reduce a qué significa ``consistente''. Reunimos las doce salidas en una matriz de costos con cada celda atada a un teorema. Clasificamos la prueba como resuelta y la elección de salida como una elección entre definiciones igualmente coherentes.
+\end{abstract}
+
+\section{Introducción}
+
+\paragraph{La pregunta.} Muchas teorías dicen que la verdad no puede estar más allá de todo conocimiento posible: el antirrealismo semántico de Dummett, el constructivismo matemático, el positivismo lógico \cite{sep}. No afirman que ya sabemos todo, sino algo más modesto: que toda verdad es \emph{sabible}. En símbolos, con $\K p$ = ``alguien sabe (en algún momento) que $p$'' y $\Diamond$ = ``es posible que'':
+\[
+\textbf{(KP)}\quad \forall p\,(p\to\Diamond\K p).
+\]
+La prueba de Fitch \cite{fitch1963}, que Church le había sugerido como árbitro en 1945 \cite{church2009,salerno2009}, muestra que KP implica $\forall p\,(p\to\K p)$: la posición modesta colapsa en la absurda.
+
+\paragraph{Una analogía de planta.} Supongamos que ``todo lo que ocurre en la planta se podría registrar con algún instrumento''. Si vale para cualquier hecho, vale también para ``hay una fuga y nadie la ha registrado''. Pero ese hecho no se puede registrar: en cuanto se registra, deja de ser verdad que nadie lo registró. Entonces no puede haber fugas sin registrar; todo ya está registrado.
+
+\paragraph{Por qué sigue abierta.} No hay consenso sobre si la prueba falla ni dónde \cite{sep}. Se han propuesto cambiar la lógica (intuicionista \cite{williamson1982,percival1990}; paraconsistente \cite{beall2000}), restringir KP (Tennant \cite{tennant1997}, Dummett \cite{dummett2001}, Artemov y Protopopescu \cite{artemov2013}, Wójcik \cite{wojcik2026}, Fan \cite{fan2026}) o reinterpretar los operadores (actualidad \cite{edgington1985}, lectura dinámica \cite{vanbenthem2004,balbiani2008}, tipos \cite{linsky2009}, no rigidez \cite{kvanvig2006}). Cada salida tiene su réplica o su ``paradoja de venganza'' \cite{williamson2000,brogaard2002,florio2009,humberstone1985}.
+
+\paragraph{Qué aportamos.} No elegimos una salida. Aportamos un \emph{mapa verificado}: qué usa exactamente la prueba, qué salida la bloquea y a qué precio, y qué venganzas sobreviven, con cada afirmación atada a un teorema que compila. En la búsqueda del 14 de diciembre de 2026 (Archive of Formal Proofs, arXiv, Crossref, GitHub) no encontramos una formalización por máquina de la prueba ni de sus salidas. El antecedente más cercano mecaniza en Coq la lógica epistémica intuicionista, pero trata la derivación de Church--Fitch de modo informal \cite{hagemeier2021}. El modelo de referencia es la verificación del argumento ontológico de Gödel, que reveló el ``colapso modal'' \cite{benzmuller2014}.
+
+\section{Método}
+\begin{enumerate}
+\item \textbf{Pre-registro.} Antes de formalizar, fijamos por escrito las dos semánticas, cinco hipótesis y qué contaría como cada desenlace (diario, \S11). Las búsquedas agregadas después de ver resultados están fechadas y se reportan como tales.
+\item \textbf{Fórmulas con fuente.} Cada fórmula cita el texto que formaliza (\file{textos/citas.md}). Las fuentes abiertas se citan directamente. Las de pago (Fitch, Tennant, Williamson, Dummett, Edgington y otras) se citan a través de la reconstrucción de la Stanford Encyclopedia \cite{sep}, y así se declara.
+\item \textbf{Dos semánticas.} S1: mundos posibles (Kripke), con $\K p$ verdadero en $w$ si $p$ vale en todos los mundos compatibles con lo que se sabe en $w$; la factividad equivale a que esa relación sea reflexiva \cite{wojcik2026}. S2: operadores $\K$, $\Box$ y $\Diamond$ \emph{arbitrarios} sobre un álgebra de proposiciones, con cada regla como hipótesis separable.
+\item \textbf{Herramientas.} Lean~4 certifica teoremas y contramodelos (estos con \texttt{decide}); se revisan los axiomas de cada teorema. Z3 busca contramodelos finitos. Isabelle/HOL con Nitpick es un segundo motor independiente para los resultados clave.
+\item \textbf{Clasificación,} aparte y argumentada: (a)~resuelto; (b)~queda un hecho por saber; (c)~elección entre axiomas o definiciones igualmente coherentes.
+\end{enumerate}
+
+\section{Resultados}
+
+\subsection{El núcleo: qué usa exactamente la prueba}
+En la forma de la enciclopedia \cite{sep}, la prueba usa: (A)~$\K(p\wedge q)\vdash\K p\wedge\K q$; (B)~$\K p\vdash p$; (C)~necesitación; (D)~$\Box\neg p\vdash\neg\Diamond p$; KP; y lógica clásica.
+\begin{itemize}
+\item \textbf{La paradoja compila} en S1 y en S2 (\file{Kripke.fitch}, \file{General.fitch\_sep}), y también el Teorema~5 de Fitch, sin ningún axioma (\file{Kripke.teorema5}).
+\item \textbf{Sin lógica clásica} se obtiene solo $p\to\neg\neg\K p$, con una prueba que no usa ningún axioma (\file{Kripke.fitch\_intuicionista}). Pero KP es inconsistente con $\exists p\,(p\wedge\neg\K p)$ \emph{también sin lógica clásica} (\file{kp\_nono\_inconsistentes}).
+\item \textbf{(C) y (D) solo aportan} ``lo imposible no es posible'', $\Diamond\bot=\bot$ (\file{CD\_implica\_DiaBot}). Y (B) solo se usa en la instancia $\K\neg\K p\vdash\neg\K p$ (\file{fitch\_factividad\_restringida}).
+\item \textbf{Cada pieza es indispensable.} De las 64 combinaciones de \{A, B, C, D, KP, clásica\}, Z3 halla contramodelo para todas menos la completa, y Lean certifica los seis contramodelos que quitan una pieza (\file{Contramodelos.cert\_sin\_*}). Los que quitan C o D usan un $\Diamond$ que declara posible lo imposible: son independencia formal, no salidas filosóficas.
+\end{itemize}
+
+\subsection{Las salidas y su precio}
+\begin{itemize}
+\item \textbf{Intuicionista.} Bloquea la paradoja si ``no somos omniscientes'' se dice $\neg\forall p\,(p\to\K p)$: Lean certifica un modelo de Heyting de tres valores. Paga dos precios: no puede decir $\exists p\,(p\wedge\neg\K p)$, y nada queda ``indecidido'', $\neg(\neg\K p\wedge\neg\K\neg p)$, que es la objeción de Percival (\file{percival}). La réplica de Williamson, $\neg\forall p\,(\K p\vee\K\neg p)$, sí se cumple en el modelo.
+\item \textbf{Dominio restringido (Fan).} Verificamos por primera vez por máquina el contramodelo de 3 estados de Fan \cite{fan2026}. Observación: ahí KP vale \emph{solo} en el estado $s$, porque desde los otros nada es posible. Es lo que Fan afirma (``at $s$''), pero no sirve si KP se toma como axioma global. Z3 halló otro modelo de 3 estados, con el dominio cerrado como Fan exige, donde KP vale en todos los estados y la omnisciencia falla (\file{fanG\_*}).
+\item \textbf{Paraconsistente (Beall).} En la Lógica de la Paradoja de tres valores, con A--D y KP, \emph{no} puede haber una verdad no contradictoria que no se sepa (búsqueda de Z3). La razón es general: KP y $\Diamond\bot=\bot$ implican que ninguna verdad está del todo fuera del conocimiento (\file{kp\_sin\_ignorancia\_total}). En cadenas de cinco o más valores sí hay verdades desconocidas (\file{cert\_paraconsistente}).
+\item \textbf{Estable (Wójcik, LSK: $(\varphi\wedge\Diamond\Box\varphi)\to\Diamond\K\varphi$).} Verificamos la corrección de su condición de marco y un modelo con una verdad desconocida (\file{Estable.*}).
+\item \textbf{Actualidad (Edgington) y no rigidez (Kvanvig).} Bloquean la paradoja de forma barata, pero el conocimiento rigidizado resulta trivial: se ``sabe'' en todo mundo, sin evidencia (\file{edg\_ekp}, \file{kvanvig\_rigidizada}).
+\item \textbf{Dinámica.} ``Sabible'' como ``sabido tras algún anuncio'' no salva KP irrestricta: la oración de Moore, reevaluada tras cualquier anuncio, nunca se sabe (\file{din\_kp\_irrestricta\_falla}). Sí vale para los hechos.
+\item \textbf{Tipos (Linsky).} En una semántica de mundos posibles colapsa (\file{tipos\_colapso\_extensional}). Necesita proposiciones hiperintensionales o un nivel restringido, que es la salida de Fan con otro nombre.
+\item \textbf{Dummett.} Hay un modelo de 3 mundos con $p\leftrightarrow\Diamond\K p$ para la oración básica y una verdad desconocida; en él, $\K p$ no cumple el bicondicional (\file{dummett\_*}).
+\item \textbf{Tennant.} En una aproximación semántica (``$\K p$ posible en algún mundo'') la restricción bloquea la paradoja. Con sintaxis, una búsqueda \emph{acotada} halla un modelo de 3 mundos donde la restricción vale para las 759 fórmulas cartesianas de profundidad $\le 3$. Las 14 que la violan son variantes de la oración de Moore, que Lean muestra no cartesianas (\file{moore\_variante\_no\_se\_sabe}).
+\end{itemize}
+
+\subsection{Las venganzas}
+\begin{itemize}
+\item \textbf{Williamson contra Tennant} \cite{williamson2000}: su argumento es válido sin lógica clásica (\file{williamson\_valido}). La réplica de Tennant también: si ``$n$ es par'' es rígida, una de las dos conjunciones nunca es cartesiana (\file{tennant\_replica}). Ambos tienen razón según qué signifique ``cartesiana''.
+\item \textbf{Brogaard y Salerno} \cite{brogaard2002}: su argumento es válido, y la restricción cartesiana no lo bloquea, porque $\K p$ es cartesiana si $p$ lo es (\file{brogaard\_salerno}, \file{kp\_cartesiana\_si\_p}). Alcanza a Dummett si $\K p$ cuenta como básica.
+\item \textbf{Idealización} \cite{florio2009}: válida sin lógica clásica (\file{idealizacion\_venganza}), de modo que la salida intuicionista no la evita. LSK y Fan sí la bloquean, con modelos no triviales.
+\item \textbf{Humberstone} \cite{humberstone1985}: válida con lógica clásica (\file{humberstone}); la restricción de Fan la bloquea (\file{fh\_*}).
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{3.2cm}L{2.6cm}L{2.2cm}L{6.2cm}}
+\toprule
+Salida & ¿Bloquea Fitch? & Qué abandona & Precio principal verificado\\
+\midrule
+Intuicionista & Sí (con $\neg\forall$) & Lógica clásica & No puede decir $\exists p(p\wedge\neg\K p)$; cae ante la idealización\\
+Paraconsistente & Desde 5 valores & Lógica clásica & En LP (3 valores) toda verdad queda sabida\\
+Cartesiana (Tennant) & Sí (aprox.\ y acotado) & Generalidad de KP & Cae ante Brogaard y Salerno; con Williamson, empate por definición\\
+Básica (Dummett) & Sí & Generalidad de KP & Depende de que $\K p$ no sea básica\\
+Estable (LSK) & Sí & Generalidad de KP & Excluye verdades ``posiblemente necesariamente desconocidas''\\
+Dominio (Fan) & Sí, también global & Clausura bajo $\wedge$ & Qué cuenta como proposición\\
+Actualidad / no rigidez & Sí & Lectura simple de $\Diamond\K$ & Conocimiento trivial de lo actual\\
+Dinámica & Solo hechos & KP irrestricta & Equivale a restringir a hechos\\
+Tipos & No (extensional) & Un $\K$ único & Necesita hiperintensionalidad\\
+\bottomrule
+\end{tabular}
+\caption{Resumen de la matriz de costos (versión completa, con cada celda enlazada a su teorema: \file{resultados/matriz.md}).}
+\end{table}
+
+\section{Clasificación (interpretación, no teorema)}
+\textbf{La prueba: (a), resuelta.} Es válida y sabemos exactamente qué usa; ninguna salida puede decir que ``tiene un error'' sin negar una de sus cinco piezas.
+
+\textbf{La elección de salida: (c).} Varias salidas bloquean la paradoja con modelos certificados y pagan precios distintos e incomparables sin un criterio externo. En al menos un punto la disputa se reduce literalmente a una definición. En Williamson contra Tennant ambos argumentos son válidos, y el veredicto depende de si ``cartesiana'' significa consistencia lógica o necesaria. Es el análogo del colapso modal de Gödel: el computador no elige, pero señala con precisión la bifurcación.
+
+\textbf{Un rastro de (b).} Si la salida de Fan se prefiere a otras, la pregunta pasa a ser qué son las proposiciones y si su dominio está cerrado bajo conjunción. Eso es metafísica, no lógica.
+
+\textbf{Resultados (a) negativos dentro del mapa:} caen la salida por tipos en semántica extensional, la dinámica irrestricta, la paraconsistente en LP mínima y la intuicionista frente a la idealización.
+
+\section{Limitaciones}
+\begin{itemize}
+\item Las citas de textos de pago son indirectas, a través de la Stanford Encyclopedia. Un filósofo con acceso a los originales debería cotejarlas.
+\item La versión sintáctica de Tennant está acotada (profundidad $\le 3$, una letra, modelos chicos). Una prueba general queda pendiente.
+\item La salida por capacidad (Fara, Fuhrmann) no se formalizó: no hallamos su semántica en fuentes abiertas.
+\item Isabelle/HOL repite solo los resultados clave del núcleo y de dos venganzas.
+\item El ``precio'' de cada salida se mide contra una batería fija de preguntas. Otra batería podría ordenar las salidas de otro modo.
+\end{itemize}
+
+\section{Disponibilidad}
+Código, datos y diario: repositorio público \url{https://github.com/luiscampozano/unsolved-problems}, carpeta \file{problems/philosophy-fitch-knowability} y diario \file{journal/2026-12-14-filosofia-fitch.md}. \file{reproducir.sh} rehace todo desde cero y comprueba que nada cambia.
+
+\section{Contribuciones y uso de inteligencia artificial}
+El autor planteó el problema y el método ``formalizar para resolver'', eligió el tema, aprobó el plan y el pre-registro, y es responsable del contenido. Claude (Anthropic, Claude Opus 5.5), bajo su dirección, hizo la revisión de literatura, la formalización en Lean, Z3 e Isabelle y la redacción. Gemini Hydrogen (Google) hará la auditoría independiente antes de publicar. Ningún modelo de IA figura como autor.
+
+\begin{thebibliography}{99}\small
+\bibitem{sep} Brogaard, B., Salerno, J. (2025). Fitch's paradox of knowability. \emph{Stanford Encyclopedia of Philosophy}, revisión del 7 de mayo de 2025. \url{https://plato.stanford.edu/entries/fitch-paradox/}
+\bibitem{fitch1963} Fitch, F.~B. (1963). A logical analysis of some value concepts. \emph{J. Symbolic Logic}, 28(2), 135--142. \href{https://doi.org/10.2307/2271594}{doi:10.2307/2271594}
+\bibitem{church2009} Church, A. (2009). Referee reports on Fitch's ``A definition of value''. En Salerno (ed.), \emph{New Essays on the Knowability Paradox}, OUP, 13--20. \href{https://doi.org/10.1093/acprof:oso/9780199285495.003.0002}{doi:10.1093/acprof:oso/9780199285495.003.0002}
+\bibitem{salerno2009} Salerno, J. (2009). Knowability noir: 1945--1963. En Salerno (ed.), \emph{New Essays}, 29--48. \href{https://doi.org/10.1093/acprof:oso/9780199285495.003.0004}{doi:10.1093/acprof:oso/9780199285495.003.0004}
+\bibitem{williamson1982} Williamson, T. (1982). Intuitionism disproved? \emph{Analysis}, 42(4), 203--207. \href{https://doi.org/10.1093/analys/42.4.203}{doi:10.1093/analys/42.4.203}
+\bibitem{percival1990} Percival, P. (1990). Fitch and intuitionistic knowability. \emph{Analysis}, 50(3), 182--187. \href{https://doi.org/10.1093/analys/50.3.182}{doi:10.1093/analys/50.3.182}
+\bibitem{beall2000} Beall, J.~C. (2000). Fitch's proof, verificationism, and the knower paradox. \emph{Australasian J. Phil.}, 78, 241--247. \href{https://doi.org/10.1080/00048400012349521}{doi:10.1080/00048400012349521}
+\bibitem{tennant1997} Tennant, N. (1997). \emph{The Taming of the True}. Oxford University Press, cap.~8. \href{https://doi.org/10.1093/acprof:oso/9780199251605.001.0001}{doi:10.1093/acprof:oso/9780199251605.001.0001}
+\bibitem{dummett2001} Dummett, M. (2001). Victor's error. \emph{Analysis}, 61(1), 1--2. \href{https://doi.org/10.1093/analys/61.1.1}{doi:10.1093/analys/61.1.1}
+\bibitem{artemov2013} Artemov, S., Protopopescu, T. (2013). Discovering knowability: a semantic analysis. \emph{Synthese}, 190, 3349--3376. \href{https://doi.org/10.1007/s11229-012-0168-x}{doi:10.1007/s11229-012-0168-x}
+\bibitem{wojcik2026} Wójcik, A. (2026). Fitch's paradox in fusions of epistemic and alethic logics. \emph{Logic and Logical Philosophy}, 35, 461--497. \href{https://doi.org/10.12775/LLP.2025.027}{doi:10.12775/LLP.2025.027}
+\bibitem{fan2026} Fan, J. (2026). Taming Fitch's and Humberstone's paradoxes. Preprint, \href{https://arxiv.org/abs/2611.29149}{arXiv:2611.29149}.
+\bibitem{edgington1985} Edgington, D. (1985). The paradox of knowability. \emph{Mind}, 94, 557--568. \href{https://doi.org/10.1093/mind/XCIV.376.557}{doi:10.1093/mind/XCIV.376.557}
+\bibitem{vanbenthem2004} van Benthem, J. (2004). What one may come to know. \emph{Analysis}, 64(2), 95--105. \href{https://doi.org/10.1093/analys/64.2.95}{doi:10.1093/analys/64.2.95}
+\bibitem{balbiani2008} Balbiani, P., Baltag, A., van Ditmarsch, H., Herzig, A., Hoshi, T., de Lima, T. (2008). `Knowable' as `known after an announcement'. \emph{Rev. Symbolic Logic}, 1, 305--334. \href{https://doi.org/10.1017/S1755020308080210}{doi:10.1017/S1755020308080210}
+\bibitem{linsky2009} Linsky, B. (2009). Logical types in some arguments about knowability and belief. En Salerno (ed.), \emph{New Essays}, 163--180. \href{https://doi.org/10.1093/acprof:oso/9780199285495.003.0012}{doi:10.1093/acprof:oso/9780199285495.003.0012}
+\bibitem{kvanvig2006} Kvanvig, J. (2006). \emph{The Knowability Paradox}. Oxford University Press. \href{https://doi.org/10.1093/0199282595.001.0001}{doi:10.1093/0199282595.001.0001}
+\bibitem{williamson2000} Williamson, T. (2000). Tennant on knowable truth. \emph{Ratio}, 13, 99--114. \href{https://doi.org/10.1111/1467-9329.00113}{doi:10.1111/1467-9329.00113}
+\bibitem{brogaard2002} Brogaard, B., Salerno, J. (2002). Clues to the paradoxes of knowability: reply to Dummett and Tennant. \emph{Analysis}, 62(2), 143--150. \href{https://doi.org/10.1093/analys/62.2.143}{doi:10.1093/analys/62.2.143}
+\bibitem{florio2009} Florio, S., Murzi, J. (2009). The paradox of idealization. \emph{Analysis}, 69(3), 461--469. \href{https://doi.org/10.1093/analys/anp069}{doi:10.1093/analys/anp069}
+\bibitem{humberstone1985} Humberstone, I.~L. (1985). The formalities of collective omniscience. \emph{Philosophical Studies}, 48, 401--423. \href{https://doi.org/10.1007/BF01305399}{doi:10.1007/BF01305399}
+\bibitem{hagemeier2021} Hagemeier, C. (2021). \emph{Intuitionistic Epistemic Logic in Coq}. Tesis de licenciatura, Universität des Saarlandes. \url{https://www.ps.uni-saarland.de/~hagemeier/files/thesis.pdf}
+\bibitem{benzmuller2014} Benzmüller, C., Woltzenlogel Paleo, B. (2014). Automating Gödel's ontological proof of God's existence with higher-order automated theorem provers. \emph{ECAI 2014}, 93--98. \href{https://doi.org/10.3233/978-1-61499-419-0-93}{doi:10.3233/978-1-61499-419-0-93}
+\end{thebibliography}
+\end{document}
