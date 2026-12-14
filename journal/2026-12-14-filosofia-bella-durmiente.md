@@ -1,0 +1,235 @@
+# Diario: filosofía con el método "formalizar para resolver". Primer problema
+
+- **Fecha:** 2026-12-14 (hora de Ecuador, UTC−5)
+- **Autor del proyecto:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090)
+- **Sesión 1:** Claude (Opus 5.5). Disección de 5 candidatos, revisión de literatura, recomendación y hoja de ruta. **No se ha formalizado nada todavía.**
+- **Carpeta propuesta:** `problems/philosophy-sleeping-beauty/`. Se creará con contenido cuando Luis apruebe la recomendación.
+
+> Marcas usadas en este diario:
+> - **[PUBLICADO]**: sale de una fuente leída en esta sesión, con su enlace o DOI (los DOI se comprobaron en Crossref);
+> - **[SUPUESTO]**: es una decisión nuestra;
+> - **[HIPÓTESIS]**: es lo que se espera encontrar;
+> - **[NO VERIFICADO]**: es una afirmación lógica que todavía no compiló en ningún demostrador.
+>
+> En esta sesión **toda** afirmación lógica sobre los candidatos está en estado [NO VERIFICADO]. Es el punto de partida.
+
+---
+
+## 0. Vocabulario mínimo (con analogías de planta)
+
+| Término | Qué es | Analogía |
+|---|---|---|
+| **Formalizar** | Escribir un argumento con símbolos y reglas exactas, sin palabras ambiguas | Pasar una receta de cocina a un procedimiento operativo estándar (POE) con cantidades, tiempos y tolerancias |
+| **Premisa** | Lo que se acepta como punto de partida | Los datos de entrada de un balance de masa |
+| **Axioma** | Una premisa que se declara verdadera sin demostrarla, como regla del juego | Las leyes de conservación: no se demuestran dentro del balance, se usan |
+| **Válido** | Si las premisas son ciertas, la conclusión tiene que serlo. No dice que las premisas sean ciertas | Un balance bien cerrado: si los caudales medidos son correctos, el resultado también |
+| **Modelo** | Un "mundo de prueba" concreto, con números o elementos, donde se revisa si las premisas se cumplen a la vez | Correr el simulador de proceso con un conjunto concreto de condiciones |
+| **Consistente** | Existe al menos un modelo donde todas las premisas se cumplen a la vez | Las especificaciones de un producto se pueden cumplir todas juntas |
+| **Inconsistente** | No existe ningún modelo así: las premisas se contradicen | Pedir un acero con más dureza, más ductilidad y menos carbono a la vez, cuando la física no lo permite |
+| **Contraejemplo** | Un modelo donde las premisas se cumplen y la conclusión no; prueba que el argumento no es válido | Una corrida de planta que cumple las condiciones del manual y aun así da producto fuera de especificación |
+| **Asistente de pruebas** (Lean 4, Isabelle) | Programa que revisa cada paso de una demostración y no acepta nada sin justificar. Si el archivo compila, la prueba es correcta | Un auditor que revisa cada línea del balance y no firma si falta un decimal |
+| **Buscador de modelos y SAT/SMT** (Z3, Nitpick) | Programa que busca automáticamente un modelo, o confirma que no existe ninguno | Un optimizador que prueba todas las combinaciones de condiciones de operación |
+| **Lógica modal** | Lógica con "es necesario que" (□) y "es posible que" (◇) | Distinguir "siempre ocurre en toda corrida posible" de "ocurre en al menos una" |
+| **Credibilidad** (*credence*) | Grado de confianza de una persona en algo, de 0 a 1, tratado como probabilidad | El porcentaje de confianza que le das a un análisis de laboratorio antes de repetirlo |
+| **Condicionalización** | La regla de actualizar la credibilidad con información nueva: P_nueva(A) = P(A \| evidencia) | Recalcular el rendimiento esperado cuando llega el análisis de la materia prima |
+
+---
+
+## 1. El modelo de referencia: Gödel en el computador
+
+**[PUBLICADO, verificado]** Benzmüller y Woltzenlogel Paleo formalizaron el argumento ontológico de Gödel y lo automatizaron con demostradores de orden superior:
+- ECAI 2014, *Frontiers in AI and Applications* 263, pp. 93–98, DOI [10.3233/978-1-61499-419-0-93](https://doi.org/10.3233/978-1-61499-419-0-93);
+- entrada de 2013 en el *Archive of Formal Proofs* (AFP) de Isabelle, "Gödel's God in Isabelle/HOL".
+
+Lo que mostró el computador:
+1. **La prueba es válida:** de las premisas de Gödel (versión de Scott) se sigue "necesariamente existe Dios".
+2. **Los axiomas son tan fuertes que implican el colapso modal:** las verdades contingentes y las necesarias coinciden. Todo lo que es verdad lo sería necesariamente.
+3. **La versión original de Gödel es inconsistente.** Lo detectó el demostrador LEO-II en 2013 y se reconstruyó en Isabelle (IJCAI 2016, <https://ijcai.org/proceedings/2016/137>). Nadie lo había notado en las cuatro décadas que circulaba el manuscrito.
+
+**Por qué es salida (c):** no prueba ni refuta a Dios. Muestra con exactitud cuál es la elección escondida: aceptar axiomas que implican el colapso modal, o debilitarlos y perder la conclusión.
+
+**Lección de precaución [PUBLICADO]:** Oppenheimer y Zalta anunciaron en 2011 que el demostrador Prover9 había encontrado una versión más simple del argumento de Anselmo, con una sola premisa (*Australasian J. of Philosophy* 89(2):333–349). En 2017 corrigieron su propia página: la simplificación era un **artefacto de cómo habían codificado las descripciones definidas**. Codificadas correctamente, Prover9 necesitaba las tres premisas (<https://mally.stanford.edu/cm/ontological-argument/>).
+
+**Moraleja para nosotros:** el demostrador verifica lo que se le escribe, no lo que el filósofo quiso decir. La fidelidad al texto es la parte frágil y tiene que poder auditarse.
+
+---
+
+## 2. Disección de los cinco candidatos
+
+### 2.1 La Bella Durmiente (*Sleeping Beauty*)
+
+**La pregunta** (Elga 2000, *Analysis* 60(2):143–147, DOI [10.1093/analys/60.2.143](https://doi.org/10.1093/analys/60.2.143)):
+1. El domingo duermen a Bella y lanzan una moneda justa.
+2. Si sale **cara**, la despiertan solo el lunes.
+3. Si sale **sello**, la despiertan el lunes y el martes. Entre las dos veces le borran la memoria, así que cada despertar le parece el primero.
+4. Al despertar le preguntan: **¿qué credibilidad le das a que salió cara?**
+
+**Posiciones:**
+- **"Terceristas" (1/3)** **[PUBLICADO]**. Elga (p. 143) defiende 1/3. Su argumento:
+  - si el experimento se repite muchas veces, un tercio de los despertares ocurren tras una cara;
+  - formalmente, P(Sello-lunes) = P(Sello-martes) y P(Cara-lunes) = P(Sello-lunes), apoyándose en el principio principal y en la indiferencia.
+- **"Mitadistas" (1/2)** **[PUBLICADO]**. Lewis (2001, *Analysis* 61(3):171–176, DOI [10.1093/analys/61.3.171](https://doi.org/10.1093/analys/61.3.171)) responde que Bella **no recibe información nueva** que no sea "de ubicación". Por eso debe seguir en 1/2.
+  - **El precio:** si luego le dicen "es lunes", su credibilidad en cara debe **subir a 2/3**, aunque la moneda puede lanzarse el lunes por la noche, después del despertar.
+- **"Doble mitadistas"** **[PUBLICADO]**. Por ejemplo, Bostrom (2007, *Synthese* 157:59–78, DOI [10.1007/s11229-006-9010-7](https://doi.org/10.1007/s11229-006-9010-7)) da 1/2 al despertar **y** 1/2 tras saber que es lunes.
+  - **El precio:** renuncian a la condicionalización estándar en este caso.
+- **"Es ambigua"** **[PUBLICADO]**. Groisman (2008, *BJPS* 59:409–416, DOI [10.1093/bjps/axn015](https://doi.org/10.1093/bjps/axn015)) sostiene que 1/2 y 1/3 son credibilidades en **dos proposiciones distintas**, por ejemplo "esta corrida del experimento fue cara" frente a "este despertar es de una cara". Si es así, no hay contradicción. Esta lectura se popularizó en Quanta Magazine (2016).
+  - **Hay objeción:** Luna (2020, *BJPS* 71(3):1069–1092, DOI [10.1093/bjps/axy045](https://doi.org/10.1093/bjps/axy045)) argumenta que esos espacios de probabilidad pueden **no combinarse en uno solo**. Por eso "cada vez que despierta" puede no estar bien definido.
+- **Halpern** (2004/2005, <https://arxiv.org/abs/cs/0410050>) lo analiza con su modelo de conocimiento y probabilidad en sistemas asíncronos. Su conclusión: la respuesta depende de qué protocolo se use para condicionar.
+
+**Por qué sigue abierto** **[PUBLICADO]**: Titelbaum (2013, *Philosophy Compass* 8(11):1003–1017, DOI [10.1111/phc3.12080](https://doi.org/10.1111/phc3.12080)) da diez razones por las que el problema toca cuestiones no resueltas de la epistemología formal, la teoría de la decisión y la filosofía de la ciencia. El problema se ha usado para atacar la regla de condicionalización y el principio de reflexión de van Fraassen. Ese principio dice que si sabes que mañana creerás X, deberías creer X hoy.
+
+**Tipo de salida probable [HIPÓTESIS]:** (c). Pero **la tesis "es una elección" ya la publicó Groisman en 2008**. Por tanto, el aporte nuevo no puede ser "decir que es una elección". Tiene que ser:
+1. **el mapa exacto y verificado por máquina** de qué principio abandona cada posición. Ningún conjunto de principios intuitivos se puede cumplir a la vez, y cada bando renuncia a uno distinto;
+2. **la prueba formal de si la disolución de Groisman funciona** o si falla por lo que señala Luna. Esa parte podría terminar en salida (a).
+
+### 2.2 El argumento de McTaggart sobre la irrealidad del tiempo
+
+**La pregunta** (McTaggart 1908, *Mind* XVII(4):457–474, DOI [10.1093/mind/XVII.4.457](https://doi.org/10.1093/mind/XVII.4.457)). Hay dos formas de ordenar los sucesos:
+- la **serie B**: antes y después, fija como un calendario impreso;
+- la **serie A**: pasado, presente y futuro, que cambia.
+
+McTaggart argumenta que el tiempo exige la serie A, y que la serie A es contradictoria porque cada suceso es pasado, presente y futuro. Concluye que el tiempo no es real.
+
+**Por qué sigue abierto:** el argumento se reconstruye de muchas formas incompatibles.
+- **Nakayama** (<https://wab.uib.no/ojs/index.php/agora-alws/article/view/2562/2848>) da reconstrucciones lógicas de A y B, muestra que se puede construir una teoría A consistente y que ambas se pueden traducir una a la otra.
+- **Una tesis de la Universidad de Virginia** (<https://libraetd.lib.virginia.edu/public_view/qf85nb79n>) concluye que el argumento "en un sentido establece una contradicción y en otro no", y ofrece dos reconstrucciones. **[PUBLICADO]**
+
+**Formalizaciones por máquina:** ninguna encontrada. El AFP no tiene entradas y GitHub tampoco tiene repositorios en Lean ni Isabelle.
+
+**Salida probable:** (c), pero con un riesgo alto de "hombre de paja". No hay acuerdo sobre qué dice exactamente el argumento, y la discusión es sobre la *interpretación* del texto más que sobre su lógica.
+
+### 2.3 La paradoja sorites (el montón de arena)
+
+**La pregunta.** Un millón de granos forman un montón, y quitar un grano no convierte un montón en un no-montón. Aplicando eso un millón de veces, se llega a que un grano es un montón. ¿Dónde falla el razonamiento?
+- **Teorías:**
+  - epistemicismo: hay un límite exacto, pero no podemos conocerlo;
+  - supervaluacionismo: "es montón" no tiene valor de verdad en los casos frontera;
+  - lógica difusa (grados de verdad);
+  - otras.
+- **Situación** **[PUBLICADO]**: la Stanford Encyclopedia (revisión de agosto de 2025, <https://plato.stanford.edu/entries/sorites-paradox/>) indica que la mayoría de teóricos cree que la paradoja tiene solución, pero no se ponen de acuerdo en cuál.
+- **Trabajo matemático reciente** **[PUBLICADO]**: Dean y Sanders (2025, <https://arxiv.org/abs/2502.06596>) hacen un análisis de "matemática inversa" de varias formas del sorites, incluidas una "continua" y una nueva "de recubrimiento".
+- **Formalizaciones por máquina:** ninguna encontrada en el AFP ni en GitHub.
+- **Salida probable:** (c), elegir lógica. Pero cada teoría *ya es* un sistema formal. Formalizarlas en Lean sería sobre todo **contabilidad**, con un aporte nuevo pequeño.
+
+### 2.4 El problema de Newcomb
+
+**La pregunta** (Nozick 1969):
+- Hay una caja A con $1.000 y una caja B con $1 millón o nada.
+- Un predictor casi infalible puso el millón **solo si predijo que tomarías únicamente B**.
+- ¿Tomas una caja o las dos?
+
+**Posiciones:**
+- La **teoría de la decisión evidencial** (EDT) dice "una caja": tomar una sola es evidencia de que el millón está.
+- La **causal** (CDT) dice "dos cajas": tu elección no puede cambiar lo que ya está en la caja.
+
+**Situación** **[PUBLICADO]**:
+- En la encuesta PhilPapers 2020, entre los filósofos del grupo objetivo, 31 % elige una caja y 39 % dos; entre los teóricos de la decisión, 21 % frente a 73 % (resumen de los resultados de Bourget y Chalmers en <https://forum.effectivealtruism.org/posts/zgchBqo9tKNqqvbqH/2020-philpapers-survey-results>).
+- **Wolpert y Benford** (2013, *Synthese* 190(9):1637–1646, DOI [10.1007/s11229-011-9899-3](https://doi.org/10.1007/s11229-011-9899-3)) ya proponen la salida (c): las dos recomendaciones suponen **dos redes bayesianas incompatibles**.
+- **Li y otros** (2021, *Synthese* 199:5125–5143, DOI [10.1007/s11229-020-03018-y](https://doi.org/10.1007/s11229-020-03018-y)) dicen dar "una corrección crucial a su prueba formal".
+
+**Formalizaciones por máquina:** ninguna en el AFP ni en GitHub. Hay marcos formales en papel: Everitt, Leike y Hutter 2015 (<https://arxiv.org/abs/1506.07359>), y otros en la comunidad de IA.
+
+**Salida probable:** (c), ya publicada. Pero aquí hay un **aporte posible muy concreto**: verificar por máquina la prueba de Wolpert y Benford y la corrección de Li y otros, y decidir quién tiene razón. Sería una salida (a) sobre una disputa técnica.
+
+### 2.5 ¿Las matemáticas se descubren o se inventan?
+
+Es el debate entre el platonismo y sus alternativas: formalismo, ficcionalismo, estructuralismo, etc. No hay un argumento concreto con premisas cerradas que formalizar. Los asistentes de pruebas presuponen una lógica, así que tomarían partido sin querer.
+
+**Salida probable:** (c), pero hoy no es formalizable de un modo que un filósofo acepte como fiel. **Queda como meta final**, de acuerdo con Luis.
+
+### 2.6 Qué está hecho por máquina en filosofía (para no repetir)
+
+El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLICADO]** (<https://www.isa-afp.org/topics/logic/philosophical-aspects/>):
+- **Ontológicos:** Gödel en 2013, 2017, 2021 y 2025; Anselmo; Lowe; un argumento de "orden causal" en 2026.
+- **Otros:**
+  - la prueba de Gewirth del Principio de Consistencia Genérica;
+  - la silogística de Aristóteles;
+  - la mereología;
+  - la "inferencia curiosa" de Boolos;
+  - los *Principia Logico-Metaphysica* de Zalta (Kirchner);
+  - el razonamiento normativo condicional.
+- **Fuera del AFP:**
+  - la "hermenéutica computacional" de Fuenmayor y Benzmüller (<https://arxiv.org/abs/1906.06582>);
+  - la "metafísica computacional" de Fitelson y Zalta (2007, *J. Philos. Logic* 36:227–247, DOI [10.1007/s10992-006-9038-7](https://doi.org/10.1007/s10992-006-9038-7));
+  - **PrSAT**, el procedimiento de decisión de Fitelson para el cálculo de probabilidades (*Review of Symbolic Logic*, 2008; versión 3.0 de código abierto en <https://fitelson.org/PrSAT/>). PrSAT es **la herramienta más cercana a lo que proponemos para la Bella Durmiente**, pero no encontré que se haya publicado un análisis de la Bella Durmiente con ella.
+
+**Lo que no existe en el AFP:** nada sobre la Bella Durmiente, Newcomb, McTaggart ni el sorites.
+
+**En GitHub** (búsqueda de repositorios el 14-dic-2026): "sleeping beauty" con Lean, Isabelle o Coq; "newcomb" con Lean4 o Isabelle; "mctaggart" con Lean; "sorites" con Lean o Isabelle. **Cero resultados relevantes.**
+
+**Conclusión:** los cuatro primeros candidatos **no tienen una formalización verificada por máquina, hasta donde encontramos**.
+
+---
+
+## 3. Recomendación: la Bella Durmiente primero
+
+| Criterio | Bella Durmiente | Newcomb | McTaggart | Sorites |
+|---|---|---|---|---|
+| Debate abierto y documentado | Sí (desde 2000; Titelbaum 2013) | Sí (desde 1969) | Sí (desde 1908) | Sí (desde la Antigüedad) |
+| Se puede formalizar sin elegir un "hombre de paja" | **Alto**: el problema es una probabilidad finita (3 despertares posibles) | Alto | **Bajo**: hay muchas lecturas del texto | Medio |
+| Verificable por máquina en semanas | **Sí**: aritmética de racionales y conjuntos finitos | Sí | Sí, pero ¿de cuál versión? | Sí |
+| Aporte nuevo claro | **Mapa verificado de qué principio abandona cada posición, y prueba formal de si la disolución de Groisman funciona** | Arbitrar formalmente la disputa Wolpert-Benford frente a Li y otros | Débil | Débil (sería contabilidad) |
+| Comunicable a un público no especialista | **Muy alto** (moneda, dormir, despertar) | Alto | Medio | Alto |
+
+**Por qué la Bella Durmiente:**
+1. Su "física" es pequeña y cerrada: una moneda y tres despertares posibles. **Lo que se discute no son los datos, sino las reglas para razonar**, y eso es justo lo que un asistente de pruebas puede auditar.
+2. El aporte se puede decir en una frase: *"demostramos por máquina que no se pueden cumplir a la vez los principios A, B, C y D; cada bando renuncia exactamente a uno, y esta tabla dice a cuál"*. Eso todavía no existe verificado.
+3. Tiene una parte donde la respuesta podría ser (a), ganar o perder: si el argumento de Luna contra Groisman se sostiene formalmente.
+
+**Segundo candidato, si Luis lo prefiere: Newcomb**, con el objetivo de arbitrar con una prueba verificada la corrección de Li y otros (2021) a Wolpert y Benford (2013).
+
+**Lo que NO prometemos:** "resolver" la Bella Durmiente en el sentido de decir quién gana. Lo honesto es mostrar con exactitud **qué elección hay que hacer** y **qué implica cada opción**, como hizo Benzmüller con Gödel.
+
+---
+
+## 4. Hoja de ruta (Bella Durmiente)
+
+| Fase | Qué se hace | Criterio de "terminado" | Sesión de Claude | GitHub Actions |
+|---|---|---|---|---|
+| **F0. Herramientas** | Proyecto Lean 4 + Mathlib con caché en Actions; Z3 (Python); estructura de carpeta; workflow `filosofia-sb.yml` con `max-parallel` ≤ 2 | Un archivo Lean trivial compila en Actions; Z3 corre | 1–2 h | ~0,5 máq-h |
+| **F1. Textos y principios** | Leer completos Elga 2000, Lewis 2001, Bostrom 2007, Groisman 2008, Luna 2020, Halpern 2004/05, Titelbaum 2013 y una defensa tercerista fuerte (p. ej. Dorr 2002 o Arntzenius). Extraer **cada principio** con cita textual corta y página: principio principal, indiferencia restringida, condicionalización, reflexión, "sin información nueva" de Lewis, etc. Catálogo de posiciones → principios que aceptan | Tabla principio → texto → página → posición. Cada fila revisable por un filósofo | 3–4 h | 0 |
+| **F2. Pre-registro** | Escribir **antes de formalizar**: qué se espera, qué contaría como (a), (b) o (c), y qué resultado falsaría la hipótesis | Commit con fecha anterior a F3 | 1 h | 0 |
+| **F3. Exploración con Z3** | Codificar los principios como restricciones sobre una distribución en el espacio de mundos centrados {Cara-lunes, Sello-lunes, Sello-martes} (más los estados del domingo). Enumerar **todos** los subconjuntos de principios: hallar los inconsistentes mínimos y los consistentes máximos | Lista completa y reproducible (script, salida y semilla) | 3–5 h | < 0,5 máq-h |
+| **F4. Certificación en Lean 4** | Para cada conjunto consistente, un **modelo explícito** verificado; para cada inconsistente mínimo, una **prueba** de contradicción. Sin `sorry` y solo con los axiomas estándar (`#print axioms`) | `lake build` verde en Actions; lista de teoremas con su texto fuente | 6–10 h | 2–5 máq-h |
+| **F5. Simulación** | Python: frecuencias por corrida frente a por despertar; pagos de apuestas según se liquiden por corrida o por despertar | Números reproducibles que coinciden con los teoremas de F4 | 2–3 h | < 0,5 máq-h |
+| **F6. Abogado del diablo** | Formalizar la **mejor** versión de cada bando: tercerista ("Technicolor Beauty" de Titelbaum, argumentos de apuestas) y mitadista y doble mitadista (Lewis, Bostrom, Pust), más las reglas alternativas de actualización (Halpern, Meacham). Probar el argumento de Luna contra Groisman. Volver a correr F3 y F4 | Cada posición queda en su versión más fuerte, con su cita; el mapa se actualiza | 5–8 h | 1–2 máq-h |
+| **F7. Clasificación (interpretación, aparte)** | Argumentar en prosa, separado de lo probado, si el resultado es (a), (b) o (c) en cada parte | Documento que distingue "teorema" de "lectura" | 2–3 h | 0 |
+| **F8. Revisión y auditoría** | `REVIEW.md` adversarial, `GUIA-AUDITORIA.md` con pruebas de sabotaje (borrar un principio, alterar una cita) y `reproducir.sh` | Todo corre desde cero: TODO OK | 3 h | ~0,5 máq-h |
+| **F9. Paper ES/EN** | Escrito para un público culto no especialista, con un anexo técnico. Autor único: Luis | PDF compilado. Lo audita Gemini Hydrogen; Zenodo lo sube otra sesión | 6–8 h | 0 |
+| **Total** | | | **≈ 32–47 h** | **≈ 5–10 máq-h** (nunca más de 2–4 a la vez) |
+
+**Por qué el cómputo es bajo:** el espacio de mundos es finito y pequeño, y las pruebas son de aritmética racional (`norm_num`, `linarith`). Lo más caro es descargar el caché de Mathlib en cada corrida.
+
+---
+
+## 5. Recursos
+
+- **Lean 4 + Mathlib:** la certificación final, igual que en el problema del CSTR.
+- **Z3:** con `pip install z3-solver`, para explorar los subconjuntos.
+- **PrSAT 3.0 (Fitelson):** opcional, como chequeo independiente de satisfacibilidad. Exporta SMT-LIB.
+- **Python:** simulación.
+- **Isabelle/Nitpick:** solo si hace falta lógica modal o de orden superior. Para la Bella Durmiente no se prevé.
+- **Cómputo:** GitHub Actions con un tope de 4 máquinas mientras corra el problema del nivel del mar. Se prevén 1 o 2. Oracle no hace falta.
+- **Qué necesito de Luis:**
+  1. aprobar el candidato;
+  2. aprobar el pre-registro de F2 antes de formalizar;
+  3. si conoce a algún filósofo de la ESPOL o de otra universidad, que revise en F1 si la tabla de principios es fiel. Es opcional y no bloquea.
+
+## 6. Riesgos y plan alternativo
+
+| Riesgo | Señal | Plan |
+|---|---|---|
+| **Hombre de paja:** formalizar una versión que ningún filósofo defiende | Un principio sin cita textual | Regla: **ningún principio sin cita y página**. Fase del abogado del diablo (F6). Auditoría de Gemini dirigida a la fidelidad |
+| **Resultado trivial:** "1/2 y 1/3 responden a preguntas distintas" ya está en Groisman | El mapa solo repite lo conocido | El aporte es el **mapa completo verificado** y la **prueba de la objeción de Luna**. Si el mapa sale idéntico a lo que ya dice Titelbaum, se reporta así y se pasa a Newcomb |
+| **Que la formalización ya exista** (en papel con PrSAT, o en otra lengua) | Aparece en F1 | Citarla y reenfocar a lo que falte. Pivote a Newcomb si no queda aporte |
+| **Artefacto de codificación**, como Oppenheimer y Zalta en 2011 | Un resultado "sorprendente" que depende de cómo se codificó | Doble codificación independiente: Z3 y Lean, más simulación. Sabotajes en la guía de auditoría |
+| **Que los principios no quepan en probabilidad finita**, por ejemplo la reflexión con información de ubicación | F3 no los puede expresar | Ampliar el espacio de estados (mundos centrados con tiempo). Si no alcanza, declararlo como límite |
+| **Confundir lo probado con lo interpretado** | Frases como "demostramos que 1/3 es correcto" | Regla: la clasificación (a/b/c) va en un documento aparte (F7) y en una sección marcada del paper |
+
+---
+
+## 7. Estado al cierre de la sesión 1
+
+- **Hecho:** vocabulario, modelo de referencia (Gödel) verificado, disección de 5 candidatos, revisión de literatura con 11 DOI comprobados en Crossref, búsqueda de formalizaciones previas (AFP y GitHub), recomendación, hoja de ruta, recursos y riesgos.
+- **Sin formalizar nada.** Sin uso de Actions ni de Oracle.
+- **Siguiente paso:** Luis aprueba la Bella Durmiente (o Newcomb) → F0 a F2.
