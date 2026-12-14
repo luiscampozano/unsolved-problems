@@ -24,3 +24,5 @@ Newcomb.Delta_EDT
 Newcomb.EDT_conflicto_iff_D
 Newcomb.Delta_alfa
 Newcomb.representacion_alfa
+Newcomb.WB5_ventaja
+Newcomb.H6_escenario2_completo

@@ -236,12 +236,19 @@ theorem WB3_temeroso (α q : ℚ) (hα : 1001 / 2000 < α) (q1 : q < 1) :
   have h3 := mul_pos h1 h2
   nlinarith
 
-/-- WB-5 (red del Realista): para todo P(g) y todo h, tomar las dos cajas (h = 1) es óptimo;
-la ventaja es exactamente 1000·(1 − h). -/
+/-- WB-5 (red del Realista): para todo P(g) y todo h ≤ 1, tomar las dos cajas (h = 1) es óptimo.
+La ventaja exacta está en `WB5_ventaja`. -/
 theorem WB5_realista (g h : ℚ) (h1 : h ≤ 1) :
     h * (1000 * g + 1001000 * (1 - g)) + (1 - h) * (1000000 * (1 - g))
       ≤ 1 * (1000 * g + 1001000 * (1 - g)) + (1 - 1) * (1000000 * (1 - g)) := by
   nlinarith
+
+
+/-- WB-5 (ventaja exacta, auditoría Gemini §6.3.2): UE_R(1) − UE_R(h) = 1000·(1 − h), sea cual sea P(g). -/
+theorem WB5_ventaja (g h : ℚ) :
+    (1 * (1000 * g + 1001000 * (1 - g)) + (1 - 1) * (1000000 * (1 - g)))
+      - (h * (1000 * g + 1001000 * (1 - g)) + (1 - h) * (1000000 * (1 - g))) = 1000 * (1 - h) := by
+  ring
 
 /-! ## 7. H-6: escenarios [1] y [2] de [WB] (§4.3, p. 14) -/
 
@@ -254,5 +261,23 @@ theorem H6_escenario1 (zA zB : ℚ) :
 la única conjunta posible es el producto (el juego del Realista). -/
 theorem H6_escenario2 (h pg p : ℚ) (e : h * pg + h * (1 - pg) = p) : h = p := by
   linarith [show h * pg + h * (1 - pg) = h by ring]
+
+/-- Escenario [2] completo (auditoría Gemini §6.3.1; [WB] §4.3, p. 14): tú fijas P(y) con
+cualquier P(g | y) (estrategia del Temeroso) y W fija P(g) con la forma h(y)·P(g) (estrategia
+del Realista). Si ambas describen la MISMA conjunta, entonces h = P(y) y la conjunta es el
+producto P(y)·P(g): la intersección S_y ∩ S_W es exactamente el juego del Realista. -/
+theorem H6_escenario2_completo (py h pg : Opcion → ℚ) (pgy : Opcion → Opcion → ℚ)
+    (hrow : ∀ y, pgy y AB + pgy y B = 1) (hpg : pg AB + pg B = 1)
+    (heq : ∀ y g, pgy y g * py y = h y * pg g) :
+    (∀ y, h y = py y) ∧ ∀ y g, pgy y g * py y = py y * pg g := by
+  have hh : ∀ y, h y = py y := by
+    intro y
+    have e1 := heq y AB
+    have e2 := heq y B
+    have r := hrow y
+    linear_combination (-1) * e1 + (-1) * e2 + (-(h y)) * hpg + (py y) * r
+  refine ⟨hh, ?_⟩
+  intro y g
+  rw [heq, hh]
 
 end Newcomb
