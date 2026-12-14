@@ -11,6 +11,9 @@ R = pathlib.Path(__file__).resolve().parents[1]
 OUT, RAW = R / "results", R / "data" / "raw"
 ASC, DN, DS = "018A_09253_131313", "040D_09102_131313", "040D_09302_131313"
 MINCC = 0.4
+import os
+SIN_FILTRO = os.environ.get("F3_SIN_FILTRO") == "1"   # v11: misma cadena sin filtro de saltos de fase
+SUF = "_sinfiltro" if SIN_FILTRO else ""
 ZONAS = {"sur (Guasmo/Trinitaria aprox.)": (-79.92, -2.29, -79.86, -2.20),
          "centro": (-79.90, -2.20, -79.87, -2.17),
          "norte (Urdesa/Kennedy aprox.)": (-79.92, -2.17, -79.88, -2.12),
@@ -33,7 +36,9 @@ def a_malla(arr, t_src, t_ref, shape):
 
 def cargar(m, t_ref=None, sh=None):
     z = np.load(OUT / f"f3e_{m}.npz")
-    d = {k: z[k].astype("float64") for k in ("vel_comun", "se_comun", "cc_media", "E", "N", "U")}
+    d = {k: z[k].astype("float64") for k in ("vel_comun", "se_comun", "cc_media", "E", "N", "U", "vel_sin_filtro")}
+    if SIN_FILTRO:
+        d["vel_comun"] = d["vel_sin_filtro"]
     d["vel_comun"] = np.where(d["cc_media"] >= MINCC, d["vel_comun"], np.nan)
     if t_ref is not None:
         d = {k: a_malla(v, z["transform"], t_ref, sh) for k, v in d.items()}
@@ -59,7 +64,7 @@ def main():
     vu = (a["E"] * d["vel_comun"] - d["E"] * a["vel_comun"]) / det
     ve = (a["vel_comun"] * d["U"] - d["vel_comun"] * a["U"]) / det
     su = np.sqrt((a["E"] * d["se_comun"]) ** 2 + (d["E"] * a["se_comun"]) ** 2) / np.abs(det)
-    np.savez_compressed(OUT / "f3f_vertical.npz", vu=vu.astype("float32"), ve=ve.astype("float32"), su=su.astype("float32"), transform=ta)
+    np.savez_compressed(OUT / "f3f_vertical.npz".replace(".", SUF + ".", 1), vu=vu.astype("float32"), ve=ve.astype("float32"), su=su.astype("float32"), transform=ta)
 
     filas = []
     for nom, bb in ZONAS.items():
@@ -75,7 +80,7 @@ def main():
                           error_pixel_mediano=np.nanmedian(ws) if np.isfinite(ws).any() else np.nan,
                           discrepancia_desc_norte_menos_sur_LOS=discrep,
                           confiable=bool(not (np.isfinite(discrep) and abs(discrep) > 10))))
-    Z = pd.DataFrame(filas); Z.to_csv(OUT / "f3f_zonas.csv", index=False, float_format="%.2f")
+    Z = pd.DataFrame(filas); Z.to_csv(OUT / "f3f_zonas.csv".replace(".", SUF + ".", 1), index=False, float_format="%.2f")
     # GYEC
     gy = None
     for l in gzip.open(RAW / "sirgas" / "SIRGAS2022_NEH.CRD.gz", "rt", errors="replace"):
@@ -89,7 +94,7 @@ def main():
                vertical_global_p10_p50_p90=[float(np.nanpercentile(vu, q)) for q in (10, 50, 90)],
                GYEC_vertical_radar_relativo_5x5=float(np.nanmedian(wg)) if np.isfinite(wg).any() else None,
                GYEC_pixeles=int(np.isfinite(wg).sum()), GYEC_gnss_2008_2014=-1.79)
-    (OUT / "f3f_resumen.json").write_text(json.dumps(res, indent=1))
+    (OUT / "f3f_resumen.json".replace(".", SUF + ".", 1)).write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1)); print(Z.to_string(index=False))
 
     # focos de hundimiento (descriptivo): grupos conectados de >= 20 píxeles con vertical < -5 mm/año, fuera de zonas no confiables
@@ -101,7 +106,7 @@ def main():
     # vertical del píxel ≤ 5 mm/año y que ascendente y descendente tengan el mismo signo cuando |LOS| > 3 mm/año.
     signo_ok = ~((np.abs(a["vel_comun"]) > 3) & (np.abs(d["vel_comun"]) > 3) & (np.sign(a["vel_comun"]) != np.sign(d["vel_comun"])))
     fiable = (su <= 5) & signo_ok
-    np.savez_compressed(OUT / "f3f_vertical.npz", vu=vu.astype("float32"), ve=ve.astype("float32"), su=su.astype("float32"),
+    np.savez_compressed(OUT / "f3f_vertical.npz".replace(".", SUF + ".", 1), vu=vu.astype("float32"), ve=ve.astype("float32"), su=su.astype("float32"),
                         fiable=fiable, transform=ta)
     vz = np.where(fiable, vu, np.nan)
     filas2 = []
@@ -110,7 +115,7 @@ def main():
         filas2.append(dict(zona=nom, pixeles_fiables=int(np.isfinite(w).sum()),
                            vertical_mediana_fiable=np.nanmedian(w) if np.isfinite(w).any() else np.nan,
                            p10_fiable=np.nanpercentile(w, 10) if np.isfinite(w).any() else np.nan))
-    Z = Z.merge(pd.DataFrame(filas2), on="zona"); Z.to_csv(OUT / "f3f_zonas.csv", index=False, float_format="%.2f")
+    Z = Z.merge(pd.DataFrame(filas2), on="zona"); Z.to_csv(OUT / "f3f_zonas.csv".replace(".", SUF + ".", 1), index=False, float_format="%.2f")
     print(Z[["zona", "vertical_mediana_mm_a", "vertical_mediana_fiable", "pixeles", "pixeles_fiables", "confiable"]].to_string(index=False))
     lab, nlab = ndimage.label((vz < -5) & ~malo)
     focos = []
@@ -122,7 +127,7 @@ def main():
                               pixeles=int(m.sum()), area_km2=round(m.sum() * abs(ta[1] * ta[5]) * 111.2 ** 2, 2),
                               vertical_mediana_mm_a=round(float(np.median(vu[m])), 1), vertical_p10=round(float(np.percentile(vu[m], 10)), 1)))
     F = pd.DataFrame(focos).sort_values("area_km2", ascending=False)
-    F.to_csv(OUT / "f3f_focos.csv", index=False); print(F.to_string(index=False))
+    F.to_csv(OUT / "f3f_focos.csv".replace(".", SUF + ".", 1), index=False); print(F.to_string(index=False))
 
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     ext = [ta[0], ta[0] + ta[1] * sh[1], ta[3] + ta[5] * sh[0], ta[3]]
@@ -140,7 +145,7 @@ def main():
     ax.set_title("Guayaquil, Durán y Samborondón: velocidad vertical InSAR 2016–2026\n"
                  "Sentinel-1 / LiCSAR, asc. + desc., coherencia ≥ 0,4, error ≤ 5 mm/año; relativa al núcleo urbano", fontsize=10)
     ax.set_xlabel("longitud"); ax.set_ylabel("latitud")
-    fig.tight_layout(); fig.savefig(OUT / "f3f_mapa_vertical.png", dpi=140)
+    fig.tight_layout(); fig.savefig(OUT / "f3f_mapa_vertical.png".replace(".", SUF + ".", 1), dpi=140)
 
 
 if __name__ == "__main__":

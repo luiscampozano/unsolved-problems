@@ -1,0 +1,14 @@
+{
+ "con_filtro": {
+  "pixeles": 7,
+  "radar": -1.8869603872299194,
+  "gnss": -2.09,
+  "sigma": 0.78
+ },
+ "sin_filtro": {
+  "pixeles": 7,
+  "radar": -4.599205017089844,
+  "gnss": -2.09,
+  "sigma": 0.78
+ }
+}

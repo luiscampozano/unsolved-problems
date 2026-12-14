@@ -11,11 +11,19 @@ OK     f2b_series_mensuales.csv
 OK     f2c_escalon_sismo.csv 
 OK     f3e_resumen.csv 
 OK     f3f_focos.csv 
+OK     f3f_focos_sinfiltro.csv 
 OK     f3f_resumen.json 
+OK     f3f_resumen_sinfiltro.json 
 OK     f3f_zonas.csv 
+OK     f3f_zonas_sinfiltro.csv 
 OK     f3g_absoluto.json 
 OK     f3g_focos_absoluto.csv 
 OK     f3g_zonas_absoluto.csv 
+OK     f3h_pendientes.csv 
+OK     f3h_series.csv 
+OK     f3i_focos_robustos.csv 
+OK     f3i_guec.json 
+OK     f3i_zonas.csv 
 OK     f4a_anual.csv 
 OK     f4a_armonicos.csv 
 OK     f4a_tendencias.csv 
@@ -28,5 +36,5 @@ OK     f4c_validacion.csv
 OK     f5_ar6_proyecciones.csv 
 OK     f5_ar6_variante_suelo.csv 
 
-Total: 29 archivos recalculados y comparados, 0 con diferencias.
+Total: 37 archivos recalculados y comparados, 0 con diferencias.
 No recalculados por este flujo (históricos o exploratorios, se conservan tal cual): f0_inventario.txt, f3_018A_09253_131313_resumen.json, f3_040D_09102_131313_resumen.json, f3_040D_09302_131313_resumen.json, f3b_resumen.csv, f3c_zonas.csv, f3d_018A_09253_131313_resumen.json, f3d_040D_09102_131313_resumen.json, f3d_040D_09302_131313_resumen.json

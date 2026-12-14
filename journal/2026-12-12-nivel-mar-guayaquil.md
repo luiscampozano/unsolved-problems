@@ -765,3 +765,29 @@ El objetivo es ver qué definición se acerca a los 40 cm reportados.
 - Serie temporal por fecha con la inversión SBAS clásica (mínimos cuadrados de incrementos entre fechas consecutivas, primera fecha = 0, sin regularización). Si la red tiene componentes desconectadas, se usa la componente más grande.
 - Se reporta la curva de desplazamiento acumulado por zona y geometría y la pendiente lineal. Se compara con la velocidad de `f3e`; deberían coincidir.
 - Solo se mira si la subsidencia es aproximadamente lineal o tiene saltos. No cambia ninguna cifra principal.
+
+### Hallazgo crítico y pre-registro v11 (sensibilidad obligatoria, escrita antes de recalcular)
+- Las series de tiempo por zona (v10), que **no** aplican el filtro de cierre de triángulos, dan para Samborondón pendientes LOS de +3,5 (asc), −0,6 (desc N) y +17,7 (desc S) mm/año. Con filtro (M7b) eran −9,3, −5,8 y −4,1.
+- Diagnóstico en la ascendente:
+  - sin filtro, la mediana por píxel de Samborondón es +5,0 mm/año; con filtro, −9,3;
+  - el filtro descarta el 20 % de los valores de esa zona, contra el 9 % de la escena;
+  - en toda la escena ascendente, el filtro desplaza la velocidad −2,2 mm/año en píxeles de coherencia 0,4–0,5 y −1,4 en 0,5–0,6, y casi nada en coherencia ≥ 0,6. En la descendente no hay desplazamiento sistemático.
+- **Conclusión provisional:** en zonas de baja coherencia, el resultado M7b depende del filtro. **La cifra de Samborondón (−9 mm/año) no es robusta frente al método** y no puede afirmarse como está.
+- **v11:** `f3e_sbas.py` guarda también la velocidad **sin** filtro (misma referencia común) y `f3f_vertical.py` reporta la vertical y los focos en las dos versiones. Una zona se declara "con hundimiento robusto" solo si ambas versiones dan < −3 mm/año y el mismo signo. Si no, queda "indeterminada".
+
+### Resultados v10/v11 — robustez del hundimiento (`f3h_series_zonas.py`, `f3i_robustez.py`)
+| Zona | Con filtro | Sin filtro | Clase |
+|---|---|---|---|
+| Sur (aprox.) | −1,05 | −4,03 | indeterminada |
+| Centro | +0,42 | −0,97 | estable |
+| Norte | −0,04 | −0,33 | estable |
+| Durán | (no confiable) | | indeterminada |
+| **Samborondón** | **−9,13** | **+3,20** | **indeterminada** |
+
+- **Focos robustos** (< −3 mm/año en ambas versiones), por área:
+  1. Suroeste de Guayaquil, 2,213° S, 79,931° O: **10,0 km²**, −5,3 / −7,1 mm/año. Es la margen del Estero Salado, zona Isla Trinitaria/Suburbio aproximada.
+  2. 2,236° S, 79,909° O: 1,9 km², −4,5 / −7,1.
+  3. Varios de 0,3–0,8 km² a lo largo del Estero Salado y parches pequeños en Samborondón.
+- **GUEC:** con filtro −1,89, sin filtro −4,60, GNSS −2,09 ± 0,78. En ese punto la versión con filtro coincide con el GNSS y la sin filtro no (diferencia 2,5, mayor que 2σ).
+- **Corrección de conclusiones anteriores:** lo que este diario dijo en las sesiones 3 y 5 sobre Samborondón ("la única señal consistente", "−9 mm/año") queda **corregido**: no es robusto frente al método. El hallazgo firme de hundimiento es el suroeste (Estero Salado).
+- Paper, guía y REVIEW actualizados en consecuencia.

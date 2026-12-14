@@ -9,7 +9,7 @@
 - **Hecho:** tendencia y El Niño (F1); prueba de cierre mareógrafo = satélite − suelo (F2); hundimiento InSAR (F3); frecuencia de pleamares sobre umbral en Guayaquil (F4); proyecciones AR6 (F5).
 - **Paper:** borrador ES/EN en `paper/`.
 - **Auditoría:** guía en `GUIA-AUDITORIA.md`; la de Gemini Hydrogen está pendiente.
-- **Reproducción completa:** `./reproducir.sh` (29 archivos de resultados, 0 diferencias).
+- **Reproducción completa:** `./reproducir.sh` (37 archivos de resultados, 0 diferencias).
 - **Detalle:** qué está hecho y qué no en `REVIEW.md`; diario en `journal/2026-12-12-nivel-mar-guayaquil.md`.
 
 ## Reglas del proyecto
@@ -26,3 +26,7 @@ results/     salidas de los scripts
 validacion/  prueba de cierre mareógrafo = satélite − suelo
 paper/       borradores ES/EN (solo al final)
 ```
+
+## Corrección del 14-dic-2026 (hundimiento)
+El hundimiento de **Samborondón (−9 mm/año) no es robusto**: depende del filtro de saltos de fase (sin filtro da +3). El único hundimiento robusto es el **suroeste de Guayaquil, margen del Estero Salado** (~10 km², −5 a −7 mm/año). Ver `scripts/f3i_robustez.py` y la sección v11 del diario.
+

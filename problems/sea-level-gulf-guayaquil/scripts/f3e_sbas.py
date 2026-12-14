@@ -76,6 +76,8 @@ def main():
                 if len(vals) >= 20:
                     off[k] = np.median(vals)
             vel = np.full(D.shape[1:], np.nan, "float32"); se = vel.copy(); n = np.zeros(D.shape[1:], "int16")
+            if nombre_ref == "comun":
+                vel_sin = np.full(D.shape[1:], np.nan, "float32")
             n_desc = n_val = 0
             # 2-3) por bloques de filas para acotar la memoria
             for f0 in range(0, D.shape[1], 25):
@@ -87,6 +89,11 @@ def main():
                     for q in (i, j, k):
                         cuenta[q] += ok; malo[q] += bad
                 quitar = (cuenta > 0) & (malo * 2 >= cuenta) & np.isfinite(X)
+                if nombre_ref == "comun":  # v11: velocidad sin filtro de saltos, misma referencia
+                    v0 = np.isfinite(X); n0 = v0.sum(0)
+                    sxy0 = np.nansum(X * dt_[:, None, None], 0); sxx0 = np.sum(np.where(v0, dt_[:, None, None] ** 2, 0), 0)
+                    with np.errstate(all="ignore"):
+                        vel_sin[f0:f0 + 25] = np.where(n0 >= MINN, sxy0 / sxx0, np.nan)
                 n_desc += int(quitar.sum()); n_val += int(np.isfinite(X).sum())
                 Xl = np.where(quitar, np.nan, X)
                 v = np.isfinite(Xl); nb = v.sum(0)
@@ -99,7 +106,7 @@ def main():
             res[nombre_ref] = (vel, se, n, n_desc / max(n_val, 1), len(tri))
         vel, se, n, desc_frac, ntri = res["comun"]
         np.savez_compressed(OUT / f"f3e_{m}.npz", vel_comun=vel.astype("float32"), se_comun=se.astype("float32"),
-                            vel_cerros=res["cerros"][0].astype("float32"), n=n.astype("int16"),
+                            vel_cerros=res["cerros"][0].astype("float32"), vel_sin_filtro=vel_sin.astype("float32"), n=n.astype("int16"),
                             cc_media=(d["cc"].astype("float32").mean(0) / 255).astype("float32"),
                             E=d["E"], N=d["N"], U=d["U"], transform=t)
         filas.append(dict(marco=m, interferogramas=len(pares), triangulos=ntri, pixeles_ref_comun=int(refm.sum()),

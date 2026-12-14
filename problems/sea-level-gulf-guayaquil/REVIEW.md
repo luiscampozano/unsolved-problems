@@ -18,11 +18,11 @@ Estado al final de la sesión 2 (2026-12-12). Diario: `journal/2026-12-12-nivel-
 | F4b pleamares sobre umbral en Guayaquil | Transferencia validada (error 18 cm). Años normales: 30–60 días/año con pleamar ≥ 4,5 m; El Niño los duplica; 2026 ya tiene 89 días (hasta oct). 2050 SSP2-4.5: ~98 días/año (129 con hundimiento GYEC, hipotético) | `f4b_transferencia.py` → `results/f4b_*` |
 | F4a pleamares La Libertad | Las pleamares no suben más rápido que el nivel medio; la marea es estable | `f4a_pleamares_la_libertad.py` |
 
-## En curso
-- **F3 InSAR robusto:** descarga completa de los tres marcos, revisión de saltos de fase y referencia común (núcleo urbano).
-  - **Samborondón (La Puntilla) se aleja del satélite en las tres series (−4 a −9 mm/año respecto al núcleo):** compatible con hundimiento.
-  - El resto de Guayaquil queda dentro de ±2 mm/año del núcleo.
-  - Falta: componente vertical, paso a valor absoluto (no hay GNSS contemporáneo) y Durán (inconsistente en un marco).
+## Hundimiento (F3), estado final
+- **Robusto** (con y sin filtro de saltos de fase): suroeste de Guayaquil, margen del Estero Salado, ~10 km² a −5 a −7 mm/año. Validado con GNSS GUEC.
+- **Estable:** centro y norte.
+- **Indeterminado:** Samborondón (−9,1 con filtro, +3,2 sin filtro) y el sur en general. **No se afirma hundimiento en Samborondón.**
+- **No confiable:** Durán.
 
 ## No hecho y por qué
 - **Altimetría 2023-09 a 2026:** la versión C3S vDT2021 termina en sep-2023; para cubrir el El Niño 2026 haría falta el producto de tiempo casi real de Copernicus Marine.

@@ -1,0 +1,6 @@
+zona,pixeles,vertical_mediana_mm_a,vertical_p10,vertical_p90,error_pixel_mediano,discrepancia_desc_norte_menos_sur_LOS,confiable,pixeles_fiables,vertical_mediana_fiable,p10_fiable
+sur (Guasmo/Trinitaria aprox.),2555,-4.16,-7.40,-1.75,2.52,,True,2419,-4.03,-6.57
+centro,610,-0.97,-2.11,0.20,1.66,,True,610,-0.97,-2.11
+norte (Urdesa/Kennedy aprox.),1869,-0.33,-1.47,0.41,1.47,1.26,True,1869,-0.33,-1.47
+Durán,1472,27.27,19.40,30.67,9.38,-39.35,False,1,5.11,5.11
+Samborondón (La Puntilla aprox.),504,2.88,-4.25,5.83,4.86,-19.52,False,457,3.20,-4.85
