@@ -855,3 +855,4 @@ Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ning
   - El modo append de `f1_escalones.txt`: un archivo incompleto lo detectaría el verificador.
   - A10: la limitación de calibrar con predicciones ya está declarada y no tiene arreglo con datos públicos.
   - La diferencia de IC en el tramo de 24 meses (Santa Cruz con Baltra-B 2003–2008) no cambia ninguna conclusión. Se registra como sensibilidad numérica de un tramo corto.
+- Reproducción tras v14: 40/40 local y 40/40 en GitHub Actions (corrida 49369122893).

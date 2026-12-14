@@ -32,6 +32,6 @@ Todos los cambios están registrados como **v14** en el diario (`journal/2026-12
 | Sugerencia sobre AR(1) frente a ARMA(1,1). | Gracias por la comprobación: las tendencias e intervalos coinciden. Se mantiene ARMA(1,1), que es el modelo pre-registrado. |
 
 ## Estado tras la respuesta
-- Reproducción local: **40 de 40 archivos idénticos**. Hay un archivo nuevo: `f4d_resumen_dias.csv`.
+- Reproducción: **40 de 40 archivos idénticos**, en local y en GitHub Actions (corrida 49369122893). Hay un archivo nuevo: `f4d_resumen_dias.csv`.
 - Paper: 10 páginas en español y 9 en inglés, recompilados.
 - Ninguna conclusión principal cambia. El único hallazgo firme de hundimiento sigue siendo el suroeste de Guayaquil (margen del Estero Salado).
