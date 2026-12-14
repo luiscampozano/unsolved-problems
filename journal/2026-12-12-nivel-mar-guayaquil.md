@@ -715,3 +715,24 @@ Mediana vertical por zona, en mm/año, **relativa al núcleo urbano coherente**:
 - lo mismo con la tendencia quitada (M4).
 
 El objetivo es ver qué definición se acerca a los 40 cm reportados.
+
+### Resultados v8
+**A. Transferencia armónica** (`scripts/f4c_transferencia_armonica.py` → `results/f4c_*`):
+- Ajustada solo con extremos predichos, en validación da un error de 33 cm en pleamares (máximo 57), 54 cm en bajamares y unos 80 min en la hora.
+- **No mejora** a la lineal (18 cm). Según la regla v8 A.3 no se calcula la variante de días.
+- Conclusión: con 7 semanas de solo pleamares y bajamares, un modelo armónico propio de Guayaquil no es fiable. Para mejorar la transferencia hace falta la serie horaria (medida o predicha) de Guayaquil-Río.
+
+**B. Discrepancia con el ERFEN** (`scripts/f1d_erfen_agosto2026.py` → `results/f1d_erfen.csv`). Anomalía de agosto de 2026 en La Libertad según la definición:
+
+| Definición | cm |
+|---|---|
+| media de agosto menos climatología 1993–2024, sin quitar tendencia | 25,0 |
+| máximo de la media diaria de agosto menos climatología diaria 1993–2024 | 32,8 |
+| media diaria del 20-ago menos climatología diaria | 25,0 |
+| media de agosto menos (tendencia 1993–2024 + climatología) | 19,6 |
+| media de agosto menos climatología 1981–2010 | 28,2 |
+| (M4 principal, con la tendencia de la ventana completa) | 15 |
+
+- La cifra baja de M4 (15 cm) se debe sobre todo a que la tendencia de la ventana completa (5,3 mm/año) está inflada por los escalones de dátum. Extrapolada a 2026, sube la línea base.
+- Para eventos recientes, la base 1993–2024 (`f1c`) es la más adecuada; está reportada como sensibilidad.
+- Con definiciones simples se llega a 25–33 cm. Los 40 cm del ERFEN pueden venir de otra climatología, de otra estación costera o de valores diarios u horarios máximos. **No se puede reproducir con los datos públicos de La Libertad**, y queda dicho.
