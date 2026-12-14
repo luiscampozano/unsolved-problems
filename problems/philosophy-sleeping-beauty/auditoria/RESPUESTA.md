@@ -2,7 +2,7 @@
 
 **Informe:** `2026-12-14-gemini-hydrogen.md`.
 **Veredicto:** aprobado con observaciones menores. De 26 afirmaciones: 19 correctas, 6 dudosas y 1 incorrecta.
-**Las 7 observaciones se atendieron.** Se agregó un modelo-testigo más y ningún teorema cambió. Comprobé por mi cuenta cada observación antes de corregir.
+**Se atendieron las 7 observaciones calificadas y la nota de reproducibilidad.** Ningún teorema cambió de enunciado. Comprobé por mi cuenta cada observación antes de corregir.
 
 | # | Observación | Verificación propia | Qué se cambió |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # La Bella Durmiente: formalizar para resolver
 
-**Estado (2026-12-14):** fases F0 a F8 hechas; el borrador del paper ([ES](paper/main_es.pdf) · [EN](paper/main.pdf)) espera la auditoría independiente de Gemini Hydrogen antes de publicarse. Diario: [`journal/2026-12-14-filosofia-bella-durmiente.md`](../../journal/2026-12-14-filosofia-bella-durmiente.md).
+**Estado (2026-12-14):** fases F0 a F9 hechas. Gemini Hydrogen auditó el trabajo (19 afirmaciones correctas, 6 dudosas y 1 incorrecta, todas atendidas en [`auditoria/`](auditoria/)). Paper listo para publicar: [ES](paper/main_es.pdf) · [EN](paper/main.pdf). Diario: [`journal/2026-12-14-filosofia-bella-durmiente.md`](../../journal/2026-12-14-filosofia-bella-durmiente.md).
 
 **Pregunta** (Elga 2000): al despertar, ¿qué credibilidad debe dar Bella a que la moneda salió cara: 1/2 o 1/3?
 
@@ -29,4 +29,4 @@
 
 **Reproducir:** `bash reproducir.sh`. Ver [`GUIA-AUDITORIA.md`](GUIA-AUDITORIA.md).
 
-**Autor:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Claude (Anthropic) hizo la formalización, el código y el borrador bajo su dirección; Gemini Hydrogen (Google) hará la auditoría.
+**Autor:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Claude (Anthropic) hizo la formalización, el código y el borrador bajo su dirección; Gemini Hydrogen (Google) hizo la auditoría independiente.
