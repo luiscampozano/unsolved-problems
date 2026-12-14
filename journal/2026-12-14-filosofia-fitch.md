@@ -330,3 +330,78 @@ Cualquier cambio se registra con fecha como desviación.
   - versión completa o corta;
   - el segundo motor (Isabelle);
   - si puede conseguir los textos de pago.
+
+---
+
+# Sesión 2 — 14-dic-2026, 17:19 a 20:19 (hora de Ecuador)
+
+**Decisiones de Luis (17:19):**
+- Versión completa.
+- Segundo motor Isabelle aprobado.
+- No puede conseguir ningún texto de pago. Por eso todas las citas de textos de pago quedan **[INDIRECTA]**, vía la SEP o vía otra fuente abierta.
+
+## 9. F0 — Herramientas (hecho)
+
+- Carpeta `problems/philosophy-fitch-knowability/`: `lean/`, `z3/`, `isabelle/`, `textos/` y `resultados/`.
+- Lean 4 v4.33.1, sin Mathlib. Un archivo trivial compila en 28 s.
+- Z3 5.4.1.
+- Workflow `.github/workflows/filosofia-fitch.yml`:
+  - `max-parallel: 4`;
+  - partes lean, z3 e isabelle (la de Isabelle se salta mientras no haya teorías);
+  - rechaza `sorry` y revisa los axiomas de cada teorema listado en `lean/teoremas.txt`.
+
+## 10. F1 — Citas (hecho, con limitación)
+
+- `textos/citas.md`: 26 fórmulas, cada una con su fuente y su marca DIRECTA o INDIRECTA.
+- Directas: Artemov y Protopopescu (arXiv), Wójcik, Fan, Florio y Murzi (post-print) y Balbiani et al. (introducción).
+- El resto es INDIRECTO vía la SEP. Ahí está la debilidad de fidelidad, que se declara en el paper.
+
+## 11. F2 — PRE-REGISTRO CONGELADO (14-dic-2026, antes de cualquier formalización de fondo)
+
+Reemplaza al borrador del §7.
+
+### 11.1 Dos semánticas [SUPUESTO]
+
+**S1. Kripke normal**, en Lean (inmersión superficial):
+- un tipo de mundos `W`;
+- una relación epistémica `Rk` y una alética `Rm`;
+- Kp(w) := p vale en todo v con Rk w v;
+- ◇p(w) := p vale en algún v con Rm w v;
+- factividad = `Rk` reflexiva;
+- KP cuantifica sobre **todas** las proposiciones `W → Prop`, el dominio pleno de HOL.
+
+S1 es la lectura fiel a la SEP y a la fusión de Wójcik (§3).
+
+**S2. Algebraica general**, para el menú de piezas:
+- un álgebra de Boole (o de Heyting, para la salida intuicionista) con operaciones K, □ y ◇ **arbitrarias**, sin suponer que son normales;
+- cada regla es una restricción:
+  - (A) K(x∧y) ≤ Kx ∧ Ky;
+  - (B) Kx ≤ x;
+  - (C) □1 = 1;
+  - (D) □¬x ≤ ¬◇x;
+  - (KP) x ≤ ◇Kx para todo x;
+  - (CL) el álgebra es de Boole.
+- Conclusión: omnisciencia, x ≤ Kx para todo x.
+
+Z3 busca contramodelos en álgebras finitas y Lean certifica cada contramodelo con `decide`.
+
+### 11.2 Qué espero [HIPÓTESIS]
+
+- **H1.** En S1 y en S2, Lean demuestra KP ⊢ omnisciencia usando lógica clásica. `#print axioms` mostrará solo los axiomas estándar de Lean.
+- **H2.** **Sin lógica clásica** se demuestra x ≤ ¬¬Kx, sin `Classical.choice`. Es la observación de Williamson (SEP §3.2).
+- **H3.** De la parte alética, (C) y (D) solo se usan para obtener ◇⊥ = ⊥ ("lo imposible no es posible"). Si es así, el menú real es {A, B, ◇⊥=⊥, KP, CL}: mucho menos que una lógica modal normal. Lo derivé a mano y no está verificado.
+- **H4.** Cada pieza de {A, B, ◇⊥=⊥, KP, CL} es necesaria: Z3 halla un contramodelo (KP y las demás reglas se cumplen, la omnisciencia falla) al quitar cualquiera de ellas.
+- **H5.** El Teorema 5 se demuestra en S1.
+
+### 11.3 Qué contaría como cada salida en el núcleo
+
+- **(a)**, si se cumplen H1, H4 y H5.
+- Si falla H4 para alguna pieza, es decir, si alguna resulta prescindible, se reporta como **hallazgo**: la paradoja necesita menos de lo que dice la SEP.
+- Si falla H1, es un error de codificación y se revisa antes de seguir.
+
+### 11.4 Lo que queda fijo
+
+- La batería D1–D10 del §3.
+- Las fórmulas de `textos/citas.md`.
+
+Cualquier cambio se registra con fecha como desviación.
