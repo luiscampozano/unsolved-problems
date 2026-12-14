@@ -833,5 +833,5 @@ Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ning
 - **v12:** el mecanismo del sesgo es una selección estacional del filtro en zonas de baja coherencia. Se agregó la referencia Maghsoudi et al. 2022 (ahora son 20 referencias, ordenadas por primera cita).
 - **v13:** el ajuste ARMA se refina hasta el óptimo y ya no depende del procesador. Dos cifras se ajustan en el último decimal (−1,1 y −3,9).
 - **Reproducción:** 39/39 local y 39/39 en Actions (corrida 49342555596). Máximo 1 máquina a la vez.
-- **Paper ES/EN:** 9 páginas cada uno, recompilados. Prompt de auditoría para Gemini actualizado en el Proyecto (v11–v13).
+- **Paper:** 10 páginas en español y 9 en inglés, recompilados. Prompt de auditoría para Gemini actualizado en el Proyecto (v11–v13).
 - **Pendiente:** auditoría de Gemini Hydrogen; luego, respuesta a la auditoría y subida a Zenodo (otra sesión).
