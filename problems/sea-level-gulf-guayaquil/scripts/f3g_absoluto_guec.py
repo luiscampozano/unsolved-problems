@@ -17,7 +17,9 @@ def sirgas(est):
     for l in gzip.open(RAW / "sirgas" / "SIRGAS2022_NEH.VEL.gz", "rt", errors="replace"):
         p = l.split()
         if len(p) >= 12 and p[1] == est:
-            vel = (float(p[7]) * 1000, float(p[8]) * 1000)
+            # v14: SIRGAS2022 da la misma velocidad en todos los tramos; se toma la mayor sigma (conservador)
+            v_, s_ = float(p[7]) * 1000, float(p[8]) * 1000
+            vel = (v_, s_) if vel is None else (v_, max(vel[1], s_))
     return pos, vel
 
 

@@ -19,6 +19,7 @@ python scripts/f2b_cierre_c3s.py
 python scripts/f2c_escalon_sismo.py
 python scripts/f4b_transferencia.py
 python scripts/f4c_transferencia_armonica.py
+python scripts/f4d_resumen_dias.py
 python scripts/f1d_erfen_agosto2026.py
 python scripts/f3e_sbas.py
 python scripts/f3f_vertical.py

@@ -72,7 +72,7 @@ def main():
     # Santa Cruz (1472) no está, se usa Baltra-B (1645), a ~35 km.
     casos = [("La Libertad", 544, "SEEC 2012-2016", s["SEEC"][0]),
              ("La Libertad", 544, "SEEC 2016-2022", s["SEEC"][1]),
-             ("Guayaquil (GYEC, sin mareógrafo; base La Libertad)", 544, "GYEC 2008-2014", s["GYEC"][0]),
+             ("Guayaquil (GYEC, sin mareógrafo; base La Libertad)", 544, "GYEC 2008-2014", (s["GYEC"][0][0], max(t[1] for t in s["GYEC"]), s["GYEC"][0][2], s["GYEC"][-1][3])),  # v14: misma velocidad en ambos tramos; mayor sigma
              ("Galápagos (Baltra)", 1645, "GLPS 2012-2022", s["GLPS"][-1])]
     var = []
     for nom, sid, etiqueta, (vh, sig, ini, fin) in casos:

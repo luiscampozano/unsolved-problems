@@ -835,3 +835,23 @@ Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ning
 - **Reproducción:** 39/39 local y 39/39 en Actions (corrida 49342555596). Máximo 1 máquina a la vez.
 - **Paper:** 10 páginas en español y 9 en inglés, recompilados. Prompt de auditoría para Gemini actualizado en el Proyecto (v11–v13).
 - **Pendiente:** auditoría de Gemini Hydrogen; luego, respuesta a la auditoría y subida a Zenodo (otra sesión).
+
+## Auditoría de Gemini Hydrogen (14-dic-2026) y v14
+- Informe guardado en `problems/sea-level-gulf-guayaquil/auditoria/2026-12-14-gemini-hydrogen.md`.
+- **Resultado:** 12 afirmaciones correctas, 6 dudosas, 0 incorrectas. Sabotajes 2/2 detectados. Reprodujo 37/39 con otro pandas: 1 diferencia de encabezado y 1 de IC en un tramo de 24 meses.
+- **v14 — cambios en respuesta a la auditoría** (todos después de verla; la respuesta punto por punto está en `auditoria/RESPUESTA.md`):
+  1. **Error de la versión sin filtro (A8b).** `f3e` calcula `se_sin_filtro` con los residuos de la versión sin filtro, y `f3f` lo usa con `F3_SIN_FILTRO=1`.
+     - Efecto: Samborondón sin filtro pasa de +3,20 a +3,14.
+     - Se pierde un foco robusto de 0,27 km² (−79,770; −2,144).
+     - El foco del suroeste y las demás zonas no cambian.
+  2. **Sigma de GNSS (A7).** SIRGAS2022 impone la misma velocidad en los tramos de una estación; se usa la mayor sigma de esos tramos (GYEC ±0,87; GUEC ±0,78, sin cambio). Unificado en `f5` y `f3g`.
+  3. **Días por año (A11).** El rango "30–60 en años normales" era impreciso. Nuevo `f4d_resumen_dias.py`: en años sin El Niño fuerte (cobertura ≥ 90 %), mediana 44, p10–p90 de 29 a 56, extremos 26 (1996) y 71 (2014). Con El Niño fuerte (1997, 1998, 2015, 2023): 66–97, mediana 79.
+  4. **GUEC (A8d).** Texto matizado: un solo punto con GNSS hasta 2020 no justifica preferir la versión con filtro en general; leer las cifras como absolutas supone que el ancla vale para toda la ciudad.
+  5. **El Niño 1997–98 (A4).** 34–37 cm en La Libertad y 38–39 en Galápagos; el resumen aclara que 39 es Galápagos.
+  6. **ERSST.** La cita pasa a ERSSTv6 (Huang et al. 2025, J. Climate 38, 1105–1121, doi:10.1175/JCLI-D-23-0707.1, verificado en Crossref).
+  7. **Código.** `f2b` escribe el índice sin nombre (compatibilidad entre versiones de pandas). Se dejó de versionar `__pycache__`.
+- **No se cambia:**
+  - La mención "Claude Opus 5.5": es el modelo real de esta sesión.
+  - El modo append de `f1_escalones.txt`: un archivo incompleto lo detectaría el verificador.
+  - A10: la limitación de calibrar con predicciones ya está declarada y no tiene arreglo con datos públicos.
+  - La diferencia de IC en el tramo de 24 meses (Santa Cruz con Baltra-B 2003–2008) no cambia ninguna conclusión. Se registra como sensibilidad numérica de un tramo corto.

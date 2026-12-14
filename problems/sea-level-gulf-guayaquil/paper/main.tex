@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Guayaquil floods when rain coincides with high tide, and it ranks among the coastal cities with the largest projected increase in flood losses. Yet there is no reproducible figure for how fast the sea is rising there, nor for how much of it is background trend, El Niño or land subsidence. We answer with public data and pre-registered methods: tide gauges (PSMSL, UHSLC), satellite altimetry (C3S), GNSS (SIRGAS2022), Sentinel-1 radar interferometry (LiCSAR), ENSO indices (NOAA), INOCAR tide predictions and IPCC AR6 projections. (i) At La Libertad, relative mean sea level rose $+2.8$~mm/yr (95\% CI $\pm0.9$) over 1993--2024 once El Niño is removed. The trend since 1949 is undetermined: the two public versions of the same gauge differ by datum steps of up to 29~cm between 1969 and 1985. (ii) Tide gauge, satellite and GNSS close the budget within $2\sigma$ in every window with GNSS. Over 1993--2023 the ocean off La Libertad rose $+2.4$~mm/yr, the pier sank $0.9\pm0.5$~mm/yr and relative sea level rose $+3.3$~mm/yr. (iii) Strong El Niños raise the monthly mean level by 34--39~cm for about 11--14 months; the 2026 event reached 33--38~cm in October, on a par with 1997. (iv) With Sentinel-1 radar (2016--2026), validated against an independent GNSS antenna, the only subsidence that is robust to the processing method is in south-western Guayaquil, along the Estero Salado margin: about 10~km$^2$ sinking 5--7~mm/yr. The centre and north are stable, and the Samborondón subsidence suggested by the main method ($-9$~mm/yr) is not robust: it depends on phase-jump filtering. (v) A La Libertad$\to$Guayaquil high-water transfer, validated against INOCAR predictions (error 18~cm), implies 30--60 days per year with high water $\geq4.5$~m in normal years and twice as many during El Niño; 2026 had 89 such days up to October. With the AR6 median rise (SSP2-4.5) this becomes about 98 days per year by 2050. All code, raw data and a full reproduction script are public.
+Guayaquil floods when rain coincides with high tide, and it ranks among the coastal cities with the largest projected increase in flood losses. Yet there is no reproducible figure for how fast the sea is rising there, nor for how much of it is background trend, El Niño or land subsidence. We answer with public data and pre-registered methods: tide gauges (PSMSL, UHSLC), satellite altimetry (C3S), GNSS (SIRGAS2022), Sentinel-1 radar interferometry (LiCSAR), ENSO indices (NOAA), INOCAR tide predictions and IPCC AR6 projections. (i) At La Libertad, relative mean sea level rose $+2.8$~mm/yr (95\% CI $\pm0.9$) over 1993--2024 once El Niño is removed. The trend since 1949 is undetermined: the two public versions of the same gauge differ by datum steps of up to 29~cm between 1969 and 1985. (ii) Tide gauge, satellite and GNSS close the budget within $2\sigma$ in every window with GNSS. Over 1993--2023 the ocean off La Libertad rose $+2.4$~mm/yr, the pier sank $0.9\pm0.5$~mm/yr and relative sea level rose $+3.3$~mm/yr. (iii) Strong El Niños raise the monthly mean level by 34--37~cm at La Libertad (up to 39~cm in Galápagos) for about 11--14 months; the 2026 event reached 33--38~cm in October, on a par with 1997. (iv) With Sentinel-1 radar (2016--2026), checked at one point against an independent GNSS antenna, the only subsidence that is robust to the processing method is in south-western Guayaquil, along the Estero Salado margin: about 10~km$^2$ sinking 5--7~mm/yr. The centre and north are stable, and the Samborondón subsidence suggested by the main method ($-9$~mm/yr) is not robust: it depends on phase-jump filtering. (v) A La Libertad$\to$Guayaquil high-water transfer, validated against INOCAR predictions (error 18~cm), implies a median of 44 days per year with high water $\geq4.5$~m in years without a strong El Niño and 66--97 with a strong El Niño; 2026 had 89 such days up to October. With the AR6 median rise (SSP2-4.5) this becomes about 98 days per year by 2050. All code, raw data and a full reproduction script are public.
 \end{abstract}
 
 \section{Introduction}
@@ -62,7 +62,7 @@ Methods were fixed in writing (pre-registration) before computing; every later c
   \end{itemize}
   The Nevada Geodetic Laboratory does not process these stations.
 \item \textbf{Radar.} Sentinel-1 interferograms from LiCSAR \cite{lazecky2020}, 2016--2026, separation $\leq48$~days: 1999 in ascending frame 018A\_09253 and 1318 + 1108 in descending frames 040D\_09102 and 040D\_09302, cropped over Guayaquil, Durán and Samborondón.
-\item \textbf{ENSO.} Niño~1+2 (NOAA CPC from 1982 and ERSST from 1948 \cite{huang2017}) and ONI.
+\item \textbf{ENSO.} Niño~1+2 (NOAA CPC from 1982 and ERSST from 1948 \cite{huang2025}) and ONI.
 \item \textbf{Predicted tide.} Official INOCAR high and low waters, 26~Oct to 13~Dec~2026, for Guayaquil-River and La Libertad, in metres above MLWS.
 \item \textbf{Projections.} AR6, medium confidence, at the nearest PSMSL gauge (La Libertad, id 544) \cite{garner2021}.
 \end{itemize}
@@ -118,7 +118,7 @@ The long La Libertad series has a datum problem. The PSMSL datum-controlled vers
 Strong El Niños raise the monthly mean level at La Libertad:
 \begin{itemize}
 \item 1982--83: 34~cm, with 11 months $\geq10$~cm;
-\item 1997--98: 36--37~cm, with 11--14 months;
+\item 1997--98: 34--37~cm, with 11--14 months (38--39~cm in Galápagos);
 \item 2015--16 and 2023--24: only 12--17~cm, and 22--25~cm in Galápagos;
 \item 2026: 33--38~cm in October, rising month by month through 11, 15, 25 and 33~cm (May, August, September and October), about a month ahead of 1997 (Fig.~\ref{fig:enso}).
 \end{itemize}
@@ -157,13 +157,13 @@ Santa Cruz & 2012--2022 & $-0.6\pm0.6$ & GLPS $-1.1\pm0.3$ & yes\\\bottomrule
 \begin{itemize}
 \item \textbf{South-western Guayaquil, Estero Salado margin:} robust subsidence in a main 10~km$^2$ hotspot ($-5.3$ with filter and $-7.1$ without) and another of 1.9~km$^2$ ($-4.5$ and $-7.1$). It is the same area flagged by the 2003--05 Envisat analysis \cite{cuervas2021}.
 \item \textbf{Centre and north:} stable in both versions ($|v|<1$~mm/yr).
-\item \textbf{Samborondón:} undetermined ($-9.1$ with filter, $+3.2$ without). Only a few small patches (0.3--0.6~km$^2$) remain robust.
+\item \textbf{Samborondón:} undetermined ($-9.1$ with filter, $+3.1$ without). Only a few small patches (0.3--0.6~km$^2$) remain robust.
 \item \textbf{The south in general:} undetermined ($-1.0$ and $-4.0$).
 \end{itemize}
 
 \paragraph{Why the filter fails in Samborondón (descriptive diagnostic, v12).} Mean coherence in Samborondón is only 0.25--0.28. There the filter discards 14--26\% of the observations, but not at random: 32--67\% in January--March and only 2--22\% in July--November. Discarded observations have rates of $+33$ to $+34$~mm/yr (towards the satellite) in two of the three frames, and kept ones $-23$ to $-26$. In other words, the filter keeps mostly the dry season, and that manufactures ``subsidence''. This is consistent with the known phase bias of short, multilooked interferograms, linked to soil moisture and vegetation \cite{maghsoudi2022}. In the robust south-western hotspot coherence is 0.53--0.67, the filter discards under 2\% and there is no seasonal pattern (\file{results/f3j\_diagnostico.csv}).
 
-\paragraph{GNSS validation.} The GUEC antenna in southern Guayaquil (SIRGAS2022, 2014--2020) was not used anywhere in the radar processing. It measures $-2.1\pm0.8$~mm/yr. The radar gives $-1.9$ with the filter and $-4.6$ without: at that point the filtered version agrees better, and with it the common reference is practically stable in absolute terms (anchor $-0.2\pm0.8$~mm/yr). The figures above can therefore be read, within that uncertainty, as absolute. GYEC sank $1.8\pm0.9$~mm/yr in 2008--2014 (not contemporaneous).
+\paragraph{GNSS validation.} The GUEC antenna in southern Guayaquil (SIRGAS2022, 2014--2020) was not used anywhere in the radar processing. It measures $-2.1\pm0.8$~mm/yr. The radar gives $-1.9$ with the filter and $-4.6$ without (7 pixels within about 550~m). At that point the filtered version agrees better, but it is a single point with GNSS only up to 2020: it does not justify preferring that version in general, least of all in low-coherence areas (v12). That is why we only claim what both versions show. With the filtered version the common reference is practically stable in absolute terms (anchor $-0.2\pm0.8$~mm/yr). Reading the figures above as absolute assumes that this anchor holds across the whole conurbation, which one antenna cannot guarantee. GYEC sank $1.8\pm0.9$~mm/yr in 2008--2014 (not contemporaneous). SIRGAS2022 gives the same velocity for all segments of a station; we use the largest sigma among them.
 
 \begin{figure}[ht]\centering
 \includegraphics[width=0.78\linewidth]{f3i_mapa_robusto.png}
@@ -175,8 +175,8 @@ Santa Cruz & 2012--2022 & $-0.6\pm0.6$ & GLPS $-1.1\pm0.3$ & yes\\\bottomrule
 
 \paragraph{Days with high water $\geq4.5$~m.}
 \begin{itemize}
-\item Normal years: 30--60 days.
-\item El Niño years: 66 (2023) to 97 (1997).
+\item Years without a strong El Niño (25 years with $\geq90$\% coverage): median 44 days; 80\% of those years between 29 and 56. Extremes: 26 (1996) and 71 (2014, no strong El Niño).
+\item Strong El Niño years (1997, 1998, 2015, 2023): 66 (2023) to 97 (1997), median 79 (\file{results/f4d\_resumen\_dias.csv}).
 \item 2026, up to 31 October: 89 days, against 42 from the astronomical tide alone (Fig.~\ref{fig:dias}).
 \end{itemize}
 With 2005--2024 variability brought to the 2024 level there are about 60 days per year $\geq4.5$~m. With the AR6 median rise this becomes about 98 (SSP2-4.5) and 111 (SSP5-8.5) by 2050, and about 249 and 322 by 2100. If subsidence like GYEC's in 2008--2014 ($-1.8$~mm/yr) also continued, 2050 would see about 129 (hypothetical).
@@ -214,7 +214,7 @@ Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/ma
 \item the script for each step;
 \item the radar crops, in the \texttt{datos-insar} Release;
 \item the journal with the pre-registration and its deviations;
-\item \file{reproducir.sh}, which recomputes 39 result files and compares them with the published ones (0 differences).
+\item \file{reproducir.sh}, which recomputes 40 result files and compares them with the published ones (0 differences).
 \end{itemize}
 The INOCAR predictions and the C3S altimetry are public data saved by the DataLab~Ec robots; no DataLab~Ec model was used.
 
@@ -222,7 +222,7 @@ The INOCAR predictions and the C3S altimetry are public data saved by the DataLa
 \begin{itemize}
 \item \textbf{Ing.\ Luis Campozano, MBA}, sole author: posed the problem, set the scope and priorities, supplied the INOCAR predictions and the C3S altimetry, and is responsible for the content.
 \item \textbf{Claude} (Anthropic, Claude Opus 5.5 model): under his direction, carried out the literature review, the pre-registration, the code, the computations and the drafting.
-\item \textbf{Gemini Hydrogen} (Google): will perform the independent audit before publication (pending).
+\item \textbf{Gemini Hydrogen} (Google): performed the independent audit (14 Dec 2026): it reproduced the results, ran two sabotage tests and graded every claim (12 correct, 6 doubtful, 0 incorrect). The 6 doubtful claims were corrected or qualified in this version; the report and the point-by-point response are in \file{auditoria/}.
 \end{itemize}
 
 \begin{thebibliography}{99}\small
@@ -243,7 +243,7 @@ The INOCAR predictions and the C3S altimetry are public data saved by the DataLa
 \bibitem{c3s} Copernicus Climate Change Service (2018). Sea level daily gridded data from satellite observations for the global ocean from 1993 to present (vDT2021). Climate Data Store. \href{https://doi.org/10.24381/cds.4c328c78}{doi:10.24381/cds.4c328c78}
 \bibitem{sirgas2022} SIRGAS / DGFI-TUM (2023). SIRGAS2022 multi-year solution: coordinates and velocities. \url{https://www.sirgas.org/archive/gps/SIRGAS/SIRGAS2022/}
 \bibitem{lazecky2020} Lazecký, M., et al. (2020). LiCSAR: an automatic InSAR tool for measuring and monitoring tectonic and volcanic activity. \emph{Remote Sensing}, 12, 2430. \href{https://doi.org/10.3390/rs12152430}{doi:10.3390/rs12152430}
-\bibitem{huang2017} Huang, B., et al. (2017). Extended Reconstructed Sea Surface Temperature, version 5 (ERSSTv5). \emph{J. Climate}, 30, 8179--8205. \href{https://doi.org/10.1175/JCLI-D-16-0836.1}{doi:10.1175/JCLI-D-16-0836.1}
+\bibitem{huang2025} Huang, B., Yin, X., Boyer, T., Liu, C., Menne, M., Rao, Y., Smith, T., Vose, R., Zhang, H.-M. (2025). Extended Reconstructed Sea Surface Temperature, version 6 (ERSSTv6). Part I: An artificial neural network approach. \emph{J. Climate}, 38, 1105--1121. \href{https://doi.org/10.1175/JCLI-D-23-0707.1}{doi:10.1175/JCLI-D-23-0707.1}
 \bibitem{codiga2011} Codiga, D.~L. (2011). Unified tidal analysis and prediction using the UTide Matlab functions. GSO Technical Report 2011-01, University of Rhode Island.
 \bibitem{maghsoudi2022} Maghsoudi, Y., Hooper, A.~J., Wright, T.~J., Lazecký, M., Ansari, H. (2022). Characterizing and correcting phase biases in short-term, multilooked interferograms. \emph{Remote Sensing of Environment}, 275, 113022. \href{https://doi.org/10.1016/j.rse.2022.113022}{doi:10.1016/j.rse.2022.113022}
 \end{thebibliography}

@@ -13,15 +13,15 @@ Estado al final de la sesión 2 (2026-12-12). Diario: `journal/2026-12-12-nivel-
 | F1 escalones de dátum | Las dos versiones públicas de La Libertad difieren en escalones de hasta 29 cm (1969–1985); la tendencia larga no está determinada | `f1_tendencias.py`, `f1b_escalones_sensibilidad.py` |
 | M4 huella de El Niño | Pico 34–39 cm en 1982-83 y 1997-98; 12–25 cm en 2015-16 y 2023-24; **2026: 33–38 cm en octubre y subiendo** | `f1_tendencias.py`, `f1c_eventos_base1993.py` |
 | **F2 prueba de cierre (altimetría C3S)** | Cierra dentro de 2σ en todas las ventanas con GNSS (La Libertad y Santa Cruz). La Libertad 1993–2023: satélite +2,4, mareógrafo +3,3, suelo −0,9 ± 0,5 mm/año. Tensión tras el sismo de 2016 (SEEC +2,9 frente a −0,5 estimado) | `f2b_cierre_c3s.py`, `f2c_escalon_sismo.py` |
-| GNSS (parte de F2) | SEEC (La Libertad) −1,5 → +2,9 mm/año tras el sismo de 2016; GYEC (Guayaquil) −1,8 ± 0,7 | SIRGAS2022 en `data/raw/sirgas/` |
+| GNSS (parte de F2) | SEEC (La Libertad) −1,5 → +2,9 mm/año tras el sismo de 2016; GYEC (Guayaquil) −1,8 ± 0,9 | SIRGAS2022 en `data/raw/sirgas/` |
 | F5 proyecciones AR6 | La Libertad, SSP2-4.5: 17 cm a 2050, 49 cm a 2100 (respecto a 1995–2014) | `f5_ar6.py` → `results/f5_ar6_*.csv` |
-| F4b pleamares sobre umbral en Guayaquil | Transferencia validada (error 18 cm). Años normales: 30–60 días/año con pleamar ≥ 4,5 m; El Niño los duplica; 2026 ya tiene 89 días (hasta oct). 2050 SSP2-4.5: ~98 días/año (129 con hundimiento GYEC, hipotético) | `f4b_transferencia.py` → `results/f4b_*` |
+| F4b pleamares sobre umbral en Guayaquil | Transferencia validada (error 18 cm). Años sin El Niño fuerte: mediana 44 días/año con pleamar ≥ 4,5 m; con El Niño fuerte, 66–97; 2026 ya tiene 89 días (hasta oct). 2050 SSP2-4.5: ~98 días/año (129 con hundimiento GYEC, hipotético) | `f4b_transferencia.py` → `results/f4b_*` |
 | F4a pleamares La Libertad | Las pleamares no suben más rápido que el nivel medio; la marea es estable | `f4a_pleamares_la_libertad.py` |
 
 ## Hundimiento (F3), estado final
 - **Robusto** (con y sin filtro de saltos de fase): suroeste de Guayaquil, margen del Estero Salado, ~10 km² a −5 a −7 mm/año. Validado con GNSS GUEC.
 - **Estable:** centro y norte.
-- **Indeterminado:** Samborondón (−9,1 con filtro, +3,2 sin filtro) y el sur en general. **No se afirma hundimiento en Samborondón.**
+- **Indeterminado:** Samborondón (−9,1 con filtro, +3,1 sin filtro) y el sur en general. **No se afirma hundimiento en Samborondón.**
 - **No confiable:** Durán.
 
 ## No hecho y por qué

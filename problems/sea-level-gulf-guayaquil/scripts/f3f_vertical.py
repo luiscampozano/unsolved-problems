@@ -36,9 +36,10 @@ def a_malla(arr, t_src, t_ref, shape):
 
 def cargar(m, t_ref=None, sh=None):
     z = np.load(OUT / f"f3e_{m}.npz")
-    d = {k: z[k].astype("float64") for k in ("vel_comun", "se_comun", "cc_media", "E", "N", "U", "vel_sin_filtro")}
+    d = {k: z[k].astype("float64") for k in ("vel_comun", "se_comun", "cc_media", "E", "N", "U", "vel_sin_filtro", "se_sin_filtro")}
     if SIN_FILTRO:
         d["vel_comun"] = d["vel_sin_filtro"]
+        d["se_comun"] = d["se_sin_filtro"]  # v14: error propio de la versión sin filtro
     d["vel_comun"] = np.where(d["cc_media"] >= MINCC, d["vel_comun"], np.nan)
     if t_ref is not None:
         d = {k: a_malla(v, z["transform"], t_ref, sh) for k, v in d.items()}

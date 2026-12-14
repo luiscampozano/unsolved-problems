@@ -80,7 +80,7 @@ def main():
                 filas.append(fila)
     T = pd.DataFrame(filas)
     T.to_csv(OUT / "f2b_cierre.csv", index=False, float_format="%.2f")
-    S = pd.DataFrame(series); S.index = S.index.astype(str); S.to_csv(OUT / "f2b_series_mensuales.csv", float_format="%.1f")
+    S = pd.DataFrame(series); S.index = S.index.astype(str); S.index.name = None; S.to_csv(OUT / "f2b_series_mensuales.csv", float_format="%.1f")
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
     print(T.to_string(index=False))
 

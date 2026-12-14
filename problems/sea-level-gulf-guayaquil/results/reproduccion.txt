@@ -2,11 +2,11 @@ OK     f1_anomalias.csv
 OK     f1_escalones.txt 
 OK     f1_eventos.csv 
 OK     f1_tendencias.csv 
-DIFIERE f1b_sensibilidad_escalones.csv 2 valores fuera de tolerancia; 2 valores fuera de tolerancia; 1 valores fuera de tolerancia; 2 valores fuera de tolerancia | fila 0 tendencia_mm_a: -1.031 → -1.091; fila 1 tendencia_mm_a: -1.579 → -1.598; fila 2 salto_e1970-01_mm: -17.9 → -18.4; fila 3 salto_e1970-01_mm: -19.8 → -20.9; fila 3 salto_e1981-01_mm: 127.1 → 129.1; fila 2 salto_e1985-01_mm: 4.0 → 4.6
+OK     f1b_sensibilidad_escalones.csv 
 OK     f1b_vecinos.csv 
-DIFIERE f1c_eventos_base1993.csv 3 valores fuera de tolerancia | fila 1 pico_cm: 16.5 → 16.4; fila 2 pico_cm: 14.5 → 14.6; fila 6 pico_cm: 17.0 → 17.1
+OK     f1c_eventos_base1993.csv 
 OK     f1d_erfen.csv 
-DIFIERE f2b_cierre.csv 13 valores fuera de tolerancia; 4 valores fuera de tolerancia; 4 valores fuera de tolerancia; 2 valores fuera de tolerancia; 2 valores fuera de tolerancia | fila 5 alt_mm_a: -0.02 → 0.83; fila 7 alt_mm_a: -6.75 → -6.86; fila 8 alt_mm_a: 1.05 → 0.91; fila 10 alt_mm_a: 3.66 → 3.78; fila 11 alt_mm_a: 2.16 → 2.13; fila 13 alt_mm_a: -1.67 → -1.72
+OK     f2b_cierre.csv 
 OK     f2b_series_mensuales.csv 
 OK     f2c_escalon_sismo.csv 
 OK     f3e_resumen.csv 
@@ -35,8 +35,9 @@ OK     f4b_futuro.csv
 OK     f4b_transferencia.csv 
 OK     f4c_constantes.csv 
 OK     f4c_validacion.csv 
+OK     f4d_resumen_dias.csv 
 OK     f5_ar6_proyecciones.csv 
 OK     f5_ar6_variante_suelo.csv 
 
-Total: 39 archivos recalculados y comparados, 3 con diferencias.
+Total: 40 archivos recalculados y comparados, 0 con diferencias.
 No recalculados por este flujo (históricos o exploratorios, se conservan tal cual): f0_inventario.txt, f3_018A_09253_131313_resumen.json, f3_040D_09102_131313_resumen.json, f3_040D_09302_131313_resumen.json, f3b_resumen.csv, f3c_zonas.csv, f3d_018A_09253_131313_resumen.json, f3d_040D_09102_131313_resumen.json, f3d_040D_09302_131313_resumen.json
