@@ -248,3 +248,63 @@ Tope de cómputo: **4 máquinas a la vez** en GitHub Actions para este problema,
 - **Hallazgo importante:** ya hay trabajo previo en Lean (`tollens`, `formal-logos`). El aporte debe ser el mapa **completo** con lecturas y costos, no "el primero en formalizar el tranvía".
 - **Sin formalizar nada.** Sin uso de Actions ni de Oracle.
 - **Siguiente paso:** Luis aprueba y adjunta el PDF de Thomson 1985; después vienen F0, F1 y F2.
+
+---
+
+# Sesión 2 — 14-dic-2026, desde las 18:16. Luis: "Hagamos todo el tranvía, el puente, etc todo"
+
+Plan **completo** aprobado.
+
+## 9. Thomson (1985) conseguido
+
+El PDF abierto de la Facultad de Derecho de Yale se bajó por la API pública del repositorio (DSpace) y se leyó completo. Ya no hace falta que Luis lo adjunte. Pasajes clave:
+- conductor y trasplante, p. 1395;
+- tesis (I) de Foot, p. 1395, y (II), p. 1396;
+- desvío del transeúnte, p. 1396;
+- prueba contrafáctica del medio, p. 1401;
+- **lazo**, pp. 1401–1402: "the agent may proceed", aunque "needs the one";
+- su principio: los dos hechos, p. 1402; enunciado completo con la "exención distributiva", pp. 1407–1408;
+- puente y pasamanos, pp. 1408–1409.
+
+**Corrección:** `tollens` cita el principio en la p. 1409; el enunciado completo está en la p. 1408. La guía de Gendler ubica al transeúnte en la p. 1397; está en la p. 1396.
+
+## 10. F0 y F1 (hechos)
+
+- **F0:** proyecto Lean propio (`problems/ethics-trolley/lean/`, misma Mathlib que Newcomb) y workflow `etica-tranvia.yml` con `max-parallel: 4`.
+- **F1:** `problems/ethics-trolley/textos/fichas.md`. Tiene 12 casos, 9 rasgos, 5 lecturas discutidas (L1–L5), 10 principios y 7 intuiciones, cada uno con cita y página. También se leyó Greene et al. (2009), abierto, para la trampilla y la fuerza personal (p. 365).
+
+## 11. F2 — PRE-REGISTRO CONGELADO (antes de escribir el código del mapa)
+
+Este bloque no se edita después.
+
+**Marco:**
+- 17 restricciones (10 principios y 7 intuiciones) sobre P : caso → {P, F}, con 12 casos;
+- 32 lecturas (L1–L5);
+- para cada lectura, todos los choques mínimos (MUS) y todas las posiciones coherentes máximas (MSS).
+
+**Herramientas:**
+- **Enumeración exhaustiva en Python** de las 4096 asignaciones, de la que salen los MSS y los MUS;
+- **Z3, de forma independiente**, confirma cada MUS (insatisfacible, y satisfacible al quitar cualquier pieza) y cada MSS (satisfacible, e insatisfacible al añadir cualquier pieza);
+- **Lean certifica** cada MUS con una prueba y cada MSS con un modelo.
+
+**Lo que espero [NO VERIFICADO], hecho a mano antes de computar:**
+
+| # | Hipótesis | Confirma | Refuta |
+|---|---|---|---|
+| T-1 | Ningún principio solo cumple las 7 intuiciones **en todas** las lecturas | Para cada principio, alguna lectura con un MUS {principio, intuición} | Un principio coherente con las 7 en las 32 lecturas |
+| T-1b | **Sí** hay principios que cumplen las 7 en **algunas** lecturas: el doble efecto (DDE) cuando L1 = no, y el triple efecto (DTE) cuando L5 = no. La respuesta a "¿existe un principio que lo explique todo?" **depende de la lectura del lazo** | MSS que contienen DDE + las 7 (L1 = no) y DTE + las 7 (L5 = no); y MUS {DDE, I-lazo} (L1 = sí) y {DTE, I-lazo} (L5 = sí) | Otro patrón |
+| T-2 | El consecuencialismo (CONS) choca exactamente con I-puente e I-trasplante, en todas las lecturas | MUS {CONS, I-puente} y {CONS, I-trasplante}, y ningún otro MUS de CONS con una sola intuición | Otro costo |
+| T-3 | DDA (tesis I de Foot) y NOIMPONER (Thomson 2008) chocan con I-desvio en todas las lecturas | MUS {DDA, I-desvio} y {NOIMPONER, I-desvio} | Que no |
+| T-4 | MEDIO (contrafáctico) choca con I-lazo en todas las lecturas (Thomson 1985, p. 1402) | MUS {MEDIO, I-lazo} | Que no |
+| T-5 | El principio de Thomson 1985 (DESVIO) cumple las 7 intuiciones en todas las lecturas, pero choca con MEDIO (en el lazo) y con PPH cuando L3 = no | MSS con DESVIO + las 7; MUS {DESVIO, MEDIO} y {DESVIO, PPH} (L3 = no) | Que no |
+| T-6 | Todos los pares de `tollens` (A0074 y A0075) que tienen equivalente en nuestro modelo aparecen como MUS o como modelos | Cruce uno a uno | Algún par contradicho |
+| T-7 | L2 (trampilla) y L4 (camión) **no** cambian los MUS que contienen intuiciones, porque esos casos no tienen intuición registrada. Solo cambian choques entre principios | Comparar los mapas | Que alguna lectura de L2 o L4 cambie un MUS con intuición |
+
+**Qué contará como cada salida** (se argumenta aparte, en F7):
+- **(a)** Hay una posición coherente que reproduce las 7 intuiciones en **todas** las lecturas.
+- **(b)** Reproducirlas depende de una lectura discutida (L1, L5) o de una cifra en conflicto (el puente).
+- **(c)** Hay varias posiciones coherentes máximas igual de buenas, cada una con un costo identificado.
+
+Pueden darse (b) y (c) a la vez: eso es lo que espero.
+
+**Qué detendría el trabajo:** un desacuerdo entre la enumeración en Python, Z3 y Lean. **Todo resultado se reporta.**
