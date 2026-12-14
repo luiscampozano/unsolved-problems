@@ -24,7 +24,7 @@
       ["Fitch.Salidas transitive imports (legacy)", "6e33c24ab22c2420"],
       ["Fitch.Salidas:importAllArts", "feb472d635e90f51"],
       ["Fitch.Venganzas transitive imports (legacy)", "f4688db02ae47183"],
-      ["Fitch.Venganzas:importAllArts", "03fb8c670728bbfd"],
+      ["Fitch.Venganzas:importAllArts", "e8b94272130f7dcb"],
       ["Fitch.Estable transitive imports (legacy)", "9d6cf46e1cd778bd"],
       ["Fitch.Estable:importAllArts", "33be5163846f4305"],
       ["Fitch.Paraconsistente transitive imports (legacy)", "00000000000006bb"],
@@ -47,4 +47,4 @@
   ["Module.name: Fitch", "925c818345c2318b"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "8fbe23e33f334c1f"}
+ "depHash": "ace92984583f8238"}

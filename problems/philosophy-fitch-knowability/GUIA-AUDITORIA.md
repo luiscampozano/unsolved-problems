@@ -3,7 +3,7 @@
 **Cómo reproducir:** `./reproducir.sh`, dentro de esta carpeta. Necesita elan (Lean 4.33.1) y Python con `z3-solver==5.4.1.0`.
 - El script regenera todos los resultados de Z3 y los archivos de Lean generados.
 - Compila Lean, revisa los axiomas de cada teorema de `lean/teoremas.txt` y falla si hay `sorry` o si algún resultado cambia respecto a lo guardado en git.
-- Debe terminar en "OK: todo reproduce idéntico (64 teoremas revisados, sin sorry)".
+- Debe terminar en "OK: todo reproduce idéntico (66 teoremas revisados, sin sorry)".
 
 El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.github/workflows/filosofia-fitch.yml`.
 
@@ -24,6 +24,7 @@ El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.gi
 | F11 | Idealización (D8): válida sin lógica clásica; LSK y Fan la bloquean | `Agentes.idealizacion_*`; `Idealizacion.*`; `z3/idealizacion.py` |
 | F12 | Humberstone (D9): válido; Fan lo bloquea | `Agentes.humberstone`, `Agentes.fh_*`; `z3/fan_humberstone.py` |
 | F13 | LSK (Wójcik): corrección de la condición de marco, modelo con NonO | `Estable.*` |
+| F15 | Dummett: p ↔ ◇Kp para p básica, compatible con NonO; Kp no cumple el bicondicional | `Venganzas.dummett_*`; `z3/dummett.py` |
 | F14 | Tennant con sintaxis, acotado (profundidad ≤ 3, una letra) | `z3/tennant_sintactico.py`; `Kripke.moore_variante_no_se_sabe` |
 
 ## Sabotajes probados (14-dic-2026)

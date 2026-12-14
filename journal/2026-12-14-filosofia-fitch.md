@@ -501,3 +501,12 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   - Las 14 tienen la forma "(algo que implica p) ∧ ¬Kp". Lean demuestra en general que esas fórmulas nunca son cartesianas (`moore_variante_no_se_sabe`, sin axiomas).
 - **Límite [declarado]:** es evidencia **acotada**, por profundidad ≤ 3, una sola letra y modelos chicos. No es una prueba de que TKP + NonO sea consistente para todas las fórmulas. Esa prueba (por ejemplo, con un modelo canónico) queda como tarea de una sesión posterior.
 - **Desviación:** esta búsqueda acotada no estaba en el plan de F4. Se agrega porque la versión semántica de Tennant era solo una aproximación.
+
+## 17. Dummett, reproducción y auditoría (18:15–18:25)
+
+- **S-BAS (Dummett):** `z3/dummett.py` encuentra un modelo de 3 mundos donde p ↔ ◇Kp vale en todos los mundos, ◇ es serial y p es una verdad desconocida. Lean lo certifica (`dummett_basico`). En ese modelo **Kp no cumple** el bicondicional (`dummett_Kp_no_basica`): la salida se sostiene **solo si Kp no cuenta como básica**, que es justo el punto de Brogaard y Salerno. Es otra bifurcación (c).
+- **`reproducir.sh`:** regenera todo (7 scripts de Z3 y Lean) y compara con git. Pasa con 66 teoremas revisados.
+- **`GUIA-AUDITORIA.md`:** 15 afirmaciones (F1–F15) y **2 sabotajes probados, ambos detectados**:
+  - quitar KP de la búsqueda de Z3 → Lean no certifica;
+  - romper un paso de la prueba → Lean no compila.
+- **`textos/clasificacion.md` (F8, borrador):** la interpretación (a), (b) o (c), separada de lo probado.

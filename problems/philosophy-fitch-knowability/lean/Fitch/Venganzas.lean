@@ -103,4 +103,29 @@ theorem kvanvig_rigidizada (Rk : W → W → Prop) (p : W → Prop) (a : W)
     K Rk (fun _ => p a ∧ ¬ K Rk p a) v :=
   fun _ _ => ⟨hp, hnk⟩
 
+/-! ## S-BAS: Dummett (2001), "p ↔ ◇Kp, donde p es básica" (SEP §5.2) [INDIRECTA]
+
+Modelo hallado por Z3 (búsqueda de una línea registrada en el diario, §17). Tres mundos; p es la
+única oración básica. R_K: 0→{0}, 1→{1}, 2→{0,1,2}; R_□: 0→{0}, 1→{1}, 2→{0}; p = {0, 2}. -/
+
+section Dummett
+def rKd (a b : Fin 3) : Bool := a == b || a.val == 2
+def rMd (a b : Fin 3) : Bool := (a.val == 0 && b.val == 0) || (a.val == 1 && b.val == 1) || (a.val == 2 && b.val == 0)
+def pd : Fin 3 → Bool := fun a => a.val != 1
+def kd (q : Fin 3 → Bool) : Fin 3 → Bool := fun a => (List.finRange 3).all fun b => !rKd a b || q b
+def diad (q : Fin 3 → Bool) : Fin 3 → Bool := fun a => (List.finRange 3).any fun b => rMd a b && q b
+
+/-- **D1 para Dummett:** p ↔ ◇Kp en todos los mundos, K factivo, ◇ serial, y p es una verdad
+desconocida en el mundo 2. -/
+theorem dummett_basico :
+    ((List.finRange 3).all fun a => rKd a a && (pd a == diad (kd pd) a) &&
+      (List.finRange 3).any (fun b => rMd a b)) &&
+    (pd ⟨2, by decide⟩ && !kd pd ⟨2, by decide⟩) = true := by decide
+
+/-- En ese modelo, Kp **no** cumple el bicondicional: si Kp fuera "básica", el modelo no serviría,
+como predice Brogaard y Salerno (`brogaard_salerno`). -/
+theorem dummett_Kp_no_basica :
+    !((List.finRange 3).all fun a => kd pd a == diad (kd (kd pd)) a) = true := by decide
+end Dummett
+
 end Fitch.Venganzas

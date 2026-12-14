@@ -5,7 +5,7 @@ set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")"
 echo "== Z3 (regenera resultados/*.json y lean/Fitch/Contramodelos.lean)"
-for f in z3/menu_piezas.py z3/fan_global.py z3/paraconsistente.py z3/fan_humberstone.py z3/idealizacion.py z3/tennant_sintactico.py; do
+for f in z3/menu_piezas.py z3/fan_global.py z3/paraconsistente.py z3/fan_humberstone.py z3/idealizacion.py z3/tennant_sintactico.py z3/dummett.py; do
   echo "-- $f"; python3 -I "$f" > /dev/null
 done
 echo "== Lean 4"

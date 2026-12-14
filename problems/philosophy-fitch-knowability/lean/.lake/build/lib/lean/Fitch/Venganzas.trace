@@ -1,10 +1,10 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["59b96e9e5ef084f9.olean"],
+ {"o": ["870bba7a23eb9393.olean"],
   "m": false,
-  "i": "77dc3f8e85201717.ilean",
-  "c": "c6b05a7f439bf073.c"},
+  "i": "e4e980adcc2a255d.ilean",
+  "c": "1841db96052309ae.c"},
  "log":
  [{"message":
    ".> LEAN_PATH=/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch/Venganzas.lean -o /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Venganzas.olean -i /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Venganzas.ilean -c /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch/Venganzas.c --setup /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch/Venganzas.setup.json --json",
@@ -25,10 +25,10 @@
   ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
    "0051240b7c23c453"],
   ["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch/Venganzas.lean",
-   "6ee546f759963caf"],
+   "b4a3a4548f89124a"],
   ["options", "00000000000006bb"],
   ["isModule: false", "feefd2a0d3a1847e"],
   ["Module.name: Fitch.Venganzas", "718d3624fdc93cce"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "79281c368f5834d3"}
+ "depHash": "1e58d5ee740b5bb7"}

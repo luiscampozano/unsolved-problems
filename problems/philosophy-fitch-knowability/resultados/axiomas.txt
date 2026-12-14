@@ -62,3 +62,5 @@
 'Fitch.Idealizacion.fan_dominio' depends on axioms: [propext]
 'Fitch.Idealizacion.fan_conj_fuera' depends on axioms: [propext]
 'Fitch.Kripke.moore_variante_no_se_sabe' does not depend on any axioms
+'Fitch.Venganzas.dummett_basico' does not depend on any axioms
+'Fitch.Venganzas.dummett_Kp_no_basica' does not depend on any axioms
