@@ -811,3 +811,18 @@ Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ning
 - **Foco robusto suroeste** (caja ±0,015°, coherencia 0,53–0,67): descarta < 2 %, sin patrón estacional. El hallazgo robusto queda reforzado.
 - **Limitación agregada al paper:** no corregimos el sesgo de fase, que también puede afectar a la versión sin filtro.
 - Paper ES/EN actualizado (10 páginas) y guía con la afirmación A8c.
+
+### v13 (14-dic 11:55): reproducibilidad entre procesadores
+- En GitHub Actions (corrida 49334579275) tres archivos difirieron: `f1_tendencias.csv`, `f1b_sensibilidad_escalones.csv` y `f2b_cierre.csv`. La corrida anterior (49328926039), con el mismo código, había dado 0 diferencias.
+- **Causa:** el optimizador del modelo ARMA se detiene un poco antes del óptimo, y dónde se detiene depende del procesador (núcleos de álgebra lineal distintos). Lo reproduje localmente forzando otro núcleo (`OPENBLAS_CORETYPE=Haswell`): 7 celdas cambian hasta 0,08 mm/año, todas en filas de sensibilidad con desfases 2–3 que el paper no cita.
+- **Arreglo:** después del ajuste original se agrega un refinamiento de Newton desde ese punto, con tolerancia 1e-12, en `ajustar` (f1) y en f1b. No cambia el modelo, solo asegura que se llegue al óptimo.
+- **Comprobación:** con el refinamiento, ambos núcleos dan resultados idénticos (0 celdas fuera de tolerancia), y también idénticos a los publicados.
+- **Corrección del comprobante anterior:** la primera prueba con Newton dio "0 diferencias" en falso. Newton fallaba en un ajuste (error de Schur) y el archivo no se reescribía. Se reemplazó por una función `refinar`, que prueba Newton, luego BFGS estricto, y conserva el ajuste original si ambos fallan o empeoran la verosimilitud.
+- **Con `refinar`:**
+  - Los dos núcleos (normal y `OPENBLAS_CORETYPE=Haswell` con 1 hilo) coinciden en `f1_tendencias.csv`, con una diferencia máxima de 0,001.
+  - Frente a los valores publicados, 24 celdas cambian hasta 0,10 mm/año. Los publicados estaban un poco antes del óptimo.
+- **Cifras del paper que cambian:**
+  - Tendencia larga: de "−1,0 a +5,3" pasa a **"−1,1 a +5,3"** (544, M1 1949–1994: −1,031 → −1,091).
+  - Cierre SEEC 2012–2016: de "−4,0 ± 2,6" pasa a **"−3,9 ± 2,6"**.
+  - Las demás cifras citadas (tabla de tendencias, cierre 1993–2023, picos de El Niño, 31–46 mm/°C) no cambian al redondear.
+- Se actualizan los resultados guardados de f1, f1b, f1c y f2b, y se relanza la reproducción en Actions para confirmar que coincide entre procesadores.

@@ -1,5 +1,5 @@
 serie,ventana,metodo,meses,tendencia_mm_a,ic95_mm_a,salto_e1970-01_mm,salto_e1981-01_mm,salto_e1985-01_mm
-544 La Libertad II,1949-1994,M1,528,-1.031,1.280,,,
-544 La Libertad II,1949-1994,M2a Niño1+2 ERSST lag0,528,-1.579,0.861,,,
-2348 La Libertad III,1949-2024,M1+escalones,873,3.126,1.232,-17.900,123.700,4.000
-2348 La Libertad III,1949-2024,M2a ERSST lag0+escalones,873,2.183,0.645,-19.800,127.100,23.500
+544 La Libertad II,1949-1994,M1,528,-1.091,1.281,,,
+544 La Libertad II,1949-1994,M2a Niño1+2 ERSST lag0,528,-1.598,0.861,,,
+2348 La Libertad III,1949-2024,M1+escalones,873,3.123,1.230,-18.400,123.700,4.600
+2348 La Libertad III,1949-2024,M2a ERSST lag0+escalones,873,2.198,0.646,-20.900,129.100,21.700

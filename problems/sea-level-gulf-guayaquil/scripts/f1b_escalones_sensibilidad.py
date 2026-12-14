@@ -10,7 +10,7 @@ Uso: python scripts/f1b_escalones_sensibilidad.py
 import sys, pathlib
 import numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from f1_tendencias import psmsl, completitud, ajustar, recortar, nino12_ersst, OUT
+from f1_tendencias import psmsl, completitud, ajustar, recortar, nino12_ersst, OUT, refinar
 
 s = {k: psmsl(k) for k in [544, 2348, 1277, 475, 2186, 1472, 1645]}
 v = {}
@@ -36,7 +36,9 @@ for nom, reg in [("M1+escalones", None), ("M2a ERSST lag0+escalones", N)]:
     X = pd.concat([diseno(y.index), esc], axis=1)
     if reg is not None:
         X["enso"] = reg.reindex(y.index).values
-    m = SARIMAX(y.values, exog=X.values, order=(1, 0, 1), trend="n").fit(disp=False, maxiter=500)
+    mod = SARIMAX(y.values, exog=X.values, order=(1, 0, 1), trend="n")
+    m = mod.fit(disp=False, maxiter=500)
+    m = refinar(mod, m)  # v13
     k = list(X.columns).index("t")
     fila = dict(serie="2348 La Libertad III", ventana="1949-2024", metodo=nom, meses=int(y.notna().sum()),
                 tendencia_mm_a=m.params[k], ic95_mm_a=1.96 * m.bse[k])

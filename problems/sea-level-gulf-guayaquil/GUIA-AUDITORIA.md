@@ -20,7 +20,7 @@ pip install -r requirements.txt
 | # | Afirmación | Cifra | Script → resultado |
 |---|---|---|---|
 | A1 | Tendencia del nivel medio relativo en La Libertad, 1993–2024, con El Niño separado (Niño 1+2 ERSST, lag 0) | +2,8 mm/año (IC 95 % ±0,9); otros métodos 2,8–3,5 | `f1_tendencias.py` → `f1_tendencias.csv` |
-| A2 | Las dos versiones públicas de La Libertad (PSMSL 544 y 2348) difieren en escalones de hasta ~29 cm entre 1969 y 1985; la tendencia larga no está determinada (−1,0 a +5,3 mm/año) | ver tabla | `f1_tendencias.py` (`f1_escalones.txt`), `f1b_escalones_sensibilidad.py` |
+| A2 | Las dos versiones públicas de La Libertad (PSMSL 544 y 2348) difieren en escalones de hasta ~29 cm entre 1969 y 1985; la tendencia larga no está determinada (−1,1 a +5,3 mm/año) | ver tabla | `f1_tendencias.py` (`f1_escalones.txt`), `f1b_escalones_sensibilidad.py` |
 | A3 | Sensibilidad del nivel del mar a la anomalía Niño 1+2 (lag 0, todas las estaciones y ventanas) | 31–46 mm/°C (con ONI: 51–77) | `f1_tendencias.csv` (columna `enso_mm_por_C`) |
 | A4 | Pico mensual de El Niño en La Libertad: 1982-83 y 1997-98 ~34–37 cm; 2015-16 y 2023-24 12–17 cm; 2026: 33–38 cm en octubre | ver tabla | `f1_eventos.csv`, `f1c_eventos_base1993.csv` |
 | A5 | Prueba de cierre mareógrafo = altimetría − suelo: cierra (2σ) en todas las ventanas con GNSS (SEEC, GLPS) | La Libertad 1993–2023: altimetría +2,4, mareógrafo +3,3, suelo −0,9 ± 0,5 mm/año | `f2b_cierre_c3s.py` → `f2b_cierre.csv` |

@@ -96,6 +96,19 @@ def diseno(idx):
     return X
 
 
+def refinar(mod, m):
+    """v13: refina hasta el óptimo exacto para que el resultado no dependa del procesador.
+    Prueba Newton y luego BFGS estricto; si ambos fallan o empeoran la verosimilitud, conserva el ajuste original."""
+    for kw in (dict(method="newton", maxiter=200, tol=1e-12), dict(method="bfgs", maxiter=2000, gtol=1e-10)):
+        try:
+            r = mod.fit(start_params=m.params, disp=False, **kw)
+            if np.isfinite(r.llf) and r.llf >= m.llf - 1e-9 and np.all(np.isfinite(r.bse)):
+                return r
+        except Exception:
+            pass
+    return m
+
+
 def ajustar(y, extra=None):
     """M1.5: nivel = a + b t + armónicos anual/semestral (+ regresor) + ARMA(1,1), máxima verosimilitud."""
     X = diseno(y.index)
@@ -103,7 +116,9 @@ def ajustar(y, extra=None):
         X["enso"] = extra.reindex(y.index).values
         ok = X["enso"].notna()
         y, X = y[ok], X[ok]
-    m = SARIMAX(y.values, exog=X.values, order=(1, 0, 1), trend="n").fit(disp=False, maxiter=500)
+    mod = SARIMAX(y.values, exog=X.values, order=(1, 0, 1), trend="n")
+    m = mod.fit(disp=False, maxiter=500)
+    m = refinar(mod, m)
     nombres = list(X.columns) + ["ar1", "ma1", "sigma2"]
     par = dict(zip(nombres, m.params)); se = dict(zip(nombres, m.bse))
     return par, se, int(np.isfinite(y.values).sum()), m
