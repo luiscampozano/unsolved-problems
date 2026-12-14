@@ -71,3 +71,5 @@ Subconjuntos revisados: 4096 · consistentes: 3187 · inconsistentes: 909
 - SÍ: Escape lewisiano: {AZAR,NADA-SUEÑO,COND-D,MITAD,IND,COND-L,T2>0} (sin SUEÑO-H2>0 ni SUEÑO-IND) consistente
 - SÍ: Escape lewisiano ⊢ P*(H2)=0
 - SÍ: {SUEÑO-IND,NADA-SUEÑO,AZAR} ⊢ P*(H2)=1/4 (>0)
+- SÍ: P5  salidas del lewisiano: exactamente 3, todas rechazan E1
+- SÍ: P5  tercerista completo (rechaza solo NADA-NUEVO y MITAD) es una MSS

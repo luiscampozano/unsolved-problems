@@ -295,7 +295,7 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
 - **REFLEXIÓN no se codificó aparte.** En este modelo finito la Bella tiene la misma credibilidad en todos sus despertares, así que Reflexión se reduce a P(H) = P⁻(H), que es la misma restricción que NADA-NUEVO. Codificarla dos veces solo duplicaría filas.
 - **MITAD+ (Bostrom) no es un principio nuevo.** Es MITAD + E1 y se trata como una posición, no como un principio.
 - **NADA-SUEÑO entra como principio propio.** SUEÑO-MITAD de la tabla = AZAR + NADA-SUEÑO, que es L1 de Lewis aplicado al sueño, como argumenta Ackermans en §2.1. Así se ve cuál de las dos premisas sostiene cada choque. La tabla tiene ahora 12 principios.
-- **Se reforzó la batería de chequeos (16:50).** El sabotaje "denominador de COND-D cambiado" pasó inadvertido en la primera corrida, porque bajo las premisas de los chequeos el error resultaba equivalente. Se agregaron 2 chequeos de COND-D aislado; ahora los 8 sabotajes se detectan.
+- **Se reforzó la batería de chequeos (16:25).** El sabotaje "denominador de COND-D cambiado" pasó inadvertido en la primera corrida, porque bajo las premisas de los chequeos el error resultaba equivalente. Se agregaron 2 chequeos de COND-D aislado; ahora los 8 sabotajes se detectan.
 
 ### F3: Z3, mapa completo (`z3/mapa_principios.py` → `resultados/f3_mus_mss.md`)
 
@@ -353,3 +353,15 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
   - ¿Acepta Lewis L1 en sueños?
   - ¿Vale la condicionalización con evidencia no particional (Bradley 2003; Schoenfield 2017)?
   - ¿Es la variante del sueño análoga al problema original (Ackermans §4)?
+
+### F6 argumentativa y F7 (16:40)
+
+- **Documento:** `textos/abogado_del_diablo.md`, con 6 objeciones y la clasificación argumentada aparte.
+- **Nuevo chequeo en Z3:** "el lewisiano tiene exactamente 3 salidas coherentes, todas rechazan E1" (SÍ).
+- **Búsqueda de antecedentes (16:35):**
+  - No encontré ninguna formalización por máquina de la Bella Durmiente ni del argumento de Ackermans.
+  - La idea de una Bella que sueña aparece antes en Ackermans 2024 (PhilSci 23076, versión anterior del mismo argumento) y en Walleghem 2024 (arXiv 2408.06797). Este último usa un modelo ponderado por horas de vigilia y no aplica L1.
+- **Clasificación [INTERPRETACIÓN]:**
+  - **Debate central:** (c).
+  - **Ackermans contra Lewis:** entre (a) y (c). Es (a) si se acepta la analogía de la variante y ninguna de las tres salidas; si no, es una (c) acotada a tres restricciones con costo.
+  - **(b):** ninguna.

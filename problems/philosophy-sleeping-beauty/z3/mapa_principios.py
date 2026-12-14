@@ -113,6 +113,13 @@ def main():
         '{SUEÑO-IND,NADA-SUEÑO,AZAR} ⊢ P*(H2)=1/4 (>0)': implica(['SUEÑO-IND', 'NADA-SUEÑO', 'AZAR'], DH2 == Q(1, 4)),
     }
 
+    lewis = {'NADA-NUEVO', 'MITAD', 'COND-L', 'IND'}
+    salidas = [sorted(set(NOMBRES) - c, key=NOMBRES.index) for c in mss if lewis <= c]
+    chequeos['P5  salidas del lewisiano: exactamente 3, todas rechazan E1'] = (
+        len(salidas) == 3 and all('E1' in s for s in salidas))
+    chequeos['P5  tercerista completo (rechaza solo NADA-NUEVO y MITAD) es una MSS'] = (
+        frozenset(set(NOMBRES) - {'NADA-NUEVO', 'MITAD'}) in mss)
+
     def ordenar(lista):
         return sorted((sorted(c, key=NOMBRES.index) for c in lista), key=lambda c: (len(c), c))
 
@@ -122,6 +129,7 @@ def main():
         'inconsistentes': len(unsat_), 'consistentes': len(sat_),
         'MUS': ordenar(mus), 'MSS': ordenar(mss),
         'chequeos': chequeos,
+        'salidas_lewisianas_rechazan': sorted(salidas),
     }
     with open(os.path.join(SAL, 'f3_mapa.json'), 'w', encoding='utf-8') as f:
         json.dump(salida, f, ensure_ascii=False, indent=1)

@@ -436,6 +436,24 @@
   "H-C  SIN NADA-SUEÑO: {SUEÑO-IND,SUEÑO-INDEP,COND-D} ⊢ P(H)=1/3": false,
   "Escape lewisiano: {AZAR,NADA-SUEÑO,COND-D,MITAD,IND,COND-L,T2>0} (sin SUEÑO-H2>0 ni SUEÑO-IND) consistente": true,
   "Escape lewisiano ⊢ P*(H2)=0": true,
-  "{SUEÑO-IND,NADA-SUEÑO,AZAR} ⊢ P*(H2)=1/4 (>0)": true
- }
+  "{SUEÑO-IND,NADA-SUEÑO,AZAR} ⊢ P*(H2)=1/4 (>0)": true,
+  "P5  salidas del lewisiano: exactamente 3, todas rechazan E1": true,
+  "P5  tercerista completo (rechaza solo NADA-NUEVO y MITAD) es una MSS": true
+ },
+ "salidas_lewisianas_rechazan": [
+  [
+   "E1",
+   "COND-D"
+  ],
+  [
+   "NADA-SUEÑO",
+   "E1"
+  ],
+  [
+   "SUEÑO-IND",
+   "SUEÑO-INDEP",
+   "SUEÑO-H2>0",
+   "E1"
+  ]
+ ]
 }
