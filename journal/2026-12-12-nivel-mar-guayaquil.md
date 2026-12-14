@@ -827,3 +827,11 @@ Es un diagnóstico **descriptivo**, decidido después de ver v11; no cambia ning
   - Las demás cifras citadas (tabla de tendencias, cierre 1993–2023, picos de El Niño, 31–46 mm/°C) no cambian al redondear.
 - Se actualizan los resultados guardados de f1, f1b, f1c y f2b, y se relanza la reproducción en Actions para confirmar que coincide entre procesadores.
 - Reproducción en GitHub Actions tras v13 (corrida 49342555596, 14-dic): **39/39 idénticos**, en otro procesador.
+
+### Resumen de la sesión 7 (14-dic, 10:27–13:27, hora Ecuador)
+- **v11:** Samborondón pasa a "indeterminado". El hundimiento robusto es el suroeste de Guayaquil (margen del Estero Salado), ~10 km² a −5/−7 mm/año. Corregidos el paper, la guía, el README y el REVIEW.
+- **v12:** el mecanismo del sesgo es una selección estacional del filtro en zonas de baja coherencia. Se agregó la referencia Maghsoudi et al. 2022 (ahora son 20 referencias, ordenadas por primera cita).
+- **v13:** el ajuste ARMA se refina hasta el óptimo y ya no depende del procesador. Dos cifras se ajustan en el último decimal (−1,1 y −3,9).
+- **Reproducción:** 39/39 local y 39/39 en Actions (corrida 49342555596). Máximo 1 máquina a la vez.
+- **Paper ES/EN:** 9 páginas cada uno, recompilados. Prompt de auditoría para Gemini actualizado en el Proyecto (v11–v13).
+- **Pendiente:** auditoría de Gemini Hydrogen; luego, respuesta a la auditoría y subida a Zenodo (otra sesión).
