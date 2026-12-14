@@ -308,3 +308,74 @@ Este bloque no se edita después.
 Pueden darse (b) y (c) a la vez: eso es lo que espero.
 
 **Qué detendría el trabajo:** un desacuerdo entre la enumeración en Python, Z3 y Lean. **Todo resultado se reporta.**
+
+## 12. Resultados de F3 y F4 (VERIFICADOS POR MÁQUINA)
+
+**Tres codificaciones que coinciden:**
+1. Python: enumeración exhaustiva de las 4096 asignaciones en cada una de las 32 lecturas.
+2. Z3: escrito aparte, desde las fichas.
+3. Lean 4: generado desde una tercera transcripción de las fichas (`z3/gen_lean.py`).
+
+- **Python frente a Z3:** 0 desacuerdos (`f3_mapa.py`, `f3b_implica.py`).
+- **Lean (corrida 49421095232):** ✅ **117 teoremas**, 0 `sorry`, solo los axiomas estándar (2 teoremas no usan ninguno).
+- **Corridas fallidas:** la 49419906167 y la 49420467599 fallaron por la forma de las pruebas (hipótesis sin borrar; demasiadas variables en un solo `decide`), no por la lógica. Se reportan igual.
+- **Informe legible:** `resultados/f3_mapa.md`.
+
+**Hallazgos:**
+1. **Hay 43 choques mínimos distintos y todos son pares.** Ninguna incoherencia necesita tres piezas. La razón es estructural: cada principio y cada intuición restringe caso por caso. La intuición comparativa I-orden **no aparece en ningún choque**: nunca es la culpable.
+2. **El costo de cada postura extrema** (tabla de MSS en `f3_mapa.md`):
+   - **Consecuencialismo:** su única posición coherente abandona exactamente I-puente e I-trasplante, en todas las lecturas.
+   - **Thomson 2008, junto con Foot** (DDA, MEDIO, MISMA, NOIMPONER, FUERZA): abandona I-desvio, I-lazo e I-lazoPiedra.
+3. **Cuatro principios IMPLICAN las 7 intuiciones**: no solo son compatibles con ellas, las fuerzan (`implica_*`):
+   - **DESVIO** (Thomson 1985), en **las 32 lecturas**;
+   - **DDE** (doble efecto), solo si el lazo **no** se lee como daño buscado (L1 = no);
+   - **DTE** (triple efecto), solo si en el lazo **no** se actúa "para que" (L5 = no);
+   - **PPH** (Kamm), solo si los casos dudosos pasan su prueba causal (L3 = sí).
+4. **DDE, DTE y PPH dan los mismos veredictos en los 12 casos** cuando se cumplen sus lecturas buenas (`iguales_DDE_DTE`, `iguales_DDE_PPH`). Las tres teorías rivales son, en estos casos, **una sola** en sus resultados.
+5. **DESVIO se separa de ese trío solo en casos sin datos de encuesta.** Son los **casos cruciales**:
+
+   | Caso | DESVIO | DDE = DTE = PPH |
+   |---|---|---|
+   | lazo con avalancha | **P** | **F** |
+   | trampilla | P si L2 = no; F si L2 = sí | F |
+   | camión | F si L4 = sí; P si L4 = no | P |
+   | desprendimiento | no lo decide | P |
+   | plataforma | no lo decide | P |
+
+6. **Las lecturas L2 (trampilla) y L4 (camión) no cambian ningún choque mínimo.** Solo cambian los veredictos de DESVIO en esos dos casos.
+
+**Contra el pre-registro (§11):**
+
+| # | Veredicto |
+|---|---|
+| T-1 | ❌ **Refutada.** DESVIO implica las 7 intuiciones en todas las lecturas (y MISMA y FUERZA son compatibles con las 7, aunque no las implican). **Error mío en el pre-registro:** T-1 contradecía a T-5, que predecía justamente esto para DESVIO. Se reporta tal cual. |
+| T-1b | ✅ Confirmada: DDE con L1 = no y DTE con L5 = no implican las 7; MUS {DDE, I-lazo} cuando L1 = sí y {DTE, I-lazo} cuando L5 = sí. También PPH con L3 = sí, que no había previsto. |
+| T-2 | ✅ Confirmada: los únicos MUS de CONS con una intuición son {CONS, I-puente} y {CONS, I-trasplante}. |
+| T-3 | ✅ Confirmada, y con más costo del previsto: DDA y NOIMPONER también chocan con I-lazo e I-lazoPiedra. |
+| T-4 | ✅ Confirmada: {MEDIO, I-lazo} en las 32 lecturas. |
+| T-5 | ✅ en parte: DESVIO implica las 7 en todas las lecturas, y {DESVIO, MEDIO} es un choque en todas. ❌ en parte: predije {DESVIO, PPH} solo con L3 = no, pero chocan en **todas** las lecturas (testigo: el lazo con avalancha). |
+| T-6 | ✅ Confirmada: los 5 choques de `tollens` con equivalente aparecen en las 32 lecturas, y sus veredictos (DDE, Thomson 1985 y Thomson 2008) coinciden con nuestras implicaciones. |
+| T-7 | ✅ Confirmada, y más fuerte: L2 y L4 no cambian **ningún** MUS. |
+
+## 13. ADENDA AL PRE-REGISTRO para F5 (abogado del diablo contra nuestra formalización), antes de computarla
+
+**Riesgo:** que los hallazgos dependan de una celda que pusimos nosotros ([SUPUESTO]). Se cambia **una por una** cada celda [SUPUESTO] de las fichas y se recalculan cinco afirmaciones:
+- **A1:** DESVIO implica las 7 en todas las lecturas.
+- **A2:** DDE, DTE y PPH implican las 7 exactamente cuando L1 = no, L5 = no y L3 = sí, respectivamente.
+- **A3:** todos los MUS son pares.
+- **A4:** el costo de CONS es exactamente I-puente e I-trasplante.
+- **A5:** DDE = DTE = PPH en sus lecturas buenas.
+
+**Predicción [NO VERIFICADO]:**
+
+| Celda que se invierte | Qué espero |
+|---|---|
+| `paraQue` en el lazo con avalancha | Rompe A5 solo para DTE |
+| `cadenaOK` en la trampilla | Rompe A5 solo para PPH |
+| `cadenaOK` en el trasplante | Rompe A2 para PPH (pierde I-trasplante) y rompe A5 |
+| `cadenaOK` en el conductor | Rompe A2 para PPH (pierde I-conductor) y rompe A5 |
+| `cadenaOK` en tres opciones | Rompe solo A5 para PPH |
+| `fuerza` en el trasplante | No rompe nada de A1–A5 |
+| `dispuesto`, en un caso cualquiera | No rompe nada de A1–A5 |
+
+En todos los casos espero que A1, A3 y A4 se mantengan.
