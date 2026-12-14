@@ -473,3 +473,18 @@ Estas hipótesis **no** estaban en el pre-registro de §12. Las agrego aquí, co
 - No encontramos en la literatura revisada, que es acotada (ver §2), la identidad UE(B) − UE(AB) = 10⁶·Δ − 1000 escrita con la Δ de una teoría arbitraria, ni el puente Δ_EDT = D/(P(AB)·P(B)).
 - La cuenta es elemental. **No** la presentamos como un descubrimiento matemático, sino como la formulación que hace verificable la disputa.
 - Lo nuevo es la verificación por máquina y el arbitraje de la disputa WB contra LZ.
+
+## 21. F6 (fidelidad) y estado al cierre (16:50 hora de Ecuador)
+
+- **Fidelidad, teorema `representacion_alfa`** (corrida 49399177414 ✅): toda tabla con entradas no negativas cuyo predictor acierta con exactitud α en el soporte **es** la tabla α, con z_AB = P(AB) y z_B = P(B). Por tanto, `lema_WB` no supone nada más que lo que dice el texto de WB (p. 20).
+- **Total verificado:**
+  - 26 teoremas en Lean, sin `sorry` y solo con los 3 axiomas estándar;
+  - 23 comprobaciones en Z3;
+  - 6 corridas de Actions (1 fallida por tácticas mal escritas), con 2 máquinas cada una y en total unos 25 minutos-máquina. Oracle no se usó.
+- **Para auditar:** `GUIA-AUDITORIA.md` (mapa, puntos débiles y 4 pruebas de sabotaje) y `reproducir.sh` (debe terminar en `TODO OK`).
+- **Siguiente:**
+  1. Luis le pasa a Gemini Hydrogen el prompt de auditoría, con entrega en Markdown;
+  2. respondo la auditoría;
+  3. paper ES/EN (F9);
+  4. otra sesión lo sube a Zenodo.
+- **Opcional y gratis:** pedirle a D. Wolpert el PDF publicado, para cerrar la reserva (b) de H-1.
