@@ -1,6 +1,12 @@
 # El problema del tranvía: formalizar para resolver (ética)
 
-**Estado (2026-12-14):** sesión 1 hecha: disección, revisión de literatura, recomendación y hoja de ruta. **Todavía no hay resultados formales.** Ver el diario [`journal/2026-12-14-etica-tranvia.md`](../../journal/2026-12-14-etica-tranvia.md).
+**Estado (2026-12-14):** F0–F7 hechas; falta la auditoría de Gemini Hydrogen y el paper.
+- **Mapa completo verificado por máquina** (12 casos, 10 principios, 7 intuiciones, 32 lecturas): 43 choques mínimos, todos pares, y 15 posiciones coherentes máximas.
+- **Verificación:** Python, Z3 y Lean coinciden; **117 teoremas en Lean sin `sorry`**.
+- **Hallazgo:** el principio de desvío de Thomson (1985) **implica** las 7 intuiciones en todas las lecturas. El doble efecto, el triple efecto y el daño permisible de Kamm también, pero solo con una lectura concreta del lazo o de los casos dudosos.
+- **Lo que los separa:** solo casos sin datos de encuesta (lazo con avalancha, trampilla, camión, desprendimiento y plataforma).
+
+Diario: [`journal/2026-12-14-etica-tranvia.md`](../../journal/2026-12-14-etica-tranvia.md). Reproducir: `./reproducir.sh`. Auditoría: `GUIA-AUDITORIA.md`.
 
 **Pregunta** (Foot 1967; Thomson 1976, 1985, 2008): casi todos permiten desviar el tranvía (muere 1 en vez de 5), pero no empujar a alguien desde un puente, aunque la cuenta sea la misma. ¿Qué combinaciones de principios reproducen esas intuiciones, cuáles chocan, y existe algún principio que las explique todas sin contradicción?
 
