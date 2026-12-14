@@ -250,28 +250,34 @@ for X in ["DESVIO", "DDE", "DTE", "PPH"]:
                f"  intro l1 l2 l3 l4 l5{' hc' if cond else ''} P h\n"
                + cuerpo_prueba(CASOS_I, [X] + INTU, cond))
     nombres.append(nm)
-    # veredictos forzados, agrupados por patrón de lectura
-    pats = defaultdict(list)
-    for Ln, f in impl.items():
-        if LEC[Ln] in Ls:
-            pats[tuple(f[X]["veredictos"][c] for c in CASOS)].append(LEC[Ln])
-    for j, (vec, Lp) in enumerate(sorted(pats.items()), 1):
-        forz = [(c, v) for c, v in zip(CASOS, vec) if v != "—"]
-        condp = None if len(Lp) == 32 else "(l1, l2, l3, l4, l5) ∈ [" + ", ".join("(" + ", ".join("true" if x else "false" for x in L) + ")" for L in Lp) + "]"
-        hip = f" {condp} →" if condp else ""
-        concl = " ∧ ".join(f"P {C(c)} = {'true' if v == 'P' else 'false'}" for c, v in forz)
-        nm = f"veredictos_{X}_{j}"
-        W = [c for c, _ in forz]
-        gens = "; ".join(f"generalize P {C(c)} = v_{c}" for c in W)
-        rev = " ".join(f"v_{c}" for c in W)
-        out.append(f"/-- Veredictos que {X} fuerza: " + ", ".join(f"{c} = {v}" for c, v in forz) + ". -/\n"
-                   f"theorem {nm} : ∀ l1 l2 l3 l4 l5 : Bool,{hip} ∀ P : Caso → Bool,\n"
-                   f"    cumple ⟨l1, l2, l3, l4, l5⟩ [.{X}] P todos = true → {concl} := by\n"
-                   f"  intro l1 l2 l3 l4 l5{' hc' if condp else ''} P h\n"
-                   f"  have h' := mono _ _ _ [{', '.join(C(c) for c in W)}] h\n"
-                   f"  revert h'; clear h\n  {SIMP}\n"
-                   f"  all_goals ({gens}; revert {rev}; revert {'hc; revert ' if condp else ''}l1 l2 l3 l4 l5; decide)\n")
-        nombres.append(nm)
+    # veredictos forzados: un teorema por (caso, valor), con las lecturas donde vale
+    for c in CASOS:
+        grupos = defaultdict(list)
+        for Ln, f in impl.items():
+            if LEC[Ln] in Ls:
+                grupos[f[X]["veredictos"][c]].append(LEC[Ln])
+        for v, Lp in sorted(grupos.items()):
+            if v == "—":
+                continue
+            fij = [k for k in range(5) if len({L[k] for L in Lp}) == 1]
+            if len(Lp) == 32:
+                condp = None
+            elif len(Lp) == 2 ** (5 - len(fij)):
+                condp = " ∧ ".join(f"l{k+1} = {'true' if Lp[0][k] else 'false'}" for k in fij)
+            elif len(Lp) % 4 == 0 and all(((a, b2, c2, d, e) in Lp) for (a, _, c2, _, e) in Lp for b2 in (True, False) for d in (True, False) for b in [0]):
+                condp = cond_txt(Lp)
+            else:
+                condp = "(l1, l2, l3, l4, l5) ∈ [" + ", ".join("(" + ", ".join("true" if x else "false" for x in L) + ")" for L in Lp) + "]"
+            hip = f" {condp} →" if condp else ""
+            nm = f"veredicto_{X}_{c}_{v}"
+            out.append(f"/-- {X} fuerza: {c} = {v}. -/\n"
+                       f"theorem {nm} : ∀ l1 l2 l3 l4 l5 : Bool,{hip} ∀ P : Caso → Bool,\n"
+                       f"    cumple ⟨l1, l2, l3, l4, l5⟩ [.{X}] P todos = true → P {C(c)} = {'true' if v == 'P' else 'false'} := by\n"
+                       f"  intro l1 l2 l3 l4 l5{' hc' if condp else ''} P h\n"
+                       f"  have h' := mono _ _ _ [{C(c)}] h\n"
+                       f"  revert h'; clear h\n  {SIMP}\n"
+                       f"  all_goals (generalize P {C(c)} = v_{c}; revert v_{c}; revert {'hc; revert ' if condp else ''}l1 l2 l3 l4 l5; decide)\n")
+            nombres.append(nm)
 
 out.append("\nend Tranvia\n")
 open(os.path.join(LEAN, "Tranvia", "Mapa.lean"), "w").write("\n".join(out))
