@@ -1,0 +1,39 @@
+# F5 — Matriz de costos: salida × pregunta de la batería (estado al 14-dic-2026, sesión 2)
+
+Cada celda dice qué se sabe y con qué respaldo:
+- **V**: verificado. El teorema o el contramodelo compila en Lean sin `sorry`; nombre entre paréntesis, dentro de `lean/Fitch/`.
+- **V-Z3**: lo halló Z3; Lean no lo certifica caso por caso.
+- **NV**: no verificado todavía.
+- **—**: la pregunta no aplica a esa salida.
+
+✓ = la salida pasa esa prueba; ✗ = no la pasa.
+
+Preguntas (diario, §3):
+- D1: ¿se bloquea Fitch, es decir, KP (en la forma de la salida) es compatible con verdades desconocidas?
+- D2: ¿se puede decir "hay una verdad desconocida" como ∃p (p ∧ ¬Kp)?
+- D3: ¿KP vale para todas las proposiciones?
+- D4: ¿se conservan la factividad y la distribución de K?
+- D5: ¿se conserva la lógica clásica?
+- D6: Williamson (2000). D7: Brogaard y Salerno (2002). D8: idealización (Florio y Murzi 2009). D9: Humberstone (1985).
+- D10: teoremas inesperados.
+
+| Salida | D1 | D2 | D3 | D4 | D5 | D6–D9 (venganzas) | D10 (lo inesperado) |
+|---|---|---|---|---|---|---|---|
+| **Núcleo (sin salida)** | ✗ V (`Kripke.fitch`, `General.fitch_sep`) | — | ✓ | ✓ | ✓ | — | La parte alética solo aporta ◇⊥ = ⊥ (`CD_implica_DiaBot`); la factividad solo se usa como K¬Kp ⊢ ¬Kp (`fitch_factividad_restringida`); cada pieza es necesaria (`Contramodelos.cert_sin_*`) |
+| **Intuicionista** (Williamson) | ✓ V con no omnisciencia ¬∀p (p → Kp) (`cert_sin_CL`) | ✗ V: ∃p (p ∧ ¬Kp) es inconsistente con KP aun sin lógica clásica (`kp_nono_inconsistentes`) | ✓ | ✓ | ✗ | D8: ✗ V, la idealización vale sin lógica clásica (`idealizacion_venganza`). Percival: ✗ V, nada queda indecidido (`percival`); la réplica (iv) ✓ V (`int_williamson_iv`) | Solo p → ¬¬Kp (`fitch_intuicionista`, sin axiomas) |
+| **Paraconsistente** (Beall) | ✗ V-Z3 en la LP de 3 valores; ✓ V en cadena de 5 valores (`cert_paraconsistente`) | ✓ V (5 valores) | ✓ | ✓ | ✗ | NV | Con KP, ninguna verdad queda del todo fuera del conocimiento (`kp_sin_ignorancia_total`): en LP toda verdad queda designadamente sabida |
+| **Cartesiana** (Tennant), versión aproximada | ✓ V (`tennant_tkp`, `tennant_moore_no_cartesiana`) | ✓ (combinando `tennant_tkp` con `nono_satisfacible`) | ✗ | ✓ | ✓ | D6: el argumento es válido (`williamson_valido`) y la réplica también (`tennant_replica`); **elección (c)**: depende de si "cartesiana" es consistencia lógica o necesaria. D7: ✗ V, la restricción no lo bloquea (`brogaard_salerno`, `kp_cartesiana_si_p`) | La réplica de Tennant usa el tercero excluido sobre En |
+| **Básica** (Dummett) | NV | NV | ✗ | ✓ | ✓ | D7: ✗ V si Kp cuenta como básico (`brogaard_salerno`) | — |
+| **Estable** (Wójcik, LSK) | ✓ V (`lsk_nono`, `lsk_de_condicion`) | ✓ V | ✗ | ✓ | ✓ | NV | Excluye verdades desconocidas que sean "posiblemente necesariamente desconocidas" (`lsk_moore`) |
+| **Dominio restringido** (Fan) | ✓ V local (`fan_*`) y **global** (`fanG_*`) | ✓ V | ✗ (solo para P) | ✓ | ✓ | D9: ✓ V, bloquea a Humberstone (`fh_*`; sin restricción, Humberstone es válido: `humberstone`) | En el modelo publicado por Fan, KP vale solo en s (`fan_kp_no_global`); Z3 encontró uno con KP global |
+| **Actualidad** (Edgington) | ✓ V (`edg_ekp`, `edg_nono`) | ✓ V | ✓, reinterpretado | ✓ | ✓ | NV | Saber "Ap" es trivial: vale en todo mundo factivo y serial |
+| **Dinámica** (van Benthem) | ✓ V solo para hechos (`din_hechos_aprendibles`); ✗ V irrestricta (`din_kp_irrestricta_falla`) | ✓ | ✗ (solo hechos) | ✓ | ✓ | NV | Equivale a restringir KP a proposiciones que no cambian al aprenderse [interpretación] |
+| **Tipos** (Linsky) | ✗ V en semántica extensional (`tipos_colapso_extensional`) | — | — | ✓ | ✓ | NV | Necesita proposiciones hiperintensionales o un nivel 0 restringido, como Fan [interpretación] |
+| **No rigidez** (Kvanvig) | ✓ V (`kvanvig_rigidizada`) | ✓ | ✓, reinterpretado | ✓ | ✓ | NV | Igual que Edgington: el conocimiento rigidizado es trivial |
+| **Capacidad** (Fara, Fuhrmann) | NV: no formalizada; sin semántica leída en fuentes abiertas | | | | | | |
+
+**Pendiente para las sesiones siguientes:**
+- celdas NV, sobre todo D8 y D9 para cada salida;
+- la versión sintáctica fiel de Tennant y Dummett;
+- el segundo motor (Isabelle) para los resultados clave;
+- la fase F6 (abogado del diablo) sobre cada celda ✗.

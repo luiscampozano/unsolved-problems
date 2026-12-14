@@ -45,6 +45,13 @@ jobs:
           cd problems/philosophy-fitch-knowability
           if ! ls isabelle/*.thy >/dev/null 2>&1; then echo "sin teorías Isabelle todavía"; exit 0; fi
           cd isabelle
-          curl -sSfL https://isabelle.in.tum.de/dist/Isabelle2026_linux.tar.gz -o /tmp/isa.tgz
+          ok=0
+          for u in "https://dists.isabelle.cit.tum.de/dist/Isabelle2026_linux.tar.gz?token=Isabelle" \
+                   "https://isabelle.sketis.net/dist/Isabelle2026_linux.tar.gz" \
+                   "https://www.cl.cam.ac.uk/research/hvg/Isabelle/dist/Isabelle2026_linux.tar.gz"; do
+            echo "probando $u"
+            if curl -sSfL --retry 2 --connect-timeout 30 "$u" -o /tmp/isa.tgz; then ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "no se pudo descargar Isabelle"; exit 1; }
           tar -xzf /tmp/isa.tgz -C /tmp
           /tmp/Isabelle2026/bin/isabelle build -v -D .
