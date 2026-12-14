@@ -365,3 +365,13 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
   - **Debate central:** (c).
   - **Ackermans contra Lewis:** entre (a) y (c). Es (a) si se acepta la analogía de la variante y ninguna de las tres salidas; si no, es una (c) acotada a tres restricciones con costo.
   - **(b):** ninguna.
+
+### F8: borrador del paper (17:20)
+
+- **Paper:** `paper/main_es.tex` (6 págs.) y `paper/main.tex` (7 págs.), compilados a PDF. Está escrito para un lector culto no especialista, con la analogía de lotes e inspecciones.
+- **Referencias:** 15 en total. Los 13 DOI se comprobaron en Crossref; las otras 2 son un preprint de arXiv y otro de PhilSci-Archive. Se añadieron Oppenheimer y Zalta (2011) y Garbacz (2012) como precedente de error de codificación.
+- **Material para la auditoría:**
+  - `reproducir.sh` (`SIN_LEAN=1`) termina en TODO OK en local;
+  - `GUIA-AUDITORIA.md` trae 4 pruebas de sabotaje;
+  - el prompt para Gemini Hydrogen está en el Project: `claude/prompt-gemini-auditoria-bella-durmiente.md`.
+- **Pendiente:** la auditoría de Gemini Hydrogen. Después vienen la respuesta punto por punto y la publicación, que hace la sesión de Zenodo.

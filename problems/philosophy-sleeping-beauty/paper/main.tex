@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Sleeping Beauty, formalized: a machine-checked map of which principles clash, which positions are coherent, and why Ackermans' dream argument is valid}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{14 December 2026\\[2pt] Draft for audit (DOI pending)}
+
+\begin{document}
+\sloppy
+\maketitle
+\begin{center}\small
+\emph{Literature review, formalization, code and drafting:} Claude Opus 5.5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google) --- pending\\
+\emph{Code:} \texttt{problems/philosophy-sleeping-beauty}
+\end{center}
+
+\begin{abstract}
+Sleeping Beauty is put to sleep on Sunday and a fair coin is tossed. On heads she is woken only on Monday; on tails, on Monday and on Tuesday, with her memory erased in between. On waking, what credence should she give to ``the coin landed heads''? Since Elga (2000) and Lewis (2001), philosophers have been split between 1/3 and 1/2, with no consensus. We propose a method, \emph{formalize to resolve}: (1) write each principle in the debate as a mathematical constraint, citing the text and page it comes from; (2) machine-check what follows from what, with two independent tools (the Lean~4 theorem prover and the Z3 solver); and (3) classify the outcome as (a)~resolved, (b)~reduced to an empirical or mathematical fact, or (c)~a choice between equally coherent axioms. With 12 principles taken from Elga, Lewis, Halpern and the Ackermans (2026) preprint, Z3 checked all 4096 possible subsets and found 25 minimal clashes and 20 maximal coherent positions. In Lean we prove 18 theorems with no pending steps, including: (i)~Elga's core yields 1/3 and Lewis's yields 2/3 after learning it is Monday; (ii)~Ackermans' dream argument against Lewisian halfing is \emph{valid}; (iii)~one of its premises, the independence of day and coin, is redundant; (iv)~the clash does not even need the coin to be fair; and (v)~the Lewisian has exactly three coherent ways out, each with an identifiable cost. We classify the core debate as (c), and Ackermans' argument as between (a) and (c), depending on an analogy premise that no machine can decide. All code is public and is re-checked on every change.
+\end{abstract}
+
+\section{Introduction}
+The Sleeping Beauty problem was posed by Elga \cite{elga2000}, who argued that the answer is 1/3. Lewis \cite{lewis2001} replied that it is 1/2, and the literature has since produced dozens of variants and intermediate positions \cite{titelbaum2013}: ``double halfing'' \cite{bostrom2007}, the view that 1/2 and 1/3 answer different questions \cite{groisman2008}, and the view that distinguishes conditioning protocols \cite{halpern2004}, among others \cite{luna2020}. It is not a game: it is a test case for how to update beliefs when what one learns is \emph{where} or \emph{when} one is (``centred'' or \emph{de se} beliefs), which matters in cosmology, in decision theory and in the design of agents that lose memory.
+
+A plant analogy helps. A line produces batches, and each defective batch is inspected twice while each good batch is inspected once. Asked ``what fraction of batches is good?'', the answer is 1/2; asked ``what fraction of inspections falls on a good batch?'', it is 1/3. Neither count is wrong. The philosophical dispute is which of the two should guide the belief of an inspector who does not know how many times she has inspected.
+
+\paragraph{What this work contributes.} We do not claim to settle the dispute by decree. We contribute a \emph{verified map}: which combinations of principles are contradictory, which are coherent and which premises are superfluous, with every principle tied to its citation. We also give the first machine verification of a recent argument that claims to refute Lewis's halfing using only Lewisian principles: that of Ackermans \cite{ackermans2026}, not yet peer reviewed. In the literature we reviewed we found no machine formalization of Sleeping Beauty. There are precedents for the method in computational metaphysics \cite{fitelson2007,benzmuller2014}.
+
+\paragraph{Minimal vocabulary.}
+\emph{Credence}: degree of belief between 0 and 1, which behaves like a probability.
+\emph{Conditionalize}: update on learning $E$ with the rule $P_{\text{new}}(X)=P(X\mid E)$.
+\emph{Centred world}: a possible world plus a ``here and now''; for example, H1 = ``heads, and today is Monday''.
+\emph{Consistent}: at least one assignment of numbers satisfies all the constraints at once.
+\emph{MUS} (minimal unsatisfiable set): a group of principles that cannot all hold together, but become compatible as soon as any one of them is removed. It is a ``clash'' in pure form.
+\emph{MSS} (maximal satisfiable set): a group of compatible principles to which no other can be added. It is a complete coherent ``position''.
+
+\section{Method}
+\begin{enumerate}
+\item \textbf{Pre-registration.} Before writing any formula, we fixed in writing the framework, the hypotheses and what would count as (a), (b) or (c) (project journal, commit \texttt{6aa4233b}). Later deviations are dated and none changes a result.
+\item \textbf{Sourced principles.} Each principle was taken from a text, with page or section (Table~\ref{tab:principles}). Credences are real numbers at four moments:
+  \begin{itemize}
+  \item $P^-$ on Sunday;
+  \item $P^*$ while dreaming (only in Ackermans' variant);
+  \item $P$ on waking;
+  \item $P^+$ after being told ``it is Monday''.
+  \end{itemize}
+\item \textbf{Z3} checks all $2^{12}=4096$ subsets and decides in each case whether it is consistent. All MUSes and MSSes follow from this.
+\item \textbf{Lean~4 + Mathlib} proves the key theorems and builds witness models for each coherent position. We check that no theorem depends on \texttt{sorry}, the shortcut that leaves a proof undone.
+\item \textbf{Devil's advocate.} A script cross-checks the two encodings: it evaluates the Lean models in Z3 and confirms that they satisfy exactly the principles Lean claims. It then plants 8 typical encoding errors and requires each one to be caught. This is the lesson of the ontological argument: the ``simplification'' that Prover9 found in Oppenheimer and Zalta's formalization \cite{oppenheimer2011} was explained, according to Garbacz \cite{garbacz2012}, by the form of the encoding, and its authors later published a more faithful representation.
+\item \textbf{Simulation} of $10^6$ runs, to separate what can be \emph{measured} (frequencies) from what should be \emph{believed}.
+\end{enumerate}
+
+\begin{table}[ht]\centering\small
+\caption{Formalized principles. ``Form'' is the exact constraint used in Z3 and Lean. H~=~heads; while dreaming H~=~H1~$\lor$~H2; on waking $P(H)=P(\text{H1})$. Code names are kept in Spanish, as in the repository. File: \file{textos/principios.md}.}\label{tab:principles}
+\begin{tabular}{@{}L{2.8cm}L{4.8cm}L{3.7cm}L{3.4cm}@{}}\toprule
+Code & Idea in words & Form & Source\\\midrule
+AZAR & On Sunday, the fair coin rules & $P^-(H)=1/2$ & Lewis 2001, p.~173 (5)\\
+NADA-NUEVO & Waking brings no relevant evidence (L1) & $P(H)=P^-(H)$ & Lewis 2001, p.~174 (L1)\\
+NADA-SUEÑO & Nor does dreaming (L1 applied to the dream) & $P^*(H)=P^-(H)$ & Ackermans 2026, §2.1\\
+MITAD & On waking, 1/2 & $P(H)=1/2$ & Lewis 2001, p.~174 (L2)\\
+IND & Monday and Tuesday under tails weigh the same & $P(\text{T1})=P(\text{T2})$ & Elga 2000, p.~144\\
+SUEÑO-IND & The same while dreaming & $P^*(\text{H1})=P^*(\text{H2})$, $P^*(\text{T1})=P^*(\text{T2})$ & Ackermans 2026, §3.1\\
+SUEÑO-INDEP & Day and coin independent while dreaming & $P^*(\text{H1})=P^*(H)P^*(M)$ & Ackermans 2026, §3.2\\
+SUEÑO-H2$>$0 & While dreaming, ``Tuesday and heads'' is possible & $P^*(\text{H2})>0$ & Ackermans 2026, §2.2\\
+T2$>$0 & Waking on Tuesday is possible & $P(\text{T2})>0$ & Halpern 2004/05, §3.1\\
+COND-L & ``It is Monday'' is learned by conditionalizing & $P^+(H)=P(H\mid\text{H1}\lor\text{T1})$ & Lewis 2001, p.~173 (2)\\
+E1 & Knowing it is Monday, 1/2 & $P^+(H)=1/2$ & Elga 2000, p.~145\\
+COND-D & Waking is learned by conditionalizing & $P(X)=P^*(X\mid\neg\text{H2})$ & Ackermans 2026, §2.3 (1)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\subsection{The core of the debate}
+\begin{itemize}
+\item \textbf{Elga.} COND-L and E1 together force $P(\text{H1})=P(\text{T1})$. With IND, this gives $P(H)=1/3$ (theorems \texttt{elga\_paso1}, \texttt{elga\_tercio}).
+\item \textbf{Elga without indifference.} The clash with MITAD does not need IND: \{MITAD, T2$>$0, COND-L, E1\} is already inconsistent (\texttt{choque\_A'}). With 1/2 on waking and 1/2 on learning it is Monday, Tuesday could not exist.
+\item \textbf{Lewis.} MITAD, IND and COND-L give $P^+(H)=2/3$ (\texttt{lewis\_dos\_tercios}): the well-known ``odd'' consequence of his position, which he accepts himself (Lewis 2001, p.~174, L6).
+\end{itemize}
+Both positions are coherent: Lean builds a numerical model of each, and of Bostrom's double halfing \cite{bostrom2007} (which rejects COND-L).
+
+\subsection{Ackermans' dream argument is valid}
+Ackermans \cite{ackermans2026} supposes that Beauty has a lucid dream every night, including on Tuesday after heads (H2). His reasoning has three steps:
+\begin{enumerate}
+\item while dreaming there is no new relevant evidence, so $P^*(H)=1/2$;
+\item ``Tuesday and heads'' is possible while dreaming, $P^*(\text{H2})>0$;
+\item on waking she rules out H2 and conditionalizes.
+\end{enumerate}
+He concludes $P(H)<1/2$ and declares Lewisian halfing refuted. Lean confirms this (\texttt{ackermans\_menor\_mitad}, \texttt{ackermans\_choque}). We also found two things the text does not say:
+\begin{itemize}
+\item \textbf{One premise is superfluous.} In his §3, Ackermans adds that day and coin are independent while dreaming (SUEÑO-INDEP), to reach 1/3. But the dreaming indifference (§3.1) already implies that independence (\texttt{indep\_redundante}), and 1/3 follows without it (\texttt{ackermans\_tercio}).
+\item \textbf{The clash does not need a fair coin.} It suffices to apply L1 twice (while dreaming and on waking) and to conditionalize: \{NADA-NUEVO, NADA-SUEÑO, SUEÑO-H2$>$0, COND-D\} forces $P(\text{T2})=0$, that is, denying that she can wake on Tuesday (\texttt{ackermans\_sin\_azar}). The tension is structural, not an effect of the value 1/2.
+\end{itemize}
+
+\subsection{The complete map}
+Of the 4096 subsets, 3187 are consistent and 909 are not. There are 25 minimal clashes and 20 maximal coherent positions (full list in \file{resultados/f3\_mus\_mss.md}). Two readings stand out:
+\begin{itemize}
+\item \textbf{The Lewisian has exactly three ways out.} Among the positions that keep NADA-NUEVO, MITAD, COND-L and IND, there are exactly three, and all of them reject E1. Each also rejects one of these groups:
+  \begin{itemize}
+  \item NADA-SUEÑO: while dreaming, without seeing anything, she believes heads has $P^*(H)=2/3$;
+  \item COND-D: she does not conditionalize on waking, although she does conditionalize on hearing ``it is Monday'';
+  \item SUEÑO-H2$>$0 and SUEÑO-IND together: while dreaming she is certain that, if the coin landed heads, it is Monday. For this she denies the restricted indifference that she accepts when awake (Lewis 2001, p.~173, premise (1)).
+  \end{itemize}
+  All three have a witness model in Lean.
+\item \textbf{The thirder pays nothing in the dream variant.} The position that rejects only NADA-NUEVO and MITAD is coherent with \emph{all} the other principles, including Ackermans'.
+\end{itemize}
+
+\subsection{What can be measured}
+With $10^6$ simulated runs:
+\begin{itemize}
+\item the fraction of \emph{runs} with heads is 0.500;
+\item the fraction of \emph{awakenings} with heads is 0.334;
+\item among Monday awakenings, the fraction with heads is 0.500.
+\end{itemize}
+A $+1/-1$ bet on heads paid at every awakening loses 0.5 per run on average; the same bet paid once per run breaks even. Both frequencies are real: they belong to two units of counting, as in the analogy of batches and inspections.
+
+\section{Devil's advocate}
+\begin{enumerate}
+\item \textbf{``Lewis never spoke about dreams.''} His L1 carries no restriction of time: only new relevant evidence, centred or not, changes credence (Lewis 2001, p.~174). Applying it to the dream uses it with the generality with which he states it. Whoever restricts it pays the cost of the first way out.
+\item \textbf{``Waking is not learning from a partition.''} On waking there is no alternative experience of ``learning H2''. The formalization does not decide whether this invalidates conditionalization \cite{bradley2003,schoenfield2017}: it takes it as a premise (COND-D) and shows that rejecting it is the second way out. The asymmetry with ``it is Monday'', which arrives by testimony and could have been ``it is Tuesday'', is real.
+\item \textbf{``The dream variant is not the original problem.''} No theorem crosses that bridge. That the answer on waking does not change because of having dreamt is an analogy premise (Ackermans, §4).
+\item \textbf{``The model is narrow.''} We assume precise credences on a finite space. Imprecise credences and finer semantics of ``now'' \cite{titelbaum2008} are left out.
+\item \textbf{``It is only algebra.''} The proofs are simple; that is the thesis of the method. What is new is the map: what clashes with what, what is superfluous and which ways out remain.
+\end{enumerate}
+
+\section{Classification}
+\textbf{Core debate: (c), a choice between equally coherent axioms.} There are maximal coherent positions on both sides. What separates them is accepting E1 (``knowing it is Monday, 1/2'') or NADA-NUEVO (``waking teaches nothing''), and neither of the two is a contradiction. The simulation shows what lies beneath the choice: which unit of counting, runs or awakenings, belief should follow.
+
+\textbf{Ackermans' argument against Lewis: between (a) and (c).}
+\begin{itemize}
+\item \textbf{What is proved:} the principles Lewis uses, applied with the same generality to the dream variant, are incompatible with $P(H)=1/2$.
+\item \textbf{When it is (a):} if one accepts the analogy with the original problem and rejects the three ways out, it is a refutation.
+\item \textbf{When it is (c):} otherwise, it is a choice narrowed to three new restrictions, each with its cost identified.
+\end{itemize}
+\textbf{There is no (b):} no step depends on a missing fact.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item Luna's argument \cite{luna2020}, that the propositions ``heads'' and ``heads-awakening'' are co-implied by the law of large numbers, was formalized only in its trivial core (\texttt{luna\_nucleo}); the substantive step remains \textbf{unverified}.
+\item Ackermans' preprint has not been peer reviewed.
+\item The citations in Table~\ref{tab:principles} should be checked against the originals by a specialist.
+\end{itemize}
+
+\section{Code availability}
+Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/philosophy-sleeping-beauty}:
+\begin{itemize}
+\item the principles with their citations (\file{textos/});
+\item the Z3 map, the cross-check with Lean and the sabotage tests (\file{z3/});
+\item the theorems (\file{lean/});
+\item the simulation (\file{sim/});
+\item the results, the pre-registration and the journal.
+\end{itemize}
+GitHub Actions recompiles Lean and reruns Z3 and the simulation on every change, and requires the results to be identical to the published ones.
+
+\section{Contributions and use of artificial intelligence}
+The author posed the problem and the ``formalize to resolve'' method, chose Sleeping Beauty among five candidates, approved the pre-registration and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, carried out the literature review, the extraction of principles with their citations, the formalization in Lean and Z3, the simulation and the drafting. Gemini Hydrogen (Google) will perform the independent audit before publication. No AI model is listed as an author.
+
+\begin{thebibliography}{99}\small
+\bibitem{elga2000} Elga, A. (2000). Self-locating belief and the Sleeping Beauty problem. \emph{Analysis}, 60(2), 143--147. \href{https://doi.org/10.1093/analys/60.2.143}{doi:10.1093/analys/60.2.143}
+\bibitem{lewis2001} Lewis, D. (2001). Sleeping Beauty: reply to Elga. \emph{Analysis}, 61(3), 171--176. \href{https://doi.org/10.1093/analys/61.3.171}{doi:10.1093/analys/61.3.171}
+\bibitem{titelbaum2013} Titelbaum, M.~G. (2013). Ten reasons to care about the Sleeping Beauty problem. \emph{Philosophy Compass}, 8, 1003--1017. \href{https://doi.org/10.1111/phc3.12080}{doi:10.1111/phc3.12080}
+\bibitem{bostrom2007} Bostrom, N. (2007). Sleeping Beauty and self-location: a hybrid model. \emph{Synthese}, 157, 59--78. \href{https://doi.org/10.1007/s11229-006-9010-7}{doi:10.1007/s11229-006-9010-7}
+\bibitem{groisman2008} Groisman, B. (2008). The end of Sleeping Beauty's nightmare. \emph{Brit. J. Phil. Sci.}, 59, 409--416. \href{https://doi.org/10.1093/bjps/axn015}{doi:10.1093/bjps/axn015}
+\bibitem{halpern2004} Halpern, J.~Y. (2004). Sleeping Beauty reconsidered: conditioning and reflection in asynchronous systems. arXiv:\href{https://arxiv.org/abs/cs/0410050}{cs/0410050}.
+\bibitem{luna2020} Luna, L. (2020). Sleeping Beauty: exploring a neglected solution. \emph{Brit. J. Phil. Sci.}, 71, 1069--1092. \href{https://doi.org/10.1093/bjps/axy045}{doi:10.1093/bjps/axy045}
+\bibitem{ackermans2026} Ackermans, L.~B. (2026). A nightmare for Lewisian halfers. Preprint, PhilSci-Archive \url{https://philsci-archive.pitt.edu/30110/} (version of 13 June 2026).
+\bibitem{fitelson2007} Fitelson, B., Zalta, E.~N. (2007). Steps toward a computational metaphysics. \emph{J. Phil. Logic}, 36, 227--247. \href{https://doi.org/10.1007/s10992-006-9038-7}{doi:10.1007/s10992-006-9038-7}
+\bibitem{benzmuller2014} Benzmüller, C., Woltzenlogel Paleo, B. (2014). Automating Gödel's ontological proof of God's existence with higher-order automated theorem provers. \emph{ECAI 2014}, 93--98. \href{https://doi.org/10.3233/978-1-61499-419-0-93}{doi:10.3233/978-1-61499-419-0-93}
+\bibitem{bradley2003} Bradley, D. (2003). Sleeping Beauty: a note on Dorr's argument for 1/3. \emph{Analysis}, 63(3), 266--268. \href{https://doi.org/10.1093/analys/63.3.266}{doi:10.1093/analys/63.3.266}
+\bibitem{schoenfield2017} Schoenfield, M. (2017). Conditionalization does not (in general) maximize expected accuracy. \emph{Mind}, 126, 1155--1187. \href{https://doi.org/10.1093/mind/fzw027}{doi:10.1093/mind/fzw027}
+\bibitem{titelbaum2008} Titelbaum, M.~G. (2008). The relevance of self-locating beliefs. \emph{Philosophical Review}, 117, 555--606. \href{https://doi.org/10.1215/00318108-2008-016}{doi:10.1215/00318108-2008-016}
+\bibitem{oppenheimer2011} Oppenheimer, P.~E., Zalta, E.~N. (2011). A computationally-discovered simplification of the ontological argument. \emph{Australasian J. Phil.}, 89(2), 333--349.
+\bibitem{garbacz2012} Garbacz, P. (2012). Prover9's simplification explained away. \emph{Australasian J. Phil.}, 90(3), 585--592.
+\end{thebibliography}
+\end{document}
