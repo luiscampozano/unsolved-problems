@@ -533,3 +533,13 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 - **Nuevo estado:** con sintaxis, D1 para Tennant queda **ABIERTO**. Queda descartado todo modelo de 3 mundos. Faltan modelos mayores, o una prueba general de consistencia o de inconsistencia. Es una pregunta precisa y quizá nueva [hipótesis: no la vi planteada así en lo leído].
 - Se corrigieron la matriz, el paper (ES y EN), la guía y la clasificación. El §16 queda como historia; esta sección lo corrige.
 - **Lección:** la evidencia acotada por profundidad puede romperse un nivel más arriba. A partir de aquí, toda búsqueda acotada se reporta con la profundidad en la que se probó y sin conclusiones generales.
+
+## 20. Tennant con sintaxis: modelos de hasta 6 mundos (18:45–18:55)
+
+- **`z3/tennant_z3.py`:** una variable de Z3 por fórmula y mundo, con TKP para todas las fórmulas cartesianas de profundidad ≤ 3 y para las unarias de profundidad 4. Las conjunciones de profundidad 4 entran por refinamiento.
+  - **Resultado:** **ningún modelo de 3, 4, 5 o 6 mundos** cumple TKP hasta profundidad 4 y tiene una verdad desconocida.
+  - En cada tamaño, lo que lo descarta son las conjunciones (p ∧ ¬(Kp ∧ ◇p)) y (¬Kp ∧ ¬K¬p).
+- **Error encontrado y corregido en el camino:** la primera versión ponía el mismo nombre de variable a una fórmula y a su subfórmula, y daba "insatisfacible" con cualquier restricción. Lo detectó un control (profundidad ≤ 3 con 3 mundos tenía que ser satisfacible, porque Python halló 120 modelos). Se corrigió con un contador.
+- **`z3/tennant_nucleo_insat.py`:** núcleos de choque de 3 instancias de TKP con 2 mundos, 6 con 3 mundos y 12 con 4 mundos.
+- **Interpretación (no probada):** que el núcleo crezca con el tamaño sugiere un obstáculo de los modelos chicos, no una inconsistencia general. La pregunta "¿es TKP, leída así, compatible con verdades desconocidas?" queda **abierta**. Además, Tennant razona en una lógica no clásica, y nuestra lectura es clásica.
+- Se actualizaron la matriz y el paper (ES y EN); `reproducir.sh` incluye ahora `tennant_z3.py`.

@@ -79,7 +79,7 @@ In the encyclopedia's form \cite{sep} the proof uses: (A)~$\K(p\wedge q)\vdash\K
 \item \textbf{Dynamic.} ``Knowable'' as ``known after some announcement'' does not save unrestricted KP: the Moore sentence, re-evaluated after any announcement, is never known (\file{din\_kp\_irrestricta\_falla}). It does hold for facts.
 \item \textbf{Types (Linsky).} In a possible-worlds semantics it collapses (\file{tipos\_colapso\_extensional}). It needs hyperintensional propositions or a restricted level, which is Fan's way out under another name.
 \item \textbf{Dummett.} There is a 3-world model with $p\leftrightarrow\Diamond\K p$ for the basic sentence and an unknown truth; in it, $\K p$ fails the biconditional (\file{dummett\_*}).
-\item \textbf{Tennant.} In a semantic approximation (``$\K p$ possible at some world'') the restriction blocks the paradox (\file{tennant\_tkp}). With syntax, the question remains \emph{open}. A 3-world model satisfies the restriction for all 759 Cartesian formulas of depth $\le 3$; the 14 that violate it are Moore variants, which Lean shows are not Cartesian (\file{moore\_variante\_no\_se\_sabe}). But the depth-4 Cartesian formula $\neg\K\neg p\wedge\Diamond\neg\K p$ violates it, and an exhaustive search shows that \emph{no} 3-world model passes every formula of depth 4. Whether Tennant's restriction is compatible with unknown truths in larger models, or in general, we do not know.
+\item \textbf{Tennant.} In a semantic approximation (``$\K p$ possible at some world'') the restriction blocks the paradox (\file{tennant\_tkp}). With syntax, the question remains \emph{open}. A 3-world model satisfies the restriction for all 759 Cartesian formulas of depth $\le 3$; the 14 that violate it are Moore variants, which Lean shows are not Cartesian (\file{moore\_variante\_no\_se\_sabe}). But the depth-4 Cartesian formula $\neg\K\neg p\wedge\Diamond\neg\K p$ violates it, and an exhaustive search shows that \emph{no} 3-world model passes every formula of depth 4. Z3 finds none with up to 6 worlds either. The clashing sets of instances grow with model size, which suggests an obstacle of small finite models rather than a general inconsistency. Whether Tennant's restriction, read this way, is compatible with unknown truths in larger models, we do not know. We leave it as a precise open question.
 \end{itemize}
 
 \subsection{The revenge paradoxes}
@@ -121,7 +121,7 @@ Types & No (extensional) & A single $\K$ & Needs hyperintensionality\\
 \section{Limitations}
 \begin{itemize}
 \item Citations of paywalled texts are indirect, through the Stanford Encyclopedia. A philosopher with access to the originals should check them.
-\item With syntax, whether Tennant's restriction is consistent with unknown truths remains open: no 3-world model passes depth 4, and we did not search larger models exhaustively.
+\item With syntax, whether Tennant's restriction is consistent with unknown truths remains open: no model with up to 6 worlds passes depth 4. Moreover, our reading is classical, while Tennant reasons in a non-classical logic.
 \item The capacity way out (Fara, Fuhrmann) was not formalized: we did not find its semantics in open sources.
 \item Isabelle/HOL repeats only the key results of the core and two revenge paradoxes.
 \item The ``price'' of each way out is measured against a fixed battery of questions. Another battery could rank the ways out differently.
