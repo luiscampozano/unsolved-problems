@@ -49,3 +49,10 @@ Fitch.Estable.lsk_de_condicion
 Fitch.Estable.lsk_moore
 Fitch.Estable.lsk_nono
 Fitch.Paraconsistente.cert_paraconsistente
+Fitch.Agentes.idealizacion_insabible
+Fitch.Agentes.idealizacion_venganza
+Fitch.Agentes.humberstone
+Fitch.Agentes.fh_reflexivas
+Fitch.Agentes.fh_clausuras
+Fitch.Agentes.fh_colectivo
+Fitch.Agentes.fh_ninguno_omnisciente

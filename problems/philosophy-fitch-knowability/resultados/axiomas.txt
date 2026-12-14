@@ -49,3 +49,10 @@
 'Fitch.Estable.lsk_moore' does not depend on any axioms
 'Fitch.Estable.lsk_nono' does not depend on any axioms
 'Fitch.Paraconsistente.cert_paraconsistente' depends on axioms: [propext]
+'Fitch.Agentes.idealizacion_insabible' does not depend on any axioms
+'Fitch.Agentes.idealizacion_venganza' does not depend on any axioms
+'Fitch.Agentes.humberstone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.Agentes.fh_reflexivas' does not depend on any axioms
+'Fitch.Agentes.fh_clausuras' depends on axioms: [propext]
+'Fitch.Agentes.fh_colectivo' depends on axioms: [propext]
+'Fitch.Agentes.fh_ninguno_omnisciente' depends on axioms: [propext]

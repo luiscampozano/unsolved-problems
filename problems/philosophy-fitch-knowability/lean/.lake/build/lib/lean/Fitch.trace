@@ -1,10 +1,10 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["0ecc9b9a41db382d.olean"],
+ {"o": ["1a7e00ee59889448.olean"],
   "m": false,
-  "i": "6f349dc24c8c2415.ilean",
-  "c": "dbb5ae41f48cc563.c"},
+  "i": "85a0b9c4c84a97e6.ilean",
+  "c": "1dc9df191abdb6bb.c"},
  "log":
  [{"message":
    ".> LEAN_PATH=/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch.lean -o /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch.olean -i /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch.ilean -c /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch.c --setup /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch.setup.json --json",
@@ -28,7 +28,9 @@
       ["Fitch.Estable transitive imports (legacy)", "b14219910aaab426"],
       ["Fitch.Estable:importAllArts", "33be5163846f4305"],
       ["Fitch.Paraconsistente transitive imports (legacy)", "00000000000006bb"],
-      ["Fitch.Paraconsistente:importAllArts", "28550f9eef866ba4"]]]]],
+      ["Fitch.Paraconsistente:importAllArts", "28550f9eef866ba4"],
+      ["Fitch.Agentes transitive imports (legacy)", "b14219910aaab426"],
+      ["Fitch.Agentes:importAllArts", "851bebbf46d6ffcf"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
     ["package external libraries", "00000000000006bb"],
@@ -37,10 +39,10 @@
   ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
    "0051240b7c23c453"],
   ["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch.lean",
-   "c6c6917b78274e89"],
+   "6be4b4a67b3ef5ce"],
   ["options", "00000000000006bb"],
   ["isModule: false", "feefd2a0d3a1847e"],
   ["Module.name: Fitch", "925c818345c2318b"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "c17892faeae5150b"}
+ "depHash": "db5438dba915162d"}

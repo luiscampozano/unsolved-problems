@@ -45,6 +45,6 @@ jobs:
           cd problems/philosophy-fitch-knowability
           if ! ls isabelle/*.thy >/dev/null 2>&1; then echo "sin teorías Isabelle todavía"; exit 0; fi
           cd isabelle
-          curl -sSfL https://isabelle.in.tum.de/dist/Isabelle2025_linux.tar.gz -o /tmp/isa.tgz
+          curl -sSfL https://isabelle.in.tum.de/dist/Isabelle2026_linux.tar.gz -o /tmp/isa.tgz
           tar -xzf /tmp/isa.tgz -C /tmp
-          /tmp/Isabelle2025/bin/isabelle build -v -D .
+          /tmp/Isabelle2026/bin/isabelle build -v -D .

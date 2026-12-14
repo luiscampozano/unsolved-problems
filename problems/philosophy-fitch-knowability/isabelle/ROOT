@@ -1,0 +1,4 @@
+session Fitch = HOL +
+  options [document = false, timeout = 1200]
+  theories
+    Fitch_Kripke

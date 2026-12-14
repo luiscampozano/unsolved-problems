@@ -6,3 +6,4 @@ import Fitch.Salidas
 import Fitch.Venganzas
 import Fitch.Estable
 import Fitch.Paraconsistente
+import Fitch.Agentes

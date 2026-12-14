@@ -1,0 +1,90 @@
+(* F7 — Segundo motor independiente (Isabelle/HOL + Nitpick) para los resultados clave de la
+   semántica S1 (Kripke normal, inmersión superficial). Misma lectura que lean/Fitch/Kripke.lean.
+   Fuentes: textos/citas.md. Diario: journal/2026-12-14-filosofia-fitch.md, §11 y siguientes. *)
+theory Fitch_Kripke
+  imports Main
+begin
+
+typedecl w
+type_synonym \<sigma> = "w \<Rightarrow> bool"
+
+definition K :: "(w \<Rightarrow> w \<Rightarrow> bool) \<Rightarrow> \<sigma> \<Rightarrow> \<sigma>"
+  where "K r p \<equiv> \<lambda>x. \<forall>y. r x y \<longrightarrow> p y"
+definition Dia :: "(w \<Rightarrow> w \<Rightarrow> bool) \<Rightarrow> \<sigma> \<Rightarrow> \<sigma>"
+  where "Dia r p \<equiv> \<lambda>x. \<exists>y. r x y \<and> p y"
+definition KP :: "(w \<Rightarrow> w \<Rightarrow> bool) \<Rightarrow> (w \<Rightarrow> w \<Rightarrow> bool) \<Rightarrow> bool"
+  where "KP rk rm \<equiv> \<forall>p x. p x \<longrightarrow> Dia rm (K rk p) x"
+
+text \<open>La paradoja (SEP \<section>2, "K Paradox").\<close>
+theorem fitch:
+  assumes refl: "\<forall>x. rk x x" and kp: "KP rk rm"
+  shows "\<forall>p x. p x \<longrightarrow> K rk p x"
+proof (intro allI impI)
+  fix p x assume px: "p x"
+  show "K rk p x"
+  proof (rule ccontr)
+    assume nk: "\<not> K rk p x"
+    have "Dia rm (K rk (\<lambda>u. p u \<and> \<not> K rk p u)) x"
+      using kp px nk unfolding KP_def by blast
+    then obtain y where ky: "K rk (\<lambda>u. p u \<and> \<not> K rk p u) y"
+      unfolding Dia_def by blast
+    hence a: "\<forall>z. rk y z \<longrightarrow> p z \<and> \<not> K rk p z" unfolding K_def by simp
+    hence "\<not> K rk p y" using refl by blast
+    moreover have "K rk p y" using a unfolding K_def by blast
+    ultimately show False by blast
+  qed
+qed
+
+text \<open>Teorema 5 (SEP \<section>1): solo usa la factividad.\<close>
+theorem teorema5:
+  assumes refl: "\<forall>x. rk x x" and h: "p x \<and> \<not> K rk p x"
+  shows "\<exists>q. q x \<and> \<not> Dia rm (K rk q) x"
+proof -
+  have "\<not> Dia rm (K rk (\<lambda>u. p u \<and> \<not> K rk p u)) x"
+    using refl unfolding Dia_def K_def by blast
+  thus ?thesis using h by blast
+qed
+
+text \<open>D7: Brogaard y Salerno (SEP \<section>5.3), con KK = transitividad.\<close>
+theorem brogaard_salerno:
+  assumes trans: "\<forall>a b c. rk a b \<longrightarrow> rk b c \<longrightarrow> rk a c"
+    and skp_p: "p x \<longrightarrow> Dia rm (K rk p) x"
+    and skp_Kp: "Dia rm (K rk (K rk p)) x \<longrightarrow> K rk p x"
+  shows "\<not> (p x \<and> \<not> K rk p x)"
+  using assms unfolding Dia_def K_def by metis
+
+text \<open>D6: el argumento de Williamson contra Tennant es válido (En rígida).\<close>
+theorem williamson_valido:
+  assumes refl: "\<forall>x. rk x x" and rig: "\<forall>a b. e a = e b"
+    and kp1: "p x \<and> (K rk p x \<longrightarrow> e x) \<longrightarrow> Dia rm (K rk (\<lambda>u. p u \<and> (K rk p u \<longrightarrow> e u))) x"
+    and kp2: "p x \<and> (K rk p x \<longrightarrow> \<not> e x) \<longrightarrow> Dia rm (K rk (\<lambda>u. p u \<and> (K rk p u \<longrightarrow> \<not> e u))) x"
+  shows "\<not> (p x \<and> \<not> K rk p x)"
+proof
+  assume h: "p x \<and> \<not> K rk p x"
+  obtain v where v: "K rk (\<lambda>u. p u \<and> (K rk p u \<longrightarrow> e u)) v"
+    using kp1 h unfolding Dia_def by blast
+  obtain v' where v': "K rk (\<lambda>u. p u \<and> (K rk p u \<longrightarrow> \<not> e u)) v'"
+    using kp2 h unfolding Dia_def by blast
+  have "K rk p v" using v unfolding K_def by blast
+  hence ev: "e v" using v refl unfolding K_def by blast
+  have "K rk p v'" using v' unfolding K_def by blast
+  hence "\<not> e v'" using v' refl unfolding K_def by blast
+  thus False using ev rig by blast
+qed
+
+text \<open>Nitpick, independencia de la factividad: sin relación reflexiva hay contramodelo.\<close>
+lemma sin_factividad_no_hay_paradoja:
+  "KP rk rm \<Longrightarrow> \<forall>p x. p x \<longrightarrow> K rk p x"
+  nitpick [expect = genuine, card w = 1-4]
+  oops
+
+text \<open>Nitpick, salida de Fan con KP global: dominio P cerrado bajo complemento y K
+  (no bajo conjunción), KP para P en todos los estados y, aun así, sin omnisciencia.\<close>
+lemma fan_global_sin_omnisciencia:
+  "\<lbrakk>\<forall>x. rk x x; \<forall>q. P q \<longrightarrow> P (\<lambda>x. \<not> q x); \<forall>q. P q \<longrightarrow> P (K rk q);
+    \<forall>q x. P q \<and> q x \<longrightarrow> Dia rm (K rk q) x\<rbrakk>
+   \<Longrightarrow> \<forall>q x. P q \<and> q x \<longrightarrow> K rk q x"
+  nitpick [expect = genuine, card w = 1-3]
+  oops
+
+end

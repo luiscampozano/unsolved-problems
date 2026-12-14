@@ -19,5 +19,7 @@
   "Fitch.Contramodelos":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Contramodelos.olean"]],
   "Fitch.Basico":
-  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Basico.olean"]]},
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Basico.olean"]],
+  "Fitch.Agentes":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Agentes.olean"]]},
  "dynlibs": []}

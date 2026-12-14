@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: Fitch
-// Imports: public import Init public meta import Init public import Fitch.Basico public import Fitch.Kripke public import Fitch.General public import Fitch.Contramodelos public import Fitch.Salidas public import Fitch.Venganzas public import Fitch.Estable public import Fitch.Paraconsistente
+// Imports: public import Init public meta import Init public import Fitch.Basico public import Fitch.Kripke public import Fitch.General public import Fitch.Contramodelos public import Fitch.Salidas public import Fitch.Venganzas public import Fitch.Estable public import Fitch.Paraconsistente public import Fitch.Agentes
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -23,6 +23,7 @@ lean_object* initialize_fitch_Fitch_Salidas(uint8_t builtin);
 lean_object* initialize_fitch_Fitch_Venganzas(uint8_t builtin);
 lean_object* initialize_fitch_Fitch_Estable(uint8_t builtin);
 lean_object* initialize_fitch_Fitch_Paraconsistente(uint8_t builtin);
+lean_object* initialize_fitch_Fitch_Agentes(uint8_t builtin);
 static bool _G_initialized = false;
 LEAN_EXPORT lean_object* initialize_fitch_Fitch(uint8_t builtin) {
 lean_object * res;
@@ -56,6 +57,9 @@ res = initialize_fitch_Fitch_Estable(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_fitch_Fitch_Paraconsistente(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_fitch_Fitch_Agentes(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 return lean_io_result_mk_ok(lean_box(0));
