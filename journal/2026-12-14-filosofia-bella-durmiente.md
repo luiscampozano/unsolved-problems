@@ -233,3 +233,56 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
 - **Hecho:** vocabulario, modelo de referencia (Gödel) verificado, disección de 5 candidatos, revisión de literatura con 11 DOI comprobados en Crossref, búsqueda de formalizaciones previas (AFP y GitHub), recomendación, hoja de ruta, recursos y riesgos.
 - **Sin formalizar nada.** Sin uso de Actions ni de Oracle.
 - **Siguiente paso:** Luis aprueba la Bella Durmiente (o Newcomb) → F0 a F2.
+
+---
+
+## 8. Sesión 1, continuación (14:05–): Luis aprueba la Bella Durmiente. Fases F0–F2
+
+- **14:05:** Luis aprueba la Bella Durmiente. El prompt para una sesión aparte sobre Newcomb quedó en el Project (`claude/prompt-filosofia-newcomb.md`), con un tope de 2 máquinas para cada problema de filosofía.
+- **F0 (hecho):**
+  - proyecto Lean 4 + Mathlib en `problems/philosophy-sleeping-beauty/lean/`, con la misma versión de Mathlib que en lodos y CSTR;
+  - un archivo de comprobación compila en local (5,5 min, reusando los paquetes);
+  - workflow `filosofia-sb.yml` con `max-parallel: 2` y una verificación que rechaza cualquier `sorry`;
+  - primera corrida lanzada con el commit 732a9ea4.
+- **F1 (hecho):** `textos/principios.md`, con 16 principios, cada uno con su fuente y página o sección, y 7 posiciones.
+- **Hallazgo de F1:** Ackermans (preprint de PhilSci-Archive, 13-jun-2026) da un argumento contra el mitadismo de Lewis que **usa solo principios que, según él, aceptan los propios lewisianos**:
+  1. soñando, P\*(H) = 1/2;
+  2. soñando, P\*(H2) > 0;
+  3. al despertar condiciona en H1 ∨ T1 ∨ T2;
+  4. de ahí sale P(H) < 1/2, contra la premisa (L2) de Lewis.
+
+  Si la deducción es válida, y los lewisianos aceptan esas premisas, sería una salida **(a)** contra esa posición. Que lo acepten o no es interpretación.
+  **Esto no existe verificado por máquina.** Es un preprint de hace seis meses y nadie lo ha formalizado.
+
+### 8.1 PRE-REGISTRO (se congela con el commit de esta sección, antes de escribir cualquier formalización)
+
+**Marco formal fijado de antemano:**
+- Probabilidades racionales sobre el espacio finito de mundos centrados de `principios.md`:
+  - {H1, T1, T2} al despertar;
+  - {H1, H2, T1, T2} mientras sueña (variante de Ackermans);
+  - P⁻ sobre {H, T}.
+- Cada principio es una restricción (igualdad o desigualdad) sobre esos números, escrita exactamente como en la columna "Forma prevista".
+- **No se añade ningún principio que no esté en la tabla.** Si hace falta uno nuevo, primero entra a la tabla con su fuente y se anota aquí con hora.
+
+**Qué espero encontrar [HIPÓTESIS, NO VERIFICADO]:**
+
+| # | Hipótesis | Qué la confirmaría |
+|---|---|---|
+| H-A | {E1, COND-L, IND, MITAD} es inconsistente (E1 + COND-L + IND obligan a 1/3) | Z3 dice "insatisfacible" y Lean prueba `False` |
+| H-A' | Sin IND, {E1, COND-L, MITAD, T2>0} también es inconsistente (E1 + COND-L dan P(T1) = P(H1) = 1/2 y dejan T2 en 0). Es decir, el tercerista no necesita la indiferencia si se acepta T2>0 | Lo mismo |
+| H-B | Cada una de las posiciones tercerista, lewisiana y doble mitadista es **consistente** con los principios que dice aceptar | Un modelo explícito para cada una, verificado en Lean |
+| H-C | El argumento de Ackermans es **válido**: {SUEÑO-MITAD, SUEÑO-H2>0, COND-D} ⊢ P(H) < 1/2. Con SUEÑO-IND y SUEÑO-INDEP, ⊢ P(H) = 1/3 | Teorema en Lean sin `sorry` |
+| H-D | El argumento de Luna se puede escribir como: no existe un único espacio que cumpla a la vez las dos marginales (1/2 para la moneda y 1/3 para el despertar-cara), PE y la co-implicación | Teorema de imposibilidad en Lean, o un contraejemplo si Luna necesita un supuesto adicional no declarado |
+| H-E | La lista completa de conjuntos inconsistentes mínimos (F3) coincide con la lectura habitual: el tercerista abandona NADA-NUEVO y REFLEXIÓN, el lewisiano E1, y el doble mitadista COND-L | La tabla de Z3; cualquier diferencia se reporta como hallazgo |
+
+**Qué contará como cada salida** (la clasificación es interpretación y se argumentará aparte en F7):
+- **(a) Resuelto, para una posición:** se prueba que es inconsistente con premisas que sus propios defensores aceptan **por escrito** (con cita). Ejemplo posible: H-C, si se confirma que Lewis acepta NADA-NUEVO aplicado al sueño. Si Lewis no se pronuncia sobre los sueños, **no** se cuenta como (a).
+- **(b) Queda un hecho:** la disputa depende de una premisa empírica o matemática concreta que no se sabe. **No espero ninguna**, porque el problema no tiene datos desconocidos. Si aparece, se reporta.
+- **(c) Se reveló una elección:** cada posición corresponde a un conjunto **consistente máximo** de principios, y lo que las separa es un principio que unas aceptan y otras rechazan, sin uno que todas acepten y que decida. Es el resultado esperado para el núcleo (H-A, H-B, H-E).
+
+**Qué falsaría mis hipótesis o detendría el trabajo:**
+- si Z3 y Lean no coinciden en algún conjunto, me detengo y busco el error de codificación (lección de Oppenheimer y Zalta);
+- si H-A o H-A' resultan consistentes, la lectura habitual del debate está mal y lo reporto tal cual;
+- si H-C es inválido, el argumento de Ackermans tiene un hueco y lo reporto.
+
+**Comparación fijada:** los resultados se reportan **todos**, confirmen o no las hipótesis. No se elige qué publicar después de ver los resultados.
