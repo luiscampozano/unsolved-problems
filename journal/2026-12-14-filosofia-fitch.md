@@ -510,3 +510,12 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   - quitar KP de la búsqueda de Z3 → Lean no certifica;
   - romper un paso de la prueba → Lean no compila.
 - **`textos/clasificacion.md` (F8, borrador):** la interpretación (a), (b) o (c), separada de lo probado.
+
+## 18. Borradores del paper e Isabelle (18:25–18:45)
+
+- **Paper (F10, borrador):** `paper/main_es.tex` y `paper/main.tex`, 6 páginas cada uno, con PDFs de borrador. Resumen, método, resultados (núcleo, salidas, venganzas, tabla de costos), clasificación (interpretación), limitaciones, contribuciones y 23 referencias con DOI comprobado. Queda pendiente de la auditoría de Gemini.
+- **Prompt de auditoría para Gemini:** guardado en el Proyecto como `claude/prompt-gemini-auditoria-fitch.md`.
+- **Isabelle:**
+  - las dos corridas anteriores fallaron porque `blast` y `metis` se colgaban (pasaban el límite de tiempo) en dos pasos de orden superior;
+  - se reemplazaron por pasos explícitos (`rule_format` con instanciación, y `simp`);
+  - la descarga desde el espejo de TUM por https ya funciona.
