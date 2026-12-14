@@ -1,0 +1,250 @@
+# Diario: ética con el método "formalizar para resolver". El problema del tranvía
+
+- **Fecha:** 2026-12-14 (hora de Ecuador, UTC−5). Sesión 1: de 18:01 a 18:40.
+- **Autor del proyecto:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090)
+- **Sesión 1:** Claude (Opus 5.5). Disección, revisión de literatura, recomendación y hoja de ruta. **No se ha formalizado nada todavía.**
+- **Carpeta:** `problems/ethics-trolley/`. Por ahora solo tiene el README.
+- **Método y formato:** los de la Bella Durmiente (`problems/philosophy-sleeping-beauty/`, DOI 10.5281/zenodo.25214696), sobre todo el mapa de choques mínimos y posiciones coherentes, y los de Newcomb (DOI 10.5281/zenodo.25215091). Solo los leí; no los toqué.
+
+> Marcas usadas en este diario:
+> - **[PUBLICADO]**: sale de una fuente leída en esta sesión, con su enlace o DOI (los DOI se comprobaron en Crossref);
+> - **[NO LEÍDO]**: la fuente existe y su DOI está comprobado, pero no tuve acceso al texto; solo se cita su postura general;
+> - **[SUPUESTO]**: es una decisión nuestra;
+> - **[HIPÓTESIS]**: es lo que se espera encontrar;
+> - **[NO VERIFICADO]**: es una afirmación lógica que todavía no compiló en ningún demostrador.
+>
+> **Neutralidad.** Este trabajo no defiende ninguna postura moral. Muestra qué implica cada una y qué le cuesta.
+
+---
+
+## 0. Vocabulario mínimo (con analogías de planta)
+
+| Término | Qué significa | Analogía de planta |
+|---|---|---|
+| **Veredicto** | Juicio sobre un caso: "está permitido" (P) o "está prohibido" (F) hacer la acción | El dictamen del inspector: "liberar el lote" o "retener el lote" |
+| **Intuición común** | El veredicto que da la mayoría de la gente sin teoría de por medio | Lo que dirían casi todos los operadores con experiencia, antes de mirar el manual |
+| **Principio** | Una regla general que dice qué acciones están permitidas según rasgos del caso | Una cláusula del manual de procedimientos |
+| **Rasgo del caso** | Un hecho descriptivo, por ejemplo "la muerte del uno es el medio para salvar a los cinco" | Una variable medida del lote: humedad, pH |
+| **Restricción** | Un principio escrito como regla lógica que el demostrador puede comprobar | Una especificación del manual escrita como "si pH < 6, entonces retener" |
+| **Choque mínimo (MUS)** | Un grupo de principios y veredictos que no pueden ser verdad a la vez, y que deja de chocar si se quita **cualquiera** de sus piezas. (MUS viene del inglés *minimal unsatisfiable subset*.) | Un juego mínimo de especificaciones contradictorias: con todas, ningún lote pasa; quitando una cualquiera, ya hay lotes que pasan |
+| **Posición coherente máxima (MSS)** | Un grupo de principios y veredictos sin contradicción, al que ya no se le puede añadir nada sin que choque. (MSS: *maximal satisfiable subset*.) | El manual más completo que todavía puede cumplirse |
+| **Costo de una posición** | Lo que una posición deja fuera: qué intuiciones comunes o qué principios abandona | Las especificaciones que hay que dar de baja para que el manual sea cumplible |
+| **Doble efecto (DDE)** | Doctrina según la cual a veces se permite causar como efecto secundario previsto un daño que no se permitiría causar a propósito, como fin o como medio | Distinguir el residuo que se sabe que sale del proceso del residuo que se produce adrede |
+| **Hacer frente a permitir (DDA)** | Doctrina según la cual matar es peor que dejar morir | No es lo mismo abrir la válvula que no cerrarla a tiempo |
+| **Desviar una amenaza** | Mover un peligro que ya existe hacia menos personas, sin crear un peligro nuevo | Desviar un derrame hacia el canal con menos equipos, en vez de provocar otro derrame |
+| **Usar como mero medio** | Que el daño a una persona sea justamente lo que produce el bien buscado | Usar a un operario como tapón de la fuga |
+
+---
+
+## 1. Disección
+
+### 1.1 Los casos
+
+En todos los casos, si no se actúa mueren cinco personas, y si se actúa muere una.
+
+| Caso | Descripción breve | Origen |
+|---|---|---|
+| **Conductor** (*Driver*) | El conductor del tranvía sin frenos puede girar del ramal con cinco al ramal con uno | Foot 1967 [PUBLICADO, ver §2.1] |
+| **Juez / Trasplante** | El juez puede condenar a un inocente para calmar a los amotinados; el cirujano puede descuartizar a un paciente sano para salvar a cinco | Foot 1967 (juez); Thomson 1976, 1985 (cirujano) |
+| **Desvío** (*Switch*, *Bystander*) | Un transeúnte, no el conductor, puede mover la aguja | Thomson 1976, 1985 |
+| **Puente** (*Footbridge*, *Fat Man*) | Empujar a una persona pesada desde un puente para frenar el tranvía | Thomson 1976, 1985 |
+| **Lazo** (*Loop*) | El ramal lateral vuelve a la vía principal: el tranvía desviado solo se detiene porque choca con el uno. Sin él, daría la vuelta y mataría a los cinco | Thomson 1985 |
+| **Lazo con piedra** | Igual que el lazo, pero lo que detiene el tranvía es una piedra detrás del uno; el uno muere por estar delante | Hauser et al. 2007 ("Oscar"); Bruers y Braeckman 2014, dilema 4 |
+| **Lazo con avalancha** | El uno controla una barrera; solo cuando muere se puede provocar la avalancha que frena el tranvía | Bruers y Braeckman 2014, dilema 8 |
+| **Camión** | Empujar a la vía un camión con un pasajero, que muere | Bruers y Braeckman 2014, dilema 5 (tomado de Waldmann y Dieterich 2007) |
+| **Desprendimiento** (*Rockslide*) | Desviar el tranvía; al chocar con una roca, la roca rueda y mata a un transeúnte (amenaza nueva) | Bruers y Braeckman 2014, dilema 6 |
+| **Plataforma** (≈ *Lazy Susan*) | Mover la plataforma donde están los cinco; al moverla, empuja a otra persona contra un cable eléctrico | Bruers y Braeckman 2014, dilema 7 (cercano a Kamm 1989) |
+| **Trampilla** (*Trapdoor*) | Abrir una trampilla bajo una persona para que caiga a la vía: el mismo medio que en el puente, pero sin contacto físico | Literatura de psicología moral, por ejemplo Greene et al. 2009 [NO LEÍDO; a confirmar en F1] |
+| **Tres opciones** (*Bystander's Three Options*) | El transeúnte puede (i) no hacer nada, (ii) desviar hacia el otro o (iii) desviar hacia sí mismo | Thomson 2008 [NO LEÍDO; resumen en Kolodny, apuntes de clase, ver §2.1] |
+
+### 1.2 Los principios candidatos
+
+En la revisión de Bruers y Braeckman (2014) hay 17 propuestas: seis algorítmicas, siete psicológicas y cuatro que los autores juzgan inválidas [PUBLICADO, p. 251, resumen]. Para el mapa propongo estos 11 principios:
+
+| Código | Principio | Fuente que se citará | Qué mira del caso |
+|---|---|---|---|
+| CONS | Consecuencialismo de actos: está permitido (y aún obligado) lo que deja menos muertes | (postura de referencia; se citará un texto en F1) | Número de muertes |
+| DDE | Doble efecto: prohibido causar daño como fin o como medio; permitido como efecto secundario si es proporcionado | Foot 1967; Quinn 1989 [NO LEÍDO] | ¿El daño es medio o fin? |
+| MEDIO-A1 | No usar a nadie como mero medio (versión kantiana) | Thomson 1985 (según Bruers y Braeckman 2014, p. 256) | ¿El cuerpo de la víctima es el instrumento? |
+| MEDIO-A2 | Contrafáctico: prohibido si salvar a los cinco sería imposible sin la presencia de la víctima | Thomson 1985; Parfit 2011 (según Bruers y Braeckman 2014, p. 256) | ¿Hace falta que la víctima esté ahí? |
+| DDA | Deberes negativos más estrictos que los positivos: no se puede matar a uno para que no mueran cinco | Foot 1967, pp. 4–5 del PDF [PUBLICADO] | ¿Actuar mata y no actuar solo deja morir? |
+| DESVÍO | Se permite desviar una amenaza existente hacia menos personas por medios que no violen derechos del uno | Thomson 1985, p. 1409 (según el archivo de `tollens`, a confirmar) | ¿Amenaza nueva o desviada? ¿El medio viola derechos? |
+| MISMA-AMENAZA | Solo se permite actuar si no se introduce una amenaza nueva | Postow 1989 (según Bruers y Braeckman 2014, p. 257) | ¿Amenaza nueva? |
+| DTE | Triple efecto: distingue actuar "para que" el daño ocurra de actuar "porque" ocurrirá | Kamm 2007 [NO LEÍDO] | ¿El daño es el objetivo o una condición prevista? |
+| NO-IMPONER | No se puede imponer a otro un costo que uno mismo no pagaría | Thomson 2008 [NO LEÍDO; resumen en Kolodny] | ¿El agente se sacrificaría a sí mismo? |
+| FUERZA | Lo que pesa es la fuerza personal o el contacto (principio descriptivo de la psicología, no normativo) | Greene et al. 2001, 2009 [NO LEÍDO] | ¿Hay contacto o fuerza directa? |
+| PPH | Principio del daño permisible: el daño debe venir del bien mayor o de sus efectos | Kamm 2007 [NO LEÍDO] | Estructura causal fina |
+
+### 1.3 Por qué sigue abierto
+
+- **Cada principio falla en algún caso.** Lo muestra la tabla 1 de Bruers y Braeckman (2014, p. 261), hecha a mano, con ocho dilemas y tres familias de principios:
+  - la del "mero medio" prohíbe actuar en el lazo, donde mucha gente lo permite;
+  - la de la "misma amenaza" prohíbe actuar en el camión, el desprendimiento y la plataforma;
+  - la de la "cadena causal" queda dudosa ("−(?)") en cinco de los ocho dilemas.
+
+  Además, la doctrina de hacer frente a permitir prohíbe el desvío del transeúnte, que la mayoría aprueba [PUBLICADO como tabla manual; NO VERIFICADO por máquina].
+- **La propia autora del problema cambió de opinión.** Thomson (2008) concluyó que el transeúnte **no** debe desviar el tranvía. Lo argumenta con las tres opciones: si no estarías dispuesto a sacrificarte tú, no puedes sacrificar a otro [NO LEÍDO; resumen de Kolodny].
+- **Las intuiciones mismas no son tan firmes como se dice.**
+  - Desvío: 89 % lo juzga permitido (Hauser et al. 2007, p. 7) y 81 % elige sacrificar en el promedio por país de Awad et al. 2020.
+  - Puente: 11 % lo juzga permitido según Hauser et al. 2007 (p. 7), pero 51 % elige sacrificar según el promedio por país de Awad et al. 2020.
+  - Lazo: 56 % (Hauser et al. 2007, p. 8) y 72 % (Awad et al. 2020).
+
+  Las preguntas y las muestras son distintas, así que las cifras no se pueden comparar una a una. Pero el orden **Desvío > Lazo > Puente** se repite en los 42 países de Awad et al. 2020 [PUBLICADO]. Lo firme es el **orden**, no que el puente esté "prohibido".
+
+### 1.4 Tipo de salida probable [HIPÓTESIS]
+
+- **Fondo:** salida (c), como sospecha Luis. Ningún principio de la lista reproduce todas las intuiciones firmes sin pagar un costo, y cada uno paga uno distinto.
+- **Matiz probable:** parte del desacuerdo será de tipo (b), pero no un hecho empírico sobre el mundo, sino **cómo se describe el caso**. El ejemplo clásico es si en el lazo el uno es un "medio": lo es según el contrafáctico (MEDIO-A2), y es discutible según la intención (DDE). Si ese rasgo cambia el mapa, el mapa lo mostrará como "depende de la descripción".
+
+---
+
+## 2. Revisión de literatura
+
+### 2.1 El debate filosófico
+
+| Obra | DOI / enlace | Estado | Qué tomamos |
+|---|---|---|---|
+| Foot (1967). *The Problem of Abortion and the Doctrine of the Double Effect*. *Oxford Review* 5: 5–15 | https://philarchive.org/rec/FOOTPO-2 | [PUBLICADO] leído mediante el lector web; páginas del PDF, **no** de la revista | Definición del doble efecto (p. 1 del PDF); el conductor del tranvía y el juez (p. 2); deberes negativos más estrictos que los positivos (pp. 4–5) |
+| Thomson (1976). *Killing, Letting Die, and the Trolley Problem*. *The Monist* 59: 204–217 | 10.5840/monist197659224 | [NO LEÍDO] (JSTOR, de pago) | Origen del desvío del transeúnte |
+| Thomson (1985). *The Trolley Problem*. *Yale Law Journal* 94: 1395–1415 | 10.2307/796133 | [NO LEÍDO] **en esta sesión**: está **gratis** en el repositorio de Yale, pero el servidor bloquea la descarga automática | Lazo, puente, su principio de desvío (p. 1409, según la cita de `tollens`, por confirmar). La guía de lectura de Gendler (Yale) ubica: conductor, p. 1395; trasplante, p. 1396; transeúnte, p. 1397 |
+| Thomson (2008). *Turning the Trolley*. *Philosophy & Public Affairs* 36: 359–374 | 10.1111/j.1088-4963.2008.00144.x | [NO LEÍDO] (de pago). Resumen en los apuntes de Kolodny (Berkeley) | Las tres opciones; cambio de opinión sobre el desvío |
+| Quinn (1989). *Actions, Intentions, and Consequences: The Doctrine of Double Effect*. *Philosophy & Public Affairs* 18(4): 334–351 | DOI no comprobado (Crossref solo devuelve reimpresiones) | [NO LEÍDO] | Versión del doble efecto basada en la "agencia dirigida al daño" |
+| Kamm (2007). *Intricate Ethics*. Oxford UP | 10.1093/acprof:oso/9780195189698.001.0001 | [NO LEÍDO] | Triple efecto; principio del daño permisible |
+| Otsuka (2008). *Double Effect, Triple Effect and the Trolley Problem: Squaring the Circle in Looping Cases*. *Utilitas* 20: 92–110 | 10.1017/S0953820807002932 | [NO LEÍDO] | El lazo frente al doble y al triple efecto |
+| Bruers y Braeckman (2014). *A Review and Systematization of the Trolley Problem*. *Philosophia* 42: 251–269 | 10.1007/s11406-013-9507-5 | [PUBLICADO] leído en las pp. 251–262 | Ocho dilemas, 17 propuestas y una **tabla hecha a mano** de veredictos por principio (tabla 1, p. 261). Es la base más cercana a nuestro mapa |
+| Mikhail (2011). *Elements of Moral Cognition*. Cambridge UP | 10.1017/CBO9780511780578 | [NO LEÍDO] | "Gramática moral": análisis semiformal de casos del tranvía |
+
+### 2.2 Datos empíricos (solo para fijar qué intuición es "común")
+
+| Estudio | DOI | Estado | Cifras |
+|---|---|---|---|
+| Hauser, Cushman, Young, Kang-Xing Jin y Mikhail (2007). *Mind & Language* 22: 1–21 | 10.1111/j.1468-0017.2006.00297.x | [PUBLICADO] leído en las pp. 4–8. Unas 5000 personas de 120 países, con sesgo hacia el inglés | Permisible: desvío ("Denise") 89 %; puente ("Frank") 11 % (p. 7); lazo, con el daño como medio ("Ned"), 56 %; lazo con objeto pesado, con el daño como efecto previsto ("Oscar"), 72 % (p. 8) |
+| Awad, Dsouza, Shariff, Rahwan y Bonnefon (2020). *PNAS* 117: 2332–2337 | 10.1073/pnas.1911517117 | [PUBLICADO] leído en PMC7007553. Unas 70 000 personas, 42 países, 10 idiomas | Eligen sacrificar (promedio por país): desvío 81 %, lazo 72 %, puente 51 %. El orden desvío > lazo > puente se da **en todos los países** |
+| Awad et al. (2018). *The Moral Machine experiment*. *Nature* 563: 59–64 | 10.1038/s41586-018-0637-6 | [NO LEÍDO] en esta sesión | Coches autónomos; no son los casos clásicos. No se usará para los veredictos |
+| Greene et al. (2001). *Science* 293: 2105–2108 | 10.1126/science.1062872 | [NO LEÍDO] | Casos personales frente a impersonales (resonancia magnética funcional) |
+
+**Regla [SUPUESTO]:** un veredicto se tratará como "intuición firme" solo si en **ambas** fuentes la mayoría va en el mismo sentido, con al menos 2/3. Así:
+- desvío = P, firme;
+- puente = **disputado** (11 % frente a 51 %);
+- lazo = P, mayoritario pero no firme (56–72 %).
+
+Además, el **orden** desvío ≥ lazo ≥ puente se trata como una intuición comparativa firme. Sirve para fijar qué intuición es "común", **nunca** para decidir qué es correcto.
+
+### 2.3 Formalizaciones por máquina (búsqueda del 14-dic-2026)
+
+| Trabajo | Qué hizo | Qué NO hizo |
+|---|---|---|
+| Govindarajulu y Bringsjord (2017). *IJCAI*, pp. 4722–4730. DOI 10.24963/ijcai.2017/658 [PUBLICADO] | Formaliza versiones cada vez más fuertes del doble efecto (y el triple efecto) en un cálculo de eventos deóntico-cognitivo de primer orden con modalidades, con su demostrador ShadowProver, y simula escenarios de Hauser et al. 2007 | No compara principios rivales ni busca choques mínimos; es un solo principio en una lógica propia |
+| Berreby, Bourgne y Ganascia (2015, LPAR, LNCS, pp. 532–548, DOI 10.1007/978-3-662-48899-7_37; 2017, AAMAS) [PUBLICADO] | Cálculo de eventos en programación de conjuntos de respuestas (ASP): un modelo de causalidad y responsabilidad probado sobre el tranvía y el doble efecto, en un marco modular para varias teorías éticas | Sin mapa de choques ni de posiciones coherentes |
+| Lindner, Bentzen y Nebel (2017). *HERA*, IROS, pp. 6991–6997. DOI 10.1109/IROS.2017.8206625 [PUBLICADO] | Librería con varios principios (utilitarismo, doble efecto, uno inspirado en Pareto) sobre modelos causales | Evalúa casos, pero no enumera conflictos entre principios e intuiciones |
+| Benzmüller, Parent y van der Torre (2020). *LogiKEy*. *Artificial Intelligence* 287: 103348. DOI 10.1016/j.artint.2020.103348 [PUBLICADO] | Marco en Isabelle/HOL para lógicas deónticas y teorías normativas | No trata el tranvía (no lo encontré en lo revisado) |
+| **`marcodelpin/tollens`**, archivos A0074 y A0075 (GitHub; Lean 4; hecho con ayuda de IA y no revisado por pares, según su README) [PUBLICADO como código; leído completo] | **Lo más cercano a lo nuestro.** Cinco casos (conductor, desvío, puente, trasplante y lazo) y unos 11 teoremas: el doble efecto da las intuiciones comunes; Foot da las suyas; "los números cuentan" choca con el puente; el doble efecto choca con "los números"; Thomson 1985 da desvío P, lazo P y puente F; Thomson 2008 prohíbe el desvío; y modelos coherentes. Cita páginas de Thomson 1985 | **Pares elegidos a mano, no un mapa completo.** Hay un solo valor por rasgo (por ejemplo, "el lazo es medio" = sí), sin lecturas alternativas. Sin trampilla, lazo con piedra, desprendimiento ni plataforma, y sin anclaje empírico de las intuiciones |
+| **`moritzbrantner/formal-logos`**, `Ethics/Trolley.lean` (GitHub; Lean 4 + Mathlib) [PUBLICADO como código; leído el encabezado y las definiciones] | Marco tipado: cada caso es un grafo causal (desvío, puente, trasplante y lazo, más variantes con otro plan). **Varias lecturas** de "matar", "medio" e "intención" (KILLS_1/2, MEANS_1/2, INTENDS_1/2) y principios rivales definidos sobre el grafo. Declara su atribución a autores como "diferida" | No encontré teoremas de choques mínimos ni una enumeración completa. Las formulaciones son del analista, sin citas con página |
+| `inventor1975/ZTL`, `Trolley.lean` | Pocos teoremas: "contar muertes" y "hacer frente a permitir" no pueden valer a la vez | Ilustrativo |
+
+**Conclusión [PUBLICADO + interpretación]:** el problema **no** está "formalizado del todo por máquina". Sí hay trabajo previo, pequeño y reciente:
+- pares de choques en Lean (`tollens`);
+- un marco con varias lecturas de "medio" e "intención" (`formal-logos`);
+- implementaciones de un solo principio (Govindarajulu y Bringsjord; Berreby et al.; HERA).
+
+**No encontré** en esta búsqueda, que es acotada, un **mapa completo** de choques mínimos y posiciones coherentes entre principios e intuiciones, con citas de página, varias lecturas de los rasgos discutidos y anclaje empírico de qué intuición es "común". El paper deberá citar `tollens` y `formal-logos` como trabajo previo directo.
+
+### 2.4 La alternativa: ética de poblaciones (Parfit; Arrhenius)
+
+- **Parent y Benzmüller (2024)**, *Journal of Applied Non-Classical Logics* (arXiv 2308.10686) [PUBLICADO, resumen]. Mecanizan en Isabelle/HOL la lógica deóntica E de Åqvist y codifican la conclusión repugnante. Su formalización sugiere debilitar la transitividad en vez de abandonarla.
+- **Weatherson**, `bweatherson/quarto-articles/.../ArrheniusSix` (GitHub; Lean 4; 181 líneas, sin `sorry`) [PUBLICADO como código]. Es un **contramodelo** al sexto teorema de imposibilidad de Arrhenius en sus formulaciones exactas: una axiología lexicográfica que cumple las cinco condiciones y viola solo la versión reforzada de Thomas (2016) y Thornley (2021).
+- **Thornley (2021).** *Philosophical Studies* 178: 3671–3695, DOI 10.1007/s11098-021-01621-4 [PUBLICADO, resumen]. Muestra que negar la "granularidad fina finita" deja lugar a axiologías lexicográficas que escapan a los teoremas.
+- **Thomas (2016),** "Reconstructing Arrhenius's impossibility theorems" (manuscrito en su web) [PUBLICADO, encabezado].
+- **Lectura:** la alternativa ya tiene formalizaciones serias, incluida una de un filósofo profesional, y es más matemática. El aporte marginal sería menor que en el tranvía.
+
+---
+
+## 3. Recomendación
+
+**Recomiendo el problema del tranvía** con este aporte concreto: **el primer mapa completo y verificado por máquina de choques mínimos y posiciones coherentes entre 11 principios y unos 12 casos canónicos**, al estilo de la Bella Durmiente, con tres rasgos que el trabajo previo no tiene:
+
+1. **Completo, no elegido a mano.** Z3 enumera **todos** los choques mínimos y todas las posiciones coherentes máximas; Lean certifica cada uno. `tollens` probó unos pares; nosotros probaríamos que no hay **otros**.
+2. **Sensible a la descripción.** Los rasgos discutidos se modelan con varias lecturas, cada una citada:
+   - ¿el lazo usa al uno como medio?
+   - ¿la trampilla es "contacto"?
+   - ¿el desprendimiento es "amenaza nueva"?
+
+   El mapa dirá qué conclusiones **no cambian** con la lectura y cuáles **dependen** de ella. Así se separa la salida (c), elegir principios, de una salida tipo (b), precisar cómo se describe el caso.
+3. **Costo de cada posición.** Para cada principio, o combinación coherente, el mapa dirá qué intuiciones firmes pierde, cuáles disputadas y en qué casos. El consecuencialismo entra con su mejor versión (abogado del diablo), y su costo también se muestra: el puente y el trasplante.
+
+**Pregunta que respondería el mapa:** ¿existe **algún** principio de la lista, o combinación, que reproduzca todas las intuiciones firmes sin contradicción? Si existe, ¿con qué lectura de los rasgos? Si no, ¿cuál es el conjunto mínimo de intuiciones que hay que abandonar?
+
+---
+
+## 4. Hoja de ruta (con tiempos)
+
+Tope de cómputo: **4 máquinas a la vez** en GitHub Actions para este problema, nunca más de 16 en total entre todas las corridas.
+
+| Fase | Qué se hace | Terminado cuando… | Sesión de Claude | Cómputo en Actions |
+|---|---|---|---|---|
+| **F0. Herramientas** | Proyecto Lean propio (misma Mathlib que Newcomb), Z3 y workflow `etica-tranvia.yml` con `max-parallel: 4` | La corrida trivial pasa en verde | 0,5–1 h | < 0,2 máq-h |
+| **F1. Textos** | Leer Thomson 1985 (PDF de Yale que pasará Luis). Fichas de cada caso y principio con cita y página; tabla de rasgos por caso con sus lecturas alternativas | Cada celda de la tabla con su fuente o marcada [SUPUESTO] | 3–4 h | 0 |
+| **F2. Pre-registro** | Congelar en el diario qué se espera y qué contaría como cada salida | Commit antes de cualquier formalización; Luis aprueba | 1 h | 0 |
+| **F3. Mapa en Z3** | Enumerar todos los MUS y MSS para cada lectura de los rasgos (algoritmo MARCO o equivalente), más la tabla de costos | Lista completa, reproducible y con semilla | 3–5 h | 0,5–2 máq-h |
+| **F4. Certificación en Lean** | Una prueba por choque mínimo y un modelo por posición coherente, generados por script | `lake build` verde; 0 `sorry`; `#print axioms` estándar | 6–10 h | 3–8 máq-h |
+| **F5. Abogado del diablo** | Mejor versión de cada principio rival y del consecuencialismo (con lecturas más finas: Quinn, Kamm), más casos diseñados para romperlos | Cada principio con su versión fuerte en el mapa | 4–6 h | 1–2 máq-h |
+| **F6. Cruce con datos** | Clasificar veredictos firmes, disputados y comparativos con Hauser 2007 y Awad 2020 | Tabla de "intuición común" con cifras y página | 1–2 h | 0 |
+| **F7. Clasificación** | (a), (b) o (c), argumentado aparte de lo probado | Sección escrita | 2 h | — |
+| **F8. Auditoría** | Guía y prompt para Gemini Hydrogen; respuesta | Auditoría respondida | 2–3 h | < 0,5 máq-h |
+| **F9. Paper ES/EN** | lmodern, figuras vectoriales, contribuciones e IA | PDFs listos para Zenodo | 6–8 h | — |
+| **Total** | | | **≈ 29–42 h** | **≈ 5–13 máq-h** |
+
+**Atajo:** F0–F4 + F6–F9 con solo las 3 lecturas más discutidas: ≈ 22–30 h y 3–8 máq-h.
+
+---
+
+## 5. Recursos y qué necesito de Luis
+
+1. **Thomson (1985), gratis**, del repositorio abierto de la Facultad de Derecho de Yale: <https://openyls.law.yale.edu/entities/publication/f07d4886-dee1-40df-a492-0c6151f292d0>. Desde aquí el servidor bloquea la descarga; basta con que lo bajes y me lo adjuntes. **Es imprescindible**: es el texto central del lazo y del principio de desvío.
+2. **Opcional, si tienes acceso** (por ejemplo, por la biblioteca de la ESPOL o pidiéndoselo a los autores): Thomson 2008, Kamm 2007 (capítulos sobre el triple efecto y el daño permisible), Quinn 1989 y Otsuka 2008. Sin ellos, esas posturas se formalizan desde fuentes secundarias abiertas y se marcan como tales.
+3. **Decisión:** ¿apruebas el tranvía (recomendado) o prefieres la alternativa de poblaciones?
+4. **Decisión:** ¿plan completo (≈ 29–42 h) o atajo (≈ 22–30 h)?
+
+---
+
+## 6. Riesgos y plan alternativo
+
+| Riesgo | Cómo lo evitamos |
+|---|---|
+| **Versiones de paja** (formalizar un principio de forma que falle fácil) | Cada principio con su cita y página; varias lecturas; fase de abogado del diablo con la mejor versión; auditoría de Gemini sobre la fidelidad |
+| **Resultado trivial** (con rasgos binarios, el mapa es casi una tabla de verdad) | Por eso el aporte es la completitud, las lecturas alternativas y los costos, no un teorema difícil. Si el mapa sale trivial, se dirá así en el paper |
+| **Trabajo ya publicado** (`tollens`, `formal-logos`) | Se citan y se comparan. Se comprueba que nuestro mapa contiene sus pares como casos particulares; si alguno no aparece, se reporta |
+| **Confundir "lo que la gente opina" con "lo correcto"** | Los datos solo clasifican intuiciones en firmes, disputadas y comparativas. El mapa nunca dice cuál es correcta; dice qué cuesta cada opción |
+| **Fuentes de pago** | Se marcan [NO LEÍDO] y se usan solo con fuentes secundarias abiertas, declaradas |
+| **Plan alternativo** | Si F3 muestra que el mapa es trivial o que repite a `tollens`: (1) reducir el alcance a la sensibilidad a la descripción del lazo y la trampilla; o (2) pasar a la verificación por máquina de los seis teoremas de Arrhenius, citando a Weatherson y a Parent y Benzmüller |
+
+---
+
+## 7. Borrador de pre-registro (se congela en F2, después de leer Thomson 1985)
+
+| # | Hipótesis [NO VERIFICADO] | Qué la confirmaría | Qué la refutaría |
+|---|---|---|---|
+| T-1 | Ningún principio solo de la lista reproduce a la vez desvío = P, lazo = P (mayoritario), puente = F y trasplante = F | Para cada principio, un choque mínimo que lo contiene junto con alguna de esas intuiciones | Un modelo en el que un principio solo cumpla las cuatro |
+| T-2 | El desvío de Thomson 1985 junto con la misma amenaza cumple las intuiciones firmes, pero falla en la plataforma o el desprendimiento si esos casos se juzgan P | Choque mínimo con esos casos | Que no haya tal choque |
+| T-3 | El veredicto del doble efecto en el lazo **depende de la lectura** de "medio" (intención frente a contrafáctico) | Dos mapas distintos según la lectura | Mapa igual con ambas lecturas |
+| T-4 | El consecuencialismo es coherente con todo, salvo con puente = F y trasplante = F; su costo exacto son esas dos intuiciones | MSS del consecuencialismo sin esas dos | Otro costo |
+| T-5 | Los pares de `tollens` (A0074 y A0075) aparecen todos como choques o modelos en nuestro mapa | Cruce uno a uno | Algún par ausente o contradicho |
+
+**Qué contará como cada salida:**
+- **(a)** existe una posición coherente que reproduce todas las intuiciones firmes con una lectura de los rasgos que todas las fuentes aceptan;
+- **(b)** el resultado depende de un rasgo de descripción discutido (por ejemplo, si el lazo es "medio") o de cifras empíricas en conflicto (el puente: 11 % frente a 51 %);
+- **(c)** hay varias posiciones coherentes máximas igual de buenas, cada una con un costo distinto e identificado.
+
+---
+
+## 8. Estado al cierre de la sesión 1
+
+- **Hecho:**
+  - disección (12 casos y 11 principios);
+  - revisión de literatura con DOI comprobados en Crossref;
+  - lectura de Foot 1967, Bruers y Braeckman 2014, Hauser et al. 2007 y Awad et al. 2020 (PMC);
+  - búsqueda de formalizaciones en la literatura y en el código de GitHub (Lean, Isabelle, Coq);
+  - recomendación, hoja de ruta, riesgos y borrador de pre-registro.
+- **Hallazgo importante:** ya hay trabajo previo en Lean (`tollens`, `formal-logos`). El aporte debe ser el mapa **completo** con lecturas y costos, no "el primero en formalizar el tranvía".
+- **Sin formalizar nada.** Sin uso de Actions ni de Oracle.
+- **Siguiente paso:** Luis aprueba y adjunta el PDF de Thomson 1985; después vienen F0, F1 y F2.
