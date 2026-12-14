@@ -1,0 +1,41 @@
+# Bella Durmiente (filosofía, "formalizar para resolver"): compila Lean y corre Z3 + simulación.
+# Tope: 2 máquinas a la vez para este problema (regla de Luis mientras corre el nivel del mar).
+name: filosofia-sb
+on:
+  workflow_dispatch:
+  push:
+    paths: ['problems/philosophy-sleeping-beauty/**', '.github/workflows/filosofia-sb.yml']
+concurrency:
+  group: filosofia-sb
+  cancel-in-progress: false
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 2
+      matrix:
+        parte: [lean, z3-sim]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.parte == 'z3-sim'
+        with: {python-version: '3.12'}
+      - name: Z3 y simulación
+        if: matrix.parte == 'z3-sim'
+        working-directory: problems/philosophy-sleeping-beauty
+        run: |
+          pip install z3-solver numpy
+          if ls z3/*.py >/dev/null 2>&1; then for f in z3/*.py; do python3 -I $f; done; else echo "sin scripts Z3 todavía"; fi
+          if ls sim/*.py >/dev/null 2>&1; then for f in sim/*.py; do python3 -I $f; done; else echo "sin simulación todavía"; fi
+      - name: Lean + Mathlib (caché precompilada)
+        if: matrix.parte == 'lean'
+        working-directory: problems/philosophy-sleeping-beauty/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+          lake build
+          printf 'import SleepingBeauty\n#print axioms SleepingBeauty.prueba_entorno\n' > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.out
+          ! grep -q sorryAx /tmp/ax.out
