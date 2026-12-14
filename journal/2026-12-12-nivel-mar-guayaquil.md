@@ -646,3 +646,21 @@ En mm/año. Suelo estimado = tendencia(altimetría − mareógrafo), positivo = 
 - **Tensión:** después del sismo de 2016, SEEC indica que el suelo sube 2,9 mm/año, pero el mareógrafo frente al satélite da −0,5 ± 1,2. Cierra solo en el límite. Posibles causas: SEEC (sobre un edificio, a 400 m) no se mueve igual que el muelle del mareógrafo, o la serie posterior al sismo es corta (6 años, con El Niño 2023 al final).
 - **Escalón en el sismo (descriptivo, no pre-registrado como prueba):** la diferencia altimetría − mareógrafo en La Libertad sube 13,5 ± 5,9 mm (12 meses a cada lado) o 7,3 ± 4,0 mm (24 meses) entre antes y después de abril de 2016. En Santa Cruz, que sirve de control lejano, no cambia (+2,9 ± 6,6 y −1,0 ± 4,5 mm). Es compatible con un levantamiento cosísmico del mareógrafo de alrededor de 1 cm, pero sugerente, no concluyente.
 - **Consecuencia para Guayaquil:** la tendencia "de fondo" del océano frente a Ecuador en 1993–2023 es de unos 2,4 mm/año, con IC ±2,1. El resto del ascenso que ve cada lugar depende de su propio suelo.
+
+---
+
+## Sesión 5 — lunes 2026-12-14, 10:27 → 13:27
+
+### Pre-registro v7 (F3, vertical/este a partir de M7b), escrito antes de calcular
+1. **Entrada:** `results/f3e_*.npz`, con velocidad LOS relativa a la referencia común (núcleo urbano coherente), su error estándar y los vectores E/N/U de LiCSAR.
+2. **Mosaico descendente:**
+   - Los dos marcos descendentes se llevan a la malla del ascendente.
+   - Donde se solapan, se usa el valor con menor error estándar.
+   - Antes se resta la mediana de la diferencia norte − sur en el solape. Por construcción debería ser cerca de 0, porque ambos usan la misma referencia; se reporta.
+3. **Máscara:** coherencia media ≥ 0,4 en la geometría ascendente **y** en la descendente usada.
+4. **Descomposición:** se resuelve el sistema 2×2 por píxel con E y U, suponiendo movimiento norte = 0. El error vertical se propaga de los errores LOS, suponiendo errores independientes.
+5. **Resultados:**
+   - mediana vertical por zona (mismas cajas aproximadas de `f3c_mapas_los.py`);
+   - mapa;
+   - comparación con GYEC, sabiendo que GYEC es de 2008–2014 y el radar de 2016–2026, y que ambos están en marcos de referencia distintos: relativo frente a absoluto.
+6. **Durán** se reporta, pero se marca como no confiable si los dos marcos descendentes difieren en más de 10 mm/año LOS en esa zona.
