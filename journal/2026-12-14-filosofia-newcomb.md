@@ -347,3 +347,66 @@ Este bloque **no se edita después**. Cualquier cambio irá en una sección nuev
 - **Corrida 49394784424 de Actions:** ✅ Lean compiló en 2 min 38 s, con `prueba_entorno` sin `sorryAx`. ✅ Z3 terminó en 13 s y dio `unsat`, como se esperaba. Uso: 2 máquinas a la vez, unos 3 minutos-máquina. Oracle no se usó.
 - **Hecho:** F0, F1 y F2. El pre-registro (§12) quedó congelado en este commit, **antes** de cualquier formalización de fondo.
 - **Pendiente de Luis:** aprobar el pre-registro (§12). Después: F3 (Z3) y F4 (Lean).
+
+---
+
+# Sesión 2, parte B — F3 y F4 (Luis aprobó el pre-registro a las 16:23)
+
+Luis (16:23): "Si dale, hazlo y si no te convence haz uno tú, crea tú la fórmula". Por eso, además de verificar las pruebas de los autores, armé una formulación propia: la **fórmula D**.
+
+## 14. La fórmula D (formulación propia)
+
+En una tabla 2×2 de probabilidades conjuntas usamos estos nombres:
+- a = P(AB, ab), b = P(AB, b), c = P(B, ab), d = P(B, b);
+- **D = a·d − b·c**, el "determinante" de la tabla.
+
+Así se lee D:
+- **Cada celda se aparta de "elección y predicción independientes" exactamente en +D o −D.** No hay otro modo de que la predicción dependa de la elección: toda la dependencia cabe en un solo número.
+- Con un predictor de exactitud α y tu elección (z_AB, z_B), **D = (2α − 1)·z_AB·z_B**.
+- D vale cero en tres casos, y solo en ellos:
+  - el predictor adivina al azar (α = 1/2);
+  - tú eliges con certeza solo AB (z_B = 0);
+  - tú eliges con certeza solo B (z_AB = 0).
+
+**Analogía de planta.** D es como la correlación entre dos sensores de una línea. Si D = 0, un sensor no dice nada del otro. El predictor "lee" tu elección solo si D ≠ 0. Pero si tu elección es fija, no hay variación que leer, aunque el sensor sea perfecto. Es como un sensor perfecto midiendo una variable que nunca cambia: su correlación con ella sale cero, y no por culpa del sensor.
+
+Con esta fórmula, el lema de Wolpert y Benford y la prueba de Li y Zenker se vuelven **la misma cuenta**:
+- independencia ⇔ D = 0 ⇔ (α = 1/2 o elección pura).
+
+## 15. Resultados de F3 (Z3)
+
+18 comprobaciones en `z3/f3_*.py`, todas con el resultado esperado. Corrieron aquí y en Actions.
+
+| Script | Qué comprueba | Resultado |
+|---|---|---|
+| `f3_formula_D.py` | celdas = producto ± D; D = (2α−1)·z_AB·z_B | ✅ unsat (sin contraejemplo) |
+| `f3_h4_lema_wb.py` | H-4 con α simbólico; controles con elección pura y con α = 1/2 | ✅ unsat; ✅ sat, sat (los controles encuentran modelo, como debe ser) |
+| `f3_h2_lz.py` | H-2a (con elección pura, (5) es verdadera y (6) falsa, para todo α); H-2b; validez de LZ con marginales positivas | ✅ |
+| `f3_h1_h5_h6.py` | H-1 (identidad y el −40), H-5 (umbral y empate), WB-3, WB-5, H-6 [1] y [2] | ✅ |
+
+## 16. Resultados de F4 (Lean 4 + Mathlib) — VERIFICADO POR MÁQUINA
+
+Archivo `lean/Newcomb/Tabla.lean`, con 18 teoremas (lista en `lean/teoremas.txt`).
+- **Corrida 49397660113** (16:30–16:32): ✅ compila sin `sorry`. Todos los teoremas dependen solo de los tres axiomas estándar de Lean y Mathlib (`propext`, `Classical.choice`, `Quot.sound`).
+- La corrida anterior (49397110507) falló por dos tácticas mal escritas, no por un error lógico. Se corrigió y se reporta igual.
+
+| Hipótesis | Teorema Lean | Veredicto |
+|---|---|---|
+| H-4 (lema WB, p. 20) | `lema_WB` (+ `control_pura`, `control_azar`) | ✅ **Confirmada.** Además, basta la independencia de **una** sola fila, P(AB\|ab) = P(AB\|b): el lema es algo más fuerte de lo que WB enuncian. |
+| H-6 (escenarios [1] y [2], p. 14) | `H6_escenario1`, `H6_escenario2` | ✅ Confirmada |
+| H-2a (hueco de LZ) | `H2a` | ✅ **Confirmada.** Con elección pura y predictor perfecto, el predictor acierta siempre (P(g\|B) = δ), la premisa (5) es verdadera y la (6) es **falsa**. |
+| H-2b (LZ válida en el caso mixto) | `H2b`, `LZ_valida` | ✅ **Confirmada.** Con todas las P(F) > 0, (5) y (6) son contradictorias; con elección mixta y α > 1/2, (5) es falsa. |
+| H-1 (nota 6 de LZ) | `H1_identidad`, `H1_jeffrey` | ✅ **Confirmada, según el preprint v3.** La UE de WB es la UE de la estrategia mixta, y el −40 no es la UE de ninguna estrategia. |
+| H-5 (umbral 0,5005) | `H5_umbral`, `H5_empate`, `WB3_temeroso` | ✅ Confirmada |
+| (WB-5) | `WB5_realista` | ✅ En la red del Realista, AB gana por 1000·(1 − h), sea cual sea P(g). |
+
+**Lo probado, en palabras sencillas** (la interpretación va aparte, en §18):
+1. El lema de Wolpert y Benford es correcto.
+2. La prueba de Li y Zenker es correcta **solo** cuando tu elección es mixta (no del todo decidida). Cuando ya estás decidido, que es justo la estrategia óptima de los dos bandos, su premisa (6), "el pronóstico es muy exacto", resulta falsa **aunque el predictor sea perfecto**. Por eso su prueba no cubre ese caso.
+3. El lema de Wolpert y Benford sí cubre ese caso: es justo su conclusión.
+4. La "corrección crucial" que Li y Zenker hacen a la fórmula de Wolpert y Benford no se sostiene, al menos sobre el preprint v3. Su propia ecuación (p. 5135) usa la misma ponderación que critican.
+
+## 17. Lectura alternativa revisada (abogado del diablo, versión corta)
+
+- **¿Y si la (6) de LZ se lee "para todo C y F" en vez de "existe"?** Con elección pura, la (6) universal también es falsa, porque es todavía más exigente que la existencial. H-2a se mantiene. [Razonamiento; la versión universal implica la existencial.]
+- **¿Y si LZ entienden "muy exacto" como P(F\|C) = δ y no como P(F\|C) ≠ P(F)?** Entonces su premisa ya no sería la (6), y su paso (7)–(8) (modus tollens) no se aplica. Es justo la corrección que propone H-2a: la exactitud debe escribirse como δ, y con δ más una elección pura **no hay contradicción** (teorema `H2a`, primera parte).
