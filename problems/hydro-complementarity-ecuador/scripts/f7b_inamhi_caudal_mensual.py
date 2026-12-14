@@ -35,7 +35,10 @@ for f in sorted(TXT.glob("AH_*.txt")):
         for ln in L[:25]:
             m = re.search(r"\bH\s?(\d{3,4})\b\s+(.*\S)?", ln)
             if m:
-                cod = f"H{int(m.group(1)):04d}"; nombre = (m.group(2) or "").strip(); break
+                cod = f"H{int(m.group(1)):04d}"
+                # R5: cortar el texto residual de encabezado (área de drenaje, coordenadas, etc.)
+                nombre = re.split(r"\s{2,}|\b(?:Area|Área|AREA|Latitud|Longitud|Altitud|Drenaje)\b", (m.group(2) or "").strip())[0].strip()
+                break
         if not cod:
             continue
         cab = next((ln for ln in L if re.search(r"\bDIA\b", ln) and sum(mm in ln.upper() for mm in MESES) >= 10), None)

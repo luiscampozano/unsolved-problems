@@ -57,12 +57,12 @@ def extraer(path):
     texto = path.read_text(errors="ignore")
     paginas = texto.split("\f")
     filas = []
-    linea_global = 0
+    desplaz = 0   # líneas antes de esta página (corrección auditoría R5: antes se contaba +1 por página)
     for pag in paginas:
         lineas = pag.split("\n")
         es_caudal = re.search(r"caudal", pag, re.I)
         for k, ln in enumerate(lineas):
-            linea_global += 1
+            linea_global = desplaz + k + 1
             if not es_caudal:
                 continue
             s = ln.strip()
@@ -78,6 +78,7 @@ def extraer(path):
             extra = len(nums) > 12
             for m, v in enumerate(nums[:12], 1):
                 filas.append((NOMBRES[clave], m, num(v), path.name, linea_global, extra))
+        desplaz += pag.count("\n")
     return filas
 
 
