@@ -112,6 +112,63 @@ if __name__ == "__main__":
     print(json.dumps(res))
 
 
+def profundidad4(D3pool_S=2):
+    """Añadido el 14-dic, ~19:00, después de ver que una fórmula de profundidad 4 construida a mano,
+    ¬K¬p ∧ ◇¬Kp, es cartesiana y viola TKP en el modelo hallado (ver diario §19).
+    Toma TODOS los modelos de 3 mundos que pasan la prueba de profundidad 3 y los prueba contra
+    todas las fórmulas de profundidad 4: unarias (¬, K, ◇) de una de profundidad 3, y conjunciones
+    de dos de profundidad ≤ 3. Para la conjunción usa que, en Kripke, K(α∧β) = Kα ∧ Kβ, de modo
+    que α∧β es cartesiana si Kα y Kβ valen en un mismo mundo de algún modelo del pool.
+    Más modelos en el pool agregan fórmulas cartesianas, es decir, más exigencias: si con el pool
+    chico no sobrevive ninguno, con uno mayor tampoco."""
+    F3 = formulas(3)
+    pool = [M for n in range(1, D3pool_S + 1) for M in modelos(n)]
+    cart3 = {f: any(ev(("K", f), N, {}) for N in pool) for f in F3}
+    cands = []
+    for M in modelos(3):
+        m = {}
+        if ev(("p",), M, m) & ~ev(("K", ("p",)), M, m) == 0:
+            continue
+        if all(not cart3[f] or not (ev(f, M, m) & ~ev(("dia", ("K", f)), M, m)) for f in F3):
+            cands.append(M)
+    KS = []
+    for f in F3:
+        s_ = 0
+        for i, N in enumerate(pool):
+            s_ |= ev(("K", f), N, {}) << (2 * i)
+        KS.append(s_)
+    U = [(op, f) for f in F3 for op in ("neg", "K", "dia")]
+    cartU = {g: any(ev(("K", g), N, {}) for N in pool) for g in U}
+    sobrev = []
+    ejemplo = None
+    for M in cands:
+        n, rk, rm, v = M
+        Kt = [sum(1 << w for w in range(n) if rk[w] & ~x == 0) for x in range(1 << n)]
+        Dt = [sum(1 << w for w in range(n) if rm[w] & x) for x in range(1 << n)]
+        falla = any(cartU[g] and (ev(g, M, {}) & ~Dt[Kt[ev(g, M, {})]]) for g in U)
+        if not falla:
+            den = [ev(f, M, {}) for f in F3]
+            grupos = {}
+            for i, x in enumerate(den):
+                grupos.setdefault(x, []).append(i)
+            for a in grupos:
+                for b in grupos:
+                    x = a & b
+                    if x & ~Dt[Kt[x]] and any(KS[i] & KS[j] for i in grupos[a] for j in grupos[b]):
+                        falla = True
+                        break
+                if falla:
+                    break
+        if not falla:
+            sobrev.append(M)
+    phi = ("and", ("neg", ("K", ("neg", ("p",)))), ("dia", ("neg", ("K", ("p",)))))
+    M0 = (3, (1, 2, 6), (1, 3, 5), 5)
+    ejemplo = dict(formula="¬K¬p ∧ ◇¬Kp", denotacion_en_M=ev(phi, M0, {}),
+                   dia_K_en_M=ev(("dia", ("K", phi)), M0, {}),
+                   cartesiana=any(ev(("K", phi), N, {}) for N in pool))
+    return dict(candidatos_prof3_3mundos=len(cands), sobreviven_prof4=len(sobrev), ejemplo=ejemplo)
+
+
 def robustez(D, Mdict, S2=3):
     """Para el modelo hallado: las fórmulas que violan TKP en M (no cartesianas con S=2), ¿siguen
     sin ser cartesianas si se buscan modelos de hasta S2 mundos?"""
@@ -134,4 +191,7 @@ def robustez(D, Mdict, S2=3):
 if __name__ == "__main__":
     rob = [robustez(r["D"], r["modelo"]) for r in res if r["modelo"]]
     print("robustez:", rob)
-    (R / "resultados" / "tennant_sintactico.json").write_text(json.dumps(dict(busqueda=res, robustez=rob), indent=1))
+    p4 = profundidad4()
+    print("profundidad 4:", p4)
+    (R / "resultados" / "tennant_sintactico.json").write_text(
+        json.dumps(dict(busqueda=res, robustez=rob, profundidad4=p4), indent=1, ensure_ascii=False))

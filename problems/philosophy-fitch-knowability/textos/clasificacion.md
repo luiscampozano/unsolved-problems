@@ -18,7 +18,7 @@ Este documento **argumenta**: ninguna frase de aquí es un teorema. Cada afirmac
 ## 2. Nivel 2: qué hacer con la prueba → (c), elección entre definiciones igual de coherentes
 
 Argumento:
-1. Varias salidas **pasan D1** con modelos certificados: intuicionista (con ¬∀), paraconsistente (con al menos 5 valores), estable (LSK), dominio restringido (Fan), actualidad (Edgington), no rigidez (Kvanvig), dinámica para hechos y Tennant (aproximación y versión acotada). Ninguna es incoherente.
+1. Varias salidas **pasan D1** con modelos certificados: intuicionista (con ¬∀), paraconsistente (con al menos 5 valores), estable (LSK), dominio restringido (Fan), actualidad (Edgington), no rigidez (Kvanvig), dinámica para hechos y Tennant en la aproximación semántica. Ninguna es incoherente. La versión sintáctica de Tennant queda abierta (diario §19).
 2. Cada una paga un precio distinto, y la matriz lo hace visible (`resultados/matriz.md`):
    - la intuicionista no puede decir ∃p (p ∧ ¬Kp) y cae ante la idealización;
    - las restricciones (Tennant, Dummett, LSK, Fan, dinámica) pierden la generalidad de KP;
@@ -41,5 +41,5 @@ Sí, en un punto: si la elección entre la salida de Fan (dominio de proposicion
 ## 5. Advertencias
 
 - Las citas de textos de pago son indirectas (SEP).
-- La versión fiel de Tennant está acotada (§16 del diario).
+- La versión sintáctica de Tennant está ABIERTA: ningún modelo de 3 mundos pasa la profundidad 4 (§19 del diario).
 - Capacidad (Fara, Fuhrmann) y la versión sintáctica de Dummett no están formalizadas.

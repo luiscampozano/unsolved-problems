@@ -75,7 +75,7 @@ En la forma de la enciclopedia \cite{sep}, la prueba usa: (A)~$\K(p\wedge q)\vda
 \item \textbf{Dinámica.} ``Sabible'' como ``sabido tras algún anuncio'' no salva KP irrestricta: la oración de Moore, reevaluada tras cualquier anuncio, nunca se sabe (\file{din\_kp\_irrestricta\_falla}). Sí vale para los hechos.
 \item \textbf{Tipos (Linsky).} En una semántica de mundos posibles colapsa (\file{tipos\_colapso\_extensional}). Necesita proposiciones hiperintensionales o un nivel restringido, que es la salida de Fan con otro nombre.
 \item \textbf{Dummett.} Hay un modelo de 3 mundos con $p\leftrightarrow\Diamond\K p$ para la oración básica y una verdad desconocida; en él, $\K p$ no cumple el bicondicional (\file{dummett\_*}).
-\item \textbf{Tennant.} En una aproximación semántica (``$\K p$ posible en algún mundo'') la restricción bloquea la paradoja. Con sintaxis, una búsqueda \emph{acotada} halla un modelo de 3 mundos donde la restricción vale para las 759 fórmulas cartesianas de profundidad $\le 3$. Las 14 que la violan son variantes de la oración de Moore, que Lean muestra no cartesianas (\file{moore\_variante\_no\_se\_sabe}).
+\item \textbf{Tennant.} En una aproximación semántica (``$\K p$ posible en algún mundo'') la restricción bloquea la paradoja (\file{tennant\_tkp}). Con sintaxis, la pregunta queda \emph{abierta}. Un modelo de 3 mundos cumple la restricción para las 759 fórmulas cartesianas de profundidad $\le 3$; las 14 que la violan son variantes de Moore, que Lean muestra no cartesianas (\file{moore\_variante\_no\_se\_sabe}). Pero la fórmula cartesiana de profundidad 4 $\neg\K\neg p\wedge\Diamond\neg\K p$ la viola, y una búsqueda exhaustiva muestra que \emph{ningún} modelo de 3 mundos pasa todas las fórmulas de profundidad 4. Si la restricción de Tennant es compatible con verdades desconocidas en modelos mayores, o en general, no lo sabemos.
 \end{itemize}
 
 \subsection{Las venganzas}
@@ -93,7 +93,7 @@ Salida & ¿Bloquea Fitch? & Qué abandona & Precio principal verificado\\
 \midrule
 Intuicionista & Sí (con $\neg\forall$) & Lógica clásica & No puede decir $\exists p(p\wedge\neg\K p)$; cae ante la idealización\\
 Paraconsistente & Desde 5 valores & Lógica clásica & En LP (3 valores) toda verdad queda sabida\\
-Cartesiana (Tennant) & Sí (aprox.\ y acotado) & Generalidad de KP & Cae ante Brogaard y Salerno; con Williamson, empate por definición\\
+Cartesiana (Tennant) & Aprox.\ sí; con sintaxis, abierto & Generalidad de KP & Cae ante Brogaard y Salerno; con Williamson, empate por definición\\
 Básica (Dummett) & Sí & Generalidad de KP & Depende de que $\K p$ no sea básica\\
 Estable (LSK) & Sí & Generalidad de KP & Excluye verdades ``posiblemente necesariamente desconocidas''\\
 Dominio (Fan) & Sí, también global & Clausura bajo $\wedge$ & Qué cuenta como proposición\\
@@ -117,7 +117,7 @@ Tipos & No (extensional) & Un $\K$ único & Necesita hiperintensionalidad\\
 \section{Limitaciones}
 \begin{itemize}
 \item Las citas de textos de pago son indirectas, a través de la Stanford Encyclopedia. Un filósofo con acceso a los originales debería cotejarlas.
-\item La versión sintáctica de Tennant está acotada (profundidad $\le 3$, una letra, modelos chicos). Una prueba general queda pendiente.
+\item Con sintaxis, la consistencia de la restricción de Tennant con verdades desconocidas queda abierta: no hay modelos de 3 mundos que pasen la profundidad 4, y no exploramos modelos mayores de forma exhaustiva.
 \item La salida por capacidad (Fara, Fuhrmann) no se formalizó: no hallamos su semántica en fuentes abiertas.
 \item Isabelle/HOL repite solo los resultados clave del núcleo y de dos venganzas.
 \item El ``precio'' de cada salida se mide contra una batería fija de preguntas. Otra batería podría ordenar las salidas de otro modo.

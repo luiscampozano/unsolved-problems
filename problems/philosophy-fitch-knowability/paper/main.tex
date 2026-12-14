@@ -79,7 +79,7 @@ In the encyclopedia's form \cite{sep} the proof uses: (A)~$\K(p\wedge q)\vdash\K
 \item \textbf{Dynamic.} ``Knowable'' as ``known after some announcement'' does not save unrestricted KP: the Moore sentence, re-evaluated after any announcement, is never known (\file{din\_kp\_irrestricta\_falla}). It does hold for facts.
 \item \textbf{Types (Linsky).} In a possible-worlds semantics it collapses (\file{tipos\_colapso\_extensional}). It needs hyperintensional propositions or a restricted level, which is Fan's way out under another name.
 \item \textbf{Dummett.} There is a 3-world model with $p\leftrightarrow\Diamond\K p$ for the basic sentence and an unknown truth; in it, $\K p$ fails the biconditional (\file{dummett\_*}).
-\item \textbf{Tennant.} In a semantic approximation (``$\K p$ possible at some world'') the restriction blocks the paradox. With syntax, a \emph{bounded} search finds a 3-world model where the restriction holds for all 759 Cartesian formulas of depth $\le 3$. The 14 that violate it are variants of the Moore sentence, which Lean shows are not Cartesian (\file{moore\_variante\_no\_se\_sabe}).
+\item \textbf{Tennant.} In a semantic approximation (``$\K p$ possible at some world'') the restriction blocks the paradox (\file{tennant\_tkp}). With syntax, the question remains \emph{open}. A 3-world model satisfies the restriction for all 759 Cartesian formulas of depth $\le 3$; the 14 that violate it are Moore variants, which Lean shows are not Cartesian (\file{moore\_variante\_no\_se\_sabe}). But the depth-4 Cartesian formula $\neg\K\neg p\wedge\Diamond\neg\K p$ violates it, and an exhaustive search shows that \emph{no} 3-world model passes every formula of depth 4. Whether Tennant's restriction is compatible with unknown truths in larger models, or in general, we do not know.
 \end{itemize}
 
 \subsection{The revenge paradoxes}
@@ -97,7 +97,7 @@ Way out & Blocks Fitch? & Gives up & Main verified price\\
 \midrule
 Intuitionistic & Yes (with $\neg\forall$) & Classical logic & Cannot say $\exists p(p\wedge\neg\K p)$; falls to idealization\\
 Paraconsistent & From 5 values & Classical logic & In LP (3 values) every truth is known\\
-Cartesian (Tennant) & Yes (approx.\ and bounded) & Generality of KP & Falls to Brogaard and Salerno; with Williamson, a tie by definition\\
+Cartesian (Tennant) & Approx.\ yes; with syntax, open & Generality of KP & Falls to Brogaard and Salerno; with Williamson, a tie by definition\\
 Basic (Dummett) & Yes & Generality of KP & Requires that $\K p$ not be basic\\
 Stable (LSK) & Yes & Generality of KP & Excludes ``possibly necessarily unknown'' truths\\
 Domain (Fan) & Yes, also global & Closure under $\wedge$ & What counts as a proposition\\
@@ -121,7 +121,7 @@ Types & No (extensional) & A single $\K$ & Needs hyperintensionality\\
 \section{Limitations}
 \begin{itemize}
 \item Citations of paywalled texts are indirect, through the Stanford Encyclopedia. A philosopher with access to the originals should check them.
-\item The syntactic version of Tennant is bounded (depth $\le 3$, one letter, small models). A general proof is pending.
+\item With syntax, whether Tennant's restriction is consistent with unknown truths remains open: no 3-world model passes depth 4, and we did not search larger models exhaustively.
 \item The capacity way out (Fara, Fuhrmann) was not formalized: we did not find its semantics in open sources.
 \item Isabelle/HOL repeats only the key results of the core and two revenge paradoxes.
 \item The ``price'' of each way out is measured against a fixed battery of questions. Another battery could rank the ways out differently.

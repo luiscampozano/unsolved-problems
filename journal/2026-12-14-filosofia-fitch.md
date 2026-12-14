@@ -519,3 +519,17 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   - las dos corridas anteriores fallaron porque `blast` y `metis` se colgaban (pasaban el límite de tiempo) en dos pasos de orden superior;
   - se reemplazaron por pasos explícitos (`rule_format` con instanciación, y `simp`);
   - la descarga desde el espejo de TUM por https ya funciona.
+
+## 19. Corrección: el resultado acotado de Tennant era frágil (18:55–19:10)
+
+- Al pensar en contraejemplos construí a mano la fórmula de profundidad 4 **φ = ¬K¬p ∧ ◇¬Kp**.
+  - En el modelo del §16 denota solo el mundo 2, y ◇Kφ es falsa en todos los mundos: **viola TKP**.
+  - φ **es cartesiana**: Kφ vale en un modelo de 2 mundos.
+  - El modelo del §16 **no sirve**.
+- **Búsqueda exhaustiva** (`profundidad4` en `z3/tennant_sintactico.py`):
+  - de los 120 modelos de 3 mundos que pasan la profundidad 3, **ninguno** pasa todas las fórmulas de profundidad 4 (unarias de profundidad 3, y conjunciones de dos de profundidad ≤ 3);
+  - para las conjunciones se usa K(α∧β) = Kα ∧ Kβ, que vale en Kripke;
+  - con un pool más grande habría más fórmulas cartesianas, es decir, más exigencias, así que el resultado negativo es robusto en esa dirección.
+- **Nuevo estado:** con sintaxis, D1 para Tennant queda **ABIERTO**. Queda descartado todo modelo de 3 mundos. Faltan modelos mayores, o una prueba general de consistencia o de inconsistencia. Es una pregunta precisa y quizá nueva [hipótesis: no la vi planteada así en lo leído].
+- Se corrigieron la matriz, el paper (ES y EN), la guía y la clasificación. El §16 queda como historia; esta sección lo corrige.
+- **Lección:** la evidencia acotada por profundidad puede romperse un nivel más arriba. A partir de aquí, toda búsqueda acotada se reporta con la profundidad en la que se probó y sin conclusiones generales.

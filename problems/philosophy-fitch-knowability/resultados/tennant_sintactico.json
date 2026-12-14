@@ -80,5 +80,15 @@
    "violadas_en_M": 14,
    "cartesianas_con_modelos_mayores": 0
   }
- ]
+ ],
+ "profundidad4": {
+  "candidatos_prof3_3mundos": 120,
+  "sobreviven_prof4": 0,
+  "ejemplo": {
+   "formula": "¬K¬p ∧ ◇¬Kp",
+   "denotacion_en_M": 4,
+   "dia_K_en_M": 0,
+   "cartesiana": true
+  }
+ }
 }

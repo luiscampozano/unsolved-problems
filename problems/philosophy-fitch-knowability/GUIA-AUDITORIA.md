@@ -25,7 +25,7 @@ El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.gi
 | F12 | Humberstone (D9): válido; Fan lo bloquea | `Agentes.humberstone`, `Agentes.fh_*`; `z3/fan_humberstone.py` |
 | F13 | LSK (Wójcik): corrección de la condición de marco, modelo con NonO | `Estable.*` |
 | F15 | Dummett: p ↔ ◇Kp para p básica, compatible con NonO; Kp no cumple el bicondicional | `Venganzas.dummett_*`; `z3/dummett.py` |
-| F14 | Tennant con sintaxis, acotado (profundidad ≤ 3, una letra) | `z3/tennant_sintactico.py`; `Kripke.moore_variante_no_se_sabe` |
+| F14 | Tennant con sintaxis: modelo de 3 mundos hasta profundidad 3, pero ningún modelo de 3 mundos pasa la profundidad 4 (abierto en general) | `z3/tennant_sintactico.py` (`profundidad4`); `Kripke.moore_variante_no_se_sabe` |
 
 ## Sabotajes probados (14-dic-2026)
 
