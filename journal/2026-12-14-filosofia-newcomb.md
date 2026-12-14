@@ -265,3 +265,85 @@ Tope de cómputo: **2 máquinas a la vez** para este problema, con workflow prop
   4. La "corrección crucial" de L&Z está en una nota al pie y trata de la fórmula de la utilidad esperada, no del lema de imposibilidad.
 - **Sin formalizar nada.** Sin uso de Actions ni de Oracle.
 - **Siguiente paso:** Luis aprueba → F0 a F2 (y consigue, si puede, el texto publicado de W&B).
+
+---
+
+# Sesión 2 — 14-dic-2026, 16:13 a 20:13 (hora de Ecuador, UTC−5)
+
+**Objetivo de la sesión:** F0 (herramientas), F1 (pasos con su página) y F2 (pre-registro congelado). Me detengo **antes** de formalizar para que Luis apruebe el pre-registro, igual que en la Bella Durmiente.
+
+## 9. El texto publicado de Wolpert y Benford: no se compra
+
+Luis (16:13): "no tenemos dinero para pedir ese paper, es necesario?". **Respuesta: no es imprescindible.**
+- Trabajamos con el preprint arXiv 0904.2540v3, que es el texto preparado para Synthese (archivo fuente "newcomb.arxiv.for.synthese.tex").
+- Busqué una copia gratuita de la versión publicada:
+  - existe el *working paper* del Santa Fe Institute 11-08-032 (agosto de 2011), cuyo resumen coincide con el publicado;
+  - su página no enlaza el PDF, y la ruta directa devuelve una página HTML, no el archivo.
+  No se consiguió.
+- **Consecuencia:** solo H-1 depende del texto publicado. En el preprint v3, la fórmula de utilidad esperada de la §2 **no lleva número**; la "(1)" del preprint es otra ecuación (p. 9). Por eso H-1 se enunciará "según el preprint v3", con el supuesto [SUPUESTO] de que la fórmula no cambió de contenido.
+- **Ruta gratuita si algún día hace falta:** pedírsela por correo a David Wolpert (Santa Fe Institute).
+
+## 10. F0 — Herramientas (hecho)
+
+- **Proyecto Lean** propio en `problems/philosophy-newcomb/lean/`:
+  - misma versión de Lean (v4.33.1) y de Mathlib que la Bella Durmiente, con archivos copiados, no compartidos;
+  - contiene solo una comprobación trivial (`Newcomb.prueba_entorno`: con α = 3/4, la UE condicional de una caja supera a la de dos).
+- **Z3:** `z3/f0_prueba_entorno.py` comprueba que, con α = 3/4 y elección no degenerada, la independencia es imposible (`unsat`). Corrió bien aquí y en Actions.
+- **Workflow propio** `.github/workflows/filosofia-newcomb.yml`:
+  - 2 trabajos (Lean y Z3) con `max-parallel: 2`;
+  - concurrencia propia;
+  - rechaza `sorry`;
+  - no comparte archivos con `filosofia-sb.yml`.
+- **Corrida 49394784424** (commit ba3afe75): ver el resultado en la §13.
+
+**Analogía:** es la prueba en vacío de la línea. Se enciende y se ve que las bandas giran, sin meter producto todavía.
+
+## 11. F1 — Pasos con cita y página (hecho)
+
+`problems/philosophy-newcomb/textos/pasos.md` lista 32 pasos (N-1…N-5, WB-1…WB-A3, LZ-0…LZ-C). Cada paso tiene su cita corta, autor y página, el tipo de paso y la forma prevista en el demostrador. Hallazgos al hacerlo:
+
+1. **Nozick escribe "$M", no 1 000 000** (pp. 114–115). La tabla numérica es la de WB (Tabla 1, p. 19). No cambia nada, pero queda citada correctamente.
+2. **La "(1)" que critica la nota 6 de LZ no está numerada en el preprint v3** (ver §9).
+3. **LZ-0 (p. 5135) define la UE con la conjunta P(C, F), igual que WB-2.** Es decir: LZ usan la misma ponderación que critican. Sigue siendo H-1 [NO VERIFICADO].
+4. **Se confirma la errata H-3:** LZ asignan ADS-P y MEU-P a bandos distintos en §2/§3.2.1 (pp. 5127, 5130), en §4.2/§4.3 (pp. 5136, 5138) y en §5 (p. 5140).
+5. **Se formalizarán 28 pasos.** Otros 4 (N-4, N-5, WB-6, LZ-C) son tesis interpretativas y solo se citan. Se argumentarán aparte, en la clasificación.
+
+## 12. F2 — PRE-REGISTRO CONGELADO (14-dic-2026, antes de cualquier formalización de fondo)
+
+Este bloque **no se edita después**. Cualquier cambio irá en una sección nueva con fecha y motivo.
+
+**Marco formal:**
+- y, g ∈ {AB, B}. La conjunta P es una tabla de 4 racionales ≥ 0 que suman 1.
+- Toda probabilidad condicional se escribe en producto cruzado o con su denominador > 0 como hipótesis explícita.
+- La exactitud del predictor es α ∈ (1/2, 1]: P(g | y) = α si g = y, y 1 − α si no, para todo y con P(y) > 0.
+- Herramientas: Z3 para explorar y buscar contraejemplos; Lean 4 + Mathlib para certificar. Un resultado cuenta como verificado solo si Lean compila sin `sorry` en Actions **y** Z3 está de acuerdo.
+
+**Lo que espero encontrar [NO VERIFICADO]:**
+
+| # | Hipótesis (lo que espero) | Confirmación | Refutación |
+|---|---|---|---|
+| H-4 | **Lema de WB** (apéndice, p. 20): con α ∈ (1/2, 1] y P(y\|g) independiente de g en el soporte, P(y) es una delta. Espero que **sea válido**. | Teorema en Lean sin `sorry` | Contraejemplo en Z3 con α > 1/2 |
+| H-6 | **Escenarios [1] y [2] de WB** (§4.3, p. 14): con P(g\|y) = δ en el soporte, h fija P(g); y la intersección del escenario [2] es la distribución producto. Espero que **ambos sean válidos**. | Teoremas en Lean | Contraejemplo en Z3 |
+| H-2a | **Hueco en la prueba de LZ** (§5, pp. 5139–5140): si la elección es pura (P(C) = δ<sub>B</sub>) y el predictor es perfecto, la premisa (5) es verdadera y la (6), "P(F\|C) ≠ P(F)", es **falsa**. Por tanto, la prueba de LZ no cubre las estrategias puras, que son justo las óptimas en ambos bandos. Espero que **esto se confirme**. | Modelo explícito (Z3 y Lean) donde (5) vale y (6) falla con predictor perfecto | Que (6) resulte verdadera en ese caso, o que haya una lectura textual de LZ que excluya ese caso |
+| H-2b | **La prueba de LZ es válida con una premisa añadida:** con 0 < P(C) < 1 y exactitud α > 1/2, (5) y la exactitud se contradicen. Espero que **sea válida**. | Teorema en Lean | Contraejemplo en Z3 |
+| H-1 | **La crítica de la nota 6 de LZ** (p. 5136): la UE de WB (preprint v3, §2, p. 4) es igual a P(AB)·eu(AB) + P(B)·eu(B), con eu condicional. Es la UE de una estrategia mixta, no la "suma sin pesos" del ejemplo −40. Espero que **la crítica no se sostenga**, según el preprint v3. | Identidad en Lean, más la prueba de que el −40 no es la UE de ninguna P(y) válida | Que la identidad falle |
+| H-5 | **Umbral:** con los pagos de WB (Tabla 1, p. 19), la UE condicional recomienda una caja si y solo si α > 0,5005; con α = 0,5005 hay empate. | Teorema en Lean | Otro umbral |
+| H-3 | **Errata de LZ:** la asignación ADS-P/MEU-P cambia entre secciones. | Cotejo textual (ya hecho en §11, punto 4); no requiere demostrador | — |
+
+**Qué contará como cada salida** (la clasificación se argumenta aparte, en F7):
+- **(a) Resuelto, en el nivel de la disputa WB contra LZ:**
+  - si H-4, H-6, H-2a y H-2b se confirman, la conclusión sería que WB y LZ prueban **lo mismo** con dos coberturas distintas. WB cubre las estrategias puras y LZ solo las mixtas, con una premisa oculta;
+  - y que la "corrección crucial" de LZ (H-1) es un malentendido, según el preprint v3.
+  - Si alguna se refuta, se reporta tal cual, y la disputa queda resuelta en el otro sentido para ese punto.
+- **(b) Queda un hecho:** si H-1 resulta depender de diferencias entre el preprint y la versión publicada, ese punto queda "pendiente del texto publicado".
+- **(c) Elección entre axiomas igual de coherentes:** el fondo, una caja o dos. Espero que la formalización **certifique** que, una vez fijada la red bayesiana, la respuesta es única en cada red (WB-3 y WB-5), y que la elección de red no la decide la lógica. Eso sería una salida (c) para el problema de fondo. **No** espero resolver si se debe tomar una caja o dos.
+
+**Qué detendría el trabajo:** un desacuerdo entre Z3 y Lean. Me detengo a buscar el error de codificación antes de seguir. **Todo resultado se reporta**, confirme o refute.
+
+**Cómputo previsto para F3 y F4:** menos de 5 horas-máquina, con máximo 2 máquinas a la vez, solo en este workflow.
+
+## 13. Estado al cierre del bloque F0–F2 (16:20 hora de Ecuador)
+
+- **Corrida 49394784424 de Actions:** ✅ Lean compiló en 2 min 38 s, con `prueba_entorno` sin `sorryAx`. ✅ Z3 terminó en 13 s y dio `unsat`, como se esperaba. Uso: 2 máquinas a la vez, unos 3 minutos-máquina. Oracle no se usó.
+- **Hecho:** F0, F1 y F2. El pre-registro (§12) quedó congelado en este commit, **antes** de cualquier formalización de fondo.
+- **Pendiente de Luis:** aprobar el pre-registro (§12). Después: F3 (Z3) y F4 (Lean).
