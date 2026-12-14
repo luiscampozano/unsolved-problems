@@ -791,3 +791,5 @@ El objetivo es ver qué definición se acerca a los 40 cm reportados.
 - **GUEC:** con filtro −1,89, sin filtro −4,60, GNSS −2,09 ± 0,78. En ese punto la versión con filtro coincide con el GNSS y la sin filtro no (diferencia 2,5, mayor que 2σ).
 - **Corrección de conclusiones anteriores:** lo que este diario dijo en las sesiones 3 y 5 sobre Samborondón ("la única señal consistente", "−9 mm/año") queda **corregido**: no es robusto frente al método. El hallazgo firme de hundimiento es el suroeste (Estero Salado).
 - Paper, guía y REVIEW actualizados en consecuencia.
+
+- Reproducción en GitHub Actions (corrida 49328926039, 14-dic 11:08 hora Ecuador): 37/37 archivos idénticos.
