@@ -1,0 +1,26 @@
+OK     f1_anomalias.csv 
+OK     f1_escalones.txt 
+OK     f1_eventos.csv 
+OK     f1_tendencias.csv 
+OK     f1b_sensibilidad_escalones.csv 
+OK     f1b_vecinos.csv 
+OK     f1c_eventos_base1993.csv 
+OK     f2b_cierre.csv 
+OK     f2b_series_mensuales.csv 
+OK     f2c_escalon_sismo.csv 
+OK     f3e_resumen.csv 
+OK     f3f_focos.csv 
+OK     f3f_resumen.json 
+OK     f3f_zonas.csv 
+OK     f4a_anual.csv 
+OK     f4a_armonicos.csv 
+OK     f4a_tendencias.csv 
+OK     f4b_datum.csv 
+OK     f4b_dias_umbral.csv 
+OK     f4b_futuro.csv 
+OK     f4b_transferencia.csv 
+OK     f5_ar6_proyecciones.csv 
+OK     f5_ar6_variante_suelo.csv 
+
+Total: 23 archivos recalculados y comparados, 0 con diferencias.
+No recalculados por este flujo (históricos o exploratorios, se conservan tal cual): f0_inventario.txt, f3_018A_09253_131313_resumen.json, f3_040D_09102_131313_resumen.json, f3_040D_09302_131313_resumen.json, f3b_resumen.csv, f3c_zonas.csv, f3d_018A_09253_131313_resumen.json, f3d_040D_09102_131313_resumen.json, f3d_040D_09302_131313_resumen.json

@@ -29,6 +29,7 @@ jobs:
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: ${{ inputs.comando }}
       - name: recortes InSAR como Release (no van al git)
+        if: contains(inputs.comando, 'f3d_recortes')
         working-directory: problems/sea-level-gulf-guayaquil
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
