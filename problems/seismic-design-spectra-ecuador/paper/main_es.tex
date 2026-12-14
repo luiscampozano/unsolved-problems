@@ -20,7 +20,7 @@
 
 \title{¿Reproducen los espectros de diseño de la NEC y sus ecuaciones de atenuación los sismos registrados en el Ecuador?\\ Una prueba reproducible con acelerogramas públicos (2012--2026)}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{12 de diciembre de 2026}
+\date{13 de diciembre de 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25175399}{10.5281/zenodo.25175399}}
 
 \begin{document}
 \sloppy
@@ -41,7 +41,7 @@ Lo abierto, y lo que hacemos: nadie había probado el espectro de la NEC y las G
 \paragraph{Sismos.} USGS ComCat, $M\geq5$, latitud $[-5{,}5;\,2{,}5]$, longitud $[-82;\,-75]$, del 2012-01-01 al 2026-12-12: 133 eventos.
 \paragraph{Registros.} Todos los canales de acelerómetro (HN?, HL?, EN?) que IRIS/EarthScope lista en la región: EC.ARNL, EC.BOSC, EC.COHC, EC.MCRA, EC.SALI, EC.ZUMB (Instituto Geofísico de la EPN), IU.OTAV, CM.TUM y CM.FLO2, a distancia epicentral $\le450$\,km. 703 consultas, 145 registros. Las estaciones de la RENAC cercanas a Pedernales (APED, AMNT, etc.) no están en ningún archivo público que hayamos encontrado, y el ShakeMap del USGS del evento no contiene estaciones de la RENAC.
 \paragraph{Norma.} La NEC-SE-DS vuelta a publicar por el Ministerio de Infraestructura y Transporte en marzo de 2026 es técnicamente idéntica a la de 2015. Existe un borrador de 2024 cuyo texto no es público, así que se prueba la NEC-15.
-\paragraph{Sitio.} No hay Vs30 medido público para estas estaciones; se usa el indicador por pendiente de Wald y Allen \cite{wald2007} (regiones activas) con los mosaicos de elevación Terrarium de AWS, y se repite la comparación con suelo C y D en todas las estaciones.
+\paragraph{Sitio.} No hay Vs30 medido público para estas estaciones; se usa el indicador por pendiente de Allen y Wald \cite{wald2007} (regiones activas) con los mosaicos de elevación Terrarium de AWS, y se repite la comparación con suelo C y D en todas las estaciones.
 
 \section{Métodos}
 \paragraph{Pre-registro.} Periodos, procesamiento, reglas de suelo y de tipo de sismo, lista cerrada de GMPE, métricas y corrección por comparaciones múltiples se guardaron en el diario (commit \texttt{a958bdba}) antes de procesar los registros.
@@ -95,7 +95,7 @@ En la banda de periodos de edificios de acero de 3 a 30\,m ($T_a=0{,}17$--1,09\,
 \paragraph{Qué cerraría el problema.} Los registros de campo cercano de la RENAC de la secuencia de 2016 y de sismos costeros posteriores, con metadatos corregidos y Vs30 medidos, pasados por el procedimiento público de este trabajo. Todo lo demás está listo.
 
 \section*{Contribuciones y uso de IA}
-El Ing.\ Luis Campozano, MBA, concibió el proyecto, fijó su alcance, sus reglas y el estándar de verificación (solo datos públicos, pre-registro, ningún dato de auditorías privadas), aportó los recursos de cómputo y aprobó cada fase. Claude (Anthropic, Claude Opus 5.5) hizo la revisión de literatura, escribió el código, procesó los datos, corrió los análisis, llevó el diario del proyecto y redactó este artículo bajo la dirección del autor. A Gemini Hydrogen (Google) se le encarga la auditoría independiente antes de publicar. Las IA no son autoras.
+El Ing.\ Luis Campozano, MBA, concibió el proyecto, fijó su alcance, sus reglas y el estándar de verificación (solo datos públicos, pre-registro, ningún dato de auditorías privadas), aportó los recursos de cómputo y aprobó cada fase. Claude (Anthropic, Claude Opus 5.5) hizo la revisión de literatura, escribió el código, procesó los datos, corrió los análisis, llevó el diario del proyecto y redactó este artículo bajo la dirección del autor. Gemini Hydrogen (Google) auditó el trabajo de forma independiente: de 20 afirmaciones evaluadas, 17 resultaron correctas, 2 dudosas y 1 incorrecta (la rama ascendente $T\leq T_0$ del espectro), y todas se atendieron (\file{AUDITORIA-GEMINI.pdf} y \file{RESPUESTA-AUDITORIA.md} en el repositorio). El autor es responsable del contenido. Ningún modelo de IA figura como autor.
 
 \section*{Disponibilidad de datos y código}
 \repo. \file{reproducir.sh} vuelve a correr todo desde las fuentes públicas y comprueba los números principales. Los registros crudos provienen de IRIS/EarthScope (redes EC, IU y CM) y se redistribuyen en miniSEED para la reproducibilidad, según la política abierta del archivo.
