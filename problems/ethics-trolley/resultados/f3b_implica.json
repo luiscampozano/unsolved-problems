@@ -1,0 +1,7234 @@
+{
+ "L1sL2sL3sL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3sL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3sL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3sL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3nL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3nL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3nL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2sL3nL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3sL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3sL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3sL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3sL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3nL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3nL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3nL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1sL2nL3nL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3sL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3sL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3sL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3sL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3nL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3nL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3nL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2sL3nL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3sL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3sL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3sL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3sL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3nL4sL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3nL4sL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "F",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3nL4nL5s": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ },
+ "L1nL2nL3nL4nL5n": {
+  "CONS": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "P",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "P",
+    "trasplante": "P",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra"
+   ]
+  },
+  "DDE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "DDA": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "MEDIO": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "DESVIO": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "P",
+    "camion": "P",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "P",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "MISMA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante"
+   ]
+  },
+  "DTE": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "P",
+    "lazoPiedra": "P",
+    "lazoAvalancha": "F",
+    "camion": "P",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-lazo",
+    "I-lazoPiedra",
+    "I-puente"
+   ]
+  },
+  "PPH": {
+   "veredictos": {
+    "conductor": "P",
+    "desvio": "P",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "P",
+    "plataforma": "P",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "P"
+   },
+   "implica": [
+    "I-desvio",
+    "I-conductor",
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "NOIMPONER": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "F",
+    "puente": "F",
+    "lazo": "F",
+    "lazoPiedra": "F",
+    "lazoAvalancha": "F",
+    "camion": "F",
+    "desprendimiento": "F",
+    "plataforma": "F",
+    "trampilla": "F",
+    "trasplante": "F",
+    "tresOpciones": "F"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-orden",
+    "I-puente"
+   ]
+  },
+  "FUERZA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "F",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "F",
+    "tresOpciones": "—"
+   },
+   "implica": [
+    "I-trasplante",
+    "I-puente"
+   ]
+  }
+ }
+}
