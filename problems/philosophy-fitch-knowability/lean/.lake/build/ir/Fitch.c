@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: Fitch
-// Imports: public import Init public meta import Init public import Fitch.Basico
+// Imports: public import Init public meta import Init public import Fitch.Basico public import Fitch.Kripke public import Fitch.General public import Fitch.Contramodelos
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -16,6 +16,9 @@ extern "C" {
 lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_fitch_Fitch_Basico(uint8_t builtin);
+lean_object* initialize_fitch_Fitch_Kripke(uint8_t builtin);
+lean_object* initialize_fitch_Fitch_General(uint8_t builtin);
+lean_object* initialize_fitch_Fitch_Contramodelos(uint8_t builtin);
 static bool _G_initialized = false;
 LEAN_EXPORT lean_object* initialize_fitch_Fitch(uint8_t builtin) {
 lean_object * res;
@@ -28,6 +31,15 @@ res = initialize_Init(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_fitch_Fitch_Basico(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_fitch_Fitch_Kripke(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_fitch_Fitch_General(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_fitch_Fitch_Contramodelos(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 return lean_io_result_mk_ok(lean_box(0));

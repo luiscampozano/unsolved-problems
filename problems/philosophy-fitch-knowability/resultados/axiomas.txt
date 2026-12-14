@@ -1,0 +1,21 @@
+'prueba_trivial' does not depend on any axioms
+'Fitch.Kripke.moore_no_se_sabe' does not depend on any axioms
+'Fitch.Kripke.moore_insabible' does not depend on any axioms
+'Fitch.Kripke.fitch_intuicionista' does not depend on any axioms
+'Fitch.Kripke.fitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.Kripke.teorema5' does not depend on any axioms
+'Fitch.Kripke.kp_nono_inconsistentes' does not depend on any axioms
+'Fitch.Kripke.kp_satisfacible' does not depend on any axioms
+'Fitch.Kripke.nono_satisfacible' does not depend on any axioms
+'Fitch.General.CD_implica_DiaBot' depends on axioms: [propext, Quot.sound]
+'Fitch.General.K_moore_vacio' depends on axioms: [propext, Quot.sound]
+'Fitch.General.fitch_intuicionista' depends on axioms: [propext, Quot.sound]
+'Fitch.General.fitch_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.General.fitch_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.General.fitch_factividad_restringida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.Contramodelos.cert_sin_A' depends on axioms: [propext]
+'Fitch.Contramodelos.cert_sin_B' depends on axioms: [propext]
+'Fitch.Contramodelos.cert_sin_C' depends on axioms: [propext]
+'Fitch.Contramodelos.cert_sin_D' depends on axioms: [propext]
+'Fitch.Contramodelos.cert_sin_KP' depends on axioms: [propext]
+'Fitch.Contramodelos.cert_sin_CL' depends on axioms: [propext]

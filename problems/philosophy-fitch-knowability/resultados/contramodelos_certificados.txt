@@ -1,0 +1,6 @@
+Fitch.Contramodelos.cert_sin_A
+Fitch.Contramodelos.cert_sin_B
+Fitch.Contramodelos.cert_sin_C
+Fitch.Contramodelos.cert_sin_D
+Fitch.Contramodelos.cert_sin_KP
+Fitch.Contramodelos.cert_sin_CL

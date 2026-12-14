@@ -4,6 +4,12 @@
  "name": "Fitch",
  "isModule": false,
  "importArts":
- {"Fitch.Basico":
+ {"Fitch.Kripke":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Kripke.olean"]],
+  "Fitch.General":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/General.olean"]],
+  "Fitch.Contramodelos":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Contramodelos.olean"]],
+  "Fitch.Basico":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Basico.olean"]]},
  "dynlibs": []}

@@ -1,1 +1,1 @@
-{"decls":{},"directImports":[["Fitch.Basico",false,false,false]],"module":"Fitch","references":{},"version":5}
+{"decls":{},"directImports":[["Fitch.Basico",false,false,false],["Fitch.Kripke",false,false,false],["Fitch.General",false,false,false],["Fitch.Contramodelos",false,false,false]],"module":"Fitch","references":{},"version":5}

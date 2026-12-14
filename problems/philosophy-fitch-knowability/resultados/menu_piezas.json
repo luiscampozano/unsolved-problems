@@ -1,0 +1,1597 @@
+{
+ "piezas": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "KP",
+  "CL"
+ ],
+ "algebras": [
+  "Boole 2^1",
+  "Boole 2^2",
+  "Boole 2^3",
+  "Heyting cadena 3",
+  "Heyting cadena 4"
+ ],
+ "subconjuntos": [
+  {
+   "piezas": [],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^2",
+    "tipo": "boole",
+    "N": 4,
+    "K": [
+     1,
+     2,
+     1,
+     2
+    ],
+    "Bx": [
+     3,
+     0,
+     0,
+     3
+    ],
+    "Dx": [
+     0,
+     2,
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     1,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^2",
+    "tipo": "boole",
+    "N": 4,
+    "K": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "Bx": [
+     0,
+     2,
+     0,
+     3
+    ],
+    "Dx": [
+     0,
+     3,
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     0
+    ],
+    "Dx": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^2",
+    "tipo": "boole",
+    "N": 4,
+    "K": [
+     0,
+     1,
+     2,
+     1
+    ],
+    "Bx": [
+     3,
+     0,
+     0,
+     3
+    ],
+    "Dx": [
+     0,
+     3,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "C",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^2",
+    "tipo": "boole",
+    "N": 4,
+    "K": [
+     1,
+     2,
+     1,
+     2
+    ],
+    "Bx": [
+     3,
+     0,
+     0,
+     3
+    ],
+    "Dx": [
+     0,
+     2,
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "KP"
+   ],
+   "contramodelo": {
+    "algebra": "Heyting cadena 3",
+    "tipo": "cadena",
+    "N": 3,
+    "K": [
+     0,
+     1,
+     1
+    ],
+    "Bx": [
+     0,
+     0,
+     2
+    ],
+    "Dx": [
+     0,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     1
+    ],
+    "Dx": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     0,
+     1
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^1",
+    "tipo": "boole",
+    "N": 2,
+    "K": [
+     0,
+     0
+    ],
+    "Bx": [
+     1,
+     0
+    ],
+    "Dx": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "C",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^2",
+    "tipo": "boole",
+    "N": 4,
+    "K": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "Bx": [
+     0,
+     2,
+     0,
+     3
+    ],
+    "Dx": [
+     0,
+     3,
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "B",
+    "C",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": {
+    "algebra": "Boole 2^2",
+    "tipo": "boole",
+    "N": 4,
+    "K": [
+     0,
+     1,
+     2,
+     1
+    ],
+    "Bx": [
+     3,
+     0,
+     0,
+     3
+    ],
+    "Dx": [
+     0,
+     3,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "piezas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "KP",
+    "CL"
+   ],
+   "contramodelo": null
+  }
+ ],
+ "sin_contramodelo_pequeno": [
+  [
+   "A",
+   "B",
+   "C",
+   "D",
+   "KP",
+   "CL"
+  ]
+ ],
+ "minimos_sin_contramodelo": [
+  [
+   "A",
+   "B",
+   "C",
+   "D",
+   "KP",
+   "CL"
+  ]
+ ]
+}

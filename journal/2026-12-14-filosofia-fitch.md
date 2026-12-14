@@ -405,3 +405,33 @@ Z3 busca contramodelos en álgebras finitas y Lean certifica cada contramodelo c
 - Las fórmulas de `textos/citas.md`.
 
 Cualquier cambio se registra con fecha como desviación.
+
+## 12. F3 — Núcleo (hecho; compila localmente, falta confirmar en Actions)
+
+**Archivos:**
+- `lean/Fitch/Kripke.lean`: semántica S1.
+- `lean/Fitch/General.lean`: semántica S2.
+- `z3/menu_piezas.py`: búsqueda de Z3.
+- `lean/Fitch/Contramodelos.lean`: generado por Z3 y certificado por Lean.
+- `resultados/menu_piezas.json` y `resultados/axiomas.txt`.
+
+**Resultados frente al pre-registro [VERIFICADO: Lean compila sin `sorry`; axiomas en `resultados/axiomas.txt`]:**
+
+| Hipótesis | Resultado | Teorema |
+|---|---|---|
+| H1: KP ⊢ omnisciencia, con lógica clásica | **Se cumple** en S1 y en S2 (forma de la SEP con A–D) | `Kripke.fitch`, `General.fitch_sep` |
+| H2: sin lógica clásica, solo p → ¬¬Kp | **Se cumple.** En S1 la prueba **no usa ningún axioma**; en S2 solo `propext` y `Quot.sound` (extensionalidad), no `Classical.choice` | `Kripke.fitch_intuicionista`, `General.fitch_intuicionista` |
+| H3: de la parte alética basta ◇⊥ = ⊥ | **Se cumple.** (C) + (D) ⊢ ◇⊥ = ⊥, y {A, B, ◇⊥=⊥, KP, clásica} ⊢ omnisciencia | `CD_implica_DiaBot`, `fitch_minimo` |
+| H4: cada pieza de {A, B, C, D, KP, CL} es necesaria | **Se cumple.** De los 64 subconjuntos, Z3 encuentra contramodelo en todos menos el completo. Lean certifica con `decide` los 6 contramodelos que quitan una pieza: A y B en Boole de 4 elementos; C, D y KP en Boole de 2; CL en la cadena de Heyting de 3 | `Contramodelos.cert_sin_*` |
+| H5: Teorema 5 | **Se cumple, sin ningún axioma** y sin ninguna condición sobre la relación alética | `Kripke.teorema5` |
+
+**Hallazgos que no estaban pre-registrados.** Se reportan como tales; ninguno cambia las hipótesis.
+
+1. **KP + NonO, escrita como ∃p (p ∧ ¬Kp), es inconsistente aun sin lógica clásica** (`kp_nono_inconsistentes`, sin axiomas). Es el punto de Williamson y Percival: el intuicionista no puede decir "hay una verdad desconocida" de esa forma y tiene que decir ¬∀p (p → Kp) (SEP §3.2, línea 12). Ahora está verificado por máquina.
+2. **La factividad solo se usa en una instancia:** K¬Kp ⊢ ¬Kp. Con esa factividad restringida (B⁻) la paradoja sigue (`fitch_factividad_restringida`). Por eso no sirve una salida que solo debilite la factividad para proposiciones "ordinarias": la que importa es la factividad del no-saber.
+3. **Cuidado con la lectura de H4.** Los contramodelos sin C y sin D usan un ◇ "patológico": dicen que lo imposible es posible (◇⊥ = ⊤). Son válidos como prueba de independencia formal, pero no son una salida filosófica seria. La pieza alética que importa es ◇⊥ = ⊥ (H3), que ninguna lógica modal razonable abandona.
+
+**Menú real del núcleo [interpretación, no probado]:**
+- Para escapar de Fitch hay que renunciar a una de estas cuatro: distribución (A), factividad del no-saber (B⁻), cognoscibilidad irrestricta (KP) o lógica clásica (CL).
+- La quinta pieza, ◇⊥ = ⊥, es prácticamente intocable.
+- Las salidas de la literatura (§1.3) caen en ese menú: restringir KP (Tennant, Dummett, Fan, estable), abandonar CL (intuicionista), debilitar la explosión (paraconsistente: ataca el paso 6, que en S2 vive en B⁻ con lógica clásica) o reinterpretar K y ◇ (actualidad, dinámica, capacidad). Eso se verifica en F4.
