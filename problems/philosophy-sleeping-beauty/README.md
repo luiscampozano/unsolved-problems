@@ -1,6 +1,6 @@
 # La Bella Durmiente: formalizar para resolver
 
-**Estado (2026-12-14):** fases F0 a F2 en curso. **Todavía no hay resultados formales.** Ver el diario [`journal/2026-12-14-filosofia-bella-durmiente.md`](../../journal/2026-12-14-filosofia-bella-durmiente.md).
+**Estado (2026-12-14):** fases F0 a F2 hechas (herramientas, [tabla de principios](textos/principios.md), pre-registro). Esperando aprobación del pre-registro para formalizar (F3–F4). **Todavía no hay resultados formales.** Ver el diario [`journal/2026-12-14-filosofia-bella-durmiente.md`](../../journal/2026-12-14-filosofia-bella-durmiente.md).
 
 **Pregunta** (Elga 2000): al despertar, ¿qué credibilidad debe dar Bella a que la moneda salió cara: 1/2 o 1/3?
 

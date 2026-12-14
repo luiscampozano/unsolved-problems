@@ -243,7 +243,7 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
   - proyecto Lean 4 + Mathlib en `problems/philosophy-sleeping-beauty/lean/`, con la misma versión de Mathlib que en lodos y CSTR;
   - un archivo de comprobación compila en local (5,5 min, reusando los paquetes);
   - workflow `filosofia-sb.yml` con `max-parallel: 2` y una verificación que rechaza cualquier `sorry`;
-  - primera corrida lanzada con el commit 732a9ea4.
+  - primera corrida con el commit 732a9ea4: **éxito** (Lean 2 min, Z3 16 s, sin `sorry`).
 - **F1 (hecho):** `textos/principios.md`, con 16 principios, cada uno con su fuente y página o sección, y 7 posiciones.
 - **Hallazgo de F1:** Ackermans (preprint de PhilSci-Archive, 13-jun-2026) da un argumento contra el mitadismo de Lewis que **usa solo principios que, según él, aceptan los propios lewisianos**:
   1. soñando, P\*(H) = 1/2;
