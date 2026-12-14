@@ -25,7 +25,7 @@ proof (intro allI impI)
   proof (rule ccontr)
     assume nk: "\<not> K rk p x"
     have "Dia rm (K rk (\<lambda>u. p u \<and> \<not> K rk p u)) x"
-      using kp px nk unfolding KP_def by blast
+      using kp[unfolded KP_def, rule_format, of "\<lambda>u. p u \<and> \<not> K rk p u" x] px nk by simp
     then obtain y where ky: "K rk (\<lambda>u. p u \<and> \<not> K rk p u) y"
       unfolding Dia_def by blast
     hence a: "\<forall>z. rk y z \<longrightarrow> p z \<and> \<not> K rk p z" unfolding K_def by simp
@@ -40,8 +40,17 @@ theorem teorema5:
   assumes refl: "\<forall>x. rk x x" and h: "p x \<and> \<not> K rk p x"
   shows "\<exists>q. q x \<and> \<not> Dia rm (K rk q) x"
 proof -
+  have nk: "\<not> K rk (\<lambda>u. p u \<and> \<not> K rk p u) y" for y
+  proof
+    assume hk: "K rk (\<lambda>u. p u \<and> \<not> K rk p u) y"
+    have a: "rk y z \<Longrightarrow> p z \<and> \<not> K rk p z" for z
+      using hk unfolding K_def by simp
+    have "\<not> K rk p y" using a refl by simp
+    moreover have "K rk p y" unfolding K_def using a by simp
+    ultimately show False by simp
+  qed
   have "\<not> Dia rm (K rk (\<lambda>u. p u \<and> \<not> K rk p u)) x"
-    using refl unfolding Dia_def K_def by blast
+    unfolding Dia_def using nk by simp
   thus ?thesis using h by blast
 qed
 
