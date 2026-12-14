@@ -7,7 +7,7 @@ auditoría de Gemini Hydrogen.
 - Coca Codo: potencial hidrológico con los dos supuestos de F9b ("obs" y "dis").
 - Déficit = mediana del mes calendario (2017–2025) − energía del sistema, solo si > 0.
 - R4: los MW solar/eólico con perfiles MSR son un PISO (año climatológico fijo, balance mensual).
-Salidas: results/f12_gemelos.csv, results/f12_deficit_mensual.csv, results/f12_resumen.csv,
+Salidas: results/f12_gemelos.csv, results/f12_componentes_mensual.csv, results/f12_deficit_mensual.csv, results/f12_resumen.csv,
          results/f12_rango_final.csv
 """
 import json
@@ -109,6 +109,14 @@ def perfil_msr(archivo, hoja):
 cf_s = perfil_msr("data_CF_solar.xlsx", "Ecuador solar"); cf_w = perfil_msr("data_CF_wind.xlsx", "Ecuador wind")
 RECS = {"firme (CF 0,90)": pd.Series(0.9, index=idx), "eólico MSR (piso)": cf_w,
         "mezcla 50/50 MSR (piso)": 0.5 * cf_s + 0.5 * cf_w, "solar MSR (piso)": cf_s}
+
+# --- energía mensual por componente (para figuras)
+comp_df = pd.DataFrame({f"paute_{v}": rellenar(sims[("paute", v)]) for v in ["qc-20", "base", "qc+20", "natural"]})
+for v in ["qc-20", "base", "qc+20"]:
+    comp_df[f"agoyan_{v}"] = rellenar(sims[("agoyan", v)]); comp_df[f"sanfrancisco_{v}"] = RHO * comp_df[f"agoyan_{v}"]
+for v in coca:
+    comp_df[f"coca_{v}"] = rellenar(coca[v])
+comp_df.to_csv(R / "f12_componentes_mensual.csv", float_format="%.3f")
 
 # --- escenarios
 ESC = [(p, a, c) for p, a in [("base", "base"), ("qc-20", "qc-20"), ("qc+20", "qc+20"), ("natural", "base")] for c in ["obs", "dis"]]

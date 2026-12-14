@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\title{Do the Amazon and the Pacific compensate each other?\\
+\large Joint droughts, the 2024 rationing and backup capacity for Ecuador's hydropower, measured with public data}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{13 December 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Analysis, code and writing:} claude-opus-5-5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Code and data:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/hydro-complementarity-ecuador}{\texttt{problems/hydro-complementarity-ecuador}}
+\end{center}
+
+\begin{abstract}
+It is often said that Ecuador's two watersheds complement each other: when the Amazon side is in its dry
+season it rains on the coast, and vice versa. If that were true, Pacific-side power plants could cover the
+Amazonian ones in a dry year such as 2024. We measured it with public data: CENACE monthly streamflows
+(2012--2025), INAMHI hydrological yearbooks (1994--2013), \emph{daily} streamflow and energy from CELEC's
+public pages (2016--2026), and CENACE's rationing reports.
+
+\textbf{Results:}
+\begin{itemize}
+\item The watersheds are \textbf{not opposite}: the correlation of monthly streamflows ranges from $-0.03$ to
+  $+0.48$ (CENACE) and from $+0.03$ to $+0.69$ (INAMHI). No pair is clearly negative.
+\item Droughts \textbf{coincide}. When Mazar is in its driest 20~\% of days, Minas San Francisco (southern
+  Pacific) is too 66~\% of the time, and Coca Codo 53~\%, against 20~\% if they were independent. The
+  northern Pacific is nearly independent, not opposite.
+\item The Pacific covers on average 4--7~\% of the Amazonian shortfall (median 0~\%) and less than 1~\% in 2024.
+\item In 2024 the main Amazonian plants (Paute, Coca Codo, Agoyán and San Francisco) produced 2,030--3,400~GWh
+  less than in a normal year. Official rationing (1,923~GWh) equals 57--95~\% of that shortfall. In 2023, with
+  a shortfall of 1,200--1,500~GWh, rationing was 130~GWh.
+\item Covering the shortfall in at least 9 of every 10 months would take 200--420~MW of firm capacity, or at
+  least 370--790~MW of wind or 550--1,120~MW of a solar-wind mix at the best sites.
+\end{itemize}
+
+Ecuador's electricity security in dry years cannot rely on complementarity between watersheds. The whole
+calculation is reproducible with public scripts and was independently audited.
+\end{abstract}
+
+\section{The problem}
+
+\subsection{Why it matters}
+In 2024, a dry year, 67~\% of the energy produced in Ecuador was hydroelectric \cite{cenace}, and the largest
+plants sit on rivers that drain to the Amazon: the Paute complex (Mazar, Molino and Sopladora), Coca Codo
+Sinclair and the Agoyán--San Francisco cascade on the Pastaza. In 2023 and above all in 2024, the lack of rain
+in those basins forced electricity rationing with scheduled cuts of several hours a day. A common idea is that
+the plants on the Pacific side (Daule-Peripa, Minas San Francisco, Manduriacu, Toachi-Pilatón) can fill that
+gap, because their rivers would have their rainy season in other months.
+
+We ask three questions and answer them with measured data, not assumptions:
+\begin{enumerate}
+\item How much do the two watersheds really compensate each other, month by month and in dry years?
+\item How correlated are droughts across basins, and with the El Niño--Southern Oscillation (ENSO)?
+\item How much solar, wind or firm capacity would be needed to cover a year like 2024, and with what
+  reliability?
+\end{enumerate}
+
+\subsection{Terms}
+\emph{Streamflow} ($Q$, m$^3$/s) is the volume of water passing a point of the river each second. The
+\emph{anomaly} of a day or month is how far the flow departs from normal for that date of the year; it is
+computed as $\log Q - \log(\text{normal})$, which removes the seasonal cycle and leaves only what is unusual
+about the year. Two rivers are \emph{complementary} if their anomalies are negatively correlated: when one is
+low, the other is high. A \emph{drought} is a day or month in the lowest 20~\% for its date of the year; if two
+rivers were independent, the probability that B is in drought when A is would be 0.20. The \emph{capacity
+factor} (CF) is the fraction of rated power a plant delivers on average. A \emph{twin} here is a simple model
+that converts streamflow into the energy the plant would have produced.
+
+\subsection{Background}
+Sterl et al.\ \cite{sterl2026} modelled the operation of Ecuador's power system and concluded that about
+500~MW of wind and another 500~MW of solar would cut unmet demand in very dry years by about 90~\% and largely
+avoid a repeat of the 2024 crisis, because wind and sun at the best sites yield more precisely in the dry
+months. Our work is complementary: rather than simulating operation, it \emph{measures} with observed data
+whether the watersheds compensate each other, and sizes backup capacity with a simple, auditable monthly
+balance.
+
+\section{Data and method}
+
+\begin{table}[h]\centering\small
+\caption{Data used. All are public.}
+\begin{tabular}{p{4.0cm}p{7.2cm}p{2.9cm}}
+\toprule
+Source & Content & Scripts \\
+\midrule
+CENACE annual and operational reports 2012--2025 \cite{cenace} & monthly streamflow per plant, energy, served demand, rationed energy & \texttt{f1a}--\texttt{f1f}, \texttt{f11} \\
+CELEC public ``production charts'' pages \cite{celecsur,celec} & daily streamflow, reservoir level and energy of Mazar, Molino, Sopladora, Minas San Francisco, Coca Codo, Agoyán and Manduriacu, 2010--2026 & \texttt{f6a}--\texttt{f6f} \\
+INAMHI hydrological yearbooks \cite{inamhi} & monthly streamflow at 183 gauges, 1994--2013 & \texttt{f7a}--\texttt{f7c} \\
+Sterl et al.\ 2026, REVUB inputs \cite{sterl2026data} & hourly solar and wind profiles of the ``most suitable region'' (MSR); streamflows 2011--2024 & \texttt{f1a}, \texttt{f8b} \\
+NOAA CPC \cite{huang2017} & ONI and Niño~1+2 & \texttt{f4a}, \texttt{f7c} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Complementarity and droughts.} For each Amazon--Pacific pair we computed the correlation of
+streamflows (raw r), the correlation of anomalies and the joint-drought probability
+$P(\text{B dry}\mid\text{A dry})$ with the empirical 20th percentile of each date of the year. 90~\%
+confidence intervals come from a bootstrap over whole years (2,000 replicates), which respects persistence
+within each year; everything was also repeated leaving out one year at a time. This was done with three
+independent samples: CENACE monthly, INAMHI monthly and CELEC daily.
+
+\textbf{Compensation.} In each month with an Amazonian deficit we computed which fraction of the shortfall the
+Pacific surplus covers, first in water weighted by installed capacity and then in energy.
+
+\textbf{Streamflow--energy twins.} Monthly energy of each plant was modelled as
+\begin{equation}
+E_{\text{month}} = k \sum_{\text{days}} \min(Q, Q_c)\cdot 24,
+\end{equation}
+where $Q_c$ is an effective cap (the plant does not use water above a certain flow) and $k$ converts water into
+energy. They were calibrated on 2017--2021 and validated on 2022--2025; the acceptance rule, fixed in advance,
+was a median monthly error below 10~\%. The cap is applied \emph{day by day}: with monthly means the spill of
+very wet days stays hidden.
+
+\textbf{Backup capacity.} A month's deficit is what the sum of the plants lacks to reach the median of that
+calendar month (2017--2025). The capacity needed to cover it is $\text{deficit}/(\text{CF}\cdot\text{hours})$;
+we report the value reached in 90~\% and in 95~\% of months. Firm generation uses CF~$=0.90$; solar and wind use
+the monthly capacity factors of the best site from Sterl et al.
+
+\textbf{Working rules.} All rules (metrics, thresholds, periods) were written in the project log \emph{before}
+computing; later changes are declared with their reason. Every number in this paper comes from a script in the
+repository, and results regenerate identically from scratch.
+
+\section{Results}
+
+\subsection{The watersheds are not opposite}
+In CENACE 2012--2025 the correlation of monthly streamflows between Amazonian and Pacific plants ranges from
+$-0.03$ to $+0.48$; in INAMHI 1994--2013, from $+0.03$ to $+0.69$. No pair is clearly negatively correlated. The
+rainy seasons of both watersheds overlap for much of the year, so they do not take turns.
+
+\subsection{Droughts coincide, especially with the southern Pacific}
+Figure~\ref{fig:anom} shows daily anomalies for 2023--2025. Mazar, Coca Codo and Minas San Francisco fell
+together in both crises: October--December 2023 and August--December 2024. Manduriacu, on the northern Pacific,
+moved on its own, but in 2024 it was also below normal.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig1_en.pdf}
+\caption{Daily streamflow anomalies (30-day moving average). Shaded: rationing in 2023 and 2024. Source:
+CELEC public production pages.}
+\label{fig:anom}
+\end{figure}
+
+Figure~\ref{fig:pares} summarises the joint-drought probability:
+\begin{itemize}
+\item \textbf{Amazon with southern Pacific:} Mazar with Minas San Francisco, daily, $r=0.83$ (0.79--0.86) and
+  $P=0.66$ (0.61--0.73); Paute with Jubones (INAMHI), $r=0.70$ and $P=0.50$ (0.24--0.77). In practice they are
+  the same drought.
+\item \textbf{Among Amazonian plants:} Coca with Mazar, $r=0.57$ and $P=0.53$; Coca with Agoyán, $r=0.69$ and
+  $P=0.57$. The country's largest plants fail together.
+\item \textbf{Amazon with northern Pacific:} Coca with Manduriacu, $r=0.19$ and $P=0.32$; Paute with
+  Daule-Peripa, $P=0.28$ (0.14--0.44). Nearly independent; never opposite.
+\end{itemize}
+Leaving out any single year does not change these figures appreciably (Coca--Mazar: $r$ between 0.55 and 0.59).
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig2_en.pdf}
+\caption{Probability that river B is in drought (lowest 20~\% for its date) when river A is, with 90~\%
+confidence interval. The dotted line is the value expected under independence.}
+\label{fig:pares}
+\end{figure}
+
+\subsection{ENSO explains little in the Amazon}
+With lags of 0 to 6 months, the correlation of Amazonian anomalies with ONI or Niño~1+2 does not exceed 0.25 in
+absolute value (Paute with ONI, $-0.25$). On the northern Pacific coastal El Niño does matter: Quevedo with
+Niño~1+2, $r=0.63$. El Niño can bring rain to the northern coast, but this does not translate into a systematic
+compensation of Amazonian droughts.
+
+\subsection{Compensation: almost nil when it is most needed}
+In months of strong Amazonian deficit, the Pacific surplus covers on average 6.4~\% of the capacity-weighted
+water shortfall; the median is 0~\%, because in most of those months the Pacific has no surplus either. In
+energy, Minas San Francisco and Manduriacu cover 4--7~\% of the Amazonian deficit in 2017--2025 and less than
+1~\% in 2024.
+
+\subsection{The 2024 shortfall and rationing}
+The twins of Paute (validation error 6.5~\%) and Agoyán (6.2~\%) passed the test. Coca Codo's did not (18.6~\%):
+in 2021 and 2025 the plant was almost idle with plenty of water (stoppages attributed to the erosion of the Coca
+river and to sediments), and since 2022 it produces more with the same flow. Coca was therefore handled with two
+assumptions that bound its drought loss; in dry months its energy/flow ratio is stable (3.8--3.9~MW per
+m$^3$/s). San Francisco was added as a cascade of Agoyán, at 1.29 times its energy, the historical ratio from
+CENACE.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig3_en.pdf}
+\caption{Monthly deficit of each plant against the median of its month, central case. In the 2023 and 2024
+crises they all fall at once.}
+\label{fig:def}
+\end{figure}
+
+The 2024 shortfall was 2,030 to 3,400~GWh depending on the assumption; adding up observed energy directly gives
+2,533~GWh, within the range (Figure~\ref{fig:def}). CENACE reports 1,922.69~GWh of rationed energy in 2024 (16--30
+April and 22 September--19 December): between 57 and 95~\% of the Amazonian hydro shortfall turned into power
+cuts. In 2023 the shortfall was 1,200--1,500~GWh but rationing only 130~GWh (9--11~\%): that year thermal
+generation and imports were enough; in 2024 they were not.
+
+\subsection{Backup capacity}
+
+\begin{table}[h]\centering\small
+\caption{Capacity to cover the Amazonian deficit, 2017--2025. The range spans the Coca Codo assumptions and a
+$\pm$20~\% change in the twins' cap $Q_c$. Solar and wind: floor (see Limitations).}
+\begin{tabular}{p{3.6cm}cccc}
+\toprule
+Resource & \shortstack{9 of every\\10 months} & \shortstack{19 of every\\20 months} & \shortstack{Covers 2024\\with 1,000~MW} & \shortstack{Covers 2024\\with 2,000~MW} \\
+\midrule
+Firm (CF 0.90) & 200--420 MW & 380--600 MW & 100~\% & 100~\% \\
+Wind, best site & 370--790 MW & 760--1,050 MW & 80--93~\% & 100~\% \\
+Half solar, half wind & 550--1,120 MW & 1,070--1,480 MW & 66--82~\% & 89--100~\% \\
+Solar, best site & 1,000--2,070 MW & 1,830--2,570 MW & 39--57~\% & 71--86~\% \\
+\bottomrule
+\end{tabular}
+\label{tab:mw}
+\end{table}
+
+Table~\ref{tab:mw} and Figure~\ref{fig:mw} give the result. The firm capacity needed equals 6--12~\% of the
+average demand served in 2024 (3,392~MW). Wind at the best sites yields about 2.5 times more per MW than solar
+for this purpose, because its output rises in the Amazonian dry months. With 1,000~MW of a solar-wind mix,
+66--82~\% of the 2024 shortfall would have been covered, the same order as Sterl et al.\ obtained with an
+operation model \cite{sterl2026}. Changing the definition of ``normal'' (mean instead of median, or 2017--2023
+instead of 2017--2025) moves these figures by less than 16~\%.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig4_en.pdf}
+\caption{Range of required capacity by resource. Dark bar: 90~\% of months; light: 95~\%.}
+\label{fig:mw}
+\end{figure}
+
+\section{Discussion}
+For planning, the most important result is negative: \textbf{there is no backup watershed}. The southern
+Pacific dries out with the Amazon, and the northern Pacific is independent but has little installed capacity
+and little storage. Backup must come from elsewhere: firm generation, imports, or solar and wind at sites chosen
+for their seasonal complementarity rather than their annual average. The contrast between 2023 and 2024 shows
+that the existing thermal and import margin covers a moderately dry year, but not a severe one.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Solar and wind:} the profiles of Sterl et al.\ repeat a single climatological year; they have no
+  year-to-year variation. The solar and wind MW assume that sun and wind do not fail in a dry year and that
+  energy is interchangeable within the month, without hourly constraints or storage: they are a \emph{floor}.
+  NASA POWER satellite wind data are unusable in the Andes (Villonaco: CF 0.05 versus $\sim$0.5 actual).
+\item \textbf{Twins:} Paute's uses the flow reaching Molino, already regulated by Mazar; it models historical
+  operation, not physics. Its cap $Q_c$ is poorly determined by the data (varying it $\pm$20~\% keeps the
+  validation error below 10~\%), hence the band. Coca Codo's twin failed its test.
+\item \textbf{Coverage:} 9 years (2017--2025); the 19-of-20-months value depends on few months, nearly all in
+  2024. Daule-Peripa, Toachi-Pilatón and Delsitanisagua were not included for lack of public daily energy, and
+  San Francisco enters in proportion to Agoyán.
+\item \textbf{Demand:} the demand published by CENACE changes definition across years (national or including
+  exports); it was used only at monthly scale.
+\item Some decisions were taken after seeing the data (daily form of the twin, Coca assumptions, exclusion of
+  months with stoppages); all are declared in the log.
+\end{itemize}
+
+\section{Conclusions}
+\begin{enumerate}
+\item Ecuador's Amazon and Pacific watersheds \textbf{do not compensate each other}: their streamflows are not
+  negatively correlated, and the Pacific covers less than 7~\% of the Amazonian shortfall, less than 1~\% in 2024.
+\item Droughts at the large Amazonian plants and on the southern Pacific \textbf{occur together}; the northern
+  Pacific is nearly independent. ENSO explains little of the monthly variation in the Amazon.
+\item The 2024 Amazonian hydro shortfall was 2,030 to 3,400~GWh, and between 57 and 95~\% of it became rationing.
+\item Covering it in 9 of every 10 months requires 200--420~MW of firm capacity, or at least 370--790~MW of wind
+  or 550--1,120~MW of a solar-wind mix at the best sites. The next step is to measure the year-to-year variation
+  of Andean wind and to obtain the long Coca and Paute records from INAMHI.
+\end{enumerate}
+
+\section*{Contributions and use of artificial intelligence}
+The author posed the problem and its questions, set the working rules (public data only, no number without a
+script, pre-registration, independent audit), authorised the sources, provided the engineering judgement and
+reviewed the result. Claude (Anthropic, claude-opus-5-5) did the source and literature search, data extraction
+and verification, code, computation on GitHub Actions and writing. Gemini Hydrogen (Google) audited the work
+independently: it confirmed 15 of 25 claims, confirmed 10 with reservations and raised 4 major and 2 minor
+findings; all were addressed and the figures in this paper are the corrected ones
+(\texttt{AUDITORIA-GEMINI-2026-12-13.md} and \texttt{RESPUESTA-AUDITORIA.md} in the repository). The author is
+responsible for the content. No AI model is listed as an author.
+
+\section*{Data and code}
+Repository \href{https://github.com/luiscampozano/unsolved-problems}{\texttt{luiscampozano/unsolved-problems}},
+folder \path{problems/hydro-complementarity-ecuador}: public raw data, scripts, log with pre-registrations,
+internal review, audit guide, audit and response. Figures are generated with
+\path{papers/complementariedad-hidrologica-ecuador/make_figures.py}. No private data were used.
+
+\begin{thebibliography}{99}\small
+\bibitem{sterl2026} S. Sterl, L.~E. Pineda, T. Mast, Y. Rodríguez, P. Muñoz, W. Thiery. Variable renewables fortify Ecuador's power system against recurrences of drought-driven energy crises. \emph{Nature Water} 4(5):571--585, 2026. doi:10.1038/s44221-026-00617-w.
+\bibitem{sterl2026data} S. Sterl. REVUB model input for the paper ``Variable renewables fortify Ecuador's power system against recurrences of drought-driven energy crises''. Zenodo, 2026. doi:10.5281/zenodo.18268875.
+\bibitem{cenace} CENACE (Operador Nacional de Electricidad). \emph{Informe Anual} and \emph{Informe Operativo Anual}, 2012--2025. \url{https://www.cenace.gob.ec}.
+\bibitem{celecsur} CELEC EP. Gráficas de producción, CELEC Sur business unit. \url{https://generacioncsr.celec.gob.ec/graficasproduccion/}. Accessed December 2026.
+\bibitem{celec} CELEC EP. Gráficas de producción CELEC. \url{https://generacioncsr.celec.gob.ec/graficasproduccionCELEC/index.html}. Accessed December 2026.
+\bibitem{inamhi} INAMHI. \emph{Anuarios hidrológicos}, 1994--2013. Virtual library, \url{https://www.inamhi.gob.ec/biblioteca/}.
+\bibitem{huang2017} B. Huang et al. Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): upgrades, validations, and intercomparisons. \emph{J.\ Climate} 30:8179--8205, 2017. doi:10.1175/JCLI-D-16-0836.1.
+\end{thebibliography}
+\end{document}

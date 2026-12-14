@@ -25,3 +25,10 @@ Reglas pre-registradas ANTES de recalcular:
 ### Cierre de la sesión 6
 - Reproducibilidad: 17 archivos de resultados afectados borrados y regenerados desde cero (f1b → f1c → f4a → f4c → f4d → f6c → f7b → f7c → f9e → f12): idénticos (md5).
 - Pendiente: fig07 sigue siendo la versión 1 (sin San Francisco); se rehará con F12 al escribir el paper. Siguiente paso: paper ES/EN.
+
+## Sesión 7 (22:52–02:52, 4 h autorizadas por Luis): paper ES/EN
+- Paper en papers/complementariedad-hidrologica-ecuador/: paper.es.tex y paper.tex (8 páginas cada uno), PDFs Campozano_2026_complementariedad_hidrologica_Ecuador_ES.pdf y Campozano_2026_hydrological_complementarity_Ecuador_EN.pdf, figuras fig1–fig4 (ES/EN) generadas por make_figures.py desde results/.
+- f12 ahora guarda results/f12_componentes_mensual.csv (energía por central y variante) para la figura 3; los demás resultados de f12 quedan idénticos (md5).
+- Corrección encontrada al redactar: la afirmación A1 (r crudo CENACE) SÍ cambió con R1b: −0,03 a +0,48 (antes −0,16 a +0,39). RESPUESTA-AUDITORIA.md y GUIA-AUDITORIA.md corregidos.
+- Citas verificadas: Sterl et al. 2026, Nature Water 4(5):571–585, doi:10.1038/s44221-026-00617-w (Crossref); dataset doi:10.5281/zenodo.18268875; 67,40 % hidroeléctrica en 2024 (informe anual CENACE 2024); 500 MW eólica + 500 MW solar y −90 % de demanda no atendida según la nota de la VUB sobre el estudio.
+- No se tocó papers/README.md (la fila con el DOI la agrega la sesión que sube a Zenodo).

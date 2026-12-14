@@ -58,7 +58,7 @@ Cada fila: qué se afirma, cifra, archivo de resultado y script. "IC" = interval
 ### A. Las vertientes no son opuestas (pregunta 1)
 | # | Afirmación | Cifra | Archivo | Script |
 |---|---|---|---|---|
-| A1 | Caudales mensuales Amazonía–Pacífico con correlación cercana a cero o positiva, no negativa | r crudo −0,16 a +0,39 (CENACE 2012–2025) | `f4a_pares.csv` | f4a |
+| A1 | Caudales mensuales Amazonía–Pacífico con correlación cercana a cero o positiva, no negativa | r crudo −0,16 a +0,39 (CENACE 2012–2025); **v2: −0,03 a +0,48** tras quitar los ceros previos a la operación (R1b) | `f4a_pares.csv` | f4a |
 | A2 | Segunda muestra independiente: igual | r crudo +0,03 a +0,69 (INAMHI 1994–2013) | `f7c_pares.csv` | f7c |
 
 ### B. Sequías conjuntas (pregunta 2)

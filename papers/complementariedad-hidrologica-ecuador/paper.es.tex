@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+\title{¿Se compensan la Amazonía y el Pacífico?\\
+\large Sequías conjuntas, racionamientos de 2024 y capacidad de respaldo para las hidroeléctricas del Ecuador, medidos con datos públicos}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{13 de diciembre de 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Análisis, código y redacción:} claude-opus-5-5 (Anthropic)\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google)\\
+\emph{Código y datos:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/hydro-complementarity-ecuador}{\texttt{problems/hydro-complementarity-ecuador}}
+\end{center}
+
+\begin{abstract}
+Se suele decir que las dos vertientes del Ecuador se complementan: cuando en la Amazonía es época seca, en
+la costa llueve, y viceversa. Si eso fuera cierto, las centrales del Pacífico podrían cubrir a las amazónicas
+en un año seco como 2024. Lo medimos con datos públicos: caudales mensuales de CENACE (2012--2025), anuarios
+hidrológicos del INAMHI (1994--2013) y caudal y energía \emph{diarios} de las páginas públicas de CELEC
+(2016--2026), además de los informes de racionamiento de CENACE.
+
+\textbf{Resultados:}
+\begin{itemize}
+\item Las vertientes \textbf{no son opuestas}: la correlación de los caudales mensuales va de $-0{,}03$ a
+  $+0{,}48$ (CENACE) y de $+0{,}03$ a $+0{,}69$ (INAMHI). Ninguna pareja es claramente negativa.
+\item Las sequías \textbf{coinciden}. Cuando Mazar está en su 20~\% de días más secos, Minas San Francisco
+  (Pacífico sur) también lo está el 66~\% de las veces, y Coca Codo el 53~\%, frente a 20~\% si fueran
+  independientes. El Pacífico norte es casi independiente, no opuesto.
+\item El Pacífico cubre en promedio 4--7~\% del faltante amazónico (mediana 0~\%) y menos de 1~\% en 2024.
+\item En 2024 a las principales centrales amazónicas (Paute, Coca Codo, Agoyán y San Francisco) les faltaron
+  entre 2\,030 y 3\,400~GWh frente a un año normal. Los racionamientos oficiales (1\,923~GWh) equivalen al
+  57--95~\% de ese faltante. En 2023, con un faltante de 1\,200--1\,500~GWh, el racionamiento fue de 130~GWh.
+\item Para cubrir el faltante en al menos 9 de cada 10 meses harían falta 200--420~MW de generación firme,
+  o como mínimo 370--790~MW eólicos o 550--1\,120~MW de mezcla solar-eólica en los mejores sitios.
+\end{itemize}
+
+La seguridad eléctrica del Ecuador en años secos no puede apoyarse en la complementariedad entre vertientes.
+Todo el cálculo es reproducible con scripts públicos y fue auditado de forma independiente.
+\end{abstract}
+
+\section{El problema}
+
+\subsection{Por qué importa}
+En 2024, un año seco, el 67~\% de la energía producida en el Ecuador fue hidroeléctrica \cite{cenace}, y las
+centrales más grandes están en ríos que bajan hacia la Amazonía: el complejo Paute (Mazar, Molino y Sopladora), Coca Codo
+Sinclair y la cascada Agoyán--San Francisco en el Pastaza. En 2023 y, sobre todo, en 2024 la falta de lluvia
+en esas cuencas obligó a racionar la electricidad con cortes programados de varias horas al día. Una idea frecuente es que las centrales
+de la vertiente del Pacífico (Daule-Peripa, Minas San Francisco, Manduriacu, Toachi-Pilatón) pueden cubrir
+ese hueco, porque sus ríos tendrían la temporada de lluvias en otros meses.
+
+Planteamos tres preguntas, y las respondemos con datos medidos, no con supuestos:
+\begin{enumerate}
+\item ¿Cuánto se compensan realmente las dos vertientes, mes a mes y en los años secos?
+\item ¿Qué tan correlacionadas están las sequías entre cuencas, y con El Niño--Oscilación del Sur (ENSO)?
+\item ¿Cuánta capacidad solar, eólica o firme haría falta para cubrir un año como 2024, y con qué
+  confiabilidad?
+\end{enumerate}
+
+\subsection{Términos}
+\emph{Caudal} ($Q$, m$^3$/s) es el volumen de agua que pasa por un punto del río cada segundo. La
+\emph{anomalía} de un día o de un mes es cuánto se aparta el caudal de lo normal para esa fecha del año; se
+calcula como $\log Q - \log(\text{normal})$, de modo que quita el ciclo estacional y deja solo lo que el año
+tiene de raro. Dos ríos son \emph{complementarios} si sus anomalías tienen correlación negativa: cuando uno
+viene bajo, el otro viene alto. Llamamos \emph{sequía} a un día o mes que cae en el 20~\% más bajo de su
+fecha del año; si dos ríos fueran independientes, la probabilidad de que B esté en sequía cuando A lo está
+sería 0,20. El \emph{factor de planta} (CF) es la fracción de su potencia nominal que una central entrega en
+promedio. Un \emph{gemelo} es aquí un modelo simple que convierte el caudal en la energía que la central
+habría producido.
+
+\subsection{Antecedentes}
+Sterl et al.\ \cite{sterl2026} modelaron la operación del sistema ecuatoriano y concluyeron que unos
+500~MW de eólica y otros 500~MW de solar reducirían en cerca de 90~\% la demanda no atendida en los años
+muy secos y evitarían en gran parte una repetición de la crisis de 2024, gracias a que el viento y
+el sol de los mejores sitios rinden más justamente en los meses secos. Nuestro trabajo es complementario:
+no simula la operación, sino que \emph{mide} con datos observados si las vertientes se compensan, y
+dimensiona el respaldo con un balance mensual sencillo y auditable.
+
+\section{Datos y método}
+
+\begin{table}[h]\centering\small
+\caption{Datos usados. Todos son públicos.}
+\begin{tabular}{p{4.0cm}p{7.2cm}p{2.9cm}}
+\toprule
+Fuente & Contenido & Scripts \\
+\midrule
+CENACE, informes anuales y operativos 2012--2025 \cite{cenace} & caudal mensual por central, energía, demanda servida, energía racionada & \texttt{f1a}--\texttt{f1f}, \texttt{f11} \\
+CELEC, páginas públicas «Gráficas de producción» \cite{celecsur,celec} & caudal, cota y energía diarios de Mazar, Molino, Sopladora, Minas San Francisco, Coca Codo, Agoyán y Manduriacu, 2010--2026 & \texttt{f6a}--\texttt{f6f} \\
+INAMHI, anuarios hidrológicos \cite{inamhi} & caudal mensual de 183 estaciones, 1994--2013 & \texttt{f7a}--\texttt{f7c} \\
+Sterl et al.\ 2026, insumos REVUB \cite{sterl2026data} & perfiles horarios solar y eólico del «mejor sitio» (MSR); caudales 2011--2024 & \texttt{f1a}, \texttt{f8b} \\
+NOAA CPC \cite{huang2017} & ONI y Niño~1+2 & \texttt{f4a}, \texttt{f7c} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Complementariedad y sequías.} Para cada pareja de ríos amazónico--pacífico se calcularon la
+correlación de los caudales (r crudo), la correlación de las anomalías y la probabilidad de sequía conjunta
+$P(\text{B seco}\mid\text{A seco})$ con el percentil 20 empírico de cada fecha del año. Los intervalos de
+confianza del 90~\% salen de un \emph{bootstrap} por años completos (2\,000 réplicas), que respeta la
+persistencia dentro de cada año; además se repitió todo quitando un año a la vez. Se hizo con tres
+muestras independientes: CENACE mensual, INAMHI mensual y CELEC diario.
+
+\textbf{Compensación.} En cada mes con déficit amazónico se calculó qué fracción del faltante cubre el
+excedente del Pacífico, primero en agua ponderada por la potencia instalada y después en energía.
+
+\textbf{Gemelos caudal--energía.} La energía mensual de cada central se modeló como
+\begin{equation}
+E_{\text{mes}} = k \sum_{\text{días}} \min(Q, Q_c)\cdot 24,
+\end{equation}
+donde $Q_c$ es un tope efectivo (la central no aprovecha el agua por encima de cierto caudal) y $k$ convierte
+agua en energía. Se calibraron con 2017--2021 y se validaron con 2022--2025; la regla de aceptación fijada
+de antemano fue un error mensual mediano menor a 10~\%. El tope se aplica \emph{día a día}: con promedios
+mensuales el vertimiento de los días muy lluviosos queda oculto.
+
+\textbf{Capacidad de respaldo.} El déficit de un mes es lo que le falta a la suma de las centrales para
+llegar a la mediana de ese mes del año (2017--2025). La capacidad necesaria para cubrirlo es
+$\text{déficit}/(\text{CF}\cdot\text{horas})$; se reporta el valor que alcanza en el 90~\% y en el 95~\% de
+los meses. Para la generación firme se tomó CF~$=0{,}90$; para la solar y la eólica, los factores de planta
+mensuales del «mejor sitio» de Sterl et al.
+
+\textbf{Reglas de trabajo.} Todas las reglas (métricas, umbrales, períodos) se escribieron en el diario del
+proyecto \emph{antes} de calcular; los cambios posteriores están declarados con su motivo. Cada número de
+este artículo sale de un script del repositorio, y los resultados se regeneran idénticos desde cero.
+
+\section{Resultados}
+
+\subsection{Las vertientes no son opuestas}
+En CENACE 2012--2025 la correlación de los caudales mensuales entre las centrales amazónicas y las del
+Pacífico va de $-0{,}03$ a $+0{,}48$; en el INAMHI 1994--2013, de $+0{,}03$ a $+0{,}69$. No hay ninguna
+pareja con correlación claramente negativa. Las temporadas de lluvia de ambas vertientes se solapan en buena
+parte del año, así que no se turnan.
+
+\subsection{Las sequías coinciden, sobre todo con el Pacífico sur}
+La Figura~\ref{fig:anom} muestra las anomalías diarias de 2023--2025. Mazar, Coca Codo y Minas San Francisco
+cayeron juntos en las dos crisis: octubre--diciembre de 2023 y agosto--diciembre de 2024. Manduriacu, en el
+Pacífico norte, se movió por su cuenta, pero en 2024 también estuvo bajo lo normal.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig1_es.pdf}
+\caption{Anomalías diarias de caudal (media móvil de 30 días). En rojo claro, los racionamientos de 2023 y
+2024. Fuente: CELEC, páginas públicas de producción.}
+\label{fig:anom}
+\end{figure}
+
+La Figura~\ref{fig:pares} resume la probabilidad de sequía conjunta:
+\begin{itemize}
+\item \textbf{Amazonía con Pacífico sur:} Mazar con Minas San Francisco, a escala diaria, $r=0{,}83$
+  (0,79--0,86) y $P=0{,}66$ (0,61--0,73); Paute con Jubones (INAMHI), $r=0{,}70$ y $P=0{,}50$ (0,24--0,77).
+  Son, en la práctica, la misma sequía.
+\item \textbf{Entre amazónicas:} Coca con Mazar, $r=0{,}57$ y $P=0{,}53$; Coca con Agoyán, $r=0{,}69$ y
+  $P=0{,}57$. Las grandes centrales del país fallan a la vez.
+\item \textbf{Amazonía con Pacífico norte:} Coca con Manduriacu, $r=0{,}19$ y $P=0{,}32$; Paute con
+  Daule-Peripa, $P=0{,}28$ (0,14--0,44). Casi independientes; en ningún caso opuestas.
+\end{itemize}
+Quitar cualquier año no cambia estas cifras de forma apreciable (Coca--Mazar: $r$ entre 0,55 y 0,59).
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig2_es.pdf}
+\caption{Probabilidad de que el río B esté en sequía (20~\% más bajo de su fecha) cuando el río A lo está,
+con intervalo de confianza del 90~\%. La línea punteada es lo esperable si fueran independientes.}
+\label{fig:pares}
+\end{figure}
+
+\subsection{ENSO explica poco en la Amazonía}
+Con desfases de 0 a 6 meses, la correlación de las anomalías amazónicas con el índice ONI o con Niño~1+2 no
+supera 0,25 en valor absoluto (Paute con ONI, $-0{,}25$). En el Pacífico norte el Niño costero sí pesa:
+Quevedo con Niño~1+2, $r=0{,}63$. Es decir, El Niño puede traer lluvia a la costa norte, pero eso no se
+traduce en una compensación sistemática de las sequías amazónicas.
+
+\subsection{Compensación: casi nula cuando más se necesita}
+En los meses de déficit amazónico fuerte, el excedente del Pacífico cubre en promedio el 6,4~\% del faltante
+de agua ponderado por potencia; la mediana es 0~\%, porque en la mayoría de esos meses el Pacífico tampoco
+tiene excedente. En energía, Minas San Francisco y Manduriacu cubren el 4--7~\% del déficit amazónico
+2017--2025 y menos de 1~\% en 2024.
+
+\subsection{El faltante de 2024 y los racionamientos}
+Los gemelos de Paute (error de validación 6,5~\%) y de Agoyán (6,2~\%) pasaron la prueba. El de Coca Codo no
+(18,6~\%): en 2021 y 2025 la central estuvo casi parada con agua de sobra (paradas atribuidas a la erosión del río
+Coca y a los sedimentos), y desde 2022 produce más con el mismo caudal. Por eso Coca se trató con dos supuestos que
+acotan su pérdida en sequía; en los meses secos su relación energía/caudal es estable (3,8--3,9~MW por
+m$^3$/s). San Francisco se sumó como cascada de Agoyán, con 1,29 veces su energía, la razón histórica según
+CENACE.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig3_es.pdf}
+\caption{Déficit mensual de cada central frente a la mediana de su mes, caso central. En las crisis de
+2023 y 2024 caen todas a la vez.}
+\label{fig:def}
+\end{figure}
+
+El faltante de 2024 fue de 2\,030 a 3\,400~GWh según el supuesto; sumando directamente la energía
+observada sale 2\,533~GWh, dentro del rango (Figura~\ref{fig:def}). CENACE reporta 1\,922,69~GWh de energía
+racionada en 2024 (16--30 de abril y 22 de septiembre--19 de diciembre): entre el 57 y el 95~\% del faltante
+hidroeléctrico amazónico se tradujo en cortes. En 2023 el faltante fue de 1\,200--1\,500~GWh pero el
+racionamiento solo de 130~GWh (9--11~\%): ese año la térmica y la importación alcanzaron; en 2024 no.
+
+\subsection{Capacidad de respaldo}
+
+\begin{table}[h]\centering\small
+\caption{Capacidad para cubrir el déficit amazónico, 2017--2025. El rango cubre los supuestos de Coca Codo y
+un cambio de $\pm$20~\% en el tope $Q_c$ de los gemelos. Solar y eólica: piso (ver Limitaciones).}
+\begin{tabular}{p{3.6cm}cccc}
+\toprule
+Recurso & \shortstack{9 de cada\\10 meses} & \shortstack{19 de cada\\20 meses} & \shortstack{Cubre 2024\\con 1\,000~MW} & \shortstack{Cubre 2024\\con 2\,000~MW} \\
+\midrule
+Firme (CF 0,90) & 200--420 MW & 380--600 MW & 100~\% & 100~\% \\
+Eólica, mejor sitio & 370--790 MW & 760--1\,050 MW & 80--93~\% & 100~\% \\
+Mitad solar, mitad eólica & 550--1\,120 MW & 1\,070--1\,480 MW & 66--82~\% & 89--100~\% \\
+Solar, mejor sitio & 1\,000--2\,070 MW & 1\,830--2\,570 MW & 39--57~\% & 71--86~\% \\
+\bottomrule
+\end{tabular}
+\label{tab:mw}
+\end{table}
+
+La Tabla~\ref{tab:mw} y la Figura~\ref{fig:mw} dan el resultado. La capacidad firme necesaria equivale al
+6--12~\% de la demanda media servida en 2024 (3\,392~MW). La eólica de los mejores sitios rinde por MW unas
+2,5 veces más que la solar para este fin, porque su producción sube en los meses secos de la Amazonía. Con
+1\,000~MW de mezcla solar-eólica se habría cubierto el 66--82~\% del faltante de 2024, en el mismo orden
+que lo calculado por Sterl et al.\ con un modelo de operación \cite{sterl2026}. Cambiar la definición de
+«normal» (media en vez de mediana, o 2017--2023 en vez de 2017--2025) mueve estas cifras menos de 16~\%.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig4_es.pdf}
+\caption{Rango de capacidad necesaria según el recurso. Barra oscura: 90~\% de los meses; clara: 95~\%.}
+\label{fig:mw}
+\end{figure}
+
+\section{Discusión}
+Para la planificación, el resultado más importante es negativo: \textbf{no hay una vertiente de respaldo}.
+El Pacífico sur se seca con la Amazonía, y el Pacífico norte es independiente pero tiene poca potencia
+instalada y poca regulación. El respaldo tiene que venir de otra fuente: generación firme, importación o
+solar y eólica en sitios elegidos por su complementariedad estacional, no por su promedio anual. La
+diferencia entre 2023 y 2024 muestra que el margen térmico y de importación existente cubre un año seco
+moderado, pero no uno severo.
+
+\section{Limitaciones}
+\begin{itemize}
+\item \textbf{Solar y eólica:} los perfiles de Sterl et al.\ repiten un mismo año climatológico; no tienen
+  variación entre años. Los MW solares y eólicos suponen que el sol y el viento no fallan en un año seco y
+  que la energía es intercambiable dentro del mes, sin restricciones horarias ni almacenamiento: son un
+  \emph{piso}. Los datos de viento satelitales de NASA POWER no sirven en los Andes (Villonaco: CF 0,05
+  frente a $\sim$0,5 real).
+\item \textbf{Gemelos:} el de Paute usa el caudal que llega a Molino, ya regulado por Mazar; es un modelo de
+  la operación histórica, no un gemelo físico. Su tope $Q_c$ está mal determinado por los datos (variarlo
+  $\pm$20~\% mantiene el error de validación bajo 10~\%), de ahí la banda. El de Coca Codo no pasó su prueba.
+\item \textbf{Cobertura:} 9 años (2017--2025); el valor de 19 de cada 20 meses depende de pocos meses, casi
+  todos de 2024. No se incluyeron Daule-Peripa, Toachi-Pilatón ni Delsitanisagua por falta de energía
+  diaria pública, y San Francisco entra por proporción con Agoyán.
+\item \textbf{Demanda:} la demanda publicada por CENACE cambia de definición entre años (nacional o con
+  exportaciones); solo se usó a escala mensual.
+\item Algunas decisiones se tomaron después de ver los datos (forma diaria del gemelo, supuestos de Coca,
+  exclusión de meses con paradas); todas están declaradas en el diario.
+\end{itemize}
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Las vertientes amazónica y del Pacífico \textbf{no se compensan}: sus caudales no tienen correlación
+  negativa y el Pacífico cubre menos del 7~\% del faltante amazónico, menos del 1~\% en 2024.
+\item Las sequías de las grandes centrales amazónicas y del Pacífico sur \textbf{ocurren juntas}; el
+  Pacífico norte es casi independiente. ENSO explica poco la variación mensual en la Amazonía.
+\item El faltante hidroeléctrico amazónico de 2024 fue de 2\,030 a 3\,400~GWh, y entre el 57 y el 95~\% se
+  convirtió en racionamiento.
+\item Cubrirlo en 9 de cada 10 meses requiere 200--420~MW firmes, o como mínimo 370--790~MW eólicos o
+  550--1\,120~MW de mezcla solar-eólica en los mejores sitios. El siguiente paso es medir la variación entre
+  años del viento andino y conseguir del INAMHI las series largas del Coca y del Paute.
+\end{enumerate}
+
+\section*{Contribuciones y uso de inteligencia artificial}
+El autor planteó el problema y sus preguntas, fijó las reglas de trabajo (solo datos públicos, ningún número
+sin script, pre-registro, auditoría independiente), autorizó las fuentes, puso el criterio de ingeniería y
+revisó el resultado. Claude (Anthropic, claude-opus-5-5) hizo la búsqueda de fuentes y literatura, la
+extracción y verificación de datos, el código, el cálculo en GitHub Actions y la redacción. Gemini Hydrogen
+(Google) auditó el trabajo de forma independiente: confirmó 15 de 25 afirmaciones, confirmó 10 con reservas y
+señaló 4 hallazgos mayores y 2 menores; todos se atendieron y las cifras de este artículo son las corregidas
+(\texttt{AUDITORIA-GEMINI-2026-12-13.md} y \texttt{RESPUESTA-AUDITORIA.md} en el repositorio). El autor es
+responsable del contenido. Ningún modelo de IA figura como autor.
+
+\section*{Datos y código}
+Repositorio \href{https://github.com/luiscampozano/unsolved-problems}{\texttt{luiscampozano/unsolved-problems}},
+carpeta \path{problems/hydro-complementarity-ecuador}: datos crudos públicos, scripts, diario con los
+pre-registros, revisión interna, guía de auditoría, auditoría y respuesta. Las figuras se generan con
+\path{papers/complementariedad-hidrologica-ecuador/make_figures.py}. No se usaron datos privados.
+
+\begin{thebibliography}{99}\small
+\bibitem{sterl2026} S. Sterl, L.~E. Pineda, T. Mast, Y. Rodríguez, P. Muñoz, W. Thiery. Variable renewables fortify Ecuador's power system against recurrences of drought-driven energy crises. \emph{Nature Water} 4(5):571--585, 2026. doi:10.1038/s44221-026-00617-w.
+\bibitem{sterl2026data} S. Sterl. REVUB model input for the paper ``Variable renewables fortify Ecuador's power system against recurrences of drought-driven energy crises''. Zenodo, 2026. doi:10.5281/zenodo.18268875.
+\bibitem{cenace} CENACE (Operador Nacional de Electricidad). \emph{Informe Anual} e \emph{Informe Operativo Anual}, 2012--2025. \url{https://www.cenace.gob.ec}.
+\bibitem{celecsur} CELEC EP. Gráficas de producción, Unidad de Negocio CELEC Sur. \url{https://generacioncsr.celec.gob.ec/graficasproduccion/}. Consultado en diciembre de 2026.
+\bibitem{celec} CELEC EP. Gráficas de producción CELEC. \url{https://generacioncsr.celec.gob.ec/graficasproduccionCELEC/index.html}. Consultado en diciembre de 2026.
+\bibitem{inamhi} INAMHI. \emph{Anuarios hidrológicos}, 1994--2013. Biblioteca virtual, \url{https://www.inamhi.gob.ec/biblioteca/}.
+\bibitem{huang2017} B. Huang et al. Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): upgrades, validations, and intercomparisons. \emph{J.\ Climate} 30:8179--8205, 2017. doi:10.1175/JCLI-D-16-0836.1.
+\end{thebibliography}
+\end{document}

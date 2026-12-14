@@ -20,7 +20,8 @@ Se aceptan los cuatro hallazgos mayores y los dos menores. Al corregir el hallaz
 
 | # | Antes | Después |
 |---|---|---|
-| A1–A2 | sin cambio | sin cambio (r crudo) |
+| A1 r crudo CENACE | −0,16 a +0,39 | −0,03 a +0,48 (por R1b: los ceros previos a la operación distorsionaban la correlación; corrección hecha el 2026-12-13 en la sesión 7, al preparar el paper) |
+| A2 r crudo INAMHI | +0,03 a +0,69 | sin cambio |
 | B1 Paute × Jubones | P = 0,57 | P = 0,50 (0,24–0,77); r anom 0,70; r anom log 0,78 |
 | Amazonía × Minas SF (f4a) | r anom 0,42–0,72; P 0,16–0,50 | r anom 0,35–0,84; P 0,42–0,83 |
 | Amazonía × Daule-Peripa (f4a) | P 0,00–0,14 ("Daule casi nunca seco cuando la Amazonía lo está") | P 0,28–0,54 (IC inferior 0,14–0,35); r anom −0,04 a 0,08. **Daule no compensa**: casi independiente, en todo caso levemente acompañante |
