@@ -61,14 +61,22 @@ def coeficientes(Z, suelo):
     return FA[suelo][i], FD[suelo][i], FS[suelo][i]
 
 
-def espectro_nec15(T, Z, suelo, region):
-    """Espectro elástico de diseño NEC-15 (fracción de g), 5 % de amortiguamiento."""
+def espectro_nec15(T, Z, suelo, region, rama_t0=False):
+    """Espectro elástico de diseño NEC-15 (fracción de g), 5 % de amortiguamiento.
+
+    Por defecto, techo plano desde T = 0 (modo fundamental, sección 3.3.1).  La NEC define además una
+    rama ascendente Sa = Z Fa [1 + (eta-1) T/T0] para T <= T0 = 0.10 Fs Fd/Fa, pero "para análisis
+    dinámico y, únicamente para evaluar la respuesta de los modos de vibración diferentes al modo
+    fundamental".  rama_t0=True la aplica (análisis de sensibilidad pedido por la auditoría)."""
     T = np.asarray(T, dtype=float)
     Fa, Fd, Fs = coeficientes(Z, suelo)
     eta = ETA[region]
     r = 1.5 if suelo == "E" else 1.0
     Tc = 0.55 * Fs * Fd / Fa
     Sa = np.where(T <= Tc, eta * Z * Fa, eta * Z * Fa * (Tc / np.maximum(T, 1e-9)) ** r)
+    if rama_t0:
+        T0 = 0.10 * Fs * Fd / Fa
+        Sa = np.where(T <= T0, Z * Fa * (1 + (eta - 1) * T / T0), Sa)
     return Sa
 
 

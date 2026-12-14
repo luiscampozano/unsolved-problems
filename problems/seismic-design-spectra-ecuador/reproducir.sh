@@ -13,5 +13,6 @@ python3 scripts/f1b_control_sensores.py >/dev/null 2>&1; chk "F1b 48 registros v
 python3 scripts/f3_analisis.py >/dev/null 2>&1; chk "F3 resumen generado" '[ -s results/f3_resumen.json ]'
 chk "S1 ningún registro verificable supera la NEC" 'python3 -c "import json,sys;r=json.load(open(\"results/f3_resumen.json\"));sys.exit(0 if r[\"S1\"][\"pendiente\"][\"frac_R_mayor_1\"]==0 else 1)"'
 chk "S3 mejor GMPE de interfase = BC Hydro" 'grep -q "AbrahamsonEtAl2015SInter" <(python3 -c "import json;print(json.load(open(\"results/f3_resumen.json\"))[\"S3_mejor_por_tipo\"][\"interfase\"])")'
+python3 scripts/f3b_sensibilidad_t0.py >/dev/null; chk "F3b rama T0 no cambia S1" 'python3 -c "import json,sys;r=json.load(open(\"results/f3b_t0.json\"))[\"verificables_pendiente\"];sys.exit(0 if r[\"frac_R_t0_mayor_1\"]==0 and abs(r[\"max_R_t0\"]-r[\"max_R\"])<1e-12 else 1)"'
 python3 scripts/f4_figuras.py >/dev/null 2>&1; chk "F4 figuras" '[ $(ls figuras/*.png | wc -l) -ge 4 ]'
 echo "checks OK=$ok FALLAS=$falla"; [ $falla -eq 0 ] && echo "TODO OK"

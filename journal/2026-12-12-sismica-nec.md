@@ -725,3 +725,15 @@ Las GMPE modernas predicen un ρ mediano de 1,55 para los registros verificables
 
   Conclusión: el borrador usa un **Z propio de cada sitio** (no por zonas) y tablas Fa/Fd/Fs nuevas. **Sin el texto completo no se puede calcular para nuestras estaciones** (Otavalo, Arenillas, etc.).
 - **Lo que de verdad falta** para cerrar la pregunta central no es la norma, sino los **registros de campo cercano** de la RENAC y **metadatos correctos** de la red EC.
+
+### 9.8 Auditoría de Gemini Hydrogen, parte recibida (2026-12-13, 19:00)
+
+- **Lo que llegó:** un archivo cortado en el punto 11 de la tabla de afirmaciones; falta el resto y el resumen.
+- **Cómo auditó:** Gemini no pudo correr `reproducir.sh`, porque le faltaba disco para instalar ObsPy y OpenQuake. Sí corrió `v01_v02_pruebas.py` (TODO OK) y verificó los números contra los archivos de resultados.
+- **Puntos 1–3 y 5–11:** correctos.
+- **Punto 4, calificado "incorrecto":** el código omitía la rama ascendente T ≤ T0. **Respuesta:**
+  - la NEC (sección 3.3.1) la limita "únicamente para evaluar la respuesta de los modos de vibración diferentes al modo fundamental", así que omitirla para comparar con registros es defendible;
+  - pero tenía que decirse y medirse. Se añadió la opción `rama_t0` en `src/nec.py` y el script `scripts/f3b_sensibilidad_t0.py`;
+  - **resultado:** el espectro de diseño baja hasta un 36 % en 0,05 y 0,1 s (76 de 382 pares verificables afectados), pero el máximo de R (0,0064 en verificables; 1,12 en no verificables) y la fracción de superaciones no cambian;
+  - se añadió al paper (ES/EN), a `REVIEW.md` (fila 11) y como comprobación en `reproducir.sh`.
+- **Pendiente:** el resto del informe.

@@ -15,6 +15,7 @@ Esta revisión busca cómo podría estar mal cada afirmación. Para cada una ind
 | 7 | BC Hydro es la mejor para interfase y Montalva 2017 para intraplaca | LLH medio | El ranking puede cambiar con otras estaciones; la diferencia entre BC Hydro y Kuehn 2020 es pequeña (1,83 frente a 2,18) |
 | 8 | Arteta 2021 compensa sesgos opuestos según el periodo | Sesgo de −2 en periodos cortos y +2 en largos | La variante con Vs30 de OpenQuake podría no ser la del artículo. Arteta 2021 usa datos del IG-EPN, así que **tampoco es una prueba independiente** (Mak et al. 2017). Lo que se reporta es el comportamiento de la implementación |
 | 9 | Los datos no apoyan η costa < η sierra | ρ costa 1,33 frente a sierra 1,20 | La forma de sismos individuales no es la del espectro de peligro uniforme. **No se afirma que η esté mal**; solo que estos datos no lo sostienen |
+| 11 | El espectro de la NEC usa el techo plano desde T = 0 | La NEC limita la rama ascendente T ≤ T0 a los modos superiores en análisis dinámico (sección 3.3.1) | La auditoría de Gemini (punto 4) lo señaló. Se añadió `rama_t0` y la sensibilidad `f3b`: baja el espectro hasta un 36 % en 0,05–0,1 s, pero no cambia el máximo ni la fracción de superaciones |
 | 10 | Sin datos verificables M > 6,2 | Pedernales en OTAV no pasa F1b | La regla de 0,8–1,25 es nuestra. Si se relajara, entrarían más registros, pero con escala incierta |
 
 **Pruebas de sabotaje hechas:** el control F1b detectó solo el error de ganancia de ARNL, que no se había buscado expresamente.
