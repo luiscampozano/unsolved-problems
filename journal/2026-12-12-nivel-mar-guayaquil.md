@@ -700,3 +700,18 @@ Mediana vertical por zona, en mm/año, **relativa al núcleo urbano coherente**:
 - **Reproducción en GitHub Actions** (corrida 49323231931, máquina limpia, desde los datos crudos y el Release): **23/23 archivos idénticos**, 0 diferencias.
 - **Prueba de sabotaje:** en una copia aparte del proyecto se subió +300 mm un solo mes de La Libertad (2010-01). El verificador marcó como `DIFIERE` los 4 archivos que recalcula `f1_tendencias.py` (tendencias, anomalías, eventos, escalones). La verificación detecta cambios en los datos.
 - Prompt de auditoría para Gemini Hydrogen guardado en el proyecto de Claude (`claude/prompt-gemini-auditoria-nivel-mar.md`).
+
+### Pre-registro v8 (escrito antes de calcular, sesión 5)
+**A. Transferencia armónica (sensibilidad de F4b; la principal sigue siendo la lineal v5)**
+1. Con UTide se ajustan constantes armónicas de Guayaquil-Río a partir de las pleamares y bajamares predichas por el INOCAR del 26-oct al 19-nov (tiempos irregulares).
+   - Componentes: M2, S2, N2, K1, O1, M4, MS4, MN4, M6. Las de aguas someras (M4, MS4, MN4, M6) se incluyen porque el estuario deforma la onda.
+2. **Validación** con los extremos del 20-nov al 13-dic. Se predice la serie a 1 minuto, se toman sus extremos y se emparejan (±2 h). Se reportan el error cuadrático medio y el máximo, en altura y en hora, igual que la lineal.
+3. Si el error de pleamares baja del de la lineal (18 cm), se recalculan los días por año con H_GYE = H_astro,GYE(t) + c·anomalía_LL(t − 3,5 h) y c = 1, como **variante reportada junto a la principal**. No reemplaza a la principal.
+4. **Límite declarado:** 7 semanas no separan K2 de S2 ni P1 de K1. Las constantes valen solo para reproducir la tabla del INOCAR, no son un análisis armónico oficial.
+
+**B. Discrepancia con el ERFEN (descriptivo):** para agosto de 2026 en La Libertad se calculan:
+- media mensual menos la climatología 1993–2024 del mismo mes, sin quitar la tendencia;
+- máximo de la media diaria menos esa climatología;
+- lo mismo con la tendencia quitada (M4).
+
+El objetivo es ver qué definición se acerca a los 40 cm reportados.
