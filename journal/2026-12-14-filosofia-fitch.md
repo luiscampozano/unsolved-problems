@@ -452,3 +452,24 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 **Desviaciones respecto del pre-registro:**
 - `z3/fan_global.py` no estaba previsto. Surgió de la observación sobre el modelo de Fan y se declara como añadido después de ver un resultado.
 - La aproximación de S-CART se declara como tal.
+
+## 14. F4 — Salidas, segunda tanda, y primeras venganzas (17:30–17:35)
+
+**Archivos:** `lean/Fitch/Venganzas.lean`, `lean/Fitch/Estable.lean`, `lean/Fitch/Paraconsistente.lean` (generado), `z3/paraconsistente.py` y `resultados/paraconsistente.json`.
+
+**Fórmulas de Wójcik cotejadas sobre la imagen del PDF** (pp. 481–482): (SK) □φ → ◇Kφ y (LSK) (φ ∧ ◇□φ) → ◇Kφ. La extracción de texto perdía el □. Se actualiza `textos/citas.md`.
+
+| Resultado | Qué dice | Teorema |
+|---|---|---|
+| **D6: el argumento de Williamson (2000) es válido** | Si TKP se aplica a p ∧ (Kp → En) y a p ∧ (Kp → ¬En), con En rígida, no hay verdades desconocidas. Sin lógica clásica | `williamson_valido` |
+| **La réplica de Tennant funciona en la versión semántica** | Si En es rígida, una de las dos conjunciones nunca es cartesiana. **Usa el tercero excluido sobre En**: es aceptable para un intuicionista si En es decidible ("n es par" lo es) | `tennant_replica` |
+| **Punto de elección (c) en D6 [interpretación]** | El veredicto depende de qué significa "cartesiana": consistencia **lógica** (entonces Williamson gana, porque "n es impar" no es una contradicción lógica) o consistencia **necesaria o metafísica** (entonces gana Tennant). El computador muestra que ambos argumentos son válidos; la disputa es por la definición | — |
+| **D7: Brogaard y Salerno (2002) es válido** | Con SKP (p ↔ ◇Kp) para p y para Kp, y KK (K transitivo), no hay verdades desconocidas. Kp es cartesiana si p lo es (con KK), así que la restricción de Tennant **no** bloquea este argumento: lo bloquea rechazar la mitad ◇Kp → p (SKP es más fuerte que TKP). A Dummett lo alcanza si Kp cuenta como "básico" | `brogaard_salerno`, `kp_cartesiana_si_p` |
+| **S-TIP (Linsky)** | En una semántica de mundos posibles, si el nivel 0 incluye todos los conjuntos de mundos, la cognoscibilidad de nivel 1 colapsa en la omnisciencia de K₁. La salida por tipos necesita proposiciones hiperintensionales o un nivel 0 restringido, que es la salida de Fan con otro nombre [interpretación] | `tipos_colapso_extensional` |
+| **S-KVA (Kvanvig)** | Rigidizar "nadie sabe" al mundo actual vuelve sabible la oración de Moore, pero saberla es trivial (se sabe en todo mundo, sin evidencia), igual que con Edgington | `kvanvig_rigidizada` |
+| **S-STA (Wójcik, LSK)** | Corrección de su condición de marco (Prop. 6.1, una dirección): en todo marco que la cumple, LSK vale para toda proposición. Modelo de 2 mundos con LSK, K factivo, ◇ reflexivo y una verdad desconocida (D1). Lo que LSK excluye: una verdad desconocida no puede ser "posiblemente necesariamente desconocida" | `lsk_de_condicion`, `lsk_nono`, `lsk_moore` |
+| **S-PAR (Beall), hallazgo** | En la **LP estándar de 3 valores** (y en toda cadena donde solo ⊥ es no designado), con A–D y KP, **no puede haber una verdad no contradictoria que no se sepa**: toda verdad queda al menos designadamente sabida. La causa es general y no usa A, B ni lógica clásica: KP y ◇⊥ = ⊥ implican que si Kp no vale en ningún punto, p tampoco. En cadenas de 5 o más valores con 2 o más valores no designados sí hay verdades desconocidas (Lean certifica el modelo de 5 valores). Es decir: la salida paraconsistente funciona, pero **no en la LP mínima**; necesita una lógica con más de un grado de falsedad | `kp_sin_ignorancia_total`, `cert_paraconsistente`; Z3 para el resto |
+
+**Desviaciones:**
+- La búsqueda paraconsistente recorre cadenas de 3 a 9 valores en vez de solo LP. Se decidió después de ver que LP daba "unsat" y se declara.
+- Que no exista modelo en LP (para todo N con d = 1) lo dice Z3 y lo explica el teorema general `kp_sin_ignorancia_total`. No hay un certificado de Lean caso por caso.

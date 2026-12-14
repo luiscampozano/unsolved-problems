@@ -38,3 +38,14 @@ Fitch.Salidas.fanG_reflexiva
 Fitch.Salidas.fanG_clausuras
 Fitch.Salidas.fanG_kp_global
 Fitch.Salidas.fanG_no_omni
+Fitch.Venganzas.williamson_valido
+Fitch.Venganzas.tennant_replica
+Fitch.Venganzas.brogaard_salerno
+Fitch.Venganzas.kp_cartesiana_si_p
+Fitch.Venganzas.tipos_colapso_extensional
+Fitch.Venganzas.kvanvig_rigidizada
+Fitch.General.kp_sin_ignorancia_total
+Fitch.Estable.lsk_de_condicion
+Fitch.Estable.lsk_moore
+Fitch.Estable.lsk_nono
+Fitch.Paraconsistente.cert_paraconsistente

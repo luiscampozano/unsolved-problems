@@ -4,12 +4,18 @@
  "name": "Fitch",
  "isModule": false,
  "importArts":
- {"Fitch.Salidas":
+ {"Fitch.Venganzas":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Venganzas.olean"]],
+  "Fitch.Salidas":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Salidas.olean"]],
+  "Fitch.Paraconsistente":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Paraconsistente.olean"]],
   "Fitch.Kripke":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Kripke.olean"]],
   "Fitch.General":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/General.olean"]],
+  "Fitch.Estable":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Estable.olean"]],
   "Fitch.Contramodelos":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Contramodelos.olean"]],
   "Fitch.Basico":

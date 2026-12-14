@@ -38,3 +38,14 @@
 'Fitch.Salidas.fanG_clausuras' depends on axioms: [propext]
 'Fitch.Salidas.fanG_kp_global' depends on axioms: [propext]
 'Fitch.Salidas.fanG_no_omni' depends on axioms: [propext]
+'Fitch.Venganzas.williamson_valido' does not depend on any axioms
+'Fitch.Venganzas.tennant_replica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.Venganzas.brogaard_salerno' does not depend on any axioms
+'Fitch.Venganzas.kp_cartesiana_si_p' does not depend on any axioms
+'Fitch.Venganzas.tipos_colapso_extensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fitch.Venganzas.kvanvig_rigidizada' does not depend on any axioms
+'Fitch.General.kp_sin_ignorancia_total' depends on axioms: [propext, Quot.sound]
+'Fitch.Estable.lsk_de_condicion' does not depend on any axioms
+'Fitch.Estable.lsk_moore' does not depend on any axioms
+'Fitch.Estable.lsk_nono' does not depend on any axioms
+'Fitch.Paraconsistente.cert_paraconsistente' depends on axioms: [propext]

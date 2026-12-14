@@ -1,7 +1,7 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["fb0754ffc896dfed.olean"],
+ {"o": ["ca2b6f44544d0600.olean"],
   "m": false,
   "i": "2c6e05da2b942c02.ilean",
   "c": "77d46bdc23d3ebad.c"},
@@ -16,7 +16,7 @@
      [["Fitch.Kripke transitive imports (legacy)", "00000000000006bb"],
       ["Fitch.Kripke:importAllArts", "0b25a1b71828b176"],
       ["Fitch.General transitive imports (legacy)", "00000000000006bb"],
-      ["Fitch.General:importAllArts", "5d31dbe09c392e9d"],
+      ["Fitch.General:importAllArts", "776cf11ddda8837f"],
       ["Fitch.Contramodelos transitive imports (legacy)", "00000000000006bb"],
       ["Fitch.Contramodelos:importAllArts", "36e370dac21c0d19"]]]]],
   ["libs",
@@ -33,4 +33,4 @@
   ["Module.name: Fitch.Salidas", "91f0423152c81657"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "0c34acf6033918e2"}
+ "depHash": "507f8d9bb867dced"}

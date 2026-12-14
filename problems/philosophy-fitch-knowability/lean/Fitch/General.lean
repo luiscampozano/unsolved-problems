@@ -90,4 +90,18 @@ theorem fitch_factividad_restringida (K Dx : Pr W → Pr W) (hA : A K) (hB : Bme
   rw [hv] at h
   exact hDB w h
 
+/-- **Explica el resultado de la salida paraconsistente** (`z3/paraconsistente.py`): sin usar
+(A), (B) ni la lógica clásica, KP y ◇⊥ = ⊥ implican que ninguna verdad está **del todo** fuera
+del conocimiento: si Kp no vale en ningún punto, p tampoco. En la Lógica de la Paradoja (LP),
+donde "designado" es "distinto de ⊥", esto dice que toda verdad queda (al menos) designadamente
+sabida. Por eso la salida paraconsistente solo da verdades desconocidas en álgebras con más
+valores no designados que ⊥. -/
+theorem kp_sin_ignorancia_total (K Dx : Pr W → Pr W) (hDB : DiaBot Dx) (hKP : KP K Dx)
+    (p : Pr W) (hK : ∀ v, ¬ K p v) : ∀ w, ¬ p w := by
+  intro w hp
+  have hvac : K p = bot := funext fun v => propext ⟨fun h => hK v h, fun h => h.elim⟩
+  have h := hKP p w hp
+  rw [hvac] at h
+  exact hDB w h
+
 end Fitch.General

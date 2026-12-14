@@ -34,7 +34,7 @@ Las citas indirectas son el punto débil de la fidelidad. Un filósofo con acces
 | S-CART | Cartesiana (Tennant 1997, cap. 8) | TKP: p → ◇Kp, solo si p es cartesiana ("Kp no es demostrablemente inconsistente") | SEP §5.1 | INDIRECTA |
 | S-BAS | Básica (Dummett 2001) | p ↔ ◇Kp, solo si p es básica; la verdad de los compuestos se define por inducción | SEP §5.2 | INDIRECTA |
 | S-EDG | Actualidad (Edgington 1985) | EKP: Ap → ◇KAp, con A el operador "en lo actual" | SEP §4.1 | INDIRECTA |
-| S-STA | Estable (Artemov y Protopopescu 2013; Wójcik 2026) | LSK, cognoscibilidad localmente estable. La fórmula exacta se cotejará en el PDF de Wójcik (LLP), Def. 6.2 y §6 | Wójcik 2026, §6 | DIRECTA (pendiente de transcribir) |
+| S-STA | Estable (Artemov y Protopopescu 2013; Wójcik 2026) | (SK) □φ → ◇Kφ (p. 481); (LSK) (φ ∧ ◇□φ) → ◇Kφ (p. 482); condición de marco de la Prop. 6.1(b): ∀x, y (x R□ y → ∃a (x R□ a ∧ ∀b (a R_K b → (y R□ b ∨ b = x)))) | Wójcik 2026, *LLP* 35, pp. 481–483, cotejado sobre la imagen del PDF | DIRECTA |
 | S-FAN | Instanciación restringida (Fan 2026) | Sistema S′: la regla ∀E′ solo instancia con fórmulas "especiales", hechas de variables con ¬ y K. El dominio de proposiciones está cerrado bajo complemento relativo y bajo m_K, pero no bajo m_□ ni ∩ ni ∪. Contramodelo de 3 estados | Fan 2026, arXiv:2611.29149, §3 | DIRECTA |
 | S-DIN | Dinámica (van Benthem 2004; Balbiani et al. 2008) | "Sabible" = "sabido después de algún anuncio público verdadero". La oración de Moore p ∧ ¬Kp se vuelve falsa al anunciarse | Balbiani et al. 2008, *RSL* 1:305–334, introducción (copia abierta en pure.uva.nl) | DIRECTA (introducción) |
 | S-KVA | Falacia modal (Kvanvig 2006) | Kp se lee ∃x∃t Kxpt, no rígido | SEP §4.3 | INDIRECTA |
