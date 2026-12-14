@@ -19,3 +19,22 @@
 'Fitch.Contramodelos.cert_sin_D' depends on axioms: [propext]
 'Fitch.Contramodelos.cert_sin_KP' depends on axioms: [propext]
 'Fitch.Contramodelos.cert_sin_CL' depends on axioms: [propext]
+'Fitch.Salidas.int_williamson_iv' depends on axioms: [propext]
+'Fitch.Salidas.percival' depends on axioms: [propext, Quot.sound]
+'Fitch.Salidas.fan_kp_en_s' depends on axioms: [propext]
+'Fitch.Salidas.fan_no_omni_en_s' depends on axioms: [propext]
+'Fitch.Salidas.fan_moore' depends on axioms: [propext]
+'Fitch.Salidas.fan_clausuras' depends on axioms: [propext]
+'Fitch.Salidas.fan_no_interseccion' depends on axioms: [propext]
+'Fitch.Salidas.fan_kp_no_global' depends on axioms: [propext]
+'Fitch.Salidas.din_hechos_aprendibles' does not depend on any axioms
+'Fitch.Salidas.din_moore_no_aprendible' does not depend on any axioms
+'Fitch.Salidas.din_kp_irrestricta_falla' does not depend on any axioms
+'Fitch.Salidas.edg_ekp' does not depend on any axioms
+'Fitch.Salidas.edg_nono' does not depend on any axioms
+'Fitch.Salidas.tennant_tkp' does not depend on any axioms
+'Fitch.Salidas.tennant_moore_no_cartesiana' does not depend on any axioms
+'Fitch.Salidas.fanG_reflexiva' does not depend on any axioms
+'Fitch.Salidas.fanG_clausuras' depends on axioms: [propext]
+'Fitch.Salidas.fanG_kp_global' depends on axioms: [propext]
+'Fitch.Salidas.fanG_no_omni' depends on axioms: [propext]

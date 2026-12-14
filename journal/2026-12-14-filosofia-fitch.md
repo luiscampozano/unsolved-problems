@@ -435,3 +435,20 @@ Cualquier cambio se registra con fecha como desviación.
 - Para escapar de Fitch hay que renunciar a una de estas cuatro: distribución (A), factividad del no-saber (B⁻), cognoscibilidad irrestricta (KP) o lógica clásica (CL).
 - La quinta pieza, ◇⊥ = ⊥, es prácticamente intocable.
 - Las salidas de la literatura (§1.3) caen en ese menú: restringir KP (Tennant, Dummett, Fan, estable), abandonar CL (intuicionista), debilitar la explosión (paraconsistente: ataca el paso 6, que en S2 vive en B⁻ con lógica clásica) o reinterpretar K y ◇ (actualidad, dinámica, capacidad). Eso se verifica en F4.
+- **Confirmación en Actions:** la corrida 49408584051 (F3) pasó lean, z3 e isabelle (esta última vacía todavía), con 3 máquinas a la vez. Las dos corridas anteriores fallaron solo en el paso de Isabelle con la carpeta vacía; ya está corregido.
+
+## 13. F4 — Salidas, primera tanda (17:20–17:30)
+
+Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cada teorema están en `resultados/axiomas.txt`.
+
+| Salida | D1: ¿KP (en su forma) es compatible con NonO? | Otros resultados | Teoremas |
+|---|---|---|---|
+| **S-INT** (intuicionista) | **Sí**, si la no omnisciencia se escribe ¬∀p (p → Kp): la cadena de Heyting de 3 elementos cumple A, B, C, D y KP, y la omnisciencia falla. **No**, si se escribe ∃p (p ∧ ¬Kp) (§12, hallazgo 1) | **Venganza de Percival verificada:** con KP y sin lógica clásica, ¬(¬Kp ∧ ¬K¬p) (sin `Classical.choice`). **Réplica de Williamson (iv)** ¬∀p (Kp ∨ K¬p): se cumple en el mismo modelo | `percival`, `int_williamson_iv`, `Contramodelos.cert_sin_CL` |
+| **S-FAN** (instanciación restringida) | **Sí.** Primera verificación por máquina del contramodelo de 3 estados de Fan (2026, §3), transcrito literalmente: en s vale KP para todo X de P y falla la omnisciencia; la oración de Moore no está en P; P está cerrado bajo complemento y K, y no bajo intersección | **Observación no pre-registrada:** en el modelo de Fan, KP vale **solo en s** y no en t ni en u (desde ellos no hay nada posible). Fan afirma la consecuencia local ("at s"), así que no es un error suyo, pero el modelo no sirve si KP se toma como axioma global. **Z3 encontró otro modelo de 3 estados** (`z3/fan_global.py`) donde KP vale **en todos los estados**, con P cerrado como exige Fan, y la omnisciencia falla. Lean lo certifica. La salida de Fan también resiste con KP global | `fan_*`, `fanG_*` |
+| **S-DIN** (dinámica) | **Solo para hechos.** Todo hecho se aprende anunciándolo. Pero la cognoscibilidad dinámica **irrestricta** falla con la oración de Moore, reevaluada después de cualquier anuncio | La lectura dinámica no disuelve la paradoja: la convierte en una restricción de KP a los hechos (proposiciones cuyo valor no depende de lo que se sabe). Es la misma idea que la "estabilidad" de Artemov y Protopopescu [interpretación] | `din_*` |
+| **S-EDG** (actualidad) | **Sí**, y barato: en todo marco con K factivo y ◇ serial, EKP vale para **todas** las proposiciones. Modelo con NonO de 2 mundos | El costo es filosófico, no formal: lo que se sabe en v es "lo que pasa en el mundo actual", es decir, conocimiento desde otro mundo (objeción de Williamson 1987). No se formaliza como teorema | `edg_ekp`, `edg_nono` |
+| **S-CART** (Tennant), **versión aproximada** | **Sí**, con la aproximación declarada "cartesiana = Kp vale en algún mundo del modelo": si ◇ es total, TKP vale siempre. La oración de Moore nunca es cartesiana | **Pendiente:** la versión fiel ("Kp no es demostrablemente inconsistente") necesita sintaxis y demostrabilidad. Las venganzas D6 (Williamson 2000) y D7 (Brogaard y Salerno 2002) dependen de esa versión | `tennant_*` |
+
+**Desviaciones respecto del pre-registro:**
+- `z3/fan_global.py` no estaba previsto. Surgió de la observación sobre el modelo de Fan y se declara como añadido después de ver un resultado.
+- La aproximación de S-CART se declara como tal.

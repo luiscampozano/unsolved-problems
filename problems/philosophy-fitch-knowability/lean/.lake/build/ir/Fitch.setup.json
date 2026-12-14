@@ -4,7 +4,9 @@
  "name": "Fitch",
  "isModule": false,
  "importArts":
- {"Fitch.Kripke":
+ {"Fitch.Salidas":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Salidas.olean"]],
+  "Fitch.Kripke":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Kripke.olean"]],
   "Fitch.General":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/General.olean"]],
