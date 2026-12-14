@@ -21,3 +21,7 @@ Reglas pre-registradas ANTES de recalcular:
   - RANGO FINAL (sistema Paute + Coca + Agoyán + San Francisco; Qc ±20 %; Coca obs/dis): déficit 2024 = 2.028–3.403 GWh; 2023 = 1.198–1.517. MW para ≥ 90 % / ≥ 95 % de los meses: firme 203–419 / 384–595; eólico MSR (piso) 369–792 / 757–1.046; mezcla 50/50 MSR (piso) 548–1.119 / 1.066–1.480; solar MSR (piso) 1.000–2.071 / 1.827–2.572. Cobertura 2024 con 500+500 MW: 66–82 %; con 1.000+1.000 MW: 89–100 %.
   - Controles: déficit 2024 con energía observada + San Francisco (ρ·Agoyán) = 2.533 GWh, dentro del rango; racionamiento 2024 = 0,57–0,95 del déficit corregido (2023: 0,09–0,11); Pacífico (Minas SF + Manduriacu) cubre 4,0–7,0 % (2024: 0,6–1,0 %).
 - R5 hecho: f1b registraba la línea con +1 por cada salto de página (error acumulado de 15–44 líneas); corregido, muestra de 10 filas al azar → 10/10 apuntan a la fila con el valor. f7b: nombres de estación sin texto residual (0 nombres con "Area/Drenaje"). Valores de caudal idénticos en ambos (1.493 y 19.548 filas).
+- RESPUESTA-AUDITORIA.md escrita (punto por punto, tabla antes/después). GUIA-AUDITORIA.md → v2 (cifras corregidas; v1 conservada como historial). REVIEW actualizado.
+### Cierre de la sesión 6
+- Reproducibilidad: 17 archivos de resultados afectados borrados y regenerados desde cero (f1b → f1c → f4a → f4c → f4d → f6c → f7b → f7c → f9e → f12): idénticos (md5).
+- Pendiente: fig07 sigue siendo la versión 1 (sin San Francisco); se rehará con F12 al escribir el paper. Siguiente paso: paper ES/EN.

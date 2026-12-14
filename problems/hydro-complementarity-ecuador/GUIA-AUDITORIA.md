@@ -2,7 +2,7 @@
 
 **Autor del trabajo:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090).
 **Asistente de análisis:** Claude (Anthropic). **Auditor:** Gemini Hydrogen (Google), independiente.
-**Versión de la guía:** 2026-12-12 (después de la sesión 4). Repositorio: `luiscampozano/unsolved-problems`, carpeta `problems/hydro-complementarity-ecuador/`.
+**Versión de la guía:** 2026-12-13 (v2, con las correcciones de la auditoría de Gemini Hydrogen; ver `RESPUESTA-AUDITORIA.md` para la tabla antes/después). Repositorio: `luiscampozano/unsolved-problems`, carpeta `problems/hydro-complementarity-ecuador/`.
 
 **Entrega:** un informe en **Markdown**, con el formato de la sección 8. El objetivo es encontrar errores, no confirmar; un hallazgo que rompa una afirmación vale más que diez confirmaciones.
 
@@ -12,9 +12,9 @@
 
 | Pregunta | Respuesta del trabajo |
 |---|---|
-| 1. ¿Cuánto se compensan las vertientes, mes a mes y en años secos? | Casi nada. No son opuestas; el Pacífico cubre 4–6 % del faltante amazónico en meses de déficit, y ~1 % en 2024. |
+| 1. ¿Cuánto se compensan las vertientes, mes a mes y en años secos? | Casi nada. No son opuestas; el Pacífico cubre en promedio 4–7 % del faltante amazónico (mediana 0 %), y ~1 % en 2024. |
 | 2. ¿Qué tan correlacionadas están las sequías entre cuencas y con ENSO? | Muy correlacionadas dentro de la Amazonía (Paute, Coca, Agoyán) y con el Pacífico **sur**; el Pacífico **norte** es casi independiente. ENSO explica poco la variación mensual (|r| ≤ 0,25 en la Amazonía); sí pesa Niño 1+2 en el Pacífico norte (r ≈ 0,6). |
-| 3. ¿Cuánta capacidad para cubrir un año como 2024? | Sistema amazónico (Paute + Coca + Agoyán), meta ≥ 90 % de los meses: 300–330 MW firmes, 510–635 MW eólicos o 730–890 MW de mezcla 50/50 solar-eólica en los mejores sitios. |
+| 3. ¿Cuánta capacidad para cubrir un año como 2024? | Principales centrales amazónicas (Paute, Coca Codo, Agoyán–San Francisco), meta ≥ 90 % de los meses: 200–420 MW firmes; como piso, 370–790 MW eólicos o 550–1.120 MW de mezcla 50/50 solar-eólica en los mejores sitios. |
 
 ## 2. Reglas del trabajo que el auditor debe verificar que se cumplieron
 
@@ -64,20 +64,20 @@ Cada fila: qué se afirma, cifra, archivo de resultado y script. "IC" = interval
 ### B. Sequías conjuntas (pregunta 2)
 | # | Afirmación | Cifra | Archivo | Script |
 |---|---|---|---|---|
-| B1 | Paute y Jubones (Pacífico sur) se secan juntos | r anomalías 0,70 (IC 0,60–0,79); P(sequía conjunta) 0,57 frente a 0,20 si fueran independientes | `f7c_pares.csv` | f7c |
+| B1 | Paute y Jubones (Pacífico sur) se secan juntos | r anomalías 0,70 (IC 0,60–0,79); P(sequía conjunta) 0,50 (0,24–0,77) frente a 0,20 si fueran independientes (v2) | `f7c_pares.csv` | f7c |
 | B2 | Mazar y Minas San Francisco, diario 2018–2026 | r anomalías 0,83 (0,79–0,86); P 0,66 (0,61–0,73) | `f6d_mazar_minas.csv` | f6d |
 | B3 | Coca Codo y Mazar, diario 2016–2026 | r 0,57 (0,51–0,62); P 0,53 (0,46–0,59) | `f6f_pares.csv` | f6f |
 | B4 | Coca y Manduriacu (Pacífico norte): casi independientes | r 0,19 (0,11–0,26); P 0,32 | `f6f_pares.csv` | f6f |
 | B5 | Pacífico norte ligado a Niño 1+2; Amazonía poco ligada a ENSO | Quevedo × Niño 1+2 r 0,63; Paute × ONI −0,25; Coca, Agoyán, Mazar |r| ≤ 0,21 (2016–2026) | `f7c_enso.csv`, `f9e_enso_celec.csv` | f7c, f9e |
-| B6 | Afluentes altos del Coca también se secaban con el Paute en 1994–2013 | r anomalías 0,22–0,42 | `f9e_pares_inamhi.csv` | f9e |
+| B6 | Afluentes altos del Coca también se secaban con el Paute en 1994–2013 | r anomalías 0,22–0,42; P 0,30–0,50 (v2) | `f9e_pares_inamhi.csv` | f9e |
 | B7 | Robustez: quitar cualquier año no cambia B2–B4 | rangos jackknife en `f10b_jackknife.csv` | `f10b_jackknife.csv` | f10 |
 
 ### C. Compensación (pregunta 1, en agua y en energía)
 | # | Afirmación | Cifra | Archivo | Script |
 |---|---|---|---|---|
-| C1 | En meses de déficit amazónico fuerte, el Pacífico cubre poco (agua ponderada por MW) | ~6 %; techo teórico 26 %; ago–dic 2024: 0 % | `f4c_resumen.csv` | f4c |
+| C1 | En meses de déficit amazónico fuerte, el Pacífico cubre poco (agua ponderada por MW) | media 6,4 % (mediana 0 %) en déficit fuerte A < 0,7; techo teórico 26 % (v2) | `f4c_resumen.csv` | f4c |
 | C2 | Minas SF cubre una parte mínima del déficit de Paute en energía | 3 %; 2024: 5 GWh frente a 2.031 | `f8c_compensacion_energia.csv` | f8c |
-| C3 | Minas SF + Manduriacu frente al déficit amazónico completo | 4–5 % (2017–2025); 1 % en 2024 (20 GWh) | `f9c_compensacion.csv` | f9c |
+| C3 | Minas SF + Manduriacu frente al déficit amazónico completo | 4,0–7,0 % frente al déficit corregido; 0,6–1,0 % en 2024 (v2) | `f12_compensacion_pacifico.csv` | f12 |
 
 ### D. Gemelos caudal → energía
 | # | Afirmación | Cifra | Archivo | Script |
@@ -87,7 +87,15 @@ Cada fila: qué se afirma, cifra, archivo de resultado y script. "IC" = interval
 | D3 | Coca Codo **no pasa** (cambio de régimen de la planta desde 2022 y paradas no hidrológicas en 2021 y 2025) | validación 18,6 % (original) y 14,6 % (revisión F9a-2) | `f9a_validacion*.csv` | f9a |
 | D4 | En meses secos la relación energía/caudal de Coca es estable antes y después de 2022 | media 3,93 (2016–2021, 6 meses) y 3,81 MW por m³/s (2022+, 9 meses) | `f10d_coca_meses_secos.csv` | f10 |
 
-### E. Capacidad (pregunta 3)
+### E. Capacidad (pregunta 3) — cifras v2 (F12: con San Francisco y bandas Qc ±20 %)
+| # | Afirmación | Cifra v2 | Archivo | Script |
+|---|---|---|---|---|
+| E1v2 | Déficit 2024 de las principales centrales amazónicas | 2.028–3.403 GWh; con energía observada + San Francisco: 2.533 GWh | `f12_rango_final.csv` | f12 |
+| E3v2 | MW ≥ 90 % / ≥ 95 % de los meses | firme 203–419 / 384–595; eólico MSR (piso) 369–792 / 757–1.046; mezcla MSR (piso) 548–1.119 / 1.066–1.480; solar MSR (piso) 1.000–2.071 / 1.827–2.572 | `f12_rango_final.csv` | f12 |
+| E4v2 | Cobertura 2024 | 500+500 MW: 66–82 %; 1.000+1.000 MW: 89–100 % | `f12_rango_final.csv` | f12 |
+| F1v2 | Racionamiento / déficit corregido | 2024: 0,57–0,95; 2023: 0,09–0,11 | salida de f12 | f12 |
+
+Cifras de la versión 1 (sin San Francisco, sin bandas), conservadas como historial:
 | # | Afirmación | Cifra | Archivo | Script |
 |---|---|---|---|---|
 | E1 | Déficit amazónico 2024 (Paute + Coca + Agoyán) frente a la mediana mensual 2017–2025 | 2.304–2.975 GWh (dos supuestos para Coca) | `f9b_resumen.csv`, `f9b_deficit_mensual.csv` | f9b |
