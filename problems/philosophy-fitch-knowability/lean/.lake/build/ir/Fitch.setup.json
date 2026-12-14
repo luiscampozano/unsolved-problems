@@ -12,6 +12,8 @@
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Paraconsistente.olean"]],
   "Fitch.Kripke":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Kripke.olean"]],
+  "Fitch.Idealizacion":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Idealizacion.olean"]],
   "Fitch.General":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/General.olean"]],
   "Fitch.Estable":

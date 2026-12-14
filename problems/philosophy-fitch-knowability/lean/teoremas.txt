@@ -56,3 +56,8 @@ Fitch.Agentes.fh_reflexivas
 Fitch.Agentes.fh_clausuras
 Fitch.Agentes.fh_colectivo
 Fitch.Agentes.fh_ninguno_omnisciente
+Fitch.Idealizacion.lsk_premisas
+Fitch.Idealizacion.lsk_todas
+Fitch.Idealizacion.fan_premisas
+Fitch.Idealizacion.fan_dominio
+Fitch.Idealizacion.fan_conj_fuera

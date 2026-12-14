@@ -56,3 +56,8 @@
 'Fitch.Agentes.fh_clausuras' depends on axioms: [propext]
 'Fitch.Agentes.fh_colectivo' depends on axioms: [propext]
 'Fitch.Agentes.fh_ninguno_omnisciente' depends on axioms: [propext]
+'Fitch.Idealizacion.lsk_premisas' depends on axioms: [propext]
+'Fitch.Idealizacion.lsk_todas' does not depend on any axioms
+'Fitch.Idealizacion.fan_premisas' depends on axioms: [propext]
+'Fitch.Idealizacion.fan_dominio' depends on axioms: [propext]
+'Fitch.Idealizacion.fan_conj_fuera' depends on axioms: [propext]

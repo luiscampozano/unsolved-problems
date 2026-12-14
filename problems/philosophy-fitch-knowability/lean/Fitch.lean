@@ -7,3 +7,4 @@ import Fitch.Venganzas
 import Fitch.Estable
 import Fitch.Paraconsistente
 import Fitch.Agentes
+import Fitch.Idealizacion
