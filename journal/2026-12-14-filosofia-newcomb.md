@@ -427,3 +427,49 @@ Estas hipótesis **no** estaban en el pre-registro de §12. Las agrego aquí, co
 | H-8 | **Puente con la fórmula D:** en una tabla conjunta con P(AB) > 0 y P(B) > 0, el Δ de EDT vale exactamente D / (P(AB)·P(B)). Por tanto, EDT y la dominancia chocan si y solo si D > P(AB)·P(B)/1000. | Teorema en Lean | Contraejemplo |
 
 **Qué contaría como salida:** si se confirman, todo el desacuerdo entre una caja y dos queda reducido a un solo número: la dependencia Δ que la teoría le **permite** a la predicción respecto del acto. Que se deba permitir esa dependencia es la elección de axiomas, la salida (c). La lógica sola no la decide.
+
+## 19. Resultados de F5 — teorema del conflicto (VERIFICADO POR MÁQUINA)
+
+**Corrida 49398503945:** ✅ los 25 teoremas compilan sin `sorry` y solo usan los 3 axiomas estándar. Los 7 nuevos están en `lean/Newcomb/Conflicto.lean`. Z3 coincide (`z3/f5_conflicto.py`, 5 comprobaciones ✅).
+
+| Hipótesis | Teorema Lean | Veredicto |
+|---|---|---|
+| Dominancia (N-2) | `dominancia_AB` | ✅ AB domina estrictamente a B en cada predicción |
+| H-7 | `UE_diferencia`, `conflicto` | ✅ **Confirmada:** **UE(B) − UE(AB) = 1 000 000·Δ − 1000**. La utilidad esperada prefiere B si y solo si Δ > 1/1000. Detalle: basta que la fila AB de los pesos sume 1; la fila B no hace falta, porque el pago de B con predicción AB es 0. |
+| H-7b | `CDT_sin_conflicto`, `Delta_alfa` | ✅ Confirmada: con pesos causales (Δ = 0) gana AB. Con EDT y la tabla α, Δ = 2α − 1, que da el umbral 0,5005 de H-5. |
+| H-8 | `Delta_EDT`, `EDT_conflicto_iff_D` | ✅ **Confirmada:** Δ_EDT·P(AB)·P(B) = D. EDT choca con la dominancia si y solo si D > P(AB)·P(B)/1000. |
+
+**La cadena completa, en una línea:**
+- la dependencia en la tabla es D;
+- D se convierte en el Δ de la teoría;
+- Δ se compara con 1/1000;
+- de ahí sale una caja o dos.
+
+**Analogía de planta.** Es una válvula con un punto de disparo. Δ es la señal: cuánto cree la teoría que tu acto mueve el contenido de la caja. 1/1000 es el punto de disparo, la razón entre los $1000 seguros y el $1 000 000 en juego. Si la señal pasa el punto de disparo, la válvula se abre y gana una caja; si no, ganan dos. La lógica fija el punto de disparo. **Qué señal se le permite medir a la teoría no lo fija la lógica:** eso es la elección de axiomas.
+
+## 20. F7 — Clasificación [INTERPRETACIÓN; se argumenta aparte de lo probado]
+
+**Nivel 1, la disputa Wolpert y Benford contra Li y Zenker: salida (a), RESUELTA.** Sobre el preprint v3 de WB y el texto publicado de LZ:
+1. El lema de WB es correcto (`lema_WB`).
+2. La prueba de LZ es correcta, pero solo cubre elecciones mixtas (`LZ_valida`, `H2b`). Con elecciones puras, que son el óptimo de ambos bandos, su premisa (6) es falsa aunque el predictor sea perfecto (`H2a`). Su resultado es un **caso particular** del de WB, no una corrección.
+3. La "corrección crucial" de la nota 6 de LZ descansa en una mala lectura: la fórmula de WB es la UE de la estrategia mixta (`H1_identidad`), y LZ usan la misma ponderación en su p. 5135.
+4. Las dos pruebas son **la misma cuenta**: D = (2α − 1)·z_AB·z_B (`D_alfa`), y D = 0 si y solo si hay independencia (`independencia_iff_D`).
+
+**Única reserva (b):** el punto 3 depende de que la fórmula de la §2 no haya cambiado entre el preprint v3 y la versión publicada. Se resuelve gratis pidiéndole el PDF a Wolpert.
+
+**Nivel 2, una caja o dos: salida (c), ELECCIÓN ENTRE AXIOMAS IGUAL DE COHERENTES, ahora con una frontera exacta.**
+- El teorema del conflicto (`conflicto`) muestra que **todo** el desacuerdo se reduce a un solo número: el Δ que una teoría permite.
+- Las teorías que leen la predicción como **evidencia** de tu acto (EDT y, en este problema, el razonamiento del "Temeroso") tienen Δ > 0,001 cuando α > 0,5005 y eligen una caja.
+- Las que la tratan como **ya fijada e independiente del acto** (CDT, el "Realista") tienen Δ = 0 y eligen dos.
+- Ninguna de las dos lleva a contradicción por sí sola: hay modelos de cada una (`WB3_temeroso`, `WB5_realista`). Solo es contradictorio **combinarlas sobre la misma tabla** con una elección mixta (`H2b`, `lema_WB`).
+- Elegir entre ellas es elegir un axioma sobre qué cuenta como "influencia" de un acto, y eso no lo decide la lógica.
+
+**Qué NO afirmamos:**
+- No resolvemos si se debe tomar una caja o dos.
+- No formalizamos FDT por separado. Que FDT caiga del lado Δ > 0 en este problema es [INTERPRETACIÓN, NO VERIFICADO]: FDT modela la predicción como función de tu política, y eso equivale a la red del Temeroso.
+- La literatura posterior (por ejemplo, Ahmed 2014) quedó [NO LEÍDO COMPLETO].
+
+**Novedad [INTERPRETACIÓN; a confirmar por la auditoría]:**
+- No encontramos en la literatura revisada, que es acotada (ver §2), la identidad UE(B) − UE(AB) = 10⁶·Δ − 1000 escrita con la Δ de una teoría arbitraria, ni el puente Δ_EDT = D/(P(AB)·P(B)).
+- La cuenta es elemental. **No** la presentamos como un descubrimiento matemático, sino como la formulación que hace verificable la disputa.
+- Lo nuevo es la verificación por máquina y el arbitraje de la disputa WB contra LZ.
