@@ -696,3 +696,4 @@ Mediana vertical por zona, en mm/año, **relativa al núcleo urbano coherente**:
 - `reproducir.sh` → `scripts/reproducir_todo.sh` → `scripts/verificar_reproduccion.py`: recalcula 23 archivos de resultados desde los datos crudos y los compara con los guardados. En local: **23/23 idénticos** dentro de la tolerancia (0,01 + 0,5 %).
 - Versiones de librerías fijadas en `requirements.txt`.
 - `GUIA-AUDITORIA.md`: 13 afirmaciones con su script y archivo, puntos a revisar y lo que el trabajo NO afirma.
+- **Paper (sesión 5):** borrador completo ES y EN (`paper/main_es.tex`, `paper/main.tex`; 9 páginas cada uno; 4 figuras de `results/`; 19 referencias). Los DOI se verificaron uno por uno contra Crossref, DataCite o doi.org.

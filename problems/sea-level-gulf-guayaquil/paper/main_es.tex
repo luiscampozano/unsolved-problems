@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\setlocalecaption{spanish}{figure}{Figura}
+\usepackage{icomma}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\graphicspath{{../results/}}
+
+\title{¿Cuánto sube el mar en Guayaquil? Tendencia, El Niño, hundimiento del suelo y frecuencia de pleamares en el Golfo de Guayaquil con datos públicos (1949--2026)}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{14 de diciembre de 2026\\[2pt] Borrador para auditoría (DOI pendiente)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Guayaquil se inunda cuando coinciden lluvia y pleamar, y es una de las ciudades costeras con mayor aumento esperado de pérdidas por inundación. Aun así, no existe una cifra reproducible de cuánto sube el mar frente a ella, qué parte es tendencia de fondo, qué parte es El Niño y qué parte es hundimiento del suelo. Respondemos con datos públicos y métodos pre-registrados: mareógrafos (PSMSL, UHSLC), altimetría satelital (C3S), GNSS (SIRGAS2022), interferometría radar Sentinel-1 (LiCSAR), índices ENSO (NOAA), predicciones de marea del INOCAR y proyecciones del IPCC AR6. (i) En La Libertad, el nivel medio relativo subió $+2{,}8$~mm/año (IC~95~\% $\pm0{,}9$) en 1993--2024, una vez separado El Niño. La tendencia desde 1949 no está determinada: las dos versiones públicas del mismo mareógrafo difieren en escalones de dátum de hasta 29~cm entre 1969 y 1985. (ii) Mareógrafo, satélite y GNSS cierran el balance dentro de $2\sigma$ en todas las ventanas con GNSS. En 1993--2023 el océano frente a La Libertad subió $+2{,}4$~mm/año, el muelle bajó $0{,}9\pm0{,}5$~mm/año y el mar relativo subió $+3{,}3$~mm/año. (iii) Los El Niño fuertes elevan el nivel medio mensual 34--39~cm durante unos 11--14 meses; el de 2026 llegó a 33--38~cm en octubre, a la par de 1997. (iv) El radar muestra, respecto al núcleo urbano y entre 2016 y 2026, hundimiento de unos $-9$~mm/año en Samborondón y de unos $-7$~mm/año en la margen del Estero Salado, al suroeste; el resto de Guayaquil está dentro de $\pm1$~mm/año. (v) Una transferencia de pleamares La Libertad$\to$Guayaquil, validada con predicciones del INOCAR (error 18~cm), indica 30--60 días por año con pleamar $\geq4{,}5$~m en años normales y el doble con El Niño; en 2026 hubo 89 días hasta octubre. Con el ascenso mediano del AR6 (SSP2-4.5) serían unos 98 días por año hacia 2050. Todo el código, los datos crudos y un script de reproducción completa son públicos.
+\end{abstract}
+
+\section{Introducción}
+Guayaquil está a unos 60~km del océano, al fondo de un estuario que amplifica la marea: la pleamar en el río es aproximadamente el doble que en la boca del golfo \cite{barrera2019}. Gran parte de la ciudad se construyó sobre manglares y esteros rellenados. Sus colectores desfogan por gravedad al río Guayas y al Estero Salado, de modo que una pleamar alta ``tapa'' el drenaje durante las lluvias. Hallegatte et al.\ \cite{hallegatte2013} la ubican entre las ciudades costeras con mayor aumento relativo de pérdidas esperadas por inundación, aunque con supuestos genéricos de hundimiento.
+
+Lo publicado para el Ecuador no responde con rigor las preguntas básicas.
+\begin{itemize}
+\item Hay tendencias de mareógrafo sin incertidumbre, sin separar El Niño y sin restar el movimiento del suelo \cite{wong2011}.
+\item Hay estudios regionales que muestran que en el Pacífico tropical oriental domina la variabilidad interanual \cite{losada2013,reguero2015}, y que el ascenso se frenó durante dos décadas por la Oscilación Decadal del Pacífico \cite{han2017,hamlington2016}.
+\item Sobre el hundimiento hay un análisis InSAR preliminar de 2003--2005 con 8 imágenes Envisat \cite{cuervas2021} y una cifra regional de 2017--2023 cuyo signo no es claro en el resumen \cite{espin2025}.
+\item No encontramos un análisis de frecuencia de pleamares sobre un umbral en Guayaquil, como los que existen para EE.~UU.\ \cite{thompson2021}.
+\end{itemize}
+
+Este trabajo hace cinco cosas:
+\begin{enumerate}
+\item estima la tendencia con incertidumbre honesta y El Niño separado;
+\item la valida con un balance cerrado mareógrafo~=~satélite~$-$~suelo;
+\item cuantifica la huella de cada El Niño fuerte;
+\item mide el hundimiento de la conurbación con radar;
+\item traduce todo a días por año con pleamar sobre un umbral, hoy y bajo el AR6 \cite{foxkemper2021,garner2021}.
+\end{enumerate}
+Los métodos se fijaron por escrito (pre-registro) antes de calcular; cada cambio posterior está fechado y justificado en el diario del proyecto.
+
+\section{Datos}
+\begin{itemize}
+\item \textbf{Mareógrafos.}
+  \begin{itemize}
+  \item Medias mensuales RLR del PSMSL \cite{holgate2013}: La Libertad III (id 2348, 1949--2024), La Libertad II (544, 1948--1994), Baltra-B (1645) y Santa Cruz (1472). Las series de Esmeraldas y Manta son solo ``métricas'' y no aptas para tendencias.
+  \item No existe en el PSMSL ninguna serie del río Guayas.
+  \item Datos horarios y diarios de La Libertad del UHSLC \cite{uhslc}, de calidad investigación hasta 2024 y de entrega rápida hasta el 31-oct-2026.
+  \end{itemize}
+\item \textbf{Altimetría.} Anomalía diaria del nivel del mar de C3S (vDT2021, DUACS ``dos satélites'') \cite{c3s}, 1993--2023, en la celda de 0,25$^\circ$ más cercana a La Libertad (a $\sim$15~km) y a Santa Cruz, y la media de $\sim$1$^\circ$.
+\item \textbf{GNSS.} Velocidades por tramo de la solución SIRGAS2022 (DGFI-TUM) \cite{sirgas2022}:
+  \begin{itemize}
+  \item SEEC, a 400~m del mareógrafo de La Libertad;
+  \item GYEC, sobre un edificio del IGM en Guayaquil;
+  \item GLPS, en Santa Cruz.
+  \end{itemize}
+  El Nevada Geodetic Laboratory no procesa estas estaciones.
+\item \textbf{Radar.} Interferogramas Sentinel-1 de LiCSAR \cite{lazecky2020}, de 2016--2026 y con separación $\leq48$~días: 1999 en el marco ascendente 018A\_09253 y 1318 + 1108 en los descendentes 040D\_09102 y 040D\_09302, recortados sobre Guayaquil, Durán y Samborondón.
+\item \textbf{ENSO.} Niño~1+2 (NOAA CPC desde 1982 y ERSST desde 1948 \cite{huang2017}) y ONI.
+\item \textbf{Marea predicha.} Pleamares y bajamares oficiales del INOCAR, del 26-oct al 13-dic-2026, para Guayaquil-Río y La Libertad, en metros sobre MLWS.
+\item \textbf{Proyecciones.} AR6, confianza media, en el mareógrafo PSMSL más cercano (La Libertad, id 544) \cite{garner2021}.
+\end{itemize}
+
+\section{Métodos}
+\paragraph{Tendencia (M1, M2).} Nivel mensual $=a+bt+$ ciclos anual y semestral $+\,\varepsilon$, con $\varepsilon\sim$~ARMA(1,1) por máxima verosimilitud. Un año entra si tiene $\geq9$ meses válidos y no se rellenan huecos.
+\begin{itemize}
+\item \textbf{M2a:} añade como regresor la anomalía Niño~1+2. Se reportan \emph{todos} los desfases 0--3 meses y el ONI.
+\item \textbf{M2b:} excluye los meses de El Niño fuerte (ONI $\geq1{,}5$~$^\circ$C durante 3 temporadas) más 6 meses.
+\end{itemize}
+Las ventanas principales terminan en diciembre de 2024, para que el El Niño de 2026 no sesgue la tendencia.
+
+\paragraph{Prueba de cierre (M3).} Se calcula $\mathrm{VLM}_{est}=$ tendencia(altimetría $-$ mareógrafo) con el mismo modelo, y se compara con cada tramo GNSS. Cierra si $|\mathrm{VLM}_{est}-\mathrm{VLM}_{GNSS}|\leq2\sqrt{\sigma_1^2+\sigma_2^2}$.
+
+\paragraph{Huella de El Niño (M4).} Anomalía = serie $-$ (tendencia + ciclos). Para cada evento se reporta el pico mensual y los meses consecutivos con anomalía $\geq10$~cm (sensibilidad: 5 y 15~cm).
+
+\paragraph{Radar (M7b).} Para cada marco:
+\begin{enumerate}
+\item desplazamiento en la línea de vista con coherencia $\geq0{,}30$, en multilook de 2$\times$2 ($\sim$110~m);
+\item referencia común: la mediana de los píxeles con coherencia media $\geq0{,}5$ en ambas geometrías, que es el núcleo urbano;
+\item detección de saltos de fase por cierre de triángulos de interferogramas, con umbral $|r|>\lambda/4$;
+\item velocidad por mínimos cuadrados sobre la red.
+\end{enumerate}
+La componente vertical sale de combinar las geometrías ascendente y descendente con los vectores unitarios de LiCSAR, suponiendo movimiento norte nulo.
+
+Hay un filtro de fiabilidad (error vertical $\leq5$~mm/año y mismo signo en ambas geometrías) que se agregó \emph{después} de ver un foco espurio de $-60$~mm/año visible en una sola geometría; se declara y se reportan ambos resultados.
+
+\paragraph{Pleamares en Guayaquil (M5).}
+\begin{enumerate}
+\item \textbf{Enlace de dátum en La Libertad.} Se ajusta un modelo armónico (UTide \cite{codiga2011}) a 2016--2025 y se compara con las pleamares y bajamares del INOCAR.
+\item \textbf{Transferencia.} Se ajusta $H_{GYE}=a+bH_{LL}$ entre cada pleamar de Guayaquil-Río y la de La Libertad 2--6~h antes. Se calibra con la primera mitad del período y se valida con la segunda.
+\item \textbf{Aplicación a la serie medida.} A cada pleamar medida en La Libertad desde 1993 se aplica $H_{GYE}=a+bH_{astro}+c\,(H_{medida}-H_{astro})$, con $c=1$ (la anomalía no mareal llega igual) y sensibilidad $c=b$.
+\item \textbf{Conteo.} Se cuentan los días con alguna pleamar $\geq$ 4,3 / 4,5 / 4,7 / 4,9~m. No hay umbral oficial; la familia cubre los valores asociados a inundaciones en reportes públicos con datos del INOCAR.
+\item \textbf{Futuro.} Se toma la variabilidad 2005--2024, sin tendencia y al nivel de 2024, y se desplaza con la mediana del AR6.
+\end{enumerate}
+
+\section{Resultados}
+\subsection{Tendencia y El Niño}
+En 1993--2024, el nivel medio relativo en La Libertad subió $+2{,}8$~mm/año ($\pm0{,}9$) con M2a. Los métodos M1, M2a con otros índices y M2b dan 2,8--3,5~mm/año (Tabla~\ref{tab:tend}). Separar El Niño no cambia la tendencia, pero reduce su incertidumbre a la mitad. La sensibilidad es de 31--46~mm por $^\circ$C de anomalía Niño~1+2 en las tres estaciones.
+
+\begin{table}[ht]\centering\small
+\caption{Tendencias del nivel medio relativo (mm/año, IC~95~\%). M2a: Niño~1+2 ERSST, desfase 0. Archivo: \file{results/f1\_tendencias.csv}.}\label{tab:tend}
+\begin{tabular}{llccc}\toprule
+Estación & Ventana & M1 & M2a & M2b\\\midrule
+La Libertad & 1993--2024 & 3,0 ($\pm$2,2) & 2,8 ($\pm$0,9) & 3,5 ($\pm$1,7)\\
+La Libertad & 1982--2024 & 2,3 ($\pm$1,4) & 2,2 ($\pm$0,7) & 2,9 ($\pm$1,2)\\
+Baltra-B & 1985--2024 & 2,6 ($\pm$1,9) & 2,1 ($\pm$1,0) & 2,7 ($\pm$1,7)\\
+Santa Cruz & 1978--2024 & 1,6 ($\pm$1,7) & 1,4 ($\pm$0,7) & 2,0 ($\pm$1,3)\\\bottomrule
+\end{tabular}\end{table}
+
+La serie larga de La Libertad tiene un problema de dátum. La versión del PSMSL con control de dátum (544) y la copia del UHSLC (2348) difieren en escalones de 206, 151, 11 y $-80$~mm en 1949--69, 1970--80, 1981--84 y 1985--94. Frente a mareógrafos vecinos, la 2348 tiene un salto de unos +12~cm en 1981 que la 544 no tiene. Por eso la tendencia 1949--2024 va de $-1{,}0$ a $+5{,}3$~mm/año según la versión y el tratamiento: \emph{los datos públicos no la determinan}. Por la misma razón no se usa ninguna tendencia anterior a 1993 para conclusiones.
+
+Los El Niño fuertes elevan el nivel medio mensual de La Libertad:
+\begin{itemize}
+\item 1982--83: 34~cm, con 11 meses $\geq10$~cm;
+\item 1997--98: 36--37~cm, con 11--14 meses;
+\item 2015--16 y 2023--24: solo 12--17~cm, y 22--25~cm en Galápagos;
+\item 2026: 33--38~cm en octubre, con una subida mensual de 11, 15, 25 y 33~cm (mayo, agosto, septiembre y octubre), alrededor de un mes por delante de 1997 (Fig.~\ref{fig:enso}).
+\end{itemize}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{f1_anomalia_la_libertad.png}
+\caption{Anomalía mensual del nivel del mar en La Libertad (sin tendencia ni ciclo estacional). Franjas: El Niño 1982--83, 1997--98, 2015--16, 2023--24 y 2026.}\label{fig:enso}
+\end{figure}
+
+\subsection{El balance cierra}
+En 1993--2023, el océano frente a La Libertad subió $+2{,}4$~mm/año según el satélite y $+3{,}3$~mm/año según el mareógrafo. La diferencia implica que el muelle baja $0{,}9\pm0{,}5$~mm/año. El balance cierra dentro de $2\sigma$ en todas las ventanas con GNSS (Tabla~\ref{tab:cierre}).
+
+La única tensión es posterior al sismo de Pedernales (16-abr-2016). Allí SEEC indica levantamiento ($+2{,}9\pm1{,}4$~mm/año) y el balance da $-0{,}5\pm1{,}2$; cierra solo en el límite. Además, de forma descriptiva y no como prueba pre-registrada, la diferencia altimetría $-$ mareógrafo salta +7 a +14~mm al ocurrir el sismo en La Libertad y no cambia en Santa Cruz. Es compatible con un levantamiento cosísmico del muelle de alrededor de 1~cm.
+
+\begin{table}[ht]\centering\small
+\caption{Prueba de cierre (mm/año). Suelo estimado $=$ tendencia(altimetría $-$ mareógrafo), $\pm1\sigma$. Archivo: \file{results/f2b\_cierre.csv}.}\label{tab:cierre}
+\begin{tabular}{llccc}\toprule
+Sitio & Ventana & Suelo estimado & GNSS & ¿Cierra?\\\midrule
+La Libertad & 1993--2023 & $-0{,}9\pm0{,}5$ & --- & ---\\
+La Libertad & 2012--2016 & $-4{,}0\pm2{,}6$ & SEEC $-1{,}5\pm1{,}1$ & sí\\
+La Libertad & 2016--2022 & $-0{,}5\pm1{,}2$ & SEEC $+2{,}9\pm1{,}4$ & sí (límite)\\
+Santa Cruz & 2003--2022 & $0{,}0\pm0{,}6$ & GLPS $-1{,}1\pm0{,}5$ & sí\\
+Santa Cruz & 2012--2022 & $-0{,}6\pm0{,}6$ & GLPS $-1{,}1\pm0{,}3$ & sí\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Hundimiento en la conurbación}
+Respecto al núcleo urbano coherente (Fig.~\ref{fig:insar}), en 2016--2026:
+\begin{itemize}
+\item Samborondón (La Puntilla) baja $-9{,}1$~mm/año. Es la única zona con el mismo signo en las tres series de radar, en un foco de 3,7~km$^2$ con mediana $-10$~mm/año.
+\item La margen del Estero Salado al suroeste baja $\sim-7$~mm/año, en focos de 2,9 y 2,5~km$^2$. Es la zona que el análisis Envisat de 2003--05 ya marcaba \cite{cuervas2021}.
+\item El sur, el centro y el norte de Guayaquil quedan entre $-1{,}0$ y $+0{,}4$~mm/año.
+\item Durán no es confiable: los dos marcos descendentes discrepan en 35~mm/año, probablemente por saltos de fase a través del río.
+\end{itemize}
+Son velocidades \emph{relativas}. La antena GYEC, dentro del núcleo, bajaba $1{,}8\pm0{,}7$~mm/año en 2008--2014. Si ese ritmo siguiera, los valores absolutos serían unos 1,8~mm/año más negativos, pero no hay GNSS contemporáneo para comprobarlo.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.8\linewidth]{f3f_mapa_vertical.png}
+\caption{Velocidad vertical InSAR 2016--2026 respecto al núcleo urbano (negativo = baja). Píxeles con coherencia $\geq0{,}4$ y error $\leq5$~mm/año. El recuadro de Durán está rayado porque no es confiable.}\label{fig:insar}
+\end{figure}
+
+\subsection{Pleamares sobre el umbral en Guayaquil}
+\paragraph{Calibración.} El modelo armónico de La Libertad coincide con la predicción del INOCAR con una dispersión de 2~cm (enlace UHSLC$\to$MLWS: $-1{,}167$~m). La transferencia es $H_{GYE}=1{,}52+1{,}225\,H_{LL}$, con un retraso de 3,5~h. En validación da un error cuadrático medio de 18~cm y un máximo de 35~cm.
+
+\paragraph{Días con pleamar $\geq4{,}5$~m.}
+\begin{itemize}
+\item Años normales: 30--60 días.
+\item Años de El Niño: 66 (2023) a 97 (1997).
+\item 2026, hasta el 31 de octubre: 89 días, frente a 42 que daría la marea astronómica sola (Fig.~\ref{fig:dias}).
+\end{itemize}
+Con la variabilidad de 2005--2024 llevada al nivel de 2024 hay unos 60 días por año $\geq4{,}5$~m. Con el ascenso mediano del AR6 serían unos 98 (SSP2-4.5) y 111 (SSP5-8.5) hacia 2050, y unos 249 y 322 hacia 2100. Si además se mantuviera el hundimiento de GYEC, en 2050 serían unos 129 (hipotético).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{f4b_dias_umbral.png}
+\caption{Días por año con pleamar estimada en Guayaquil-Río sobre cada umbral (m sobre MLWS), 1993--2026. El año 2026 llega hasta el 31 de octubre.}\label{fig:dias}
+\end{figure}
+
+\section{Discusión}
+La tendencia de fondo frente al Ecuador (unos 2,4--3~mm/año en 1993--2023) es menor que la global de la era satelital, como se espera en el Pacífico oriental \cite{han2017,hamlington2016}. Pero no es lo que domina el riesgo de hoy.
+
+\begin{itemize}
+\item \textbf{El Niño.} Un El Niño fuerte sube el mar 35~cm durante un año: el equivalente a más de un siglo de tendencia. En esos años los días con pleamar alta en el río se duplican, y lo hacen \emph{por encima} de lo que anuncian las tablas de marea, que solo predicen la parte astronómica. Para la operación de la ciudad (alertas, compuertas, bombeo) importa sumar la anomalía de El Niño a la tabla de mareas.
+\item \textbf{Hundimiento.} El hundimiento local puede triplicar el ascenso del mar: Samborondón, $-9$~mm/año, frente a +2,4~mm/año del océano.
+\item \textbf{Tendencia larga.} No puede afirmarse con datos públicos mientras no se aclaren los escalones de dátum de La Libertad. El historial de nivelaciones del INOCAR lo resolvería.
+\end{itemize}
+
+\paragraph{Limitaciones.}
+\begin{itemize}
+\item La transferencia a Guayaquil se calibró con 7 semanas de \emph{predicciones}, no de mediciones. Su error de 18~cm es comparable a la separación entre umbrales.
+\item No incluye el caudal del río ni la lluvia, y no predice inundaciones: cuenta pleamares sobre umbrales.
+\item El radar no corrige la atmósfera y da velocidades relativas.
+\item GYEC mide un edificio, no los rellenos.
+\item La altimetría C3S usada termina en septiembre de 2023.
+\end{itemize}
+La validación pendiente más importante es la serie \emph{medida} del mareógrafo de Guayaquil, que no es pública.
+
+\section{Disponibilidad de datos y código}
+Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/sea-level-gulf-guayaquil}:
+\begin{itemize}
+\item los datos crudos, con hash;
+\item los scripts de cada paso;
+\item los recortes de radar, en el Release \texttt{datos-insar};
+\item el diario con el pre-registro y sus desviaciones;
+\item \file{reproducir.sh}, que recalcula 23 archivos de resultados y los compara con los publicados (0 diferencias).
+\end{itemize}
+Las predicciones del INOCAR y la altimetría C3S son datos públicos que guardaron los robots de DataLab~Ec; no se usó ningún modelo de DataLab~Ec.
+
+\section{Contribuciones y uso de inteligencia artificial}
+\begin{itemize}
+\item \textbf{Ing.\ Luis Campozano, MBA}, único autor: planteó el problema, decidió el alcance y las prioridades, aportó las predicciones del INOCAR y la altimetría C3S, y es responsable del contenido.
+\item \textbf{Claude} (Anthropic, modelo Claude Opus 5.5): bajo su dirección, hizo la revisión de literatura, el pre-registro, el código, los cálculos y la redacción del borrador.
+\item \textbf{Gemini Hydrogen} (Google): hará la auditoría independiente antes de la publicación (pendiente).
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{barrera2019} Barrera Crespo, P.~D., et al. (2019). Sediment budget analysis of the Guayas River using a process-based model. \emph{Hydrol. Earth Syst. Sci.}, 23, 2763--2778. \href{https://doi.org/10.5194/hess-23-2763-2019}{doi:10.5194/hess-23-2763-2019}
+\bibitem{hallegatte2013} Hallegatte, S., Green, C., Nicholls, R.~J., Corfee-Morlot, J. (2013). Future flood losses in major coastal cities. \emph{Nature Climate Change}, 3, 802--806. \href{https://doi.org/10.1038/nclimate1979}{doi:10.1038/nclimate1979}
+\bibitem{wong2011} Wong Chang, J. (2011). Tesis de Oceanógrafo, ESPOL, Guayaquil. \url{https://dspace.espol.edu.ec/bitstream/123456789/20995/3/D-90920.pdf}
+\bibitem{losada2013} Losada, I.~J., et al. (2013). Long-term changes in sea-level components in Latin America and the Caribbean. \emph{Global and Planetary Change}, 104, 34--50. \href{https://doi.org/10.1016/j.gloplacha.2013.02.006}{doi:10.1016/j.gloplacha.2013.02.006}
+\bibitem{reguero2015} Reguero, B.~G., et al. (2015). Effects of climate change on exposure to coastal flooding in Latin America and the Caribbean. \emph{PLoS ONE}, 10, e0133409. \href{https://doi.org/10.1371/journal.pone.0133409}{doi:10.1371/journal.pone.0133409}
+\bibitem{han2017} Han, W., et al. (2017). Spatial patterns of sea level variability associated with natural internal climate modes. \emph{Surveys in Geophysics}, 38, 217--250. \href{https://doi.org/10.1007/s10712-016-9386-y}{doi:10.1007/s10712-016-9386-y}
+\bibitem{hamlington2016} Hamlington, B.~D., et al. (2016). An ongoing shift in Pacific Ocean sea level. \emph{J. Geophys. Res. Oceans}, 121, 5084--5097. \href{https://doi.org/10.1002/2016JC011815}{doi:10.1002/2016JC011815}
+\bibitem{cuervas2021} Cuervas-Mons, J., Domínguez-Cuesta, M.~J., Carrillo, J. (2021). Análisis de movimientos del terreno en Guayaquil (Ecuador) mediante G-POD (A-DInSAR). \emph{Geogaceta}, 69, 47--50. \href{https://doi.org/10.55407/geogaceta102382}{doi:10.55407/geogaceta102382}
+\bibitem{espin2025} Espín Bedón, P.~A., Elliott, J.~R., Wright, T.~J., et al. (2025). Deformation of the Ecuadorian Inter-Andean valley and surroundings from a combined InSAR-GNSS velocity field 2017--2023. \emph{J. South Am. Earth Sci.}, 163, 105588. \href{https://doi.org/10.1016/j.jsames.2025.105588}{doi:10.1016/j.jsames.2025.105588}
+\bibitem{thompson2021} Thompson, P.~R., et al. (2021). Rapid increases and extreme months in projections of United States high-tide flooding. \emph{Nature Climate Change}, 11, 584--590. \href{https://doi.org/10.1038/s41558-021-01077-8}{doi:10.1038/s41558-021-01077-8}
+\bibitem{foxkemper2021} Fox-Kemper, B., et al. (2021). Ocean, cryosphere and sea level change. En \emph{Climate Change 2021: The Physical Science Basis} (IPCC AR6 WG1), cap.~9. \href{https://doi.org/10.1017/9781009157896.011}{doi:10.1017/9781009157896.011}
+\bibitem{garner2021} Garner, G.~G., et al. (2021). IPCC AR6 Sea Level Projections (versión 20210809). Zenodo. \href{https://doi.org/10.5281/zenodo.6382554}{doi:10.5281/zenodo.6382554}
+\bibitem{holgate2013} Holgate, S.~J., et al. (2013). New data systems and products at the Permanent Service for Mean Sea Level. \emph{J. Coastal Res.}, 29, 493--504. \href{https://doi.org/10.2112/JCOASTRES-D-12-00175.1}{doi:10.2112/JCOASTRES-D-12-00175.1}
+\bibitem{uhslc} Caldwell, P.~C., Merrifield, M.~A., Thompson, P.~R. (2015). Sea level measured by tide gauges from global oceans --- the Joint Archive for Sea Level holdings. NOAA NCEI. \href{https://doi.org/10.7289/V5V40S7W}{doi:10.7289/V5V40S7W}
+\bibitem{c3s} Copernicus Climate Change Service (2018). Sea level daily gridded data from satellite observations for the global ocean from 1993 to present (vDT2021). Climate Data Store. \href{https://doi.org/10.24381/cds.4c328c78}{doi:10.24381/cds.4c328c78}
+\bibitem{sirgas2022} SIRGAS / DGFI-TUM (2023). Solución multianual SIRGAS2022: coordenadas y velocidades. \url{https://www.sirgas.org/archive/gps/SIRGAS/SIRGAS2022/}
+\bibitem{lazecky2020} Lazecký, M., et al. (2020). LiCSAR: an automatic InSAR tool for measuring and monitoring tectonic and volcanic activity. \emph{Remote Sensing}, 12, 2430. \href{https://doi.org/10.3390/rs12152430}{doi:10.3390/rs12152430}
+\bibitem{huang2017} Huang, B., et al. (2017). Extended Reconstructed Sea Surface Temperature, version 5 (ERSSTv5). \emph{J. Climate}, 30, 8179--8205. \href{https://doi.org/10.1175/JCLI-D-16-0836.1}{doi:10.1175/JCLI-D-16-0836.1}
+\bibitem{codiga2011} Codiga, D.~L. (2011). Unified tidal analysis and prediction using the UTide Matlab functions. GSO Technical Report 2011-01, University of Rhode Island.
+\end{thebibliography}
+\end{document}

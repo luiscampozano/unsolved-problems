@@ -5,8 +5,12 @@
 ## Pregunta
 ¿Cuánto está subiendo el nivel del mar en el Golfo de Guayaquil y en el estuario del Guayas? ¿Qué parte es tendencia de fondo, qué parte es El Niño / La Niña y qué parte es hundimiento del terreno? ¿Cómo cambia, con eso, la frecuencia de pleamares que superan un umbral de inundación en Guayaquil, hoy y bajo los escenarios del IPCC AR6?
 
-## Estado
-- **Sesión 1 (2026-12-12):** disección, literatura, inventario de datos, hoja de ruta y pre-registro de métodos (v1). Todavía no hay ninguna tendencia calculada. Diario: `journal/2026-12-12-nivel-mar-guayaquil.md`.
+## Estado (2026-12-14)
+- **Hecho:** tendencia y El Niño (F1); prueba de cierre mareógrafo = satélite − suelo (F2); hundimiento InSAR (F3); frecuencia de pleamares sobre umbral en Guayaquil (F4); proyecciones AR6 (F5).
+- **Paper:** borrador ES/EN en `paper/`.
+- **Auditoría:** guía en `GUIA-AUDITORIA.md`; la de Gemini Hydrogen está pendiente.
+- **Reproducción completa:** `./reproducir.sh` (23 archivos de resultados, 0 diferencias).
+- **Detalle:** qué está hecho y qué no en `REVIEW.md`; diario en `journal/2026-12-12-nivel-mar-guayaquil.md`.
 
 ## Reglas del proyecto
 - Solo datos públicos y métodos documentados en esta carpeta. No se usa ningún modelo, calibración ni dato privado (DataLab Ec, informes de auditoría, datos familiares).
