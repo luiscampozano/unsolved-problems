@@ -1,6 +1,6 @@
 # Espectros de diseño de la NEC frente a los sismos registrados en el Ecuador
 
-**Estado (2026-12-12):** todas las fases completas, **solo con datos públicos**. Pendiente: la auditoría de Gemini Hydrogen. Revisión interna en [`REVIEW.md`](REVIEW.md); diario en [`journal/2026-12-12-sismica-nec.md`](../../journal/2026-12-12-sismica-nec.md).
+**Estado (2026-12-13):** todas las fases completas, **solo con datos públicos**. Auditada por Gemini Hydrogen: 17 afirmaciones correctas, 2 dudosas y 1 incorrecta, todas atendidas ([`AUDITORIA-GEMINI.pdf`](AUDITORIA-GEMINI.pdf), [`RESPUESTA-AUDITORIA.md`](RESPUESTA-AUDITORIA.md)). Listo para publicar. Revisión interna en [`REVIEW.md`](REVIEW.md); diario en [`journal/2026-12-12-sismica-nec.md`](../../journal/2026-12-12-sismica-nec.md).
 
 ## Problema
 

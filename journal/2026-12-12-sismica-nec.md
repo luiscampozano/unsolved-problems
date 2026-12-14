@@ -737,3 +737,20 @@ Las GMPE modernas predicen un ρ mediano de 1,55 para los registros verificables
   - **resultado:** el espectro de diseño baja hasta un 36 % en 0,05 y 0,1 s (76 de 382 pares verificables afectados), pero el máximo de R (0,0064 en verificables; 1,12 en no verificables) y la fracción de superaciones no cambian;
   - se añadió al paper (ES/EN), a `REVIEW.md` (fila 11) y como comprobación en `reproducir.sh`.
 - **Pendiente:** el resto del informe.
+
+### 9.9 Auditoría completa de Gemini Hydrogen (2026-12-13, 19:04) y respuesta
+
+- **Informe completo:** `AUDITORIA-GEMINI.pdf`. De 20 afirmaciones, 17 son correctas, 2 dudosas y 1 incorrecta. Los 11 DOI están verificados. El sistema detectó los 3 sabotajes.
+- **Respuesta punto por punto:** `RESPUESTA-AUDITORIA.md`. Cambios hechos:
+  1. **Rama T0** (punto 4): opción `rama_t0`, prueba nueva en `v01` y sensibilidad `f3b` (sección 9.8). No cambia ninguna conclusión.
+  2. **Ranking cortical** (punto 15): se marca como no concluyente en la tabla del paper, por tener 5 registros de 4 sismos.
+  3. **"4 a 18 veces"** (punto 16): el paper aclara que describe la estación OTAV, no un ajuste regional; lo que se sostiene es la dirección.
+  4. **F1b** pide la misma banda que F1 y reintenta ante errores 502/503/504. Al volver a correrlo, el resultado es idéntico.
+- **Parámetros fijados al escribir el código, que no estaban en el pre-registro** (ninguno se eligió después de ver resultados):
+  - mínimo de 3 registros por GMPE y periodo (`ok.sum() < 3` → se omite);
+  - `ztor = max(0, prof − 30)` km en subducción y 0 en corticales;
+  - `rvolc = 0`;
+  - llegada P estimada como t0 + Rhypo/7 km/s;
+  - `z1pt0 = z2pt5 = −999`, que en OpenQuake significa "estimar desde Vs30".
+- **Tolerancia de F1b de 0,7–1,4** (calculada por el auditor): 51 registros verificables en lugar de 48, todos de OTAV; el M máximo sigue en 6,2; no cambia ninguna conclusión.
+- **Estado:** auditoría cerrada. **Listo para publicar** (lo hace otra sesión).

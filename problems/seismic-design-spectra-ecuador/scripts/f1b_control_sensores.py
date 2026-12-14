@@ -32,12 +32,22 @@ def pico(st, deriv):
     return out
 
 
-def uno(r):
+def uno(r, intentos=4):
+    import time
+    for k in range(intentos):
+        out = _uno(r)
+        if not any(x in out.get("nota", "") for x in ("502", "503", "504", "timed out", "Timeout")):
+            return out
+        time.sleep(10 * (k + 1))
+    return out
+
+
+def _uno(r):
     c = Client("EARTHSCOPE", timeout=120)
     net, sta = r.estacion.split(".")
     t0 = UTCDateTime(r.fecha); s = t0 + r.rhypo_km / 7 - 30; e = t0 + 200 + r.rhypo_km / 3
     try:
-        a = c.get_waveforms(net, sta, "*", "HN?", s, e, attach_response=True).select(component="[EN12]")
+        a = c.get_waveforms(net, sta, "*", r.banda + "?", s, e, attach_response=True).select(component="[EN12]")
         a.merge()
         locs = sorted({tr.stats.location for tr in a}); a = a.select(location=locs[0])
         pa = pico(a, False)

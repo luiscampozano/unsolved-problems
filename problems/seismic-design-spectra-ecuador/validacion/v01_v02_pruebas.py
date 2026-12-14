@@ -32,6 +32,11 @@ chequeo("v01 bajada r=1", abs(Sa1 - 0.432) < 1e-9, f"Sa(2Tc)={Sa1:.4f} (esperado
 chequeo("v01 suelo por Vs30", [nec.clase_suelo(v) for v in (1600, 800, 400, 200, 150)] == list("ABCDE"), "A..E")
 chequeo("v01 Ta acero h=10 m", abs(nec.periodo_aprox(10, "acero_sin_arriostrar") - 0.072 * 10 ** 0.8) < 1e-12, "")
 
+Sa_t0 = float(nec.espectro_nec15(0.05, 0.40, "C", "sierra", rama_t0=True))
+esp = 0.40 * 1.2 * (1 + 1.48 * 0.05 / (0.10 * 1.11 * 1.11 / 1.2))
+chequeo("v01 rama T0 (OTAV, C, T=0.05)", abs(Sa_t0 - esp) < 1e-9 and abs(Sa_t0 - 0.8258) < 1e-3, f"{Sa_t0:.4f} g (auditoría: 0,826)")
+chequeo("v01 sin rama T0 = techo", abs(float(nec.espectro_nec15(0.05, 0.40, "C", "sierra")) - 2.48 * 0.40 * 1.2) < 1e-12, "")
+
 # v02a
 dt = 0.001; t = np.arange(0, 60, dt)
 for (Tn, Tf) in [(0.5, 0.7), (1.0, 1.0), (0.2, 0.1)]:
