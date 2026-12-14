@@ -15,3 +15,8 @@ Reglas pre-registradas ANTES de recalcular:
   - f7c (INAMHI): Paute × Jubones r_anom 0,70, P 0,50 (0,24–0,77) (antes 0,57); Pacífico norte P 0,21–0,33 con IC que incluyen 0,20.
   - f9e: afluentes altos del Coca P 0,30–0,50 (Cosanga pasa de 0,17 a 0,42).
   - f4c (C1): media FC en déficit fuerte (A < 0,7) 6,4 % (antes 5,8 %), mediana 0 %; en todos los meses con déficit la media baja de 43 % a 22 % (el 43 % estaba inflado por los ceros de Minas SF).
+- R2 + R3 hechos (scripts/f12_mw_corregido.py):
+  - ρ San Francisco/Agoyán = 1,292 (razones anuales 1,055 en 2018; 1,26–1,36 en 2021–2025).
+  - Gemelos, validación 2022–2025: Paute Qc 84 / 105 / 126 → 8,5 / 6,5 / 7,1 % (los tres pasan: Qc mal identificado, de ahí la banda); Agoyán Qc 72 / 90 / 108 → 12,4 / 6,2 / 10,9 % (solo la base pasa: Qc bien identificado); Paute con caudal natural de entrada a Mazar → 17,3 % (NO pasa; fuera del rango final, como estaba pre-registrado). Nota: Paute base da 6,5 % aquí frente a 6,8 % en f8a por el manejo de la zona horaria (diferencia de redondeo señalada también por la auditoría).
+  - RANGO FINAL (sistema Paute + Coca + Agoyán + San Francisco; Qc ±20 %; Coca obs/dis): déficit 2024 = 2.028–3.403 GWh; 2023 = 1.198–1.517. MW para ≥ 90 % / ≥ 95 % de los meses: firme 203–419 / 384–595; eólico MSR (piso) 369–792 / 757–1.046; mezcla 50/50 MSR (piso) 548–1.119 / 1.066–1.480; solar MSR (piso) 1.000–2.071 / 1.827–2.572. Cobertura 2024 con 500+500 MW: 66–82 %; con 1.000+1.000 MW: 89–100 %.
+  - Controles: déficit 2024 con energía observada + San Francisco (ρ·Agoyán) = 2.533 GWh, dentro del rango; racionamiento 2024 = 0,57–0,95 del déficit corregido (2023: 0,09–0,11); Pacífico (Minas SF + Manduriacu) cubre 4,0–7,0 % (2024: 0,6–1,0 %).

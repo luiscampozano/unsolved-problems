@@ -1,0 +1,33 @@
+escenario,paute,agoyan,coca,recurso,MW_90,MW_95,deficit_2024,deficit_2023,cubre_2024_1000MW,cubre_2024_2000MW
+Paute base | Agoyán base | Coca obs,base,base,obs,"firme (CF 0,90)",307.756,426.643,2458.838,1349.378,1.000,1.000
+Paute base | Agoyán base | Coca obs,base,base,obs,eólico MSR (piso),551.974,828.472,2458.838,1349.378,0.917,1.000
+Paute base | Agoyán base | Coca obs,base,base,obs,mezcla 50/50 MSR (piso),804.771,1177.475,2458.838,1349.378,0.794,0.996
+Paute base | Agoyán base | Coca obs,base,base,obs,solar MSR (piso),1461.299,2034.906,2458.838,1349.378,0.529,0.834
+Paute base | Agoyán base | Coca dis,base,base,dis,"firme (CF 0,90)",368.349,534.709,3130.271,1375.024,0.996,1.000
+Paute base | Agoyán base | Coca dis,base,base,dis,eólico MSR (piso),701.456,948.704,3130.271,1375.024,0.805,1.000
+Paute base | Agoyán base | Coca dis,base,base,dis,mezcla 50/50 MSR (piso),992.664,1350.589,3130.271,1375.024,0.687,0.893
+Paute base | Agoyán base | Coca dis,base,base,dis,solar MSR (piso),1686.778,2376.565,3130.271,1375.024,0.408,0.716
+Paute qc-20 | Agoyán qc-20 | Coca obs,qc-20,qc-20,obs,"firme (CF 0,90)",202.849,384.396,2028.110,1198.486,1.000,1.000
+Paute qc-20 | Agoyán qc-20 | Coca obs,qc-20,qc-20,obs,eólico MSR (piso),368.546,756.603,2028.110,1198.486,0.899,1.000
+Paute qc-20 | Agoyán qc-20 | Coca obs,qc-20,qc-20,obs,mezcla 50/50 MSR (piso),548.491,1066.366,2028.110,1198.486,0.762,0.980
+Paute qc-20 | Agoyán qc-20 | Coca obs,qc-20,qc-20,obs,solar MSR (piso),1000.178,1827.411,2028.110,1198.486,0.570,0.811
+Paute qc-20 | Agoyán qc-20 | Coca dis,qc-20,qc-20,dis,"firme (CF 0,90)",306.994,461.287,2748.304,1204.065,0.999,1.000
+Paute qc-20 | Agoyán qc-20 | Coca dis,qc-20,qc-20,dis,eólico MSR (piso),563.541,860.729,2748.304,1204.065,0.797,1.000
+Paute qc-20 | Agoyán qc-20 | Coca dis,qc-20,qc-20,dis,mezcla 50/50 MSR (piso),820.713,1216.009,2748.304,1204.065,0.663,0.898
+Paute qc-20 | Agoyán qc-20 | Coca dis,qc-20,qc-20,dis,solar MSR (piso),1421.032,2128.818,2748.304,1204.065,0.438,0.710
+Paute qc+20 | Agoyán qc+20 | Coca obs,qc+20,qc+20,obs,"firme (CF 0,90)",359.983,431.100,2708.103,1424.105,1.000,1.000
+Paute qc+20 | Agoyán qc+20 | Coca obs,qc+20,qc+20,obs,eólico MSR (piso),614.626,815.018,2708.103,1424.105,0.929,1.000
+Paute qc+20 | Agoyán qc+20 | Coca obs,qc+20,qc+20,obs,mezcla 50/50 MSR (piso),873.661,1161.060,2708.103,1424.105,0.819,1.000
+Paute qc+20 | Agoyán qc+20 | Coca obs,qc+20,qc+20,obs,solar MSR (piso),1775.612,2076.936,2708.103,1424.105,0.487,0.856
+Paute qc+20 | Agoyán qc+20 | Coca dis,qc+20,qc+20,dis,"firme (CF 0,90)",418.539,595.198,3402.595,1516.761,1.000,1.000
+Paute qc+20 | Agoyán qc+20 | Coca dis,qc+20,qc+20,dis,eólico MSR (piso),792.386,1046.157,3402.595,1516.761,0.817,1.000
+Paute qc+20 | Agoyán qc+20 | Coca dis,qc+20,qc+20,dis,mezcla 50/50 MSR (piso),1118.921,1479.950,3402.595,1516.761,0.683,0.899
+Paute qc+20 | Agoyán qc+20 | Coca dis,qc+20,qc+20,dis,solar MSR (piso),2070.595,2571.841,3402.595,1516.761,0.386,0.707
+Paute natural | Agoyán base | Coca obs,natural,base,obs,"firme (CF 0,90)",378.452,477.035,2817.126,1122.643,1.000,1.000
+Paute natural | Agoyán base | Coca obs,natural,base,obs,eólico MSR (piso),663.756,878.619,2817.126,1122.643,0.962,1.000
+Paute natural | Agoyán base | Coca obs,natural,base,obs,mezcla 50/50 MSR (piso),929.127,1292.097,2817.126,1122.643,0.781,1.000
+Paute natural | Agoyán base | Coca obs,natural,base,obs,solar MSR (piso),1680.923,2250.324,2817.126,1122.643,0.462,0.807
+Paute natural | Agoyán base | Coca dis,natural,base,dis,"firme (CF 0,90)",552.530,749.939,3845.803,1407.524,1.000,1.000
+Paute natural | Agoyán base | Coca dis,natural,base,dis,eólico MSR (piso),1066.293,1276.127,3845.803,1407.524,0.777,1.000
+Paute natural | Agoyán base | Coca dis,natural,base,dis,mezcla 50/50 MSR (piso),1501.797,1893.550,3845.803,1407.524,0.623,0.926
+Paute natural | Agoyán base | Coca dis,natural,base,dis,solar MSR (piso),2608.306,3352.037,3845.803,1407.524,0.371,0.634

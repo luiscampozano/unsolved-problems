@@ -1,0 +1,8 @@
+central,variante,Qc,k,error_val_pct,pasa_puerta_10pct
+paute,qc-20,84,12.001,8.491,True
+paute,base,105,10.214,6.527,True
+paute,qc+20,126,9.206,7.133,True
+agoyan,qc-20,72,1.560,12.447,False
+agoyan,base,90,1.296,6.192,True
+agoyan,qc+20,108,1.140,10.891,False
+paute,natural (entrada a Mazar),80,14.915,17.255,False
