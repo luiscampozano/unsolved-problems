@@ -20,14 +20,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         if: matrix.parte == 'z3-sim'
-        with: {python-version: '3.12'}
+        with: {python-version: '3.13'}
       - name: Z3 y simulación
         if: matrix.parte == 'z3-sim'
         working-directory: problems/philosophy-sleeping-beauty
         run: |
-          pip install z3-solver numpy
+          pip install z3-solver==5.4.1.0 numpy==2.5.3
           if ls z3/*.py >/dev/null 2>&1; then for f in z3/*.py; do python3 -I $f; done; else echo "sin scripts Z3 todavía"; fi
           if ls sim/*.py >/dev/null 2>&1; then for f in sim/*.py; do python3 -I $f; done; else echo "sin simulación todavía"; fi
+          git diff --exit-code -- resultados/ && echo "resultados idénticos a los publicados"
       - name: Lean + Mathlib (caché precompilada)
         if: matrix.parte == 'lean'
         working-directory: problems/philosophy-sleeping-beauty/lean
@@ -36,6 +37,6 @@ jobs:
           export PATH=$HOME/.elan/bin:$PATH
           lake exe cache get
           lake build
-          printf 'import SleepingBeauty\n#print axioms SleepingBeauty.prueba_entorno\n' > /tmp/ax.lean
-          lake env lean /tmp/ax.lean | tee /tmp/ax.out
+          lake env lean Axiomas.lean | tee /tmp/ax.out
+          test "$(grep -c 'depends on axioms' /tmp/ax.out)" = "$(grep -c '#print axioms' Axiomas.lean)"
           ! grep -q sorryAx /tmp/ax.out

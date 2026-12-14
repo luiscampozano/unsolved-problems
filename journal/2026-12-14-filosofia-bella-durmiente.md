@@ -286,3 +286,70 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
 - si H-C es inválido, el argumento de Ackermans tiene un hueco y lo reporto.
 
 **Comparación fijada:** los resultados se reportan **todos**, confirmen o no las hipótesis. No se elige qué publicar después de ver los resultados.
+
+---
+
+## 9. Fases F3–F6 (16:13–, Luis aprueba el pre-registro: "Sigue con filosofía, 4 horas tope")
+
+**Desviaciones respecto del pre-registro** (fechadas, ninguna cambia un resultado):
+- **REFLEXIÓN no se codificó aparte.** En este modelo finito la Bella tiene la misma credibilidad en todos sus despertares, así que Reflexión se reduce a P(H) = P⁻(H), que es la misma restricción que NADA-NUEVO. Codificarla dos veces solo duplicaría filas.
+- **MITAD+ (Bostrom) no es un principio nuevo.** Es MITAD + E1 y se trata como una posición, no como un principio.
+- **NADA-SUEÑO entra como principio propio.** SUEÑO-MITAD de la tabla = AZAR + NADA-SUEÑO, que es L1 de Lewis aplicado al sueño, como argumenta Ackermans en §2.1. Así se ve cuál de las dos premisas sostiene cada choque. La tabla tiene ahora 12 principios.
+- **Se reforzó la batería de chequeos (16:50).** El sabotaje "denominador de COND-D cambiado" pasó inadvertido en la primera corrida, porque bajo las premisas de los chequeos el error resultaba equivalente. Se agregaron 2 chequeos de COND-D aislado; ahora los 8 sabotajes se detectan.
+
+### F3: Z3, mapa completo (`z3/mapa_principios.py` → `resultados/f3_mus_mss.md`)
+
+- **Subconjuntos revisados:** 4096 (2¹²). Consistentes: 3187; inconsistentes: 909. Z3 decidió todos (ningún "desconocido").
+- **25 choques mínimos (MUS) y 20 posiciones coherentes máximas (MSS).**
+- **Todos los chequeos del pre-registro resultaron SÍ.**
+
+| Hipótesis | Resultado |
+|---|---|
+| H-A | Confirmada |
+| H-A' | Confirmada |
+| H-B | Confirmada |
+| H-C | Confirmada: el argumento de Ackermans es **válido** |
+| H-E | Confirmada, con matices (ver los hallazgos) |
+
+**Hallazgos que no esperaba [VERIFICADOS en Z3 y Lean]:**
+
+1. **En la variante del sueño, la independencia de Ackermans (§3.2) es redundante.**
+   - La indiferencia del sueño (§3.1) ya la implica: con P\*(H1) = P\*(H2) y P\*(T1) = P\*(T2), se cumple P\*(H1) = P\*(H)·P\*(M) para cualquier valor (`indep_redundante`).
+   - El tercio sale de AZAR + NADA-SUEÑO + SUEÑO-IND + COND-D (`ackermans_tercio`).
+   - El supuesto que Ackermans presenta como adicional no agrega nada. Es una simplificación de su argumento, no una objeción.
+2. **El choque contra el mitadismo lewisiano no necesita la moneda justa** (MUS 12, `ackermans_sin_azar`).
+   - NADA-NUEVO + NADA-SUEÑO + SUEÑO-H2>0 + COND-D obligan a P(T2) = 0, es decir, a negar que pueda despertar el martes.
+   - Basta aplicar L1 dos veces (soñando y al despertar) y condicionar.
+3. **El lewisiano tiene exactamente tres salidas coherentes.** Son las MSS que conservan NADA-NUEVO, MITAD, COND-L e IND; todas rechazan además E1, como ya hacía Lewis. Las tres tienen modelo-testigo en Lean:
+   - **Salida (i): rechazar L1 en el sueño** (MSS 16, `lewis_sin_nada_sueno`). Precio: soñando, antes de cualquier evidencia, P\*(H) = 2/3.
+   - **Salida (ii): rechazar la condicionalización al despertar** (MSS 18, `lewis_sin_cond_d`). Precio: abandonar la regla que él mismo usa para "es lunes" (COND-L).
+   - **Salida (iii): poner P\*(H2) = 0** (MSS 4, `lewis_h2_cero`). Para eso debe negar también la indiferencia restringida en el sueño, que acepta despierto (Lewis 2001, p. 173, (1)): `escape_lewisiano` obliga a P\*(H2) = 0, mientras que `indiferencia_da_H2` da P\*(H2) = 1/4.
+4. **Unicidad de la posición tercerista completa** (MSS 20). Es la única posición máxima que acepta **todos** los principios de la variante del sueño, incluidos los de Ackermans, y rechaza solo los dos que definen el mitadismo (NADA-NUEVO y MITAD).
+
+### F4: Lean 4 + Mathlib (`lean/SleepingBeauty/Principios.lean`)
+
+- **18 teoremas, ninguno con `sorry`.** Solo dependen de los axiomas estándar (propext, Classical.choice, Quot.sound), comprobado con `Axiomas.lean` en local y en Actions.
+- **Teoremas:** `elga_paso1`, `elga_tercio`, `choque_A`, `choque_A'`, `lewis_dos_tercios`, `ackermans_menor_mitad`, `ackermans_choque`, `ackermans_sin_azar`, `indep_redundante`, `ackermans_tercio`, `escape_lewisiano`, `indiferencia_da_H2`, 5 modelos `*_coherente` y `luna_nucleo`.
+- **H-D (Luna) [PARCIAL].** Solo se verificó el núcleo trivial: si "cara" y "despertar-cara" son el mismo evento de un único espacio, no pueden valer 1/2 y 1/3 a la vez (`luna_nucleo`).
+  - **NO VERIFICADO:** el paso sustantivo de Luna, que ambas proposiciones están co-implicadas por la ley fuerte de los grandes números (Luna 2020, Teoremas 2–3).
+  - Formalizar ese paso exige un modelo de corridas infinitas y no cabe en esta sesión. Queda abierto.
+
+### F5: simulación (`sim/frecuencias.py`)
+
+- **Montaje:** 10⁶ corridas con semilla fija.
+- **Frecuencias medidas:**
+  - cara por corrida: 0,500;
+  - cara por despertar: 0,334;
+  - cara en los despertares de lunes: 0,500;
+  - en la variante del sueño, condicionando en "me despiertan": 0,334.
+- **Apuesta a cara de +1/−1:** pagada por despertar pierde 0,5 por corrida; pagada por corrida queda en 0.
+- **Lectura [INTERPRETACIÓN]:** las dos cifras son frecuencias reales de **unidades de conteo distintas**, corridas o despertares (Groisman 2008; Halpern §4.2–4.3). La simulación no dice cuál debe seguir la credibilidad: eso es justamente la disputa.
+
+### F6: abogado del diablo, parte automática (`z3/cruce_lean_y_sabotaje.py`)
+
+- **Cruce Lean ↔ Z3.** Los 5 modelos-testigo de Lean se evaluaron con las restricciones de Z3. Coinciden principio por principio: 0 diferencias.
+- **Sabotaje.** Se sembraron 8 errores típicos: signo, denominador, condicionar en el evento equivocado, vaciar una desigualdad, cambiar un valor. Todos los detecta al menos un chequeo, después del refuerzo anotado arriba.
+- **Pendiente para la parte argumentativa de F6:** las objeciones filosóficas a la **fidelidad** de la codificación. Por ejemplo:
+  - ¿Acepta Lewis L1 en sueños?
+  - ¿Vale la condicionalización con evidencia no particional (Bradley 2003; Schoenfield 2017)?
+  - ¿Es la variante del sueño análoga al problema original (Ackermans §4)?

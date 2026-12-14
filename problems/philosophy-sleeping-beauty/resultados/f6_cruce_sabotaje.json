@@ -1,0 +1,173 @@
+{
+ "cruce_lean_z3": {
+  "tercerista": {
+   "valores": {
+    "pm": "1/2",
+    "pp": "1/2",
+    "dh1": "1/4",
+    "dh2": "1/4",
+    "dt1": "1/4",
+    "dt2": "1/4",
+    "wh1": "1/3",
+    "wt1": "1/3",
+    "wt2": "1/3"
+   },
+   "principios": {
+    "AZAR": true,
+    "NADA-SUEÑO": true,
+    "IND": true,
+    "SUEÑO-IND": true,
+    "SUEÑO-INDEP": true,
+    "SUEÑO-H2>0": true,
+    "T2>0": true,
+    "COND-L": true,
+    "E1": true,
+    "COND-D": true
+   }
+  },
+  "lewis_sin_nada_sueno": {
+   "valores": {
+    "pm": "1/2",
+    "pp": "2/3",
+    "dh1": "1/3",
+    "dh2": "1/3",
+    "dt1": "1/6",
+    "dt2": "1/6",
+    "wh1": "1/2",
+    "wt1": "1/4",
+    "wt2": "1/4"
+   },
+   "principios": {
+    "AZAR": true,
+    "NADA-NUEVO": true,
+    "MITAD": true,
+    "IND": true,
+    "SUEÑO-IND": true,
+    "SUEÑO-INDEP": true,
+    "SUEÑO-H2>0": true,
+    "T2>0": true,
+    "COND-L": true,
+    "COND-D": true
+   }
+  },
+  "lewis_h2_cero": {
+   "valores": {
+    "pm": "1/2",
+    "pp": "2/3",
+    "dh1": "1/2",
+    "dh2": "0",
+    "dt1": "1/4",
+    "dt2": "1/4",
+    "wh1": "1/2",
+    "wt1": "1/4",
+    "wt2": "1/4"
+   },
+   "principios": {
+    "AZAR": true,
+    "NADA-NUEVO": true,
+    "NADA-SUEÑO": true,
+    "MITAD": true,
+    "IND": true,
+    "T2>0": true,
+    "COND-L": true,
+    "COND-D": true
+   }
+  },
+  "lewis_sin_cond_d": {
+   "valores": {
+    "pm": "1/2",
+    "pp": "2/3",
+    "dh1": "1/4",
+    "dh2": "1/4",
+    "dt1": "1/4",
+    "dt2": "1/4",
+    "wh1": "1/2",
+    "wt1": "1/4",
+    "wt2": "1/4"
+   },
+   "principios": {
+    "AZAR": true,
+    "NADA-NUEVO": true,
+    "NADA-SUEÑO": true,
+    "MITAD": true,
+    "IND": true,
+    "SUEÑO-IND": true,
+    "SUEÑO-INDEP": true,
+    "SUEÑO-H2>0": true,
+    "T2>0": true,
+    "COND-L": true
+   }
+  },
+  "doble_mitad": {
+   "valores": {
+    "pm": "1/2",
+    "pp": "1/2",
+    "dh1": "1/2",
+    "dh2": "0",
+    "dt1": "1/4",
+    "dt2": "1/4",
+    "wh1": "1/2",
+    "wt1": "1/4",
+    "wt2": "1/4"
+   },
+   "principios": {
+    "AZAR": true,
+    "NADA-NUEVO": true,
+    "MITAD": true,
+    "IND": true,
+    "T2>0": true,
+    "E1": true,
+    "¬COND-L": false
+   }
+  }
+ },
+ "chequeos_base": {
+  "elga_tercio": true,
+  "choque_A": true,
+  "choque_A'": true,
+  "lewis_2/3": true,
+  "ackermans_<1/2": true,
+  "ackermans_sin_azar": true,
+  "ackermans_1/3": true,
+  "indep_redundante": true,
+  "escape_H2=0": true,
+  "cond_d_valores": true,
+  "cond_d_no_fuerza_simetria": true,
+  "tercerista_coherente": true
+ },
+ "sabotajes_detectados_por": {
+  "COND-D con denominador (1 - P*(H1))": [
+   "cond_d_no_fuerza_simetria"
+  ],
+  "COND-L condiciona en H1 ∨ T2": [
+   "choque_A'"
+  ],
+  "E1 = 1/3": [
+   "elga_tercio",
+   "tercerista_coherente"
+  ],
+  "IND invertida P(T1)=2·P(T2)": [
+   "elga_tercio",
+   "lewis_2/3",
+   "tercerista_coherente"
+  ],
+  "NADA-SUEÑO usa solo H1": [
+   "ackermans_<1/2",
+   "ackermans_sin_azar",
+   "ackermans_1/3",
+   "tercerista_coherente"
+  ],
+  "SUEÑO-IND solo en caras": [
+   "indep_redundante"
+  ],
+  "SUEÑO-H2>0 vaciado (≥0)": [
+   "ackermans_<1/2",
+   "ackermans_sin_azar"
+  ],
+  "AZAR = 1/3": [
+   "ackermans_1/3",
+   "tercerista_coherente"
+  ]
+ },
+ "fallos": []
+}

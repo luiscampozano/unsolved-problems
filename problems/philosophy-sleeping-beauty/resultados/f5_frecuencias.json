@@ -1,0 +1,26 @@
+{
+ "N_corridas": 1000000,
+ "semilla": 20261214,
+ "cara_por_corrida": 0.50021,
+ "cara_por_despertar": 0.33352,
+ "cara_entre_despertares_de_lunes": 0.50021,
+ "ganancia_media_apuesta_cara_pagada_por_despertar": -0.49938,
+ "ganancia_media_apuesta_cara_pagada_por_corrida": 0.00042,
+ "sueño_fraccion_ubicaciones": {
+  "H1": 0.2501,
+  "H2": 0.2501,
+  "T1": 0.2499,
+  "T2": 0.2499
+ },
+ "sueño_condicionado_a_despertar_cara": 0.33352,
+ "esperado": {
+  "cara_por_corrida": 0.5,
+  "cara_por_despertar": 0.3333333333333333,
+  "lunes": 0.5,
+  "apuesta_despertar": -0.5,
+  "apuesta_corrida": 0.0,
+  "H2": 0.25,
+  "sueño_condicionado": 0.3333333333333333
+ },
+ "coincide_con_lo_esperado": true
+}
