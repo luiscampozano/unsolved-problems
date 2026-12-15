@@ -43,4 +43,52 @@ theorem K3_kamm_necesita_suceso :
 /-- K-3 (revisada): a Otsuka le basta «sirve», sin noción de consecuencia. -/
 theorem K3_otsuka_basta_sirve : ∀ c, sirve c = otsuka c := by intro c; cases c <;> rfl
 
+
+
 end Tranvia.Intencion
+
+/-! ## Granos de consecuencias (diario §28; z3/f8_granos.py) -/
+namespace Tranvia.Granos
+
+inductive C | fiesta | seis | puente | lazo | circulo
+  deriving DecidableEq, Repr
+
+inductive Grano | resultado | trayectoria | historia
+  deriving DecidableEq, Repr
+
+def sirve : C → Bool | .fiesta => false | .seis => false | _ => true
+
+/-- Con el acto y sin el efecto, ¿el daño difiere del de no actuar, con el grano dado? -/
+def cons : Grano → C → Bool
+  | .resultado, .fiesta => true | .resultado, .seis => true | .resultado, _ => false
+  | .trayectoria, .puente => false | .trayectoria, _ => true
+  | .historia, _ => true
+
+/-- Principio de mitigación: se actúa «para que» e sii e sirve y no solo evita daño causado por el acto. -/
+def M (g : Grano) (c : C) : Bool := sirve c && !cons g c
+
+def kamm : C → Bool | .puente => true | _ => false
+def otsuka : C → Option Bool
+  | .fiesta => some false | .seis => some false | .puente => some true | .lazo => some true | .circulo => none
+
+/-- G-1: con grano «historia», M declara no buscado TODO efecto, también en el puente
+(contra el veredicto compartido). -/
+theorem G1 : ∀ c, M .historia c = false := by intro c; cases c <;> rfl
+
+theorem G1_puente : M .historia .puente ≠ kamm .puente := by decide
+
+/-- G-2: grano «trayectoria» = Kamm en los 5 casos (incluido el círculo perfecto, n. 13). -/
+theorem G2_kamm : ∀ c, M .trayectoria c = kamm c := by intro c; cases c <;> rfl
+
+/-- G-2: grano «resultado» = Otsuka en los 4 casos que juzga. -/
+theorem G2_otsuka : ∀ c, ∀ v, otsuka c = some v → M .resultado c = v := by
+  intro c v h; cases c <;> simp [otsuka] at h <;> subst h <;> rfl
+
+/-- G-3: de los tres granos, solo «trayectoria» reproduce a Kamm. -/
+theorem G3 : ∀ g, (∀ c, M g c = kamm c) ↔ g = .trayectoria := by
+  intro g; cases g
+  · simp only [reduceCtorEq, iff_false, not_forall]; exact ⟨.lazo, by decide⟩
+  · simp only [iff_true]; exact G2_kamm
+  · simp only [reduceCtorEq, iff_false, not_forall]; exact ⟨.puente, by decide⟩
+
+end Tranvia.Granos

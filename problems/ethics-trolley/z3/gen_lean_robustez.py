@@ -72,4 +72,6 @@ with open(os.path.join(AQUI, "..", "lean", "teoremas.txt"), "a") as f:
             f.write("Tranvia." + line.split()[1] + "\n")
     for x in ["K1", "K2_otsuka", "K2_kamm", "K3_kamm_necesita_suceso", "K3_otsuka_basta_sirve"]:
         f.write("Tranvia.Intencion." + x + "\n")
+    for x in ["G1", "G1_puente", "G2_kamm", "G2_otsuka", "G3"]:
+        f.write("Tranvia.Granos." + x + "\n")
 print(n, "teoremas de robustez generados (+5 de Intencion.lean)")

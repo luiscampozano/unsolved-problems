@@ -1,0 +1,41 @@
+{
+ "veredictos_M": {
+  "resultado": {
+   "fiesta": false,
+   "seis": false,
+   "puente": true,
+   "lazo": true,
+   "circulo": true
+  },
+  "trayectoria": {
+   "fiesta": false,
+   "seis": false,
+   "puente": true,
+   "lazo": false,
+   "circulo": false
+  },
+  "historia": {
+   "fiesta": false,
+   "seis": false,
+   "puente": false,
+   "lazo": false,
+   "circulo": false
+  }
+ },
+ "reproduce": {
+  "Kamm": {
+   "resultado": false,
+   "trayectoria": true,
+   "historia": false
+  },
+  "Otsuka": {
+   "resultado": true,
+   "trayectoria": false,
+   "historia": false
+  }
+ },
+ "G-1": true,
+ "G-2": true,
+ "G-3": true,
+ "desacuerdos_z3": 0
+}
