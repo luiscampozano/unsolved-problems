@@ -8,6 +8,7 @@ python3 -I z3/f3b_implica.py
 python3 -I z3/f3c_informe.py
 python3 -I z3/f5_sensibilidad.py        # ~10 min
 python3 -I z3/gen_lean.py
+python3 -I z3/gen_lean_robustez.py
 git diff --quiet -- lean/Tranvia/Mapa.lean || { echo "Mapa.lean regenerado difiere del versionado"; exit 1; }
 cd lean
 command -v lake >/dev/null || { curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; export PATH=$HOME/.elan/bin:$PATH; }

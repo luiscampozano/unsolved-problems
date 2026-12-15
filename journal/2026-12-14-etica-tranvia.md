@@ -595,3 +595,12 @@ Luis: "Haz la corrección, necesitamos llegar más lejos sin recurrir a comprar 
 Clasificación: pasa de (c) "elección entre principios igual de coherentes" a **(b) condicional**. Lo que falta son dos hechos acotados y nombrados, no una elección libre.
 
 Pendiente honesto: R-1 a R-3 están verificadas en Python y Z3, **todavía no en Lean**.
+
+## 24. R-1 a R-3 llevadas a Lean (22:10)
+
+`z3/gen_lean_robustez.py` genera `lean/Tranvia/Robustez.lean` con 21 teoremas:
+- **R-1 (unicidad):** para cada uno de los 10 principios distintos de DESVIO, un contraejemplo concreto: una lectura y una asignación que cumplen el principio y violan alguna de las 7 intuciones.
+- **R-3:** para cada uno de los 11 principios, un contraejemplo en cada una de las 4 lecturas de Otsuka.
+- **R-1 (parte positiva) y R-2** ya estaban en Lean: `implica_DESVIO` y `veredicto_DESVIO_{plataforma,desprendimiento}_F`.
+
+Los testigos salen de la enumeración exhaustiva y Lean los comprueba con `decide`.
