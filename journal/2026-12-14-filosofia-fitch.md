@@ -693,4 +693,6 @@ Luis pidió atacar los bordes que dejó abiertos la auditoría (C2). Este regist
 - **M1** (verdad no contradictoria no sabida): unsat siempre que d = 1, SAT desde d = 2 (5 valores o más). Es la misma frontera que con la implicación como orden. `LPMaterial.lp_material_sin_verdad_desconocida` lo prueba para d = 1 y cualquier N.
 - **M2** (glut no sabido): SAT en todas las cadenas, LP incluida. Coincide con la propuesta de Beall.
 
-**Siguiente paso:** pedir a Gemini una segunda auditoría, solo de F17–F19.
+**Verificación:** corrida de Actions 49454704957 (commit `337fc51d`): lean, z3 e isabelle en verde; Isabelle confirma `tennant_lectura1_colapso`. `reproducir.sh` local: OK con 80 teoremas.
+
+**Siguiente paso:** segunda auditoría de Gemini, solo de F17–F19 (prompt en el Proyecto: `claude/prompt-gemini-auditoria-fitch-2.md`). La subida a Zenodo espera esa auditoría.
