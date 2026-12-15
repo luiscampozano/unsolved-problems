@@ -14,21 +14,21 @@
 \DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\title{La Bella Durmiente, formalizada: un mapa verificado por máquina de qué principios chocan, qué posiciones son coherentes y por qué el argumento del sueño de Ackermans es válido}
+\title{La Bella Durmiente, formalizada: qué principios chocan, cuál es la única forma coherente de apostar y qué queda realmente en disputa}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{14 de diciembre de 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
+\date{Versión 2 --- 15 de diciembre de 2026\\[2pt] Borrador para auditoría (DOI de la v2 pendiente) --- v1: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
 
 \begin{document}
 \sloppy
 \maketitle
 \begin{center}\small
 \emph{Revisión de literatura, formalización, código y redacción:} Claude Opus 5.5 (Anthropic)\\
-\emph{Auditoría independiente:} Gemini Hydrogen (Google)\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google) --- v1 auditada; v2 pendiente\\
 \emph{Código:} \texttt{problems/philosophy-sleeping-beauty}
 \end{center}
 
 \begin{abstract}
-A la Bella Durmiente la duermen el domingo y lanzan una moneda justa. Si sale cara, la despiertan solo el lunes; si sale sello, el lunes y el martes, y entre ambos le borran la memoria. Al despertar, ¿qué credibilidad debe darle a ``salió cara''? Desde Elga (2000) y Lewis (2001) la filosofía se divide entre 1/3 y 1/2, sin consenso. Proponemos un método, \emph{formalizar para resolver}: (1) escribir cada principio del debate como una restricción matemática, citando el texto y la página de donde sale; (2) verificar por máquina qué se sigue de qué, con dos herramientas independientes (el demostrador de teoremas Lean~4 y el resolvedor Z3); y (3) clasificar el desenlace en (a)~resuelto, (b)~reducido a un hecho empírico o matemático, o (c)~una elección entre axiomas igualmente coherentes. Con 12 principios tomados de Elga, Lewis, Halpern y del preprint de Ackermans (2026), Z3 revisó los 4096 subconjuntos posibles y halló 25 choques mínimos y 20 posiciones coherentes máximas. En Lean probamos 18 teoremas sin pasos pendientes, entre ellos: (i)~el núcleo de Elga da 1/3 y el de Lewis da 2/3 tras saber que es lunes; (ii)~el argumento del sueño de Ackermans contra el mitadismo lewisiano es \emph{válido}; (iii)~cuando la indiferencia restringida fija el día, su premisa de independencia entre día y moneda es redundante; (iv)~su choque ni siquiera necesita que la moneda sea justa; y (v)~dentro de los 12 principios, el lewisiano tiene exactamente tres salidas coherentes, cada una con un costo identificable. Clasificamos el debate central como (c), y el argumento de Ackermans entre (a) y (c) según una premisa de analogía que ninguna máquina puede decidir. Todo el código es público y se verifica de nuevo en cada cambio.
+A la Bella Durmiente la duermen el domingo y lanzan una moneda justa. Si sale cara, la despiertan solo el lunes; si sale sello, el lunes y el martes, y entre ambos le borran la memoria. Al despertar, ¿qué credibilidad debe darle a ``salió cara''? Desde Elga (2000) y Lewis (2001) la filosofía se divide entre 1/3 y 1/2. Aplicamos el método \emph{formalizar para resolver} en dos rondas verificadas por máquina con Lean~4 y Z3. \textbf{Ronda 1:} con 12 principios del debate, cada uno citado con su página, Z3 revisó los 4096 subconjuntos posibles (25 choques mínimos, 20 posiciones coherentes) y Lean confirmó que el argumento del sueño de Ackermans (2026) contra Lewis es válido; aun así, ambos bandos resultaron coherentes. \textbf{Ronda 2:} sometimos 9 agentes (3 reglas de credibilidad $\times$ 3 teorías de la decisión) a todas las variantes de dos familias pre-registradas de experimentos (@@FAMB_RESUMEN@@). Con programación lineal exacta buscamos en cada una un \emph{Dutch book}: apuestas que la agente acepta una por una y que en conjunto le aseguran una pérdida. Probamos en Lean que la conducta de apuesta tercerista no cae en ninguna variante finita, y que en variantes de dos mundos es la \emph{única} que no cae; en la primera familia, las 41\,692 desviaciones probadas cayeron todas. Los otros agentes caen, incluido el mitadista de Lewis con las tres teorías de la decisión. Además de la tercerista con decisión causal, solo sobrevive la doble mitadista con una versión restringida de la decisión evidencial, que apuesta exactamente igual, y que cae si esa decisión respeta la simetría, como argumenta Conitzer (2015). También generalizamos el teorema de exactitud de Kierland y Monton (2005) a toda regla estrictamente propia y medimos el costo de cada regla en problemas hermanos. Conclusión: queda resuelto qué debe \emph{hacer} la Bella (apostar como tercerista) y queda eliminada la postura de Lewis; el ``1/2'' sobrevive solo unido a una teoría de la decisión restringida.
 \end{abstract}
 
 \section{Introducción}
@@ -36,7 +36,7 @@ El problema de la Bella Durmiente fue planteado por Elga \cite{elga2000}, quien 
 
 Una analogía de planta ayuda. Una línea produce lotes, y cada lote defectuoso se inspecciona dos veces y cada lote bueno una sola. Si se pregunta ``¿qué fracción de los lotes es buena?'', la respuesta es 1/2; si se pregunta ``¿qué fracción de las inspecciones cae sobre un lote bueno?'', es 1/3. Ninguna cuenta está mal. La disputa filosófica es cuál de las dos debe seguir la creencia de un inspector que no sabe cuántas veces ha inspeccionado.
 
-\paragraph{Qué aporta este trabajo.} No pretendemos zanjar la disputa por decreto. Aportamos un \emph{mapa verificado}: qué combinaciones de principios son contradictorias, cuáles son coherentes y qué premisas sobran, con cada principio atado a su cita. Además, verificamos por primera vez por máquina un argumento reciente que dice refutar el mitadismo de Lewis usando solo principios lewisianos: el de Ackermans \cite{ackermans2026}, aún sin revisión por pares. En la literatura revisada no encontramos ninguna formalización por máquina de la Bella Durmiente. Hay precedentes del método en metafísica computacional \cite{fitelson2007,benzmuller2014}.
+\paragraph{Qué aporta este trabajo.} No pretendemos zanjar la disputa por decreto. Aportamos un \emph{mapa verificado}: qué combinaciones de principios son contradictorias, cuáles son coherentes y qué premisas sobran, con cada principio atado a su cita. Además, verificamos por primera vez por máquina un argumento reciente que dice refutar el mitadismo de Lewis usando solo principios lewisianos: el de Ackermans \cite{ackermans2026}, aún sin revisión por pares. En la literatura revisada no encontramos ninguna formalización por máquina de la Bella Durmiente. En una segunda ronda vamos más allá del mapa: sometemos a 9 agentes a miles de variantes del experimento para ver cuál resiste sin perder dinero con seguridad, y de ahí sale qué conducta es racional y qué queda realmente en disputa. Hay precedentes del método en metafísica computacional \cite{fitelson2007,benzmuller2014}.
 
 \paragraph{Vocabulario mínimo.}
 \emph{Credibilidad}: grado de creencia entre 0 y 1, que se comporta como una probabilidad.
@@ -125,6 +125,54 @@ Con $10^6$ corridas simuladas:
 \end{itemize}
 Una apuesta a cara que paga $+1/-1$ en cada despertar pierde en promedio 0,5 por corrida; la misma apuesta pagada una vez por corrida queda en 0. Las dos frecuencias son reales: corresponden a dos unidades de conteo, como en la analogía de los lotes y las inspecciones.
 
+\section{Segunda ronda: pruebas de esfuerzo}
+La primera ronda mostró que ambos bandos son coherentes \emph{en el papel}. La segunda los somete a lo que en una planta sería una prueba de esfuerzo: todas las condiciones de operación de una familia de experimentos, para ver qué diseño se rompe. Todo se pre-registró antes de escribir código (diario, §11.2--11.3).
+
+\subsection{Agentes, variantes y Dutch books}
+Una \emph{variante} fija:
+\begin{itemize}
+\item los mundos y su probabilidad objetiva (1 o 2 monedas, justas o cargadas);
+\item el número de despertares por mundo;
+\item lo que la Bella ve en cada despertar (cuartos $a$, $b$ o $g$);
+\item y, a veces, un aviso de ``este es tu primer despertar''.
+\end{itemize}
+Sea $n(w,c)$ el número de veces que vive la experiencia $c$ en el mundo $w$, y $N(w)$ su número de despertares. Las tres reglas de credibilidad son:
+\begin{itemize}
+\item \textbf{tercio} (Elga): proporcional a $\text{chance}(w)\cdot n(w,c)$;
+\item \textbf{Lewis}: proporcional a $\text{chance}(w)\cdot n(w,c)/N(w)$;
+\item \textbf{mitad}: la Regla Mitadista del doble mitadismo \cite{conitzer2015b}, proporcional a $\text{chance}(w)$ si $n(w,c)\ge 1$.
+\end{itemize}
+Las tres teorías de la decisión son:
+\begin{itemize}
+\item \textbf{CDT} (causal): la apuesta de este despertar cuenta una sola vez;
+\item \textbf{EDT-celda} (evidencial, como en Briggs \cite{briggs2010}): aceptar es evidencia de que acepta en todos los despertares iguales;
+\item \textbf{EDT-simétrica}: además, en los despertares simétricos, como el cuarto blanco y el negro de Conitzer \cite{conitzer2015}.
+\end{itemize}
+Un \emph{Dutch book} es un juego de apuestas que la agente acepta una por una y que le asegura perder en todos los mundos. En cada variante, Z3 decide si existe resolviendo un programa lineal en aritmética exacta. Antes de recorrer las familias, el motor reprodujo los resultados conocidos de Hitchcock \cite{hitchcock2004}, Briggs \cite{briggs2010} y Conitzer \cite{conitzer2015} en sus propias variantes.
+
+\subsection{Una sola conducta resiste}
+\begin{table}[ht]\centering\small
+\caption{Número de variantes en las que cae cada agente. @@FAMB_CAPTION@@}\label{tab:libros}
+@@TABLA_LIBROS@@
+\end{table}
+La Tabla~\ref{tab:libros} resume la búsqueda. Tres resultados están probados en Lean:
+\begin{itemize}
+\item \textbf{Inmunidad general.} Toda agente que valore cada apuesta en proporción a $\sum_w \text{chance}(w)\,n(w,c)\,x(w)$ no cae en \emph{ninguna} variante finita (\texttt{sin\_dutch\_book}). Así valoran tercio+CDT y mitad+EDT-celda, que valoran exactamente igual (\texttt{mitad\_edt\_igual\_tercio\_cdt}). Briggs \cite{briggs2010} y Conitzer \cite{conitzer2017} ya habían dado resultados de este tipo; aquí queda probado en general.
+\item \textbf{Unicidad.} En variantes de dos mundos, cualquier otra forma de ponderar cae con solo dos apuestas (\texttt{unicidad\_dos\_mundos}). En la familia A alteramos la conducta tercerista en $\pm10\,\%$ en 41\,692 ocasiones, y todas cayeron. El caso general saldría por dualidad lineal, pero \textbf{no se formalizó}.
+\item \textbf{Las caídas son reales.} El libro más pequeño contra cada uno de los otros 7 agentes está comprobado de forma exacta (\file{Libros.lean}). La mitadista de Lewis cae con las tres teorías de la decisión. Contra la doble mitadista con EDT-simétrica, el libro mínimo usa 6 despertares, menos que los 8 de la variante de Conitzer; no sabemos si esa variante ya estaba publicada.
+\end{itemize}
+
+\subsection{Exactitud}
+Supongamos que cada despertar se califica con una regla estrictamente propia, es decir, una que premia decir la probabilidad verdadera. Entonces la inexactitud \emph{total} esperada se minimiza en el valor tercerista, y la \emph{promedio} en el mitadista (\texttt{total\_minimo\_tercerista}, \texttt{promedio\_minimo\_mitad}). Esto generaliza a Kierland y Monton \cite{kierland2005}, que usaron la puntuación de Brier. Con dominancia mundo por mundo y Brier, ni la credibilidad lewisiana $(1/2,1/4,1/4)$ ni la tercerista $(1/3,1/3,1/3)$ están dominadas. Kim \cite{kim2022} sostiene que el mitadismo sí lo está, pero usa un axioma más fuerte que no formalizamos, así que no arbitramos esa diferencia.
+
+\subsection{Problemas hermanos}
+Cada regla paga un costo en otro problema:
+\begin{itemize}
+\item la tercerista da $10^{12}/(10^{12}+1)$ a la teoría con más observadores en el Filósofo Presuntuoso de Bostrom, sin hacer ningún experimento;
+\item la lewisiana da $1000/1001$ al fin cercano de la humanidad en el argumento del Juicio Final;
+\item la doble mitadista, en las dos monedas de Conitzer \cite{conitzer2015b}, da $1/3$ a ``ambas iguales'' vea lo que vea, aunque el domingo sabía que es $1/2$.
+\end{itemize}
+
 \section{Abogado del diablo}
 \begin{enumerate}
 \item \textbf{``Lewis nunca habló de sueños.''} Su L1 no tiene restricción de momento: solo la evidencia nueva y relevante, centrada o no, cambia la credibilidad (Lewis 2001, p.~174). Aplicarla al sueño es usarla con la generalidad con que la enuncia. Quien la restrinja paga el costo de la primera salida.
@@ -132,24 +180,37 @@ Una apuesta a cara que paga $+1/-1$ en cada despertar pierde en promedio 0,5 por
 \item \textbf{``La variante del sueño no es el problema original.''} Ningún teorema cruza ese puente. Que la respuesta al despertar no cambie por haber soñado es una premisa de analogía (Ackermans, §4).
 \item \textbf{``El modelo es estrecho.''} Suponemos credibilidades precisas sobre un espacio finito. Quedan fuera las credibilidades imprecisas y semánticas más finas del ``ahora'' \cite{titelbaum2008}.
 \item \textbf{``Es solo álgebra.''} Las pruebas son simples; esa es la tesis del método. Lo nuevo es el mapa: qué choca con qué, qué sobra y qué salidas quedan.
+\item \textbf{``Los Dutch books no prueban irracionalidad.''} Hay quien niega que una pérdida asegurada en apuestas hechas en momentos distintos revele un error de creencia. Pero es el mismo criterio que justifica las leyes de la probabilidad. Quien lo rechace queda fuera del alcance de la segunda ronda, no refutado por ella.
+\item \textbf{``La credibilidad no es una disposición a apostar.''} Es la defensa natural de la doble mitadista. La segunda ronda prueba que la \emph{conducta} es única, no qué número merece llamarse credibilidad.
+\item \textbf{``La decisión evidencial no tiene por qué ser simétrica.''} La doble mitadista sobrevive solo con EDT-celda, y cae si se acepta el argumento de Conitzer. La máquina no decide cuál versión de EDT es la correcta.
+\item \textbf{``La tercerista también paga.''} Sí: el Filósofo Presuntuoso. Si las apuestas obligan a actuar como tercerista, ese costo hay que asumirlo o explicarlo.
 \end{enumerate}
 
 \section{Clasificación}
-\textbf{Debate central: (c), una elección entre axiomas igualmente coherentes.} Hay posiciones máximas coherentes de ambos lados. Las separa aceptar E1 (``sabiendo que es lunes, 1/2'') o NADA-NUEVO (``despertar no enseña nada''), y ninguna de las dos es una contradicción. La simulación muestra el fondo de la elección: qué unidad de conteo, corridas o despertares, debe seguir la creencia.
+\textbf{Ronda 1, el debate en el papel: (c).} Hay posiciones máximas coherentes de ambos lados. Las separa aceptar E1 (``sabiendo que es lunes, 1/2'') o NADA-NUEVO (``despertar no enseña nada''). El argumento de Ackermans contra Lewis es válido: es una refutación si se acepta la analogía con el problema original, y si no, deja tres salidas, cada una con su costo.
 
-\textbf{Argumento de Ackermans contra Lewis: entre (a) y (c).}
+\textbf{Ronda 2, la conducta: (a)}, bajo la premisa de que una agente racional no acepta pérdidas aseguradas.
 \begin{itemize}
-\item \textbf{Lo probado:} los principios que Lewis usa, aplicados con la misma generalidad a la variante del sueño, son incompatibles con $P(H)=1/2$.
-\item \textbf{Cuándo es (a):} si se acepta la analogía con el problema original y se rechazan las tres salidas, es una refutación.
-\item \textbf{Cuándo es (c):} si no, es una elección que, dentro del espacio formalizado, se reduce a tres restricciones nuevas, cada una con su costo identificado; fuera de él quedan la desanalogía y la RAEA.
+\item Hay una sola forma de apostar que resiste todas las variantes: en cada despertar, como si ``cara'' valiera 1/3.
+\item Bajo esa misma premisa queda \textbf{eliminada la postura de Lewis} (1/2 al despertar y 2/3 al saber que es lunes), que cae con las tres teorías de la decisión.
 \end{itemize}
-\textbf{No hay (b):} ningún paso depende de un dato que falte.
+
+\textbf{Lo que queda: tercio contra doble mitad, reducido a la teoría de la decisión.}
+\begin{itemize}
+\item Las dos apuestan igual.
+\item Su desacuerdo depende de si la decisión es causal o evidencial por celda, que es otro problema abierto. Es una salida (b) en sentido amplio, como ya había sostenido Briggs \cite{briggs2010}.
+\item Si la decisión evidencial debe respetar la simetría (Conitzer), la doble mitadista cae y solo queda 1/3.
+\end{itemize}
+
+\textbf{Exactitud y problemas hermanos: (c).} En exactitud, la respuesta depende de sumar o promediar; en los problemas hermanos, cada regla paga un costo.
 
 \paragraph{Limitaciones.}
 \begin{itemize}
 \item El argumento de Luna \cite{luna2020}, de que las proposiciones ``cara'' y ``despertar-cara'' están co-implicadas por la ley de los grandes números, solo se formalizó en su núcleo trivial (\texttt{luna\_nucleo}); el paso sustantivo queda \textbf{sin verificar}.
 \item El preprint de Ackermans no tiene revisión por pares.
 \item Las citas de la Tabla~\ref{tab:principios} deben revisarse con los originales por un especialista.
+\item La unicidad de la conducta coherente está probada solo para dos mundos; el caso general tiene evidencia computacional, no prueba formal.
+\item Las tres teorías de la decisión no agotan las opciones: una agente que planifica desde el domingo apuesta igual que la tercerista, crea lo que crea.
 \end{itemize}
 
 \section{Disponibilidad de código}
@@ -159,12 +220,13 @@ Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/
 \item el mapa de Z3, el cruce con Lean y los sabotajes (\file{z3/});
 \item los teoremas (\file{lean/});
 \item la simulación (\file{sim/});
+\item el motor de variantes y los Dutch books (\file{variantes/}), la exactitud (\file{exactitud/}) y los problemas hermanos (\file{hermanos/});
 \item los resultados, el pre-registro y el diario.
 \end{itemize}
 GitHub Actions recompila Lean, vuelve a correr Z3 y la simulación en cada cambio, y exige que los resultados sean idénticos a los publicados.
 
 \section{Contribuciones y uso de inteligencia artificial}
-El autor planteó el problema y el método ``formalizar para resolver'', eligió la Bella Durmiente entre cinco candidatos, aprobó el pre-registro y es responsable del contenido. Claude (Anthropic, Claude Opus 5.5), bajo su dirección, hizo la revisión de literatura, la extracción de principios con sus citas, la formalización en Lean y Z3, la simulación y la redacción. Gemini Hydrogen (Google) auditó el trabajo de forma independiente (14 de diciembre de 2026): reprodujo la parte de Z3 y la simulación (0 diferencias), revisó Lean línea por línea, hizo dos pruebas de sabotaje y calificó 26 afirmaciones (19 correctas, 6 dudosas, 1 incorrecta: una cita a la sección equivocada de Halpern). Todas se corrigieron o matizaron en esta versión; el informe y la respuesta punto por punto están en \file{auditoria/}. Ningún modelo de IA figura como autor.
+El autor planteó el problema y el método ``formalizar para resolver'', eligió la Bella Durmiente entre cinco candidatos, aprobó el pre-registro y es responsable del contenido. Claude (Anthropic, Claude Opus 5.5), bajo su dirección, hizo la revisión de literatura, la extracción de principios con sus citas, la formalización en Lean y Z3, la simulación y la redacción. Gemini Hydrogen (Google) auditó el trabajo de forma independiente (14 de diciembre de 2026): reprodujo la parte de Z3 y la simulación (0 diferencias), revisó Lean línea por línea, hizo dos pruebas de sabotaje y calificó 26 afirmaciones (19 correctas, 6 dudosas, 1 incorrecta: una cita a la sección equivocada de Halpern). Todas se corrigieron o matizaron; el informe y la respuesta punto por punto están en \file{auditoria/}. La segunda ronda (versión~2), que el autor pidió para intentar resolver el problema ``de verdad'', se auditará antes de publicarse. Ningún modelo de IA figura como autor.
 
 \begin{thebibliography}{99}\small
 \bibitem{elga2000} Elga, A. (2000). Self-locating belief and the Sleeping Beauty problem. \emph{Analysis}, 60(2), 143--147. \href{https://doi.org/10.1093/analys/60.2.143}{doi:10.1093/analys/60.2.143}
@@ -183,5 +245,12 @@ El autor planteó el problema y el método ``formalizar para resolver'', eligió
 \bibitem{oppenheimer2011} Oppenheimer, P.~E., Zalta, E.~N. (2011). A computationally-discovered simplification of the ontological argument. \emph{Australasian J. Phil.}, 89(2), 333--349. \href{https://doi.org/10.1080/00048401003674482}{doi:10.1080/00048401003674482}
 \bibitem{garbacz2012} Garbacz, P. (2012). Prover9's simplification explained away. \emph{Australasian J. Phil.}, 90(3), 585--592. \href{https://doi.org/10.1080/00048402.2011.636177}{doi:10.1080/00048402.2011.636177}
 \bibitem{elga2004} Elga, A. (2004). Defeating Dr.\ Evil with self-locating belief. \emph{Philos. Phenomenol. Res.}, 69(2), 383--396. \href{https://doi.org/10.1111/j.1933-1592.2004.tb00400.x}{doi:10.1111/j.1933-1592.2004.tb00400.x}
+\bibitem{kierland2005} Kierland, B., Monton, B. (2005). Minimizing inaccuracy for self-locating beliefs. \emph{Philos. Phenomenol. Res.}, 70(2), 384--395. \href{https://doi.org/10.1111/j.1933-1592.2005.tb00533.x}{doi:10.1111/j.1933-1592.2005.tb00533.x}
+\bibitem{briggs2010} Briggs, R. (2010). Putting a value on Beauty. \emph{Oxford Studies in Epistemology}, 3, 3--34.
+\bibitem{hitchcock2004} Hitchcock, C. (2004). Beauty and the bets. \emph{Synthese}, 139(3), 405--420. \href{https://doi.org/10.1023/b:synt.0000024889.29125.c0}{doi:10.1023/b:synt.0000024889.29125.c0}
+\bibitem{conitzer2015} Conitzer, V. (2015). A Dutch book against sleeping beauties who are evidential decision theorists. \emph{Synthese}, 192(9), 2887--2899. \href{https://doi.org/10.1007/s11229-015-0691-7}{doi:10.1007/s11229-015-0691-7}
+\bibitem{conitzer2015b} Conitzer, V. (2015). A devastating example for the Halfer Rule. \emph{Philos. Stud.}, 172(8), 1985--1992. \href{https://doi.org/10.1007/s11098-014-0384-y}{doi:10.1007/s11098-014-0384-y}
+\bibitem{conitzer2017} Conitzer, V. (2017). Can rational choice guide us to correct de se beliefs? arXiv:\href{https://arxiv.org/abs/1705.06332}{1705.06332}.
+\bibitem{kim2022} Kim, N. (2022). Sleeping beauty and the current chance evidential immodest dominance axiom. \emph{Synthese}, 200, 458. \href{https://doi.org/10.1007/s11229-022-03926-1}{doi:10.1007/s11229-022-03926-1}
 \end{thebibliography}
 \end{document}

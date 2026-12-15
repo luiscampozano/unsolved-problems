@@ -11,21 +11,21 @@
 \DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\title{Sleeping Beauty, formalized: a machine-checked map of which principles clash, which positions are coherent, and why Ackermans' dream argument is valid}
+\title{Sleeping Beauty, formalized: which principles clash, the only coherent way to bet, and what is really left in dispute}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{14 December 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
+\date{Version 2 --- 15 December 2026\\[2pt] Draft for audit (v2 DOI pending) --- v1: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
 
 \begin{document}
 \sloppy
 \maketitle
 \begin{center}\small
 \emph{Literature review, formalization, code and drafting:} Claude Opus 5.5 (Anthropic)\\
-\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Independent audit:} Gemini Hydrogen (Google) --- v1 audited; v2 pending\\
 \emph{Code:} \texttt{problems/philosophy-sleeping-beauty}
 \end{center}
 
 \begin{abstract}
-Sleeping Beauty is put to sleep on Sunday and a fair coin is tossed. On heads she is woken only on Monday; on tails, on Monday and on Tuesday, with her memory erased in between. On waking, what credence should she give to ``the coin landed heads''? Since Elga (2000) and Lewis (2001), philosophers have been split between 1/3 and 1/2, with no consensus. We propose a method, \emph{formalize to resolve}: (1) write each principle in the debate as a mathematical constraint, citing the text and page it comes from; (2) machine-check what follows from what, with two independent tools (the Lean~4 theorem prover and the Z3 solver); and (3) classify the outcome as (a)~resolved, (b)~reduced to an empirical or mathematical fact, or (c)~a choice between equally coherent axioms. With 12 principles taken from Elga, Lewis, Halpern and the Ackermans (2026) preprint, Z3 checked all 4096 possible subsets and found 25 minimal clashes and 20 maximal coherent positions. In Lean we prove 18 theorems with no pending steps, including: (i)~Elga's core yields 1/3 and Lewis's yields 2/3 after learning it is Monday; (ii)~Ackermans' dream argument against Lewisian halfing is \emph{valid}; (iii)~when restricted indifference fixes the day, its premise of independence between day and coin is redundant; (iv)~the clash does not even need the coin to be fair; and (v)~within the 12 principles, the Lewisian has exactly three coherent ways out, each with an identifiable cost. We classify the core debate as (c), and Ackermans' argument as between (a) and (c), depending on an analogy premise that no machine can decide. All code is public and is re-checked on every change.
+Sleeping Beauty is put to sleep on Sunday and a fair coin is tossed. On heads she is woken only on Monday; on tails, on Monday and on Tuesday, with her memory erased in between. On waking, what credence should she give to ``the coin landed heads''? Since Elga (2000) and Lewis (2001), philosophers have been split between 1/3 and 1/2. We apply the method \emph{formalize to resolve} in two rounds, machine-checked with Lean~4 and Z3. \textbf{Round 1:} with 12 principles from the debate, each cited with its page, Z3 checked all 4096 possible subsets (25 minimal clashes, 20 coherent positions) and Lean confirmed that Ackermans' (2026) dream argument against Lewis is valid; even so, both camps turned out coherent. \textbf{Round 2:} we subjected 9 agents (3 credence rules $\times$ 3 decision theories) to every variant of two pre-registered families of experiments (@@FAMB_RESUMEN_EN@@). In each one we searched, with exact linear programming, for a \emph{Dutch book}: bets the agent accepts one by one but that together guarantee her a loss. We prove in Lean that thirder betting behaviour is never booked in any finite variant, and that in two-world variants it is the \emph{only} behaviour that is never booked; in the first family, all 41{,}692 deviations we tested were booked. The other agents are booked, including the Lewisian halfer under all three decision theories. Besides the thirder with causal decision theory, the only survivor is the double halfer with a restricted version of evidential decision theory, who bets exactly the same way, and who is booked if that decision theory respects symmetry, as Conitzer (2015) argues. We also generalize Kierland and Monton's (2005) accuracy theorem to every strictly proper scoring rule and measure the cost of each rule in sibling problems. Conclusion: what Beauty should \emph{do} is settled (bet like a thirder) and Lewis's position is eliminated; ``1/2'' survives only when paired with a restricted decision theory.
 \end{abstract}
 
 \section{Introduction}
@@ -33,7 +33,7 @@ The Sleeping Beauty problem was posed by Elga \cite{elga2000}, who argued that t
 
 A plant analogy helps. A line produces batches, and each defective batch is inspected twice while each good batch is inspected once. Asked ``what fraction of batches is good?'', the answer is 1/2; asked ``what fraction of inspections falls on a good batch?'', it is 1/3. Neither count is wrong. The philosophical dispute is which of the two should guide the belief of an inspector who does not know how many times she has inspected.
 
-\paragraph{What this work contributes.} We do not claim to settle the dispute by decree. We contribute a \emph{verified map}: which combinations of principles are contradictory, which are coherent and which premises are superfluous, with every principle tied to its citation. We also give the first machine verification of a recent argument that claims to refute Lewis's halfing using only Lewisian principles: that of Ackermans \cite{ackermans2026}, not yet peer reviewed. In the literature we reviewed we found no machine formalization of Sleeping Beauty. There are precedents for the method in computational metaphysics \cite{fitelson2007,benzmuller2014}.
+\paragraph{What this work contributes.} We do not claim to settle the dispute by decree. We contribute a \emph{verified map}: which combinations of principles are contradictory, which are coherent and which premises are superfluous, with every principle tied to its citation. We also give the first machine verification of a recent argument that claims to refute Lewis's halfing using only Lewisian principles: that of Ackermans \cite{ackermans2026}, not yet peer reviewed. In the literature we reviewed we found no machine formalization of Sleeping Beauty. In a second round we go beyond the map: we put 9 agents through thousands of variants of the experiment to see which one survives without a guaranteed loss, and this settles which behaviour is rational and what is really left in dispute. There are precedents for the method in computational metaphysics \cite{fitelson2007,benzmuller2014}.
 
 \paragraph{Minimal vocabulary.}
 \emph{Credence}: degree of belief between 0 and 1, which behaves like a probability.
@@ -122,6 +122,54 @@ With $10^6$ simulated runs:
 \end{itemize}
 A $+1/-1$ bet on heads paid at every awakening loses 0.5 per run on average; the same bet paid once per run breaks even. Both frequencies are real: they belong to two units of counting, as in the analogy of batches and inspections.
 
+\section{Round two: stress tests}
+Round one showed that both camps are coherent \emph{on paper}. Round two puts them through what a plant would call a stress test: every operating condition in a family of experiments, to see which design breaks. Everything was pre-registered before any code was written (journal, §11.2--11.3).
+
+\subsection{Agents, variants and Dutch books}
+A \emph{variant} fixes:
+\begin{itemize}
+\item the worlds and their objective probability (1 or 2 coins, fair or biased);
+\item the number of awakenings in each world;
+\item what Beauty sees at each awakening (rooms $a$, $b$ or $g$);
+\item and, sometimes, a notice that ``this is your first awakening''.
+\end{itemize}
+Let $n(w,c)$ be the number of times she has experience $c$ in world $w$, and $N(w)$ her number of awakenings. The three credence rules are:
+\begin{itemize}
+\item \textbf{thirder} (Elga): proportional to $\text{chance}(w)\cdot n(w,c)$;
+\item \textbf{Lewis}: proportional to $\text{chance}(w)\cdot n(w,c)/N(w)$;
+\item \textbf{halfer}: the double halfer's Halfer Rule \cite{conitzer2015b}, proportional to $\text{chance}(w)$ if $n(w,c)\ge 1$.
+\end{itemize}
+The three decision theories are:
+\begin{itemize}
+\item \textbf{CDT} (causal): the bet at this awakening counts only once;
+\item \textbf{EDT-cell} (evidential, as in Briggs \cite{briggs2010}): accepting is evidence that she accepts at every identical awakening;
+\item \textbf{EDT-symmetric}: in addition, at symmetric awakenings, like Conitzer's white and black rooms \cite{conitzer2015}.
+\end{itemize}
+A \emph{Dutch book} is a set of bets the agent accepts one by one but that guarantees her a loss in every world. In each variant, Z3 decides whether one exists by solving a linear program in exact arithmetic. Before running through the families, the engine reproduced the known results of Hitchcock \cite{hitchcock2004}, Briggs \cite{briggs2010} and Conitzer \cite{conitzer2015} on their own variants.
+
+\subsection{Only one behaviour survives}
+\begin{table}[ht]\centering\small
+\caption{Number of variants in which each agent is booked. @@FAMB_CAPTION_EN@@}\label{tab:books}
+@@TABLA_LIBROS_EN@@
+\end{table}
+Table~\ref{tab:books} summarizes the search. Three results are proved in Lean:
+\begin{itemize}
+\item \textbf{General immunity.} No agent who values each bet in proportion to $\sum_w \text{chance}(w)\,n(w,c)\,x(w)$ is booked in \emph{any} finite variant (\texttt{sin\_dutch\_book}). Thirder+CDT and halfer+EDT-cell value bets this way, and they value them identically (\texttt{mitad\_edt\_igual\_tercio\_cdt}). Briggs \cite{briggs2010} and Conitzer \cite{conitzer2017} had already given results of this kind; here it is proved in general.
+\item \textbf{Uniqueness.} In two-world variants, any other way of weighting is booked with just two bets (\texttt{unicidad\_dos\_mundos}). In family A we perturbed thirder behaviour by $\pm10\,\%$ on 41{,}692 occasions, and all of them were booked. The general case would follow from linear duality, but it was \textbf{not formalized}.
+\item \textbf{The bookings are real.} The smallest book against each of the other 7 agents is checked exactly (\file{Libros.lean}). The Lewisian halfer is booked under all three decision theories. Against the double halfer with EDT-symmetric, the minimal book uses 6 awakenings, fewer than the 8 in Conitzer's variant; we do not know whether that variant was already published.
+\end{itemize}
+
+\subsection{Accuracy}
+Suppose each awakening is scored with a strictly proper rule, that is, one that rewards stating the true probability. Then expected \emph{total} inaccuracy is minimized at the thirder value, and \emph{average} inaccuracy at the halfer value (\texttt{total\_minimo\_tercerista}, \texttt{promedio\_minimo\_mitad}). This generalizes Kierland and Monton \cite{kierland2005}, who used the Brier score. Under world-by-world dominance with the Brier score, neither the Lewisian credence $(1/2,1/4,1/4)$ nor the thirder credence $(1/3,1/3,1/3)$ is dominated. Kim \cite{kim2022} argues that halfing is dominated, but uses a stronger axiom that we did not formalize, so we do not arbitrate that difference.
+
+\subsection{Sibling problems}
+Each rule pays a cost in another problem:
+\begin{itemize}
+\item the thirder gives $10^{12}/(10^{12}+1)$ to the theory with more observers in Bostrom's Presumptuous Philosopher, without running any experiment;
+\item the Lewisian gives $1000/1001$ to humanity's early end in the Doomsday argument;
+\item the double halfer, in Conitzer's two coins \cite{conitzer2015b}, gives $1/3$ to ``both the same'' whatever she sees, although on Sunday she knew it was $1/2$.
+\end{itemize}
+
 \section{Devil's advocate}
 \begin{enumerate}
 \item \textbf{``Lewis never spoke about dreams.''} His L1 carries no restriction of time: only new relevant evidence, centred or not, changes credence (Lewis 2001, p.~174). Applying it to the dream uses it with the generality with which he states it. Whoever restricts it pays the cost of the first way out.
@@ -129,24 +177,37 @@ A $+1/-1$ bet on heads paid at every awakening loses 0.5 per run on average; the
 \item \textbf{``The dream variant is not the original problem.''} No theorem crosses that bridge. That the answer on waking does not change because of having dreamt is an analogy premise (Ackermans, §4).
 \item \textbf{``The model is narrow.''} We assume precise credences on a finite space. Imprecise credences and finer semantics of ``now'' \cite{titelbaum2008} are left out.
 \item \textbf{``It is only algebra.''} The proofs are simple; that is the thesis of the method. What is new is the map: what clashes with what, what is superfluous and which ways out remain.
+\item \textbf{``Dutch books do not prove irrationality.''} Some deny that a guaranteed loss on bets made at different times reveals a mistake in belief. But it is the same criterion that justifies the laws of probability. Whoever rejects it is outside the scope of round two, not refuted by it.
+\item \textbf{``Credence is not a disposition to bet.''} This is the double halfer's natural defence. Round two proves that the \emph{behaviour} is unique, not which number deserves to be called credence.
+\item \textbf{``Evidential decision theory need not be symmetric.''} The double halfer survives only with EDT-cell, and is booked if Conitzer's argument is accepted. The machine does not decide which version of EDT is right.
+\item \textbf{``The thirder pays too.''} Yes: the Presumptuous Philosopher. If betting forces one to act as a thirder, that cost has to be accepted or explained.
 \end{enumerate}
 
 \section{Classification}
-\textbf{Core debate: (c), a choice between equally coherent axioms.} There are maximal coherent positions on both sides. What separates them is accepting E1 (``knowing it is Monday, 1/2'') or NADA-NUEVO (``waking teaches nothing''), and neither of the two is a contradiction. The simulation shows what lies beneath the choice: which unit of counting, runs or awakenings, belief should follow.
+\textbf{Round 1, the debate on paper: (c).} There are maximal coherent positions on both sides. What separates them is accepting E1 (``knowing it is Monday, 1/2'') or NADA-NUEVO (``waking teaches nothing''). Ackermans' argument against Lewis is valid: it is a refutation if one accepts the analogy with the original problem, and otherwise it leaves three ways out, each with its cost.
 
-\textbf{Ackermans' argument against Lewis: between (a) and (c).}
+\textbf{Round 2, behaviour: (a)}, under the premise that a rational agent does not accept guaranteed losses.
 \begin{itemize}
-\item \textbf{What is proved:} the principles Lewis uses, applied with the same generality to the dream variant, are incompatible with $P(H)=1/2$.
-\item \textbf{When it is (a):} if one accepts the analogy with the original problem and rejects the three ways out, it is a refutation.
-\item \textbf{When it is (c):} otherwise, it is a choice that, within the formalized space, reduces to three new restrictions, each with its cost identified; the disanalogy objection and RAEA lie outside it.
+\item Only one way of betting survives every variant: at each awakening, as if ``heads'' were worth 1/3.
+\item Under that same premise, \textbf{Lewis's position is eliminated} (1/2 on waking and 2/3 on learning it is Monday): it is booked under all three decision theories.
 \end{itemize}
-\textbf{There is no (b):} no step depends on a missing fact.
+
+\textbf{What remains: thirder versus double halfer, reduced to decision theory.}
+\begin{itemize}
+\item The two bet the same way.
+\item Their disagreement depends on whether decisions are causal or evidential-per-cell, which is another open problem. This is outcome (b) in a broad sense, as Briggs \cite{briggs2010} had already argued.
+\item If evidential decision theory must respect symmetry (Conitzer), the double halfer is booked and only 1/3 remains.
+\end{itemize}
+
+\textbf{Accuracy and sibling problems: (c).} In accuracy, the answer depends on whether one sums or averages; in the sibling problems, each rule pays a cost.
 
 \paragraph{Limitations.}
 \begin{itemize}
 \item Luna's argument \cite{luna2020}, that the propositions ``heads'' and ``heads-awakening'' are co-implied by the law of large numbers, was formalized only in its trivial core (\texttt{luna\_nucleo}); the substantive step remains \textbf{unverified}.
 \item Ackermans' preprint has not been peer reviewed.
 \item The citations in Table~\ref{tab:principles} should be checked against the originals by a specialist.
+\item The uniqueness of the coherent behaviour is proved only for two worlds; the general case has computational evidence, not a formal proof.
+\item The three decision theories do not exhaust the options: an agent who plans from Sunday bets like the thirder, whatever she believes.
 \end{itemize}
 
 \section{Code availability}
@@ -156,12 +217,13 @@ Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/ma
 \item the Z3 map, the cross-check with Lean and the sabotage tests (\file{z3/});
 \item the theorems (\file{lean/});
 \item the simulation (\file{sim/});
+\item the variant engine and the Dutch books (\file{variantes/}), accuracy (\file{exactitud/}) and the sibling problems (\file{hermanos/});
 \item the results, the pre-registration and the journal.
 \end{itemize}
 GitHub Actions recompiles Lean and reruns Z3 and the simulation on every change, and requires the results to be identical to the published ones.
 
 \section{Contributions and use of artificial intelligence}
-The author posed the problem and the ``formalize to resolve'' method, chose Sleeping Beauty among five candidates, approved the pre-registration and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, carried out the literature review, the extraction of principles with their citations, the formalization in Lean and Z3, the simulation and the drafting. Gemini Hydrogen (Google) audited the work independently (14 December 2026): it reproduced the Z3 part and the simulation (0 differences), read the Lean code line by line, ran two sabotage tests and graded 26 claims (19 correct, 6 doubtful, 1 incorrect: a citation to the wrong section of Halpern). All were corrected or qualified in this version; the report and the point-by-point response are in \file{auditoria/}. No AI model is listed as an author.
+The author posed the problem and the ``formalize to resolve'' method, chose Sleeping Beauty among five candidates, approved the pre-registration and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, carried out the literature review, the extraction of principles with their citations, the formalization in Lean and Z3, the simulation and the drafting. Gemini Hydrogen (Google) audited the work independently (14 December 2026): it reproduced the Z3 part and the simulation (0 differences), read the Lean code line by line, ran two sabotage tests and graded 26 claims (19 correct, 6 doubtful, 1 incorrect: a citation to the wrong section of Halpern). All were corrected or qualified; the report and the point-by-point response are in \file{auditoria/}. Round two (version~2), which the author requested in order to try to resolve the problem ``for real'', will be audited before publication. No AI model is listed as an author.
 
 \begin{thebibliography}{99}\small
 \bibitem{elga2000} Elga, A. (2000). Self-locating belief and the Sleeping Beauty problem. \emph{Analysis}, 60(2), 143--147. \href{https://doi.org/10.1093/analys/60.2.143}{doi:10.1093/analys/60.2.143}
@@ -180,5 +242,12 @@ The author posed the problem and the ``formalize to resolve'' method, chose Slee
 \bibitem{oppenheimer2011} Oppenheimer, P.~E., Zalta, E.~N. (2011). A computationally-discovered simplification of the ontological argument. \emph{Australasian J. Phil.}, 89(2), 333--349. \href{https://doi.org/10.1080/00048401003674482}{doi:10.1080/00048401003674482}
 \bibitem{garbacz2012} Garbacz, P. (2012). Prover9's simplification explained away. \emph{Australasian J. Phil.}, 90(3), 585--592. \href{https://doi.org/10.1080/00048402.2011.636177}{doi:10.1080/00048402.2011.636177}
 \bibitem{elga2004} Elga, A. (2004). Defeating Dr.\ Evil with self-locating belief. \emph{Philos. Phenomenol. Res.}, 69(2), 383--396. \href{https://doi.org/10.1111/j.1933-1592.2004.tb00400.x}{doi:10.1111/j.1933-1592.2004.tb00400.x}
+\bibitem{kierland2005} Kierland, B., Monton, B. (2005). Minimizing inaccuracy for self-locating beliefs. \emph{Philos. Phenomenol. Res.}, 70(2), 384--395. \href{https://doi.org/10.1111/j.1933-1592.2005.tb00533.x}{doi:10.1111/j.1933-1592.2005.tb00533.x}
+\bibitem{briggs2010} Briggs, R. (2010). Putting a value on Beauty. \emph{Oxford Studies in Epistemology}, 3, 3--34.
+\bibitem{hitchcock2004} Hitchcock, C. (2004). Beauty and the bets. \emph{Synthese}, 139(3), 405--420. \href{https://doi.org/10.1023/b:synt.0000024889.29125.c0}{doi:10.1023/b:synt.0000024889.29125.c0}
+\bibitem{conitzer2015} Conitzer, V. (2015). A Dutch book against sleeping beauties who are evidential decision theorists. \emph{Synthese}, 192(9), 2887--2899. \href{https://doi.org/10.1007/s11229-015-0691-7}{doi:10.1007/s11229-015-0691-7}
+\bibitem{conitzer2015b} Conitzer, V. (2015). A devastating example for the Halfer Rule. \emph{Philos. Stud.}, 172(8), 1985--1992. \href{https://doi.org/10.1007/s11098-014-0384-y}{doi:10.1007/s11098-014-0384-y}
+\bibitem{conitzer2017} Conitzer, V. (2017). Can rational choice guide us to correct de se beliefs? arXiv:\href{https://arxiv.org/abs/1705.06332}{1705.06332}.
+\bibitem{kim2022} Kim, N. (2022). Sleeping beauty and the current chance evidential immodest dominance axiom. \emph{Synthese}, 200, 458. \href{https://doi.org/10.1007/s11229-022-03926-1}{doi:10.1007/s11229-022-03926-1}
 \end{thebibliography}
 \end{document}
