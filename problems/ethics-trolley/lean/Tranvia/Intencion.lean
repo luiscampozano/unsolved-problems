@@ -7,7 +7,7 @@ import Mathlib.Tactic
 namespace Tranvia.Intencion
 
 inductive C | fiesta | seis | puente | lazo
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
 
 /-- sin el efecto, la meta fracasa -/
 def sirve : C → Bool | .fiesta => false | .seis => false | .puente => true | .lazo => true
@@ -27,10 +27,10 @@ contradice el veredicto compartido de la fiesta. -/
 theorem K1 : condicion .fiesta ≠ kamm .fiesta ∧ condicion .fiesta ≠ otsuka .fiesta := by decide
 
 /-- K-2: el principio de mitigación con grano «resultado» es exactamente Otsuka. -/
-theorem K2_otsuka : ∀ c, (sirve c && !consRes c) = otsuka c := by decide
+theorem K2_otsuka : ∀ c, (sirve c && !consRes c) = otsuka c := by intro c; cases c <;> rfl
 
 /-- K-2: el mismo principio con grano «suceso» es exactamente Kamm. -/
-theorem K2_kamm : ∀ c, (sirve c && !consSuc c) = kamm c := by decide
+theorem K2_kamm : ∀ c, (sirve c && !consSuc c) = kamm c := by intro c; cases c <;> rfl
 
 /-- K-3 (revisada): ninguna regla que use solo sirve, condición y consecuencia por resultado
 reproduce a Kamm: puente y lazo son indistinguibles con esos rasgos. -/
@@ -41,6 +41,6 @@ theorem K3_kamm_necesita_suceso :
   exact absurd hpl (by decide)
 
 /-- K-3 (revisada): a Otsuka le basta «sirve», sin noción de consecuencia. -/
-theorem K3_otsuka_basta_sirve : ∀ c, sirve c = otsuka c := by decide
+theorem K3_otsuka_basta_sirve : ∀ c, sirve c = otsuka c := by intro c; cases c <;> rfl
 
 end Tranvia.Intencion
