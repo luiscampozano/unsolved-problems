@@ -386,3 +386,80 @@ El AFP de Isabelle tiene 16 entradas en "Logic / Philosophical aspects" **[PUBLI
 - **Cita corregida:** T2>0 pasa a Halpern 2004, §1, p. 3 (antes decía §3.1, por error). Ese mismo pasaje ya observaba en prosa lo que aquí es `choque_A'`, y ahora se le reconoce.
 - **Matiz sobre Ackermans:** la independencia del §3.2 sobra solo en la ruta de la indiferencia (Elga 2004), no en la de simetría simple. Lo confirman dos chequeos exploratorios de Z3.
 - **Verificación tras los cambios:** Lean recompila con 19 teoremas y 0 `sorry`, incluidas las cotas nuevas de `pp`. Los conteos de Z3 no cambian (4096; 25 MUS; 20 MSS). El cruce y los 8 sabotajes pasan.
+
+---
+
+## 11. Segunda ronda: "resolverlo de verdad" (21:53, Luis: "Haz las 3, usa 8 máquinas")
+
+Luis pide atacar las tres rutas propuestas:
+1. un generador automático de variantes ("pruebas de esfuerzo");
+2. unir los problemas hermanos;
+3. el teorema de exactitud.
+
+El tope es de 8 máquinas. A las 21:55 no corría ningún workflow en el repo.
+
+### 11.1 Antecedentes encontrados antes de calcular (21:55–22:05)
+
+- **Exactitud.** Kierland y Monton (2005, *PPR* 70(2):384–395) mostraron, con la puntuación de Brier, que minimizar la inexactitud **promedio** da 1/2 y la **total** da 1/3. Un texto en Alignment Forum lo generalizó a cualquier regla estrictamente propia; no tiene revisión por pares.
+- **Kim (2022, *Synthese* 200:458).** Discrepa: el mitadismo estaría *dominado* en exactitud promedio y el tercerismo no. Solo pude leer el resumen y las notas; el cuerpo del artículo no está disponible para mí.
+- **Apuestas.** Briggs (2010) sostiene que tercerista + decisión causal (CDT) y mitadista + decisión evidencial (EDT) evitan los Dutch books. Un Dutch book es un juego de apuestas que el agente acepta una por una pero que, en conjunto, le asegura una pérdida.
+  - Hitchcock (2004) armó un Dutch book contra mitadista + CDT.
+  - Conitzer (2015, *Synthese* 192:2887) armó uno contra **cualquier** agente EDT, mitadista o tercerista. Usa una variante con dos monedas y cuartos blanco, negro y gris, y supone que la decisión en el cuarto blanco está correlacionada con la del negro por simetría.
+- **Doble mitadismo.** Titelbaum (2012) planteó una "vergüenza"; Pust y Ackermans (2025) siguen discutiéndola.
+- **No encontré** ninguna búsqueda **sistemática y automática** de variantes, ni una clasificación verificada por máquina de qué combinaciones de regla de creencia y regla de decisión resisten **todas** las variantes de una familia.
+
+### 11.2 PRE-REGISTRO de la segunda ronda (se congela con este commit, antes de escribir código)
+
+**Agentes:** 3 reglas de credibilidad × 3 reglas de decisión = 9 agentes.
+
+Notación: chance(w) es la probabilidad objetiva del mundo w; n(w,c) es cuántas veces ocurre la experiencia c en w; N(w) es el número de despertares de w.
+
+| Regla de credibilidad en la experiencia c | Fórmula |
+|---|---|
+| **tercio** (SIA) | cred_c(w) ∝ chance(w)·n(w,c) |
+| **Lewis** (SSA, clase de referencia = despertares) | cred_c(w) ∝ chance(w)·n(w,c)/N(w) |
+| **Regla Mitadista** (doble mitadismo; Halpern 2006, Meacham 2008, Briggs 2010) | cred_c(w) ∝ chance(w) si n(w,c) ≥ 1 |
+
+| Regla de decisión | Cómo valora aceptar la apuesta x en c |
+|---|---|
+| **CDT** | Σ cred_c(w)·x(w) |
+| **EDT-celda** | Se correlaciona con sus copias en la misma experiencia: Σ cred_c(w)·n(w,c)·x(w) (Briggs) |
+| **EDT-simétrica** | Además se correlaciona con las experiencias que son imagen por una simetría de la variante (Conitzer). El corredor ofrece apuestas equivariantes |
+
+**Familia de variantes:**
+- 1 moneda (2 mundos, despertares por mundo de 1 a 3) o 2 monedas (4 mundos, de 1 a 2 despertares).
+- Probabilidad de cada moneda: 1/2 o 1/3.
+- Cada despertar muestra una etiqueta de {a, b, g}; la simetría es intercambiar a ↔ b.
+- Opcionalmente, en el primer despertar de cada mundo le dicen "es el primero" (como "es lunes").
+- Siempre hay un domingo, donde la credibilidad es chance(w).
+- Se eliminan las variantes repetidas por renombrar mundos o etiquetas.
+
+**Dutch book:** existen apuestas sobre mundos (no centradas), que dependen solo de la experiencia del agente, tales que:
+- cada una tiene valor ≥ 0 según el agente;
+- la suma da una pérdida ≥ 1 en todos los mundos.
+
+Se decide con programación lineal exacta en Z3 (aritmética racional, sin redondeo).
+
+**Hipótesis [NO VERIFICADAS]:**
+
+| # | Hipótesis |
+|---|---|
+| R1-a | tercio+CDT **nunca** cae: sus valoraciones son proporcionales a chance·n, lo que da un teorema general, a probar en Lean |
+| R1-b | Regla Mitadista + EDT-celda **nunca** cae, porque sus valoraciones son algebraicamente idénticas a las de tercio+CDT |
+| R1-c | Los otros 7 agentes caen en alguna variante de la familia: mitad/Lewis + CDT en la original (Hitchcock); tercio+EDT-celda en la original; todo EDT-simétrico en una variante tipo Conitzer; Lewis+EDT-celda en alguna |
+| R3-a | Para la credibilidad en "cara" sola y cualquier regla estrictamente propia: la inexactitud total esperada se minimiza en el valor tercerista, y la promedio en chance(w). Teorema a probar en Lean |
+| R3-b | Con credibilidades centradas (H1, T1, T2) y Brier, comprobar con Z3 la afirmación del resumen de Kim (2022): "mitad está dominada en promedio, tercio no". Como no leí el cuerpo, se reporta como prueba de **nuestra** definición explícita, no de la suya |
+| R2 | En problemas hermanos (Filósofo Presuntuoso, Juicio Final, doble moneda de Titelbaum/Conitzer), cada regla de credibilidad paga al menos un costo contraintuitivo. Son **costos, no contradicciones** |
+
+**Qué contará como cada salida (fijado ahora):**
+- **(a) condicional.** Si sobrevive **una sola** clase de valoración a todas las variantes, el problema queda resuelto **bajo la premisa** de que una agente racional no acepta pérdidas seguras en ninguna variante. Esa premisa es la misma que justifica las leyes de la probabilidad.
+- **Problema reducido.** Si sobreviven dos (por ejemplo tercio+CDT y mitad+EDT-celda), el problema se **reduce** al debate CDT/EDT. Es una salida (b) en sentido amplio: depende de otro problema abierto, no de un dato.
+- **Decisión de Conitzer.** Si la variante tipo Conitzer elimina a EDT-celda **solo** cuando se exige la correlación simétrica, el veredicto depende de si EDT debe ser simétrico. Se reporta como interpretación.
+- **(c) reforzada.** Si R2 da costos para todas las reglas, ningún bando queda libre.
+
+**Qué falsaría las hipótesis:**
+- un Dutch book contra tercio+CDT, que contradiría R1-a y obligaría a buscar el error;
+- que algún agente de R1-c sobreviva a toda la familia;
+- que Z3 y la verificación exacta en Lean no coincidan en algún libro hallado.
+
+**Cómputo:** workflow propio `filosofia-sb-variantes.yml`, 8 fragmentos con `max-parallel: 8`, sin pasar de 16 máquinas en total. Todo se reporta, salga como salga.
