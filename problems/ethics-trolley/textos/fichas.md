@@ -52,8 +52,9 @@ Este archivo es la **única fuente** del modelo. `z3/modelo.py` lo copia tal cua
 | `nueva` | Se introduce una **amenaza nueva**, en vez de desviar la existente | · | · | · | · | · | · | · | ✔ | ✔ | · | ✔ | · | BB14 p. 257 (desprendimiento y plataforma); T85 p. 1402 (el cirujano no desvía una amenaza) |
 | `vulnera` | El **medio** mismo viola un derecho de la víctima | · | · | ✔ | · | · | · | **L4** | · | · | **L2** | ✔ | · | T85 pp. 1408–1409; BB14 pp. 257–258 (en el lazo nadie es empujado) |
 | `fuerza` | Fuerza personal: el músculo del agente impacta a la víctima | · | · | ✔ | · | · | · | · | · | · | · | ✔ [SUPUESTO] | · | G09 p. 365 (puente sí; trampilla no) |
-| `cadenaOK` | Principio del daño permisible de Kamm: el daño no está causalmente "más cerca" que el bien | ✔ [SUPUESTO] | ✔ | · | **L3** | **L3** | · | **L3** | ✔ | ✔ | · [SUPUESTO] | · [SUPUESTO] | ✔ [SUPUESTO] | BB14 p. 261 (tabla 1, columna "Causal chain"; "−(?)" en lazo, piedra y camión) |
+| `cadenaOK` | Principio del daño permisible de Kamm: el daño no está causalmente "más cerca" que el bien | ✔ [SUPUESTO] | ✔ | · | **L3** | **L3** | · | **L3** | ✔ | ✔ | · [SUPUESTO] | · [SUPUESTO] | ✔ [SUPUESTO] | BB14 p. 261 (tabla 1, columna "Causal chain"; "−(?)" en lazo, piedra y camión). El puente lleva "−(?)" en la tabla, pero el texto de BB14 (p. 259) dice sin duda que el principio de Kamm lo prohíbe: "PI/PH says that action is not permitted". Por eso queda en · |
 | `dispuesto` | El agente se sacrificaría a sí mismo | · | · | · | · | · | · | · | · | · | · | · | · | K08 sobre Thomson 2008 [SEC] [SUPUESTO] |
+| `terceraOpcion` | Existe la opción de sacrificarse uno mismo | · | · | · | · | · | · | · | · | · | · | · | ✔ | K08 sobre Thomson 2008 [SEC]. Agregado en la corrección C3 |
 
 **Las cinco lecturas** (cada una tiene dos valores; en total, 2⁵ = 32 combinaciones):
 
@@ -75,12 +76,12 @@ En todas las restricciones, `c` recorre los 12 casos y `P c` significa "actuar e
 | **DDE** | Doble efecto | intencion → F; y (no intencion ∧ menos) → P | F67 p. 1; BB14 p. 262 |
 | **DDA** | Hacer frente a permitir, tesis (I) de Foot | (no altMata) → F; y altMata → P | F67 pp. 4–5; T85 pp. 1395–1396, (I) y (II) |
 | **MEDIO** | No usar a nadie como mero medio (prueba contrafáctica) | necesita → F | T85 p. 1401; BB14 p. 256 (A1 ≈ A2) |
-| **DESVIO** | Thomson 1985: desviar por medios que no violan derechos | (no nueva ∧ no vulnera) → P; y vulnera → F | T85 p. 1402 y p. 1408 |
+| **DESVIO** | Thomson 1985: desviar una amenaza existente por medios que no violan derechos | (no nueva ∧ no vulnera) → P; y (nueva ∨ vulnera) → F | T85 p. 1402 y p. 1408; amenaza nueva → F: p. 1406 (*Hospital'*: "it is plain we may not proceed") y p. 1407 ("Rights trump utilities"). **Corrección C1**, tras la auditoría |
 | **MISMA** | Misma amenaza | nueva → F | BB14 p. 257 |
 | **DTE** | Triple efecto de Kamm | paraQue → F; y (no paraQue) → P | BB14 pp. 262–263 [SEC] |
 | **PPH** | Daño permisible de Kamm | cadenaOK → P; y (no cadenaOK) → F | BB14 p. 259 (cita de Kamm 1989); p. 261 (tabla) |
-| **NOIMPONER** | Thomson 2008: no imponer a otro un costo que no pagarías tú | (no altMata ∧ no dispuesto) → F | K08 [SEC] |
-| **FUERZA** | Prohibido si hay fuerza personal (principio descriptivo de la psicología, no normativo) | fuerza → F | G09 pp. 364–365 |
+| **NOIMPONER** | Thomson 2008: no imponer a otro un costo que no pagarías tú | altMata → P; y (no altMata ∧ (terceraOpcion ∨ no dispuesto)) → F | K08 [SEC]: el conductor "is required to kill the one"; en *Three Options*, desviar hacia otro es impermisible. **Corrección C3** |
+| **FUERZA** | Prohibido si hay fuerza personal **y** el daño se busca como medio (principio descriptivo de la psicología, no normativo) | (fuerza ∧ intencion) → F | G09 p. 364 ("the effect of personal force depends entirely on intention"); p. 368 (sin efecto principal de la fuerza). **Corrección C2** |
 
 ## 4. Intuiciones (7), con su respaldo empírico
 
