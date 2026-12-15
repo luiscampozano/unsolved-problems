@@ -581,3 +581,25 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   2. la pregunta abierta de Tennant (modelos infinitos, o una prueba general);
   3. celdas NV de D8 y D9 para Edgington, Kvanvig, la dinámica y la paraconsistente;
   4. la versión final del paper y su subida a Zenodo (otra sesión).
+
+---
+
+# Sesión 3 — 14-dic-2026, desde las 19:29 (hora de Ecuador): cierre para la auditoría
+
+## 23. Celdas pendientes de la matriz
+
+`lean/Fitch/Cierre.lean`:
+
+- **D8 contra Edgington y Kvanvig: la bloquean** (`edg_idealizacion_bloqueada`). Modelo de 2 mundos:
+  - q es verdad en el mundo actual y nunca se sabe;
+  - (2) y (3) se cumplen;
+  - "A(q ∧ nadie idealizado)" se sabe en un mundo posible **sin saber q**.
+  - El primer intento de modelo violaba la premisa (2), porque q se sabía en el mundo actual. Lean lo rechazó y se corrigió el modelo.
+- **D8 contra la lectura dinámica: cae**, si la premisa (2) vale también para el conocimiento después de un anuncio (`din_idealizacion`). "q ∧ nadie idealizado" es un hecho, así que se aprende anunciándolo. Es una elección de lectura y queda declarada.
+- **D8 contra Tennant: cae.** La conjunción es cartesiana (`tennant_idealizacion_cartesiana`), así que TKP se le aplica, y `idealizacion_venganza` hace el resto.
+- **D8 contra Dummett:** la bloquea por definición, porque la conjunción no es básica.
+- **D9 (Humberstone):**
+  - Se probó una versión algebraica para la salida intuicionista y la paraconsistente (`z3/humberstone_logicas.py`). Encontró "modelos" incluso en álgebras de Boole, donde Lean prueba la paradoja (`Agentes.humberstone`).
+  - La razón: la versión algebraica pedía "un agente lo sabe todo **en todo el álgebra**", mientras que el teorema de Lean dice "**en cada mundo**, uno de los dos lo sabe todo". No capturaba la pregunta.
+  - **Se descartó y se borró, sin usarla.** La celda se marca "no aplica" con su razón: Humberstone no usa KP y solo prueba la generalidad del diagnóstico de Fan.
+- **Matriz final** (`resultados/matriz.md`): ninguna celda queda en "NV". Cada celda es un teorema verificado, un "no aplica" justificado o un "no formalizable" (capacidad).

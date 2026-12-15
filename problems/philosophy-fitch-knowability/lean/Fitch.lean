@@ -8,3 +8,4 @@ import Fitch.Estable
 import Fitch.Paraconsistente
 import Fitch.Agentes
 import Fitch.Idealizacion
+import Fitch.Cierre

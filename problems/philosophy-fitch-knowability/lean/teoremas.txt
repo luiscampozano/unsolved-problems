@@ -64,3 +64,6 @@ Fitch.Idealizacion.fan_conj_fuera
 Fitch.Kripke.moore_variante_no_se_sabe
 Fitch.Venganzas.dummett_basico
 Fitch.Venganzas.dummett_Kp_no_basica
+Fitch.Cierre.edg_idealizacion_bloqueada
+Fitch.Cierre.din_idealizacion
+Fitch.Cierre.tennant_idealizacion_cartesiana

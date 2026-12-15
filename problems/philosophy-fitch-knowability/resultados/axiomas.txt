@@ -64,3 +64,6 @@
 'Fitch.Kripke.moore_variante_no_se_sabe' does not depend on any axioms
 'Fitch.Venganzas.dummett_basico' does not depend on any axioms
 'Fitch.Venganzas.dummett_Kp_no_basica' does not depend on any axioms
+'Fitch.Cierre.edg_idealizacion_bloqueada' does not depend on any axioms
+'Fitch.Cierre.din_idealizacion' does not depend on any axioms
+'Fitch.Cierre.tennant_idealizacion_cartesiana' does not depend on any axioms
