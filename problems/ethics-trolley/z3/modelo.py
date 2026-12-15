@@ -4,6 +4,7 @@ Una 'lectura' es una tupla (L1, L2, L3, L4, L5) de booleanos (ver fichas.md, §2
 Una 'asignación' P es un dict caso -> bool (True = permitido actuar).
 """
 from itertools import product
+from functools import lru_cache
 
 CASOS = ["conductor", "desvio", "puente", "lazo", "lazoPiedra", "lazoAvalancha",
          "camion", "desprendimiento", "plataforma", "trampilla", "trasplante", "tresOpciones"]
@@ -11,7 +12,7 @@ CASOS = ["conductor", "desvio", "puente", "lazo", "lazoPiedra", "lazoAvalancha",
 LECTURAS = list(product([True, False], repeat=5))  # (L1, L2, L3, L4, L5)
 
 
-def rasgos(L):
+def _rasgos_base(L):
     """Rasgos de cada caso según la lectura L (fichas.md §2)."""
     L1, L2, L3, L4, L5 = L
     s = lambda *cs: {c: (c in cs) for c in CASOS}
@@ -26,8 +27,12 @@ def rasgos(L):
         "cadenaOK": s("conductor", "desvio", "desprendimiento", "plataforma", "tresOpciones",
                       *(["lazo", "lazoPiedra", "camion"] if L3 else [])),
         "dispuesto": s(),
+        "terceraOpcion": s("tresOpciones"),
     }
     return r
+
+
+rasgos = lru_cache(maxsize=None)(_rasgos_base)  # caché por lectura (C4)
 
 
 # Restricciones: nombre -> función (L, P) -> bool. Principios por caso (∀ c); intuiciones puntuales.
@@ -40,12 +45,12 @@ PRINCIPIOS = {
     "DDE": _todos(lambda r, c, p: (not r["intencion"][c] or not p) and (r["intencion"][c] or p)),
     "DDA": _todos(lambda r, c, p: (r["altMata"][c] or not p) and (not r["altMata"][c] or p)),
     "MEDIO": _todos(lambda r, c, p: not r["necesita"][c] or not p),
-    "DESVIO": _todos(lambda r, c, p: ((r["nueva"][c] or r["vulnera"][c]) or p) and (not r["vulnera"][c] or not p)),
+    "DESVIO": _todos(lambda r, c, p: (not p) if (r["nueva"][c] or r["vulnera"][c]) else p),  # C1: T85 pp. 1406–1408
     "MISMA": _todos(lambda r, c, p: not r["nueva"][c] or not p),
     "DTE": _todos(lambda r, c, p: (not r["paraQue"][c] or not p) and (r["paraQue"][c] or p)),
     "PPH": _todos(lambda r, c, p: (not r["cadenaOK"][c] or p) and (r["cadenaOK"][c] or not p)),
-    "NOIMPONER": _todos(lambda r, c, p: (r["altMata"][c] or r["dispuesto"][c]) or not p),
-    "FUERZA": _todos(lambda r, c, p: not r["fuerza"][c] or not p),
+    "NOIMPONER": _todos(lambda r, c, p: p if r["altMata"][c] else ((r["dispuesto"][c] and not r["terceraOpcion"][c]) or not p)),  # C3
+    "FUERZA": _todos(lambda r, c, p: not (r["fuerza"][c] and r["intencion"][c]) or not p),  # C2: G09 p. 364
 }
 
 INTUICIONES = {

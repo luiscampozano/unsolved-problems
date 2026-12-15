@@ -34,7 +34,7 @@ def rasg(L):
         vulnera={"puente", "trasplante"} | ({"trampilla"} if L2 else set()) | ({"camion"} if L4 else set()),
         fuerza={"puente", "trasplante"},
         cadenaOK={"conductor", "desvio", "desprendimiento", "plataforma", "tresOpciones"} | (
-            {"lazo", "lazoPiedra", "camion"} if L3 else set()))
+            {"lazo", "lazoPiedra", "camion"} if L3 else set()), terceraOpcion={"tresOpciones"})
 
 
 def cl(L, P, R, c):
@@ -42,10 +42,10 @@ def cl(L, P, R, c):
     return {
         "CONS": p, "DDE": (not p) if c in r["intencion"] else p,
         "DDA": p if c in r["altMata"] else not p, "MEDIO": c not in r["necesita"] or not p,
-        "DESVIO": (not p) if c in r["vulnera"] else (c in r["nueva"] or p),
+        "DESVIO": (not p) if (c in r["vulnera"] or c in r["nueva"]) else p,
         "MISMA": c not in r["nueva"] or not p, "DTE": (not p) if c in r["paraQue"] else p,
-        "PPH": p if c in r["cadenaOK"] else not p, "NOIMPONER": c in r["altMata"] or not p,
-        "FUERZA": c not in r["fuerza"] or not p,
+        "PPH": p if c in r["cadenaOK"] else not p, "NOIMPONER": p if c in r["altMata"] else not p,
+        "FUERZA": not (c in r["fuerza"] and c in r["intencion"]) or not p,
         "I-desvio": c != "desvio" or p, "I-conductor": c != "conductor" or p,
         "I-trasplante": c != "trasplante" or not p,
         "I-orden": c != "lazo" or ((not P["puente"] or P["lazo"]) and (not P["lazo"] or P["desvio"])),
@@ -85,7 +85,7 @@ def cond_txt(Ls):
 
 C = lambda c: f"Caso.{c}"
 SIMP = ("simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, "
-        "intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]")
+        "intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]")
 
 
 def cuerpo_prueba(W, S, conds, concl_tiene_P=False):
@@ -128,9 +128,10 @@ def cabecera():
             "vulnera": "El medio mismo viola un derecho (T85 pp. 1408–1409; BB14 pp. 257–258)",
             "fuerza": "Fuerza personal (G09 p. 365)",
             "cadenaOK": "Pasa el principio del daño permisible de Kamm (BB14 p. 261, tabla 1)",
-            "dispuesto": "El agente se sacrificaría (Thomson 2008, según Kolodny)"}
+            "dispuesto": "El agente se sacrificaría (Thomson 2008, según Kolodny)",
+            "terceraOpcion": "Existe la opción de sacrificarse uno mismo (Thomson 2008, según Kolodny)"}
     r1 = rasg(L0)
-    for nombre in ["altMata", "necesita", "intencion", "paraQue", "nueva", "vulnera", "fuerza", "cadenaOK", "dispuesto"]:
+    for nombre in ["altMata", "necesita", "intencion", "paraQue", "nueva", "vulnera", "fuerza", "cadenaOK", "dispuesto", "terceraOpcion"]:
         usaL = any(k[0] == nombre for k in dep)
         lineas.append(f"/-- {docs[nombre]}. -/")
         lineas.append(f"def {nombre} (L : Lectura) : Caso → Bool")
@@ -155,12 +156,12 @@ def cabecera():
 "  | .DDE => fun c => (intencion L c && !P c) || (!intencion L c && P c)",
 "  | .DDA => fun c => (altMata L c && P c) || (!altMata L c && !P c)",
 "  | .MEDIO => fun c => !necesita L c || !P c",
-"  | .DESVIO => fun c => (vulnera L c && !P c) || (!vulnera L c && (nueva L c || P c))",
+"  | .DESVIO => fun c => ((vulnera L c || nueva L c) && !P c) || (!(vulnera L c || nueva L c) && P c)",
 "  | .MISMA => fun c => !nueva L c || !P c",
 "  | .DTE => fun c => (paraQue L c && !P c) || (!paraQue L c && P c)",
 "  | .PPH => fun c => (cadenaOK L c && P c) || (!cadenaOK L c && !P c)",
-"  | .NOIMPONER => fun c => altMata L c || dispuesto L c || !P c",
-"  | .FUERZA => fun c => !fuerza L c || !P c"] + [f"  | .{n} => {n[0].lower()}{n[1:]} P" for n in intu] + ["",
+"  | .NOIMPONER => fun c => (altMata L c && P c) || (!altMata L c && ((dispuesto L c && !terceraOpcion L c) || !P c))",
+"  | .FUERZA => fun c => !(fuerza L c && intencion L c) || !P c"] + [f"  | .{n} => {n[0].lower()}{n[1:]} P" for n in intu] + ["",
 "/-- Todas las restricciones de S se cumplen en todos los casos de cs. -/",
 "def cumple (L : Lectura) (S : List Restr) (P : Caso → Bool) (cs : List Caso) : Bool :=",
 "  S.all fun R => cs.all fun c => clausula L P R c", "",

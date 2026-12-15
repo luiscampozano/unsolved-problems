@@ -72,6 +72,8 @@ Tranvia.veredicto_DESVIO_lazoPiedra_P
 Tranvia.veredicto_DESVIO_lazoAvalancha_P
 Tranvia.veredicto_DESVIO_camion_F
 Tranvia.veredicto_DESVIO_camion_P
+Tranvia.veredicto_DESVIO_desprendimiento_F
+Tranvia.veredicto_DESVIO_plataforma_F
 Tranvia.veredicto_DESVIO_trampilla_F
 Tranvia.veredicto_DESVIO_trampilla_P
 Tranvia.veredicto_DESVIO_trasplante_F

@@ -81,11 +81,11 @@
 | DDE | P | P | F | P | P | F | P | P | P | F | F | P | 7/7 |
 | DDA | P | F | F | F | F | F | F | F | F | F | F | F | 4/7 |
 | MEDIO | — | — | F | F | — | — | — | — | — | F | F | — | 3/7 |
-| DESVIO | P | P | F | P | P | P | P | — | — | P | F | P | 7/7 |
+| DESVIO | P | P | F | P | P | P | P | F | F | P | F | P | 7/7 |
 | MISMA | — | — | — | — | — | — | — | F | F | — | F | — | 1/7 |
 | DTE | P | P | F | P | P | F | P | P | P | F | F | P | 7/7 |
 | PPH | P | P | F | P | P | F | P | P | P | F | F | P | 7/7 |
-| NOIMPONER | — | F | F | F | F | F | F | F | F | F | F | F | 3/7 |
+| NOIMPONER | P | F | F | F | F | F | F | F | F | F | F | F | 4/7 |
 | FUERZA | — | — | F | — | — | — | — | — | — | — | F | — | 2/7 |
 
 **Lectura L1sL2sL3nL4sL5s**
@@ -96,11 +96,11 @@
 | DDE | P | P | F | F | P | F | P | P | P | F | F | P | 6/7 |
 | DDA | P | F | F | F | F | F | F | F | F | F | F | F | 4/7 |
 | MEDIO | — | — | F | F | — | — | — | — | — | F | F | — | 3/7 |
-| DESVIO | P | P | F | P | P | P | F | — | — | F | F | P | 7/7 |
+| DESVIO | P | P | F | P | P | P | F | F | F | F | F | P | 7/7 |
 | MISMA | — | — | — | — | — | — | — | F | F | — | F | — | 1/7 |
 | DTE | P | P | F | F | P | F | P | P | P | F | F | P | 6/7 |
 | PPH | P | P | F | F | F | F | F | P | P | F | F | P | 5/7 |
-| NOIMPONER | — | F | F | F | F | F | F | F | F | F | F | F | 3/7 |
+| NOIMPONER | P | F | F | F | F | F | F | F | F | F | F | F | 4/7 |
 | FUERZA | — | — | F | — | — | — | — | — | — | — | F | — | 2/7 |
 
 ## Principios que implican las 7 intuiciones

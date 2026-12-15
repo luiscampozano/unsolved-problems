@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modelo
 from modelo import CASOS, LECTURAS, PRINCIPIOS, INTUICIONES, NOMBRES, RESTR
 
-BASE = modelo.rasgos
+from functools import lru_cache
+BASE = modelo._rasgos_base
 TODAS = [dict(zip(CASOS, v)) for v in product([True, False], repeat=len(CASOS))]
 SUPUESTOS = [("paraQue", "lazoAvalancha"), ("cadenaOK", "trampilla"), ("cadenaOK", "trasplante"),
              ("cadenaOK", "conductor"), ("cadenaOK", "tresOpciones"), ("fuerza", "trasplante"),
@@ -58,9 +59,9 @@ def main():
             r = BASE(L); r = {k: dict(v) for k, v in r.items()}
             r[rasgo][caso] = not r[rasgo][caso]
             return r
-        modelo.rasgos = parcheado
+        modelo.rasgos = lru_cache(maxsize=None)(parcheado)
         filas.append((f"{rasgo}[{caso}] invertido", afirmaciones()))
-        modelo.rasgos = BASE
+        modelo.rasgos = lru_cache(maxsize=None)(BASE)
     o = ["# F5 — Sensibilidad a las celdas [SUPUESTO] (generado por z3/f5_sensibilidad.py)", "",
          "| Cambio | A1 DESVIO→7 (32) | A2 lecturas de DDE/DTE/PPH | A3 todos pares | A4 costo de CONS | A5 DDE=DTE=PPH | lecturas con las 7 |",
          "|---|---|---|---|---|---|---|"]

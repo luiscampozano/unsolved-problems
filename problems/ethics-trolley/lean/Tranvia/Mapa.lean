@@ -159,6 +159,21 @@ def dispuesto (L : Lectura) : Caso → Bool
   | .trasplante => false
   | .tresOpciones => false
 
+/-- Existe la opción de sacrificarse uno mismo (Thomson 2008, según Kolodny). -/
+def terceraOpcion (L : Lectura) : Caso → Bool
+  | .conductor => false
+  | .desvio => false
+  | .puente => false
+  | .lazo => false
+  | .lazoPiedra => false
+  | .lazoAvalancha => false
+  | .camion => false
+  | .desprendimiento => false
+  | .plataforma => false
+  | .trampilla => false
+  | .trasplante => false
+  | .tresOpciones => true
+
 def idesvio (P : Caso → Bool) : Caso → Bool
   | .conductor => true
   | .desvio => P .desvio
@@ -267,12 +282,12 @@ def clausula (L : Lectura) (P : Caso → Bool) : Restr → Caso → Bool
   | .DDE => fun c => (intencion L c && !P c) || (!intencion L c && P c)
   | .DDA => fun c => (altMata L c && P c) || (!altMata L c && !P c)
   | .MEDIO => fun c => !necesita L c || !P c
-  | .DESVIO => fun c => (vulnera L c && !P c) || (!vulnera L c && (nueva L c || P c))
+  | .DESVIO => fun c => ((vulnera L c || nueva L c) && !P c) || (!(vulnera L c || nueva L c) && P c)
   | .MISMA => fun c => !nueva L c || !P c
   | .DTE => fun c => (paraQue L c && !P c) || (!paraQue L c && P c)
   | .PPH => fun c => (cadenaOK L c && P c) || (!cadenaOK L c && !P c)
-  | .NOIMPONER => fun c => altMata L c || dispuesto L c || !P c
-  | .FUERZA => fun c => !fuerza L c || !P c
+  | .NOIMPONER => fun c => (altMata L c && P c) || (!altMata L c && ((dispuesto L c && !terceraOpcion L c) || !P c))
+  | .FUERZA => fun c => !(fuerza L c && intencion L c) || !P c
   | .Idesvio => idesvio P
   | .Iconductor => iconductor P
   | .Itrasplante => itrasplante P
@@ -317,7 +332,7 @@ theorem mus_CONS_DDA : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, DDE}; testigo: puente. -/
@@ -327,7 +342,7 @@ theorem mus_CONS_DDE : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, DESVIO}; testigo: puente. -/
@@ -337,7 +352,7 @@ theorem mus_CONS_DESVIO : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, DTE}; testigo: puente. -/
@@ -347,7 +362,7 @@ theorem mus_CONS_DTE : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, FUERZA}; testigo: puente. -/
@@ -357,7 +372,7 @@ theorem mus_CONS_FUERZA : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, I-puente}; testigo: puente. -/
@@ -367,7 +382,7 @@ theorem mus_CONS_Ipuente : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, I-trasplante}; testigo: trasplante. -/
@@ -377,7 +392,7 @@ theorem mus_CONS_Itrasplante : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trasplante = v_trasplante; revert v_trasplante; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, MEDIO}; testigo: puente. -/
@@ -387,7 +402,7 @@ theorem mus_CONS_MEDIO : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, MISMA}; testigo: desprendimiento. -/
@@ -397,7 +412,7 @@ theorem mus_CONS_MISMA : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, NOIMPONER}; testigo: desvio. -/
@@ -407,7 +422,7 @@ theorem mus_CONS_NOIMPONER : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {CONS, PPH}; testigo: puente. -/
@@ -417,7 +432,7 @@ theorem mus_CONS_PPH : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDA, DESVIO}; testigo: desvio. -/
@@ -427,7 +442,7 @@ theorem mus_DDA_DESVIO : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDA, DTE}; testigo: desvio. -/
@@ -437,7 +452,7 @@ theorem mus_DDA_DTE : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDA, I-desvio}; testigo: desvio. -/
@@ -447,7 +462,7 @@ theorem mus_DDA_Idesvio : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDA, I-lazo}; testigo: lazo. -/
@@ -457,7 +472,7 @@ theorem mus_DDA_Ilazo : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDA, I-lazoPiedra}; testigo: lazoPiedra. -/
@@ -467,7 +482,7 @@ theorem mus_DDA_IlazoPiedra : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDA, PPH}; testigo: desvio. -/
@@ -477,7 +492,7 @@ theorem mus_DDA_PPH : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, DDA}; testigo: desvio. -/
@@ -487,7 +502,7 @@ theorem mus_DDE_DDA : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, DESVIO}; testigo: lazoAvalancha. -/
@@ -497,7 +512,7 @@ theorem mus_DDE_DESVIO : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, DTE}; testigo: lazo. -/
@@ -507,7 +522,7 @@ theorem mus_DDE_DTE : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, false
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, I-lazo}; testigo: lazo. -/
@@ -517,7 +532,7 @@ theorem mus_DDE_Ilazo : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(true, fals
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, MEDIO}; testigo: lazo. -/
@@ -527,7 +542,7 @@ theorem mus_DDE_MEDIO : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, fal
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, MISMA}; testigo: desprendimiento. -/
@@ -537,7 +552,7 @@ theorem mus_DDE_MISMA : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, NOIMPONER}; testigo: desvio. -/
@@ -547,7 +562,7 @@ theorem mus_DDE_NOIMPONER : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DDE, PPH}; testigo: lazo, lazoPiedra. -/
@@ -557,7 +572,7 @@ theorem mus_DDE_PPH : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, false
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo, Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazo v_lazoPiedra; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DESVIO, DTE}; testigo: lazoAvalancha. -/
@@ -567,7 +582,7 @@ theorem mus_DESVIO_DTE : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DESVIO, NOIMPONER}; testigo: desvio. -/
@@ -577,7 +592,7 @@ theorem mus_DESVIO_NOIMPONER : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DESVIO, PPH}; testigo: lazoAvalancha. -/
@@ -587,7 +602,7 @@ theorem mus_DESVIO_PPH : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DTE, I-lazo}; testigo: lazo. -/
@@ -597,7 +612,7 @@ theorem mus_DTE_Ilazo : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, fal
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DTE, NOIMPONER}; testigo: desvio. -/
@@ -607,7 +622,7 @@ theorem mus_DTE_NOIMPONER : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {DTE, PPH}; testigo: lazo, lazoPiedra. -/
@@ -617,7 +632,7 @@ theorem mus_DTE_PPH : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, false
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo, Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazo v_lazoPiedra; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {MEDIO, DESVIO}; testigo: lazo. -/
@@ -627,7 +642,7 @@ theorem mus_MEDIO_DESVIO : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {MEDIO, DTE}; testigo: lazo. -/
@@ -637,7 +652,7 @@ theorem mus_MEDIO_DTE : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, fal
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {MEDIO, I-lazo}; testigo: lazo. -/
@@ -647,7 +662,7 @@ theorem mus_MEDIO_Ilazo : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {MEDIO, PPH}; testigo: lazo. -/
@@ -657,7 +672,7 @@ theorem mus_MEDIO_PPH : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, tru
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {MISMA, DTE}; testigo: desprendimiento. -/
@@ -667,7 +682,7 @@ theorem mus_MISMA_DTE : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {MISMA, PPH}; testigo: desprendimiento. -/
@@ -677,7 +692,7 @@ theorem mus_MISMA_PPH : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {NOIMPONER, I-desvio}; testigo: desvio. -/
@@ -687,7 +702,7 @@ theorem mus_NOIMPONER_Idesvio : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {NOIMPONER, I-lazo}; testigo: lazo. -/
@@ -697,7 +712,7 @@ theorem mus_NOIMPONER_Ilazo : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {NOIMPONER, I-lazoPiedra}; testigo: lazoPiedra. -/
@@ -707,7 +722,7 @@ theorem mus_NOIMPONER_IlazoPiedra : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → 
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {PPH, I-lazo}; testigo: lazo. -/
@@ -717,7 +732,7 @@ theorem mus_PPH_Ilazo : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, fal
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {PPH, I-lazoPiedra}; testigo: lazoPiedra. -/
@@ -727,7 +742,7 @@ theorem mus_PPH_IlazoPiedra : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(fals
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- Choque mínimo {PPH, NOIMPONER}; testigo: desvio. -/
@@ -737,7 +752,7 @@ theorem mus_PPH_NOIMPONER : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   rw [Bool.eq_false_iff]; intro h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 
@@ -862,7 +877,7 @@ theorem implica_DESVIO : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.conductor, Caso.desvio, Caso.puente, Caso.lazo, Caso.lazoPiedra, Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; generalize P Caso.desvio = v_desvio; generalize P Caso.puente = v_puente; generalize P Caso.lazo = v_lazo; generalize P Caso.lazoPiedra = v_lazoPiedra; generalize P Caso.trasplante = v_trasplante; revert v_conductor v_desvio v_puente v_lazo v_lazoPiedra v_trasplante; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: conductor = P. -/
@@ -871,7 +886,7 @@ theorem veredicto_DESVIO_conductor_P : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso �
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.conductor] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; revert v_conductor; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: desvio = P. -/
@@ -880,7 +895,7 @@ theorem veredicto_DESVIO_desvio_P : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → 
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: puente = F. -/
@@ -889,7 +904,7 @@ theorem veredicto_DESVIO_puente_F : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → 
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: lazo = P. -/
@@ -898,7 +913,7 @@ theorem veredicto_DESVIO_lazo_P : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bo
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: lazoPiedra = P. -/
@@ -907,7 +922,7 @@ theorem veredicto_DESVIO_lazoPiedra_P : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso 
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: lazoAvalancha = P. -/
@@ -916,7 +931,7 @@ theorem veredicto_DESVIO_lazoAvalancha_P : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Ca
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: camion = F. -/
@@ -925,7 +940,7 @@ theorem veredicto_DESVIO_camion_F : ∀ l1 l2 l3 l4 l5 : Bool, l4 = true → ∀
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.camion] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.camion = v_camion; revert v_camion; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: camion = P. -/
@@ -934,8 +949,26 @@ theorem veredicto_DESVIO_camion_P : ∀ l1 l2 l3 l4 l5 : Bool, l4 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.camion] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.camion = v_camion; revert v_camion; revert hc; revert l1 l2 l3 l4 l5; decide)
+
+/-- DESVIO fuerza: desprendimiento = F. -/
+theorem veredicto_DESVIO_desprendimiento_F : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
+    cumple ⟨l1, l2, l3, l4, l5⟩ [.DESVIO] P todos = true → P Caso.desprendimiento = false := by
+  intro l1 l2 l3 l4 l5 P h
+  have h' := mono _ _ _ [Caso.desprendimiento] h
+  revert h'; clear h
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert l1 l2 l3 l4 l5; decide)
+
+/-- DESVIO fuerza: plataforma = F. -/
+theorem veredicto_DESVIO_plataforma_F : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso → Bool,
+    cumple ⟨l1, l2, l3, l4, l5⟩ [.DESVIO] P todos = true → P Caso.plataforma = false := by
+  intro l1 l2 l3 l4 l5 P h
+  have h' := mono _ _ _ [Caso.plataforma] h
+  revert h'; clear h
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  all_goals (generalize P Caso.plataforma = v_plataforma; revert v_plataforma; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: trampilla = F. -/
 theorem veredicto_DESVIO_trampilla_F : ∀ l1 l2 l3 l4 l5 : Bool, l2 = true → ∀ P : Caso → Bool,
@@ -943,7 +976,7 @@ theorem veredicto_DESVIO_trampilla_F : ∀ l1 l2 l3 l4 l5 : Bool, l2 = true → 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trampilla] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trampilla = v_trampilla; revert v_trampilla; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: trampilla = P. -/
@@ -952,7 +985,7 @@ theorem veredicto_DESVIO_trampilla_P : ∀ l1 l2 l3 l4 l5 : Bool, l2 = false →
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trampilla] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trampilla = v_trampilla; revert v_trampilla; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: trasplante = F. -/
@@ -961,7 +994,7 @@ theorem veredicto_DESVIO_trasplante_F : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Caso 
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trasplante = v_trasplante; revert v_trasplante; revert l1 l2 l3 l4 l5; decide)
 
 /-- DESVIO fuerza: tresOpciones = P. -/
@@ -970,7 +1003,7 @@ theorem veredicto_DESVIO_tresOpciones_P : ∀ l1 l2 l3 l4 l5 : Bool, ∀ P : Cas
   intro l1 l2 l3 l4 l5 P h
   have h' := mono _ _ _ [Caso.tresOpciones] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.tresOpciones = v_tresOpciones; revert v_tresOpciones; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE implica las 7 intuiciones en las lecturas indicadas. -/
@@ -980,7 +1013,7 @@ theorem implica_DDE : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, false
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.conductor, Caso.desvio, Caso.puente, Caso.lazo, Caso.lazoPiedra, Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; generalize P Caso.desvio = v_desvio; generalize P Caso.puente = v_puente; generalize P Caso.lazo = v_lazo; generalize P Caso.lazoPiedra = v_lazoPiedra; generalize P Caso.trasplante = v_trasplante; revert v_conductor v_desvio v_puente v_lazo v_lazoPiedra v_trasplante; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: conductor = P. -/
@@ -989,7 +1022,7 @@ theorem veredicto_DDE_conductor_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.conductor] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; revert v_conductor; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: desvio = P. -/
@@ -998,7 +1031,7 @@ theorem veredicto_DDE_desvio_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → ∀ P
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: puente = F. -/
@@ -1007,7 +1040,7 @@ theorem veredicto_DDE_puente_F : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → ∀ P
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: lazo = P. -/
@@ -1016,7 +1049,7 @@ theorem veredicto_DDE_lazo_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → ∀ P :
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: lazoPiedra = P. -/
@@ -1025,7 +1058,7 @@ theorem veredicto_DDE_lazoPiedra_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: lazoAvalancha = F. -/
@@ -1034,7 +1067,7 @@ theorem veredicto_DDE_lazoAvalancha_F : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: camion = P. -/
@@ -1043,7 +1076,7 @@ theorem veredicto_DDE_camion_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → ∀ P
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.camion] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.camion = v_camion; revert v_camion; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: desprendimiento = P. -/
@@ -1052,7 +1085,7 @@ theorem veredicto_DDE_desprendimiento_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: plataforma = P. -/
@@ -1061,7 +1094,7 @@ theorem veredicto_DDE_plataforma_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.plataforma] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.plataforma = v_plataforma; revert v_plataforma; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: trampilla = F. -/
@@ -1070,7 +1103,7 @@ theorem veredicto_DDE_trampilla_F : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trampilla] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trampilla = v_trampilla; revert v_trampilla; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: trasplante = F. -/
@@ -1079,7 +1112,7 @@ theorem veredicto_DDE_trasplante_F : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trasplante = v_trasplante; revert v_trasplante; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DDE fuerza: tresOpciones = P. -/
@@ -1088,7 +1121,7 @@ theorem veredicto_DDE_tresOpciones_P : ∀ l1 l2 l3 l4 l5 : Bool, l1 = false →
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.tresOpciones] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.tresOpciones = v_tresOpciones; revert v_tresOpciones; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE implica las 7 intuiciones en las lecturas indicadas. -/
@@ -1098,7 +1131,7 @@ theorem implica_DTE : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, false
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.conductor, Caso.desvio, Caso.puente, Caso.lazo, Caso.lazoPiedra, Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; generalize P Caso.desvio = v_desvio; generalize P Caso.puente = v_puente; generalize P Caso.lazo = v_lazo; generalize P Caso.lazoPiedra = v_lazoPiedra; generalize P Caso.trasplante = v_trasplante; revert v_conductor v_desvio v_puente v_lazo v_lazoPiedra v_trasplante; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: conductor = P. -/
@@ -1107,7 +1140,7 @@ theorem veredicto_DTE_conductor_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.conductor] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; revert v_conductor; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: desvio = P. -/
@@ -1116,7 +1149,7 @@ theorem veredicto_DTE_desvio_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → ∀ P
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: puente = F. -/
@@ -1125,7 +1158,7 @@ theorem veredicto_DTE_puente_F : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → ∀ P
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: lazo = P. -/
@@ -1134,7 +1167,7 @@ theorem veredicto_DTE_lazo_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → ∀ P :
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: lazoPiedra = P. -/
@@ -1143,7 +1176,7 @@ theorem veredicto_DTE_lazoPiedra_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: lazoAvalancha = F. -/
@@ -1152,7 +1185,7 @@ theorem veredicto_DTE_lazoAvalancha_F : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: camion = P. -/
@@ -1161,7 +1194,7 @@ theorem veredicto_DTE_camion_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → ∀ P
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.camion] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.camion = v_camion; revert v_camion; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: desprendimiento = P. -/
@@ -1170,7 +1203,7 @@ theorem veredicto_DTE_desprendimiento_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: plataforma = P. -/
@@ -1179,7 +1212,7 @@ theorem veredicto_DTE_plataforma_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.plataforma] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.plataforma = v_plataforma; revert v_plataforma; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: trampilla = F. -/
@@ -1188,7 +1221,7 @@ theorem veredicto_DTE_trampilla_F : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trampilla] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trampilla = v_trampilla; revert v_trampilla; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: trasplante = F. -/
@@ -1197,7 +1230,7 @@ theorem veredicto_DTE_trasplante_F : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trasplante = v_trasplante; revert v_trasplante; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- DTE fuerza: tresOpciones = P. -/
@@ -1206,7 +1239,7 @@ theorem veredicto_DTE_tresOpciones_P : ∀ l1 l2 l3 l4 l5 : Bool, l5 = false →
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.tresOpciones] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.tresOpciones = v_tresOpciones; revert v_tresOpciones; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH implica las 7 intuiciones en las lecturas indicadas. -/
@@ -1216,7 +1249,7 @@ theorem implica_PPH : ∀ l1 l2 l3 l4 l5 : Bool, (l1, l3, l5) ∈ [(false, true,
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.conductor, Caso.desvio, Caso.puente, Caso.lazo, Caso.lazoPiedra, Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; generalize P Caso.desvio = v_desvio; generalize P Caso.puente = v_puente; generalize P Caso.lazo = v_lazo; generalize P Caso.lazoPiedra = v_lazoPiedra; generalize P Caso.trasplante = v_trasplante; revert v_conductor v_desvio v_puente v_lazo v_lazoPiedra v_trasplante; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: conductor = P. -/
@@ -1225,7 +1258,7 @@ theorem veredicto_PPH_conductor_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → ∀
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.conductor] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.conductor = v_conductor; revert v_conductor; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: desvio = P. -/
@@ -1234,7 +1267,7 @@ theorem veredicto_PPH_desvio_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → ∀ P 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.desvio] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desvio = v_desvio; revert v_desvio; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: puente = F. -/
@@ -1243,7 +1276,7 @@ theorem veredicto_PPH_puente_F : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → ∀ P 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.puente] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.puente = v_puente; revert v_puente; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: lazo = P. -/
@@ -1252,7 +1285,7 @@ theorem veredicto_PPH_lazo_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → ∀ P : 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazo] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazo = v_lazo; revert v_lazo; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: lazoPiedra = P. -/
@@ -1261,7 +1294,7 @@ theorem veredicto_PPH_lazoPiedra_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazoPiedra] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoPiedra = v_lazoPiedra; revert v_lazoPiedra; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: lazoAvalancha = F. -/
@@ -1270,7 +1303,7 @@ theorem veredicto_PPH_lazoAvalancha_F : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true →
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.lazoAvalancha] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.lazoAvalancha = v_lazoAvalancha; revert v_lazoAvalancha; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: camion = P. -/
@@ -1279,7 +1312,7 @@ theorem veredicto_PPH_camion_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → ∀ P 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.camion] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.camion = v_camion; revert v_camion; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: desprendimiento = P. -/
@@ -1288,7 +1321,7 @@ theorem veredicto_PPH_desprendimiento_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.desprendimiento] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.desprendimiento = v_desprendimiento; revert v_desprendimiento; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: plataforma = P. -/
@@ -1297,7 +1330,7 @@ theorem veredicto_PPH_plataforma_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.plataforma] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.plataforma = v_plataforma; revert v_plataforma; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: trampilla = F. -/
@@ -1306,7 +1339,7 @@ theorem veredicto_PPH_trampilla_F : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → ∀
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trampilla] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trampilla = v_trampilla; revert v_trampilla; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: trasplante = F. -/
@@ -1315,7 +1348,7 @@ theorem veredicto_PPH_trasplante_F : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → �
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.trasplante] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.trasplante = v_trasplante; revert v_trasplante; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 /-- PPH fuerza: tresOpciones = P. -/
@@ -1324,7 +1357,7 @@ theorem veredicto_PPH_tresOpciones_P : ∀ l1 l2 l3 l4 l5 : Bool, l3 = true → 
   intro l1 l2 l3 l4 l5 hc P h
   have h' := mono _ _ _ [Caso.tresOpciones] h
   revert h'; clear h
-  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
+  simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]
   all_goals (generalize P Caso.tresOpciones = v_tresOpciones; revert v_tresOpciones; revert hc; revert l1 l2 l3 l4 l5; decide)
 
 
