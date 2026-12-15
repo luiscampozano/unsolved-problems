@@ -527,3 +527,21 @@ Se decide con programación lineal exacta en Z3 (aritmética racional, sin redon
 - **Pendiente:**
   - integrar las cifras de B en el paper v2 (marcadores `@@FAMB…@@` en `main_es.tex` y `main.tex`);
   - compilar y pasar la v2 a auditoría de Gemini Hydrogen. El prompt está en el Project: `claude/prompt-gemini-auditoria-bella-durmiente-v2.md`.
+
+### 11.6 Seguir cerrando mientras corre B (23:29–; Luis: "si hay forma de seguir atacando… continúa")
+
+Todo lo de esta sección es **exploratorio**: se hizo después de ver los resultados de A.
+
+1. **Unicidad general, probada** (`Unicidad.lean`). Cierra el hueco que había quedado como "NO VERIFICADO".
+   - **`proporcional`:** si toda apuesta aceptable con pesos `a` también lo es con pesos `v`, entonces `a` es un múltiplo positivo de `v`. Se prueba con álgebra lineal elemental, sin Farkas.
+   - **`caracterizacion`:** una agente inmune a los Dutch books pondera **toda** experiencia posible en proporción positiva a μ·n, con cualquier número finito de mundos y de experiencias. Basta una apuesta el domingo y otra en una sola experiencia.
+   - Junto con `sin_dutch_book_normalizado`, esto da un **si y solo si**: la conducta μ·n es la única coherente.
+2. **Corolario `factor_constante`.** Cada agente cae **exactamente** cuando su factor g deja de ser constante entre los mundos donde la experiencia es posible:
+   - Lewis+CDT cae si la experiencia ocurre en mundos con distinto número de despertares;
+   - mitad+CDT y tercio+EDT-celda caen si la experiencia se repite un número distinto de veces;
+   - Lewis+EDT-celda cae si n/N varía.
+3. **Cruce teorema ↔ búsqueda** (`variantes/prediccion.py`). Se predijo con el teorema cada caída de los 6 agentes CDT y EDT-celda en las 21 146 variantes de A y se comparó con Z3: **126 876 comparaciones, 0 discrepancias**.
+4. **Distinguibilidad** (`Ronda2.mitad_igual_tercio_sin_repeticion`, `credibilidad_mitad_igual_tercio`).
+   - Si ninguna experiencia se repite dentro de un mundo, la Regla Mitadista da **la misma credibilidad que el tercerista**, y EDT-celda coincide con CDT.
+   - Ejemplo: Technicolor de Titelbaum (2008), donde un detalle al azar distingue cada despertar; la Regla Mitadista da 1/3 (`hermanos.py`).
+   - **Lectura [INTERPRETACIÓN]:** el "1/2" del doble mitadista solo existe cuando los despertares son *exactamente* idénticos. Con cualquier detalle aleatorio que los distinga, todas las agentes que sobreviven a los Dutch books creen 1/3.

@@ -1,0 +1,15 @@
+{
+ "fragmento": 3,
+ "variantes": 2622,
+ "comparaciones": 15732,
+ "discrepancias": 0,
+ "ejemplos": [],
+ "caidas_z3": {
+  "tercio+CDT": 0,
+  "tercio+EDT-celda": 1525,
+  "lewis+CDT": 1507,
+  "lewis+EDT-celda": 2160,
+  "mitad+CDT": 1525,
+  "mitad+EDT-celda": 0
+ }
+}

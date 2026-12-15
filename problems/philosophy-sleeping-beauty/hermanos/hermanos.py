@@ -31,6 +31,9 @@ problemas = {
     'Dos monedas de Conitzer, P(iguales | veo cara)': ([(F(1, 4), 2, 2), (F(1, 4), 1, 2), (F(1, 4), 1, 2)], 0),
     # Bella original, después de "es lunes": n = 1 en ambos mundos, N = 1 (cara) o 2 (sello). P+(cara).
     'Bella original, P+(cara) tras "es lunes"': ([(F(1, 2), 1, 1), (F(1, 2), 1, 2)], 0),
+    # Technicolor (Titelbaum 2008): cada despertar en cuarto rojo o azul al azar; con sello, un día
+    # de cada color. Ve rojo: mundos cara-rojo (1/4), sello rojo-azul (1/4), sello azul-rojo (1/4). P(cara).
+    'Technicolor (Titelbaum 2008), P(cara) al ver rojo': ([(F(1, 4), 1, 1), (F(1, 4), 1, 2), (F(1, 4), 1, 2)], 0),
     # Bella original al despertar: P(cara).
     'Bella original, P(cara) al despertar': ([(F(1, 2), 1, 1), (F(1, 2), 2, 2)], 0),
 }
@@ -40,7 +43,7 @@ for nombre, (mundos, idx) in problemas.items():
 costos = {
     'tercio': 'Filósofo Presuntuoso: casi certeza en la teoría grande sin ningún experimento',
     'lewis': 'Juicio Final: 1000/1001 a favor del fin cercano solo por el número de nacimiento; y P+(cara) = 2/3 tras "es lunes"',
-    'mitad': 'Dos monedas: 1/3 a "iguales" sea cual sea la cara que vea, aunque el domingo sabía que es 1/2 (viola Reflexión); y no condicionaliza al saber "es lunes"',
+    'mitad': 'Technicolor: con un detalle al azar distinto en cada despertar da 1/3, igual que el tercerista; dos monedas: 1/3 a "iguales" sea cual sea la cara que vea, aunque el domingo sabía que es 1/2 (viola Reflexión); y no condicionaliza al saber "es lunes"',
 }
 out = {'credibilidades': res, 'costo_de_cada_regla': costos}
 d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'resultados')

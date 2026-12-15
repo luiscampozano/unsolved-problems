@@ -149,4 +149,26 @@ theorem unicidad_dos_mundos (μ1 μ2 n1 n2 a1 a2 : ℝ) (h1 : 0 < μ1) (h2 : 0 <
   · linarith
   · linarith
 
+
+/-! ## Distinguibilidad: sin repeticiones exactas, la Regla Mitadista da credibilidad tercerista
+
+Si ninguna experiencia se repite dentro de un mismo mundo (`n ∈ {0, 1}`), lo que ocurre apenas
+la Bella nota cualquier detalle al azar distinto en cada despertar (el "Technicolor" de Titelbaum
+2008), la ponderación de la Regla Mitadista, μ·[n ≥ 1], coincide con la tercerista, μ·n. Además,
+EDT-celda (μ·[n≥1]·n) coincide con CDT. -/
+
+theorem mitad_igual_tercio_sin_repeticion (μ : ℝ) (n : ℕ) (hn : n ≤ 1) :
+    (if 1 ≤ n then μ else 0) = μ * n := by
+  interval_cases n <;> simp
+
+/-- La credibilidad normalizada de la Regla Mitadista es igual a la tercerista cuando ninguna
+experiencia se repite dentro de un mundo. -/
+theorem credibilidad_mitad_igual_tercio {W : Type*} [Fintype W] (μ : W → ℝ) (n : W → ℕ)
+    (hn : ∀ w, n w ≤ 1) (w : W) :
+    (if 1 ≤ n w then μ w else 0) / ∑ v, (if 1 ≤ n v then μ v else 0)
+      = μ w * n w / ∑ v, μ v * n v := by
+  have h : ∀ v, (if 1 ≤ n v then μ v else 0) = μ v * n v :=
+    fun v => mitad_igual_tercio_sin_repeticion (μ v) (n v) (hn v)
+  simp only [h]
+
 end SleepingBeauty.Ronda2
