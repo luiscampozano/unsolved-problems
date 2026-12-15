@@ -18,6 +18,9 @@ SUPUESTOS = [("paraQue", "lazoAvalancha"), ("cadenaOK", "trampilla"), ("cadenaOK
              ("dispuesto", "desvio")]
 
 
+TRIADA = sum(1 << NOMBRES.index(x) for x in ("MEDIO", "SIMETRIA", "I-desvio"))
+
+
 def afirmaciones():
     n7 = {X: [] for X in PRINCIPIOS}
     ver = {}
@@ -32,7 +35,8 @@ def afirmaciones():
         N = len(NOMBRES)
         for s in range(1, 1 << N):
             if bin(s).count("1") >= 3 and not sat(s) and all(sat(s & ~(1 << k)) for k in range(N) if s >> k & 1):
-                pares = False
+                if s != TRIADA:  # A3 (revisada tras añadir SIMETRIA, diario §20): el único choque de 3+ es la tríada
+                    pares = False
         for X, f in PRINCIPIOS.items():
             mods = [P for P in TODAS if f(L, P)]
             if all(all(g(L, P) for g in INTUICIONES.values()) for P in mods):
@@ -63,7 +67,7 @@ def main():
         filas.append((f"{rasgo}[{caso}] invertido", afirmaciones()))
         modelo.rasgos = lru_cache(maxsize=None)(BASE)
     o = ["# F5 — Sensibilidad a las celdas [SUPUESTO] (generado por z3/f5_sensibilidad.py)", "",
-         "| Cambio | A1 DESVIO→7 (32) | A2 lecturas de DDE/DTE/PPH | A3 todos pares | A4 costo de CONS | A5 DDE=DTE=PPH | lecturas con las 7 |",
+         "| Cambio | A1 DESVIO→7 (32) | A2 lecturas de DDE/DTE/PPH | A3 solo pares + la tríada | A4 costo de CONS | A5 DDE=DTE=PPH | lecturas con las 7 |",
          "|---|---|---|---|---|---|---|"]
     s = lambda b: "✅" if b else "❌"
     for nom, a in filas:

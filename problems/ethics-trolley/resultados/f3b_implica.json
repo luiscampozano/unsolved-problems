@@ -224,6 +224,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3sL4sL5n": {
@@ -452,6 +469,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3sL4nL5s": {
@@ -679,6 +713,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3sL4nL5n": {
@@ -907,6 +958,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3nL4sL5s": {
@@ -1132,6 +1200,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3nL4sL5n": {
@@ -1358,6 +1443,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3nL4nL5s": {
@@ -1583,6 +1685,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2sL3nL4nL5n": {
@@ -1809,6 +1928,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3sL4sL5s": {
@@ -2036,6 +2172,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3sL4sL5n": {
@@ -2264,6 +2417,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3sL4nL5s": {
@@ -2491,6 +2661,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3sL4nL5n": {
@@ -2719,6 +2906,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3nL4sL5s": {
@@ -2944,6 +3148,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3nL4sL5n": {
@@ -3170,6 +3391,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3nL4nL5s": {
@@ -3395,6 +3633,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1sL2nL3nL4nL5n": {
@@ -3621,6 +3876,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3sL4sL5s": {
@@ -3849,6 +4121,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3sL4sL5n": {
@@ -4078,6 +4367,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3sL4nL5s": {
@@ -4306,6 +4612,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3sL4nL5n": {
@@ -4535,6 +4858,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3nL4sL5s": {
@@ -4761,6 +5101,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3nL4sL5n": {
@@ -4988,6 +5345,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3nL4nL5s": {
@@ -5214,6 +5588,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2sL3nL4nL5n": {
@@ -5441,6 +5832,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3sL4sL5s": {
@@ -5669,6 +6077,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3sL4sL5n": {
@@ -5898,6 +6323,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3sL4nL5s": {
@@ -6126,6 +6568,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3sL4nL5n": {
@@ -6355,6 +6814,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3nL4sL5s": {
@@ -6581,6 +7057,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3nL4sL5n": {
@@ -6808,6 +7301,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3nL4nL5s": {
@@ -7034,6 +7544,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  },
  "L1nL2nL3nL4nL5n": {
@@ -7261,6 +7788,23 @@
     "I-trasplante",
     "I-puente"
    ]
+  },
+  "SIMETRIA": {
+   "veredictos": {
+    "conductor": "—",
+    "desvio": "—",
+    "puente": "—",
+    "lazo": "—",
+    "lazoPiedra": "—",
+    "lazoAvalancha": "—",
+    "camion": "—",
+    "desprendimiento": "—",
+    "plataforma": "—",
+    "trampilla": "—",
+    "trasplante": "—",
+    "tresOpciones": "—"
+   },
+   "implica": []
   }
  }
 }

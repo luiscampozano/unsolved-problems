@@ -539,3 +539,30 @@ Luis: "Haz la corrección, necesitamos llegar más lejos sin recurrir a comprar 
 | Q-2 | Aparece **el primer choque de a tres**, {SIMETRIA, MEDIO, I-desvio}, en las 32 lecturas. Ningún otro choque de tres o más |
 | Q-3 | Los 43 choques anteriores siguen todos. Las implicaciones de los principios anteriores no cambian. DESVIO sigue implicando las 7 en las 32 lecturas |
 | Q-4 | Leído así: la regla (3) de Thomson admite el doble efecto, el triple efecto y el principio de Kamm **exactamente en las mismas lecturas** en que estos reproducen las intuiciones (L1 = no, L5 = no y L3 = sí). Su coherencia queda atada a la disputa primaria Kamm–Otsuka sobre el lazo |
+
+## 21. Resultado de C5–C8 (SIMETRIA)
+
+- **Q-1 ✅:** choques nuevos {DDE, SIMETRIA} (exactamente cuando L1 = sí), {DTE, SIMETRIA} (L5 = sí) y {PPH, SIMETRIA} (L3 = no).
+- **Q-2 ✅:** el **primer choque de a tres**, {MEDIO, SIMETRIA, I-desvio}, en las 32 lecturas. Ningún otro.
+- **Q-3 ✅:** no se pierde ninguno de los 43 choques anteriores (ahora son 47 distintos y 16 posiciones coherentes). DESVIO sigue implicando las 7 en las 32 lecturas. Python frente a Z3: 0 desacuerdos.
+- **Q-4 ✅** (lectura de Q-1): la regla (3) de Thomson tolera al doble efecto, al triple efecto y al principio de Kamm **exactamente** en las lecturas en que reproducen las intuiciones.
+- **Sensibilidad:** A3 se redefine como "solo pares, más la tríada". Hallazgo nuevo: si el agente estuviera dispuesto a sacrificarse en el desvío, aparece una segunda tríada; A3 deja de ser robusta en ese supuesto. A1, A2, A4 y A5 quedan como antes.
+
+## 22. "Piensa fuera de la caja" (Luis, 21:54): exploración y ADENDA AL PRE-REGISTRO
+
+**Exploración descartada (no pre-registrada):** se buscó la postura que abandona menos compromisos con pesos variables (principios = 1; intuiciones firmes y no firmes, de 0.25 a 16). La de Thomson (1985) gana en 672 de 896 combinaciones. **No se usa como resultado:** depende de cuántos principios de cada familia hay en la lista (el doble efecto, el triple efecto y Kamm cuentan como tres).
+
+**Criterio que sí se adopta: robustez ante la incertidumbre.** Si no se sabe quién tiene razón en las disputas primarias (Kamm frente a Otsuka sobre el lazo; los casos dudosos de Kamm), se prefiere el principio cuyo ajuste a las intuiciones **no depende** de cómo se resuelvan. Es un criterio de decisión explícito ("no apostar a una disputa abierta"), no un axioma moral.
+
+**Hipótesis [NO VERIFICADO], antes de computar `z3/f6_resolucion.py`:**
+
+| # | Qué espero |
+|---|---|
+| R-1 | Entre los 11 principios, **DESVIO es el único** que implica las 7 intuiciones con datos en **las 32 lecturas**. Cada rival que las implica (DDE, DTE, PPH) falla en al menos una lectura defendida en un texto primario (Otsuka o Hauser) |
+| R-2 | Si se añaden como intuiciones las de experta de Kamm (plataforma = P y desprendimiento = P; Kamm 2007, *Lazy Susan* 1 y 2), DESVIO no las implica en **ninguna** lectura (choques {DESVIO, I-plataforma} y {DESVIO, I-desprendimiento}). El trío implica las 9 exactamente en sus lecturas favorables |
+| R-3 | Con las 9 intuiciones y las lecturas de Otsuka y Hauser (L1 = sí, L5 = sí, L3 = no), **ningún principio** de los 11 las implica todas |
+
+**Árbol de resolución que se espera** (se interpreta en §23):
+- Si las intuiciones de experta en casos exóticos **no cuentan**, DESVIO es la única solución robusta.
+- Si **cuentan** y Kamm tiene razón sobre el lazo, gana el trío (iguales en sus veredictos).
+- Si **cuentan** y Otsuka tiene razón, ningún principio conocido sirve.

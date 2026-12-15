@@ -46,6 +46,7 @@ def cl(L, P, R, c):
         "MISMA": c not in r["nueva"] or not p, "DTE": (not p) if c in r["paraQue"] else p,
         "PPH": p if c in r["cadenaOK"] else not p, "NOIMPONER": p if c in r["altMata"] else not p,
         "FUERZA": not (c in r["fuerza"] and c in r["intencion"]) or not p,
+        "SIMETRIA": c != "lazo" or (not P["desvio"] or P["lazo"]),
         "I-desvio": c != "desvio" or p, "I-conductor": c != "conductor" or p,
         "I-trasplante": c != "trasplante" or not p,
         "I-orden": c != "lazo" or ((not P["puente"] or P["lazo"]) and (not P["lazo"] or P["desvio"])),
@@ -60,6 +61,8 @@ LEC = {nombre_lectura(L): L for L in LECTURAS}
 
 def vars_de(W, S):
     v = set(W)
+    if "SIMETRIA" in S and "lazo" in W:
+        v |= {"desvio", "lazo"}
     if "I-orden" in S and "lazo" in W:
         v |= {"puente", "lazo", "desvio"}
     return [c for c in CASOS if c in v]
@@ -85,7 +88,7 @@ def cond_txt(Ls):
 
 C = lambda c: f"Caso.{c}"
 SIMP = ("simp only [cumple, List.all_cons, List.all_nil, Bool.and_true, clausula, altMata, necesita, "
-        "intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]")
+        "intencion, paraQue, nueva, vulnera, fuerza, cadenaOK, dispuesto, terceraOpcion, simetria, intuiciones, idesvio, iconductor, itrasplante, iorden, ilazo, ilazoPiedra, ipuente, Bool.true_and]")
 
 
 def cuerpo_prueba(W, S, conds, concl_tiene_P=False):
@@ -97,6 +100,10 @@ def cuerpo_prueba(W, S, conds, concl_tiene_P=False):
             f"  revert h'; clear h\n  {SIMP}\n"
             f"  all_goals ({gens}; revert {rev}; revert {hc}l1 l2 l3 l4 l5; decide)\n")
 
+
+
+def fn(n):
+    return "simetria" if n == "SIMETRIA" else n[0].lower() + n[1:]
 
 
 def cabecera():
@@ -140,12 +147,12 @@ def cabecera():
             lineas.append(f"  | .{c} => {v}")
         lineas.append("")
     # intuiciones: tabla completa
-    intu = {"Idesvio": ("desvio", "P .desvio"), "Iconductor": ("conductor", "P .conductor"),
+    intu = {"SIMETRIA": ("lazo", "!P .desvio || P .lazo"), "Idesvio": ("desvio", "P .desvio"), "Iconductor": ("conductor", "P .conductor"),
             "Itrasplante": ("trasplante", "!P .trasplante"),
             "Iorden": ("lazo", "(!P .puente || P .lazo) && (!P .lazo || P .desvio)"),
             "Ilazo": ("lazo", "P .lazo"), "IlazoPiedra": ("lazoPiedra", "P .lazoPiedra"), "Ipuente": ("puente", "!P .puente")}
     for n, (cc, e) in intu.items():
-        lineas.append(f"def {n[0].lower()}{n[1:]} (P : Caso → Bool) : Caso → Bool")
+        lineas.append(f"def {fn(n)} (P : Caso → Bool) : Caso → Bool")
         for c in CASOS:
             lineas.append(f"  | .{c} => {e if c == cc else 'true'}")
         lineas.append("")
@@ -161,11 +168,11 @@ def cabecera():
 "  | .DTE => fun c => (paraQue L c && !P c) || (!paraQue L c && P c)",
 "  | .PPH => fun c => (cadenaOK L c && P c) || (!cadenaOK L c && !P c)",
 "  | .NOIMPONER => fun c => (altMata L c && P c) || (!altMata L c && ((dispuesto L c && !terceraOpcion L c) || !P c))",
-"  | .FUERZA => fun c => !(fuerza L c && intencion L c) || !P c"] + [f"  | .{n} => {n[0].lower()}{n[1:]} P" for n in intu] + ["",
+"  | .FUERZA => fun c => !(fuerza L c && intencion L c) || !P c"] + [f"  | .{n} => {fn(n)} P" for n in intu] + ["",
 "/-- Todas las restricciones de S se cumplen en todos los casos de cs. -/",
 "def cumple (L : Lectura) (S : List Restr) (P : Caso → Bool) (cs : List Caso) : Bool :=",
 "  S.all fun R => cs.all fun c => clausula L P R c", "",
-"def intuiciones : List Restr := [" + ", ".join("." + n for n in intu) + "]", "",
+"def intuiciones : List Restr := [" + ", ".join("." + n for n in intu if n != "SIMETRIA") + "]", "",
 "theorem mem_todos (c : Caso) : c ∈ todos := by cases c <;> simp [todos]", "",
 "/-- Si se cumple en todos los casos, se cumple en cualquier lista de casos. -/",
 "theorem mono (L : Lectura) (S : List Restr) (P : Caso → Bool) (cs : List Caso)",

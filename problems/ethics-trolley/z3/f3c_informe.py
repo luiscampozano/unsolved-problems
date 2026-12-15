@@ -14,11 +14,12 @@ for L, v in m.items():
 o = ["# F3 — Mapa completo (generado por z3/f3c_informe.py)", "",
      f"- **{len(mus)} choques mínimos (MUS) distintos y {len(mss)} posiciones coherentes máximas (MSS) distintas** en las 32 lecturas.",
      "- Python (enumeración exhaustiva) y Z3 (codificación independiente): 0 desacuerdos. Lean certifica cada MUS y MSS (`lean/Tranvia/Mapa.lean`).",
-     "", "## Choques mínimos (todos son pares)", "", "| Choque | Lecturas en que vale | Lean |", "|---|---|---|"]
+     "", "## Choques mínimos", "", "| Choque | Lecturas en que vale | Lean |", "|---|---|---|"]
 for S, Ls in sorted(mus.items()):
     o.append(f"| {{{', '.join(S)}}} | {patron(Ls)} | `mus_{'_'.join(x.replace('-','') for x in S)}` |")
 o += ["", "## Posiciones coherentes máximas", "", "| # | Posición | Abandona | Lecturas |", "|---|---|---|---|"]
-TOD = ["CONS","DDE","DDA","MEDIO","DESVIO","MISMA","DTE","PPH","NOIMPONER","FUERZA","I-desvio","I-conductor","I-trasplante","I-orden","I-lazo","I-lazoPiedra","I-puente"]
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from modelo import NOMBRES as TOD
 for k, (S, Ls) in enumerate(sorted(mss.items(), key=lambda x: -len(x[0])), 1):
     o.append(f"| {k} | {', '.join(S)} | {', '.join(x for x in TOD if x not in S)} | {patron(Ls)} |")
 casos = list(next(iter(i.values()))["CONS"]["veredictos"])

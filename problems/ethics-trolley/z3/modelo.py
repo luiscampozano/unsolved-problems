@@ -51,6 +51,8 @@ PRINCIPIOS = {
     "PPH": _todos(lambda r, c, p: (not r["cadenaOK"][c] or p) and (r["cadenaOK"][c] or not p)),
     "NOIMPONER": _todos(lambda r, c, p: p if r["altMata"][c] else ((r["dispuesto"][c] and not r["terceraOpcion"][c]) or not p)),  # C3
     "FUERZA": _todos(lambda r, c, p: not (r["fuerza"][c] and r["intencion"][c]) or not p),  # C2: G09 p. 364
+    # C8: Thomson 1985 p. 1402 y Thomson 2015 (3): si se permite desviar, se permite en el lazo
+    "SIMETRIA": lambda L, P: (not P["desvio"]) or P["lazo"],
 }
 
 INTUICIONES = {

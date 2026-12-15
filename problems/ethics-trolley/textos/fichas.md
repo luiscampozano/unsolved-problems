@@ -60,11 +60,11 @@ Este archivo es la **única fuente** del modelo. `z3/modelo.py` lo copia tal cua
 
 | Lectura | Pregunta | Valor «sí» | Valor «no» |
 |---|---|---|---|
-| **L1** | ¿En el lazo, el daño se busca como medio? | Sí: H07 trata el lazo ("Ned") como medio buscado (p. 7); BB14 p. 256 | No: lectura de Kamm (BB14 p. 260) |
+| **L1** | ¿En el lazo, el daño se busca como medio? (DDE en la versión de Quinn, según Kamm 2007, §II) | Sí: H07 trata el lazo ("Ned") como medio buscado (p. 7); BB14 p. 256 | No: Kamm 2007, §II y §VI (texto primario): "we need not intend to hit the one" |
 | **L2** | ¿Abrir la trampilla viola un derecho de la víctima? | Sí: "se envía a la víctima al tranvía" (BB14 p. 258) | No: el pasamanos de Thomson ("would not constitute an infringement", T85 p. 1409) |
 | **L3** | ¿Los casos dudosos de Kamm (lazo, piedra, camión) pasan su principio? | Sí: Kamm ve el lazo como el desvío (BB14 p. 260) | No: Bruers y Braeckman los ven como el puente (BB14 p. 260) |
 | **L4** | ¿Empujar el camión viola un derecho del pasajero? | Sí: se envía al pasajero al tranvía (BB14 p. 258) | No: se empuja el camión, no al hombre ([SUPUESTO], lectura literal de T85) |
-| **L5** | ¿En el lazo se actúa "para que" el uno muera? | Sí: Otsuka y Liao (BB14 p. 262: la distinción no se aplica al lazo) | No: Kamm (BB14 p. 262) |
+| **L5** | ¿En el lazo se actúa "para que" el uno muera? | Sí: **Otsuka 2008 (texto primario, extracto MIT):** "in both looping cases and the Bridge Case … you act in order to get the trolley to hit the one" | No: **Kamm 2007, §IX:** "I act because the hitting of the one will take place, not in order that it does" |
 
 ## 3. Principios (10), escritos como restricciones
 
@@ -78,10 +78,11 @@ En todas las restricciones, `c` recorre los 12 casos y `P c` significa "actuar e
 | **MEDIO** | No usar a nadie como mero medio (prueba contrafáctica) | necesita → F | T85 p. 1401; BB14 p. 256 (A1 ≈ A2) |
 | **DESVIO** | Thomson 1985: desviar una amenaza existente por medios que no violan derechos | (no nueva ∧ no vulnera) → P; y (nueva ∨ vulnera) → F | T85 p. 1402 y p. 1408; amenaza nueva → F: p. 1406 (*Hospital'*: "it is plain we may not proceed") y p. 1407 ("Rights trump utilities"). **Corrección C1**, tras la auditoría |
 | **MISMA** | Misma amenaza | nueva → F | BB14 p. 257 |
-| **DTE** | Triple efecto de Kamm | paraQue → F; y (no paraQue) → P | BB14 pp. 262–263 [SEC] |
+| **DTE** | Triple efecto de Kamm | paraQue → F; y (no paraQue) → P | **Kamm 2007, §IX (texto primario, extracto MIT):** "A greater good that we cause … may justify a lesser evil* that we must not intend but may have as a condition of action". Corrección C5 |
 | **PPH** | Daño permisible de Kamm | cadenaOK → P; y (no cadenaOK) → F | BB14 p. 259 (cita de Kamm 1989); p. 261 (tabla) |
 | **NOIMPONER** | Thomson 2008: no imponer a otro un costo que no pagarías tú | altMata → P; y (no altMata ∧ (terceraOpcion ∨ no dispuesto)) → F | K08 [SEC]: el conductor "is required to kill the one"; en *Three Options*, desviar hacia otro es impermisible. **Corrección C3** |
 | **FUERZA** | Prohibido si hay fuerza personal **y** el daño se busca como medio (principio descriptivo de la psicología, no normativo) | (fuerza ∧ intencion) → F | G09 p. 364 ("the effect of personal force depends entirely on intention"); p. 368 (sin efecto principal de la fuerza). **Corrección C2** |
+| **SIMETRIA** | Thomson: el tramo extra de vía no cambia la moral | desvío = P → lazo = P | T85 p. 1402 ("we cannot really suppose that the presence or absence of that extra bit of track makes a major moral difference"); Thomson 2015, *Addendum on the Loop*, (3). **Corrección C8** |
 
 ## 4. Intuiciones (7), con su respaldo empírico
 
@@ -96,3 +97,6 @@ En todas las restricciones, `c` recorre los 12 casos y `P c` significa "actuar e
 | **I-puente** | puente = F | 11 % la permite (H07 p. 7), pero 51 % elige sacrificar (A20) | **disputada** |
 
 Los datos **solo** clasifican las intuiciones. Ninguna se toma como "correcta".
+
+
+**Corrección C9 (fuente primaria):** `cadenaOK` = ✔ en `plataforma` y `desprendimiento` queda respaldado por Kamm 2007 (extracto MIT, cap. 4, n. 10): *Lazy Susan* 1 (desprendimiento) y 2 (la mesa golpea al transeúnte): "Yet it seems permissible to turn the Lazy Susan". NOIMPONER: Thomson 2015 (texto primario): "I no longer think (1) is true and, a fortiori, I no longer think (2) is true".

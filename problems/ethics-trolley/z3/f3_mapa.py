@@ -77,6 +77,7 @@ def z3_restr(L):
         "PPH": A(lambda c: p[c] if c in cadena else Not(p[c])),
         "NOIMPONER": A(lambda c: p[c] if c in altmata else Not(p[c])),  # dispuesto = no en todos; tercera opción: F igual
         "FUERZA": A(lambda c: Not(p[c]) if (c in fuerza and c in intencion) else BoolVal(True)),
+        "SIMETRIA": Implies(p["desvio"], p["lazo"]),
         "I-desvio": p["desvio"],
         "I-conductor": p["conductor"],
         "I-trasplante": Not(p["trasplante"]),
