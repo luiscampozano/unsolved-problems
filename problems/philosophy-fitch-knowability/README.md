@@ -4,7 +4,8 @@ Autor: Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Diario: `journal/20
 
 **Estado (14-dic-2026):**
 - borrador del paper en español y en inglés (`paper/`);
-- pendiente: confirmación completa de Isabelle y auditoría independiente de Gemini Hydrogen.
+- Isabelle/HOL confirma los resultados clave (corrida 49427525979);
+- pendiente: auditoría independiente de Gemini Hydrogen.
 
 ## Resultados principales (cada uno con su teorema; ver `GUIA-AUDITORIA.md`)
 

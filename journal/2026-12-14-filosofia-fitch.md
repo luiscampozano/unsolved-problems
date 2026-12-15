@@ -543,3 +543,41 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 - **`z3/tennant_nucleo_insat.py`:** núcleos de choque de 3 instancias de TKP con 2 mundos, 6 con 3 mundos y 12 con 4 mundos.
 - **Interpretación (no probada):** que el núcleo crezca con el tamaño sugiere un obstáculo de los modelos chicos, no una inconsistencia general. La pregunta "¿es TKP, leída así, compatible con verdades desconocidas?" queda **abierta**. Además, Tennant razona en una lógica no clásica, y nuestra lectura es clásica.
 - Se actualizaron la matriz y el paper (ES y EN); `reproducir.sh` incluye ahora `tennant_z3.py`.
+
+## 21. Isabelle confirma (19:10–19:35)
+
+- La corrida **49427525979** del workflow pasó las tres partes: lean, z3 e isabelle.
+- Isabelle/HOL demuestra `fitch`, `teorema5`, `brogaard_salerno` y `williamson_valido`.
+- **Nitpick** halla de forma independiente:
+  1. un contramodelo de 2 mundos sin factividad (la factividad es necesaria);
+  2. un modelo de 3 mundos al estilo de Fan con KP global, distinto del que encontró Z3 (P con 6 de las 8 proposiciones, cerrado bajo complemento y K).
+- El workflow ahora imprime los mensajes de Isabelle y **falla si Nitpick no reporta contramodelo**.
+- Correcciones que hicieron falta para llegar aquí:
+  - `blast` y `metis` se colgaban en pasos de orden superior; se reemplazaron por instanciación explícita;
+  - el testigo del ∃ del Teorema 5 se da explícitamente;
+  - la descarga de Isabelle2026 usa https con un espejo de respaldo.
+
+## 22. Resumen de la sesión 2 (17:19–20:19, hora de Ecuador)
+
+- **Hecho:**
+  - F0–F3 completos;
+  - F4: 11 de 12 salidas formalizadas; la de capacidad no, por falta de semántica abierta;
+  - F5: matriz con D1–D10, con celdas NV declaradas;
+  - F6: parcial, con las mejores versiones de Tennant, Williamson, Fan, la paraconsistente y la dinámica;
+  - F7: Isabelle y Nitpick para los resultados clave;
+  - F8: borrador de clasificación;
+  - F9: `reproducir.sh` y guía con 2 sabotajes;
+  - F10: borradores ES/EN.
+- **Resultados nuevos:**
+  - el menú exacto de 5 piezas;
+  - el modelo de Fan con KP global;
+  - la salida paraconsistente no funciona en la LP de 3 valores;
+  - Williamson contra Tennant es una bifurcación por definición;
+  - Dummett depende de que Kp no sea básica;
+  - Tennant con sintaxis: abierto, sin modelos de hasta 6 mundos.
+- **Cómputo:** GitHub Actions con 3 máquinas por corrida y una corrida a la vez (tope 4). Ninguna corrida cancelada por mí. Las corridas fallidas fueron por Isabelle y quedaron superadas.
+- **Pendiente:**
+  1. auditoría de Gemini Hydrogen (prompt en el Proyecto: `prompt-gemini-auditoria-fitch.md`) y respuesta;
+  2. la pregunta abierta de Tennant (modelos infinitos, o una prueba general);
+  3. celdas NV de D8 y D9 para Edgington, Kvanvig, la dinámica y la paraconsistente;
+  4. la versión final del paper y su subida a Zenodo (otra sesión).
