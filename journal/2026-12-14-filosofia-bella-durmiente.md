@@ -463,3 +463,16 @@ Se decide con programación lineal exacta en Z3 (aritmética racional, sin redon
 - que Z3 y la verificación exacta en Lean no coincidan en algún libro hallado.
 
 **Cómputo:** workflow propio `filosofia-sb-variantes.yml`, 8 fragmentos con `max-parallel: 8`, sin pasar de 16 máquinas en total. Todo se reporta, salga como salga.
+
+### 11.3 Adenda al pre-registro (22:15, antes de correr la familia ampliada)
+
+- **Prueba de humo del motor.** Antes de recorrer ninguna familia, el motor reproduce los resultados conocidos en las tres variantes de referencia:
+  - **original:** mitad/Lewis + CDT caen (Hitchcock 2004); tercio+EDT cae; mitad+EDT resiste (Briggs 2010);
+  - **original + "es lunes":** también cae Lewis+EDT;
+  - **Conitzer (2015):** caen los tres agentes EDT-simétricos y resisten los CDT.
+- **Tiempo.** La familia A (la pre-registrada en §11.2) tiene 21 146 variantes únicas; un fragmento de 8 tarda unos 50 s.
+- **Familia B, ampliada.** Para aprovechar las 8 máquinas se agrega antes de correrla. Los resultados de A y B se reportan por separado.
+  - 1 moneda con probabilidad de 1/2, 1/3 o 1/4, y de 1 a 4 despertares por mundo;
+  - 2 monedas con probabilidad de 1/2 o 1/3, y de 1 a 3 despertares por mundo;
+  - las mismas etiquetas {a, b, g} y la misma opción "es el primero".
+- **Lo que se mantiene:** mismos agentes, misma definición de Dutch book y mismas hipótesis R1-a, R1-b y R1-c.

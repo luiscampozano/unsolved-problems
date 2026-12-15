@@ -1,0 +1,53 @@
+name: filosofia-sb-variantes
+# Bella Durmiente, ronda 2: busca Dutch books en la familia ampliada B (pre-registro §11.2–11.3).
+# 8 fragmentos en paralelo (tope autorizado por Luis: 8 máquinas). Al final consolida y sube los resultados.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'problems/philosophy-sleeping-beauty/variantes/lanzar_B.txt'
+concurrency:
+  group: filosofia-sb-variantes
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        frag: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install z3-solver==5.4.1.0
+      - name: Familia B, fragmento ${{ matrix.frag }}
+        working-directory: problems/philosophy-sleeping-beauty/variantes
+        run: python3 -I generar.py ${{ matrix.frag }} 8 B
+      - uses: actions/upload-artifact@v4
+        with:
+          name: B-frag-${{ matrix.frag }}
+          path: problems/philosophy-sleeping-beauty/resultados/variantes/B_frag_${{ matrix.frag }}.json
+  consolidar:
+    needs: buscar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/frags
+          merge-multiple: true
+      - name: Subir resultados al repo
+        run: |
+          mkdir -p problems/philosophy-sleeping-beauty/resultados/variantes
+          cp /tmp/frags/B_frag_*.json problems/philosophy-sleeping-beauty/resultados/variantes/
+          git config user.name "luiscampozano"
+          git config user.email "343792236+luiscampozano@users.noreply.github.com"
+          git add problems/philosophy-sleeping-beauty/resultados/variantes/B_frag_*.json
+          git commit -m "Bella Durmiente ronda 2: resultados de la familia B (8 fragmentos, Actions)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done
