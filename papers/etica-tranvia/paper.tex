@@ -55,7 +55,8 @@ features.
 \end{itemize}
 
 Logic does not say which principle is correct. What this work shows exactly is where they clash, what each option
-costs, and that the choice hinges on two bounded questions: one methodological, one in the philosophy of action.
+costs, and that the choice hinges on two bounded questions: one methodological, and whether an act's consequences are
+counted by outcome (who dies) or by event (how). On the latter, Kamm needs the fine grain and Otsuka does not.
 \end{abstract}
 
 \section{The problem}
@@ -217,8 +218,7 @@ the one, and Otsuka \cite{otsuka08} says one acts ``in order that'' it does.
 \subsection{Robustness criterion: the problem reduced to two questions}\label{sec:rob}
 When it is unknown who is right in the open disputes, a reasonable criterion is to bet on none of them: prefer
 the principle whose fit with the intuitions does \emph{not} depend on how they are settled. This is an explicit
-decision criterion, not a moral axiom, and it was pre-registered before computing. Result (Python and Z3, no
-disagreements; not yet in Lean):
+decision criterion, not a moral axiom, and it was pre-registered before computing. Result (Python, Z3 and Lean):
 \begin{itemize}
 \item \textbf{Thomson (1985) is the only one of the 11 that entails the 7 intuitions under all 32 readings.}
   Double effect, triple effect and Kamm's principle do so under 16 each.
@@ -240,6 +240,27 @@ Yes & Otsuka & none of the 11\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Kamm versus Otsuka: the dispute hinges on how consequences are counted}\label{sec:intencion}
+Both authors share a mitigation principle (M): one does not act ``in order that'' an effect occur whose only role
+is to prevent the bad consequences of that very act. Otsuka states it in his note 25 \cite{otsuka08}; Kamm uses it
+in her Party Case \cite{kamm07}, §III. We formalize four cases from the primary texts (the party, Six Behind One,
+the footbridge and the loop) with four features: whether the effect serves the goal, whether it is a condition of
+action, and whether the harm it prevents is a consequence of the act counting \emph{who} dies (``outcome'' grain)
+or also \emph{how} they die (``event'' grain). We enumerate every Boolean rule over those features, confirmed in
+Z3 and in Lean:
+\begin{itemize}
+\item The classic Anscombe--Bennett criterion (``in order that'' = ``condition of action'') contradicts the verdict
+  that \emph{both} authors give on the party and on Six Behind One.
+\item M with the outcome grain reproduces Otsuka exactly on the four cases; with the event grain, Kamm exactly.
+\item \textbf{The dispute is asymmetric.} ``Serves the goal'' suffices for Otsuka. For Kamm no rule works without
+  the event-grain consequence, because with the other features the footbridge and the loop are indistinguishable.
+  Her verdict on the loop rests on an extra, explicit assumption: the prevented harm (the five hit from behind)
+  counts as \emph{another} harm than that of not acting (the same five hit head-on). Kamm says so in her note 13:
+  even if the trolley returns to its starting point, it is ``a second problem''.
+\end{itemize}
+So the second question in the previous table reduces to another: are an act's consequences counted by outcome or by
+event? That is a question for the metaphysics of events and the theory of action, not for ethics.
 
 \subsection{Devil's advocate against our own formalization}\label{sec:sens}
 We changed, one at a time, the seven cells we set without a direct quotation and recomputed. All seven
@@ -263,8 +284,7 @@ description, not about principles.
 
 \textbf{(b) conditional, under the robustness criterion (Section~\ref{sec:rob}).} The choice is no longer
 free: it is tied to two bounded questions, namely whether expert intuitions on cases without surveys count, and
-whether Kamm or Otsuka correctly describes the intention in the loop. The second belongs to the philosophy of
-action, not to ethics.
+whether Kamm or Otsuka correctly describes the intention in the loop. By Section~\ref{sec:intencion}, the second amounts to counting consequences by outcome or by event; it belongs to metaphysics, not ethics, and the burden of proof falls on the fine grain.
 
 \textbf{(c) A choice between equally coherent principles, for the question ``which one is correct?''.} Without that criterion, the map
 has 16 coherent positions and none is contradictory. Each pays an exact cost in intuitions, or in principles it

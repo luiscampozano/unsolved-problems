@@ -37,11 +37,8 @@ reproduce a Kamm: puente y lazo son indistinguibles con esos rasgos. -/
 theorem K3_kamm_necesita_suceso :
     ∀ f : Bool → Bool → Bool → Bool, ¬ ∀ c, f (sirve c) (condicion c) (consRes c) = kamm c := by
   intro f h
-  have h1 := h .puente
-  have h2 := h .lazo
-  simp only [sirve, condicion, consRes, kamm] at h1 h2
-  rw [h1] at h2
-  exact Bool.noConfusion h2
+  have hpl : kamm .puente = kamm .lazo := (h .puente).symm.trans (h .lazo)
+  exact absurd hpl (by decide)
 
 /-- K-3 (revisada): a Otsuka le basta «sirve», sin noción de consecuencia. -/
 theorem K3_otsuka_basta_sirve : ∀ c, sirve c = otsuka c := by decide

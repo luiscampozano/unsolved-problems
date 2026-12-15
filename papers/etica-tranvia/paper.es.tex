@@ -59,8 +59,9 @@ lecturas de los rasgos discutidos.
 \end{itemize}
 
 La lógica no dice cuál principio es correcto. Lo que este trabajo muestra con exactitud es dónde chocan, qué
-cuesta cada opción y que la elección depende de dos preguntas acotadas: una metodológica y otra de filosofía de
-la acción.
+cuesta cada opción y que la elección depende de dos preguntas acotadas: una metodológica y otra sobre si las
+consecuencias de un acto se cuentan por resultado (quién muere) o por suceso (cómo muere). En esta última, Kamm
+necesita el grano fino y Otsuka no.
 \end{abstract}
 
 \section{El problema}
@@ -224,8 +225,7 @@ dice que se actúa ``para que'' lo golpee.
 \subsection{Criterio de robustez: el problema reducido a dos preguntas}\label{sec:rob}
 Si no se sabe quién tiene razón en las disputas abiertas, un criterio razonable es no apostar a ninguna: se
 prefiere el principio cuyo ajuste a las intuiciones \emph{no depende} de cómo se resuelvan. Es un criterio de
-decisión explícito, no un axioma moral, y se pre-registró antes de computar. Resultado (Python y Z3, sin
-desacuerdos; aún no en Lean):
+decisión explícito, no un axioma moral, y se pre-registró antes de computar. Resultado (Python, Z3 y Lean):
 \begin{itemize}
 \item \textbf{Thomson (1985) es el único de los 11 que implica las 7 intuiciones en las 32 lecturas.} El doble
   efecto, el triple efecto y el principio de Kamm lo hacen en 16 cada uno.
@@ -247,6 +247,28 @@ Sí & Otsuka & ninguno de los 11\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Kamm frente a Otsuka: la disputa depende de cómo se cuentan las consecuencias}\label{sec:intencion}
+Los dos autores comparten un principio de mitigación (M): no se actúa ``para que'' ocurra un efecto cuyo único
+papel es evitar las malas consecuencias del propio acto. Otsuka lo enuncia en su nota 25 \cite{otsuka08}; Kamm lo
+usa en su caso de la fiesta \cite{kamm07}, §III. Formalizamos cuatro casos de los textos primarios (la fiesta,
+``seis detrás de uno'', el puente y el lazo) con cuatro rasgos: si el efecto sirve a la meta, si es condición de
+la acción, y si el daño que evita es consecuencia del acto contando \emph{quién} muere (grano ``resultado'') o
+también \emph{cómo} muere (grano ``suceso''). Enumeramos todas las reglas booleanas posibles sobre esos rasgos,
+con confirmación en Z3 y en Lean:
+\begin{itemize}
+\item El criterio clásico de Anscombe y Bennett (``para que'' = ``condición de la acción'') contradice el
+  veredicto que \emph{ambos} autores dan en la fiesta y en ``seis detrás de uno''.
+\item M con grano ``resultado'' reproduce exactamente a Otsuka en los cuatro casos; con grano ``suceso'',
+  exactamente a Kamm.
+\item \textbf{La disputa es asimétrica.} A Otsuka le basta el rasgo ``sirve a la meta''. A Kamm ninguna regla lo
+  reproduce sin la consecuencia por suceso, porque con los demás rasgos el puente y el lazo son indistinguibles.
+  Su veredicto sobre el lazo descansa en un supuesto extra y explícito: el daño evitado (los cinco golpeados por
+  detrás) cuenta como \emph{otro} daño que el de no actuar (los mismos cinco golpeados de frente). Kamm lo afirma
+  en su nota 13: aun si el tranvía vuelve al punto de partida, es ``un segundo problema''.
+\end{itemize}
+Así, la segunda pregunta de la Tabla anterior se reduce a otra: ¿las consecuencias de un acto se cuentan por
+resultado o por suceso? Es una pregunta de metafísica de los sucesos y de teoría de la acción, no de ética.
 
 \subsection{Abogado del diablo contra nuestra propia formalización}\label{sec:sens}
 Cambiamos una por una las siete celdas que fijamos sin cita directa y recalculamos. Se cumplieron las siete
@@ -270,7 +292,7 @@ efecto funcionen depende de cómo se describa el lazo: es una disputa de descrip
 
 \textbf{(b) condicional, con el criterio de robustez (Sección~\ref{sec:rob}).} La elección deja de ser libre
 y queda atada a dos preguntas acotadas: si cuentan las intuiciones de experta en casos sin encuesta, y si Kamm u
-Otsuka describen bien la intención en el lazo. La segunda es de filosofía de la acción, no de ética.
+Otsuka describen bien la intención en el lazo. Por la Sección~\ref{sec:intencion}, la segunda equivale a contar las consecuencias por resultado o por suceso; es de metafísica, no de ética, y la carga de la prueba recae en el grano fino.
 
 \textbf{(c) Elección entre principios igual de coherentes, para la pregunta ``¿cuál es el correcto?''.} Sin ese criterio, el mapa
 tiene 16 posiciones coherentes y ninguna es contradictoria. Cada una paga un costo exacto en intuiciones o en
