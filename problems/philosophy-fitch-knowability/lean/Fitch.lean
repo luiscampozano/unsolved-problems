@@ -9,3 +9,6 @@ import Fitch.Paraconsistente
 import Fitch.Agentes
 import Fitch.Idealizacion
 import Fitch.Cierre
+import Fitch.TennantSintactico
+import Fitch.ParaconsistenteMaterial
+import Fitch.LPMaterial

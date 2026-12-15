@@ -67,3 +67,14 @@ Fitch.Venganzas.dummett_Kp_no_basica
 Fitch.Cierre.edg_idealizacion_bloqueada
 Fitch.Cierre.din_idealizacion
 Fitch.Cierre.tennant_idealizacion_cartesiana
+Fitch.TennantSintactico.tennant_lectura1_colapso
+Fitch.TennantSintactico.psi_cartesiana
+Fitch.TennantSintactico.p_cartesiana
+Fitch.TennantSintactico.psi_en_moore
+Fitch.TennantSintactico.rkT_equivalencia
+Fitch.TennantSintactico.rmT_equivalencia
+Fitch.TennantSintactico.cartesiana2_iff
+Fitch.TennantSintactico.tennant_lectura2_consistente
+Fitch.LPMaterial.lp_material_sin_verdad_desconocida
+Fitch.ParaconsistenteMaterial.M1.cert
+Fitch.ParaconsistenteMaterial.M2.cert

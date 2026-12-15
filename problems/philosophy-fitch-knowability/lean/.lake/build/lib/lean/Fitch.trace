@@ -1,10 +1,10 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["54646fe18abfa238.olean"],
+ {"o": ["0c0c1d0c68ee7297.olean"],
   "m": false,
-  "i": "9c3cbdc2f906a401.ilean",
-  "c": "f3a2fad857a11cf8.c"},
+  "i": "4746a9dc78ed7094.ilean",
+  "c": "cb4224cb742cd52b.c"},
  "log":
  [{"message":
    ".> LEAN_PATH=/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch.lean -o /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch.olean -i /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch.ilean -c /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch.c --setup /home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/ir/Fitch.setup.json --json",
@@ -34,7 +34,15 @@
       ["Fitch.Idealizacion transitive imports (legacy)", "00000000000006bb"],
       ["Fitch.Idealizacion:importAllArts", "599bb5f91dadac3b"],
       ["Fitch.Cierre transitive imports (legacy)", "b455fbc32c266b81"],
-      ["Fitch.Cierre:importAllArts", "c41294a26ea36bf2"]]]]],
+      ["Fitch.Cierre:importAllArts", "c41294a26ea36bf2"],
+      ["Fitch.TennantSintactico transitive imports (legacy)",
+       "f4688db02ae47183"],
+      ["Fitch.TennantSintactico:importAllArts", "ac25e91e2162ac4d"],
+      ["Fitch.ParaconsistenteMaterial transitive imports (legacy)",
+       "00000000000006bb"],
+      ["Fitch.ParaconsistenteMaterial:importAllArts", "eda03750abd1036a"],
+      ["Fitch.LPMaterial transitive imports (legacy)", "00000000000006bb"],
+      ["Fitch.LPMaterial:importAllArts", "f9e23a21b2755a30"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
     ["package external libraries", "00000000000006bb"],
@@ -43,10 +51,10 @@
   ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
    "0051240b7c23c453"],
   ["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/Fitch.lean",
-   "14dcc588c6847bf5"],
+   "1c33354155d75a48"],
   ["options", "00000000000006bb"],
   ["isModule: false", "feefd2a0d3a1847e"],
   ["Module.name: Fitch", "925c818345c2318b"],
   ["Package.id?: (some fitch)", "f7a7634c3ba31960"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "851994160ecd264a"}
+ "depHash": "ea917d219bf18844"}

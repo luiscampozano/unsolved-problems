@@ -67,3 +67,14 @@
 'Fitch.Cierre.edg_idealizacion_bloqueada' does not depend on any axioms
 'Fitch.Cierre.din_idealizacion' does not depend on any axioms
 'Fitch.Cierre.tennant_idealizacion_cartesiana' does not depend on any axioms
+'Fitch.TennantSintactico.tennant_lectura1_colapso' does not depend on any axioms
+'Fitch.TennantSintactico.psi_cartesiana' depends on axioms: [propext, Quot.sound]
+'Fitch.TennantSintactico.p_cartesiana' depends on axioms: [propext]
+'Fitch.TennantSintactico.psi_en_moore' depends on axioms: [propext, Quot.sound]
+'Fitch.TennantSintactico.rkT_equivalencia' depends on axioms: [propext]
+'Fitch.TennantSintactico.rmT_equivalencia' depends on axioms: [propext]
+'Fitch.TennantSintactico.cartesiana2_iff' does not depend on any axioms
+'Fitch.TennantSintactico.tennant_lectura2_consistente' depends on axioms: [propext]
+'Fitch.LPMaterial.lp_material_sin_verdad_desconocida' depends on axioms: [propext, Quot.sound]
+'Fitch.ParaconsistenteMaterial.M1.cert' depends on axioms: [propext]
+'Fitch.ParaconsistenteMaterial.M2.cert' depends on axioms: [propext]

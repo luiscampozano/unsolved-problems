@@ -47,3 +47,9 @@ Las citas indirectas son el punto débil de la fidelidad. Un filósofo con acces
 | D7 | Brogaard y Salerno (2002) | SKP: p ↔ ◇Kp + KK: □(Kp → KKp); usa Kp → KKp y ◇KKp → Kp | SEP §5.3 | INDIRECTA |
 | D8 | Idealización (Florio y Murzi 2009) | (2) ∃φ (◇φ ∧ □∀x (Kxφ → Ix)); (3) ¬∃x Ix; (4) ¬◇K(q ∧ ¬∃x Ix); esquema general (5) | Florio y Murzi, post-print de Birkbeck (core.ac.uk/download/5606.pdf), §3. **La extracción del PDF deforma los símbolos modales: hay que cotejar la notación** | DIRECTA (notación por cotejar) |
 | D9 | Humberstone (1985), varios agentes | De ∀p (p → (K_a p ∨ K_b p)) se sigue que algún agente lo sabe todo | Fan 2026, §2 (reconstrucción de Humberstone) | INDIRECTA (vía Fan) |
+
+## Agregada en §27
+
+| Clave | Texto | Página | Uso | Tipo |
+|---|---|---|---|---|
+| S-CART2 | Tennant, N. (2001). "Is every truth knowable? Reply to Williamson". *Ratio* 14(3), 263–280 (PDF abierto del autor, u.osu.edu) | p. 263: (◇KC) ∀ϕ([ϕ ∧ ¬(Kϕ ⊢ ⊥)] → ◇Kϕ); "unable to derive absurdity from it modulo any necessarily true propositions" | Lecturas 1 y 2 de `Fitch/TennantSintactico.lean` | DIRECTA |

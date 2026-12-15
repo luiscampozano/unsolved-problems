@@ -6,10 +6,16 @@
  "importArts":
  {"Fitch.Venganzas":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Venganzas.olean"]],
+  "Fitch.TennantSintactico":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/TennantSintactico.olean"]],
   "Fitch.Salidas":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Salidas.olean"]],
+  "Fitch.ParaconsistenteMaterial":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/ParaconsistenteMaterial.olean"]],
   "Fitch.Paraconsistente":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Paraconsistente.olean"]],
+  "Fitch.LPMaterial":
+  [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/LPMaterial.olean"]],
   "Fitch.Kripke":
   [["/home/claude/unsolved-problems/problems/philosophy-fitch-knowability/lean/.lake/build/lib/lean/Fitch/Kripke.olean"]],
   "Fitch.Idealizacion":

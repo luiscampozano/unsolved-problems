@@ -6,16 +6,18 @@ Autor: Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Diario: `journal/20
 - paper final en español y en inglés (`paper/`);
 - auditada por Gemini Hydrogen (15 correctas, 3 dudosas, 0 incorrectas); respuesta en `auditoria/RESPUESTA.md`;
 - Isabelle/HOL confirma los resultados clave (corrida 49427525979);
-- lista para Zenodo (la subida la hace otra sesión).
+- §27 (después de la auditoría): se cerraron los dos bordes abiertos (Tennant sintáctico y LP con implicación material). Esos resultados necesitan una segunda auditoría de Gemini antes de subir a Zenodo.
 
 ## Resultados principales (cada uno con su teorema; ver `GUIA-AUDITORIA.md`)
 
 1. **La prueba usa exactamente cinco piezas:** distribución de K, la factividad aplicada a "no se sabe que p", ◇⊥ = ⊥, cognoscibilidad irrestricta y lógica clásica. Cada una es indispensable (Z3 revisa las 64 combinaciones y Lean certifica los contramodelos).
 2. **Sin lógica clásica** solo se obtiene p → ¬¬Kp, con una prueba que no usa ningún axioma. Pero KP + ∃p (p ∧ ¬Kp) es inconsistente incluso sin lógica clásica.
 3. **Fan (2026):** su contramodelo publicado vale solo en un estado. Z3 halló otro con KP en todos los estados.
-4. **Salida paraconsistente:** no funciona en la LP de 3 valores; sí desde 5 valores.
+4. **Salida paraconsistente:** en la LP de 3 valores no deja verdades desconocidas no contradictorias, ni con la implicación como orden ni como material (esto último para cadenas de cualquier largo). Sí las deja desde 5 valores. En LP con implicación material sí hay verdades desconocidas contradictorias (gluts), como propone Beall.
 5. **Williamson contra Tennant:** los dos argumentos son válidos; la disputa depende de qué significa "cartesiana" (salida c).
-6. **Tennant con sintaxis (lectura clásica): abierto.** Ningún modelo de hasta 6 mundos cumple la restricción hasta profundidad 4 con una verdad desconocida.
+6. **Tennant con sintaxis: resuelto en dos lecturas (§27).** Tennant (2001, p. 263) define "cartesiana" como "saberla no lleva a contradicción módulo verdades necesarias".
+   - Si esas verdades son solo las de la lógica base, la fórmula (p ∧ ¬Kp) ∨ ◇(p ∧ ¬◇Kp) es cartesiana e impide toda verdad desconocida, en modelos de cualquier tamaño y sin lógica clásica. La restricción cae.
+   - Si incluyen el propio principio de Tennant, hay un modelo consistente y la restricción sobrevive, a cambio de una definición autorreferente.
 7. **Venganzas:**
    - Brogaard y Salerno, válido: la restricción cartesiana no lo bloquea;
    - idealización, válida sin lógica clásica: LSK y Fan la bloquean;

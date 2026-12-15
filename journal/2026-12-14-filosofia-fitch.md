@@ -674,3 +674,23 @@ Luis pidió atacar los bordes que dejó abiertos la auditoría (C2). Este regist
 - P3: se reporta lo que salga de Z3 para N = 3..9, con el modelo certificado en Lean.
 
 **Cómputo:** local más una corrida de Actions (máximo 4 máquinas).
+
+## 28. Resultados del pre-registro §27 (14-dic-2026, ~23:00)
+
+**T1 → sí.** `TennantSintactico.tennant_lectura1_colapso`, sin axiomas: con K factivo, TKP para p en todos los mundos y TKP para ψ = (p ∧ ¬Kp) ∨ ◇(p ∧ ¬◇Kp), no hay verdad desconocida, en modelos de cualquier tamaño. También está en Isabelle (corre en Actions).
+- **Testigo de que ψ es cartesiana:** `psi_cartesiana`, un modelo de 3 mundos con K y ◇ de equivalencia, así que vale para toda lógica base de KT ⊗ K a S5 ⊗ S5.
+- **Control:** `psi_en_moore`; ψ es verdadera en un mundo con una verdad desconocida.
+- **Sabotaje:** mover p del mundo 1 al 0 hace fallar `decide`. Detectado.
+- **Por qué funciona:** la parte θ = ◇(p ∧ ¬◇Kp) es falsa en todo modelo de TKP, pero saberla es lógicamente consistente. Así, en cualquier modelo de TKP, saber ψ equivale a saber p ∧ ¬Kp, que es imposible. Esto explica las búsquedas acotadas de §19–§20: ψ tiene profundidad 5, y no se encontró ningún modelo.
+- **Diferencia con Williamson (2000):** no usa ningún hecho contingente (como En), solo la instancia de TKP para p.
+
+**T2 → sí.** `tennant_lectura2_consistente`: dos mundos, K y ◇ totales, p solo en uno. TKP vale para toda proposición cartesiana en el sentido de la lectura 2 (`cartesiana2_iff`).
+- Que "cartesiana módulo verdades del modelo" equivale a "Kq vale en algún mundo" es un argumento de corrección fuera de Lean: está escrito en `textos/clasificacion.md`.
+
+**Clasificación (interpretación, argumentada en `textos/clasificacion.md` §3b):** el borde se cierra. La lectura 1 es (a) negativa. La lectura 2 sobrevive, pero es autorreferente, y juzgar esa circularidad es (c).
+
+**P3.** `z3/paraconsistente_material.py`, para N = 3..9:
+- **M1** (verdad no contradictoria no sabida): unsat siempre que d = 1, SAT desde d = 2 (5 valores o más). Es la misma frontera que con la implicación como orden. `LPMaterial.lp_material_sin_verdad_desconocida` lo prueba para d = 1 y cualquier N.
+- **M2** (glut no sabido): SAT en todas las cadenas, LP incluida. Coincide con la propuesta de Beall.
+
+**Siguiente paso:** pedir a Gemini una segunda auditoría, solo de F17–F19.

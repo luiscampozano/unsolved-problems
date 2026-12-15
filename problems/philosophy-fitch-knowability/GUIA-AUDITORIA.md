@@ -3,7 +3,7 @@
 **Cómo reproducir:** `./reproducir.sh`, dentro de esta carpeta. Necesita elan (Lean 4.33.1) y Python con `z3-solver==5.4.1.0`.
 - El script regenera todos los resultados de Z3 y los archivos de Lean generados.
 - Compila Lean, revisa los axiomas de cada teorema de `lean/teoremas.txt` y falla si hay `sorry` o si algún resultado cambia respecto a lo guardado en git.
-- Debe terminar en "OK: todo reproduce idéntico (69 teoremas revisados, sin sorry)".
+- Debe terminar en "OK: todo reproduce idéntico (80 teoremas revisados, sin sorry)".
 
 El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.github/workflows/filosofia-fitch.yml`.
 
@@ -26,12 +26,19 @@ El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.gi
 | F13 | LSK (Wójcik): corrección de la condición de marco, modelo con NonO | `Estable.*` |
 | F15 | Dummett: p ↔ ◇Kp para p básica, compatible con NonO; Kp no cumple el bicondicional | `Venganzas.dummett_*`; `z3/dummett.py` |
 | F16 | Idealización frente a Edgington/Kvanvig (la bloquean), la dinámica (cae si (2) vale tras anuncios) y Tennant (cae: la conjunción es cartesiana) | `Cierre.*` |
-| F14 | Tennant con sintaxis: hay modelo de 3 mundos hasta profundidad 3, pero ningún modelo de hasta 6 mundos pasa la profundidad 4 (abierto en general) | `z3/tennant_sintactico.py` (`profundidad4`), `z3/tennant_z3.py`, `z3/tennant_nucleo_insat.py`; `Kripke.moore_variante_no_se_sabe` |
+| F17 | Tennant lectura 1 (Tennant 2001, p. 263): ψ = (p ∧ ¬Kp) ∨ ◇(p ∧ ¬◇Kp) es cartesiana (testigo S5 × S5) y, con TKP para p y ψ, no hay verdad desconocida en modelos de cualquier tamaño, sin axiomas | `TennantSintactico.tennant_lectura1_colapso`, `psi_cartesiana`, `rkT/rmT_equivalencia`, `psi_en_moore`; Isabelle `tennant_lectura1_colapso` |
+| F18 | Tennant lectura 2 (cartesiana módulo todas las verdades del modelo): modelo consistente con verdad desconocida | `TennantSintactico.tennant_lectura2_consistente`, `cartesiana2_iff` |
+| F19 | LP con KP material: sin verdades desconocidas no contradictorias para todo N; desde 5 valores sí; gluts desconocidos en LP | `LPMaterial.*`, `ParaconsistenteMaterial.M1/M2.cert`; `z3/paraconsistente_material.py` |
+| F14 | Tennant con sintaxis: hay modelo de 3 mundos hasta profundidad 3, pero ningún modelo de hasta 6 mundos pasa la profundidad 4 (superado por F17) | `z3/tennant_sintactico.py` (`profundidad4`), `z3/tennant_z3.py`, `z3/tennant_nucleo_insat.py`; `Kripke.moore_variante_no_se_sabe` |
 
 ## Sabotajes probados (14-dic-2026)
 
 1. **Quitar KP de la búsqueda de Z3** (comentar `s.add([le(x, Dx(K(x))) ...])` en `z3/menu_piezas.py`). Resultado: `reproducir.sh` falla, porque Lean ya no puede certificar los contramodelos regenerados. **Detectado.**
 2. **Romper un paso de la prueba** (en `Kripke.moore_no_se_sabe`, reemplazar la última línea por `exact hw.1.elim`). Resultado: Lean no compila. **Detectado.**
+
+## Sabotajes nuevos (§27)
+
+5. **Cambiar el testigo de ψ** (p en el mundo 0 en vez del 1) en `lean/Fitch/TennantSintactico.lean`. Resultado: `decide` falla en `psi_cartesiana` y en `psi_en_moore`. **Detectado.**
 
 ## Sabotajes del auditor externo (Gemini Hydrogen, 14-dic-2026)
 

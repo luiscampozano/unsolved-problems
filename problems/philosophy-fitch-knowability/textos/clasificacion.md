@@ -18,7 +18,7 @@ Este documento **argumenta**: ninguna frase de aquí es un teorema. Cada afirmac
 ## 2. Nivel 2: qué hacer con la prueba → (c), elección entre definiciones igual de coherentes
 
 Argumento:
-1. Varias salidas **pasan D1** con modelos certificados: intuicionista (con ¬∀), paraconsistente (con al menos 5 valores), estable (LSK), dominio restringido (Fan), actualidad (Edgington), no rigidez (Kvanvig), dinámica para hechos y Tennant en la aproximación semántica. Ninguna es incoherente. La versión sintáctica de Tennant queda abierta (diario §19).
+1. Varias salidas **pasan D1** con modelos certificados: intuicionista (con ¬∀), paraconsistente (con al menos 5 valores), estable (LSK), dominio restringido (Fan), actualidad (Edgington), no rigidez (Kvanvig), dinámica para hechos y Tennant en la aproximación semántica. Ninguna es incoherente. La versión sintáctica de Tennant se resolvió en §27: depende de la lectura de "cartesiana".
 2. Cada una paga un precio distinto, y la matriz lo hace visible (`resultados/matriz.md`):
    - la intuicionista no puede decir ∃p (p ∧ ¬Kp) y cae ante la idealización;
    - las restricciones (Tennant, Dummett, LSK, Fan, dinámica) pierden la generalidad de KP;
@@ -36,9 +36,19 @@ Argumento:
 - **La cartesiana (Tennant) cae ante Brogaard y Salerno y ante la idealización** (`brogaard_salerno`, `tennant_idealizacion_cartesiana`).
 - **La dinámica cae ante la idealización** si la premisa (2) rige también para lo aprendido por anuncio (`din_idealizacion`).
 
-## 3b. Bordes abiertos (señalados por la auditoría de Gemini, C2)
+## 3b. Bordes señalados por la auditoría de Gemini (C2), cerrados en §27
 
 - Si la versión sintáctica de Tennant resultara inconsistente con verdades desconocidas, esa salida pasaría a (a) negativa. Si dependiera de un hecho aún no conocido sobre modelos infinitos, pasaría a (b).
+- **Cierre (§27).** Tennant (2001, p. 263) [DIRECTA] define "cartesiana" como "Kϕ no lleva a ⊥ módulo verdades necesarias", sin decir si su propio principio cuenta entre ellas. Hay dos lecturas:
+  - **Lectura 1:** la fórmula ψ = (p ∧ ¬Kp) ∨ ◇(p ∧ ¬◇Kp) es cartesiana, y TKP aplicado a ella y a p impide toda verdad desconocida, en modelos de cualquier tamaño y sin lógica clásica. Esta lectura queda refutada: (a) negativo. A diferencia del argumento de Williamson, no usa ningún hecho contingente como "n es par": solo usa la instancia de TKP para p.
+  - **Lectura 2:** hay un modelo consistente con verdades desconocidas, así que la restricción sobrevive.
+  - Por eso el borde no queda abierto: se cierra en una bifurcación precisa. Para salvar su restricción, Tennant **tiene que** contar las instancias de su propio principio entre las "verdades necesarias". Esa lectura es autorreferente: qué es cartesiana depende del principio que se restringe. Juzgar si esa circularidad es aceptable es filosofía (c), no lógica.
+  - Advertencia: la consistencia de la lectura 2 está probada en semántica clásica. Con lógica base intuicionista, el conjunto de fórmulas cartesianas podría ser mayor; no lo verificamos.
+- **Cierre (§27), paraconsistente.** Con la implicación leída como material (¬x ∨ ◇Kx designado), el resultado es el mismo que con la lectura como orden:
+  - en LP no hay verdades desconocidas no contradictorias (`lp_material_sin_verdad_desconocida`, para cadenas de cualquier largo);
+  - sí las hay desde 5 valores (`ParaconsistenteMaterial.M1.cert`);
+  - en LP sí hay verdades desconocidas contradictorias (gluts) (`ParaconsistenteMaterial.M2.cert`), lo que coincide con la propuesta de Beall de tratar la oración de Fitch como un glut.
+  - El descarte ya no depende de la lectura de la implicación.
 - El descarte de la paraconsistente en LP mínima depende de leer la implicación como el orden del álgebra.
 
 ## 4. ¿Hay algo de (b)?
@@ -48,5 +58,5 @@ Sí, en un punto: si la elección entre la salida de Fan (dominio de proposicion
 ## 5. Advertencias
 
 - Las citas de textos de pago son indirectas (SEP).
-- La versión sintáctica de Tennant está ABIERTA: ningún modelo de 3 mundos pasa la profundidad 4 (§19 del diario).
+- La versión sintáctica de Tennant ya no está abierta (§27): cae en la lectura 1 y sobrevive en la lectura 2.
 - Capacidad (Fara, Fuhrmann) y la versión sintáctica de Dummett no están formalizadas.

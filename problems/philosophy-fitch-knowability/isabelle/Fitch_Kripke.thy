@@ -111,4 +111,38 @@ lemma fan_global_sin_omnisciencia:
   nitpick [expect = genuine, card w = 1-3]
   oops
 
+
+text \<open>Diario \<section>27, lectura 1 de Tennant (2001, p. 263): la formula
+  \<psi> = (p \<and> \<not>Kp) \<or> \<diamond>(p \<and> \<not>\<diamond>Kp) colapsa la restriccion cartesiana. Misma prueba que
+  lean/Fitch/TennantSintactico.lean, tennant_lectura1_colapso.\<close>
+theorem tennant_lectura1_colapso:
+  fixes rk rm :: "w \<Rightarrow> w \<Rightarrow> bool" and p psi :: \<sigma> and w0 :: w
+  assumes refl: "\<forall>x. rk x x"
+    and tkp_p: "\<forall>x. p x \<longrightarrow> Dia rm (K rk p) x"
+    and psi_def: "\<forall>x. psi x = ((p x \<and> \<not> K rk p x) \<or> Dia rm (\<lambda>y. p y \<and> \<not> Dia rm (K rk p) y) x)"
+    and tkp_psi: "psi w0 \<longrightarrow> Dia rm (K rk psi) w0"
+  shows "\<not> (p w0 \<and> \<not> K rk p w0)"
+proof
+  assume m: "p w0 \<and> \<not> K rk p w0"
+  have "psi w0" using m psi_def by blast
+  then have "Dia rm (K rk psi) w0" using tkp_psi by blast
+  then obtain u where ku: "K rk psi u" unfolding Dia_def by blast
+  have th: "\<forall>x. \<not> Dia rm (\<lambda>y. p y \<and> \<not> Dia rm (K rk p) y) x"
+  proof (intro allI notI)
+    fix x assume "Dia rm (\<lambda>y. p y \<and> \<not> Dia rm (K rk p) y) x"
+    then obtain y where py: "p y" and ny: "\<not> Dia rm (K rk p) y" unfolding Dia_def by blast
+    from tkp_p py have "Dia rm (K rk p) y" by blast
+    with ny show False by blast
+  qed
+  have allp: "\<forall>x. rk u x \<longrightarrow> p x \<and> \<not> K rk p x"
+  proof (intro allI impI)
+    fix x assume "rk u x"
+    with ku have "psi x" unfolding K_def by blast
+    with psi_def th show "p x \<and> \<not> K rk p x" by blast
+  qed
+  have "K rk p u" unfolding K_def using allp by blast
+  moreover have "\<not> K rk p u" using allp refl by blast
+  ultimately show False by blast
+qed
+
 end
