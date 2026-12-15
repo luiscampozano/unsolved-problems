@@ -555,3 +555,23 @@ Todo lo de esta sección es **exploratorio**: se hizo después de ver los result
      - no dejarse mover por lo irrelevante, que cumplen tercio y Lewis.
 
      **Solo tercio cumple las dos.** Es una salida (a) condicional que **no** depende de Conitzer. La premisa II es la misma idea que motiva a los mitadistas (Lewis, L1). El caso particular es el argumento Technicolor de Titelbaum (2008); aquí queda verificado en toda la familia.
+
+### 11.7 Resultados de la familia B (01:05 del 15-dic)
+
+- La corrida corregida (run 49454055530, 8 máquinas) terminó a las 00:56; `consolidar` subió los 8 fragmentos.
+- **1 943 956 variantes únicas** (2372 con simetría a↔b).
+- **Agentes que nunca caen:** tercio+CDT y mitad+EDT-celda, igual que en A y como exige el teorema.
+- **Caídas del resto:**
+
+| Agente | Variantes donde cae |
+|---|---:|
+| tercio+EDT-celda | 1 831 142 |
+| tercio+EDT-sim | 1 830 978 |
+| Lewis+CDT | 1 455 724 |
+| Lewis+EDT-celda | 1 918 366 |
+| Lewis+EDT-sim | 1 918 082 |
+| mitad+CDT | 1 831 142 |
+| mitad+EDT-sim | 462 |
+
+- Los ejemplos mínimos coinciden en tamaño con los de A. Las conclusiones no cambian.
+- **Paper v2:** compilado en ES y EN (10 págs.). Pendiente: la auditoría de Gemini Hydrogen (prompt en el Project, `claude/prompt-gemini-auditoria-bella-durmiente-v2.md`) y luego la publicación como v2 del registro de Zenodo.

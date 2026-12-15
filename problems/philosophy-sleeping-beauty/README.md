@@ -1,6 +1,6 @@
 # La Bella Durmiente: formalizar para resolver
 
-**Estado (2026-12-14):** fases F0 a F9 hechas. Gemini Hydrogen auditó el trabajo (19 afirmaciones correctas, 6 dudosas y 1 incorrecta, todas atendidas en [`auditoria/`](auditoria/)). Paper listo para publicar: [ES](paper/main_es.pdf) · [EN](paper/main.pdf). Diario: [`journal/2026-12-14-filosofia-bella-durmiente.md`](../../journal/2026-12-14-filosofia-bella-durmiente.md).
+**Estado (2026-12-15):** v1 publicada (DOI 10.5281/zenodo.25214696). Segunda ronda terminada (Dutch books en 1 965 102 variantes, unicidad general probada en Lean, invariancia, exactitud); el paper v2 ([ES](paper/main_es.pdf) · [EN](paper/main.pdf)) espera la auditoría de Gemini Hydrogen. Diario: [`journal/2026-12-14-filosofia-bella-durmiente.md`](../../journal/2026-12-14-filosofia-bella-durmiente.md).
 
 **Pregunta** (Elga 2000): al despertar, ¿qué credibilidad debe dar Bella a que la moneda salió cara: 1/2 o 1/3?
 

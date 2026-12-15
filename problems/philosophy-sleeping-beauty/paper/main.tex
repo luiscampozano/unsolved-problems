@@ -25,7 +25,7 @@
 \end{center}
 
 \begin{abstract}
-Sleeping Beauty is put to sleep on Sunday and a fair coin is tossed. On heads she is woken only on Monday; on tails, on Monday and on Tuesday, with her memory erased in between. On waking, what credence should she give to ``the coin landed heads''? Since Elga (2000) and Lewis (2001), philosophers have been split between 1/3 and 1/2. We apply the method \emph{formalize to resolve} in two rounds, machine-checked with Lean~4 and Z3. \textbf{Round 1:} with 12 principles from the debate, each cited with its page, Z3 checked all 4096 possible subsets (25 minimal clashes, 20 coherent positions) and Lean confirmed that Ackermans' (2026) dream argument against Lewis is valid; even so, both camps turned out coherent. \textbf{Round 2:} we subjected 9 agents (3 credence rules $\times$ 3 decision theories) to every variant of two pre-registered families of experiments (@@FAMB_RESUMEN_EN@@). In each one we searched, with exact linear programming, for a \emph{Dutch book}: bets the agent accepts one by one but that together guarantee her a loss. We prove in Lean that thirder betting behaviour is never booked in any finite variant and that it is the \emph{only} behaviour that is never booked: any other is booked with just two bets. Across the 21{,}146 variants of the first family, this theorem and the linear-programming search agree in 126{,}876 of 126{,}876 cases. The other agents are booked, including the Lewisian halfer under all three decision theories. Besides the thirder with causal decision theory, the only survivor is the double halfer with a restricted version of evidential decision theory, who bets exactly the same way, and who is booked if that decision theory respects symmetry, as Conitzer (2015) argues. We also generalize Kierland and Monton's (2005) accuracy theorem to every strictly proper scoring rule and measure the cost of each rule in sibling problems. Finally, we prove that as soon as the awakenings are told apart by any random detail, the double halfer believes the same as the thirder. Conclusion: what Beauty should \emph{do} is settled (bet like a thirder) and Lewis's position is eliminated; ``1/2'' survives only with exactly identical awakenings and paired with a restricted decision theory.
+Sleeping Beauty is put to sleep on Sunday and a fair coin is tossed. On heads she is woken only on Monday; on tails, on Monday and on Tuesday, with her memory erased in between. On waking, what credence should she give to ``the coin landed heads''? Since Elga (2000) and Lewis (2001), philosophers have been split between 1/3 and 1/2. We apply the method \emph{formalize to resolve} in two rounds, machine-checked with Lean~4 and Z3. \textbf{Round 1:} with 12 principles from the debate, each cited with its page, Z3 checked all 4096 possible subsets (25 minimal clashes, 20 coherent positions) and Lean confirmed that Ackermans' (2026) dream argument against Lewis is valid; even so, both camps turned out coherent. \textbf{Round 2:} we subjected 9 agents (3 credence rules $\times$ 3 decision theories) to every variant of two pre-registered families of experiments (21{,}146 and 1{,}943{,}956 variants). In each one we searched, with exact linear programming, for a \emph{Dutch book}: bets the agent accepts one by one but that together guarantee her a loss. We prove in Lean that thirder betting behaviour is never booked in any finite variant and that it is the \emph{only} behaviour that is never booked: any other is booked with just two bets. Across the 21{,}146 variants of the first family, this theorem and the linear-programming search agree in 126{,}876 of 126{,}876 cases. The other agents are booked, including the Lewisian halfer under all three decision theories. Besides the thirder with causal decision theory, the only survivor is the double halfer with a restricted version of evidential decision theory, who bets exactly the same way, and who is booked if that decision theory respects symmetry, as Conitzer (2015) argues. We also generalize Kierland and Monton's (2005) accuracy theorem to every strictly proper scoring rule and measure the cost of each rule in sibling problems. Finally, we prove that as soon as the awakenings are told apart by any random detail, the double halfer believes the same as the thirder. Conclusion: what Beauty should \emph{do} is settled (bet like a thirder) and Lewis's position is eliminated; ``1/2'' survives only with exactly identical awakenings and paired with a restricted decision theory.
 \end{abstract}
 
 \section{Introduction}
@@ -149,8 +149,20 @@ A \emph{Dutch book} is a set of bets the agent accepts one by one but that guara
 
 \subsection{Only one behaviour survives}
 \begin{table}[ht]\centering\small
-\caption{Number of variants in which each agent is booked. @@FAMB_CAPTION_EN@@}\label{tab:books}
-@@TABLA_LIBROS_EN@@
+\caption{Number of variants in which each agent is booked. Family A (pre-registered): 21{,}146 variants; family B (extended before being run): 1{,}943{,}956 variants, computed on 8 machines.}\label{tab:books}
+\begin{tabular}{@{}lrr@{}}\toprule
+Agent & Family A & Family B\\\midrule
+\textbf{thirder + CDT} & \textbf{0} & \textbf{0}\\
+thirder + EDT-cell & 12{,}470 & 1{,}831{,}142\\
+thirder + EDT-symmetric & 12{,}476 & 1{,}830{,}978\\
+Lewis + CDT & 12{,}116 & 1{,}455{,}724\\
+Lewis + EDT-cell & 17{,}508 & 1{,}918{,}366\\
+Lewis + EDT-symmetric & 17{,}505 & 1{,}918{,}082\\
+halfer + CDT & 12{,}470 & 1{,}831{,}142\\
+\textbf{halfer + EDT-cell} & \textbf{0} & \textbf{0}\\
+halfer + EDT-symmetric & 24 & 462\\
+\bottomrule
+\end{tabular}
 \end{table}
 Table~\ref{tab:books} summarizes the search. Three results are proved in Lean:
 \begin{itemize}
