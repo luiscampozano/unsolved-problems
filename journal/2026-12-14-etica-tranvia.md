@@ -566,3 +566,32 @@ Luis: "Haz la corrección, necesitamos llegar más lejos sin recurrir a comprar 
 - Si las intuiciones de experta en casos exóticos **no cuentan**, DESVIO es la única solución robusta.
 - Si **cuentan** y Kamm tiene razón sobre el lazo, gana el trío (iguales en sus veredictos).
 - Si **cuentan** y Otsuka tiene razón, ningún principio conocido sirve.
+
+## 23. Resultado de F6 (criterio de robustez) — R-1, R-2 y R-3 confirmadas
+
+`z3/f6_resolucion.py` (Python exhaustivo + Z3, 0 desacuerdos):
+
+| Principio | Implica las 7 en | Implica las 9 en | Las 9 bajo Otsuka |
+|---|---|---|---|
+| DESVIO | **32/32** | 0 | 0 |
+| DDE / DTE / PPH | 16/32 | 16/32 | 0 |
+| los otros 7 | 0 | 0 | 0 |
+
+- **R-1 ✅** DESVIO es el único principio robusto para las 7 intuiciones con datos.
+- **R-2 ✅** DESVIO no implica ninguna de las dos intuiciones de experta de Kamm (*Lazy Susan*), en ninguna lectura. El trío las implica en las 32.
+- **R-3 ✅** Con las 9 intuiciones y las lecturas de Otsuka, ningún principio de los 11 sirve.
+
+**Interpretación (§15 actualizado, sigue siendo interpretación):** el problema del tranvía, **tal como está formalizado aquí**, queda reducido a dos preguntas. Toda la parte lógica está verificada:
+
+1. **¿Cuentan las intuiciones de experta en casos exóticos** (giratoria, desprendimiento) que ningún estudio ha medido en público general? Esta pregunta es empírica y metodológica.
+2. **¿Kamm u Otsuka sobre el lazo?** ¿Quien gira el tranvía hacia el lazo actúa "para que" golpee al uno, o solo "porque" lo golpeará? Esta pregunta es de filosofía de la acción y no de ética.
+
+| (1) | (2) | Qué principio queda |
+|---|---|---|
+| No | cualquiera | **DESVIO** (Thomson 2008 rechaza; Bruers–Braeckman 2014 lo proponen) |
+| Sí | Kamm | **el trío DDE/DTE/PPH**, que coinciden en todo |
+| Sí | Otsuka | **ninguno de los 11**: haría falta un principio nuevo |
+
+Clasificación: pasa de (c) "elección entre principios igual de coherentes" a **(b) condicional**. Lo que falta son dos hechos acotados y nombrados, no una elección libre.
+
+Pendiente honesto: R-1 a R-3 están verificadas en Python y Z3, **todavía no en Lean**.

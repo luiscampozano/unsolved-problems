@@ -1,0 +1,88 @@
+{
+ "por_principio": {
+  "CONS": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 32,
+   "implica_I-desprendimiento_en": 32
+  },
+  "DDE": {
+   "implica_7_en": 16,
+   "implica_9_en": 16,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 32,
+   "implica_I-desprendimiento_en": 32
+  },
+  "DDA": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  },
+  "MEDIO": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  },
+  "DESVIO": {
+   "implica_7_en": 32,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  },
+  "MISMA": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  },
+  "DTE": {
+   "implica_7_en": 16,
+   "implica_9_en": 16,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 32,
+   "implica_I-desprendimiento_en": 32
+  },
+  "PPH": {
+   "implica_7_en": 16,
+   "implica_9_en": 16,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 32,
+   "implica_I-desprendimiento_en": 32
+  },
+  "NOIMPONER": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  },
+  "FUERZA": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  },
+  "SIMETRIA": {
+   "implica_7_en": 0,
+   "implica_9_en": 0,
+   "implica_9_bajo_Otsuka": 0,
+   "implica_I-plataforma_en": 0,
+   "implica_I-desprendimiento_en": 0
+  }
+ },
+ "R-1_unico_robusto_7": [
+  "DESVIO"
+ ],
+ "R-2": true,
+ "R-3": true,
+ "desacuerdos_z3": 0,
+ "lecturas_Otsuka": 4
+}
