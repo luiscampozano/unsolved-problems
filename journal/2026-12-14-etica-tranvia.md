@@ -523,7 +523,7 @@ Luis: "Haz la corrección, necesitamos llegar más lejos sin recurrir a comprar 
 |---|---|---|
 | **Kamm (2007), §IX** | "A greater good that we cause and whose expected existence is a condition of our action, but which we do not necessarily intend, may justify a lesser evil* that we must not intend but may have as a condition of action." Y: "In the Loop Case, I act because the hitting of the one will take place, not in order that it does." | La DTE desde el original. **L5 = no, según Kamm** |
 | **Kamm (2007), §II** | La DDE(R), atribuida a Quinn: "we must not intend evil, and we also must not intend the involvement of a person without his consent when foreseeably this will lead to an evil to him". Kamm sostiene que en el lazo no se intenta golpear al uno | El doble efecto con la versión de Quinn. **L1 = no, según Kamm** |
-| **Kamm (2007), cap. 4, n. 10** | *Lazy Susan* 1 (causa un desprendimiento que mata a un transeúnte) y *Lazy Susan* 2 (la mesa giratoria golpea a un transeúnte): "Yet it seems permissible to turn the Lazy Susan." Son contraejemplos a las dos condiciones de Thomson (1985) | `cadenaOK` = ✔ en plataforma y desprendimiento, ahora con **fuente primaria** |
+| **Kamm (2007), cap. 4 (p. 4 del extracto; antes decía "n. 10", corregido tras la auditoría 2)** | *Lazy Susan* 1 (causa un desprendimiento que mata a un transeúnte) y *Lazy Susan* 2 (la mesa giratoria golpea a un transeúnte): "Yet it seems permissible to turn the Lazy Susan." Son contraejemplos a las dos condiciones de Thomson (1985) | `cadenaOK` = ✔ en plataforma y desprendimiento, ahora con **fuente primaria** |
 | **Otsuka (2008)**, extracto | La DTE "fails … to distinguish looping cases from the Bridge Case … in both looping cases and the Bridge Case … you act in order to get the trolley to hit the one" | **L5 = sí, según Otsuka.** L5 queda como disputa entre textos primarios, Kamm frente a Otsuka |
 | **Thomson (2015)**, *Addendum on the Loop*, en Kamm, *The Trolley Problem Mysteries* | "(1) The bystander may throw the switch in Bystander." "(2) The bystander may throw the switch in Loop." "(3) If you believe (1), then good sense requires you to believe (2)." Y: "I no longer think (1) is true and, a fortiori, I no longer think (2) is true, but I still think it plain that (3) is true." | Los veredictos de NOIMPONER (desvío F, lazo F) quedan con **fuente primaria**. **(3) es un principio nuevo** |
 
@@ -716,3 +716,21 @@ Dos fallos de CI previos, corregidos:
 - Otsuka necesita que no.
 
 Para la planta: es como preguntar si una fuga es "la misma fuga" cuando el fluido llega al mismo tanque, pero por otra tubería.
+
+## 30. Segunda auditoría de Gemini y correcciones (22:55)
+
+El informe está en `auditoria/AUDITORIA-GEMINI-2-2026-12-14.md` y la respuesta en `auditoria/RESPUESTA-AUDITORIA-2.md`.
+
+- Calificó como fieles 6 de 7 citas primarias y como dudosa 1 (Otsuka n. 26); ninguna infiel.
+- Confirmó el pre-registro y detectó el sabotaje.
+
+**Correcciones:**
+1. **n. 26:** se verificó que, con la meta "minimizar muertes", "sirve" deja de bastar para Otsuka y M con grano resultado sigue funcionando. Hay 2 teoremas nuevos en Lean.
+2. **M:** se atribuye a Otsuka, no a "ambos".
+3. **G3:** el "único" se limita a los 3 granos modelados.
+4. **Neutralidad:** la frase del §26 "quien defienda a Kamm carga con la prueba del grano fino" **queda retirada**. Se sustituye por "la postura de Kamm exige un supuesto adicional que la de Otsuka no necesita".
+5. **Cita de *Lazy Susan*:** se corrigió la ubicación.
+6. **Limitación nueva:** el criterio de robustez favorece a Thomson porque L2 y L4 no tocan casos encuestados.
+7. **Referencias:** Liao 2012 y Wedgwood 2011 verificadas; FitzPatrick 2009 sin verificar, no se cita.
+
+**Nota para la ruta empírica:** Liao et al. 2012 tiene datos de encuesta sobre el lazo, con efectos de orden. Queda pendiente revisarlos para la intuición I-lazo.

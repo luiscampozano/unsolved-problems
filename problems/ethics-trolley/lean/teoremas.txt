@@ -148,6 +148,8 @@ Tranvia.Intencion.K2_otsuka
 Tranvia.Intencion.K2_kamm
 Tranvia.Intencion.K3_kamm_necesita_suceso
 Tranvia.Intencion.K3_otsuka_basta_sirve
+Tranvia.Intencion.n26_sirve_no_basta
+Tranvia.Intencion.n26_mit_resultado
 Tranvia.Granos.G1
 Tranvia.Granos.G1_puente
 Tranvia.Granos.G2_kamm

@@ -39,5 +39,10 @@
    "Kamm": 8192
   }
  },
+ "variante_n26": {
+  "sirve_reproduce_Otsuka": false,
+  "MIT_resultado_reproduce_Otsuka": true,
+  "MIT_suceso_reproduce_Kamm": true
+ },
  "desacuerdos_z3": 0
 }

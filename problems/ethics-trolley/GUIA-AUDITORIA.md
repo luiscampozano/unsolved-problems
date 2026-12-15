@@ -12,7 +12,7 @@
 | `z3/f3_mapa.py` | Enumeración exhaustiva y codificación 2 (Z3); confirma cada MUS y cada MSS |
 | `z3/f3b_implica.py` | Qué implica cada principio (Python y Z3) |
 | `z3/f5_sensibilidad.py` | Abogado del diablo: invierte cada celda [SUPUESTO] |
-| `z3/gen_lean.py` | Codificación 3: genera `lean/Tranvia/Mapa.lean` (155 teoremas) |
+| `z3/gen_lean.py` | Codificación 3: genera `lean/Tranvia/Mapa.lean` (157 teoremas) |
 | `resultados/` | `f3_mapa.md` (legible), JSON y `f5_sensibilidad.md` |
 | `reproducir.sh` | Corre todo; debe terminar en `TODO OK` |
 

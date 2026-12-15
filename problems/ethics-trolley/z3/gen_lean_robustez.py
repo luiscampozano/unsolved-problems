@@ -70,7 +70,7 @@ with open(os.path.join(AQUI, "..", "lean", "teoremas.txt"), "a") as f:
     for line in out:
         if line.startswith("theorem "):
             f.write("Tranvia." + line.split()[1] + "\n")
-    for x in ["K1", "K2_otsuka", "K2_kamm", "K3_kamm_necesita_suceso", "K3_otsuka_basta_sirve"]:
+    for x in ["K1", "K2_otsuka", "K2_kamm", "K3_kamm_necesita_suceso", "K3_otsuka_basta_sirve", "n26_sirve_no_basta", "n26_mit_resultado"]:
         f.write("Tranvia.Intencion." + x + "\n")
     for x in ["G1", "G1_puente", "G2_kamm", "G2_otsuka", "G3"]:
         f.write("Tranvia.Granos." + x + "\n")

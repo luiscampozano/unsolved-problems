@@ -66,6 +66,13 @@ def main():
         for autor, A in [("Otsuka", OTSUKA), ("Kamm", KAMM)]:
             desac += (c[autor] > 0) != z3_confirma(idx, A)
         res["familias"]["+".join(nombres[i] for i in idx)] = {"Otsuka": c["Otsuka"], "Kamm": c["Kamm"]}
+    # Auditoría 2 (Gemini), Otsuka n. 26: si la meta fuera "minimizar muertes", en "seis" el golpe SÍ sirve.
+    R26 = dict(RASGOS); R26["seis"] = (True,) + RASGOS["seis"][1:]
+    v26_sirve = {k: R26[k][0] for k in CASOS}
+    v26_mit = {k: R26[k][0] and not R26[k][2] for k in CASOS}
+    res["variante_n26"] = {"sirve_reproduce_Otsuka": v26_sirve == OTSUKA,
+                           "MIT_resultado_reproduce_Otsuka": v26_mit == OTSUKA,
+                           "MIT_suceso_reproduce_Kamm": {k: R26[k][0] and not R26[k][3] for k in CASOS} == KAMM}
     res["desacuerdos_z3"] = desac
     json.dump(res, open(os.path.join(AQUI, "..", "resultados", "f7_intencion.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(res, indent=1, ensure_ascii=False))

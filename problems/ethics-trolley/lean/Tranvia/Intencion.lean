@@ -45,6 +45,15 @@ theorem K3_otsuka_basta_sirve : ∀ c, sirve c = otsuka c := by intro c; cases c
 
 
 
+/-- Auditoría 2, Otsuka n. 26: con la meta «minimizar muertes», el golpe sirve también en «seis». -/
+def sirveMin : C → Bool | .fiesta => false | _ => true
+
+/-- Con esa meta, «sirve» ya no basta para Otsuka… -/
+theorem n26_sirve_no_basta : ¬ ∀ c, sirveMin c = otsuka c := fun h => absurd (h .seis) (by decide)
+
+/-- …pero M con grano «resultado» sigue reproduciéndolo. -/
+theorem n26_mit_resultado : ∀ c, (sirveMin c && !consRes c) = otsuka c := by intro c; cases c <;> rfl
+
 end Tranvia.Intencion
 
 /-! ## Granos de consecuencias (diario §28; z3/f8_granos.py) -/

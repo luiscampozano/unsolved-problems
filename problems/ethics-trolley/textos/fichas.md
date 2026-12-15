@@ -99,7 +99,7 @@ En todas las restricciones, `c` recorre los 12 casos y `P c` significa "actuar e
 Los datos **solo** clasifican las intuiciones. Ninguna se toma como "correcta".
 
 
-**Corrección C9 (fuente primaria):** `cadenaOK` = ✔ en `plataforma` y `desprendimiento` queda respaldado por Kamm 2007 (extracto MIT, cap. 4, n. 10): *Lazy Susan* 1 (desprendimiento) y 2 (la mesa golpea al transeúnte): "Yet it seems permissible to turn the Lazy Susan". NOIMPONER: Thomson 2015 (texto primario): "I no longer think (1) is true and, a fortiori, I no longer think (2) is true".
+**Corrección C9 (fuente primaria):** `cadenaOK` = ✔ en `plataforma` y `desprendimiento` queda respaldado por Kamm 2007, cap. 4 (cuerpo del texto, p. 4 del extracto MIT; corregido tras la auditoría 2): *Lazy Susan* 1 (desprendimiento) y 2 (la mesa golpea al transeúnte): "Yet it seems permissible to turn the Lazy Susan". NOIMPONER: Thomson 2015 (texto primario): "I no longer think (1) is true and, a fortiori, I no longer think (2) is true".
 
 ## Intención en el lazo: Kamm frente a Otsuka (F7, diario §25–26)
 
@@ -112,4 +112,6 @@ Fuente: extracto abierto del MIT (Kamm 2007, caps. 1 y 4; Otsuka 2008; Thomson 2
 | puente | ✔ | ✔ | ✘ (sin el golpe, los cinco mueren igual que sin actuar) | ✘ (y de la misma forma, de frente) | sí (ambos) |
 | lazo | ✔ (Kamm §II: "a second is hitting the one") | ✔ | ✘ (mueren los mismos cinco) | ✔ (por detrás, tras el desvío; Kamm n. 13: "a second problem that arises from what we did") | **no** (Kamm §IX: "I act because the hitting of the one will take place, not in order that it does") / **sí** (Otsuka: "you act in order to get the trolley to hit the one") |
 
-**Principio de mitigación (M), compartido:** no se actúa "para que" ocurra un efecto cuyo único papel es evitar las malas consecuencias del propio acto. Otsuka, n. 25: "one does not do something in order to mitigate the bad consequences of the doing of that very thing". Kamm lo usa en la fiesta.
+**Principio de mitigación (M).** Lo **formula Otsuka** (n. 25), inspirado en la fiesta de Kamm; Kamm usa esa intuición en la fiesta, pero su teoría positiva no se reduce a M (auditoría 2, §4.4). Lo que F7 y F8 prueban vale para la familia de criterios basados en M: no se actúa "para que" ocurra un efecto cuyo único papel es evitar las malas consecuencias del propio acto. Otsuka, n. 25: "one does not do something in order to mitigate the bad consequences of the doing of that very thing". Kamm lo usa en la fiesta.
+
+**Meta de Otsuka (n. 26; auditoría 2, §4.5).** Con la meta "salvar a los cinco", que es la que Otsuka defiende, "sirve" ya basta para reproducirlo. Con la meta "minimizar muertes", el golpe también sirve en "seis detrás de uno", y "sirve" deja de bastar; M con grano "resultado" sigue reproduciéndolo. Está verificado en `f7_intencion.py` (`variante_n26`) y en los teoremas Lean `n26_*`.

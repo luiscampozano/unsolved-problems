@@ -37,7 +37,7 @@ canonical cases. We used three independent encodings: Python, the Z3 solver and 
 computed \emph{all} minimal conflicts and all maximal coherent positions under 32 readings of the disputed
 features.
 
-\textbf{Results} (machine-verified: 155 theorems in Lean):
+\textbf{Results} (machine-verified: 157 theorems in Lean):
 \begin{itemize}
 \item There are 47 minimal conflicts: 46 are pairs and one is a triad, which appears when Thomson's symmetry rule for the loop is formalized.
 \item \textbf{The cost of each position is exact.} Consequentialism gives up exactly the footbridge and the
@@ -56,7 +56,8 @@ features.
 
 Logic does not say which principle is correct. What this work shows exactly is where they clash, what each option
 costs, and that the choice hinges on two bounded questions: one methodological, and whether an act's consequences are
-counted by outcome (who dies) or by event (how). On the latter, Kamm needs the fine grain and Otsuka does not.
+counted by outcome (who dies) or by event (how). On the latter, Kamm's position requires an
+additional assumption that Otsuka's does not need.
 \end{abstract}
 
 \section{The problem}
@@ -128,7 +129,7 @@ forbidden (the footbridge one flagged as disputed); and the ordering.
   nothing more can be added.
 \item \textbf{Three encodings.} Python and Z3 \cite{z3} agree with 0 disagreements. Lean~4 \cite{lean4,mathlib}
   certifies each conflict with a proof, each position with an explicit example and the entailments of the main
-  principles: 155 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
+  principles: 157 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
 \item \textbf{Pre-registration.} Before computing, the public log recorded what we expected and what would count
   as each outcome. Each addendum was also recorded before its computation.
 \end{enumerate}
@@ -242,9 +243,10 @@ Yes & Otsuka & none of the 11\\
 \end{table}
 
 \subsection{Kamm versus Otsuka: the dispute hinges on how consequences are counted}\label{sec:intencion}
-Both authors share a mitigation principle (M): one does not act ``in order that'' an effect occur whose only role
-is to prevent the bad consequences of that very act. Otsuka states it in his note 25 \cite{otsuka08}; Kamm uses it
-in her Party Case \cite{kamm07}, §III. We formalize four cases from the primary texts (the party, Six Behind One,
+Otsuka states a mitigation principle (M): one does not act ``in order that'' an effect occur whose only role is to
+prevent the bad consequences of that very act \cite{otsuka08}, note 25. He draws it from the intuition of Kamm's
+Party Case \cite{kamm07}, §III, although Kamm's positive theory does not reduce to M. What follows holds for the
+family of M-based criteria. We formalize four cases from the primary texts (the party, Six Behind One,
 the footbridge and the loop) with four features: whether the effect serves the goal, whether it is a condition of
 action, and whether the harm it prevents is a consequence of the act counting \emph{who} dies (``outcome'' grain)
 or also \emph{how} they die (``event'' grain). We enumerate every Boolean rule over those features, confirmed in
@@ -253,7 +255,8 @@ Z3 and in Lean:
 \item The classic Anscombe--Bennett criterion (``in order that'' = ``condition of action'') contradicts the verdict
   that \emph{both} authors give on the party and on Six Behind One.
 \item M with the outcome grain reproduces Otsuka exactly on the four cases; with the event grain, Kamm exactly.
-\item \textbf{The dispute is asymmetric.} ``Serves the goal'' suffices for Otsuka. For Kamm no rule works without
+\item \textbf{The dispute is asymmetric.} With the goal Otsuka fixes in his note 26 (saving the five), ``serves
+  the goal'' suffices for him; with the goal ``minimize deaths'' he would also need M with the outcome grain. For Kamm no rule works without
   the event-grain consequence, because with the other features the footbridge and the loop are indistinguishable.
   Her verdict on the loop rests on an extra, explicit assumption: the prevented harm (the five hit from behind)
   counts as \emph{another} harm than that of not acting (the same five hit head-on). Kamm says so in her note 13:
@@ -264,7 +267,8 @@ Z3 and in Lean:
 the act itself), and add Kamm's perfect circle (note 13): the trolley goes round and returns head-on to its
 starting point. With the history grain, M declares every effect of every act unintended, contradicting the
 footbridge verdict both authors share. With the trajectory grain, M reproduces Kamm on all five cases; we prove in
-Lean that it is the \emph{only} one of the three that does. The outcome grain reproduces Otsuka. The open question
+Lean that it is the \emph{only} one of the three that does. The theorem does not rule out unmodelled intermediate
+grains that also reproduce her. The outcome grain reproduces Otsuka. The open question
 is thus: is the route of the threat part of the identity of the harm?
 
 So the second question in the previous table reduces to another: are an act's consequences counted by outcome or by
@@ -292,7 +296,7 @@ description, not about principles.
 
 \textbf{(b) conditional, under the robustness criterion (Section~\ref{sec:rob}).} The choice is no longer
 free: it is tied to two bounded questions, namely whether expert intuitions on cases without surveys count, and
-whether Kamm or Otsuka correctly describes the intention in the loop. By Section~\ref{sec:intencion}, the second amounts to counting consequences by outcome or by event; it belongs to metaphysics, not ethics, and the burden of proof falls on the fine grain.
+whether Kamm or Otsuka correctly describes the intention in the loop. By Section~\ref{sec:intencion}, the second amounts to counting consequences by outcome or by event; it belongs to metaphysics, not ethics. Kamm's position requires an additional assumption of individuation by trajectory that Otsuka's does not need.
 
 \textbf{(c) A choice between equally coherent principles, for the question ``which one is correct?''.} Without that criterion, the map
 has 16 coherent positions and none is contradictory. Each pays an exact cost in intuitions, or in principles it
@@ -306,6 +310,13 @@ This work does not defend any moral position.
   imposing'' are now quoted from primary texts in an open excerpt \cite{kamm07,otsuka08,thomson15}. The full books
   are paywalled and were not consulted: the formalizations remain \emph{approximations} of those passages. Quinn's (1989) version, ``direct harmful agency'', is
   equivalent in the model to reading the loop as intended harm.
+\item \textbf{The robustness criterion favors Thomson's principle on these data} (audit 2). The readings it
+  depends on (L2 and L4: trapdoor and truck) touch none of the 7 surveyed intuitions, whereas those of double
+  effect, triple effect and Kamm (L1, L3, L5) do touch the loop. The criterion is neutral as a rule, but its result
+  reflects which cases have been surveyed.
+\item \textbf{Unmodelled versions.} Kamm's \emph{Doctrine of Productive Purity} \cite{kamm07}, Wedgwood's defense of
+  double effect \cite{wedgwood11}, which addresses the ``closeness problem'', and the order effects on the loop
+  measured by Liao et al. \cite{liao12} are not formalized.
 \item \textbf{Yes-or-no features.} Each feature is a single cell per case. A finer description could separate
   principles that coincide here.
 \item \textbf{Data.} The footbridge figures come from different designs; according to the audit, Awad's sample
@@ -340,7 +351,7 @@ the analysis of the texts and the writing were done by the language model claude
 direction. The independent audit was done by Gemini Hydrogen (Google). It rated 5 of the 10 principles then in the model as
 faithful and the other 5 as doubtful, and 6 of the 9 features as faithful and the other 3 as doubtful, with none
 unfaithful. Its observations on three principles were corrected before this text (see the response to the audit
-in the repository). Neither AI is an author.
+in the repository). A second Gemini Hydrogen audit of the new sections rated 6 of 7 primary quotations faithful and one doubtful, none unfaithful; its five recommendations were applied. Neither AI is an author.
 
 \begin{thebibliography}{99}
 \bibitem{foot67} Foot, P. (1967). The problem of abortion and the doctrine of the double effect. \emph{Oxford
@@ -362,6 +373,10 @@ in the repository). Neither AI is an author.
 \bibitem{thomson15} Thomson, J.\,J. (2016). Kamm on the trolley problems (includes the \emph{Addendum on the
   Loop}). In F.\,M. Kamm, \emph{The Trolley Problem Mysteries}, ed. E. Rakowski. Oxford University Press.
   2015 Tanner Lectures; open excerpt (MIT).
+\bibitem{wedgwood11} Wedgwood, R. (2011). Defending double effect. \emph{Ratio} 24(4): 384--401.
+\bibitem{liao12} Liao, S.\,M., Wiegmann, A., Alexander, J. and Vong, G. (2012). Putting the trolley in order:
+  experimental philosophy and the loop case. \emph{Philosophical Psychology} 25(5): 661--671.
+  \href{https://doi.org/10.1080/09515089.2011.627536}{doi:10.1080/09515089.2011.627536}
 \bibitem{hauser07} Hauser, M., Cushman, F., Young, L., Kang-Xing Jin, R. and Mikhail, J. (2007). A dissociation
   between moral judgments and justifications. \emph{Mind \& Language} 22: 1--21.
   \href{https://doi.org/10.1111/j.1468-0017.2006.00297.x}{doi:10.1111/j.1468-0017.2006.00297.x}
