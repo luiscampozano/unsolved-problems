@@ -487,3 +487,11 @@ Esto contradice la imagen habitual de que "cada principio falla en algún caso".
   - cada principio y cada intuición restringe caso por caso;
   - la única intuición que acopla casos, I-orden, nunca hace falta, porque el único principio que fuerza puente = P es CONS (que fuerza también lazo y desvío), y todo principio que fuerza lazo = P fuerza también desvío = P.
 - **Respuesta completa:** `problems/ethics-trolley/auditoria/RESPUESTA-AUDITORIA.md`.
+
+## 18. F9 — Paper en español e inglés
+
+- **Carpeta:** `papers/etica-tranvia/`.
+  - PDFs: `Campozano_2026_tranvia_mapa_verificado_ES.pdf` y `Campozano_2026_trolley_verified_map_EN.pdf`, de 7 páginas cada uno, con fuentes vectoriales lmodern (Type 1).
+  - Figura: `make_figures.py`, la matriz de veredictos desde `f3b_implica.json`.
+- **Ya incluye las correcciones** de la auditoría y las referencias nuevas.
+- **Pendiente (otra sesión):** subirlo a Zenodo y poner el DOI en la portada. No toqué `papers/README.md`.

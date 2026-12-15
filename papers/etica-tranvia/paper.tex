@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Turn the trolley, push the man?\\
+\large A complete, machine-verified map of which moral principles clash and which ones explain common intuitions}
+\author{Ing.\ Luis Campozano, MBA\\\small ORCID: \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}\quad \texttt{github.com/luiscampozano}}
+\date{December 14, 2026}
+
+\sloppy
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\emph{Formalization, code and writing:} claude-opus-5-5 (Anthropic)\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
+\emph{Code and proofs:} \href{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/ethics-trolley}{\texttt{problems/ethics-trolley}}
+\end{center}
+
+\begin{abstract}
+Almost everyone says it is permissible to turn a trolley so that it kills one person instead of five, but not to
+push someone off a footbridge to stop it, even though the count is the same. Since Foot (1967) and Thomson (1976,
+1985), philosophers have looked for the principle that explains the difference.
+
+We wrote 10 candidate principles and 7 common intuitions as logical rules, each quoted with its page, over 12
+canonical cases. We used three independent encodings: Python, the Z3 solver and the Lean~4 proof assistant. We
+computed \emph{all} minimal conflicts and all maximal coherent positions under 32 readings of the disputed
+features.
+
+\textbf{Results} (machine-verified: 119 theorems in Lean):
+\begin{itemize}
+\item There are 43 minimal conflicts, and \textbf{all of them are pairs}: no inconsistency needs three pieces.
+\item \textbf{The cost of each position is exact.} Consequentialism gives up exactly the footbridge and the
+  transplant. Thomson's 2008 position gives up the switch and both loops.
+\item \textbf{Some principles \emph{entail} all 7 intuitions}, not merely fit them. Thomson's 1985 principle does
+  so under every reading; double effect, triple effect and Kamm's permissible harm do so only under a specific
+  reading of the loop or of the doubtful cases.
+\item \textbf{The intuitions backed by survey data cannot choose between them.} Under their favorable readings,
+  the last three coincide on all 12 cases, and Thomson's principle departs from them only on five cases without
+  survey data.
+\end{itemize}
+
+Neither logic nor surveys say which principle is correct. What this work shows exactly is where they clash, what
+each option costs and which cases one would have to ask about to tell them apart.
+\end{abstract}
+
+\section{The problem}
+
+\subsection{The cases}
+A runaway trolley is heading towards five people. In the \emph{switch} case, a bystander can throw a switch and
+send it onto a side track where there is one person. In the \emph{footbridge} case, he can push a heavy person
+onto the track to stop it. In the \emph{transplant} case, a surgeon could cut up a healthy patient to save five
+\cite[p.~1395]{thomson85}. The count is always the same, one death instead of five, but the common verdicts
+differ \cite{foot67,thomson76,thomson85}.
+
+Philosophers designed variants to test each explanation:
+\begin{itemize}
+\item the \emph{loop}, where the side track rejoins the main track and the trolley stops only because it hits
+  the one \cite[pp.~1401--1402]{thomson85};
+\item the loop with a stone and the loop with an avalanche, the truck, the rockslide and the platform
+  \cite[pp.~254--255]{bb14};
+\item the trapdoor, which drops the victim without touching him \cite[p.~365]{greene09};
+\item the three options, where the bystander could also turn the trolley onto himself \cite{thomson08}.
+\end{itemize}
+
+\textbf{A plant analogy.} It is like looking for the specification that explains why the inspector releases some
+lots and holds others with the same lab result. Each candidate rule works for some lots and fails for others.
+
+\subsection{The candidate principles}
+We took ten proposals from the literature:
+\begin{itemize}
+\item \textbf{consequentialism}: do what leaves fewer deaths;
+\item \textbf{double effect}: do not cause harm as a means, though it may be allowed as a side effect
+  \cite{foot67};
+\item \textbf{doing versus allowing}: killing is worse than letting die \cite{foot67};
+\item \textbf{mere means}: one may not save the five if that requires the victim \cite[p.~1401]{thomson85};
+\item \textbf{Thomson's 1985 redirection}: one may redirect an already existing threat by means that infringe no
+  rights \cite[pp.~1402, 1406--1408]{thomson85};
+\item \textbf{same threat} \cite[p.~257]{bb14};
+\item Kamm's \textbf{triple effect} and \textbf{permissible harm}, in the version of \cite{bb14};
+\item Thomson's 2008 \textbf{no imposing};
+\item \textbf{personal force combined with intention}, a descriptive principle from psychology \cite{greene09}.
+\end{itemize}
+
+\subsection{Which intuitions are ``common''}
+We use the surveys \emph{only} to fix which intuitions are common, never to decide which are correct:
+\begin{itemize}
+\item \textbf{Switch:} 89\% judge it permissible in Hauser et al.\ \cite[p.~7]{hauser07}, and 81\% choose to
+  sacrifice in Awad et al.\ \cite{awad20}.
+\item \textbf{Footbridge:} 11\% judge it permissible in Hauser, but 51\% choose to sacrifice in Awad. The
+  questions (permissibility versus choice) and the samples differ. We therefore treat it as a \emph{disputed}
+  intuition.
+\item \textbf{Loop:} 56\% and 72\%.
+\item \textbf{Ordering:} the ordering switch $>$ loop $>$ footbridge holds in all 42 countries in Awad. What is
+  firm is the ordering, not that the footbridge is ``forbidden''.
+\end{itemize}
+The seven intuitions are: switch, driver, loop and loop with a stone permissible; footbridge and transplant
+forbidden; and the ordering.
+
+\section{Method: formalize to resolve}
+
+\begin{enumerate}
+\item \textbf{Records with quotations.} Each case, each feature (``the victim is needed'', ``new threat'', ``the
+  means infringe a right''…) and each principle has its source and page in a single file
+  (\texttt{textos/fichas.md}). Our own decisions are marked as assumptions.
+\item \textbf{Readings.} Five features are disputed among authors. For example, whether the harm in the loop is
+  ``intended'' (Hauser et al.\ treat it so; Kamm does not). We compute with both readings of each: $2^5 = 32$
+  combinations.
+\item \textbf{Complete map.} For each reading we check all $2^{12}$ ways of assigning ``permissible'' or
+  ``forbidden'' to the 12 cases, and obtain all \emph{minimal conflicts} and all \emph{maximal coherent
+  positions}. A minimal conflict is a group of principles and intuitions that cannot all hold, but stops
+  conflicting if any one is removed. A maximal coherent position is a group without contradiction to which
+  nothing more can be added.
+\item \textbf{Three encodings.} Python and Z3 \cite{z3} agree with 0 disagreements. Lean~4 \cite{lean4,mathlib}
+  certifies each conflict with a proof, each position with an explicit example and the entailments of the main
+  principles: 119 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
+\item \textbf{Pre-registration.} Before computing, the public log recorded what we expected and what would count
+  as each outcome. Each addendum was also recorded before its computation.
+\end{enumerate}
+
+\section{Machine-verified results}
+
+\subsection{All conflicts come in pairs}
+There are 43 distinct minimal conflicts, and all of them are pairs. The reason is structural: each principle and
+each intuition constrains case by case. The only intuition that links cases, the ordering, is never needed, for
+two reasons. The only principle that forces ``footbridge permissible'' is consequentialism, which also forces the
+loop and the switch. And every principle that forces ``loop permissible'' also forces ``switch permissible''.
+
+\subsection{The exact cost of each position}
+Across the 32 readings there are 15 maximal coherent positions. No position is contradictory on its own; what is
+contradictory is combining them. Table~\ref{tab:costos} summarizes some of them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Position & Intuitions given up & Readings \\
+\midrule
+Consequentialism & footbridge, transplant & all \\
+Thomson 2008 + Foot (doing/allowing, mere means, no imposing) & switch, loop, loop with a stone & all \\
+Mere means + same threat & loop & all \\
+Thomson's 1985 redirection + same threat & none & all \\
+Double effect + triple effect + Kamm & none & loop not intended and Kamm's doubtful cases in favor \\
+\bottomrule
+\end{tabularx}
+\caption{Some maximal coherent positions and their cost in intuitions. The full list, with the principles each
+one gives up, is in \texttt{resultados/f3\_mapa.md}.}
+\label{tab:costos}
+\end{table}
+
+\subsection{Four principles entail all the intuitions}
+To ``explain'' an intuition is to \emph{entail} it: it holds in every case that respects the principle, rather
+than merely fitting it. Four principles entail all seven (theorems \lean{implica\_*}):
+\begin{itemize}
+\item \textbf{Thomson's 1985 redirection}, under all 32 readings;
+\item \textbf{double effect}, if the harm in the loop is \emph{not} read as intended;
+\item \textbf{triple effect}, if in the loop one does \emph{not} act ``in order that'' the one dies;
+\item \textbf{Kamm's permissible harm}, if the cases that \cite[p.~261]{bb14} leaves in doubt pass its test.
+\end{itemize}
+So the answer to ``is there a principle that explains everything?'' is \textbf{yes}, and not just one. But for
+three of them it depends on how the loop is described, which is the old debate between ``in order that'' and
+``because of'' \cite[p.~262]{bb14}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_en.pdf}
+\caption{Verdict that each principle forces in each case, under the reading favorable to double effect, triple
+effect and Kamm (and with the trapdoor and the truck read as infringing no right). The four principles at the
+top agree on every case with a recorded intuition (left) and part ways only on cases without survey data
+(right).}
+\label{fig}
+\end{figure}
+
+\subsection{The intuitions with data cannot choose between them}
+Under their favorable readings, double effect, triple effect and Kamm's permissible harm give \textbf{the same
+verdicts on all 12 cases} (theorems \lean{iguales\_DDE\_DTE} and \lean{iguales\_DDE\_PPH}).
+
+This finding is \emph{fragile}. Changing just one of the cells we set without a direct quotation is enough to
+break it (§\ref{sec:sens}).
+
+Thomson's redirection departs from those three only on five cases, none with survey data in the sources we read
+(Figure~\ref{fig}):
+\begin{itemize}
+\item the \textbf{loop with an avalanche}: Thomson's redirection permits it and the other three forbid it, under
+  all readings;
+\item the \textbf{rockslide} and the \textbf{platform}: Thomson forbids them and the other three permit them;
+\item the \textbf{trapdoor} and the \textbf{truck}: it depends on whether the means is read as infringing a
+  right.
+\end{itemize}
+These are the \emph{crucial cases}. A survey on them would separate the two families of principles.
+
+\subsection{Devil's advocate against our own formalization}\label{sec:sens}
+We changed, one at a time, the seven cells we set without a direct quotation and recomputed. All seven
+predictions recorded before computing came true:
+\begin{itemize}
+\item \textbf{No change under any cell:} that Thomson's 1985 principle entails all the intuitions, that all
+  conflicts are pairs, and the cost of consequentialism.
+\item \textbf{Dependent on those cells:} the coincidence of double effect with Kamm's two principles (triple
+  effect and permissible harm), and that Kamm's principle entails all seven intuitions.
+\end{itemize}
+
+\section{Classifying the result}
+\emph{This section interprets; it is not part of what was verified.}
+
+\textbf{(b) A fact remains to be learned, for the question ``which principle reproduces the common
+intuitions?''.} The intuitions backed by surveys do not separate Thomson's 1985 principle from the double-effect
+family. What would separate them is knowing what people think in the crucial cases, above all the loop with an
+avalanche. That would fix which one describes the \emph{common} intuition, not which one is correct. Moreover,
+whether double effect or triple effect works depends on how the loop is described: it is a dispute about
+description, not about principles.
+
+\textbf{(c) A choice between equally coherent principles, for the question ``which one is correct?''.} The map
+has 15 coherent positions and none is contradictory. Each pays an exact cost in intuitions, or in principles it
+must give up. Choosing between them means choosing which moral feature matters, and logic does not settle that.
+
+This work does not defend any moral position.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Secondary sources.} Triple effect, Kamm's permissible harm and Thomson's 2008 no imposing were
+  formalized from an open secondary source \cite{bb14} and from lecture notes on Thomson (2008), because the
+  originals are paywalled. They are \emph{approximations}. The audit pointed out that Kamm \cite{kamm07} later
+  refines these ideas; that version is not formalized. Quinn's (1989) version, ``direct harmful agency'', is
+  equivalent in the model to reading the loop as intended harm.
+\item \textbf{Yes-or-no features.} Each feature is a single cell per case. A finer description could separate
+  principles that coincide here.
+\item \textbf{Data.} The footbridge figures come from different designs; according to the audit, Awad's sample
+  is demographically skewed. No intuition is taken as correct.
+\end{itemize}
+
+\section{Prior work}
+\begin{itemize}
+\item \textbf{Formalizations of one principle or a few:} double effect in an event calculus \cite{govind17};
+  logic programming of the trolley problem \cite{berreby15,pereira16}; agents with several principles
+  \cite{hera17}; comparisons of dilemmas \cite{bonnemains18}; a survey of the field \cite{tolmeijer20}.
+\item \textbf{In Lean~4,} pairs of conflicts chosen by hand over five cases (repository
+  \texttt{marcodelpin/tollens}) and a causal framework with several readings (\texttt{moritzbrantner/formal-logos}).
+  Every \texttt{tollens} pair with an equivalent appears in our map.
+\item \textbf{Bruers and Braeckman's hand-made table} \cite[p.~261]{bb14} is the closest basis.
+\end{itemize}
+We found no complete map of conflicts and coherent positions with alternative readings and empirical anchoring.
+The contribution is completeness, verification and the list of crucial cases, not mathematical difficulty, which
+is low.
+
+\section{Reproducibility}
+Everything is at \url{https://github.com/luiscampozano/unsolved-problems}, folder \texttt{problems/ethics-trolley}:
+records, code, results, the log with the pre-registration, the audit and the response. The script
+\texttt{reproducir.sh} runs everything and ends with \texttt{TODO OK}. Verification runs on GitHub Actions on
+every change, with at most four machines at a time and less than one hour of compute in total.
+
+\section*{Contributions and use of artificial intelligence}
+Ing.\ Luis Campozano, MBA, is the sole author. He chose the problem, set the method and the rules (quotations with
+pages, pre-registration, machine verification, neutrality, keeping what is proved apart from what is
+interpreted), approved each stage and is responsible for the content. The formalization in Python, Z3 and Lean,
+the analysis of the texts and the writing were done by the language model claude-opus-5-5 (Anthropic), under his
+direction. The independent audit was done by Gemini Hydrogen (Google). It rated 5 of the 10 principles as
+faithful and the other 5 as doubtful, and 6 of the 9 features as faithful and the other 3 as doubtful, with none
+unfaithful. Its observations on three principles were corrected before this text (see the response to the audit
+in the repository). Neither AI is an author.
+
+\begin{thebibliography}{99}
+\bibitem{foot67} Foot, P. (1967). The problem of abortion and the doctrine of the double effect. \emph{Oxford
+  Review} 5: 5--15. PhilArchive copy (FOOTPO-2), cited by PDF page.
+\bibitem{thomson76} Thomson, J.\,J. (1976). Killing, letting die, and the trolley problem. \emph{The Monist}
+  59: 204--217. \href{https://doi.org/10.5840/monist197659224}{doi:10.5840/monist197659224}
+\bibitem{thomson85} Thomson, J.\,J. (1985). The trolley problem. \emph{Yale Law Journal} 94: 1395--1415.
+  \href{https://doi.org/10.2307/796133}{doi:10.2307/796133}
+\bibitem{thomson08} Thomson, J.\,J. (2008). Turning the trolley. \emph{Philosophy \& Public Affairs} 36:
+  359--374. \href{https://doi.org/10.1111/j.1088-4963.2008.00144.x}{doi:10.1111/j.1088-4963.2008.00144.x}
+  (not read; cited from lecture notes by N.~Kolodny, Berkeley)
+\bibitem{bb14} Bruers, S. and Braeckman, J. (2014). A review and systematization of the trolley problem.
+  \emph{Philosophia} 42: 251--269. \href{https://doi.org/10.1007/s11406-013-9507-5}{doi:10.1007/s11406-013-9507-5}
+\bibitem{kamm07} Kamm, F.\,M. (2007). \emph{Intricate Ethics}. Oxford University Press.
+  \href{https://doi.org/10.1093/acprof:oso/9780195189698.001.0001}{doi:10.1093/acprof:oso/9780195189698.001.0001}
+  (not read)
+\bibitem{hauser07} Hauser, M., Cushman, F., Young, L., Kang-Xing Jin, R. and Mikhail, J. (2007). A dissociation
+  between moral judgments and justifications. \emph{Mind \& Language} 22: 1--21.
+  \href{https://doi.org/10.1111/j.1468-0017.2006.00297.x}{doi:10.1111/j.1468-0017.2006.00297.x}
+\bibitem{awad20} Awad, E., Dsouza, S., Shariff, A., Rahwan, I. and Bonnefon, J.-F. (2020). Universals and
+  variations in moral decisions made in 42 countries by 70,000 participants. \emph{PNAS} 117: 2332--2337.
+  \href{https://doi.org/10.1073/pnas.1911517117}{doi:10.1073/pnas.1911517117}
+\bibitem{greene09} Greene, J.\,D., Cushman, F.\,A., Stewart, L.\,E., Lowenberg, K., Nystrom, L.\,E. and Cohen,
+  J.\,D. (2009). Pushing moral buttons. \emph{Cognition} 111: 364--371.
+  \href{https://doi.org/10.1016/j.cognition.2009.02.001}{doi:10.1016/j.cognition.2009.02.001}
+\bibitem{govind17} Govindarajulu, N.\,S. and Bringsjord, S. (2017). On automating the doctrine of double effect.
+  \emph{IJCAI 2017}: 4722--4730. \href{https://doi.org/10.24963/ijcai.2017/658}{doi:10.24963/ijcai.2017/658}
+\bibitem{berreby15} Berreby, F., Bourgne, G. and Ganascia, J.-G. (2015). Modelling moral reasoning and ethical
+  responsibility with logic programming. \emph{LPAR-20}, LNCS: 532--548.
+  \href{https://doi.org/10.1007/978-3-662-48899-7_37}{doi:10.1007/978-3-662-48899-7\_37}
+\bibitem{pereira16} Pereira, L.\,M. and Saptawijaya, A. (2016). \emph{Programming Machine Ethics}. Springer.
+  \href{https://doi.org/10.1007/978-3-319-29354-7}{doi:10.1007/978-3-319-29354-7}
+\bibitem{hera17} Lindner, F., Bentzen, M.\,M. and Nebel, B. (2017). The HERA approach to morally competent robots.
+  \emph{IROS 2017}: 6991--6997. \href{https://doi.org/10.1109/IROS.2017.8206625}{doi:10.1109/IROS.2017.8206625}
+\bibitem{bonnemains18} Bonnemains, V., Saurel, C. and Tessier, C. (2018). Embedded ethics: some technical and
+  ethical challenges. \emph{Ethics and Information Technology} 20: 41--58.
+  \href{https://doi.org/10.1007/s10676-018-9444-x}{doi:10.1007/s10676-018-9444-x}
+\bibitem{tolmeijer20} Tolmeijer, S., Kneer, M., Sarasua, C., Christen, M. and Bernstein, A. (2020).
+  Implementations in machine ethics: a survey. \emph{ACM Computing Surveys} 53(6).
+  \href{https://doi.org/10.1145/3419633}{doi:10.1145/3419633}
+\bibitem{lean4} de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language.
+  \emph{CADE-28}, LNCS 12699: 625--635.
+  \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}
+\bibitem{mathlib} The mathlib Community (2020). The Lean mathematical library. \emph{CPP 2020}: 367--381.
+  \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}
+\bibitem{z3} de Moura, L. and Bjørner, N. (2008). Z3: an efficient SMT solver. \emph{TACAS 2008}, LNCS 4963:
+  337--340. \href{https://doi.org/10.1007/978-3-540-78800-3_24}{doi:10.1007/978-3-540-78800-3\_24}
+\end{thebibliography}
+
+\end{document}
