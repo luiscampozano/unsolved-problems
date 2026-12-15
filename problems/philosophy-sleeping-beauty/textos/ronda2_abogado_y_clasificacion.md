@@ -51,6 +51,7 @@ Aquí se separa lo **probado** de lo **interpretado**. Las cifras de la familia 
 **O6. "El tercerista también paga un precio."**
 - Sí: el Filósofo Presuntuoso (V5).
 - Si las apuestas obligan a actuar como tercerista, ese costo hay que asumirlo o explicarlo. No desaparece.
+- Por la caracterización (V2), el costo es **inevitable** para quien acepta apuestas pagadas por observador: toda conducta inmune pondera con μ·n. No es un defecto de una regla, sino el precio de no perder con seguridad.
 
 ## 3. Clasificación
 
