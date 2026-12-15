@@ -132,4 +132,11 @@ if __name__ == "__main__":
         res.append(r)
         if r["resultado"] == "HALLADO":
             break
-    (R.parent / "resultados" / "tennant_z3.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    # v-auditoría: solo se guarda el veredicto, que es determinista. El modelo intermedio y las
+    # conjunciones agregadas dependen del orden en que Z3 devuelve modelos (Gemini, §1.1) y van
+    # a resultados/no_deterministas/, que reproducir.sh no compara.
+    (R.parent / "resultados" / "tennant_z3.json").write_text(json.dumps(
+        [dict(n=r["n"], resultado=r["resultado"]) for r in res], indent=1, ensure_ascii=False))
+    nd = R.parent / "resultados" / "no_deterministas"
+    nd.mkdir(exist_ok=True)
+    (nd / "tennant_z3_detalle.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))

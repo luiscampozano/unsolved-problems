@@ -36,6 +36,11 @@ Argumento:
 - **La cartesiana (Tennant) cae ante Brogaard y Salerno y ante la idealización** (`brogaard_salerno`, `tennant_idealizacion_cartesiana`).
 - **La dinámica cae ante la idealización** si la premisa (2) rige también para lo aprendido por anuncio (`din_idealizacion`).
 
+## 3b. Bordes abiertos (señalados por la auditoría de Gemini, C2)
+
+- Si la versión sintáctica de Tennant resultara inconsistente con verdades desconocidas, esa salida pasaría a (a) negativa. Si dependiera de un hecho aún no conocido sobre modelos infinitos, pasaría a (b).
+- El descarte de la paraconsistente en LP mínima depende de leer la implicación como el orden del álgebra.
+
 ## 4. ¿Hay algo de (b)?
 
 Sí, en un punto: si la elección entre la salida de Fan (dominio de proposiciones no cerrado bajo ∧) y las demás depende de **qué son las proposiciones**, eso es una pregunta de metafísica de las proposiciones. No se resuelve con lógica.

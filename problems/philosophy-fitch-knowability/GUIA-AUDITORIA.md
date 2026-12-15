@@ -33,6 +33,15 @@ El segundo motor (Isabelle/HOL y Nitpick, `isabelle/`) lo corre el workflow `.gi
 1. **Quitar KP de la búsqueda de Z3** (comentar `s.add([le(x, Dx(K(x))) ...])` en `z3/menu_piezas.py`). Resultado: `reproducir.sh` falla, porque Lean ya no puede certificar los contramodelos regenerados. **Detectado.**
 2. **Romper un paso de la prueba** (en `Kripke.moore_no_se_sabe`, reemplazar la última línea por `exact hw.1.elim`). Resultado: Lean no compila. **Detectado.**
 
+## Sabotajes del auditor externo (Gemini Hydrogen, 14-dic-2026)
+
+3. **Cambiar la tabla K de `sin_A`** en `lean/Fitch/Contramodelos.lean`. Resultado: `decide` falla. **Detectado.**
+4. **Quitar la hipótesis de reflexividad** en `lean/Fitch/Kripke.lean`. Resultado: Lean no compila. **Detectado.**
+
+## Resultados no deterministas
+
+`resultados/no_deterministas/` guarda los detalles que dependen del orden en que Z3 devuelve modelos: el modelo intermedio de `tennant_z3.py` y los núcleos de `tennant_nucleo_insat.py`. `reproducir.sh` **no** los compara. Sí compara los veredictos, que son deterministas.
+
 ## Qué revisar con más cuidado
 
 - **Fidelidad:** `textos/citas.md` marca cada fórmula como DIRECTA o INDIRECTA. Las indirectas (vía la SEP) son las de Fitch, Tennant, Dummett, Williamson, Edgington, Beall, Kvanvig y Brogaard y Salerno.

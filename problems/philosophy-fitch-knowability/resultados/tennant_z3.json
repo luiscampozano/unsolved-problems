@@ -1,106 +1,18 @@
 [
  {
   "n": 3,
-  "resultado": "ninguno",
-  "conjunciones_agregadas": 2,
-  "iteraciones": 1,
-  "conjunciones": [
-   "(p ∧ ¬(Kp ∧ ◇p))",
-   "(¬Kp ∧ ¬K¬p)"
-  ],
-  "modelo_previo": {
-   "rk": [
-    7,
-    2,
-    4
-   ],
-   "rm": [
-    7,
-    7,
-    7
-   ],
-   "p": 5
-  }
+  "resultado": "ninguno"
  },
  {
   "n": 4,
-  "resultado": "ninguno",
-  "conjunciones_agregadas": 2,
-  "iteraciones": 1,
-  "conjunciones": [
-   "(p ∧ ¬(Kp ∧ ◇p))",
-   "(¬Kp ∧ ¬K¬p)"
-  ],
-  "modelo_previo": {
-   "rk": [
-    1,
-    15,
-    12,
-    12
-   ],
-   "rm": [
-    15,
-    15,
-    15,
-    15
-   ],
-   "p": 14
-  }
+  "resultado": "ninguno"
  },
  {
   "n": 5,
-  "resultado": "ninguno",
-  "conjunciones_agregadas": 2,
-  "iteraciones": 1,
-  "conjunciones": [
-   "(p ∧ ¬(Kp ∧ ◇p))",
-   "(¬Kp ∧ ¬K¬p)"
-  ],
-  "modelo_previo": {
-   "rk": [
-    1,
-    6,
-    6,
-    15,
-    31
-   ],
-   "rm": [
-    31,
-    31,
-    31,
-    31,
-    31
-   ],
-   "p": 30
-  }
+  "resultado": "ninguno"
  },
  {
   "n": 6,
-  "resultado": "ninguno",
-  "conjunciones_agregadas": 2,
-  "iteraciones": 1,
-  "conjunciones": [
-   "(p ∧ ¬(Kp ∧ ◇p))",
-   "(¬Kp ∧ ¬K¬p)"
-  ],
-  "modelo_previo": {
-   "rk": [
-    19,
-    19,
-    12,
-    12,
-    19,
-    63
-   ],
-   "rm": [
-    63,
-    63,
-    63,
-    63,
-    63,
-    63
-   ],
-   "p": 51
-  }
+  "resultado": "ninguno"
  }
 ]

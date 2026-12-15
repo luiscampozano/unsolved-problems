@@ -14,14 +14,14 @@
 
 \title{Fitch's knowability paradox, formalized: a machine-verified map of what each way out costs}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{Version for independent audit, 14 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \sloppy
 \maketitle
 \begin{center}\small
 \emph{Literature review, formalization, code and writing:} Claude Opus 5.5 (Anthropic)\\
-\emph{Independent audit:} Gemini Hydrogen (Google), pending\\
+\emph{Independent audit:} Gemini Hydrogen (Google)\\
 \emph{Code:} \texttt{problems/philosophy-fitch-knowability}
 \end{center}
 
@@ -54,7 +54,7 @@ Each has its reply or its ``revenge paradox'' \cite{williamson2000,brogaard2002,
 \item \textbf{Pre-registration.} Before formalizing, we fixed in writing the two semantics, five hypotheses and what would count as each outcome (journal, \S11). Searches added after seeing results are dated and reported as such.
 \item \textbf{Formulas with sources.} Each formula cites the text it formalizes (\file{textos/citas.md}). Open sources are cited directly. Paywalled ones (Fitch, Tennant, Williamson, Dummett, Edgington and others) are cited through the Stanford Encyclopedia's reconstruction \cite{sep}, and this is declared.
 \item \textbf{Two semantics.} S1 is possible worlds (Kripke): $\K p$ is true at $w$ if $p$ holds at every world compatible with what is known at $w$, and factivity amounts to reflexivity of that relation \cite{wojcik2026}. S2 has \emph{arbitrary} operators $\K$, $\Box$ and $\Diamond$ on an algebra of propositions, with each rule a separable hypothesis.
-\item \textbf{Tools.} Lean~4 certifies theorems and countermodels (the latter with \texttt{decide}), and the axioms of every theorem are checked. Z3 searches for finite countermodels. Isabelle/HOL with Nitpick is an independent second engine for the key results.
+\item \textbf{Tools.} Lean~4 certifies theorems and countermodels (the latter with \texttt{decide}), and the axioms of every theorem are checked. By ``without classical logic'' we mean that the proof does not use \texttt{Classical.choice}, that is, neither excluded middle nor double negation. That makes it constructive in Lean's type theory. It does not by itself amount to validity in every intuitionistic Kripke semantics (with an order on worlds and monotonicity), which we did not formalize. Z3 searches for finite countermodels. Isabelle/HOL with Nitpick is an independent second engine for the key results.
 \item \textbf{Classification,} separately and argued: (a)~resolved; (b)~a fact remains to be learned; (c)~a choice between equally coherent axioms or definitions.
 \end{enumerate}
 
@@ -65,7 +65,7 @@ In the encyclopedia's form \cite{sep} the proof uses: (A)~$\K(p\wedge q)\vdash\K
 \begin{itemize}
 \item \textbf{The paradox compiles} in S1 and S2 (\file{Kripke.fitch}, \file{General.fitch\_sep}), and so does Fitch's Theorem~5, with no axioms at all (\file{Kripke.teorema5}).
 \item \textbf{Without classical logic} one only gets $p\to\neg\neg\K p$, by a proof that uses no axioms (\file{Kripke.fitch\_intuicionista}). But KP is inconsistent with $\exists p\,(p\wedge\neg\K p)$ \emph{even without classical logic} (\file{kp\_nono\_inconsistentes}).
-\item \textbf{(C) and (D) only contribute} ``the impossible is not possible'', $\Diamond\bot=\bot$ (\file{CD\_implica\_DiaBot}). And (B) is only used in the instance $\K\neg\K p\vdash\neg\K p$ (\file{fitch\_factividad\_restringida}).
+\item \textbf{(C) and (D) only contribute} ``the impossible is not possible'', $\Diamond\bot=\bot$ (\file{CD\_implica\_DiaBot}). This reduction uses the fact that propositions are extensional in S2: a proposition false at every point is \emph{the same} as $\bot$. In a hyperintensional logic, general necessitation would be stronger than $\Box\top=\top$. And (B) is only used in the instance $\K\neg\K p\vdash\neg\K p$ (\file{fitch\_factividad\_restringida}).
 \item \textbf{Every piece is indispensable.} Of the 64 combinations of \{A, B, C, D, KP, classical\}, Z3 finds a countermodel for all but the full set, and Lean certifies the six countermodels that remove one piece (\file{Contramodelos.cert\_sin\_*}). Those removing C or D use a $\Diamond$ that declares the impossible possible: they show formal independence, not philosophical ways out.
 \end{itemize}
 
@@ -73,18 +73,18 @@ In the encyclopedia's form \cite{sep} the proof uses: (A)~$\K(p\wedge q)\vdash\K
 \begin{itemize}
 \item \textbf{Intuitionistic.} It blocks the paradox if ``we are not omniscient'' is said as $\neg\forall p\,(p\to\K p)$; Lean certifies a three-valued Heyting model. It pays two prices: it cannot say $\exists p\,(p\wedge\neg\K p)$, and nothing remains ``undecided'', $\neg(\neg\K p\wedge\neg\K\neg p)$, which is Percival's objection (\file{percival}). Williamson's reply, $\neg\forall p\,(\K p\vee\K\neg p)$, does hold in the model.
 \item \textbf{Restricted domain (Fan).} We give the first machine verification of Fan's 3-state countermodel \cite{fan2026}. Observation: there KP holds \emph{only} at state $s$, because nothing is possible from the other states. This is what Fan claims (``at $s$''), but it does not serve if KP is taken as a global axiom. Z3 found another 3-state model, with the domain closed as Fan requires, where KP holds at every state and omniscience fails (\file{fanG\_*}).
-\item \textbf{Paraconsistent (Beall).} In three-valued Logic of Paradox, with A--D and KP, there \emph{cannot} be an unknown non-contradictory truth (Z3 search). The reason is general: KP and $\Diamond\bot=\bot$ imply that no truth lies entirely outside knowledge (\file{kp\_sin\_ignorancia\_total}). In chains of five or more values unknown truths do exist (\file{cert\_paraconsistente}).
+\item \textbf{Paraconsistent (Beall).} In three-valued Logic of Paradox, with A--D and KP, there \emph{cannot} be an unknown non-contradictory truth (Z3 search). The reason is general: KP and $\Diamond\bot=\bot$ imply that no truth lies entirely outside knowledge (\file{kp\_sin\_ignorancia\_total}). In chains of five or more values unknown truths do exist (\file{cert\_paraconsistente}). Both results hold for involutive De~Morgan chains in which implication is read as the algebra's order ($x\le\Diamond\K x$). In presentations of LP with material implication ($\neg A\vee B$), the behaviour at intermediate values changes, although for a non-contradictory truth the result stands if $\Diamond\bot=\bot$.
 \item \textbf{Stable (Wójcik, LSK: $(\varphi\wedge\Diamond\Box\varphi)\to\Diamond\K\varphi$).} We verify the soundness of its frame condition and a model with an unknown truth (\file{Estable.*}).
 \item \textbf{Actuality (Edgington) and non-rigidity (Kvanvig).} They block the paradox cheaply, but rigidified knowledge becomes trivial: it is ``known'' at every world, without evidence (\file{edg\_ekp}, \file{kvanvig\_rigidizada}).
 \item \textbf{Dynamic.} ``Knowable'' as ``known after some announcement'' does not save unrestricted KP: the Moore sentence, re-evaluated after any announcement, is never known (\file{din\_kp\_irrestricta\_falla}). It does hold for facts.
 \item \textbf{Types (Linsky).} In a possible-worlds semantics it collapses (\file{tipos\_colapso\_extensional}). It needs hyperintensional propositions or a restricted level, which is Fan's way out under another name.
 \item \textbf{Dummett.} There is a 3-world model with $p\leftrightarrow\Diamond\K p$ for the basic sentence and an unknown truth; in it, $\K p$ fails the biconditional (\file{dummett\_*}).
-\item \textbf{Tennant.} In a semantic approximation (``$\K p$ possible at some world'') the restriction blocks the paradox (\file{tennant\_tkp}). With syntax, the question remains \emph{open}. A 3-world model satisfies the restriction for all 759 Cartesian formulas of depth $\le 3$; the 14 that violate it are Moore variants, which Lean shows are not Cartesian (\file{moore\_variante\_no\_se\_sabe}). But the depth-4 Cartesian formula $\neg\K\neg p\wedge\Diamond\neg\K p$ violates it, and an exhaustive search shows that \emph{no} 3-world model passes every formula of depth 4. Z3 finds none with up to 6 worlds either. The clashing sets of instances grow with model size, which suggests an obstacle of small finite models rather than a general inconsistency. Whether Tennant's restriction, read this way, is compatible with unknown truths in larger models, we do not know. We leave it as a precise open question.
+\item \textbf{Tennant.} In a semantic approximation (``$\K p$ possible at some world'') the restriction blocks the paradox (\file{tennant\_tkp}). With syntax, the question remains \emph{open}. A 3-world model satisfies the restriction for all 759 Cartesian formulas of depth $\le 3$; the 14 that violate it are Moore variants, which Lean shows are not Cartesian (\file{moore\_variante\_no\_se\_sabe}). But the depth-4 Cartesian formula $\neg\K\neg p\wedge\Diamond\neg\K p$ violates it, and an exhaustive search shows that \emph{no} 3-world model passes every formula of depth 4. Z3 finds none with up to 6 worlds either. In our runs, the clashing sets of instances grew with model size (Z3 does not guarantee that those sets are minimal or unique), which suggests an obstacle of small finite models rather than a general inconsistency. Whether Tennant's restriction, read this way, is compatible with unknown truths in larger models, we do not know. We leave it as a precise open question.
 \end{itemize}
 
 \subsection{The revenge paradoxes}
 \begin{itemize}
-\item \textbf{Williamson against Tennant} \cite{williamson2000}: his argument is valid without classical logic (\file{williamson\_valido}). Tennant's reply is valid too: if ``$n$ is even'' is rigid, one of the two conjunctions is never Cartesian (\file{tennant\_replica}). Both are right, depending on what ``Cartesian'' means.
+\item \textbf{Williamson against Tennant} \cite{williamson2000}: his argument is valid without classical logic (\file{williamson\_valido}). Tennant's reply is valid too: if ``$n$ is even'' is rigid, one of the two conjunctions is never Cartesian (\file{tennant\_replica}). Both are right, depending on what ``Cartesian'' means. Caveat: the reply is formalized over the semantic approximation (``$\K q$ holds at some world of the model'') and uses classical logic (a case split on the truth of ``$n$ is even''). It is a \emph{reconstruction} of the contrast between logical and necessary consistency, not Tennant's proof-theoretic notion.
 \item \textbf{Brogaard and Salerno} \cite{brogaard2002}: their argument is valid, and the Cartesian restriction does not block it, since $\K p$ is Cartesian whenever $p$ is (\file{brogaard\_salerno}, \file{kp\_cartesiana\_si\_p}). It reaches Dummett if $\K p$ counts as basic.
 \item \textbf{Idealization} \cite{florio2009}: it is valid without classical logic (\file{idealizacion\_venganza}), so the intuitionistic way out does not avoid it, and it reaches Tennant, because the conjunction at stake is Cartesian (\file{tennant\_idealizacion\_cartesiana}). LSK, Fan, Edgington and Kvanvig block it with non-trivial models (\file{edg\_idealizacion\_bloqueada}). The dynamic way out falls if Florio and Murzi's premise also holds for what is learned by announcement (\file{din\_idealizacion}).
 \item \textbf{Humberstone} \cite{humberstone1985}: valid with classical logic (\file{humberstone}); Fan's restriction blocks it (\file{fh\_*}).
@@ -117,6 +117,8 @@ For every way out that fails some test we looked for its best version published 
 
 \textbf{The choice of way out: (c).} Several ways out block the paradox with certified models and pay different prices, which cannot be compared without an external criterion. At least at one point the dispute reduces literally to a definition. In Williamson against Tennant both arguments are valid, and the verdict depends on whether ``Cartesian'' means logical or necessary consistency. This is the analogue of Gödel's modal collapse: the computer does not choose, but it pinpoints the fork.
 
+Two edges of this classification remain open. If the syntactic version of Tennant turned out to be inconsistent with unknown truths, that way out would become a negative (a); if it hinged on a still unknown fact about infinite models, a (b). And ruling out the paraconsistent way out in minimal LP depends on reading implication as order.
+
 \textbf{A trace of (b).} If Fan's way out is preferred to the others, the question becomes what propositions are and whether their domain is closed under conjunction. That is metaphysics, not logic.
 
 \textbf{Negative (a) results inside the map:} the type-based way out in extensional semantics, the unrestricted dynamic reading, the paraconsistent way out in minimal LP, the intuitionistic way out against idealization, and the Cartesian one against Brogaard and Salerno and against idealization all fail.
@@ -134,7 +136,7 @@ For every way out that fails some test we looked for its best version published 
 Code, data and journal: public repository \url{https://github.com/luiscampozano/unsolved-problems}, folder \file{problems/philosophy-fitch-knowability}, journal \file{journal/2026-12-14-filosofia-fitch.md} (in Spanish). \file{reproducir.sh} rebuilds everything from scratch and checks that nothing changes.
 
 \section{Contributions and use of artificial intelligence}
-The author posed the problem and the method ``formalize to resolve'', chose the topic, approved the plan and the pre-registration, and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, did the literature review, the formalization in Lean, Z3 and Isabelle, and the writing. Gemini Hydrogen (Google) will perform the independent audit before publication. No AI model is listed as an author.
+The author posed the problem and the method ``formalize to resolve'', chose the topic, approved the plan and the pre-registration, and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, did the literature review, the formalization in Lean, Z3 and Isabelle, and the writing. Gemini Hydrogen (Google) audited the work independently (14 December 2026): it reproduced Lean and Z3, ran two new sabotage tests (both detected) and graded 18 claims (15 correct, 3 doubtful, 0 incorrect). It also found that one Z3 result was not bit-for-bit reproducible. Everything was corrected or qualified in this version; the report and the point-by-point response are in \file{auditoria/}. No AI model is listed as an author.
 
 \begin{thebibliography}{99}\small
 \bibitem{sep} Brogaard, B., Salerno, J. (2025). Fitch's paradox of knowability. \emph{Stanford Encyclopedia of Philosophy}, revision of 7 May 2025. \url{https://plato.stanford.edu/entries/fitch-paradox/}

@@ -3,9 +3,10 @@
 Autor: Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Diario: `journal/2026-12-14-filosofia-fitch.md`.
 
 **Estado (14-dic-2026):**
-- borrador del paper en español y en inglés (`paper/`);
+- paper final en español y en inglés (`paper/`);
+- auditada por Gemini Hydrogen (15 correctas, 3 dudosas, 0 incorrectas); respuesta en `auditoria/RESPUESTA.md`;
 - Isabelle/HOL confirma los resultados clave (corrida 49427525979);
-- pendiente: auditoría independiente de Gemini Hydrogen.
+- lista para Zenodo (la subida la hace otra sesión).
 
 ## Resultados principales (cada uno con su teorema; ver `GUIA-AUDITORIA.md`)
 

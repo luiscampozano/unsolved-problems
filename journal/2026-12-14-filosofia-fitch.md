@@ -637,3 +637,17 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   1. enviar a Gemini Hydrogen;
   2. con su informe en Markdown, una sesión corta para la respuesta punto por punto y la versión final;
   3. la subida a Zenodo la hace otra sesión.
+
+## 26. Auditoría de Gemini Hydrogen y respuesta (14-dic-2026, ~22:00)
+
+- **Informe** en `auditoria/2026-12-14-gemini-hydrogen.md`:
+  - 15 afirmaciones correctas, 3 dudosas (F8, F9 y C2), 0 incorrectas;
+  - 2 sabotajes nuevos, ambos detectados;
+  - 1 fallo de reproducibilidad: `tennant_z3.json` dependía del orden en que Z3 devuelve modelos.
+- **Respuesta** en `auditoria/RESPUESTA.md`. Todo se corrigió o se matizó:
+  - veredictos deterministas, con los detalles en `resultados/no_deterministas/`;
+  - `tennant_nucleo_insat.py` agregado a `reproducir.sh`;
+  - precisiones en el paper sobre "sin lógica clásica", la extensionalidad de S2, la lectura de LP y la reconstrucción de la réplica de Tennant;
+  - los bordes de la clasificación (c).
+- **Paper final:** `paper/Campozano_2026_Fitch_formalizada_ES.pdf` y `paper/Campozano_2026_Fitch_formalized_EN.pdf`. Se borraron los PDF de borrador.
+- **Siguiente paso:** subida a Zenodo (otra sesión).

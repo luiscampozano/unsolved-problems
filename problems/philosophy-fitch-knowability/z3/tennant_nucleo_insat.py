@@ -28,5 +28,15 @@ def run(n):
             s.assert_and_track(And([Implies(a[w],Or([And(rm[w][u],ka[u]) for u in S])) for w in S]), b)
     r=s.check(); core=s.unsat_core() if r==unsat else []
     return r,[TZ.texto(marcas[b]) for b in core]
+# v-auditoría: el veredicto (unsat) es determinista y va a resultados/tennant_nucleo_insat.txt;
+# los núcleos mismos dependen de Z3 y van a resultados/no_deterministas/ (no se comparan).
+salida, detalle = [], []
 for n in (2,3,4):
-    r,core=run(n); print(n,r,len(core),core[:12],flush=True)
+    r,core=run(n)
+    salida.append(f"{n} mundos: {r}")
+    detalle.append(f"{n} mundos: {r}; núcleo de {len(core)} instancias: {core}")
+base = pathlib.Path(__file__).resolve().parents[1] / "resultados"
+(base / "tennant_nucleo_insat.txt").write_text("\n".join(salida) + "\n")
+(base / "no_deterministas").mkdir(exist_ok=True)
+(base / "no_deterministas" / "tennant_nucleo_insat.txt").write_text("\n".join(detalle) + "\n")
+print("\n".join(detalle))
