@@ -508,3 +508,34 @@ Luis (21:45): "Y porqué no se puede resolver, debemos llegar a eso". Le expliqu
 **Clasificación:** sigue siendo (b). La búsqueda confirma que el dato que falta no existe publicado, al menos en lo encontrado. Siguiente paso, si Luis lo aprueba: la ruta 2, una encuesta propia pre-registrada.
 
 **Hallazgo lateral:** el extracto abierto de Kamm (2007) permitiría leer el original del triple efecto.
+
+---
+
+# Sesión 2, parte C — Corrección con fuentes primarias abiertas (21:51)
+
+Luis: "Haz la corrección, necesitamos llegar más lejos sin recurrir a comprar o hacer peticiones."
+
+## 20. Fuente nueva y ADENDA AL PRE-REGISTRO (antes de recalcular)
+
+**Fuente:** extracto abierto "The Doctrine of Triple Effect from Chapters 1 & 4 of Intricate Ethics (2007)" (PDF en una página del MIT; URL en `textos/datos-casos-cruciales.md`). Contiene **textos primarios** de tres autores. El extracto no trae la paginación del libro, así que se cita por sección:
+
+| Autor | Pasaje | Qué fija |
+|---|---|---|
+| **Kamm (2007), §IX** | "A greater good that we cause and whose expected existence is a condition of our action, but which we do not necessarily intend, may justify a lesser evil* that we must not intend but may have as a condition of action." Y: "In the Loop Case, I act because the hitting of the one will take place, not in order that it does." | La DTE desde el original. **L5 = no, según Kamm** |
+| **Kamm (2007), §II** | La DDE(R), atribuida a Quinn: "we must not intend evil, and we also must not intend the involvement of a person without his consent when foreseeably this will lead to an evil to him". Kamm sostiene que en el lazo no se intenta golpear al uno | El doble efecto con la versión de Quinn. **L1 = no, según Kamm** |
+| **Kamm (2007), cap. 4, n. 10** | *Lazy Susan* 1 (causa un desprendimiento que mata a un transeúnte) y *Lazy Susan* 2 (la mesa giratoria golpea a un transeúnte): "Yet it seems permissible to turn the Lazy Susan." Son contraejemplos a las dos condiciones de Thomson (1985) | `cadenaOK` = ✔ en plataforma y desprendimiento, ahora con **fuente primaria** |
+| **Otsuka (2008)**, extracto | La DTE "fails … to distinguish looping cases from the Bridge Case … in both looping cases and the Bridge Case … you act in order to get the trolley to hit the one" | **L5 = sí, según Otsuka.** L5 queda como disputa entre textos primarios, Kamm frente a Otsuka |
+| **Thomson (2015)**, *Addendum on the Loop*, en Kamm, *The Trolley Problem Mysteries* | "(1) The bystander may throw the switch in Bystander." "(2) The bystander may throw the switch in Loop." "(3) If you believe (1), then good sense requires you to believe (2)." Y: "I no longer think (1) is true and, a fortiori, I no longer think (2) is true, but I still think it plain that (3) is true." | Los veredictos de NOIMPONER (desvío F, lazo F) quedan con **fuente primaria**. **(3) es un principio nuevo** |
+
+**Correcciones:**
+- **C5–C7:** las citas de DTE, DDE(R), las lecturas L1 y L5, NOIMPONER y `cadenaOK` en plataforma y desprendimiento pasan de [SEC] a texto primario. Las fórmulas no cambian.
+- **C8: principio nuevo SIMETRIA** (Thomson 1985, p. 1402: "we cannot really suppose that the presence or absence of that extra bit of track makes a major moral difference"; y Thomson 2015, (3)). Como restricción: **si desvío = P, entonces lazo = P**. Es el único principio que relaciona dos casos.
+
+**Predicciones [NO VERIFICADO]**, ahora con 11 principios y 7 intuiciones:
+
+| # | Qué espero |
+|---|---|
+| Q-1 | Choques nuevos de a dos: {SIMETRIA, DDE} **solo** cuando L1 = sí; {SIMETRIA, DTE} solo cuando L5 = sí; {SIMETRIA, PPH} solo cuando L3 = no |
+| Q-2 | Aparece **el primer choque de a tres**, {SIMETRIA, MEDIO, I-desvio}, en las 32 lecturas. Ningún otro choque de tres o más |
+| Q-3 | Los 43 choques anteriores siguen todos. Las implicaciones de los principios anteriores no cambian. DESVIO sigue implicando las 7 en las 32 lecturas |
+| Q-4 | Leído así: la regla (3) de Thomson admite el doble efecto, el triple efecto y el principio de Kamm **exactamente en las mismas lecturas** en que estos reproducen las intuiciones (L1 = no, L5 = no y L3 = sí). Su coherencia queda atada a la disputa primaria Kamm–Otsuka sobre el lazo |
