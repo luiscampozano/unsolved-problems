@@ -33,6 +33,8 @@ Argumento:
 - **La lectura dinámica irrestricta** no salva KP (`din_kp_irrestricta_falla`). Solo sobrevive restringida a hechos.
 - **La salida paraconsistente en la LP mínima** no da ignorancia de verdades ordinarias (Z3 más `kp_sin_ignorancia_total`).
 - **La intuicionista no escapa de la idealización** (`idealizacion_venganza`, sin lógica clásica), como sostienen Florio y Murzi.
+- **La cartesiana (Tennant) cae ante Brogaard y Salerno y ante la idealización** (`brogaard_salerno`, `tennant_idealizacion_cartesiana`).
+- **La dinámica cae ante la idealización** si la premisa (2) rige también para lo aprendido por anuncio (`din_idealizacion`).
 
 ## 4. ¿Hay algo de (b)?
 

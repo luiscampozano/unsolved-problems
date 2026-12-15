@@ -16,7 +16,7 @@
 
 \title{La paradoja de la cognoscibilidad de Fitch, formalizada: un mapa verificado por máquina de qué cuesta cada salida}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{Borrador del 14 de diciembre de 2026 (pendiente de auditoría independiente)}
+\date{Versión para auditoría independiente, 14 de diciembre de 2026}
 
 \begin{document}
 \sloppy
@@ -28,7 +28,7 @@
 \end{center}
 
 \begin{abstract}
-Si toda verdad se puede llegar a saber, entonces toda verdad ya es sabida. Esta deducción, publicada por Fitch en 1963 a partir de una sugerencia de Alonzo Church, amenaza a toda teoría que ate la verdad a lo que se puede conocer, desde el antirrealismo de Dummett hasta el constructivismo matemático. Seis décadas después no hay consenso sobre qué premisa abandonar. Aplicamos el método \emph{formalizar para resolver}: escribimos cada premisa y cada salida propuesta como fórmulas con su fuente, verificamos qué se sigue de qué con un demostrador de teoremas (Lean~4, 66 teoremas sin pasos pendientes) y un buscador de modelos (Z3), y clasificamos el desenlace. Resultados principales: (i)~la prueba usa exactamente cinco piezas (distribución del conocimiento, factividad aplicada a ``no se sabe que $p$'', ``lo imposible no es posible'', cognoscibilidad irrestricta y lógica clásica), y cada una es indispensable; (ii)~sin lógica clásica solo se obtiene $p\to\neg\neg\K p$, con una prueba que no usa ningún axioma; (iii)~el contramodelo publicado de Fan (2026) vale en un solo estado, pero hallamos otro que vale en todos; (iv)~la salida paraconsistente no funciona en la Lógica de la Paradoja de tres valores y sí desde cinco; (v)~el contraejemplo de Williamson contra Tennant y la réplica de Tennant son ambos válidos, y la disputa se reduce a qué significa ``consistente''. Reunimos las doce salidas en una matriz de costos con cada celda atada a un teorema. Clasificamos la prueba como resuelta y la elección de salida como una elección entre definiciones igualmente coherentes.
+Si toda verdad se puede llegar a saber, entonces toda verdad ya es sabida. Esta deducción, publicada por Fitch en 1963 a partir de una sugerencia de Alonzo Church, amenaza a toda teoría que ate la verdad a lo que se puede conocer, desde el antirrealismo de Dummett hasta el constructivismo matemático. Seis décadas después no hay consenso sobre qué premisa abandonar. Aplicamos el método \emph{formalizar para resolver}: escribimos cada premisa y cada salida propuesta como fórmulas con su fuente, verificamos qué se sigue de qué con un demostrador de teoremas (Lean~4, 69 teoremas sin pasos pendientes, y los clave repetidos en Isabelle/HOL) y un buscador de modelos (Z3), y clasificamos el desenlace. Resultados principales: (i)~la prueba usa exactamente cinco piezas (distribución del conocimiento, factividad aplicada a ``no se sabe que $p$'', ``lo imposible no es posible'', cognoscibilidad irrestricta y lógica clásica), y cada una es indispensable; (ii)~sin lógica clásica solo se obtiene $p\to\neg\neg\K p$, con una prueba que no usa ningún axioma; (iii)~el contramodelo publicado de Fan (2026) vale en un solo estado, pero hallamos otro que vale en todos; (iv)~la salida paraconsistente no funciona en la Lógica de la Paradoja de tres valores y sí desde cinco; (v)~el contraejemplo de Williamson contra Tennant y la réplica de Tennant son ambos válidos, y la disputa se reduce a qué significa ``consistente''. Reunimos las once salidas propuestas (diez formalizadas) en una matriz de costos con cada celda atada a un teorema. Clasificamos la prueba como resuelta y la elección de salida como una elección entre definiciones igualmente coherentes.
 \end{abstract}
 
 \section{Introducción}
@@ -82,7 +82,7 @@ En la forma de la enciclopedia \cite{sep}, la prueba usa: (A)~$\K(p\wedge q)\vda
 \begin{itemize}
 \item \textbf{Williamson contra Tennant} \cite{williamson2000}: su argumento es válido sin lógica clásica (\file{williamson\_valido}). La réplica de Tennant también: si ``$n$ es par'' es rígida, una de las dos conjunciones nunca es cartesiana (\file{tennant\_replica}). Ambos tienen razón según qué signifique ``cartesiana''.
 \item \textbf{Brogaard y Salerno} \cite{brogaard2002}: su argumento es válido, y la restricción cartesiana no lo bloquea, porque $\K p$ es cartesiana si $p$ lo es (\file{brogaard\_salerno}, \file{kp\_cartesiana\_si\_p}). Alcanza a Dummett si $\K p$ cuenta como básica.
-\item \textbf{Idealización} \cite{florio2009}: válida sin lógica clásica (\file{idealizacion\_venganza}), de modo que la salida intuicionista no la evita. LSK y Fan sí la bloquean, con modelos no triviales.
+\item \textbf{Idealización} \cite{florio2009}: es válida sin lógica clásica (\file{idealizacion\_venganza}), de modo que la salida intuicionista no la evita, y alcanza a Tennant, porque la conjunción en juego es cartesiana (\file{tennant\_idealizacion\_cartesiana}). LSK, Fan, Edgington y Kvanvig la bloquean con modelos no triviales (\file{edg\_idealizacion\_bloqueada}). La dinámica cae si la premisa de Florio y Murzi vale también para lo aprendido por anuncio (\file{din\_idealizacion}).
 \item \textbf{Humberstone} \cite{humberstone1985}: válida con lógica clásica (\file{humberstone}); la restricción de Fan la bloquea (\file{fh\_*}).
 \end{itemize}
 
@@ -93,17 +93,20 @@ Salida & ¿Bloquea Fitch? & Qué abandona & Precio principal verificado\\
 \midrule
 Intuicionista & Sí (con $\neg\forall$) & Lógica clásica & No puede decir $\exists p(p\wedge\neg\K p)$; cae ante la idealización\\
 Paraconsistente & Desde 5 valores & Lógica clásica & En LP (3 valores) toda verdad queda sabida\\
-Cartesiana (Tennant) & Aprox.\ sí; con sintaxis, abierto & Generalidad de KP & Cae ante Brogaard y Salerno; con Williamson, empate por definición\\
+Cartesiana (Tennant) & Aprox.\ sí; con sintaxis, abierto & Generalidad de KP & Cae ante Brogaard y Salerno y ante la idealización; con Williamson, empate por definición\\
 Básica (Dummett) & Sí & Generalidad de KP & Depende de que $\K p$ no sea básica\\
 Estable (LSK) & Sí & Generalidad de KP & Excluye verdades ``posiblemente necesariamente desconocidas''\\
 Dominio (Fan) & Sí, también global & Clausura bajo $\wedge$ & Qué cuenta como proposición\\
 Actualidad / no rigidez & Sí & Lectura simple de $\Diamond\K$ & Conocimiento trivial de lo actual\\
-Dinámica & Solo hechos & KP irrestricta & Equivale a restringir a hechos\\
+Dinámica & Solo hechos & KP irrestricta & Equivale a restringir a hechos; puede caer ante la idealización\\
 Tipos & No (extensional) & Un $\K$ único & Necesita hiperintensionalidad\\
 \bottomrule
 \end{tabular}
 \caption{Resumen de la matriz de costos (versión completa, con cada celda enlazada a su teorema: \file{resultados/matriz.md}).}
 \end{table}
+
+\subsection{Abogado del diablo}
+Para cada salida que cae en alguna prueba buscamos su mejor versión publicada en fuentes abiertas y la volvimos a probar. La versión intuicionista de Williamson (no omnisciencia como $\neg\forall$) salva la paradoja básica, pero no la idealización. La paraconsistente se salva con más valores. Fan se salva con KP global. Dummett se salva si $\K p$ no es básica. Tennant empata con Williamson por definición, pero no tiene réplica, en lo que leímos, ni a Brogaard y Salerno ni a la idealización. Las réplicas posteriores en textos de pago no se pudieron revisar.
 
 \section{Clasificación (interpretación, no teorema)}
 \textbf{La prueba: (a), resuelta.} Es válida y sabemos exactamente qué usa; ninguna salida puede decir que ``tiene un error'' sin negar una de sus cinco piezas.
@@ -112,7 +115,7 @@ Tipos & No (extensional) & Un $\K$ único & Necesita hiperintensionalidad\\
 
 \textbf{Un rastro de (b).} Si la salida de Fan se prefiere a otras, la pregunta pasa a ser qué son las proposiciones y si su dominio está cerrado bajo conjunción. Eso es metafísica, no lógica.
 
-\textbf{Resultados (a) negativos dentro del mapa:} caen la salida por tipos en semántica extensional, la dinámica irrestricta, la paraconsistente en LP mínima y la intuicionista frente a la idealización.
+\textbf{Resultados (a) negativos dentro del mapa:} caen la salida por tipos en semántica extensional, la dinámica irrestricta, la paraconsistente en LP mínima, la intuicionista frente a la idealización y la cartesiana frente a Brogaard y Salerno y a la idealización.
 
 \section{Limitaciones}
 \begin{itemize}

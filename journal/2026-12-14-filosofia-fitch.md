@@ -603,3 +603,21 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   - La razón: la versión algebraica pedía "un agente lo sabe todo **en todo el álgebra**", mientras que el teorema de Lean dice "**en cada mundo**, uno de los dos lo sabe todo". No capturaba la pregunta.
   - **Se descartó y se borró, sin usarla.** La celda se marca "no aplica" con su razón: Humberstone no usa KP y solo prueba la generalidad del diagnóstico de Fan.
 - **Matriz final** (`resultados/matriz.md`): ninguna celda queda en "NV". Cada celda es un teorema verificado, un "no aplica" justificado o un "no formalizable" (capacidad).
+
+## 24. F6 — Abogado del diablo: ¿se probó la mejor versión de cada salida que "cae"?
+
+| Salida que cae en algo | Lo que cae | Mejor versión probada | ¿Se salva? |
+|---|---|---|---|
+| Intuicionista | ∃p (p ∧ ¬Kp); idealización | No omnisciencia como ¬∀ (Williamson, SEP §3.2) y réplica (iv) a Percival | Se salva D1 con ¬∀. La idealización vale **sin** lógica clásica (`idealizacion_venganza`): ninguna versión intuicionista la evita |
+| Paraconsistente | No hay ignorancia en LP de 3 valores | Cadenas de 3 a 9 valores con varios grados de falsedad | Sí, desde 5 valores (`cert_paraconsistente`) |
+| Cartesiana (Tennant) | Williamson (D6); Brogaard y Salerno (D7); idealización (D8) | D6: la réplica de Tennant (2001), formalizada (`tennant_replica`). D7 y D8: no se encontró en fuentes abiertas una réplica que bloquee el argumento | D6: empate por definición (c). D7 y D8: no |
+| Básica (Dummett) | D7 | Kp no cuenta como básica (`dummett_Kp_no_basica`) | Sí, con esa elección (c) |
+| Fan | Su propio modelo vale solo en s | Modelo con KP global (`fanG_*`) | Sí |
+| Dinámica | KP irrestricta; idealización | Restricción a hechos; (2) solo para conocimiento estático | D1 sí, restringida. D8 depende de cómo se lea (2) (declarado) |
+| Tipos | Colapso extensional | Nivel 0 restringido o hiperintensional | Solo convirtiéndose en la salida de Fan [interpretación] |
+| Edgington y Kvanvig | Conocimiento trivial | — | El costo es filosófico, no formal (objeción de Williamson 1987, indirecta) |
+
+**Lo que el abogado del diablo NO pudo hacer (declarado):**
+- Las réplicas publicadas en textos de pago (Tennant 2010, Williamson 2009, el libro de Kvanvig) no se leyeron.
+- Una versión de la salida por capacidad (Fara, Fuhrmann).
+- La versión intuicionista o relevante de la restricción de Tennant (Tennant razona en lógica no clásica). Nuestra prueba con sintaxis es clásica.

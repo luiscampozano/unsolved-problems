@@ -14,7 +14,7 @@
 
 \title{Fitch's knowability paradox, formalized: a machine-verified map of what each way out costs}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{Draft of 14 December 2026 (pending independent audit)}
+\date{Version for independent audit, 14 December 2026}
 
 \begin{document}
 \sloppy
@@ -26,7 +26,7 @@
 \end{center}
 
 \begin{abstract}
-If every truth can be known, then every truth is already known. This deduction, published by Fitch in 1963 from a suggestion by Alonzo Church, threatens every theory that ties truth to what can be known, from Dummett's anti-realism to mathematical constructivism. Six decades later there is no consensus on which premise to give up. We apply the method \emph{formalize to resolve}. Every premise and every proposed way out is written as formulas with their source. A theorem prover (Lean~4, 66 theorems with no pending steps) and a model finder (Z3) verify what follows from what, and the outcome is then classified. Main results: (i)~the proof uses exactly five pieces (distribution of knowledge, factivity applied to ``it is not known that $p$'', ``the impossible is not possible'', unrestricted knowability and classical logic), and each one is indispensable; (ii)~without classical logic one only gets $p\to\neg\neg\K p$, by a proof that uses no axioms; (iii)~Fan's (2026) published countermodel holds at a single state, but we found another that holds at all states; (iv)~the paraconsistent way out fails in three-valued Logic of Paradox and works from five values on; (v)~Williamson's counterexample to Tennant and Tennant's reply are both valid, and the dispute reduces to what ``consistent'' means. We gather the twelve ways out in a cost matrix, with every cell tied to a theorem. We classify the proof as resolved and the choice of way out as a choice between equally coherent definitions.
+If every truth can be known, then every truth is already known. This deduction, published by Fitch in 1963 from a suggestion by Alonzo Church, threatens every theory that ties truth to what can be known, from Dummett's anti-realism to mathematical constructivism. Six decades later there is no consensus on which premise to give up. We apply the method \emph{formalize to resolve}. Every premise and every proposed way out is written as formulas with their source. A theorem prover (Lean~4, 69 theorems with no pending steps, the key ones repeated in Isabelle/HOL) and a model finder (Z3) verify what follows from what, and the outcome is then classified. Main results: (i)~the proof uses exactly five pieces (distribution of knowledge, factivity applied to ``it is not known that $p$'', ``the impossible is not possible'', unrestricted knowability and classical logic), and each one is indispensable; (ii)~without classical logic one only gets $p\to\neg\neg\K p$, by a proof that uses no axioms; (iii)~Fan's (2026) published countermodel holds at a single state, but we found another that holds at all states; (iv)~the paraconsistent way out fails in three-valued Logic of Paradox and works from five values on; (v)~Williamson's counterexample to Tennant and Tennant's reply are both valid, and the dispute reduces to what ``consistent'' means. We gather the eleven proposed ways out (ten of them formalized) in a cost matrix, with every cell tied to a theorem. We classify the proof as resolved and the choice of way out as a choice between equally coherent definitions.
 \end{abstract}
 
 \section{Introduction}
@@ -86,7 +86,7 @@ In the encyclopedia's form \cite{sep} the proof uses: (A)~$\K(p\wedge q)\vdash\K
 \begin{itemize}
 \item \textbf{Williamson against Tennant} \cite{williamson2000}: his argument is valid without classical logic (\file{williamson\_valido}). Tennant's reply is valid too: if ``$n$ is even'' is rigid, one of the two conjunctions is never Cartesian (\file{tennant\_replica}). Both are right, depending on what ``Cartesian'' means.
 \item \textbf{Brogaard and Salerno} \cite{brogaard2002}: their argument is valid, and the Cartesian restriction does not block it, since $\K p$ is Cartesian whenever $p$ is (\file{brogaard\_salerno}, \file{kp\_cartesiana\_si\_p}). It reaches Dummett if $\K p$ counts as basic.
-\item \textbf{Idealization} \cite{florio2009}: valid without classical logic (\file{idealizacion\_venganza}), so the intuitionistic way out does not avoid it. LSK and Fan do block it, with non-trivial models.
+\item \textbf{Idealization} \cite{florio2009}: it is valid without classical logic (\file{idealizacion\_venganza}), so the intuitionistic way out does not avoid it, and it reaches Tennant, because the conjunction at stake is Cartesian (\file{tennant\_idealizacion\_cartesiana}). LSK, Fan, Edgington and Kvanvig block it with non-trivial models (\file{edg\_idealizacion\_bloqueada}). The dynamic way out falls if Florio and Murzi's premise also holds for what is learned by announcement (\file{din\_idealizacion}).
 \item \textbf{Humberstone} \cite{humberstone1985}: valid with classical logic (\file{humberstone}); Fan's restriction blocks it (\file{fh\_*}).
 \end{itemize}
 
@@ -97,17 +97,20 @@ Way out & Blocks Fitch? & Gives up & Main verified price\\
 \midrule
 Intuitionistic & Yes (with $\neg\forall$) & Classical logic & Cannot say $\exists p(p\wedge\neg\K p)$; falls to idealization\\
 Paraconsistent & From 5 values & Classical logic & In LP (3 values) every truth is known\\
-Cartesian (Tennant) & Approx.\ yes; with syntax, open & Generality of KP & Falls to Brogaard and Salerno; with Williamson, a tie by definition\\
+Cartesian (Tennant) & Approx.\ yes; with syntax, open & Generality of KP & Falls to Brogaard and Salerno and to idealization; with Williamson, a tie by definition\\
 Basic (Dummett) & Yes & Generality of KP & Requires that $\K p$ not be basic\\
 Stable (LSK) & Yes & Generality of KP & Excludes ``possibly necessarily unknown'' truths\\
 Domain (Fan) & Yes, also global & Closure under $\wedge$ & What counts as a proposition\\
 Actuality / non-rigidity & Yes & Simple reading of $\Diamond\K$ & Trivial knowledge of the actual\\
-Dynamic & Facts only & Unrestricted KP & Amounts to restricting to facts\\
+Dynamic & Facts only & Unrestricted KP & Amounts to restricting to facts; may fall to idealization\\
 Types & No (extensional) & A single $\K$ & Needs hyperintensionality\\
 \bottomrule
 \end{tabular}
 \caption{Summary of the cost matrix (full version, with every cell linked to its theorem: \file{resultados/matriz.md}).}
 \end{table}
+
+\subsection{Devil's advocate}
+For every way out that fails some test we looked for its best version published in open sources and tested it again. Williamson's intuitionistic version (non-omniscience as $\neg\forall$) survives the basic paradox, but not idealization. The paraconsistent way out survives with more values. Fan survives with global KP. Dummett survives if $\K p$ is not basic. Tennant ties with Williamson by definition but, in what we read, has no reply either to Brogaard and Salerno or to idealization. Later replies in paywalled texts could not be checked.
 
 \section{Classification (interpretation, not a theorem)}
 \textbf{The proof: (a), resolved.} It is valid and we know exactly what it uses; no way out can say it ``has an error'' without denying one of its five pieces.
@@ -116,7 +119,7 @@ Types & No (extensional) & A single $\K$ & Needs hyperintensionality\\
 
 \textbf{A trace of (b).} If Fan's way out is preferred to the others, the question becomes what propositions are and whether their domain is closed under conjunction. That is metaphysics, not logic.
 
-\textbf{Negative (a) results inside the map:} the type-based way out in extensional semantics, the unrestricted dynamic reading, the paraconsistent way out in minimal LP, and the intuitionistic way out against idealization all fail.
+\textbf{Negative (a) results inside the map:} the type-based way out in extensional semantics, the unrestricted dynamic reading, the paraconsistent way out in minimal LP, the intuitionistic way out against idealization, and the Cartesian one against Brogaard and Salerno and against idealization all fail.
 
 \section{Limitations}
 \begin{itemize}
