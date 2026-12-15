@@ -6,8 +6,11 @@ Aquí se separa lo **probado** de lo **interpretado**. Las cifras de la familia 
 
 - **V1. Inmunidad general.** Una agente cuya valoración de cada apuesta es proporcional a Σ μ(w)·n(w,c)·x(w) nunca cae en un Dutch book, en ninguna variante finita (`Ronda2.sin_dutch_book`, `sin_dutch_book_normalizado`).
   - Así valoran **tercio+CDT** y **mitad+EDT-celda**, que valoran exactamente igual (`mitad_edt_igual_tercio_cdt`).
-- **V2. Unicidad en dos mundos.** Cualquier otra ponderación en una celda posible en ambos mundos cae, con solo dos apuestas: una el domingo y otra en esa celda (`unicidad_dos_mundos`).
-  - **Evidencia del caso general:** en la familia A, 41 692 de 41 692 perturbaciones cayeron. **El caso general NO se formalizó.**
+- **V2. Unicidad general** (agregado a las 23:40). En cualquier variante finita, una agente inmune pondera toda experiencia posible en proporción a μ·n (`Unicidad.caracterizacion`).
+  - Cada agente cae exactamente cuando su factor de ponderación varía entre los mundos donde la experiencia es posible (`factor_constante`).
+  - Cruce con Z3 en la familia A: 126 876 comparaciones, 0 discrepancias.
+  - El caso de dos mundos (`unicidad_dos_mundos`) queda como caso particular.
+- **V2b. Distinguibilidad.** Si ninguna experiencia se repite dentro de un mundo, la Regla Mitadista da credibilidad tercerista y EDT-celda decide como CDT (`credibilidad_mitad_igual_tercio`); en el Technicolor da 1/3.
 - **V3. Los otros 7 agentes caen.** Hay libros exactos en Lean (`Libros.lean`).
   - **Lewis cae con las tres reglas de decisión:** CDT, EDT-celda y EDT-simétrica.
   - **mitad+EDT-simétrica cae** en una variante de 6 despertares.
@@ -66,6 +69,8 @@ Aquí se separa lo **probado** de lo **interpretado**. Las cifras de la familia 
 - Briggs (2010) ya había sostenido que la respuesta depende de la teoría de la decisión. Aquí queda probado por máquina, junto con la unicidad de la conducta.
 
 **Condicional (a) a favor de 1/3.** Si se acepta el argumento de simetría de Conitzer (O3), el doble mitadismo también cae y solo queda el tercerismo.
+
+**Y aun sin Conitzer** (V2b): en cuanto algún detalle al azar distingue los despertares, el doble mitadista cree 1/3. Su "1/2" vive solo en la idealización de despertares exactamente idénticos.
 
 **(c) en exactitud y en los problemas hermanos.**
 - En exactitud, la respuesta depende de si se suma o se promedia (V4); es otra cara de la misma elección.
