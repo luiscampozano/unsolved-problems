@@ -621,3 +621,19 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 - Las réplicas publicadas en textos de pago (Tennant 2010, Williamson 2009, el libro de Kvanvig) no se leyeron.
 - Una versión de la salida por capacidad (Fara, Fuhrmann).
 - La versión intuicionista o relevante de la restricción de Tennant (Tennant razona en lógica no clásica). Nuestra prueba con sintaxis es clásica.
+
+## 25. Versión congelada para la auditoría (14-dic-2026, ~20:00)
+
+- **Commit de la versión para auditoría:** `ea9e5123`.
+- **Corrida del workflow 49430565592: las tres partes pasan.**
+  - Lean: 69 teoremas, sin `sorry`.
+  - Z3: todos los scripts.
+  - Isabelle/HOL: Fitch, Teorema 5, Brogaard y Salerno, Williamson; Nitpick halla los dos contramodelos esperados.
+- `reproducir.sh`, en local: "OK: todo reproduce idéntico (69 teoremas revisados, sin sorry)".
+- Paper ES/EN: 7 páginas cada uno, versión para auditoría.
+- Matriz final sin celdas pendientes. Una sola pregunta queda abierta a propósito: Tennant con sintaxis.
+- Prompt de auditoría para Gemini Hydrogen actualizado en el Proyecto: `claude/prompt-gemini-auditoria-fitch.md`.
+- **Siguiente paso (Luis):**
+  1. enviar a Gemini Hydrogen;
+  2. con su informe en Markdown, una sesión corta para la respuesta punto por punto y la versión final;
+  3. la subida a Zenodo la hace otra sesión.
