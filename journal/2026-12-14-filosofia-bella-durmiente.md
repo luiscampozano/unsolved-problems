@@ -476,3 +476,45 @@ Se decide con programación lineal exacta en Z3 (aritmética racional, sin redon
   - 2 monedas con probabilidad de 1/2 o 1/3, y de 1 a 3 despertares por mundo;
   - las mismas etiquetas {a, b, g} y la misma opción "es el primero".
 - **Lo que se mantiene:** mismos agentes, misma definición de Dutch book y mismas hipótesis R1-a, R1-b y R1-c.
+
+### 11.4 Resultados de la familia A y de las líneas 2 y 3 (22:20–23:00)
+
+**Línea 1: Dutch books, familia A pre-registrada (21 146 variantes; 328 con simetría a↔b).** Archivos: `resultados/r1_resumen.md` y `.json`.
+
+| Agente | Variantes donde cae |
+|---|---:|
+| tercio+CDT | **0** |
+| mitad+EDT-celda | **0** |
+| tercio+EDT-celda | 12 470 |
+| tercio+EDT-sim | 12 476 |
+| Lewis+CDT | 12 116 |
+| Lewis+EDT-celda | 17 508 |
+| Lewis+EDT-sim | 17 505 |
+| mitad+CDT | 12 470 |
+| mitad+EDT-sim | 24 |
+
+- **R1-a y R1-b confirmadas.**
+  - El teorema general `Ronda2.sin_dutch_book` (Lean) prueba que ninguna agente que valore con μ·n puede caer, en **cualquier** variante finita.
+  - `mitad_edt_igual_tercio_cdt` prueba que mitad+EDT-celda valora exactamente igual que tercio+CDT.
+- **R1-c confirmada.** Los otros 7 agentes caen. El libro mínimo de cada uno está comprobado de forma exacta en Lean (`Libros.lean`, 7 teoremas, `norm_num`).
+- **Hallazgo:** contra mitad+EDT-sim, el libro mínimo de la familia usa 6 despertares (2 monedas y el aviso de "primer despertar"). La variante de Conitzer usa 8. No sé si esa variante más chica ya está publicada.
+
+**Unicidad (exploratorio, no pre-registrado).**
+- **Prueba de perturbación:** se tomó la conducta μ·n y se alteró en ±10 % el peso de un mundo en una celda. Hubo 41 692 perturbaciones y **todas** cayeron en un Dutch book (`resultados/r1_unicidad.json`).
+- **Lean:** `unicidad_dos_mundos` prueba el caso de dos mundos. Si los pesos de cualquier celda no son proporcionales a μ·n, basta una apuesta el domingo y otra en esa celda para armar el libro.
+- **Caso general:** saldría por dualidad lineal (Farkas). **No se formalizó.**
+
+**Línea 3: exactitud.**
+- `total_minimo_tercerista` y `promedio_minimo_mitad` (Lean, cualquier regla estrictamente propia) generalizan a Kierland y Monton (2005). `brier_estrictamente_propia` lo cumple para Brier.
+- **Dominancia mundo por mundo** (Z3, `resultados/r3_dominancia.json`): ni la credibilidad lewisiana (1/2, 1/4, 1/4) ni la tercerista (1/3, 1/3, 1/3) están dominadas, ni con promedio ni con total. La (1/2, 1/2, 0) sí lo está.
+- **Esto NO coincide con lo que se lee en el resumen de Kim (2022).** Kim usa un axioma más fuerte (dominancia "evidencial inmodesta según el azar actual") que no formalizamos. No se arbitra; queda como diferencia de definiciones.
+
+**Línea 2: problemas hermanos** (`resultados/r2_hermanos.json`). Cada regla paga un costo:
+- **tercio:** el Filósofo Presuntuoso. Da 10¹²/(10¹²+1) a la teoría grande sin hacer ningún experimento.
+- **Lewis:** el Juicio Final (1000/1001 a favor del fin cercano solo por el número de nacimiento) y P⁺(cara) = 2/3.
+- **mitad:** en las dos monedas de Conitzer da 1/3 a "iguales" vea lo que vea, aunque el domingo sabía que es 1/2; eso viola Reflexión. Además no condiciona al oír "es lunes".
+
+**Familia B:**
+- La primera corrida (22:01) tiene un error mío: el nombre del archivo de salida pisa la variable de la familia. Sus resultados no se podrán recoger.
+- **No la cancelé**, porque la regla dice no cancelar sin preguntar; le pregunté a Luis a las 22:45.
+- La corrida corregida quedó en cola detrás, con las mismas 8 máquinas.
