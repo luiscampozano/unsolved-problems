@@ -652,3 +652,25 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
 - **Paper final:** `paper/Campozano_2026_Fitch_formalizada_ES.pdf` y `paper/Campozano_2026_Fitch_formalized_EN.pdf`. Se borraron los PDF de borrador.
 - **Verificación:** corrida de Actions 49451561416 (commit `0ad681d5`): lean, z3 e isabelle en verde.
 - **Siguiente paso:** subida a Zenodo (otra sesión).
+
+## 27. Pre-registro: atacar los dos bordes abiertos (14-dic-2026, 22:25)
+
+Luis pidió atacar los bordes que dejó abiertos la auditoría (C2). Este registro se escribe **antes** de formalizar en Lean. Declaración honesta: la fórmula candidata de la pregunta T1 se me ocurrió razonando, antes de escribir este registro. Lo que queda pre-registrado es qué se va a probar y qué contaría como cada desenlace.
+
+**Texto nuevo leído (fuente abierta):** Tennant, "Is every truth knowable? Reply to Williamson", *Ratio* 14(3), 2001, p. 263 [DIRECTA]. Ahí ϕ es cartesiana si no se deriva ⊥ de Kϕ "modulo any necessarily true propositions" (teoremas). Tennant **no** dice si su propio principio (◇KC), o sus instancias, cuentan entre esas verdades necesarias. Eso da dos lecturas:
+- **Lectura 1:** cartesiana = Kϕ consistente con los teoremas de la lógica base L (sin las instancias de TKP).
+- **Lectura 2:** cartesiana = Kϕ consistente con **todas** las verdades necesarias de la interpretación, incluidas las instancias de TKP (definición autorreferente).
+
+**Preguntas:**
+- **T1:** ¿TKP en lectura 1, más una verdad desconocida, es inconsistente en **todos** los modelos (de cualquier tamaño, infinitos incluidos)?
+- **T2:** ¿TKP en lectura 2, más una verdad desconocida, tiene algún modelo?
+- **P3:** en LP y en cadenas de N valores, con la implicación leída como **material** (¬x ∨ ◇Kx designado) en vez de como orden, ¿hay verdades desconocidas, no contradictorias y contradictorias?
+
+**Qué contaría como cada desenlace:**
+- T1 sí, con prueba en Lean para modelos arbitrarios y un testigo certificado de que la fórmula es cartesiana → la lectura 1 de Tennant queda refutada: (a) negativa.
+- T1 no → se buscará un modelo infinito.
+- T2 sí, con modelo certificado en Lean → la lectura 2 sobrevive.
+- Si T1 sí y T2 sí, el borde se cierra como una bifurcación entre dos lecturas del texto de Tennant. Se argumentará aparte si eso es (c) o si el texto obliga a una de ellas.
+- P3: se reporta lo que salga de Z3 para N = 3..9, con el modelo certificado en Lean.
+
+**Cómputo:** local más una corrida de Actions (máximo 4 máquinas).
