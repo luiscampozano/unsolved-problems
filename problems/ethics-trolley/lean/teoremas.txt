@@ -143,3 +143,8 @@ Tranvia.otsuka_no_implica_9_PPH
 Tranvia.otsuka_no_implica_9_NOIMPONER
 Tranvia.otsuka_no_implica_9_FUERZA
 Tranvia.otsuka_no_implica_9_SIMETRIA
+Tranvia.Intencion.K1
+Tranvia.Intencion.K2_otsuka
+Tranvia.Intencion.K2_kamm
+Tranvia.Intencion.K3_kamm_necesita_suceso
+Tranvia.Intencion.K3_otsuka_basta_sirve

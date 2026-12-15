@@ -649,3 +649,21 @@ Los testigos salen de la enumeración exhaustiva y Lean los comprueba con `decid
 | K-4 | En consecuencia, en el mapa del tranvía: L1 = L5 = no (Kamm) ⇔ grano suceso, y L1 = L5 = sí (Otsuka) ⇔ grano resultado |
 
 Si K-2 falla, la disputa no se reduce al grano y se informa así.
+
+## 26. Resultado de F7: la disputa del lazo depende del grano de las consecuencias
+
+`z3/f7_intencion.py`: enumeración exhaustiva de todas las funciones booleanas de los rasgos y confirmación en Z3 con una función no interpretada, con 0 desacuerdos. También `lean/Tranvia/Intencion.lean`, con 5 teoremas.
+
+- **K-1 ✅** El criterio de Anscombe y Bennett ("actuar para que" = "condición de la acción") contradice el veredicto que **ambos** dan en la fiesta y en seis detrás de uno. Ninguno de los dos puede usarlo.
+- **K-2 ✅** El principio de mitigación con grano "resultado" reproduce **exactamente** a Otsuka en los 4 casos; con grano "suceso" reproduce **exactamente** a Kamm.
+- **K-3 ❌ parcialmente (se informa tal cual):**
+  - A Otsuka le basta el rasgo "sirve": 4 funciones de (sirve, condición) lo reproducen sin ninguna noción de consecuencia.
+  - A Kamm **ninguna** función de (sirve, condición, consecuencia por resultado) lo reproduce, porque puente y lazo quedan indistinguibles. Necesita sí o sí la consecuencia **por suceso**.
+  - Por tanto, la asimetría es esta: la posición de Kamm sobre el lazo descansa en un supuesto adicional y explícito, que el daño evitado se individúa por *cómo* ocurre y no solo por *a quién* le ocurre. La de Otsuka no lo necesita.
+- **K-4 ✅** (por construcción del mapa): L1 = L5 = no ⇔ grano suceso con M; L1 = L5 = sí ⇔ "sirve" basta.
+
+**Interpretación (no verificada):** el problema del tranvía, en este modelo, queda reducido a:
+1. si cuentan las intuiciones de experta en casos sin encuesta;
+2. si las consecuencias de un acto se cuentan **por resultado** (quién muere) o **por suceso** (cómo muere).
+
+La pregunta 2 es de metafísica de los sucesos y de teoría de la acción, no de ética. Además, ahora es asimétrica: quien defienda a Kamm carga con la prueba del grano fino.

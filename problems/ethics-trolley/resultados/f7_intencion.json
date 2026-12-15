@@ -1,0 +1,43 @@
+{
+ "veredictos": {
+  "BEN": {
+   "fiesta": true,
+   "seis": true,
+   "puente": true,
+   "lazo": true
+  },
+  "MIT_resultado": {
+   "fiesta": false,
+   "seis": false,
+   "puente": true,
+   "lazo": true
+  },
+  "MIT_suceso": {
+   "fiesta": false,
+   "seis": false,
+   "puente": true,
+   "lazo": false
+  }
+ },
+ "K-1": true,
+ "K-2": true,
+ "familias": {
+  "sirve+condicion": {
+   "Otsuka": 4,
+   "Kamm": 0
+  },
+  "sirve+condicion+cons_res": {
+   "Otsuka": 64,
+   "Kamm": 0
+  },
+  "sirve+condicion+cons_suc": {
+   "Otsuka": 32,
+   "Kamm": 32
+  },
+  "sirve+condicion+cons_res+cons_suc": {
+   "Otsuka": 8192,
+   "Kamm": 8192
+  }
+ },
+ "desacuerdos_z3": 0
+}

@@ -53,7 +53,7 @@ out += ["/-! ## R-3: con las 9 intuiciones (7 + plataforma y desprendimiento per
         "y las lecturas de Otsuka, ningún principio de los 11 las implica todas -/", ""]
 for X in PRINCIPIOS:
     casos = []
-    for l2, l4 in product([True, False], repeat=2):
+    for l2, l4 in product([False, True], repeat=2):  # mismo orden que `cases l2 <;> cases l4`
         L = (True, l2, False, l4, True)
         _, P = testigo(X, [L], lambda L, P: not nueve(L, P))
         casos.append(f"⟨{fun(P)}, by decide⟩")
@@ -70,4 +70,6 @@ with open(os.path.join(AQUI, "..", "lean", "teoremas.txt"), "a") as f:
     for line in out:
         if line.startswith("theorem "):
             f.write("Tranvia." + line.split()[1] + "\n")
-print(n, "teoremas de robustez generados")
+    for x in ["K1", "K2_otsuka", "K2_kamm", "K3_kamm_necesita_suceso", "K3_otsuka_basta_sirve"]:
+        f.write("Tranvia.Intencion." + x + "\n")
+print(n, "teoremas de robustez generados (+5 de Intencion.lean)")
