@@ -26,6 +26,7 @@ import SleepingBeauty
 #print axioms SleepingBeauty.Ronda2.promedio_minimo_mitad
 #print axioms SleepingBeauty.Ronda2.brier_estrictamente_propia
 #print axioms SleepingBeauty.Ronda2.clasico_total_un_tercio
+#print axioms SleepingBeauty.Ronda2.unicidad_dos_mundos
 #print axioms SleepingBeauty.Libros.libro_tercio_EDT_celda
 #print axioms SleepingBeauty.Libros.libro_tercio_EDT_sim
 #print axioms SleepingBeauty.Libros.libro_lewis_CDT

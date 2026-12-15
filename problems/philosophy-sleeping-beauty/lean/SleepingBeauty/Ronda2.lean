@@ -123,4 +123,30 @@ theorem brier_estrictamente_propia :
 theorem clasico_total_un_tercio :
     (1/2 : ℝ) * 1 / ((1/2) * 1 + (1 - 1/2) * 2) = 1/3 := by norm_num
 
+
+/-! ## Unicidad (dos mundos): cualquier otra forma de apostar cae
+
+Si en alguna experiencia `c`, posible en los dos mundos, la agente pondera las apuestas con pesos
+`(a1, a2)` NO proporcionales a `(μ1·n1, μ2·n2)`, existe un Dutch book que usa solo una apuesta el
+domingo y una en `c`. Junto con `sin_dutch_book`, la conducta de apuesta μ·n queda caracterizada
+como la única inmune en variantes de dos mundos. (El caso general sale por dualidad lineal; no se
+formalizó. En la familia A, 41 692 perturbaciones de μ·n cayeron todas: `resultados/r1_unicidad.json`.) -/
+theorem unicidad_dos_mundos (μ1 μ2 n1 n2 a1 a2 : ℝ) (h1 : 0 < μ1) (h2 : 0 < μ2)
+    (hn1 : 0 < n1) (hn2 : 0 < n2) (hdist : a1 * (μ2 * n2) ≠ a2 * (μ1 * n1)) :
+    ∃ α β y1 y2 : ℝ, 0 ≤ a1 * α + a2 * β ∧ 0 ≤ μ1 * y1 + μ2 * y2 ∧
+      n1 * α + y1 ≤ -1 ∧ n2 * β + y2 ≤ -1 := by
+  set D := μ1 * n1 * a2 - μ2 * n2 * a1 with hD
+  have hD0 : D ≠ 0 := by intro h; apply hdist; linarith
+  -- apuesta en c: (α, β) = t·(a2, -a1), de valor 0 para la agente; t elegido para que el
+  -- domingo sea aceptable
+  set t := -(μ1 + μ2) / D with ht
+  refine ⟨t * a2, -(t * a1), -(n1 * (t * a2)) - 1, -(n2 * (-(t * a1))) - 1, ?_, ?_, ?_, ?_⟩
+  · nlinarith
+  · have e : μ1 * (-(n1 * (t * a2)) - 1) + μ2 * (-(n2 * (-(t * a1))) - 1)
+        = -(t * D) - (μ1 + μ2) := by rw [hD]; ring
+    have e2 : t * D = -(μ1 + μ2) := by rw [ht]; field_simp
+    rw [e, e2]; linarith
+  · linarith
+  · linarith
+
 end SleepingBeauty.Ronda2
