@@ -19,3 +19,17 @@ import SleepingBeauty
 #print axioms SleepingBeauty.lewis_sin_cond_d_coherente
 #print axioms SleepingBeauty.doble_mitad_coherente
 #print axioms SleepingBeauty.luna_nucleo
+#print axioms SleepingBeauty.Ronda2.sin_dutch_book
+#print axioms SleepingBeauty.Ronda2.sin_dutch_book_normalizado
+#print axioms SleepingBeauty.Ronda2.mitad_edt_igual_tercio_cdt
+#print axioms SleepingBeauty.Ronda2.total_minimo_tercerista
+#print axioms SleepingBeauty.Ronda2.promedio_minimo_mitad
+#print axioms SleepingBeauty.Ronda2.brier_estrictamente_propia
+#print axioms SleepingBeauty.Ronda2.clasico_total_un_tercio
+#print axioms SleepingBeauty.Libros.libro_tercio_EDT_celda
+#print axioms SleepingBeauty.Libros.libro_tercio_EDT_sim
+#print axioms SleepingBeauty.Libros.libro_lewis_CDT
+#print axioms SleepingBeauty.Libros.libro_lewis_EDT_celda
+#print axioms SleepingBeauty.Libros.libro_lewis_EDT_sim
+#print axioms SleepingBeauty.Libros.libro_mitad_CDT
+#print axioms SleepingBeauty.Libros.libro_mitad_EDT_sim

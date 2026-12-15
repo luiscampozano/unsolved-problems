@@ -1,0 +1,34 @@
+{
+ "credibilidades": {
+  "Filósofo Presuntuoso, P(teoría grande), k=10^12": {
+   "tercio": "1000000000000/1000000000001",
+   "lewis": "1/2",
+   "mitad": "1/2"
+  },
+  "Juicio Final, P(humanidad pequeña), factor 1000": {
+   "tercio": "1/2",
+   "lewis": "1000/1001",
+   "mitad": "1/2"
+  },
+  "Dos monedas de Conitzer, P(iguales | veo cara)": {
+   "tercio": "1/2",
+   "lewis": "1/2",
+   "mitad": "1/3"
+  },
+  "Bella original, P+(cara) tras \"es lunes\"": {
+   "tercio": "1/2",
+   "lewis": "2/3",
+   "mitad": "1/2"
+  },
+  "Bella original, P(cara) al despertar": {
+   "tercio": "1/3",
+   "lewis": "1/2",
+   "mitad": "1/2"
+  }
+ },
+ "costo_de_cada_regla": {
+  "tercio": "Filósofo Presuntuoso: casi certeza en la teoría grande sin ningún experimento",
+  "lewis": "Juicio Final: 1000/1001 a favor del fin cercano solo por el número de nacimiento; y P+(cara) = 2/3 tras \"es lunes\"",
+  "mitad": "Dos monedas: 1/3 a \"iguales\" sea cual sea la cara que vea, aunque el domingo sabía que es 1/2 (viola Reflexión); y no condicionaliza al saber \"es lunes\""
+ }
+}

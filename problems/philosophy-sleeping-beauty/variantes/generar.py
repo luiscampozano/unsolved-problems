@@ -54,11 +54,11 @@ def familia_B():
                 yield [(ch[i], con_info(ss[i], info)) for i in range(4)]
 
 
-def main(frag, total, nombre='A'):
+def main(frag, total, familia_nombre='A'):
     vistos, res = set(), {f'{r}+{d}': {'caidas': 0, 'ejemplo': None} for r, d in M.AGENTES}
     nsim = 0
     nvar, t0 = 0, time.time()
-    for v in familia(nombre):
+    for v in familia(familia_nombre):
         k = clave(v)
         h = int(hashlib.sha256(repr(k).encode()).hexdigest(), 16) % total
         if h != frag or k in vistos:
@@ -82,8 +82,8 @@ def main(frag, total, nombre='A'):
                     assert M.verificar_libro(v, a, libro), (v, a)
                     r['ejemplo'] = {'tamano': tam, 'variante': [[str(ch), [list(d) for d in desp]] for ch, desp in v], 'libro': libro}
     os.makedirs(os.path.join(AQUI, '..', 'resultados', 'variantes'), exist_ok=True)
-    out = {'familia': nombre, 'fragmento': frag, 'total': total, 'variantes': nvar, 'simetricas': nsim, 'segundos': round(time.time() - t0), 'agentes': res}
-    json.dump(out, open(os.path.join(AQUI, '..', 'resultados', 'variantes', f'{nombre}_frag_{frag}.json'), 'w'), indent=1, ensure_ascii=False)
+    out = {'familia': familia_nombre, 'fragmento': frag, 'total': total, 'variantes': nvar, 'simetricas': nsim, 'segundos': round(time.time() - t0), 'agentes': res}
+    json.dump(out, open(os.path.join(AQUI, '..', 'resultados', 'variantes', f'{familia_nombre}_frag_{frag}.json'), 'w'), indent=1, ensure_ascii=False)
     print(json.dumps({k: v['caidas'] for k, v in res.items()}), nvar, 'variantes', out['segundos'], 's')
 
 
