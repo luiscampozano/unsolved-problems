@@ -12,3 +12,5 @@ import Fitch.Cierre
 import Fitch.TennantSintactico
 import Fitch.ParaconsistenteMaterial
 import Fitch.LPMaterial
+import Fitch.TennantIntuicionista
+import Fitch.Semilla

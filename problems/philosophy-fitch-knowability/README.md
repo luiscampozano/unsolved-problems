@@ -18,6 +18,8 @@ Autor: Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Diario: `journal/20
 6. **Tennant con sintaxis: resuelto en dos lecturas (§27).** Tennant (2001, p. 263) define "cartesiana" como "saberla no lleva a contradicción módulo verdades necesarias".
    - Si esas verdades son solo las de la lógica base, la fórmula (p ∧ ¬Kp) ∨ ◇(p ∧ ¬◇Kp) es cartesiana e impide toda verdad desconocida, en modelos de cualquier tamaño y sin lógica clásica. La restricción cae.
    - Si incluyen el propio principio de Tennant, hay un modelo consistente y la restricción sobrevive, a cambio de una definición autorreferente.
+   - Las dos lecturas valen igual en lógica intuicionista (§29).
+   - **Patrón general (§29):** una restricción cuyo criterio se juzga con una lógica más débil que la que su propio principio genera deja pasar una "semilla disfrazada". Para salvarse, la base tiene que incluir la cognoscibilidad de cada fórmula cartesiana; el parche atómico no basta. LSK y Fan son inmunes porque juzgan su criterio dentro del modelo.
 7. **Venganzas:**
    - Brogaard y Salerno, válido: la restricción cartesiana no lo bloquea;
    - idealización, válida sin lógica clásica: LSK y Fan la bloquean;

@@ -78,3 +78,19 @@
 'Fitch.LPMaterial.lp_material_sin_verdad_desconocida' depends on axioms: [propext, Quot.sound]
 'Fitch.ParaconsistenteMaterial.M1.cert' depends on axioms: [propext]
 'Fitch.ParaconsistenteMaterial.M2.cert' depends on axioms: [propext]
+'Fitch.TennantIntuicionista.colapso_intuicionista' does not depend on any axioms
+'Fitch.TennantIntuicionista.fuerza_discreto' does not depend on any axioms
+'Fitch.TennantIntuicionista.discreto_es_IK' does not depend on any axioms
+'Fitch.TennantIntuicionista.psi_cartesiana_int' depends on axioms: [propext, Quot.sound]
+'Fitch.TennantIntuicionista.psi_en_moore_int' depends on axioms: [propext, Quot.sound]
+'Fitch.TennantIntuicionista.lectura2_intuicionista' does not depend on any axioms
+'Fitch.Semilla.semilla_caracterizacion' does not depend on any axioms
+'Fitch.Semilla.semilla_cart_de_theta' does not depend on any axioms
+'Fitch.Semilla.semilla_necesaria' does not depend on any axioms
+'Fitch.Semilla.testigo1_en_C1' does not depend on any axioms
+'Fitch.Semilla.testigo1_theta' does not depend on any axioms
+'Fitch.Semilla.negp_cart_C1' does not depend on any axioms
+'Fitch.Semilla.parche_atomico' does not depend on any axioms
+'Fitch.Semilla.inmunidad' does not depend on any axioms
+'Fitch.Semilla.lsk_inmune' does not depend on any axioms
+'Fitch.Semilla.fan_inmune' depends on axioms: [propext]
