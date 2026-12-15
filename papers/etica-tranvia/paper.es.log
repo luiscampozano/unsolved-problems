@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  14 DEC 2026 22:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  14 DEC 2026 22:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -530,42 +530,42 @@ File: fig1_es.pdf Graphic file (type pdf)
 Package pdftex.def Info: fig1_es.pdf  used on input line 189.
 (pdftex.def)             Requested size: 472.03123pt x 274.2956pt.
  [4] [5 <./fig1_es.pdf>] [6]
-Underfull \hbox (badness 10000) in paragraph at lines 321--324
+Underfull \hbox (badness 10000) in paragraph at lines 329--332
 []\T1/lmr/bx/n/10.95 En Lean 4, \T1/lmr/m/n/10.95 pares de choques elegi-dos a 
 mano en cinco ca-sos (repos-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 321--324
+Underfull \hbox (badness 10000) in paragraph at lines 329--332
 \T1/lmr/m/n/10.95 i-to-rio \T1/lmtt/m/n/10.95 marcodelpin/tollens\T1/lmr/m/n/10
 .95 ) y un marco causal con varias lec-turas
  []
 
 [7]
-Underfull \hbox (badness 5288) in paragraph at lines 349--351
+Underfull \hbox (badness 5288) in paragraph at lines 357--359
 []\T1/lmr/m/n/10.95 Thomson, J.J. (1985). The trol-ley prob-lem. \T1/lmr/m/it/1
 0.95 Yale Law Jour-nal \T1/lmr/m/n/10.95 94: 1395--1415.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--359
+Underfull \hbox (badness 10000) in paragraph at lines 364--367
 []\T1/lmr/m/n/10.95 Kamm, F.M. (2007). \T1/lmr/m/it/10.95 In-tri-cate Ethics\T1
 /lmr/m/n/10.95 . Ox-ford Uni-ver-sity Press.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--359
+Underfull \hbox (badness 10000) in paragraph at lines 364--367
 \T1/lmr/m/n/10.95 Ex-tracto abierto de los caps. 1 y 4 (MIT): wmit-pages-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--359
+Underfull \hbox (badness 10000) in paragraph at lines 364--367
 \T1/lmr/m/n/10.95 prod.s3.amazonaws.com/wp-content/uploads/sites/283/2022/06/12
 154733/kamm4.pdf.
  []
 
 [8]
-Underfull \hbox (badness 5091) in paragraph at lines 378--380
+Underfull \hbox (badness 5091) in paragraph at lines 386--388
 []\T1/lmr/m/n/10.95 Pereira, L.M. y Saptaw-i-jaya, A. (2016). \T1/lmr/m/it/10.9
 5 Pro-gram-ming Ma-chine Ethics\T1/lmr/m/n/10.95 . Springer.
  []
@@ -579,8 +579,8 @@ Package rerunfilecheck Info: File `paper.es.out' has not changed.
 (rerunfilecheck)             Checksum: 0EE80A267E5D7C7CBBC2B11CE066A6A6;4205.
  ) 
 Here is how much of TeX's memory you used:
- 10837 strings out of 476106
- 163872 string characters out of 5793932
+ 10838 strings out of 476106
+ 163882 string characters out of 5793932
  1937975 words of memory out of 5000000
  32615 multiletter control sequences out of 15000+600000
  628586 words of font info for 90 fonts, out of 8000000 for 9000
@@ -593,10 +593,10 @@ public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/sha
 re/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/l
 m/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf
 /fonts/type1/public/lm/lmtt10.pfb>
-Output written on paper.es.pdf (9 pages, 298276 bytes).
+Output written on paper.es.pdf (9 pages, 298944 bytes).
 PDF statistics:
- 359 PDF objects out of 1000 (max. 8388607)
- 268 compressed objects within 3 object streams
- 58 named destinations out of 1000 (max. 500000)
+ 360 PDF objects out of 1000 (max. 8388607)
+ 269 compressed objects within 3 object streams
+ 59 named destinations out of 1000 (max. 500000)
  150 words of extra memory for PDF output out of 10000 (max. 10000000)
 

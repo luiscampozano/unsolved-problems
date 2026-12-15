@@ -37,7 +37,7 @@ canonical cases. We used three independent encodings: Python, the Z3 solver and 
 computed \emph{all} minimal conflicts and all maximal coherent positions under 32 readings of the disputed
 features.
 
-\textbf{Results} (machine-verified: 150 theorems in Lean):
+\textbf{Results} (machine-verified: 155 theorems in Lean):
 \begin{itemize}
 \item There are 47 minimal conflicts: 46 are pairs and one is a triad, which appears when Thomson's symmetry rule for the loop is formalized.
 \item \textbf{The cost of each position is exact.} Consequentialism gives up exactly the footbridge and the
@@ -128,7 +128,7 @@ forbidden (the footbridge one flagged as disputed); and the ordering.
   nothing more can be added.
 \item \textbf{Three encodings.} Python and Z3 \cite{z3} agree with 0 disagreements. Lean~4 \cite{lean4,mathlib}
   certifies each conflict with a proof, each position with an explicit example and the entailments of the main
-  principles: 150 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
+  principles: 155 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
 \item \textbf{Pre-registration.} Before computing, the public log recorded what we expected and what would count
   as each outcome. Each addendum was also recorded before its computation.
 \end{enumerate}
@@ -259,6 +259,14 @@ Z3 and in Lean:
   counts as \emph{another} harm than that of not acting (the same five hit head-on). Kamm says so in her note 13:
   even if the trolley returns to its starting point, it is ``a second problem''.
 \end{itemize}
+\paragraph{Which grain is coherent?} The event grain admits several finenesses. We test three: outcome
+(who dies), trajectory (also by which route the threat arrives) and history (the whole causal history, including
+the act itself), and add Kamm's perfect circle (note 13): the trolley goes round and returns head-on to its
+starting point. With the history grain, M declares every effect of every act unintended, contradicting the
+footbridge verdict both authors share. With the trajectory grain, M reproduces Kamm on all five cases; we prove in
+Lean that it is the \emph{only} one of the three that does. The outcome grain reproduces Otsuka. The open question
+is thus: is the route of the threat part of the identity of the harm?
+
 So the second question in the previous table reduces to another: are an act's consequences counted by outcome or by
 event? That is a question for the metaphysics of events and the theory of action, not for ethics.
 

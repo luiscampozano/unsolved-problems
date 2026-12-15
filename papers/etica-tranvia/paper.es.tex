@@ -41,7 +41,7 @@ sobre 12 casos canónicos. Usamos tres codificaciones independientes: Python, el
 demostraciones Lean~4. Calculamos \emph{todos} los choques mínimos y todas las posiciones coherentes máximas en 32
 lecturas de los rasgos discutidos.
 
-\textbf{Resultados} (verificados por máquina: 150 teoremas en Lean):
+\textbf{Resultados} (verificados por máquina: 155 teoremas en Lean):
 \begin{itemize}
 \item Hay 47 choques mínimos: 46 son pares y uno es una tríada, que aparece al formalizar la regla de simetría de Thomson sobre el lazo.
 \item \textbf{El costo de cada postura es exacto.} El consecuencialismo pierde exactamente el puente y el
@@ -136,7 +136,7 @@ prohibidos (la del puente, marcada como disputada); y el orden.
   que ya no se puede añadir nada.
 \item \textbf{Tres codificaciones.} Python y Z3 \cite{z3} coinciden con 0 desacuerdos. Lean~4 \cite{lean4,mathlib}
   certifica cada choque con una prueba, cada posición con un ejemplo explícito y las implicaciones de los
-  principios principales: 150 teoremas, sin huecos (\lean{sorry}) y solo con los axiomas estándar.
+  principios principales: 155 teoremas, sin huecos (\lean{sorry}) y solo con los axiomas estándar.
 \item \textbf{Pre-registro.} Antes de calcular, el diario público fijó qué esperábamos y qué contaría como cada
   salida. Cada adenda también se registró antes de su cálculo.
 \end{enumerate}
@@ -267,6 +267,14 @@ con confirmación en Z3 y en Lean:
   detrás) cuenta como \emph{otro} daño que el de no actuar (los mismos cinco golpeados de frente). Kamm lo afirma
   en su nota 13: aun si el tranvía vuelve al punto de partida, es ``un segundo problema''.
 \end{itemize}
+\paragraph{¿Qué grano es coherente?} El grano ``suceso'' admite varias finuras. Probamos tres: resultado
+(quién muere), trayectoria (también por qué recorrido llega la amenaza) e historia (toda la historia causal,
+incluido el propio acto), y añadimos el círculo perfecto de Kamm (nota 13): el tranvía da la vuelta y vuelve de
+frente al punto de partida. Con grano historia, M declara no buscado todo efecto de todo acto, y contradice el
+veredicto del puente que ambos autores comparten. Con grano trayectoria, M reproduce a Kamm en los cinco casos;
+probamos en Lean que es el \emph{único} de los tres que lo hace. Con grano resultado reproduce a Otsuka. La
+pregunta abierta queda así: ¿el recorrido de la amenaza es parte de la identidad del daño?
+
 Así, la segunda pregunta de la Tabla anterior se reduce a otra: ¿las consecuencias de un acto se cuentan por
 resultado o por suceso? Es una pregunta de metafísica de los sucesos y de teoría de la acción, no de ética.
 

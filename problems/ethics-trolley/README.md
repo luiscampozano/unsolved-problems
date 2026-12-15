@@ -2,7 +2,7 @@
 
 **Estado (2026-12-14):** F0–F7 hechas; falta la auditoría de Gemini Hydrogen y el paper.
 - **Mapa completo verificado por máquina** (12 casos, 11 principios, 7 intuiciones, 32 lecturas): 47 choques mínimos (46 pares y una tríada) y 16 posiciones coherentes máximas.
-- **Verificación:** Python, Z3 y Lean coinciden; **150 teoremas en Lean sin `sorry`**.
+- **Verificación:** Python, Z3 y Lean coinciden; **155 teoremas en Lean sin `sorry`**.
 - **Hallazgo:** el principio de desvío de Thomson (1985) **implica** las 7 intuiciones en todas las lecturas. El doble efecto, el triple efecto y el daño permisible de Kamm también, pero solo con una lectura concreta del lazo o de los casos dudosos.
 - **Lo que los separa:** solo casos sin datos de encuesta (lazo con avalancha, trampilla, camión, desprendimiento y plataforma).
 

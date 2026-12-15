@@ -696,3 +696,23 @@ Dos fallos de CI previos, corregidos:
 | G-3 | Entre los tres granos, el de Kamm es el **único intermedio** que funciona: ni el más grueso ni el más fino reproducen sus 5 veredictos |
 
 **Consecuencia esperada:** la pregunta 2 se estrecha a esto: ¿la identidad de un daño depende del recorrido de la amenaza? Kamm: sí. Otsuka: no hace falta.
+
+## 29. Resultado de F8: el grano de Kamm es el único intermedio coherente
+
+`z3/f8_granos.py` (Python y Z3, 0 desacuerdos) y `Tranvia.Granos` en Lean. La CI 49455312477 está en verde con **155 teoremas**.
+
+| Grano | Fiesta | Seis | Puente | Lazo | Círculo | ¿Reproduce a…? |
+|---|---|---|---|---|---|---|
+| resultado | no | no | sí | sí | sí | Otsuka |
+| trayectoria | no | no | sí | no | no | **Kamm (los 5)** |
+| historia | no | no | **no** | no | no | a nadie: contradice el puente, que ambos juzgan igual |
+
+- **G-1 ✅** Con el grano más fino, M vuelve "no buscado" todo efecto de todo acto: el doble efecto queda vacío y el puente pasa a permitido.
+- **G-2 ✅** Trayectoria reproduce a Kamm, incluido el círculo perfecto; resultado reproduce a Otsuka.
+- **G-3 ✅** Para Kamm, trayectoria es el único de los tres granos que funciona (teorema `G3`, un "si y solo si").
+
+**Interpretación (no verificada):** la pregunta 2 se estrecha una vez más. Ya no es "¿por resultado o por suceso?", sino esta: **¿el recorrido de la amenaza es parte de la identidad del daño?**
+- Kamm necesita que sí, y además exactamente ese nivel: ni más grueso ni más fino.
+- Otsuka necesita que no.
+
+Para la planta: es como preguntar si una fuga es "la misma fuga" cuando el fluido llega al mismo tanque, pero por otra tubería.
