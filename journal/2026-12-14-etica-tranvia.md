@@ -667,3 +667,11 @@ Si K-2 falla, la disputa no se reduce al grano y se informa así.
 2. si las consecuencias de un acto se cuentan **por resultado** (quién muere) o **por suceso** (cómo muere).
 
 La pregunta 2 es de metafísica de los sucesos y de teoría de la acción, no de ética. Además, ahora es asimétrica: quien defienda a Kamm carga con la prueba del grano fino.
+
+## 27. Verificación (22:45)
+
+La CI 49454123249 está en verde: **150 teoremas en Lean** (122 con los axiomas estándar y 28 sin ningún axioma), sin `sorry`. Incluye `Robustez.lean` (R-1 y R-3) e `Intencion.lean` (K-1 a K-3).
+
+Dos fallos de CI previos, corregidos:
+- el orden de los testigos frente a `cases`;
+- la derivación de `Fintype`.

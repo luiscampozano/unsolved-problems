@@ -37,7 +37,7 @@ canonical cases. We used three independent encodings: Python, the Z3 solver and 
 computed \emph{all} minimal conflicts and all maximal coherent positions under 32 readings of the disputed
 features.
 
-\textbf{Results} (machine-verified: 124 theorems in Lean):
+\textbf{Results} (machine-verified: 150 theorems in Lean):
 \begin{itemize}
 \item There are 47 minimal conflicts: 46 are pairs and one is a triad, which appears when Thomson's symmetry rule for the loop is formalized.
 \item \textbf{The cost of each position is exact.} Consequentialism gives up exactly the footbridge and the
@@ -128,7 +128,7 @@ forbidden (the footbridge one flagged as disputed); and the ordering.
   nothing more can be added.
 \item \textbf{Three encodings.} Python and Z3 \cite{z3} agree with 0 disagreements. Lean~4 \cite{lean4,mathlib}
   certifies each conflict with a proof, each position with an explicit example and the entailments of the main
-  principles: 124 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
+  principles: 150 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
 \item \textbf{Pre-registration.} Before computing, the public log recorded what we expected and what would count
   as each outcome. Each addendum was also recorded before its computation.
 \end{enumerate}

@@ -2,7 +2,7 @@
 
 **Estado (2026-12-14):** F0–F7 hechas; falta la auditoría de Gemini Hydrogen y el paper.
 - **Mapa completo verificado por máquina** (12 casos, 11 principios, 7 intuiciones, 32 lecturas): 47 choques mínimos (46 pares y una tríada) y 16 posiciones coherentes máximas.
-- **Verificación:** Python, Z3 y Lean coinciden; **124 teoremas en Lean sin `sorry`**.
+- **Verificación:** Python, Z3 y Lean coinciden; **150 teoremas en Lean sin `sorry`**.
 - **Hallazgo:** el principio de desvío de Thomson (1985) **implica** las 7 intuiciones en todas las lecturas. El doble efecto, el triple efecto y el daño permisible de Kamm también, pero solo con una lectura concreta del lazo o de los casos dudosos.
 - **Lo que los separa:** solo casos sin datos de encuesta (lazo con avalancha, trampilla, camión, desprendimiento y plataforma).
 
@@ -28,4 +28,4 @@ Diario: [`journal/2026-12-14-etica-tranvia.md`](../../journal/2026-12-14-etica-t
 | `lean/` | Certificación |
 
 **Autor:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). El papel de Claude y Gemini Hydrogen se declarará en el paper.
-- **Criterio de robustez (F6, diario §22–23):** el principio de Thomson (1985) es el único que implica las 7 intuiciones en las 32 lecturas. Con las dos intuiciones de experta de Kamm, la elección queda atada a dos preguntas: si esas intuiciones cuentan, y si Kamm u Otsuka tienen razón sobre el lazo. Verificado en Python y Z3; todavía no en Lean.
+- **Criterio de robustez (F6, diario §22–23):** el principio de Thomson (1985) es el único que implica las 7 intuiciones en las 32 lecturas. Con las dos intuiciones de experta de Kamm, la elección queda atada a dos preguntas: si esas intuiciones cuentan, y si Kamm u Otsuka tienen razón sobre el lazo. Verificado en Python, Z3 y Lean. **F7 (diario §25–26):** la disputa Kamm–Otsuka sobre el lazo equivale a contar las consecuencias por resultado (Otsuka) o por suceso (Kamm, que necesita ese supuesto extra).
