@@ -51,7 +51,6 @@ Argumento:
   - sí las hay desde 5 valores (`ParaconsistenteMaterial.M1.cert`);
   - en LP sí hay verdades desconocidas contradictorias (gluts) (`ParaconsistenteMaterial.M2.cert`), lo que coincide con la propuesta de Beall de tratar la oración de Fitch como un glut.
   - El descarte ya no depende de la lectura de la implicación.
-- El descarte de la paraconsistente en LP mínima depende de leer la implicación como el orden del álgebra.
 
 ## 4. ¿Hay algo de (b)?
 

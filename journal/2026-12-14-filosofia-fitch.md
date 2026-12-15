@@ -746,3 +746,16 @@ Luego se revisará, salida por salida, si su criterio admite la semilla en sus m
 **Queda sin estudiar:** la iteración C₀, C₁ = modelos de TKP_{C₀}, C₂, … y si converge a la lectura 2.
 
 **Siguiente paso:** segunda auditoría de Gemini de F17–F22.
+
+## 31. Segunda auditoría de Gemini y versión final (14-dic-2026, ~23:00)
+
+- **Informe** en `auditoria/2026-12-14-gemini-hydrogen-2.md`, sobre el commit `9d1518c0`:
+  - F17–F22: 6 de 6 correctas (F18 con un matiz de alcance);
+  - reproducción determinista con 96 teoremas;
+  - dos sabotajes nuevos (K total en el testigo de F17; ◇ vacía en `testigo1`), ambos detectados.
+- **Respuesta** en `auditoria/RESPUESTA-2.md`:
+  - se eliminó la línea residual de `textos/clasificacion.md`;
+  - se aclaró en el paper (ES/EN) el alcance de `Cartesiana2`;
+  - el párrafo de contribuciones menciona las dos auditorías.
+- **Novedad:** Gemini no encontró la semilla ni su caracterización en fuentes abiertas; Nunley (2011) y Hand y Kvanvig (1999) son de pago y ninguno de los dos pudo revisarlos.
+- **Estado:** listo para Zenodo (otra sesión).

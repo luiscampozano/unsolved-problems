@@ -6,7 +6,8 @@ Autor: Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Diario: `journal/20
 - paper final en español y en inglés (`paper/`);
 - auditada por Gemini Hydrogen (15 correctas, 3 dudosas, 0 incorrectas); respuesta en `auditoria/RESPUESTA.md`;
 - Isabelle/HOL confirma los resultados clave (corrida 49427525979);
-- §27 (después de la auditoría): se cerraron los dos bordes abiertos (Tennant sintáctico y LP con implicación material). Esos resultados necesitan una segunda auditoría de Gemini antes de subir a Zenodo.
+- §27–§30: se cerraron los bordes abiertos (Tennant sintáctico en dos lecturas, versión intuicionista, semilla general, LP con implicación material). Segunda auditoría de Gemini: 6 de 6 correctas; respuesta en `auditoria/RESPUESTA-2.md`;
+- lista para Zenodo (la subida la hace otra sesión).
 
 ## Resultados principales (cada uno con su teorema; ver `GUIA-AUDITORIA.md`)
 
