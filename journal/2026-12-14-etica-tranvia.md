@@ -604,3 +604,48 @@ Pendiente honesto: R-1 a R-3 están verificadas en Python y Z3, **todavía no en
 - **R-1 (parte positiva) y R-2** ya estaban en Lean: `implica_DESVIO` y `veredicto_DESVIO_{plataforma,desprendimiento}_F`.
 
 Los testigos salen de la enumeración exhaustiva y Lean los comprueba con `decide`.
+
+## 25. ADENDA AL PRE-REGISTRO (22:25): Kamm frente a Otsuka sobre el lazo
+
+**Idea:** no decidir quién tiene razón, sino encontrar **de qué supuesto exacto depende** la diferencia. Los dos comparten un principio, y por eso se puede comparar.
+
+**Principio compartido (M, "mitigación"):** no se actúa "para que" ocurra un efecto cuyo único papel es evitar las malas consecuencias del propio acto.
+- Otsuka 2008, caso *Six Behind One* y n. 25: "one does not do something in order to mitigate the bad consequences of the doing of that very thing".
+- Kamm 2007, §III, *Party Case*: el anfitrión da la fiesta "porque" los amigos ayudarán a limpiar, no "para que" lo hagan.
+
+**Casos de prueba**, todos de los textos primarios del extracto MIT:
+- fiesta (Kamm, §III);
+- seis detrás de uno (Otsuka);
+- puente (ambos);
+- lazo (Kamm, §II y §IX; Otsuka; Thomson 2015).
+
+**Rasgos de cada caso.** e es el efecto en disputa (en el lazo, que el tranvía golpee al uno).
+- `sirve`: sin e, la meta del agente fracasa. La meta es salvar a los cinco, como fija Otsuka en la n. 26.
+- `condicion`: el agente no actuaría si creyera que e no ocurrirá.
+- `consecuencia_g`: el daño que e evita, es decir, lo que pasaría con el acto pero sin e, es una consecuencia contrafáctica del acto. Eso significa que no ocurre si no se actúa, comparando con el **grano g**:
+  - **grano resultado:** se compara solo quién muere;
+  - **grano suceso:** se compara también cómo muere. Por ejemplo, los cinco golpeados por detrás tras el lazo no es lo mismo que golpeados de frente. Kamm, n. 13: aun si el tranvía vuelve en círculo perfecto al punto A, es "a second problem that arises from what we did".
+
+**Criterios candidatos de "actuar para que e":**
+- BEN (Anscombe y Bennett, citados y rechazados por Kamm, §III): `condicion`.
+- MIT_g: `sirve ∧ ¬consecuencia_g`, para g en {resultado, suceso}.
+
+**Veredictos textuales que cada criterio debe reproducir:**
+
+| Caso | Veredicto | Fuente |
+|---|---|---|
+| fiesta | no | Kamm; Otsuka n. 25 |
+| seis detrás de uno | no | Otsuka |
+| puente | sí | ambos |
+| lazo | no según Kamm, sí según Otsuka | — |
+
+**Predicciones [NO VERIFICADO]:**
+
+| # | Qué espero |
+|---|---|
+| K-1 | BEN contradice los veredictos **compartidos** (fiesta y seis detrás de uno): ninguno de los dos autores puede usarlo |
+| K-2 | MIT con grano resultado reproduce **exactamente** a Otsuka en los 4 casos; MIT con grano suceso reproduce **exactamente** a Kamm |
+| K-3 | Con 4 casos y estos rasgos, ningún otro criterio de la familia "booleano de sirve, condicion y consecuencia_g" reproduce a uno de los autores sin fijar el grano. Se comprueba enumerando las 2^(2^4) funciones booleanas de los 4 rasgos |
+| K-4 | En consecuencia, en el mapa del tranvía: L1 = L5 = no (Kamm) ⇔ grano suceso, y L1 = L5 = sí (Otsuka) ⇔ grano resultado |
+
+Si K-2 falla, la disputa no se reduce al grano y se informa así.
