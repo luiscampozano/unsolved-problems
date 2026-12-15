@@ -465,3 +465,25 @@ Esto contradice la imagen habitual de que "cada principio falla en algún caso".
 | P-3 | C3: NOIMPONER implica ahora además I-conductor. El conjunto de MUS y MSS (como conjuntos de nombres) no cambia |
 | P-4 | Con C1–C3, el conjunto de 43 MUS y 15 MSS no cambia; solo cambian los veredictos de DESVIO y de NOIMPONER |
 | P-5 | El análisis de sensibilidad da la misma tabla de A1–A5 |
+
+## 17. Resultado de las correcciones
+
+- **P-1 a P-5: todas confirmadas.**
+  - Los 43 MUS y 15 MSS son los mismos.
+  - Cambian solo los veredictos de DESVIO (desprendimiento y plataforma pasan a **F**) y de NOIMPONER (conductor pasa a **P**).
+  - DESVIO sigue implicando las 7 intuiciones en las 32 lecturas.
+  - La tabla A1–A5 de sensibilidad es idéntica.
+- **Casos cruciales actualizados (DESVIO frente a DDE = DTE = PPH):**
+
+  | Caso | DESVIO | DDE = DTE = PPH |
+  |---|---|---|
+  | lazo con avalancha | P | F |
+  | trampilla | P si L2 = no; F si L2 = sí | F |
+  | camión | F si L4 = sí; P si L4 = no | P |
+  | **desprendimiento** | **F** | P |
+  | **plataforma** | **F** | P |
+
+- **Por qué todos los MUS son pares** (corregido con el auditor y verificado con los datos):
+  - cada principio y cada intuición restringe caso por caso;
+  - la única intuición que acopla casos, I-orden, nunca hace falta, porque el único principio que fuerza puente = P es CONS (que fuerza también lazo y desvío), y todo principio que fuerza lazo = P fuerza también desvío = P.
+- **Respuesta completa:** `problems/ethics-trolley/auditoria/RESPUESTA-AUDITORIA.md`.
