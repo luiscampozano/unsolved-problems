@@ -7,12 +7,12 @@
 
 | Archivo | Contenido |
 |---|---|
-| `textos/fichas.md` | **Única fuente del modelo:** 12 casos, 9 rasgos, 5 lecturas, 10 principios y 7 intuiciones, cada uno con cita y página |
+| `textos/fichas.md` | **Única fuente del modelo:** 12 casos, 9 rasgos, 5 lecturas, 11 principios y 7 intuiciones, cada uno con cita y página |
 | `z3/modelo.py` | Codificación 1 (Python) |
 | `z3/f3_mapa.py` | Enumeración exhaustiva y codificación 2 (Z3); confirma cada MUS y cada MSS |
 | `z3/f3b_implica.py` | Qué implica cada principio (Python y Z3) |
 | `z3/f5_sensibilidad.py` | Abogado del diablo: invierte cada celda [SUPUESTO] |
-| `z3/gen_lean.py` | Codificación 3: genera `lean/Tranvia/Mapa.lean` (117 teoremas) |
+| `z3/gen_lean.py` | Codificación 3: genera `lean/Tranvia/Mapa.lean` (124 teoremas) |
 | `resultados/` | `f3_mapa.md` (legible), JSON y `f5_sensibilidad.md` |
 | `reproducir.sh` | Corre todo; debe terminar en `TODO OK` |
 

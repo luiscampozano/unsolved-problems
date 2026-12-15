@@ -36,14 +36,14 @@ Casi todos dicen que está permitido desviar un tranvía para que mate a una per
 lo está empujar a alguien desde un puente para frenarlo, aunque la cuenta sea la misma. Desde Foot (1967) y
 Thomson (1976, 1985) se busca el principio que explique la diferencia.
 
-Escribimos 10 principios candidatos y 7 intuiciones comunes como reglas lógicas, cada una citada con su página,
+Escribimos 11 principios candidatos y 7 intuiciones comunes como reglas lógicas, cada una citada con su página,
 sobre 12 casos canónicos. Usamos tres codificaciones independientes: Python, el solucionador Z3 y el asistente de
 demostraciones Lean~4. Calculamos \emph{todos} los choques mínimos y todas las posiciones coherentes máximas en 32
 lecturas de los rasgos discutidos.
 
-\textbf{Resultados} (verificados por máquina: 119 teoremas en Lean):
+\textbf{Resultados} (verificados por máquina: 124 teoremas en Lean):
 \begin{itemize}
-\item Hay 43 choques mínimos y \textbf{todos son pares}: ninguna incoherencia necesita tres piezas.
+\item Hay 47 choques mínimos: 46 son pares y uno es una tríada, que aparece al formalizar la regla de simetría de Thomson sobre el lazo.
 \item \textbf{El costo de cada postura es exacto.} El consecuencialismo pierde exactamente el puente y el
   trasplante. La postura de Thomson en 2008 pierde el desvío y los dos lazos.
 \item \textbf{Sí hay principios que \emph{implican} las 7 intuiciones}, no solo compatibles con ellas. El de
@@ -52,10 +52,15 @@ lecturas de los rasgos discutidos.
 \item \textbf{Las intuiciones con datos de encuesta no alcanzan para elegir entre ellos.} En sus lecturas
   favorables, los tres últimos coinciden en los 12 casos, y el de Thomson se separa solo en cinco casos sin datos
   de encuesta.
+\item \textbf{Con un criterio explícito de robustez, el problema queda reducido a dos preguntas.} El
+  principio de Thomson (1985) es el \emph{único} que implica las 7 intuiciones en las 32 lecturas. Si además
+  cuentan dos intuiciones de experta de Kamm (2007), gana el doble efecto con sus variantes si Kamm tiene razón
+  sobre el lazo, y ningún principio de los 11 sirve si la tiene Otsuka (2008).
 \end{itemize}
 
-Ni la lógica ni las encuestas dicen cuál principio es el correcto. Lo que este trabajo muestra con exactitud es
-dónde chocan, qué cuesta cada opción y qué casos habría que preguntar para separarlos.
+La lógica no dice cuál principio es correcto. Lo que este trabajo muestra con exactitud es dónde chocan, qué
+cuesta cada opción y que la elección depende de dos preguntas acotadas: una metodológica y otra de filosofía de
+la acción.
 \end{abstract}
 
 \section{El problema}
@@ -130,21 +135,21 @@ prohibidos (la del puente, marcada como disputada); y el orden.
   que ya no se puede añadir nada.
 \item \textbf{Tres codificaciones.} Python y Z3 \cite{z3} coinciden con 0 desacuerdos. Lean~4 \cite{lean4,mathlib}
   certifica cada choque con una prueba, cada posición con un ejemplo explícito y las implicaciones de los
-  principios principales: 119 teoremas, sin huecos (\lean{sorry}) y solo con los axiomas estándar.
+  principios principales: 124 teoremas, sin huecos (\lean{sorry}) y solo con los axiomas estándar.
 \item \textbf{Pre-registro.} Antes de calcular, el diario público fijó qué esperábamos y qué contaría como cada
   salida. Cada adenda también se registró antes de su cálculo.
 \end{enumerate}
 
 \section{Resultados verificados por máquina}
 
-\subsection{Todos los choques son de a dos}
-Hay 43 choques mínimos distintos, y todos son pares. La razón es estructural: cada principio y cada intuición
+\subsection{Casi todos los choques son de a dos}
+Hay 47 choques mínimos distintos: 46 pares y una tríada. Los pares tienen una razón estructural: cada principio y cada intuición
 restringe caso por caso. La única intuición que acopla casos, el orden, nunca hace falta, por dos motivos. El
 único principio que fuerza ``puente permitido'' es el consecuencialismo, que también fuerza el lazo y el desvío.
 Y todo principio que fuerza ``lazo permitido'' fuerza también ``desvío permitido''.
 
 \subsection{El costo exacto de cada postura}
-En las 32 lecturas hay 15 posiciones coherentes máximas. Ninguna postura es contradictoria por sí sola; lo
+En las 32 lecturas hay 16 posiciones coherentes máximas. Ninguna postura es contradictoria por sí sola; lo
 contradictorio es combinarlas. La Tabla~\ref{tab:costos} resume algunas.
 
 \begin{table}[ht]
@@ -205,12 +210,50 @@ leímos (Figura~\ref{fig}):
 \end{itemize}
 Estos son los \emph{casos cruciales}. Una encuesta sobre ellos separaría las dos familias de principios.
 
+\subsection{La tríada: la regla de simetría de Thomson}
+Thomson \cite{thomson85} (p.~1402) sostiene que el tramo extra de vía del lazo no puede cambiar la moral. En 2015
+\cite{thomson15} lo escribe como regla: si se permite desviar, se permite en el lazo. Formalizada (SIMETRIA), da
+cuatro choques nuevos. El primero, \{medio, simetría, intuición del desvío\}, es el único choque de tres piezas
+del mapa. Los otros tres son pares: la simetría choca con el doble efecto cuando el daño en el lazo se lee como
+buscado, con el triple efecto cuando se lee como ``para que'', y con el principio de Kamm cuando la cadena causal
+del lazo se lee como impropia. Así, la regla de Thomson tolera a esos tres principios \emph{exactamente} en las
+lecturas en que reproducen las intuiciones. Su coherencia depende de una disputa entre textos primarios: Kamm
+\cite{kamm07} (§IX) dice que en el lazo se actúa ``porque'' el tranvía golpeará al uno, y Otsuka \cite{otsuka08}
+dice que se actúa ``para que'' lo golpee.
+
+\subsection{Criterio de robustez: el problema reducido a dos preguntas}\label{sec:rob}
+Si no se sabe quién tiene razón en las disputas abiertas, un criterio razonable es no apostar a ninguna: se
+prefiere el principio cuyo ajuste a las intuiciones \emph{no depende} de cómo se resuelvan. Es un criterio de
+decisión explícito, no un axioma moral, y se pre-registró antes de computar. Resultado (Python y Z3, sin
+desacuerdos; aún no en Lean):
+\begin{itemize}
+\item \textbf{Thomson (1985) es el único de los 11 que implica las 7 intuiciones en las 32 lecturas.} El doble
+  efecto, el triple efecto y el principio de Kamm lo hacen en 16 cada uno.
+\item Kamm \cite{kamm07} juzga permitido girar la plataforma giratoria (\emph{Lazy Susan}) en dos casos. El
+  principio de Thomson no implica esos veredictos en ninguna lectura; los otros tres los implican en todas.
+\item Con esas 9 intuiciones y las lecturas de Otsuka, \textbf{ningún principio de los 11} las implica todas.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Qué principio queda según las dos preguntas abiertas}
+\begin{tabular}{lll}
+\toprule
+¿Cuenta la experta? & ¿Lazo: Kamm u Otsuka? & Principio que queda\\
+\midrule
+No & cualquiera & Thomson (1985)\\
+Sí & Kamm & doble y triple efecto, Kamm\\
+Sí & Otsuka & ninguno de los 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Abogado del diablo contra nuestra propia formalización}\label{sec:sens}
 Cambiamos una por una las siete celdas que fijamos sin cita directa y recalculamos. Se cumplieron las siete
 predicciones registradas antes de calcular:
 \begin{itemize}
 \item \textbf{No cambian con ninguna celda:} que el principio de Thomson (1985) implica todas las intuiciones,
-  que todos los choques son pares y el costo del consecuencialismo.
+  que los choques son pares salvo la tríada y el costo del consecuencialismo.
 \item \textbf{Sí dependen de esas celdas:} la coincidencia del doble efecto con los dos principios de Kamm (triple efecto y
   daño permisible), y
   que el principio de Kamm implique las siete intuiciones.
@@ -225,18 +268,22 @@ Lo que los separaría es saber qué opina la gente en los casos cruciales, sobre
 fijaría cuál describe la intuición \emph{común}, no cuál es correcto. Además, que el doble efecto o el triple
 efecto funcionen depende de cómo se describa el lazo: es una disputa de descripción, no de principios.
 
-\textbf{(c) Elección entre principios igual de coherentes, para la pregunta ``¿cuál es el correcto?''.} El mapa
-tiene 15 posiciones coherentes y ninguna es contradictoria. Cada una paga un costo exacto en intuiciones o en
+\textbf{(b) condicional, con el criterio de robustez (Sección~\ref{sec:rob}).} La elección deja de ser libre
+y queda atada a dos preguntas acotadas: si cuentan las intuiciones de experta en casos sin encuesta, y si Kamm u
+Otsuka describen bien la intención en el lazo. La segunda es de filosofía de la acción, no de ética.
+
+\textbf{(c) Elección entre principios igual de coherentes, para la pregunta ``¿cuál es el correcto?''.} Sin ese criterio, el mapa
+tiene 16 posiciones coherentes y ninguna es contradictoria. Cada una paga un costo exacto en intuiciones o en
 principios que debe abandonar. Elegir entre ellas es elegir qué rasgo moral importa, y eso no lo decide la lógica.
 
 Este trabajo no defiende ninguna postura moral.
 
 \section{Limitaciones}
 \begin{itemize}
-\item \textbf{Fuentes secundarias.} El triple efecto, el daño permisible de Kamm y el no imponer de Thomson
-  (2008) se formalizaron desde una fuente secundaria abierta \cite{bb14} y desde apuntes de clase sobre Thomson
-  (2008), porque los originales son de pago. Son \emph{aproximaciones}. La auditoría señaló que Kamm \cite{kamm07}
-  refina luego estas ideas; esa versión no está formalizada. La versión de Quinn (1989), la ``agencia dañina
+\item \textbf{Fuentes.} El triple efecto, el lazo (Kamm frente a Otsuka), la simetría y el retiro del ``no
+  imponer'' se citan ahora desde textos primarios de un extracto abierto \cite{kamm07,otsuka08,thomson15}. Los
+  libros completos son de pago y no se consultaron: las formalizaciones siguen siendo \emph{aproximaciones} de
+  esos pasajes. La versión de Quinn (1989), la ``agencia dañina
   directa'', equivale en el modelo a leer el lazo como daño buscado.
 \item \textbf{Rasgos de sí o no.} Cada rasgo es una sola casilla por caso. Una descripción más fina podría
   separar principios que aquí coinciden.
@@ -269,7 +316,7 @@ Ing.\ Luis Campozano, MBA, es el único autor. Eligió el problema, fijó el mé
 pre-registro, verificación por máquina, neutralidad, separar lo probado de lo interpretado), aprobó cada etapa y
 es responsable del contenido. La formalización en Python, Z3 y Lean, el análisis de los textos y la redacción los
 hizo el modelo de lenguaje claude-opus-5-5 (Anthropic), bajo su dirección. La auditoría independiente la hizo
-Gemini Hydrogen (Google). Calificó como fieles 5 de los 10 principios y como dudosos los otros 5, y como fieles 6
+Gemini Hydrogen (Google). Calificó como fieles 5 de los 10 principios de entonces y como dudosos los otros 5, y como fieles 6
 de los 9 rasgos y dudosos los otros 3, sin ninguno infiel. Sus observaciones sobre tres principios se corrigieron antes de este texto (ver la respuesta a la auditoría en el repositorio). Ninguna de las dos IA es autora.
 
 \begin{thebibliography}{99}
@@ -284,9 +331,14 @@ de los 9 rasgos y dudosos los otros 3, sin ninguno infiel. Sus observaciones sob
   (no leído; citado según apuntes de clase de N.~Kolodny, Berkeley)
 \bibitem{bb14} Bruers, S. y Braeckman, J. (2014). A review and systematization of the trolley problem.
   \emph{Philosophia} 42: 251--269. \href{https://doi.org/10.1007/s11406-013-9507-5}{doi:10.1007/s11406-013-9507-5}
-\bibitem{kamm07} Kamm, F.\,M. (2007). \emph{Intricate Ethics}. Oxford University Press.
+\bibitem{kamm07} Kamm, F.\,M. (2007). \emph{Intricate Ethics}. Oxford University Press. Extracto abierto de los caps. 1 y 4 (MIT): wmit-pages-prod.s3.amazonaws.com/wp-content/uploads/sites/283/2022/06/12154733/kamm4.pdf.
   \href{https://doi.org/10.1093/acprof:oso/9780195189698.001.0001}{doi:10.1093/acprof:oso/9780195189698.001.0001}
   (no leído)
+\bibitem{otsuka08} Otsuka, M. (2008). Double effect, triple effect and the trolley problem: squaring the
+  circle in looping cases. \emph{Utilitas} 20(1): 92--110. Extracto abierto (MIT, junto a Kamm 2007).
+\bibitem{thomson15} Thomson, J.\,J. (2016). Kamm on the trolley problems (incluye el \emph{Addendum on the
+  Loop}). En F.\,M. Kamm, \emph{The Trolley Problem Mysteries}, ed. E. Rakowski. Oxford University Press.
+  Conferencias Tanner de 2015; extracto abierto (MIT).
 \bibitem{hauser07} Hauser, M., Cushman, F., Young, L., Kang-Xing Jin, R. y Mikhail, J. (2007). A dissociation
   between moral judgments and justifications. \emph{Mind \& Language} 22: 1--21.
   \href{https://doi.org/10.1111/j.1468-0017.2006.00297.x}{doi:10.1111/j.1468-0017.2006.00297.x}

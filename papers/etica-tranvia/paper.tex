@@ -32,14 +32,14 @@ Almost everyone says it is permissible to turn a trolley so that it kills one pe
 push someone off a footbridge to stop it, even though the count is the same. Since Foot (1967) and Thomson (1976,
 1985), philosophers have looked for the principle that explains the difference.
 
-We wrote 10 candidate principles and 7 common intuitions as logical rules, each quoted with its page, over 12
+We wrote 11 candidate principles and 7 common intuitions as logical rules, each quoted with its page, over 12
 canonical cases. We used three independent encodings: Python, the Z3 solver and the Lean~4 proof assistant. We
 computed \emph{all} minimal conflicts and all maximal coherent positions under 32 readings of the disputed
 features.
 
-\textbf{Results} (machine-verified: 119 theorems in Lean):
+\textbf{Results} (machine-verified: 124 theorems in Lean):
 \begin{itemize}
-\item There are 43 minimal conflicts, and \textbf{all of them are pairs}: no inconsistency needs three pieces.
+\item There are 47 minimal conflicts: 46 are pairs and one is a triad, which appears when Thomson's symmetry rule for the loop is formalized.
 \item \textbf{The cost of each position is exact.} Consequentialism gives up exactly the footbridge and the
   transplant. Thomson's 2008 position gives up the switch and both loops.
 \item \textbf{Some principles \emph{entail} all 7 intuitions}, not merely fit them. Thomson's 1985 principle does
@@ -48,10 +48,14 @@ features.
 \item \textbf{The intuitions backed by survey data cannot choose between them.} Under their favorable readings,
   the last three coincide on all 12 cases, and Thomson's principle departs from them only on five cases without
   survey data.
+\item \textbf{Under an explicit robustness criterion, the problem reduces to two questions.} Thomson's 1985
+  principle is the \emph{only} one that entails all 7 intuitions under all 32 readings. If two expert intuitions
+  of Kamm (2007) also count, double effect and its variants win if Kamm is right about the loop, and none of the
+  11 principles works if Otsuka (2008) is.
 \end{itemize}
 
-Neither logic nor surveys say which principle is correct. What this work shows exactly is where they clash, what
-each option costs and which cases one would have to ask about to tell them apart.
+Logic does not say which principle is correct. What this work shows exactly is where they clash, what each option
+costs, and that the choice hinges on two bounded questions: one methodological, one in the philosophy of action.
 \end{abstract}
 
 \section{The problem}
@@ -123,21 +127,21 @@ forbidden (the footbridge one flagged as disputed); and the ordering.
   nothing more can be added.
 \item \textbf{Three encodings.} Python and Z3 \cite{z3} agree with 0 disagreements. Lean~4 \cite{lean4,mathlib}
   certifies each conflict with a proof, each position with an explicit example and the entailments of the main
-  principles: 119 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
+  principles: 124 theorems, with no gaps (\lean{sorry}) and only the standard axioms.
 \item \textbf{Pre-registration.} Before computing, the public log recorded what we expected and what would count
   as each outcome. Each addendum was also recorded before its computation.
 \end{enumerate}
 
 \section{Machine-verified results}
 
-\subsection{All conflicts come in pairs}
-There are 43 distinct minimal conflicts, and all of them are pairs. The reason is structural: each principle and
+\subsection{Almost all conflicts come in pairs}
+There are 47 distinct minimal conflicts: 46 pairs and one triad. The pairs have a structural reason: each principle and
 each intuition constrains case by case. The only intuition that links cases, the ordering, is never needed, for
 two reasons. The only principle that forces ``footbridge permissible'' is consequentialism, which also forces the
 loop and the switch. And every principle that forces ``loop permissible'' also forces ``switch permissible''.
 
 \subsection{The exact cost of each position}
-Across the 32 readings there are 15 maximal coherent positions. No position is contradictory on its own; what is
+Across the 32 readings there are 16 maximal coherent positions. No position is contradictory on its own; what is
 contradictory is combining them. Table~\ref{tab:costos} summarizes some of them.
 
 \begin{table}[ht]
@@ -199,12 +203,50 @@ Thomson's redirection departs from those three only on five cases, none with sur
 \end{itemize}
 These are the \emph{crucial cases}. A survey on them would separate the two families of principles.
 
+\subsection{The triad: Thomson's symmetry rule}
+Thomson \cite{thomson85} (p.~1402) holds that the extra bit of track in the loop cannot make a moral difference.
+In 2015 \cite{thomson15} she states it as a rule: if diverting is permissible, so is the loop. Formalized
+(SIMETRIA), it yields four new conflicts. The first, \{means, symmetry, switch intuition\}, is the only
+three-piece conflict on the map. The other three are pairs: symmetry clashes with double effect when the harm in
+the loop is read as intended, with triple effect when it is read as ``in order that'', and with Kamm's principle
+when the loop's causal chain is read as improper. So Thomson's rule tolerates those three principles
+\emph{exactly} under the readings in which they reproduce the intuitions. Their coherence thus hinges on a dispute
+between primary texts: Kamm \cite{kamm07} (§IX) says that in the loop one acts ``because'' the trolley will hit
+the one, and Otsuka \cite{otsuka08} says one acts ``in order that'' it does.
+
+\subsection{Robustness criterion: the problem reduced to two questions}\label{sec:rob}
+When it is unknown who is right in the open disputes, a reasonable criterion is to bet on none of them: prefer
+the principle whose fit with the intuitions does \emph{not} depend on how they are settled. This is an explicit
+decision criterion, not a moral axiom, and it was pre-registered before computing. Result (Python and Z3, no
+disagreements; not yet in Lean):
+\begin{itemize}
+\item \textbf{Thomson (1985) is the only one of the 11 that entails the 7 intuitions under all 32 readings.}
+  Double effect, triple effect and Kamm's principle do so under 16 each.
+\item Kamm \cite{kamm07} judges turning the \emph{Lazy Susan} permissible in two cases. Thomson's principle
+  entails those verdicts under no reading; the other three entail them under all.
+\item With those 9 intuitions and Otsuka's readings, \textbf{none of the 11 principles} entails them all.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Which principle remains, depending on the two open questions}
+\begin{tabular}{lll}
+\toprule
+Expert intuitions count? & Loop: Kamm or Otsuka? & Remaining principle\\
+\midrule
+No & either & Thomson (1985)\\
+Yes & Kamm & double/triple effect, Kamm\\
+Yes & Otsuka & none of the 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Devil's advocate against our own formalization}\label{sec:sens}
 We changed, one at a time, the seven cells we set without a direct quotation and recomputed. All seven
 predictions recorded before computing came true:
 \begin{itemize}
 \item \textbf{No change under any cell:} that Thomson's 1985 principle entails all the intuitions, that all
-  conflicts are pairs, and the cost of consequentialism.
+  conflicts are pairs except the triad, and the cost of consequentialism.
 \item \textbf{Dependent on those cells:} the coincidence of double effect with Kamm's two principles (triple
   effect and permissible harm), and that Kamm's principle entails all seven intuitions.
 \end{itemize}
@@ -219,18 +261,22 @@ avalanche. That would fix which one describes the \emph{common} intuition, not w
 whether double effect or triple effect works depends on how the loop is described: it is a dispute about
 description, not about principles.
 
-\textbf{(c) A choice between equally coherent principles, for the question ``which one is correct?''.} The map
-has 15 coherent positions and none is contradictory. Each pays an exact cost in intuitions, or in principles it
+\textbf{(b) conditional, under the robustness criterion (Section~\ref{sec:rob}).} The choice is no longer
+free: it is tied to two bounded questions, namely whether expert intuitions on cases without surveys count, and
+whether Kamm or Otsuka correctly describes the intention in the loop. The second belongs to the philosophy of
+action, not to ethics.
+
+\textbf{(c) A choice between equally coherent principles, for the question ``which one is correct?''.} Without that criterion, the map
+has 16 coherent positions and none is contradictory. Each pays an exact cost in intuitions, or in principles it
 must give up. Choosing between them means choosing which moral feature matters, and logic does not settle that.
 
 This work does not defend any moral position.
 
 \section{Limitations}
 \begin{itemize}
-\item \textbf{Secondary sources.} Triple effect, Kamm's permissible harm and Thomson's 2008 no imposing were
-  formalized from an open secondary source \cite{bb14} and from lecture notes on Thomson (2008), because the
-  originals are paywalled. They are \emph{approximations}. The audit pointed out that Kamm \cite{kamm07} later
-  refines these ideas; that version is not formalized. Quinn's (1989) version, ``direct harmful agency'', is
+\item \textbf{Sources.} Triple effect, the loop (Kamm versus Otsuka), symmetry and the withdrawal of ``no
+  imposing'' are now quoted from primary texts in an open excerpt \cite{kamm07,otsuka08,thomson15}. The full books
+  are paywalled and were not consulted: the formalizations remain \emph{approximations} of those passages. Quinn's (1989) version, ``direct harmful agency'', is
   equivalent in the model to reading the loop as intended harm.
 \item \textbf{Yes-or-no features.} Each feature is a single cell per case. A finer description could separate
   principles that coincide here.
@@ -263,7 +309,7 @@ Ing.\ Luis Campozano, MBA, is the sole author. He chose the problem, set the met
 pages, pre-registration, machine verification, neutrality, keeping what is proved apart from what is
 interpreted), approved each stage and is responsible for the content. The formalization in Python, Z3 and Lean,
 the analysis of the texts and the writing were done by the language model claude-opus-5-5 (Anthropic), under his
-direction. The independent audit was done by Gemini Hydrogen (Google). It rated 5 of the 10 principles as
+direction. The independent audit was done by Gemini Hydrogen (Google). It rated 5 of the 10 principles then in the model as
 faithful and the other 5 as doubtful, and 6 of the 9 features as faithful and the other 3 as doubtful, with none
 unfaithful. Its observations on three principles were corrected before this text (see the response to the audit
 in the repository). Neither AI is an author.
@@ -280,9 +326,14 @@ in the repository). Neither AI is an author.
   (not read; cited from lecture notes by N.~Kolodny, Berkeley)
 \bibitem{bb14} Bruers, S. and Braeckman, J. (2014). A review and systematization of the trolley problem.
   \emph{Philosophia} 42: 251--269. \href{https://doi.org/10.1007/s11406-013-9507-5}{doi:10.1007/s11406-013-9507-5}
-\bibitem{kamm07} Kamm, F.\,M. (2007). \emph{Intricate Ethics}. Oxford University Press.
+\bibitem{kamm07} Kamm, F.\,M. (2007). \emph{Intricate Ethics}. Oxford University Press. Open excerpt of chs. 1 and 4 (MIT): wmit-pages-prod.s3.amazonaws.com/wp-content/uploads/sites/283/2022/06/12154733/kamm4.pdf.
   \href{https://doi.org/10.1093/acprof:oso/9780195189698.001.0001}{doi:10.1093/acprof:oso/9780195189698.001.0001}
   (not read)
+\bibitem{otsuka08} Otsuka, M. (2008). Double effect, triple effect and the trolley problem: squaring the
+  circle in looping cases. \emph{Utilitas} 20(1): 92--110. Open excerpt (MIT, with Kamm 2007).
+\bibitem{thomson15} Thomson, J.\,J. (2016). Kamm on the trolley problems (includes the \emph{Addendum on the
+  Loop}). In F.\,M. Kamm, \emph{The Trolley Problem Mysteries}, ed. E. Rakowski. Oxford University Press.
+  2015 Tanner Lectures; open excerpt (MIT).
 \bibitem{hauser07} Hauser, M., Cushman, F., Young, L., Kang-Xing Jin, R. and Mikhail, J. (2007). A dissociation
   between moral judgments and justifications. \emph{Mind \& Language} 22: 1--21.
   \href{https://doi.org/10.1111/j.1468-0017.2006.00297.x}{doi:10.1111/j.1468-0017.2006.00297.x}
