@@ -495,3 +495,16 @@ Esto contradice la imagen habitual de que "cada principio falla en algún caso".
   - Figura: `make_figures.py`, la matriz de veredictos desde `f3b_implica.json`.
 - **Ya incluye las correcciones** de la auditoría y las referencias nuevas.
 - **Pendiente (otra sesión):** subirlo a Zenodo y poner el DOI en la portada. No toqué `papers/README.md`.
+
+## 19. Ruta 1: datos existentes sobre los casos cruciales (exploratorio)
+
+Luis (21:45): "Y porqué no se puede resolver, debemos llegar a eso". Le expliqué que la pregunta normativa no tiene salida lógica: cada una de las 15 posiciones tiene un modelo verificado en Lean, y ninguna derivación desde estas premisas puede descartarla. La pregunta descriptiva sí tiene salida empírica. Luis eligió buscar primero datos existentes.
+
+**Resultado** (detalle en `textos/datos-casos-cruciales.md`):
+- **Trampilla:** unos 41 % a favor y 59 % en contra (Barak-Corren et al. 2016). No discrimina entre las dos familias si L2 = sí.
+- **Camión:** solo medias en escala de 1 a 6 (Waldmann y Dieterich 2007; Waldmann y Wiegmann 2010), más bajas que las del desvío. Se inclinan hacia DESVIO, sin dar un veredicto.
+- **Lazo con avalancha, desprendimiento y plataforma:** **sin datos de encuesta**.
+
+**Clasificación:** sigue siendo (b). La búsqueda confirma que el dato que falta no existe publicado, al menos en lo encontrado. Siguiente paso, si Luis lo aprueba: la ruta 2, una encuesta propia pre-registrada.
+
+**Hallazgo lateral:** el extracto abierto de Kamm (2007) permitiría leer el original del triple efecto.
