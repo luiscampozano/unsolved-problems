@@ -675,3 +675,24 @@ La CI 49454123249 está en verde: **150 teoremas en Lean** (122 con los axiomas 
 Dos fallos de CI previos, corregidos:
 - el orden de los testigos frente a `cases`;
 - la derivación de `Fintype`.
+
+## 28. ADENDA AL PRE-REGISTRO (22:50): ¿qué grano es coherente?
+
+**Pregunta:** el §26 deja la disputa en "resultado" frente a "suceso". Pero "suceso" admite varias finuras. Aquí se pregunta cuál es **coherente con los veredictos que los propios autores comparten**, sin decidir quién tiene razón. Hay tres granos, de más grueso a más fino:
+- **resultado:** quién muere;
+- **trayectoria:** quién muere y por qué recorrido de la amenaza (el tranvía o el desorden);
+- **historia:** toda la historia causal, incluido que el agente actuó.
+
+**Caso nuevo:** el **círculo perfecto** de Kamm (n. 13). Tras el desvío, el tranvía da una vuelta completa, vuelve al punto A y avanza de frente hacia los cinco. Kamm: "it is proper to see the trolley's coming back to A … as a second problem that arises from what we did". Su veredicto es el mismo que en el lazo: no se actúa "para que" golpee al uno. Otsuka no lo discute, así que no tiene veredicto textual.
+
+**Rasgo nuevo:** `cons_hist`. Con el acto y sin el efecto, ¿la historia causal difiere de la de no actuar? Sí siempre que se actúa, porque el acto mismo está en la historia.
+
+**Predicciones [NO VERIFICADO]:**
+
+| # | Qué espero |
+|---|---|
+| G-1 | M con grano **historia** contradice el veredicto **compartido** del puente: lo declara no buscado. Además, con ese grano, M vuelve "no buscado" **todo** efecto de **todo** acto, y el doble efecto queda vacío |
+| G-2 | M con grano **trayectoria** reproduce a Kamm en los 5 casos, incluido el círculo perfecto. M con grano **resultado** reproduce a Otsuka en sus 4 |
+| G-3 | Entre los tres granos, el de Kamm es el **único intermedio** que funciona: ni el más grueso ni el más fino reproducen sus 5 veredictos |
+
+**Consecuencia esperada:** la pregunta 2 se estrecha a esto: ¿la identidad de un daño depende del recorrido de la amenaza? Kamm: sí. Otsuka: no hace falta.
