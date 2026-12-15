@@ -696,3 +696,26 @@ Luis pidió atacar los bordes que dejó abiertos la auditoría (C2). Este regist
 **Verificación:** corrida de Actions 49454704957 (commit `337fc51d`): lean, z3 e isabelle en verde; Isabelle confirma `tennant_lectura1_colapso`. `reproducir.sh` local: OK con 80 teoremas.
 
 **Siguiente paso:** segunda auditoría de Gemini, solo de F17–F19 (prompt en el Proyecto: `claude/prompt-gemini-auditoria-fitch-2.md`). La subida a Zenodo espera esa auditoría.
+
+## 29. Pre-registro: versión intuicionista y "semilla disfrazada" contra las otras restricciones (14-dic-2026, 22:35)
+
+Luis aprobó una sesión de ~3 horas. Se escribe antes de formalizar.
+
+**I1. ¿Valen las dos lecturas de Tennant en semántica intuicionista?** Se usará una inmersión profunda: fórmulas con p, ⊥, ∧, ∨, →, K y ◇, forzamiento con un preorden de información (estilo Fischer Servi / Simpson) y K factivo.
+- **Lectura 1:** el colapso en todo modelo intuicionista, más la cartesianidad de ψ en algún modelo intuicionista.
+- **Lectura 2:** un modelo intuicionista consistente.
+- Desenlace "sí" en ambas: se elimina la advertencia del paper. Desenlace "no" en alguna: se reporta como diferencia real entre la lógica clásica y la intuicionista.
+
+**R. Patrón general.** Se escribirá en Lean el lema de la semilla disfrazada para un criterio de admisión cualquiera:
+- si el criterio admite q y admite ψ = (p ∧ ¬Kp) ∨ ◇(q ∧ ¬◇Kq), no hay verdad desconocida.
+
+Luego se revisará, salida por salida, si su criterio admite la semilla en sus modelos certificados:
+- Dummett (oraciones básicas);
+- Fan (dominio de proposiciones);
+- Wójcik (LSK);
+- la dinámica (anuncios);
+- Artemov–Protopopescu (si se encuentra su criterio en una fuente abierta).
+
+**Qué contaría como cada desenlace:**
+- Si el criterio admite la semilla → la salida cae (a) negativa ante esta venganza.
+- Si no la admite → queda registrado por qué la bloquea, como teorema.
