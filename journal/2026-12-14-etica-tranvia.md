@@ -433,3 +433,35 @@ Esto contradice la imagen habitual de que "cada principio falla en algún caso".
 - No formalizamos las versiones finas de Quinn (1989) ni de Kamm (2007) leyendo los originales (no leídos; se usó la fuente secundaria BB14).
 - La igualdad DDE = DTE = PPH es condicional a celdas [SUPUESTO].
 - Los rasgos son booleanos: una sola casilla por caso. Una descripción más fina de los casos podría separar principios que aquí coinciden.
+
+---
+
+# Sesión 2, parte B — Auditoría de Gemini Hydrogen (20:01) y correcciones
+
+## 16. Auditoría recibida y ADENDA AL PRE-REGISTRO (antes de recalcular)
+
+- **Auditoría:** `problems/ethics-trolley/auditoria/AUDITORIA-GEMINI-2026-12-14.md`.
+- **Veredicto:** principios, 5 fieles, 5 dudosos y 0 infieles; rasgos, 6 fieles, 3 dudosos y 0 infieles.
+- **Reproducción:** Python y Z3 reproducidos (0 desacuerdos). Lean no se pudo correr en el entorno del auditor. Sabotajes detectados.
+
+**Correcciones que se aplican** (comprobadas en las fuentes primarias):
+
+| # | Corrección | Base |
+|---|---|---|
+| C1 | **DESVIO:** se añade "amenaza nueva → F" | T85 p. 1406 (*Hospital'*: "it is plain we may not proceed") y p. 1407 ("Rights trump utilities … killing that person is not permissible"). El auditor citaba la p. 1408; los pasajes están en las pp. 1406–1407 |
+| C2 | **FUERZA:** pasa a "(fuerza ∧ intención) → F" | G09 p. 364: "the effect of personal force depends entirely on intention"; p. 368: sin efecto principal de la fuerza |
+| C3 | **NOIMPONER:** el conductor queda permitido (altMata → P), y con tercera opción de autosacrificio, desviar hacia otro queda prohibido aunque el agente esté dispuesto. Se añade el rasgo `terceraOpcion` (solo en `tresOpciones`) | K08 sobre Thomson 2008 [SEC]: el conductor "is required to kill the one"; en *Three Options*, (ii) es impermisible |
+| C4 | **`f5_sensibilidad.py`:** se acelera con una caché de los rasgos por lectura | Recomendación del auditor; no cambia ningún resultado |
+
+**No se acepta:**
+- **`cadenaOK` en el puente con lectura alternativa.** La tabla 1 de BB14 (p. 261) marca "−(?)", pero el texto de BB14 (p. 259) aplica el principio de Kamm al puente sin duda: "PI/PH says that action is not permitted". Se mantiene en · y se cita la p. 259.
+
+**Predicciones [NO VERIFICADO], antes de recalcular:**
+
+| # | Qué espero |
+|---|---|
+| P-1 | C1: DESVIO sigue implicando las 7 en las 32 lecturas. En los casos cruciales, el desprendimiento y la plataforma pasan de "—" a **F** para DESVIO, frente a **P** del trío |
+| P-2 | C2 no cambia ningún MUS ni MSS: en los 12 casos, fuerza ⇒ intención |
+| P-3 | C3: NOIMPONER implica ahora además I-conductor. El conjunto de MUS y MSS (como conjuntos de nombres) no cambia |
+| P-4 | Con C1–C3, el conjunto de 43 MUS y 15 MSS no cambia; solo cambian los veredictos de DESVIO y de NOIMPONER |
+| P-5 | El análisis de sensibilidad da la misma tabla de A1–A5 |
