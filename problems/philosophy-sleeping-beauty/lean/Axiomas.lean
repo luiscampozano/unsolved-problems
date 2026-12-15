@@ -29,6 +29,9 @@ import SleepingBeauty
 #print axioms SleepingBeauty.Ronda2.unicidad_dos_mundos
 #print axioms SleepingBeauty.Ronda2.mitad_igual_tercio_sin_repeticion
 #print axioms SleepingBeauty.Ronda2.credibilidad_mitad_igual_tercio
+#print axioms SleepingBeauty.Ronda2.technicolor_tercio
+#print axioms SleepingBeauty.Ronda2.technicolor_lewis
+#print axioms SleepingBeauty.Ronda2.technicolor_mitad
 #print axioms SleepingBeauty.Libros.libro_tercio_EDT_celda
 #print axioms SleepingBeauty.Libros.libro_tercio_EDT_sim
 #print axioms SleepingBeauty.Libros.libro_lewis_CDT

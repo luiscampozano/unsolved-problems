@@ -70,6 +70,8 @@ Aquí se separa lo **probado** de lo **interpretado**. Las cifras de la familia 
 
 **Condicional (a) a favor de 1/3.** Si se acepta el argumento de simetría de Conitzer (O3), el doble mitadismo también cae y solo queda el tercerismo.
 
+**Invariancia (agregado a las 23:55):** en la familia A, al agregar un color al azar e independiente a cada despertar, la credibilidad tercerista y la lewisiana no cambian en ninguna de las 82 665 comparaciones; la de la Regla Mitadista cambia en 14 264 (`resultados/r4_invariancia.json`; caso Technicolor en Lean). Si se exige además que lo irrelevante no mueva la credibilidad, solo la tercerista cumple las dos condiciones: (a) condicional, **sin** necesitar a Conitzer.
+
 **Y aun sin Conitzer** (V2b): en cuanto algún detalle al azar distingue los despertares, el doble mitadista cree 1/3. Su "1/2" vive solo en la idealización de despertares exactamente idénticos.
 
 **(c) en exactitud y en los problemas hermanos.**

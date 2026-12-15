@@ -171,4 +171,20 @@ theorem credibilidad_mitad_igual_tercio {W : Type*} [Fintype W] (μ : W → ℝ)
     fun v => mitad_igual_tercio_sin_repeticion (μ v) (n v) (hn v)
   simp only [h]
 
+
+/-! ## Invariancia ante un detalle irrelevante (Technicolor; Titelbaum 2008)
+
+Cada despertar ocurre en un cuarto rojo o azul al azar (1/2), independiente de la moneda; con
+sello, un día de cada color. La Bella ve rojo. Mundos posibles: cara-rojo (1/4, n=1, N=1),
+sello rojo-azul (1/4, n=1, N=2), sello azul-rojo (1/4, n=1, N=2). Sin el color, las reglas dan
+P(cara) = 1/3 (tercio), 1/2 (Lewis), 1/2 (mitad). -/
+
+/-- tercio: 1/3 con y sin color (invariante). -/
+theorem technicolor_tercio : (1/4 : ℚ) * 1 / ((1/4) * 1 + (1/4) * 1 + (1/4) * 1) = 1/3 := by norm_num
+/-- Lewis: 1/2 con y sin color (invariante). -/
+theorem technicolor_lewis :
+    (1/4 : ℚ) * (1/1) / ((1/4) * (1/1) + (1/4) * (1/2) + (1/4) * (1/2)) = 1/2 := by norm_num
+/-- Regla Mitadista: pasa de 1/2 a 1/3 por ver un color irrelevante (no invariante). -/
+theorem technicolor_mitad : (1/4 : ℚ) / ((1/4) + (1/4) + (1/4)) = 1/3 ∧ (1/3 : ℚ) ≠ 1/2 := by norm_num
+
 end SleepingBeauty.Ronda2

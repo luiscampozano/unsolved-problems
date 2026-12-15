@@ -1,0 +1,43 @@
+{
+ "variantes": 21146,
+ "comparaciones": 82665,
+ "cambios_por_regla": {
+  "tercio": 0,
+  "lewis": 0,
+  "mitad": 14264
+ },
+ "ejemplos": {
+  "mitad": {
+   "variante": [
+    [
+     "1/2",
+     [
+      [
+       "a"
+      ]
+     ]
+    ],
+    [
+     "1/2",
+     [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ]
+     ]
+    ]
+   ],
+   "celda": "a",
+   "antes": [
+    "1/2",
+    "1/2"
+   ],
+   "despues": [
+    "2/5",
+    "3/5"
+   ]
+  }
+ }
+}

@@ -545,3 +545,13 @@ Todo lo de esta sección es **exploratorio**: se hizo después de ver los result
    - Si ninguna experiencia se repite dentro de un mundo, la Regla Mitadista da **la misma credibilidad que el tercerista**, y EDT-celda coincide con CDT.
    - Ejemplo: Technicolor de Titelbaum (2008), donde un detalle al azar distingue cada despertar; la Regla Mitadista da 1/3 (`hermanos.py`).
    - **Lectura [INTERPRETACIÓN]:** el "1/2" del doble mitadista solo existe cuando los despertares son *exactamente* idénticos. Con cualquier detalle aleatorio que los distinga, todas las agentes que sobreviven a los Dutch books creen 1/3.
+
+5. **Invariancia ante un detalle irrelevante** (23:50, `invariancia/invariancia.py`; casos Technicolor en Lean: `technicolor_tercio`, `technicolor_lewis`, `technicolor_mitad`).
+   - En cada variante de A se agregó a cada despertar un color al azar (1/2), independiente de todo. Hubo 82 665 comparaciones de la credibilidad en los mundos, antes y después de ver rojo.
+   - Cambios por regla: **tercio 0**, **Lewis 0**, **mitad 14 264**.
+   - La invariancia general se verificó en la familia, no en Lean. El argumento analítico: con tercio y Lewis el peso esperado escala con n·q, por linealidad de la esperanza; con la Regla Mitadista escala con 1 − (1 − q)ⁿ.
+   - **Consecuencia [INTERPRETACIÓN].** Quedan dos condiciones:
+     - no perder con seguridad, que solo cumplen tercio+CDT y mitad+EDT-celda;
+     - no dejarse mover por lo irrelevante, que cumplen tercio y Lewis.
+
+     **Solo tercio cumple las dos.** Es una salida (a) condicional que **no** depende de Conitzer. La premisa II es la misma idea que motiva a los mitadistas (Lewis, L1). El caso particular es el argumento Technicolor de Titelbaum (2008); aquí queda verificado en toda la familia.
