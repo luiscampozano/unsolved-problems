@@ -719,3 +719,30 @@ Luego se revisará, salida por salida, si su criterio admite la semilla en sus m
 **Qué contaría como cada desenlace:**
 - Si el criterio admite la semilla → la salida cae (a) negativa ante esta venganza.
 - Si no la admite → queda registrado por qué la bloquea, como teorema.
+
+## 30. Resultados del pre-registro §29 (14-dic-2026, ~23:30)
+
+**I1 → sí en ambas lecturas.** Archivo `TennantIntuicionista.lean`: inmersión profunda con preorden de información, al estilo de Fischer Servi y Simpson 1994.
+- `colapso_intuicionista`: sin axiomas, en todo modelo intuicionista con `le` y `rk` reflexivas.
+- `fuerza_discreto`: el forzamiento con orden discreto coincide con la verdad clásica.
+- `discreto_es_IK`: con orden discreto se cumplen la persistencia y las condiciones F1 y F2.
+- `psi_cartesiana_int` y `lectura2_intuicionista`: ψ es cartesiana y la lectura 2 es consistente en modelos intuicionistas.
+- **Límite:** el paso de lo semántico a "consistente/inconsistente" en una lógica modal intuicionista usa corrección y completitud (Simpson 1994, hdl:1842/407), fuera de Lean.
+
+**R → caracterización.** Archivo `Semilla.lean`:
+- `semilla_caracterizacion`: si la base C admite q y la semilla, TKP_C impide toda verdad desconocida.
+- `semilla_necesaria`: por tanto, para que haya verdades desconocidas, K◇(q ∧ ¬◇Kq) tiene que ser imposible en C para toda q cartesiana.
+- `parche_atomico`: agregar a la base solo p → ◇Kp no basta. El testigo de 2 mundos se halló por búsqueda exhaustiva con q = ¬p.
+- **Sabotaje:** hacer p verdadera en el mundo 1 del testigo rompe tres teoremas. Detectado.
+- **Salida por salida:**
+  - Inmunes: LSK (`lsk_inmune`) y Fan (`fan_inmune`, revisando todas las proposiciones del dominio).
+  - Dummett: la semilla no es básica.
+  - La dinámica restringida a hechos funciona como la de Dummett.
+  - Artemov–Protopopescu (SK) vale en el mismo modelo que LSK.
+- **Línea divisoria:** si el criterio se juzga con el principio ya vigente (inmune) o con una lógica más débil (vulnerable). Solo la lectura 1 de Tennant cae.
+
+**Higiene:** `lean/.lake/` (archivos de compilación) estaba en git desde el commit F0. Se sacó del control de versiones y se agregó a `.gitignore`.
+
+**Queda sin estudiar:** la iteración C₀, C₁ = modelos de TKP_{C₀}, C₂, … y si converge a la lectura 2.
+
+**Siguiente paso:** segunda auditoría de Gemini de F17–F22.
