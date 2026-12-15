@@ -518,3 +518,12 @@ Se decide con programación lineal exacta en Z3 (aritmética racional, sin redon
 - La primera corrida (22:01) tiene un error mío: el nombre del archivo de salida pisa la variable de la familia. Sus resultados no se podrán recoger.
 - **No la cancelé**, porque la regla dice no cancelar sin preguntar; le pregunté a Luis a las 22:45.
 - La corrida corregida quedó en cola detrás, con las mismas 8 máquinas.
+
+### 11.5 Estado a las 23:25 (Ecuador)
+
+- **La familia A (la pre-registrada) está completa.** Sus resultados son los de §11.4.
+- **Primera corrida de la familia B** (con el error de nombre de archivo): 4 de 8 fragmentos terminados, cada uno de 50 a 80 min. Sus salidas no se podrán recoger.
+- **La corrida corregida** (run 49454055530) está en cola. Arrancará sola cuando termine la primera, con las mismas 8 máquinas. Al terminar, su job `consolidar` sube `resultados/variantes/B_frag_*.json` al repo.
+- **Pendiente:**
+  - integrar las cifras de B en el paper v2 (marcadores `@@FAMB…@@` en `main_es.tex` y `main.tex`);
+  - compilar y pasar la v2 a auditoría de Gemini Hydrogen. El prompt está en el Project: `claude/prompt-gemini-auditoria-bella-durmiente-v2.md`.
