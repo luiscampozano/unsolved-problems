@@ -650,4 +650,5 @@ Archivo: `lean/Fitch/Salidas.lean`. Todo compila sin `sorry`; los axiomas de cad
   - precisiones en el paper sobre "sin lógica clásica", la extensionalidad de S2, la lectura de LP y la reconstrucción de la réplica de Tennant;
   - los bordes de la clasificación (c).
 - **Paper final:** `paper/Campozano_2026_Fitch_formalizada_ES.pdf` y `paper/Campozano_2026_Fitch_formalized_EN.pdf`. Se borraron los PDF de borrador.
+- **Verificación:** corrida de Actions 49451561416 (commit `0ad681d5`): lean, z3 e isabelle en verde.
 - **Siguiente paso:** subida a Zenodo (otra sesión).
