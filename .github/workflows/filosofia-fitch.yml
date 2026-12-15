@@ -55,3 +55,6 @@ jobs:
           [ "$ok" = 1 ] || { echo "no se pudo descargar Isabelle"; exit 1; }
           tar -xzf /tmp/isa.tgz -C /tmp
           /tmp/Isabelle2026/bin/isabelle build -v -D .
+          echo "== mensajes de la sesión (Nitpick incluido)"
+          /tmp/Isabelle2026/bin/isabelle build_log Fitch | tee /tmp/isalog.txt
+          grep -q "Nitpick found a counterexample" /tmp/isalog.txt || { echo "Nitpick no reportó contramodelo"; exit 1; }
