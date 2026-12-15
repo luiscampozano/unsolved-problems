@@ -575,3 +575,11 @@ Todo lo de esta sección es **exploratorio**: se hizo después de ver los result
 
 - Los ejemplos mínimos coinciden en tamaño con los de A. Las conclusiones no cambian.
 - **Paper v2:** compilado en ES y EN (10 págs.). Pendiente: la auditoría de Gemini Hydrogen (prompt en el Project, `claude/prompt-gemini-auditoria-bella-durmiente-v2.md`) y luego la publicación como v2 del registro de Zenodo.
+
+## 12. Auditoría v2 de Gemini Hydrogen y respuesta (15-dic, 09:33–)
+
+- **Informe:** `auditoria/2026-12-15-gemini-hydrogen-v2.md`. De 22 afirmaciones: 15 correctas, 6 dudosas y 1 incorrecta.
+- **Respuesta punto por punto:** `auditoria/RESPUESTA-v2.md`. Comprobé cada observación por mi cuenta, y todas resultaron ciertas.
+- **Corrección fechada a §11.4 y a los comentarios del código:** la frase "el caso general sale por dualidad lineal; no se formalizó" quedó desactualizada a las 23:40 del 14-dic. Desde entonces el caso general está probado en `Unicidad.lean` (§11.6).
+- **Sabotaje de equivarianza, repetido aquí:** en el fragmento 0 de A, sin la restricción, los 9 conteos salen idénticos. La restricción solo fija el testigo.
+- **Paper v2:** se distinguen los análisis pre-registrados de los exploratorios; se precisan Lewis/SSA, el alcance de EDT-sim, la explicación de Kim, el matiz de la invariancia y las salidas de planificación y no linealidad. Listo para la v2 de Zenodo.

@@ -73,6 +73,8 @@ Aquí se separa lo **probado** de lo **interpretado**. Las cifras de la familia 
 
 **Invariancia (agregado a las 23:55):** en la familia A, al agregar un color al azar e independiente a cada despertar, la credibilidad tercerista y la lewisiana no cambian en ninguna de las 82 665 comparaciones; la de la Regla Mitadista cambia en 14 264 (`resultados/r4_invariancia.json`; caso Technicolor en Lean). Si se exige además que lo irrelevante no mueva la credibilidad, solo la tercerista cumple las dos condiciones: (a) condicional, **sin** necesitar a Conitzer.
 
+*Matiz tras la auditoría v2:* el doble mitadista puede responder que su regla depende por diseño de cómo se individúan las experiencias. Exigir invariancia ante cualquier refinamiento es una premisa adicional y fuerte, que él puede rechazar.
+
 **Y aun sin Conitzer** (V2b): en cuanto algún detalle al azar distingue los despertares, el doble mitadista cree 1/3. Su "1/2" vive solo en la idealización de despertares exactamente idénticos.
 
 **(c) en exactitud y en los problemas hermanos.**
@@ -82,3 +84,11 @@ Aquí se separa lo **probado** de lo **interpretado**. Las cifras de la familia 
 ## 4. En una frase
 
 Ya está resuelto qué debe **hacer** la Bella: apostar como tercerista, y la postura de Lewis queda fuera. El número "1/2" sobrevive solo como doble mitadismo unido a una versión restringida de la decisión evidencial (EDT-celda), y esa versión cae si se acepta el argumento de simetría de Conitzer.
+
+## 5. Precisiones tras la auditoría v2 de Gemini Hydrogen (15-dic)
+
+- **Regla `lewis`.** Usa la clase de referencia "despertares del mundo" (SSA): n/N. Lewis (2001) solo trató el caso original.
+- **EDT-simétrica.** Solo detecta la simetría a↔b. La restricción de equivarianza no cambia si existe un libro (cono convexo invariante, comprobado); solo cambia el testigo.
+- **Supuesto de la unicidad.** `caracterizacion` supone valoraciones lineales por celda. Quedan fuera las reglas no lineales (maximin, aversión al riesgo) y las credibilidades imprecisas.
+- **Planificar desde el domingo** (*resolute choice*). Es una salida real para el lewisiano y el doble mitadista, a costa de separar creencia y acción.
+- **Exploratorios.** Lo agregado en §11.6 del diario (unicidad general, cruce de 126 876 comparaciones, distinguibilidad, invariancia) es exploratorio y así se marca en el paper.

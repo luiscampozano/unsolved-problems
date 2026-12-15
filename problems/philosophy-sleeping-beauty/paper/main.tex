@@ -13,14 +13,14 @@
 
 \title{Sleeping Beauty, formalized: which principles clash, the only coherent way to bet, and what is really left in dispute}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{Version 2 --- 15 December 2026\\[2pt] Draft for audit (v2 DOI pending) --- v1: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
+\date{Version 2 --- 15 December 2026\\[2pt] v2 DOI pending --- v1: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
 
 \begin{document}
 \sloppy
 \maketitle
 \begin{center}\small
 \emph{Literature review, formalization, code and drafting:} Claude Opus 5.5 (Anthropic)\\
-\emph{Independent audit:} Gemini Hydrogen (Google) --- v1 audited; v2 pending\\
+\emph{Independent audit:} Gemini Hydrogen (Google) --- v1 and v2 audited\\
 \emph{Code:} \texttt{problems/philosophy-sleeping-beauty}
 \end{center}
 
@@ -123,7 +123,7 @@ With $10^6$ simulated runs:
 A $+1/-1$ bet on heads paid at every awakening loses 0.5 per run on average; the same bet paid once per run breaks even. Both frequencies are real: they belong to two units of counting, as in the analogy of batches and inspections.
 
 \section{Round two: stress tests}
-Round one showed that both camps are coherent \emph{on paper}. Round two puts them through what a plant would call a stress test: every operating condition in a family of experiments, to see which design breaks. Everything was pre-registered before any code was written (journal, §11.2--11.3).
+Round one showed that both camps are coherent \emph{on paper}. Round two puts them through what a plant would call a stress test: every operating condition in a family of experiments, to see which design breaks. The design, the two families of variants and the hypotheses were pre-registered before any code was written (journal, §11.2--11.3). Four other analyses are \emph{exploratory}: they were done after seeing family A (§11.6) and are flagged as such below. They are general uniqueness, the 126{,}876-comparison cross-check, distinguishability and invariance.
 
 \subsection{Agents, variants and Dutch books}
 A \emph{variant} fixes:
@@ -136,14 +136,14 @@ A \emph{variant} fixes:
 Let $n(w,c)$ be the number of times she has experience $c$ in world $w$, and $N(w)$ her number of awakenings. The three credence rules are:
 \begin{itemize}
 \item \textbf{thirder} (Elga): proportional to $\text{chance}(w)\cdot n(w,c)$;
-\item \textbf{Lewis}: proportional to $\text{chance}(w)\cdot n(w,c)/N(w)$;
+\item \textbf{Lewis}: proportional to $\text{chance}(w)\cdot n(w,c)/N(w)$. Lewis treated only the original problem; this formula is its generalization with each world's awakenings as the reference class (SSA);
 \item \textbf{halfer}: the double halfer's Halfer Rule \cite{conitzer2015b}, proportional to $\text{chance}(w)$ if $n(w,c)\ge 1$.
 \end{itemize}
 The three decision theories are:
 \begin{itemize}
 \item \textbf{CDT} (causal): the bet at this awakening counts only once;
 \item \textbf{EDT-cell} (evidential, as in Briggs \cite{briggs2010}): accepting is evidence that she accepts at every identical awakening;
-\item \textbf{EDT-symmetric}: in addition, at symmetric awakenings, like Conitzer's white and black rooms \cite{conitzer2015}.
+\item \textbf{EDT-symmetric}: in addition, at symmetric awakenings, like Conitzer's white and black rooms \cite{conitzer2015}. The engine only detects the symmetry that swaps rooms $a$ and $b$.
 \end{itemize}
 A \emph{Dutch book} is a set of bets the agent accepts one by one but that guarantees her a loss in every world. In each variant, Z3 decides whether one exists by solving a linear program in exact arithmetic. Before running through the families, the engine reproduced the known results of Hitchcock \cite{hitchcock2004}, Briggs \cite{briggs2010} and Conitzer \cite{conitzer2015} on their own variants.
 
@@ -167,15 +167,15 @@ halfer + EDT-symmetric & 24 & 462\\
 Table~\ref{tab:books} summarizes the search. Three results are proved in Lean:
 \begin{itemize}
 \item \textbf{General immunity.} No agent who values each bet in proportion to $\sum_w \text{chance}(w)\,n(w,c)\,x(w)$ is booked in \emph{any} finite variant (\texttt{sin\_dutch\_book}). Thirder+CDT and halfer+EDT-cell value bets this way, and they value them identically (\texttt{mitad\_edt\_igual\_tercio\_cdt}). Briggs \cite{briggs2010} and Conitzer \cite{conitzer2017} had already given results of this kind; here it is proved in general.
-\item \textbf{Uniqueness.} Any other way of weighting is booked, with any number of worlds and experiences: if at some experience the weights are not proportional to $\text{chance}\cdot n$, one bet there and one on Sunday suffice (\texttt{caracterizacion}). As a consequence, each agent is booked \emph{exactly} when its weighting factor stops being constant across the worlds where the experience is possible (\texttt{factor\_constante}). For example, the Lewisian with CDT is booked as soon as the same experience is possible in worlds with different numbers of awakenings, which is what happens in the original problem. We used this to predict every booking of the 6 causal and evidential-per-cell agents across the 21{,}146 variants of family A and compared it with Z3's search: 126{,}876 comparisons, 0 discrepancies.
+\item \textbf{Uniqueness} (exploratory). For agents who accept or reject each bet according to a weighted sum (linear valuation), any other way of weighting is booked, with any number of worlds and experiences: if at some experience the weights are not proportional to $\text{chance}\cdot n$, one bet there and one on Sunday suffice (\texttt{caracterizacion}). As a consequence, each agent is booked \emph{exactly} when its weighting factor stops being constant across the worlds where the experience is possible (\texttt{factor\_constante}). For example, the Lewisian with CDT is booked as soon as the same experience is possible in worlds with different numbers of awakenings, which is what happens in the original problem. We used this to predict every booking of the 6 causal and evidential-per-cell agents across the 21{,}146 variants of family A and compared it with Z3's search: 126{,}876 comparisons, 0 discrepancies.
 \item \textbf{The bookings are real.} The smallest book against each of the other 7 agents is checked exactly (\file{Libros.lean}). The Lewisian halfer is booked under all three decision theories. Against the double halfer with EDT-symmetric, the minimal book uses 6 awakenings, fewer than the 8 in Conitzer's variant; we do not know whether that variant was already published.
 \end{itemize}
 
-\subsection{When awakenings are not identical}
-The double halfer's ``1/2'' depends on the awakenings being \emph{exactly} alike. If each awakening brings some random detail that tells it apart, like the red or blue room in Titelbaum's Technicolor Beauty \cite{titelbaum2008}, no experience repeats within a world. We prove that the Halfer Rule then gives the same credence as the thirder rule, and that EDT-cell decides the same as CDT (\texttt{credibilidad\_mitad\_igual\_tercio}). On seeing the red room, the double halfer believes $1/3$ in heads. In other words, every agent that survives the Dutch books believes $1/3$ as soon as something tells the awakenings apart. We checked this across family A: after adding to each awakening a random colour independent of everything, the thirder and Lewisian credences did not change in any of 82{,}665 comparisons, while the Halfer Rule's changed in 14{,}264. A detail that says nothing about the coin moves the double halfer's belief, which is exactly what her own principle of irrelevant evidence forbids.
+\subsection{When awakenings are not identical (exploratory)}
+The double halfer's ``1/2'' depends on the awakenings being \emph{exactly} alike. If each awakening brings some random detail that tells it apart, like the red or blue room in Titelbaum's Technicolor Beauty \cite{titelbaum2008}, no experience repeats within a world. We prove that the Halfer Rule then gives the same credence as the thirder rule, and that EDT-cell decides the same as CDT (\texttt{credibilidad\_mitad\_igual\_tercio}). On seeing the red room, the double halfer believes $1/3$ in heads. In other words, every agent that survives the Dutch books believes $1/3$ as soon as something tells the awakenings apart. We checked this across family A: after adding to each awakening a random colour independent of everything, the thirder and Lewisian credences did not change in any of 82{,}665 comparisons, while the Halfer Rule's changed in 14{,}264. A detail that says nothing about the coin moves the double halfer's belief. She can reply that her rule depends by design on how experiences are individuated, so requiring invariance under any refinement is an additional, strong premise, not one she accepts as a matter of course.
 
 \subsection{Accuracy}
-Suppose each awakening is scored with a strictly proper rule, that is, one that rewards stating the true probability. Then expected \emph{total} inaccuracy is minimized at the thirder value, and \emph{average} inaccuracy at the halfer value (\texttt{total\_minimo\_tercerista}, \texttt{promedio\_minimo\_mitad}). This generalizes Kierland and Monton \cite{kierland2005}, who used the Brier score. Under world-by-world dominance with the Brier score, neither the Lewisian credence $(1/2,1/4,1/4)$ nor the thirder credence $(1/3,1/3,1/3)$ is dominated. Kim \cite{kim2022} argues that halfing is dominated, but uses a stronger axiom that we did not formalize, so we do not arbitrate that difference.
+Suppose each awakening is scored with a strictly proper rule, that is, one that rewards stating the true probability. Then expected \emph{total} inaccuracy is minimized at the thirder value, and \emph{average} inaccuracy at the halfer value (\texttt{total\_minimo\_tercerista}, \texttt{promedio\_minimo\_mitad}). This generalizes Kierland and Monton \cite{kierland2005}, who used the Brier score. Under world-by-world dominance with the Brier score, neither the Lewisian credence $(1/2,1/4,1/4)$ nor the thirder credence $(1/3,1/3,1/3)$ is dominated. Kim \cite{kim2022} argues that halfing is dominated, but uses a different notion. Our dominance compares inaccuracy world by world, with no further conditions. Kim's, \emph{current chance evidential immodest dominance}, adds requirements about which chance functions are compatible with the agent's evidence and about immodesty. We did not formalize it, so there is no contradiction to arbitrate: they are different questions.
 
 \subsection{Sibling problems}
 Each rule pays a cost in another problem:
@@ -195,6 +195,8 @@ Each rule pays a cost in another problem:
 \item \textbf{``Dutch books do not prove irrationality.''} Some deny that a guaranteed loss on bets made at different times reveals a mistake in belief. But it is the same criterion that justifies the laws of probability. Whoever rejects it is outside the scope of round two, not refuted by it.
 \item \textbf{``Credence is not a disposition to bet.''} This is the double halfer's natural defence. Round two proves that the \emph{behaviour} is unique, not which number deserves to be called credence.
 \item \textbf{``Evidential decision theory need not be symmetric.''} The double halfer survives only with EDT-cell, and is booked if Conitzer's argument is accepted. The machine does not decide which version of EDT is right.
+\item \textbf{``One can plan from Sunday.''} An agent who fixes her betting policy on Sunday (\emph{resolute choice}) never suffers a guaranteed loss, whatever she believes on waking. This is a real way out for the Lewisian and the double halfer, at the cost of separating what she believes on waking from what she does.
+\item \textbf{``Not every decision is linear.''} The uniqueness theorem assumes that the agent accepts or rejects each bet according to a weighted sum. Non-linear rules, such as maximin, risk aversion or imprecise credences, are outside its scope.
 \item \textbf{``The thirder pays too.''} Yes: the Presumptuous Philosopher. And the characterization theorem shows that this cost is \emph{unavoidable} for anyone who accepts bets paid per observer: every immune behaviour weights by $\text{chance}\cdot n$ and therefore favours the theory with more observers. It is not a defect of one particular rule but the price of not losing for sure; one must accept it or deny that such bets are relevant.
 \end{enumerate}
 
@@ -212,7 +214,7 @@ Each rule pays a cost in another problem:
 \item The two bet the same way.
 \item Their disagreement depends on whether decisions are causal or evidential-per-cell, which is another open problem. This is outcome (b) in a broad sense, as Briggs \cite{briggs2010} had already argued.
 \item If evidential decision theory must respect symmetry (Conitzer), the double halfer is booked and only 1/3 remains.
-\item Even without Conitzer, the double halfer believes 1/3 as soon as the awakenings are told apart by any detail; her ``1/2'' exists only under the idealization of exactly identical awakenings. If one further requires that an irrelevant detail not change credence (a principle halfers themselves invoke), the only agent meeting both conditions (no guaranteed loss and not being moved by the irrelevant) is the thirder: a conditional outcome (a) that does not need Conitzer's argument.
+\item Even without Conitzer, the double halfer believes 1/3 as soon as the awakenings are told apart by any detail; her ``1/2'' exists only under the idealization of exactly identical awakenings. If one further requires that an irrelevant detail not change credence, the only agent meeting both conditions (no guaranteed loss and not being moved by the irrelevant) is the thirder. This is a conditional outcome (a) that does not need Conitzer's argument, but it rests on that strong premise, which the double halfer can reject.
 \end{itemize}
 
 \textbf{Accuracy and sibling problems: (c).} In accuracy, the answer depends on whether one sums or averages; in the sibling problems, each rule pays a cost.
@@ -222,7 +224,6 @@ Each rule pays a cost in another problem:
 \item Luna's argument \cite{luna2020}, that the propositions ``heads'' and ``heads-awakening'' are co-implied by the law of large numbers, was formalized only in its trivial core (\texttt{luna\_nucleo}); the substantive step remains \textbf{unverified}.
 \item Ackermans' preprint has not been peer reviewed.
 \item The citations in Table~\ref{tab:principles} should be checked against the originals by a specialist.
-\item The three decision theories do not exhaust the options: an agent who plans from Sunday bets like the thirder, whatever she believes.
 \end{itemize}
 
 \section{Code availability}
@@ -238,7 +239,7 @@ Everything is at \url{https://github.com/luiscampozano/unsolved-problems/tree/ma
 GitHub Actions recompiles Lean and reruns Z3 and the simulation on every change, and requires the results to be identical to the published ones.
 
 \section{Contributions and use of artificial intelligence}
-The author posed the problem and the ``formalize to resolve'' method, chose Sleeping Beauty among five candidates, approved the pre-registration and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, carried out the literature review, the extraction of principles with their citations, the formalization in Lean and Z3, the simulation and the drafting. Gemini Hydrogen (Google) audited the work independently (14 December 2026): it reproduced the Z3 part and the simulation (0 differences), read the Lean code line by line, ran two sabotage tests and graded 26 claims (19 correct, 6 doubtful, 1 incorrect: a citation to the wrong section of Halpern). All were corrected or qualified; the report and the point-by-point response are in \file{auditoria/}. Round two (version~2), which the author requested in order to try to resolve the problem ``for real'', will be audited before publication. No AI model is listed as an author.
+The author posed the problem and the ``formalize to resolve'' method, chose Sleeping Beauty among five candidates, approved the pre-registration and is responsible for the content. Claude (Anthropic, Claude Opus 5.5), under his direction, carried out the literature review, the extraction of principles with their citations, the formalization in Lean and Z3, the simulation and the drafting. Gemini Hydrogen (Google) audited the work independently (14 December 2026): it reproduced the Z3 part and the simulation (0 differences), read the Lean code line by line, ran two sabotage tests and graded 26 claims (19 correct, 6 doubtful, 1 incorrect: a citation to the wrong section of Halpern). All were corrected or qualified; the report and the point-by-point response are in \file{auditoria/}. Round two (version~2), which the author requested in order to try to resolve the problem ``for real'', was also audited by Gemini Hydrogen (15 December 2026). Of 22 claims, it graded 15 correct, 6 doubtful and 1 incorrect: a code comment that still said general uniqueness was unproved. Everything was corrected or qualified in this version. No AI model is listed as an author.
 
 \begin{thebibliography}{99}\small
 \bibitem{elga2000} Elga, A. (2000). Self-locating belief and the Sleeping Beauty problem. \emph{Analysis}, 60(2), 143--147. \href{https://doi.org/10.1093/analys/60.2.143}{doi:10.1093/analys/60.2.143}

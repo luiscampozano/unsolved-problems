@@ -3,8 +3,8 @@
 Prueba de perturbación: en cada variante de la familia A, se toma un agente que valora como
 μ·n (tercio+CDT) en todas las celdas salvo una, donde se altera el peso de un mundo en ±10 %.
 Si siempre aparece un Dutch book (cuando la celda alterada es posible en ≥ 2 mundos), es evidencia
-de que la conducta de apuesta coherente es única. NO es una prueba general (para eso hace falta
-dualidad lineal/Farkas, que no se formalizó).
+de que la conducta de apuesta coherente es única. La prueba general se hizo después en Lean
+(`lean/SleepingBeauty/Unicidad.lean`, teorema `caracterizacion`); este script queda como evidencia previa.
 Salida: resultados/r1_unicidad.json
 """
 import importlib.util, itertools, json, os

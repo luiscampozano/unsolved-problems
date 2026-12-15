@@ -16,14 +16,14 @@
 
 \title{La Bella Durmiente, formalizada: qué principios chocan, cuál es la única forma coherente de apostar y qué queda realmente en disputa}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{Versión 2 --- 15 de diciembre de 2026\\[2pt] Borrador para auditoría (DOI de la v2 pendiente) --- v1: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
+\date{Versión 2 --- 15 de diciembre de 2026\\[2pt] DOI de la v2 pendiente --- v1: \href{https://doi.org/10.5281/zenodo.25214696}{10.5281/zenodo.25214696}}
 
 \begin{document}
 \sloppy
 \maketitle
 \begin{center}\small
 \emph{Revisión de literatura, formalización, código y redacción:} Claude Opus 5.5 (Anthropic)\\
-\emph{Auditoría independiente:} Gemini Hydrogen (Google) --- v1 auditada; v2 pendiente\\
+\emph{Auditoría independiente:} Gemini Hydrogen (Google) --- v1 y v2 auditadas\\
 \emph{Código:} \texttt{problems/philosophy-sleeping-beauty}
 \end{center}
 
@@ -126,7 +126,7 @@ Con $10^6$ corridas simuladas:
 Una apuesta a cara que paga $+1/-1$ en cada despertar pierde en promedio 0,5 por corrida; la misma apuesta pagada una vez por corrida queda en 0. Las dos frecuencias son reales: corresponden a dos unidades de conteo, como en la analogía de los lotes y las inspecciones.
 
 \section{Segunda ronda: pruebas de esfuerzo}
-La primera ronda mostró que ambos bandos son coherentes \emph{en el papel}. La segunda los somete a lo que en una planta sería una prueba de esfuerzo: todas las condiciones de operación de una familia de experimentos, para ver qué diseño se rompe. Todo se pre-registró antes de escribir código (diario, §11.2--11.3).
+La primera ronda mostró que ambos bandos son coherentes \emph{en el papel}. La segunda los somete a lo que en una planta sería una prueba de esfuerzo: todas las condiciones de operación de una familia de experimentos, para ver qué diseño se rompe. El diseño, las dos familias de variantes y las hipótesis se pre-registraron antes de escribir código (diario, §11.2--11.3). Otros cuatro análisis son \emph{exploratorios}: se hicieron después de ver la familia A (§11.6) y así se señalan abajo. Son la unicidad general, el cruce de 126\,876 comparaciones, la distinguibilidad y la invariancia.
 
 \subsection{Agentes, variantes y Dutch books}
 Una \emph{variante} fija:
@@ -139,14 +139,14 @@ Una \emph{variante} fija:
 Sea $n(w,c)$ el número de veces que vive la experiencia $c$ en el mundo $w$, y $N(w)$ su número de despertares. Las tres reglas de credibilidad son:
 \begin{itemize}
 \item \textbf{tercio} (Elga): proporcional a $\text{chance}(w)\cdot n(w,c)$;
-\item \textbf{Lewis}: proporcional a $\text{chance}(w)\cdot n(w,c)/N(w)$;
+\item \textbf{Lewis}: proporcional a $\text{chance}(w)\cdot n(w,c)/N(w)$. Lewis solo trató el problema original; esta fórmula es su generalización con los despertares de cada mundo como clase de referencia (SSA);
 \item \textbf{mitad}: la Regla Mitadista del doble mitadismo \cite{conitzer2015b}, proporcional a $\text{chance}(w)$ si $n(w,c)\ge 1$.
 \end{itemize}
 Las tres teorías de la decisión son:
 \begin{itemize}
 \item \textbf{CDT} (causal): la apuesta de este despertar cuenta una sola vez;
 \item \textbf{EDT-celda} (evidencial, como en Briggs \cite{briggs2010}): aceptar es evidencia de que acepta en todos los despertares iguales;
-\item \textbf{EDT-simétrica}: además, en los despertares simétricos, como el cuarto blanco y el negro de Conitzer \cite{conitzer2015}.
+\item \textbf{EDT-simétrica}: además, en los despertares simétricos, como el cuarto blanco y el negro de Conitzer \cite{conitzer2015}. El motor solo detecta la simetría que intercambia los cuartos $a$ y $b$.
 \end{itemize}
 Un \emph{Dutch book} es un juego de apuestas que la agente acepta una por una y que le asegura perder en todos los mundos. En cada variante, Z3 decide si existe resolviendo un programa lineal en aritmética exacta. Antes de recorrer las familias, el motor reprodujo los resultados conocidos de Hitchcock \cite{hitchcock2004}, Briggs \cite{briggs2010} y Conitzer \cite{conitzer2015} en sus propias variantes.
 
@@ -170,15 +170,15 @@ mitad + EDT-simétrica & 24 & 462\\
 La Tabla~\ref{tab:libros} resume la búsqueda. Tres resultados están probados en Lean:
 \begin{itemize}
 \item \textbf{Inmunidad general.} Toda agente que valore cada apuesta en proporción a $\sum_w \text{chance}(w)\,n(w,c)\,x(w)$ no cae en \emph{ninguna} variante finita (\texttt{sin\_dutch\_book}). Así valoran tercio+CDT y mitad+EDT-celda, que valoran exactamente igual (\texttt{mitad\_edt\_igual\_tercio\_cdt}). Briggs \cite{briggs2010} y Conitzer \cite{conitzer2017} ya habían dado resultados de este tipo; aquí queda probado en general.
-\item \textbf{Unicidad.} Cualquier otra forma de ponderar cae, con cualquier número de mundos y de experiencias: si en alguna experiencia los pesos no son proporcionales a $\text{chance}\cdot n$, basta una apuesta allí y otra el domingo (\texttt{caracterizacion}). En consecuencia, cada agente cae \emph{exactamente} cuando su factor de ponderación deja de ser constante entre los mundos donde la experiencia es posible (\texttt{factor\_constante}). Por ejemplo, la lewisiana con CDT cae en cuanto una misma experiencia es posible en mundos con distinto número de despertares, que es lo que ocurre en el problema original. Predijimos así cada caída de los 6 agentes causales y evidenciales-por-celda en las 21\,146 variantes de la familia A y la comparamos con la búsqueda de Z3: 126\,876 comparaciones, 0 discrepancias.
+\item \textbf{Unicidad} (exploratorio). Para agentes que aceptan o rechazan cada apuesta según una suma ponderada (valoración lineal), cualquier otra forma de ponderar cae, con cualquier número de mundos y de experiencias: si en alguna experiencia los pesos no son proporcionales a $\text{chance}\cdot n$, basta una apuesta allí y otra el domingo (\texttt{caracterizacion}). En consecuencia, cada agente cae \emph{exactamente} cuando su factor de ponderación deja de ser constante entre los mundos donde la experiencia es posible (\texttt{factor\_constante}). Por ejemplo, la lewisiana con CDT cae en cuanto una misma experiencia es posible en mundos con distinto número de despertares, que es lo que ocurre en el problema original. Predijimos así cada caída de los 6 agentes causales y evidenciales-por-celda en las 21\,146 variantes de la familia A y la comparamos con la búsqueda de Z3: 126\,876 comparaciones, 0 discrepancias.
 \item \textbf{Las caídas son reales.} El libro más pequeño contra cada uno de los otros 7 agentes está comprobado de forma exacta (\file{Libros.lean}). La mitadista de Lewis cae con las tres teorías de la decisión. Contra la doble mitadista con EDT-simétrica, el libro mínimo usa 6 despertares, menos que los 8 de la variante de Conitzer; no sabemos si esa variante ya estaba publicada.
 \end{itemize}
 
-\subsection{Cuando los despertares no son idénticos}
-El ``1/2'' de la doble mitadista depende de que los despertares sean \emph{exactamente} iguales. Si cada despertar trae algún detalle al azar que lo distingue, como el cuarto rojo o azul del Technicolor de Titelbaum \cite{titelbaum2008}, ninguna experiencia se repite dentro de un mundo. Probamos que entonces la Regla Mitadista da la misma credibilidad que la tercerista y que EDT-celda decide igual que CDT (\texttt{credibilidad\_mitad\_igual\_tercio}). Al ver el cuarto rojo, la doble mitadista cree $1/3$ en cara. En otras palabras, todas las agentes que sobreviven a los Dutch books creen $1/3$ en cuanto hay algo que distinga los despertares. Lo comprobamos en toda la familia A: al agregar a cada despertar un color al azar e independiente de todo, la credibilidad tercerista y la lewisiana no cambiaron en ninguna de las 82\,665 comparaciones, y la de la Regla Mitadista cambió en 14\,264. Un detalle que no dice nada sobre la moneda mueve la creencia de la doble mitadista, justo lo que su propio principio de evidencia irrelevante prohíbe.
+\subsection{Cuando los despertares no son idénticos (exploratorio)}
+El ``1/2'' de la doble mitadista depende de que los despertares sean \emph{exactamente} iguales. Si cada despertar trae algún detalle al azar que lo distingue, como el cuarto rojo o azul del Technicolor de Titelbaum \cite{titelbaum2008}, ninguna experiencia se repite dentro de un mundo. Probamos que entonces la Regla Mitadista da la misma credibilidad que la tercerista y que EDT-celda decide igual que CDT (\texttt{credibilidad\_mitad\_igual\_tercio}). Al ver el cuarto rojo, la doble mitadista cree $1/3$ en cara. En otras palabras, todas las agentes que sobreviven a los Dutch books creen $1/3$ en cuanto hay algo que distinga los despertares. Lo comprobamos en toda la familia A: al agregar a cada despertar un color al azar e independiente de todo, la credibilidad tercerista y la lewisiana no cambiaron en ninguna de las 82\,665 comparaciones, y la de la Regla Mitadista cambió en 14\,264. Un detalle que no dice nada sobre la moneda mueve la creencia de la doble mitadista. Ella puede responder que su regla depende por diseño de cómo se individúan las experiencias, así que exigir invariancia ante cualquier refinamiento es una premisa adicional y fuerte, no algo que acepte sin más.
 
 \subsection{Exactitud}
-Supongamos que cada despertar se califica con una regla estrictamente propia, es decir, una que premia decir la probabilidad verdadera. Entonces la inexactitud \emph{total} esperada se minimiza en el valor tercerista, y la \emph{promedio} en el mitadista (\texttt{total\_minimo\_tercerista}, \texttt{promedio\_minimo\_mitad}). Esto generaliza a Kierland y Monton \cite{kierland2005}, que usaron la puntuación de Brier. Con dominancia mundo por mundo y Brier, ni la credibilidad lewisiana $(1/2,1/4,1/4)$ ni la tercerista $(1/3,1/3,1/3)$ están dominadas. Kim \cite{kim2022} sostiene que el mitadismo sí lo está, pero usa un axioma más fuerte que no formalizamos, así que no arbitramos esa diferencia.
+Supongamos que cada despertar se califica con una regla estrictamente propia, es decir, una que premia decir la probabilidad verdadera. Entonces la inexactitud \emph{total} esperada se minimiza en el valor tercerista, y la \emph{promedio} en el mitadista (\texttt{total\_minimo\_tercerista}, \texttt{promedio\_minimo\_mitad}). Esto generaliza a Kierland y Monton \cite{kierland2005}, que usaron la puntuación de Brier. Con dominancia mundo por mundo y Brier, ni la credibilidad lewisiana $(1/2,1/4,1/4)$ ni la tercerista $(1/3,1/3,1/3)$ están dominadas. Kim \cite{kim2022} sostiene que el mitadismo sí lo está, pero usa otra noción. Nuestra dominancia compara la inexactitud mundo por mundo, sin más condiciones. La de Kim, la \emph{current chance evidential immodest dominance}, añade exigencias sobre qué funciones de azar son compatibles con la evidencia de la agente y sobre la inmodestia. No la formalizamos, así que no hay contradicción que arbitrar: son preguntas distintas.
 
 \subsection{Problemas hermanos}
 Cada regla paga un costo en otro problema:
@@ -198,6 +198,8 @@ Cada regla paga un costo en otro problema:
 \item \textbf{``Los Dutch books no prueban irracionalidad.''} Hay quien niega que una pérdida asegurada en apuestas hechas en momentos distintos revele un error de creencia. Pero es el mismo criterio que justifica las leyes de la probabilidad. Quien lo rechace queda fuera del alcance de la segunda ronda, no refutado por ella.
 \item \textbf{``La credibilidad no es una disposición a apostar.''} Es la defensa natural de la doble mitadista. La segunda ronda prueba que la \emph{conducta} es única, no qué número merece llamarse credibilidad.
 \item \textbf{``La decisión evidencial no tiene por qué ser simétrica.''} La doble mitadista sobrevive solo con EDT-celda, y cae si se acepta el argumento de Conitzer. La máquina no decide cuál versión de EDT es la correcta.
+\item \textbf{``Se puede planificar desde el domingo.''} Una agente que fija su política de apuestas el domingo (\emph{resolute choice}) nunca pierde con seguridad, crea lo que crea al despertar. Es una salida real para la lewisiana y la doble mitadista, a costa de separar lo que cree al despertar de lo que hace.
+\item \textbf{``No toda decisión es lineal.''} El teorema de unicidad supone que la agente acepta o rechaza cada apuesta según una suma ponderada. Reglas no lineales, como el maximin, la aversión al riesgo o las credibilidades imprecisas, quedan fuera de su alcance.
 \item \textbf{``La tercerista también paga.''} Sí: el Filósofo Presuntuoso. Y el teorema de caracterización muestra que ese costo es \emph{inevitable} para quien acepta las apuestas pagadas por observador: cualquier conducta inmune pondera con $\text{chance}\cdot n$ y, por tanto, favorece la teoría con más observadores. No es un defecto de una regla en particular, sino el precio de no perder con seguridad; hay que asumirlo o rechazar que esas apuestas sean pertinentes.
 \end{enumerate}
 
@@ -215,7 +217,7 @@ Cada regla paga un costo en otro problema:
 \item Las dos apuestan igual.
 \item Su desacuerdo depende de si la decisión es causal o evidencial por celda, que es otro problema abierto. Es una salida (b) en sentido amplio, como ya había sostenido Briggs \cite{briggs2010}.
 \item Si la decisión evidencial debe respetar la simetría (Conitzer), la doble mitadista cae y solo queda 1/3.
-\item Aun sin Conitzer, la doble mitadista cree 1/3 en cuanto los despertares se distinguen por cualquier detalle; su ``1/2'' solo existe en la idealización de despertares exactamente idénticos. Si además se exige que un detalle irrelevante no cambie la credibilidad (principio que los propios mitadistas invocan), la única agente que cumple las dos condiciones (no perder con seguridad y no dejarse mover por lo irrelevante) es la tercerista: es una salida (a) condicional que no necesita el argumento de Conitzer.
+\item Aun sin Conitzer, la doble mitadista cree 1/3 en cuanto los despertares se distinguen por cualquier detalle; su ``1/2'' solo existe en la idealización de despertares exactamente idénticos. Si además se exige que un detalle irrelevante no cambie la credibilidad, la única agente que cumple las dos condiciones (no perder con seguridad y no dejarse mover por lo irrelevante) es la tercerista. Es una salida (a) condicional que no necesita el argumento de Conitzer, pero depende de esa premisa fuerte, que la doble mitadista puede rechazar.
 \end{itemize}
 
 \textbf{Exactitud y problemas hermanos: (c).} En exactitud, la respuesta depende de sumar o promediar; en los problemas hermanos, cada regla paga un costo.
@@ -225,7 +227,6 @@ Cada regla paga un costo en otro problema:
 \item El argumento de Luna \cite{luna2020}, de que las proposiciones ``cara'' y ``despertar-cara'' están co-implicadas por la ley de los grandes números, solo se formalizó en su núcleo trivial (\texttt{luna\_nucleo}); el paso sustantivo queda \textbf{sin verificar}.
 \item El preprint de Ackermans no tiene revisión por pares.
 \item Las citas de la Tabla~\ref{tab:principios} deben revisarse con los originales por un especialista.
-\item Las tres teorías de la decisión no agotan las opciones: una agente que planifica desde el domingo apuesta igual que la tercerista, crea lo que crea.
 \end{itemize}
 
 \section{Disponibilidad de código}
@@ -241,7 +242,7 @@ Todo está en \url{https://github.com/luiscampozano/unsolved-problems/tree/main/
 GitHub Actions recompila Lean, vuelve a correr Z3 y la simulación en cada cambio, y exige que los resultados sean idénticos a los publicados.
 
 \section{Contribuciones y uso de inteligencia artificial}
-El autor planteó el problema y el método ``formalizar para resolver'', eligió la Bella Durmiente entre cinco candidatos, aprobó el pre-registro y es responsable del contenido. Claude (Anthropic, Claude Opus 5.5), bajo su dirección, hizo la revisión de literatura, la extracción de principios con sus citas, la formalización en Lean y Z3, la simulación y la redacción. Gemini Hydrogen (Google) auditó el trabajo de forma independiente (14 de diciembre de 2026): reprodujo la parte de Z3 y la simulación (0 diferencias), revisó Lean línea por línea, hizo dos pruebas de sabotaje y calificó 26 afirmaciones (19 correctas, 6 dudosas, 1 incorrecta: una cita a la sección equivocada de Halpern). Todas se corrigieron o matizaron; el informe y la respuesta punto por punto están en \file{auditoria/}. La segunda ronda (versión~2), que el autor pidió para intentar resolver el problema ``de verdad'', se auditará antes de publicarse. Ningún modelo de IA figura como autor.
+El autor planteó el problema y el método ``formalizar para resolver'', eligió la Bella Durmiente entre cinco candidatos, aprobó el pre-registro y es responsable del contenido. Claude (Anthropic, Claude Opus 5.5), bajo su dirección, hizo la revisión de literatura, la extracción de principios con sus citas, la formalización en Lean y Z3, la simulación y la redacción. Gemini Hydrogen (Google) auditó el trabajo de forma independiente (14 de diciembre de 2026): reprodujo la parte de Z3 y la simulación (0 diferencias), revisó Lean línea por línea, hizo dos pruebas de sabotaje y calificó 26 afirmaciones (19 correctas, 6 dudosas, 1 incorrecta: una cita a la sección equivocada de Halpern). Todas se corrigieron o matizaron; el informe y la respuesta punto por punto están en \file{auditoria/}. La segunda ronda (versión~2), que el autor pidió para intentar resolver el problema ``de verdad'', también fue auditada por Gemini Hydrogen (15 de diciembre de 2026). De 22 afirmaciones, calificó 15 correctas, 6 dudosas y 1 incorrecta: un comentario del código que seguía diciendo que la unicidad general no estaba probada. Todo se corrigió o matizó en esta versión. Ningún modelo de IA figura como autor.
 
 \begin{thebibliography}{99}\small
 \bibitem{elga2000} Elga, A. (2000). Self-locating belief and the Sleeping Beauty problem. \emph{Analysis}, 60(2), 143--147. \href{https://doi.org/10.1093/analys/60.2.143}{doi:10.1093/analys/60.2.143}

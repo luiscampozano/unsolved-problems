@@ -77,7 +77,10 @@ def hay_dutch_book(variante, agente, devolver_libro=False):
         for c in celdas:
             cs = c if c == 'S' else swap_celda(c)
             for w in W:
-                s.add(x[cs][sigma[w]] == x[c][w])          # apuestas equivariantes
+                # apuestas equivariantes. Como el conjunto de Dutch books es un cono convexo invariante
+                # por la simetría, esta restricción no cambia si existe un libro (auditoría v2 de Gemini
+                # Hydrogen, comprobado); solo hace que el testigo de Z3 sea equivariante.
+                s.add(x[cs][sigma[w]] == x[c][w])
     for c in celdas:
         cred = credibilidad(regla, variante, c, n, N)
         if dec == 'CDT' or c == 'S':
