@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  14 DEC 2026 22:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.19)  14 DEC 2026 22:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -521,44 +521,44 @@ File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}] [2]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 109.
+(Font)              <10.95> on input line 110.
  [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/e
 nc/dvips/lm/lm-rm.enc}]
 <fig1_en.pdf, id=144, 534.79799pt x 310.761pt>
 File: fig1_en.pdf Graphic file (type pdf)
 <use fig1_en.pdf>
-Package pdftex.def Info: fig1_en.pdf  used on input line 181.
+Package pdftex.def Info: fig1_en.pdf  used on input line 182.
 (pdftex.def)             Requested size: 472.03123pt x 274.2956pt.
  [4] [5 <./fig1_en.pdf>] [6] [7]
-Underfull \hbox (badness 5288) in paragraph at lines 350--352
+Underfull \hbox (badness 5288) in paragraph at lines 361--363
 []\T1/lmr/m/n/10.95 Thomson, J.J. (1985). The trol-ley prob-lem. \T1/lmr/m/it/1
 0.95 Yale Law Jour-nal \T1/lmr/m/n/10.95 94: 1395--1415.
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 357--360
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 368--371
 []\T1/lmr/m/n/10.95 Kamm, F.M. (2007). \T1/lmr/m/it/10.95 In-tri-cate Ethics\T1
 /lmr/m/n/10.95 . Ox-ford Uni-ver-sity
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 357--360
+Underfull \hbox (badness 10000) in paragraph at lines 368--371
 \T1/lmr/m/n/10.95 Press. Open ex-cerpt of chs. 1 and 4 (MIT): wmit-pages-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 357--360
+Underfull \hbox (badness 10000) in paragraph at lines 368--371
 \T1/lmr/m/n/10.95 prod.s3.amazonaws.com/wp-content/uploads/sites/283/2022/06/12
 154733/kamm4.pdf.
  []
 
-[8]
-Underfull \hbox (badness 2726) in paragraph at lines 379--381
+
+Underfull \hbox (badness 2726) in paragraph at lines 394--396
 []\T1/lmr/m/n/10.95 Pereira, L.M. and Saptaw-i-jaya, A. (2016). \T1/lmr/m/it/10
 .95 Pro-gram-ming Ma-chine Ethics\T1/lmr/m/n/10.95 . Springer.
  []
 
-[9] (./paper.aux)
+[9] [10] (./paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -567,10 +567,10 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: B3AA5EE014B7562EACEEF05698A9E994;3873.
  ) 
 Here is how much of TeX's memory you used:
- 10838 strings out of 476106
- 163825 string characters out of 5793932
+ 10843 strings out of 476106
+ 163878 string characters out of 5793932
  1937975 words of memory out of 5000000
- 32615 multiletter control sequences out of 15000+600000
+ 32617 multiletter control sequences out of 15000+600000
  628586 words of font info for 90 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,10n,79p,483b,555s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -581,10 +581,10 @@ public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/sha
 re/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/l
 m/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf
 /fonts/type1/public/lm/lmtt10.pfb>
-Output written on paper.pdf (9 pages, 296339 bytes).
+Output written on paper.pdf (10 pages, 298130 bytes).
 PDF statistics:
- 361 PDF objects out of 1000 (max. 8388607)
- 269 compressed objects within 3 object streams
- 59 named destinations out of 1000 (max. 500000)
+ 372 PDF objects out of 1000 (max. 8388607)
+ 279 compressed objects within 3 object streams
+ 62 named destinations out of 1000 (max. 500000)
  150 words of extra memory for PDF output out of 10000 (max. 10000000)
 
