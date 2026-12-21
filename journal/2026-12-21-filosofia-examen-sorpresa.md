@@ -418,3 +418,61 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
 - **No hecho (a propósito en F2):** no se escribió código Lean, Z3 ni Isabelle de F3–F7.
 - **Parada obligatoria:** F2 congelada en un commit fechado; esperando aprobación de Luis para iniciar **F3 (Núcleo y MUS/MSS en Z3 y Lean 4)**.
 
+---
+
+## 12. Sesión 5 — Fase F3a: Núcleo y MUS/MSS en Z3 (`N = 1, 2, 3`)
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 15:30`.
+- **Cierre de F2 en CI (aprobado por Luis):** commit congelado **`003bd2ad`**, corrida de GitHub Actions **`50889925943`** (workflow `filosofia-examen-sorpresa`) completada con **3/3 trabajos en verde**: `verificar (z3)` (`12 s`), `verificar (lean)` (`26 s`) y `verificar (isabelle)` (`9 s`, omitido automáticamente sin `*.thy`).
+- **Archivos entregados (cero cambios en Lean 4):**
+  - `problems/philosophy-surprise-exam/z3/nucleo_mus.py` (`z3-solver==5.4.1.0`, semilla fija `0`, tiempo total `11.691 s`, con verificador independiente en Python puro para cada testigo `SAT` y verificación de dualidad MUS/MSS).
+  - `problems/philosophy-surprise-exam/resultados/nucleo_mus.json` y `problems/philosophy-surprise-exam/resultados/nucleo_mus.md` (se retiró `resultados/.gitkeep`).
+- **Alcance declarado de cada pieza (Global vs. Local):**
+  - Hechos contingentes (`E`, `S`, `K_Anuncio`): siempre **locales** en el mundo real `w0 = 0`.
+  - Reglas epistémicas (`T`, `D`, `Obs`, `Ret`/`Ret_ant`, `KK`): evaluadas en **Régimen G** (globales: `∀w ∈ W`), **Régimen L** (locales en `w0`) y **Régimen M** (una sola regla debilitada a local por corrida). `Cierre` se mantiene global (ley de marco Kripke) cuando está activo; cuando falta `Cierre`, Capa 2 usa operadores booleanos arbitrarios sobre `P(W)`.
+- **Advertencia de rigor (`UNSAT acotado`):** todo **`UNSAT`** reportado en F3a es **`acotado`** (`M = 1..5` en Capa 1 Kripke; `M = 2..3` en Capa 2 `P(W)` y `H1b`): **no** es prueba general para cardinalidad arbitraria ni para todo `N ≥ 1` (esa certificación corresponde a Lean 4 en **F3b**).
+- **Controles obligatorios verificados:**
+  - **Prueba cruzada interna Capa 1 vs. Capa 2 (`Cierre` activo):** `14/14` coincidencias exactas.
+  - **Control de Luis en `N = 1`:** `{Cierre, E, K_Anuncio, S}` (sin `T`, `D` ni `KK`) **sí** aparece como MUS exacto tanto en Régimen G como en Régimen L, junto a `{Cierre, K_Anuncio, T}` y `{Cierre, D, KK, K_Anuncio}`.
+  - **Demostración explícita de `UNSAT acotado`:** en `N = 1`, `{Cierre, D, E, K_Anuncio}` da **`UNSAT` acotado para `M ≤ 2`**, pero **`SAT` para `M = 3`** (testigo real verificado en `nucleo_mus.json`: `E_0 = {0, 2}`, `¬E_0 = {1}`, `R_0 = {0 → 2, 1 → 2, 2 → 1}`).
+
+### 12.1 Resultados exactos de `H1a` / `H2` (Regímenes G y L, `N = 1, 2, 3`)
+
+| Régimen | `N` | Llamadas Z3 | MUS (`UNSAT acotado`) | MSS (`SAT` verificado) |
+|---|---|---|---|---|
+| G (global) | `1` | `98` | `{Cierre, K_Anuncio, T}`; `{Cierre, D, KK, K_Anuncio}`; `{Cierre, E, K_Anuncio, S}` | `6` MSS (máx. `8` piezas) |
+| G (global) | `2` | `20` | `{Cierre, D, KK, K_Anuncio, Obs, Ret}`; `{Cierre, KK, K_Anuncio, Obs, Ret, T}`; `{Cierre, E, KK, K_Anuncio, Obs, Ret, S}` | `7` MSS (máx. `8` piezas) |
+| G (global) | `3` | `20` | `{Cierre, D, KK, K_Anuncio, Obs, Ret}`; `{Cierre, KK, K_Anuncio, Obs, Ret, T}`; `{Cierre, E, KK, K_Anuncio, Obs, Ret, S}` | `7` MSS (máx. `8` piezas) |
+| L (local `w0`) | `1` | `98` | `{Cierre, K_Anuncio, T}`; `{Cierre, D, KK, K_Anuncio}`; `{Cierre, E, K_Anuncio, S}` | `6` MSS (máx. `8` piezas) |
+| L (local `w0`) | `2` | `1` | *ninguno (conjunto completo SAT)* | `1` MSS (las `9` piezas, `M = 2`) |
+| L (local `w0`) | `3` | `1` | *ninguno (conjunto completo SAT)* | `1` MSS (las `9` piezas, `M = 2`) |
+
+### 12.2 Sensibilidad mixta (Régimen M) y `Ret` (`A5a`) vs. `Ret_ant` (`A5b`)
+
+- **Régimen M (`N = 2` y `N = 3`, partiendo de las 9 piezas globales):**
+  - Solo `T` local → `UNSAT acotado (M ≤ 5)`.
+  - Solo `D` local → `UNSAT acotado (M ≤ 5)`.
+  - Solo **`KK`** local → `UNSAT acotado (M ≤ 5)`.
+  - Solo **`Obs`** local → **`SAT`** (`M = 2`).
+  - Solo **`Ret`** local → **`SAT`** (`M = 3`).
+- **`Ret_ant` (Binkley `A5b`: `K_r φ → K_r K_t φ`) en Régimen G (`N = 2` y `N = 3`, `26` llamadas Z3 c/u):**
+  - **2 MUS** (`6` MSS): `{Cierre, K_Anuncio, Obs, Ret, T}` y `{Cierre, D, KK, K_Anuncio, Obs, Ret}`.
+  - `{Cierre, E, KK, K_Anuncio, Obs, Ret_ant, S}` (sin `T` ni `D`) pasa a ser **`SAT`**.
+
+### 12.3 Resultados exactos de `H1b` (`S_auto` con `Pr` extensional, `M = 2..3`)
+
+- Para **`N = 1, 2, 3`** (`92` llamadas Z3 c/u, `4` MSS):
+  - `{Diag_global, R1_Pr, S_true}` (**sin `K_Anuncio_Pr`**, ni `K_Pr`, ni `4_Pr`, ni `T_Pr`, ni `Con_Pr`).
+  - `{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}` (secundario: al omitir `S_true`, `Diag_global + R1_Pr` fuerza `S = ⊥` y `Pr(S)` choca con `Con_Pr`).
+  - `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}` (secundario: ídem, chocando con `T_Pr`).
+
+### 12.4 Cotejo honesto frente al pre-registro congelado (§11) y desviaciones/hallazgos fechados
+
+- **Diferimiento aprobado (`2026-12-21`):** `N = 5` se difiere en F3a según lo autorizado por Luis; Lean 4 certificará el caso general `N ≥ 1` en **F3b**.
+- **Hallazgo/ampliación en `H2` (`2026-12-21`):** además de `{Cierre, K_Anuncio, T}` y `{Cierre, D, KK, K_Anuncio}`, aparece el MUS **`{Cierre, E, K_Anuncio, S}`** (sin `T`, `D` ni `KK`) en `N = 1`, y su equivalente **`{Cierre, E, KK, K_Anuncio, Obs, Ret, S}`** en `N = 2, 3` (con `Ret` simple). No figuraba en la lista preliminar de §11.2, y se incorpora como hallazgo verificado en Z3 (pendiente de prueba general en F3b).
+- **Hallazgo en Régimen M (`2026-12-21`):** bajo `Ret` simple (`A5a`), **solo `Obs` y `Ret`** necesitan validez global (saberse en otros mundos); debilitar individualmente `T`, `D` o incluso **`KK`** a alcance local (`w0`) mantiene el conjunto completo en `UNSAT acotado` incluso en `N = 3`.
+- **Hallazgo en `Ret_ant` (`2026-12-21`):** sustituir `A5a` por `A5b` absorbe `KK` en el MUS con `T`, lo conserva en el MUS con `D` y elimina el MUS `{E, S, ...}` (sin `T` ni `D`, `R_0 ∘ R_1 ⊆ R_0` no implica `R_1(w0, u) → R_0(w0, u)`).
+- **Hallazgo en `H1b` (`2026-12-21`):** confirma en semántica extensional que **`K_Anuncio_Pr` no es necesario para refutar `S_true`** (`{Diag_global, R1_Pr, S_true}` es MUS), pero documenta dos precisiones que no estaban en la aserción preliminar: *(i)* al no fijar `S_true`, `K_Anuncio_Pr` entra en dos MUS secundarios con `Con_Pr` y `T_Pr`; *(ii)* en `P(W)` extensional basta `R1_Pr` (sin `K_Pr` ni `4_Pr`), a diferencia de la derivabilidad sintáctica (Fitch/Breitner, F4).
+- **Parada obligatoria:** F3a completada; cero archivos Lean modificados; esperando aprobación de Luis para iniciar **F3b (Lean 4: teoremas generales para todo `N ≥ 1` y certificación de contramodelos)**.
+
+

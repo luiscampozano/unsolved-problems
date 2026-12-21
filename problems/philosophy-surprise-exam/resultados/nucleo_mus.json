@@ -1,0 +1,3140 @@
+{
+ "meta": {
+  "z3_version": "5.4.1",
+  "seed": 0,
+  "kripke_m_range": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alg_m_range": [
+   2,
+   3
+  ],
+  "n_evaluados": [
+   1,
+   2,
+   3
+  ],
+  "n_5_estado": "diferido (aprobado por Luis; F3b demuestra todo N >= 1 en Lean 4)",
+  "nota_unsat": "todo UNSAT de Z3 es acotado (M <= M_max) y no constituye prueba general",
+  "tiempo_total_s": 11.6913
+ },
+ "piezas_h1a": [
+  "E",
+  "S",
+  "K_Anuncio",
+  "T",
+  "D",
+  "Cierre",
+  "Obs",
+  "Ret",
+  "KK"
+ ],
+ "piezas_h1b": [
+  "S_true",
+  "Diag_global",
+  "Diag_local",
+  "R1_Pr",
+  "K_Pr",
+  "4_Pr",
+  "T_Pr",
+  "Con_Pr",
+  "K_Anuncio_Pr"
+ ],
+ "crosscheck": [
+  {
+   "N": 1,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "E",
+    "K_Anuncio",
+    "S"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "K_Anuncio",
+    "T"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "D",
+    "KK",
+    "K_Anuncio"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "D",
+    "E",
+    "K_Anuncio"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 3,
+   "sub": [
+    "Cierre",
+    "E",
+    "K_Anuncio",
+    "S"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 3,
+   "sub": [
+    "Cierre",
+    "K_Anuncio",
+    "T"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 3,
+   "sub": [
+    "Cierre",
+    "D",
+    "KK",
+    "K_Anuncio"
+   ],
+   "sat": false
+  },
+  {
+   "N": 1,
+   "M": 3,
+   "sub": [
+    "Cierre",
+    "D",
+    "E",
+    "K_Anuncio"
+   ],
+   "sat": true
+  },
+  {
+   "N": 2,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "E",
+    "K_Anuncio",
+    "S"
+   ],
+   "sat": true
+  },
+  {
+   "N": 2,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "K_Anuncio",
+    "T"
+   ],
+   "sat": true
+  },
+  {
+   "N": 2,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "D",
+    "KK",
+    "K_Anuncio"
+   ],
+   "sat": true
+  },
+  {
+   "N": 2,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "D",
+    "E",
+    "K_Anuncio"
+   ],
+   "sat": true
+  },
+  {
+   "N": 2,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "E",
+    "KK",
+    "K_Anuncio",
+    "Obs",
+    "Ret",
+    "S",
+    "T"
+   ],
+   "sat": false
+  },
+  {
+   "N": 2,
+   "M": 2,
+   "sub": [
+    "Cierre",
+    "E",
+    "K_Anuncio",
+    "Obs",
+    "Ret",
+    "S",
+    "T"
+   ],
+   "sat": false
+  }
+ ],
+ "artefacto_acotado_n1": {
+  "sub": [
+   "Cierre",
+   "D",
+   "E",
+   "K_Anuncio"
+  ],
+  "sat_en_m_le_2": false,
+  "sat_en_m_3": true,
+  "testigo_m3": {
+   "capa": "kripke",
+   "N": 1,
+   "M": 3,
+   "w0": 0,
+   "ret_mode": "Ret",
+   "E": [
+    [
+     true,
+     false,
+     true
+    ]
+   ],
+   "R": [
+    [
+     [
+      false,
+      false,
+      true
+     ],
+     [
+      false,
+      false,
+      true
+     ],
+     [
+      false,
+      true,
+      false
+     ]
+    ]
+   ]
+  }
+ },
+ "control_luis_n1": {
+  "sin_t": [
+   "E",
+   "S",
+   "K_Anuncio",
+   "Cierre"
+  ],
+  "en_G": true,
+  "en_L": true,
+  "otros_mus_confirmados": [
+   [
+    "Cierre",
+    "K_Anuncio",
+    "T"
+   ],
+   [
+    "Cierre",
+    "D",
+    "KK",
+    "K_Anuncio"
+   ]
+  ]
+ },
+ "h1a": {
+  "G": {
+   "1": {
+    "z3_calls": 98,
+    "mus": [
+     [
+      "Cierre",
+      "K_Anuncio",
+      "T"
+     ],
+     [
+      "Cierre",
+      "D",
+      "KK",
+      "K_Anuncio"
+     ],
+     [
+      "Cierre",
+      "E",
+      "K_Anuncio",
+      "S"
+     ]
+    ],
+    "mss": [
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "K_Anuncio",
+       "Obs",
+       "Ret"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 3,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         false,
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          false,
+          false,
+          true
+         ],
+         [
+          false,
+          false,
+          true
+         ],
+         [
+          false,
+          true,
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          false,
+          true
+         ],
+         [
+          true,
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "algebra_pw",
+       "N": 1,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        3
+       ],
+       "K": [
+        [
+         0,
+         1,
+         2,
+         2
+        ]
+       ]
+      }
+     }
+    ],
+    "total_sat": 420,
+    "total_unsat_acotado": 92
+   },
+   "2": {
+    "z3_calls": 20,
+    "mus": [
+     [
+      "Cierre",
+      "D",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret"
+     ],
+     [
+      "Cierre",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "T"
+     ],
+     [
+      "Cierre",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S"
+     ]
+    ],
+    "mss": [
+     {
+      "piezas": [
+       "Cierre",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true
+        ],
+        [
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ],
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false
+        ],
+        [
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ],
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         false
+        ],
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          false
+         ],
+         [
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         true
+        ],
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         false
+        ],
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 3,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         false,
+         false
+        ],
+        [
+         false,
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true,
+          false
+         ],
+         [
+          false,
+          true,
+          true
+         ],
+         [
+          false,
+          false,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          false,
+          false
+         ],
+         [
+          false,
+          true,
+          true
+         ],
+         [
+          false,
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "algebra_pw",
+       "N": 2,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        2,
+        3
+       ],
+       "K": [
+        [
+         0,
+         1,
+         2,
+         0
+        ],
+        [
+         0,
+         1,
+         2,
+         2
+        ]
+       ]
+      }
+     }
+    ],
+    "total_sat": 499,
+    "total_unsat_acotado": 13
+   },
+   "3": {
+    "z3_calls": 20,
+    "mus": [
+     [
+      "Cierre",
+      "D",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret"
+     ],
+     [
+      "Cierre",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "T"
+     ],
+     [
+      "Cierre",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S"
+     ]
+    ],
+    "mss": [
+     {
+      "piezas": [
+       "Cierre",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true
+        ],
+        [
+         false
+        ],
+        [
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ],
+        [
+         [
+          false
+         ]
+        ],
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false
+        ],
+        [
+         false
+        ],
+        [
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ],
+        [
+         [
+          false
+         ]
+        ],
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         false
+        ],
+        [
+         true,
+         false
+        ],
+        [
+         false,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          false
+         ],
+         [
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         true
+        ],
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         false
+        ],
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 3,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         false,
+         false
+        ],
+        [
+         true,
+         false,
+         false
+        ],
+        [
+         false,
+         false,
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          false,
+          true
+         ],
+         [
+          false,
+          true,
+          true
+         ],
+         [
+          false,
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          false,
+          true
+         ],
+         [
+          false,
+          true,
+          true
+         ],
+         [
+          false,
+          true,
+          true
+         ]
+        ],
+        [
+         [
+          true,
+          false,
+          true
+         ],
+         [
+          false,
+          true,
+          false
+         ],
+         [
+          false,
+          true,
+          true
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "algebra_pw",
+       "N": 3,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        2,
+        3,
+        2
+       ],
+       "K": [
+        [
+         0,
+         1,
+         2,
+         0
+        ],
+        [
+         0,
+         1,
+         2,
+         2
+        ],
+        [
+         0,
+         1,
+         2,
+         3
+        ]
+       ]
+      }
+     }
+    ],
+    "total_sat": 499,
+    "total_unsat_acotado": 13
+   }
+  },
+  "L": {
+   "1": {
+    "z3_calls": 98,
+    "mus": [
+     [
+      "Cierre",
+      "K_Anuncio",
+      "T"
+     ],
+     [
+      "Cierre",
+      "D",
+      "KK",
+      "K_Anuncio"
+     ],
+     [
+      "Cierre",
+      "E",
+      "K_Anuncio",
+      "S"
+     ]
+    ],
+    "mss": [
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "K_Anuncio",
+       "Obs",
+       "Ret"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 3,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false,
+          true,
+          false
+         ],
+         [
+          false,
+          false,
+          true
+         ],
+         [
+          false,
+          false,
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false,
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          false,
+          true
+         ],
+         [
+          true,
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 1,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 1,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         false
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "piezas": [
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "algebra_pw",
+       "N": 1,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        3
+       ],
+       "K": [
+        [
+         0,
+         1,
+         0,
+         2
+        ]
+       ]
+      }
+     }
+    ],
+    "total_sat": 420,
+    "total_unsat_acotado": 92
+   },
+   "2": {
+    "z3_calls": 1,
+    "mus": [],
+    "mss": [
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 2,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         false
+        ],
+        [
+         false,
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ],
+        [
+         [
+          true,
+          false
+         ],
+         [
+          true,
+          false
+         ]
+        ]
+       ]
+      }
+     }
+    ],
+    "total_sat": 512,
+    "total_unsat_acotado": 0
+   },
+   "3": {
+    "z3_calls": 1,
+    "mus": [],
+    "mss": [
+     {
+      "piezas": [
+       "Cierre",
+       "D",
+       "E",
+       "KK",
+       "K_Anuncio",
+       "Obs",
+       "Ret",
+       "S",
+       "T"
+      ],
+      "testigo": {
+       "capa": "kripke",
+       "N": 3,
+       "M": 2,
+       "w0": 0,
+       "ret_mode": "Ret",
+       "E": [
+        [
+         true,
+         false
+        ],
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         true
+        ]
+       ],
+       "R": [
+        [
+         [
+          true,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ],
+        [
+         [
+          true,
+          true
+         ],
+         [
+          true,
+          false
+         ]
+        ],
+        [
+         [
+          true,
+          false
+         ],
+         [
+          true,
+          false
+         ]
+        ]
+       ]
+      }
+     }
+    ],
+    "total_sat": 512,
+    "total_unsat_acotado": 0
+   }
+  }
+ },
+ "regimen_m": {
+  "2": [
+   {
+    "regla_local": "T",
+    "sat": false,
+    "M": null,
+    "testigo": null
+   },
+   {
+    "regla_local": "D",
+    "sat": false,
+    "M": null,
+    "testigo": null
+   },
+   {
+    "regla_local": "Obs",
+    "sat": true,
+    "M": 2,
+    "testigo": {
+     "capa": "kripke",
+     "N": 2,
+     "M": 2,
+     "w0": 0,
+     "ret_mode": "Ret",
+     "E": [
+      [
+       true,
+       false
+      ],
+      [
+       false,
+       true
+      ]
+     ],
+     "R": [
+      [
+       [
+        true,
+        true
+       ],
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       [
+        true,
+        false
+       ],
+       [
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "regla_local": "Ret",
+    "sat": true,
+    "M": 3,
+    "testigo": {
+     "capa": "kripke",
+     "N": 2,
+     "M": 3,
+     "w0": 0,
+     "ret_mode": "Ret",
+     "E": [
+      [
+       true,
+       false,
+       false
+      ],
+      [
+       false,
+       true,
+       false
+      ]
+     ],
+     "R": [
+      [
+       [
+        true,
+        true,
+        false
+       ],
+       [
+        false,
+        true,
+        false
+       ],
+       [
+        false,
+        false,
+        true
+       ]
+      ],
+      [
+       [
+        true,
+        false,
+        false
+       ],
+       [
+        false,
+        true,
+        true
+       ],
+       [
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "regla_local": "KK",
+    "sat": false,
+    "M": null,
+    "testigo": null
+   }
+  ],
+  "3": [
+   {
+    "regla_local": "T",
+    "sat": false,
+    "M": null,
+    "testigo": null
+   },
+   {
+    "regla_local": "D",
+    "sat": false,
+    "M": null,
+    "testigo": null
+   },
+   {
+    "regla_local": "Obs",
+    "sat": true,
+    "M": 2,
+    "testigo": {
+     "capa": "kripke",
+     "N": 3,
+     "M": 2,
+     "w0": 0,
+     "ret_mode": "Ret",
+     "E": [
+      [
+       false,
+       false
+      ],
+      [
+       true,
+       false
+      ],
+      [
+       false,
+       true
+      ]
+     ],
+     "R": [
+      [
+       [
+        true,
+        true
+       ],
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       [
+        true,
+        true
+       ],
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       [
+        true,
+        false
+       ],
+       [
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "regla_local": "Ret",
+    "sat": true,
+    "M": 3,
+    "testigo": {
+     "capa": "kripke",
+     "N": 3,
+     "M": 3,
+     "w0": 0,
+     "ret_mode": "Ret",
+     "E": [
+      [
+       true,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       true,
+       false
+      ]
+     ],
+     "R": [
+      [
+       [
+        true,
+        true,
+        false
+       ],
+       [
+        false,
+        true,
+        false
+       ],
+       [
+        false,
+        false,
+        true
+       ]
+      ],
+      [
+       [
+        true,
+        false,
+        false
+       ],
+       [
+        false,
+        true,
+        true
+       ],
+       [
+        false,
+        false,
+        true
+       ]
+      ],
+      [
+       [
+        true,
+        false,
+        false
+       ],
+       [
+        false,
+        true,
+        true
+       ],
+       [
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "regla_local": "KK",
+    "sat": false,
+    "M": null,
+    "testigo": null
+   }
+  ]
+ },
+ "ret_ant": {
+  "2": {
+   "z3_calls": 26,
+   "mus": [
+    [
+     "Cierre",
+     "K_Anuncio",
+     "Obs",
+     "Ret",
+     "T"
+    ],
+    [
+     "Cierre",
+     "D",
+     "KK",
+     "K_Anuncio",
+     "Obs",
+     "Ret"
+    ]
+   ],
+   "mss": [
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 2,
+      "M": 3,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        true,
+        false
+       ],
+       [
+        true,
+        false,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         false,
+         true,
+         false
+        ],
+        [
+         true,
+         false,
+         true
+        ],
+        [
+         true,
+         false,
+         true
+        ]
+       ],
+       [
+        [
+         false,
+         false,
+         true
+        ],
+        [
+         false,
+         true,
+         false
+        ],
+        [
+         true,
+         false,
+         false
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        false
+       ],
+       [
+        true,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         false
+        ]
+       ],
+       [
+        [
+         false,
+         true
+        ],
+        [
+         false,
+         false
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        false
+       ],
+       [
+        true,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         true,
+         false
+        ],
+        [
+         true,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         true,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Ret",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        true
+       ],
+       [
+        true,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         true,
+         true
+        ],
+        [
+         true,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "KK",
+      "Obs",
+      "Ret",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        true,
+        false
+       ],
+       [
+        false,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "D",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "algebra_pw",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       3,
+       0
+      ],
+      "K": [
+       [
+        0,
+        1,
+        2,
+        2
+       ],
+       [
+        0,
+        1,
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "total_sat": 492,
+   "total_unsat_acotado": 20
+  },
+  "3": {
+   "z3_calls": 26,
+   "mus": [
+    [
+     "Cierre",
+     "K_Anuncio",
+     "Obs",
+     "Ret",
+     "T"
+    ],
+    [
+     "Cierre",
+     "D",
+     "KK",
+     "K_Anuncio",
+     "Obs",
+     "Ret"
+    ]
+   ],
+   "mss": [
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 3,
+      "M": 3,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        true,
+        false
+       ],
+       [
+        false,
+        false,
+        false
+       ],
+       [
+        true,
+        false,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         false,
+         true,
+         false
+        ],
+        [
+         false,
+         false,
+         true
+        ],
+        [
+         false,
+         true,
+         false
+        ]
+       ],
+       [
+        [
+         false,
+         false,
+         true
+        ],
+        [
+         false,
+         true,
+         false
+        ],
+        [
+         false,
+         false,
+         true
+        ]
+       ],
+       [
+        [
+         false,
+         false,
+         true
+        ],
+        [
+         false,
+         true,
+         false
+        ],
+        [
+         false,
+         false,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        false
+       ],
+       [
+        true,
+        false
+       ],
+       [
+        false,
+        true
+       ]
+      ],
+      "R": [
+       [
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         false
+        ]
+       ],
+       [
+        [
+         false,
+         true
+        ],
+        [
+         false,
+         false
+        ]
+       ],
+       [
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         false
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        false
+       ],
+       [
+        false,
+        false
+       ],
+       [
+        true,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         true,
+         false
+        ],
+        [
+         true,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         true,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Ret",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        true,
+        false
+       ],
+       [
+        false,
+        true
+       ],
+       [
+        false,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         true,
+         true
+        ],
+        [
+         true,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         true,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         true,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "Cierre",
+      "D",
+      "E",
+      "KK",
+      "Obs",
+      "Ret",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "kripke",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       [
+        false,
+        false
+       ],
+       [
+        false,
+        false
+       ],
+       [
+        true,
+        false
+       ]
+      ],
+      "R": [
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ],
+       [
+        [
+         true,
+         true
+        ],
+        [
+         false,
+         true
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "D",
+      "E",
+      "KK",
+      "K_Anuncio",
+      "Obs",
+      "Ret",
+      "S",
+      "T"
+     ],
+     "testigo": {
+      "capa": "algebra_pw",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "ret_mode": "Ret_ant",
+      "E": [
+       2,
+       0,
+       3
+      ],
+      "K": [
+       [
+        0,
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        1,
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "total_sat": 492,
+   "total_unsat_acotado": 20
+  }
+ },
+ "h1b": {
+  "1": {
+   "z3_calls": 92,
+   "mus": [
+    [
+     "Diag_global",
+     "R1_Pr",
+     "S_true"
+    ],
+    [
+     "Con_Pr",
+     "Diag_global",
+     "K_Anuncio_Pr",
+     "R1_Pr"
+    ],
+    [
+     "Diag_global",
+     "K_Anuncio_Pr",
+     "R1_Pr",
+     "T_Pr"
+    ]
+   ],
+   "mss": [
+    {
+     "piezas": [
+      "4_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "R1_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 1,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       0
+      ],
+      "S": 0,
+      "Pr": [
+       3,
+       3,
+       3,
+       3
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Pr",
+      "R1_Pr",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 1,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       0
+      ],
+      "S": 0,
+      "Pr": [
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "S_true",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 1,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       1
+      ],
+      "S": 1,
+      "Pr": [
+       0,
+       1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "R1_Pr",
+      "S_true",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 1,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       1
+      ],
+      "S": 3,
+      "Pr": [
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    }
+   ],
+   "total_sat": 424,
+   "total_unsat_acotado": 88
+  },
+  "2": {
+   "z3_calls": 92,
+   "mus": [
+    [
+     "Diag_global",
+     "R1_Pr",
+     "S_true"
+    ],
+    [
+     "Con_Pr",
+     "Diag_global",
+     "K_Anuncio_Pr",
+     "R1_Pr"
+    ],
+    [
+     "Diag_global",
+     "K_Anuncio_Pr",
+     "R1_Pr",
+     "T_Pr"
+    ]
+   ],
+   "mss": [
+    {
+     "piezas": [
+      "4_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "R1_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       3,
+       1
+      ],
+      "S": 0,
+      "Pr": [
+       1,
+       1,
+       3,
+       3
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Pr",
+      "R1_Pr",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       1,
+       3
+      ],
+      "S": 0,
+      "Pr": [
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "S_true",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       3,
+       2
+      ],
+      "S": 1,
+      "Pr": [
+       0,
+       1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "R1_Pr",
+      "S_true",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 2,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       0,
+       1
+      ],
+      "S": 3,
+      "Pr": [
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    }
+   ],
+   "total_sat": 424,
+   "total_unsat_acotado": 88
+  },
+  "3": {
+   "z3_calls": 92,
+   "mus": [
+    [
+     "Diag_global",
+     "R1_Pr",
+     "S_true"
+    ],
+    [
+     "Con_Pr",
+     "Diag_global",
+     "K_Anuncio_Pr",
+     "R1_Pr"
+    ],
+    [
+     "Diag_global",
+     "K_Anuncio_Pr",
+     "R1_Pr",
+     "T_Pr"
+    ]
+   ],
+   "mss": [
+    {
+     "piezas": [
+      "4_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "R1_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       0,
+       3,
+       2
+      ],
+      "S": 0,
+      "Pr": [
+       1,
+       1,
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Pr",
+      "R1_Pr",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       1,
+       3,
+       2
+      ],
+      "S": 0,
+      "Pr": [
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_global",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "S_true",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       1,
+       2,
+       0
+      ],
+      "S": 1,
+      "Pr": [
+       0,
+       1,
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "piezas": [
+      "4_Pr",
+      "Con_Pr",
+      "Diag_local",
+      "K_Anuncio_Pr",
+      "K_Pr",
+      "R1_Pr",
+      "S_true",
+      "T_Pr"
+     ],
+     "testigo": {
+      "capa": "h1b_pr_extensional",
+      "N": 3,
+      "M": 2,
+      "w0": 0,
+      "E": [
+       1,
+       2,
+       0
+      ],
+      "S": 3,
+      "Pr": [
+       0,
+       0,
+       0,
+       3
+      ]
+     }
+    }
+   ],
+   "total_sat": 424,
+   "total_unsat_acotado": 88
+  }
+ }
+}
