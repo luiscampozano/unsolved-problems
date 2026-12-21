@@ -1,6 +1,6 @@
 # CSTR completamente abierto, dos especies, cuatro reacciones reversibles
 
-**Estado: F1 y F2a terminadas.** Las redes multiestacionarias están probadas en Lean, y también la unicidad de las 8 redes que F0 dejó abiertas (`lean/CSTR/Unique8.lean`, a partir de `Exchange.lean`). La unicidad de las demás (F2b) y la completitud de los 16 átomos siguen **[NO VERIFICADO]** en Lean (F2 y F3; hoy solo Z3).
+**Estado: F1 y F2 terminadas.** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). La completitud de los 16 átomos con reacciones **irreversibles** y su minimalidad siguen **[NO VERIFICADO]** en Lean (F3; hoy solo Z3).
 
 **Alcance (aprobado por Luis el 21-dic-2026):** las 370 redes de cuatro reacciones, todos los tamaños de 1 a 13 y la lista completa de 16 átomos de dos especies.
 
@@ -32,13 +32,27 @@ Compilar: `cd lean && lake exe cache get && lake build && lake env lean AxiomChe
 
 Regenerar: `python3 scripts/f1_witnesses.py 4 && python3 scripts/f1_lean.py && python3 scripts/f1_coverage.py`.
 
+## F2 en Lean: a lo sumo un estado estacionario
+
+- `TwoTanks.lean`: el argumento de los dos tanques. `unique_of_weights` sirve para redes de cualquier tamaño, con constantes que pueden ser cero.
+- `Families.lean`: los pesos de las 7 familias maximales.
+- `Unique4.lean`: un enunciado por cada una de las 76 redes de cuatro reacciones, `atmostone_4_<id>`.
+- `AllSizes.lean`: `unique_of_not_hasMin` (unicidad en todos los tamaños), `multistationaryR_sw` (simetría A↔B) y `classification` (el "si y solo si").
+- `Exchange.lean`, `Unique8.lean`: la primera prueba, de F2a, para la familia 2. Es una segunda prueba independiente de esas 8 redes.
+
+| Reacciones reversibles | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 o más |
+|---|---|---|---|---|---|---|---|---|
+| Redes de dos especies con a lo sumo un estado | 6 | 33 | 70 | **76** | 46 | 14 | 2 | 0 |
+
+Regenerar: `python3 scripts/f2b_lean.py`. Comparar los 76 enunciados con el catálogo: `python3 scripts/f2b_check.py`.
+
 ## Clasificación de las 370 redes
 
 **Pregunta.** ¿Qué redes bimoleculares completamente abiertas con cuatro reacciones reversibles sobre dos especies pueden tener dos o más estados estacionarios positivos (acción de masas)? Continúa `../cstr-multistationarity/` (Campozano, 2026, [doi:10.5281/zenodo.24974170](https://doi.org/10.5281/zenodo.24974170)).
 
 **Autor:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090).
 
-| Clase (salvo intercambio A↔B) | Redes | Cómo se sabe hoy |
+| Clase (salvo intercambio A↔B) | Redes | Cómo se obtuvo en F0 (hoy todo está en Lean, salvo la etiqueta «inyectiva») |
 |---|---|---|
 | Total | **370** (715 conjuntos) | enumeración y lema de Burnside |
 | Multiestacionarias, heredadas de 2 o 3 reacciones | **294** | testigo racional exacto y no degenerado propio de cada una, comprobado con dos programas |

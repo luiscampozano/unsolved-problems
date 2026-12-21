@@ -13,10 +13,10 @@
 | F0. Estimación de F1–F4 | Claude | Completada (aprobada por Luis, alcance B) | 2026-12-21 15:31 | Diario §5 y §8 |
 | F1. Testigos: 3 973 redes (2 a 13 reacciones; 294 de cuatro) y 16 átomos | Claude | Completada (aprobada por Luis) | 2026-12-21, de 15:35 a 16:02 | 4 081 teoremas, axiomas estándar, 0 `sorry`; corrida limpia en Actions 50896876347 ✅ |
 | F1. Teorema de cobertura (no falta ninguna red) | Claude | Completada | 2026-12-21 16:02 | `CSTR.Coverage.multistationary_of_hasMin` |
-| F2a. Unicidad en Lean de las 8 redes abiertas (63, 134, 135, 136, 192, 193, 348, 349) | Claude | Completada, 8 de 8 — **parada: espera aprobación de Luis** | 2026-12-21, de 16:20 a 16:36 | Prueba general `CSTR.Exchange.core`, sin certificados; cubre 19 de las 76 redes de cuatro reacciones; corrida limpia en Actions 50902844992 ✅ |
-| F2b. Unicidad en Lean de las otras 68 de cuatro reacciones y de los demás tamaños | Claude | Pendiente | — | 11 ya cubiertas por la familia de F2a; quedan 6 redes maximales. Tamaños 1 a 7 |
-| F3. Completitud de los 16 átomos, minimalidad, herencia y simetría A↔B | Claude | Pendiente | — | Debe ser teorema de Lean; si no cierra, [NO VERIFICADO]. Hoy solo Z3 |
+| F2a. Unicidad en Lean de las 8 redes abiertas (63, 134, 135, 136, 192, 193, 348, 349) | Claude | Completada, 8 de 8 (aprobada por Luis) | 2026-12-21, de 16:20 a 16:36 | Prueba general `CSTR.Exchange.core`, sin certificados; cubre 19 de las 76 redes de cuatro reacciones; corrida limpia en Actions 50902844992 ✅ |
+| F2b. Unicidad en Lean: las 76 de cuatro reacciones y todos los tamaños | Claude | Completada, 7 de 7 familias — **parada: espera aprobación de Luis** | 2026-12-21, desde las 17:25 | Sin certificados de F0. `atmostone_4_<id>` (76), `unique_of_not_hasMin` y `classification`; corrida limpia en Actions 50916562822, en curso |
+| F3. Completitud de los 16 átomos, minimalidad y herencia (reacciones irreversibles) | Claude | Pendiente | — | Debe ser teorema de Lean; si no cierra, [NO VERIFICADO]. Hoy solo Z3. La simetría A↔B de las redes reversibles ya está en Lean |
 | F4. Compilación completa, `reproducir.sh`, `REVIEW.md`, `GUIA-AUDITORIA.md` | Claude | Pendiente | — | |
 | Auditoría | Gemini Hydrogen | Pendiente | — | |
-| Repetir la revisión de las 27 redes biestables de Peng (antes de F5) | Claude | Pendiente | — | Falta la lista de las 27 (arxiv.org bloqueado) |
-| F5. Paper ES/EN | Claude | Pendiente | — | Después de la auditoría. Citar el paper anterior por la v2: doi 10.5281/zenodo.24974170 |
+| Repetir la revisión de las 27 redes biestables de Peng (antes de F5) | Claude | Completada con límite | 2026-12-21 17:26 | 27 de 27 contienen un átomo (`scripts/peng_check.py`). La lista la pasó Luis, leída con una herramienta automática; no la comparé con el PDF |
+| F5. Paper ES/EN | Claude | Pendiente | — | Después de la auditoría. Citar el paper anterior por la v2: doi 10.5281/zenodo.24974170. La prueba de los dos tanques va en el texto principal, con su explicación física (borrador en el diario §22) |
