@@ -1,6 +1,38 @@
 # CSTR completamente abierto, dos especies, cuatro reacciones reversibles
 
-**Estado: F0 terminada (clasificación preliminar, sin Lean todavía). Todo lo de abajo está [NO VERIFICADO] en Lean.**
+**Estado: F1 terminada.** Las redes multiestacionarias están probadas en Lean. La unicidad de las demás y la completitud de los 16 átomos siguen **[NO VERIFICADO]** en Lean (F2 y F3; hoy solo Z3).
+
+**Alcance (aprobado por Luis el 21-dic-2026):** las 370 redes de cuatro reacciones, todos los tamaños de 1 a 13 y la lista completa de 16 átomos de dos especies.
+
+## F1 en Lean (`lean/`)
+
+| Reacciones reversibles | Redes de dos especies | Multiestacionarias, con testigo propio en Lean |
+|---|---|---|
+| 2 | 42 | 9 |
+| 3 | 151 | 81 |
+| **4** | **370** | **294** |
+| 5 | 661 | 615 |
+| 6 | 878 | 864 |
+| 7 | 878 | 876 |
+| 8 | 661 | 661 |
+| 9 | 370 | 370 |
+| 10 | 151 | 151 |
+| 11 | 43 | 43 |
+| 12 | 8 | 8 |
+| 13 | 1 | 1 |
+| **Total 2–13** | **4 214** | **3 973** |
+
+- `W<r>_<j>.lean`: un teorema por red, `NondegMultistationary` (dos estados positivos distintos con las mismas constantes, ambos no degenerados).
+- `AtomsDir.lean`: lo mismo para los 16 átomos con reacciones irreversibles.
+- `Coverage.lean`, `Size<r>.lean`: las 13 reacciones, el conteo de redes y la prueba de que la lista de testigos no deja ninguna fuera.
+- `All.lean`, `multistationary_of_hasMin`: todo conjunto de reacciones que contiene una de las 13 redes mínimas es multiestacionario, salvo intercambio A↔B.
+- `AxiomCheck.lean`: falla si aparece algún axioma fuera de `propext`, `Classical.choice` y `Quot.sound`.
+
+Compilar: `cd lean && lake exe cache get && lake build && lake env lean AxiomCheck.lean`.
+
+Regenerar: `python3 scripts/f1_witnesses.py 4 && python3 scripts/f1_lean.py && python3 scripts/f1_coverage.py`.
+
+## Clasificación de las 370 redes
 
 **Pregunta.** ¿Qué redes bimoleculares completamente abiertas con cuatro reacciones reversibles sobre dos especies pueden tener dos o más estados estacionarios positivos (acción de masas)? Continúa `../cstr-multistationarity/`.
 
