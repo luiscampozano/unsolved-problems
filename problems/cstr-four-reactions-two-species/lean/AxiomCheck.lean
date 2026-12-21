@@ -36,3 +36,8 @@ run_cmd do
 #print axioms CSTR.Exchange.core
 #print axioms CSTR.Unique8.atmostone_family
 #print axioms CSTR.Unique8.atmostone_4_349
+#print axioms CSTR.TwoTanks.no_second_state
+#print axioms CSTR.TwoTanks.unique_of_weights
+#print axioms CSTR.Unique4.atmostone_4_0
+#print axioms CSTR.Coverage.unique_of_not_hasMin
+#print axioms CSTR.Coverage.classification
