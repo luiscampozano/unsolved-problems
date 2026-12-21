@@ -33,3 +33,6 @@ run_cmd do
 #print axioms CSTR.Coverage.total4
 #print axioms CSTR.Coverage.count4
 #print axioms CSTR.NondegMultistationary.toMultistationary
+#print axioms CSTR.Exchange.core
+#print axioms CSTR.Unique8.atmostone_family
+#print axioms CSTR.Unique8.atmostone_4_349
