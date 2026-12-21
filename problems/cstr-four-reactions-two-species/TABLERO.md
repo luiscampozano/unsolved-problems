@@ -14,7 +14,7 @@
 | F1. Testigos: 3 973 redes (2 a 13 reacciones; 294 de cuatro) y 16 átomos | Claude | Completada (aprobada por Luis) | 2026-12-21, de 15:35 a 16:02 | 4 081 teoremas, axiomas estándar, 0 `sorry`; corrida limpia en Actions 50896876347 ✅ |
 | F1. Teorema de cobertura (no falta ninguna red) | Claude | Completada | 2026-12-21 16:02 | `CSTR.Coverage.multistationary_of_hasMin` |
 | F2a. Unicidad en Lean de las 8 redes abiertas (63, 134, 135, 136, 192, 193, 348, 349) | Claude | Completada, 8 de 8 (aprobada por Luis) | 2026-12-21, de 16:20 a 16:36 | Prueba general `CSTR.Exchange.core`, sin certificados; cubre 19 de las 76 redes de cuatro reacciones; corrida limpia en Actions 50902844992 ✅ |
-| F2b. Unicidad en Lean: las 76 de cuatro reacciones y todos los tamaños | Claude | Completada, 7 de 7 familias — **parada: espera aprobación de Luis** | 2026-12-21, desde las 17:25 | Sin certificados de F0. `atmostone_4_<id>` (76), `unique_of_not_hasMin` y `classification`; corrida limpia en Actions 50916562822, en curso |
+| F2b. Unicidad en Lean: las 76 de cuatro reacciones y todos los tamaños | Claude | Completada, 7 de 7 familias — **parada: espera aprobación de Luis** | 2026-12-21, de 17:25 a 17:50 | Sin certificados de F0. `atmostone_4_<id>` (76), `unique_of_not_hasMin` y `classification`; corrida limpia en Actions 50916562822 ✅ |
 | F3. Completitud de los 16 átomos, minimalidad y herencia (reacciones irreversibles) | Claude | Pendiente | — | Debe ser teorema de Lean; si no cierra, [NO VERIFICADO]. Hoy solo Z3. La simetría A↔B de las redes reversibles ya está en Lean |
 | F4. Compilación completa, `reproducir.sh`, `REVIEW.md`, `GUIA-AUDITORIA.md` | Claude | Pendiente | — | |
 | Auditoría | Gemini Hydrogen | Pendiente | — | |
