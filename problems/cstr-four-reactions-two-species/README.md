@@ -1,6 +1,6 @@
 # CSTR completamente abierto, dos especies, cuatro reacciones reversibles
 
-**Estado: F1 terminada.** Las redes multiestacionarias están probadas en Lean. La unicidad de las demás y la completitud de los 16 átomos siguen **[NO VERIFICADO]** en Lean (F2 y F3; hoy solo Z3).
+**Estado: F1 y F2a terminadas.** Las redes multiestacionarias están probadas en Lean, y también la unicidad de las 8 redes que F0 dejó abiertas (`lean/CSTR/Unique8.lean`, a partir de `Exchange.lean`). La unicidad de las demás (F2b) y la completitud de los 16 átomos siguen **[NO VERIFICADO]** en Lean (F2 y F3; hoy solo Z3).
 
 **Alcance (aprobado por Luis el 21-dic-2026):** las 370 redes de cuatro reacciones, todos los tamaños de 1 a 13 y la lista completa de 16 átomos de dos especies.
 
@@ -34,7 +34,7 @@ Regenerar: `python3 scripts/f1_witnesses.py 4 && python3 scripts/f1_lean.py && p
 
 ## Clasificación de las 370 redes
 
-**Pregunta.** ¿Qué redes bimoleculares completamente abiertas con cuatro reacciones reversibles sobre dos especies pueden tener dos o más estados estacionarios positivos (acción de masas)? Continúa `../cstr-multistationarity/`.
+**Pregunta.** ¿Qué redes bimoleculares completamente abiertas con cuatro reacciones reversibles sobre dos especies pueden tener dos o más estados estacionarios positivos (acción de masas)? Continúa `../cstr-multistationarity/` (Campozano, 2026, [doi:10.5281/zenodo.24974170](https://doi.org/10.5281/zenodo.24974170)).
 
 **Autor:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090).
 

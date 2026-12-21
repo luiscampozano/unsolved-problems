@@ -30,5 +30,5 @@
 
 - Un estado puede ser inestable. Es como una pelota en la cima de una loma: está en equilibrio, pero cualquier perturbación la saca, y el reactor no se queda ahí.
 - Toda red biestable es multiestacionaria. La inversa no vale: puede haber dos estados con uno solo estable.
-- Por eso 27 es menor que 129, y no hay contradicción. Las 27 deben contener un átomo **si la lista de 16 está completa**. Hoy eso lo dice Z3; en Lean está pendiente [NO VERIFICADO]. No he cotejado las 27 una por una.
+- Por eso 27 es menor que 129, y no hay contradicción. Las 27 deben contener un átomo **si la lista de 16 está completa**. Hoy eso lo dice Z3; en Lean está pendiente [NO VERIFICADO]. Luis informa (21-dic-2026) que otra sesión revisó las 27 una por una y todas contienen un átomo. Yo todavía no lo he repetido; queda pendiente antes de F5.
 - Los dos trabajos se complementan: Peng decide estabilidad con pocas reacciones dirigidas; aquí se decide multiestacionariedad para cualquier número de reacciones reversibles.

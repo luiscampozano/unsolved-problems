@@ -11,11 +11,12 @@
 | F0. Enumeración y conteo | Claude | Completada | 2026-12-21 15:20 | 370 redes, 715 conjuntos |
 | F0. Clasificación preliminar | Claude | Completada | 2026-12-21 15:31 | 294 heredadas / 6 inyectivas / 70 únicas por Z3 / 0 nuevas [NO VERIFICADO en Lean] |
 | F0. Estimación de F1–F4 | Claude | Completada (aprobada por Luis, alcance B) | 2026-12-21 15:31 | Diario §5 y §8 |
-| F1. Testigos: 3 973 redes (2 a 13 reacciones; 294 de cuatro) y 16 átomos | Claude | Completada — **parada: espera aprobación de Luis** | 2026-12-21, de 15:35 a 16:02 | 4 081 teoremas, axiomas estándar, 0 `sorry`; corrida limpia en Actions 50896876347 ✅ |
+| F1. Testigos: 3 973 redes (2 a 13 reacciones; 294 de cuatro) y 16 átomos | Claude | Completada (aprobada por Luis) | 2026-12-21, de 15:35 a 16:02 | 4 081 teoremas, axiomas estándar, 0 `sorry`; corrida limpia en Actions 50896876347 ✅ |
 | F1. Teorema de cobertura (no falta ninguna red) | Claude | Completada | 2026-12-21 16:02 | `CSTR.Coverage.multistationary_of_hasMin` |
-| F2a. Unicidad en Lean de las 8 redes abiertas (63, 134, 135, 136, 192, 193, 348, 349) | Claude | Pendiente (**primera de F2**) | — | 9 casos sin certificado; plan B: reducción a una variable |
-| F2b. Unicidad en Lean de las otras 68 de cuatro reacciones y de los demás tamaños | Claude | Pendiente | — | 6 inyectivas, 62 con certificado; más los tamaños 1 a 3 y 5 a 7 |
+| F2a. Unicidad en Lean de las 8 redes abiertas (63, 134, 135, 136, 192, 193, 348, 349) | Claude | Completada, 8 de 8 — **parada: espera aprobación de Luis** | 2026-12-21, de 16:20 a 16:36 | Prueba general `CSTR.Exchange.core`, sin certificados; cubre 19 de las 76 redes de cuatro reacciones; corrida limpia en Actions 50902844992 ✅ |
+| F2b. Unicidad en Lean de las otras 68 de cuatro reacciones y de los demás tamaños | Claude | Pendiente | — | 11 ya cubiertas por la familia de F2a; quedan 6 redes maximales. Tamaños 1 a 7 |
 | F3. Completitud de los 16 átomos, minimalidad, herencia y simetría A↔B | Claude | Pendiente | — | Debe ser teorema de Lean; si no cierra, [NO VERIFICADO]. Hoy solo Z3 |
 | F4. Compilación completa, `reproducir.sh`, `REVIEW.md`, `GUIA-AUDITORIA.md` | Claude | Pendiente | — | |
 | Auditoría | Gemini Hydrogen | Pendiente | — | |
-| F5. Paper ES/EN | Claude | Pendiente | — | Después de la auditoría |
+| Repetir la revisión de las 27 redes biestables de Peng (antes de F5) | Claude | Pendiente | — | Falta la lista de las 27 (arxiv.org bloqueado) |
+| F5. Paper ES/EN | Claude | Pendiente | — | Después de la auditoría. Citar el paper anterior por la v2: doi 10.5281/zenodo.24974170 |
