@@ -1,0 +1,124 @@
+# F1 — Texto que formaliza cada fórmula (Paradoja del examen sorpresa)
+
+Regla del proyecto: toda fórmula prevista para formalizarse en F2–F5 cita el texto que formaliza, con autor, obra y sección o página, de modo que un filósofo pueda juzgar si la formalización es fiel.
+
+Luis no cuenta con acceso institucional a revistas de pago (21-dic-2026). Siguiendo su indicación, se buscaron primero versiones abiertas de los autores (preprints, arXiv, repositorios universitarios, archivos docentes y enciclopedias abiertas). Por eso cada fila lleva una de tres marcas:
+
+- **`DIRECTA`**: se leyó el texto original (o el capítulo/sección exacto citado) en acceso abierto el 21-dic-2026.
+- **`INDIRECTA`**: el texto original está tras muro de pago y no se localizó versión abierta del autor; se cita la reconstrucción leída en una fuente abierta verificada (indicada entre paréntesis).
+- **`DIRECTA / INDIRECTA`** (mixta): la entrada combina al menos una fuente primaria leída en abierto con un clásico cerrado reconstruido vía fuente abierta (se especifica cuál es cuál en la columna `Marca`).
+
+Las citas `INDIRECTA` son el punto más débil de la fidelidad textual. Un filósofo con acceso a los originales debería cotejarlas (mismo criterio que en `problems/philosophy-fitch-knowability/textos/citas.md`).
+
+**Balance de cobertura por familia:** **6 de las 7 familias** cuentan con al menos una formalización primaria `DIRECTA`; solo la **Familia 5** (Williamson 1992/2000, McLelland y Chihara 1975, Immerman 2017) y los clásicos de pago (O'Connor 1948, Cohen 1950, Weiss 1952, Quine 1953, Shaw 1958, Fitch 1964, Ayer 1973, Chihara 1985, Sorensen 1988, van Ditmarsch y Kooi 2006, Gerbrandy 2007, Baltag y Smets 2010, Kripke 2011, Ardeshir y Ramezanian 2012, Holliday 2016/2018, Vinogradova 2023) dependen de `INDIRECTA` declarada. No se marca como `DIRECTA` ninguna obra cuyo texto no se haya abierto y leído en esta investigación (en particular, Kripke 2011, Franceschi 2005 y Levy 2009 permanecen fuera de la lista `DIRECTA`).
+
+## 0. Fuentes abiertas leídas directamente (consultadas el 21-dic-2026)
+
+| # | Obra | DOI / URL abierta | Alcance leído |
+|---|---|---|---|
+| 1 | Kaplan, D. y Montague, R. (1960), *"A Paradox Regained"*, *Notre Dame J. Formal Logic* 1(3):79–90 | DOI `10.1305/ndjfl/1093956549`; <https://andrewmbailey.com/kap/Kaplan1960APR.pdf> | Completo (12 pp.) |
+| 2 | Binkley, R. (1968), *"The Surprise Examination in Modal Logic"*, *Journal of Philosophy* 65(5):127–136 | DOI `10.2307/2024556`; <http://www.thatmarcusfamily.org/philosophy/Course_Websites/Logic_F09/Readings/Binkley.pdf> | pp. 127–135 |
+| 3 | Wright, C. y Sudbury, A. (1977), *"The Paradox of the Unexpected Examination"*, *Australasian Journal of Philosophy* 55(1):41–58 | DOI `10.1080/00048407712341031`; <http://fitelson.org/piksi/wright_sudbury.pdf> | Completo (18 pp.) |
+| 4 | Sorensen, R. A. (1982), *"Recalcitrant Variations of the Prediction Paradox"*, *Australasian Journal of Philosophy* 60(4):355–362 | DOI `10.1080/00048408212340761`; <http://fitelson.org/piksi/sorensen.pdf> | Completo (8 pp.) |
+| 5 | Halpern, J. Y. y Moses, Y. (1986), *"Taken by Surprise: The Paradox of the Surprise Test Revisited"*, *Journal of Philosophical Logic* 15(3):281–304 | DOI `10.1007/BF00248573`; <https://www.cs.cornell.edu/home/halpern/papers/surprise-test.pdf> | pp. 281–302 |
+| 6 | Chow, T. Y. (1998; v4 2011), *"The Surprise Examination or Unexpected Hanging Paradox"*, *Amer. Math. Monthly* 105(1):41–51 | DOI `10.1080/00029890.1998.12004847`; `arXiv:math/9903160`; <https://timothychow.net/unexpected.pdf> | Completo (13 pp.) |
+| 7 | Williams, J. N. (2007), *"The Surprise Exam Paradoxes: Disentangling Two Reductios"*, *Journal of Philosophical Research* 32:67–94 | DOI `10.5840/jpr20073235`; <https://ink.library.smu.edu.sg/cgi/viewcontent.cgi?article=1147&context=soss_research> | §§II, VIII, X |
+| 8 | Kritchman, S. y Raz, R. (2010), *"The Surprise Examination Paradox and the Second Incompleteness Theorem"*, *Notices of the AMS* 57(11):1454–1458 | `arXiv:1011.4974`; <https://arxiv.org/pdf/1011.4974> | Completo (8 pp.) |
+| 9 | Marcoci, A. (2010), *The Surprise Examination Paradox in Dynamic Epistemic Logic*, MSc Thesis (MoL-2010-18), ILLC, Univ. of Amsterdam | <https://eprints.illc.uva.nl/id/document/1979> | Cap. 1 (pp. 1–19 completo) + índice Cap. 3 |
+| 10 | Ramezanian, R. (2013), *"A Constructive Epistemic Logic with Public Announcement (Non-Predetermined Possibilities)"* | `arXiv:1302.0975v1`; DOI `10.48550/arXiv.1302.0975`; <https://arxiv.org/html/1302.0975v1> | Completo (§§1–3) |
+| 11 | Breitner, J. (2016), *"Surprise Paradox"*, *Archive of Formal Proofs* | <https://isa-afp.org/entries/Surprise_Paradox.html>; <https://isa-afp.org/browser_info/current/AFP/Surprise_Paradox/outline.pdf> | `outline.pdf` completo (6 pp.) |
+| 12 | Baltag, A., Bezhanishvili, N. y Fernández-Duque, D. (2022), *"The Topology of Surprise"*, *Proc. KR 2022* 19(1):33–42 | DOI `10.24963/kr.2022/4`; <https://proceedings.kr.org/2022/4/kr2022-0004-baltag-et-al.pdf> (preprint extendido UB 2025: <https://diposit.ub.edu/bitstreams/132c2178-cd6e-49bb-80c5-1b1bfb5457e1/download>; ILLC PP-2022-06: <https://eprints.illc.uva.nl/id/document/11528>) | pp. 33–40 completos; §5 complementado con UB 2025 e ILLC PP-2022-06 |
+| 13 | Dietzfelbinger, M. (2026), *"Dismantling the Surprise Test 'Paradox'"* | `arXiv:2601.19418v2`; DOI `10.48550/arXiv.2601.19418`; <https://arxiv.org/html/2601.19418v2> | §§1–4.2 + extractos verificados de §§5–6 |
+| 14 | Sorensen, R. (2022, rev.), *"Epistemic Paradoxes"*, *Stanford Encyclopedia of Philosophy* (SEP) | <https://plato.stanford.edu/entries/epistemic-paradoxes/> | §§1–5.1 (fuente abierta de reconstrucción) |
+| 15 | Hemp, D. (s.f.), *"KK Principle"*, *Internet Encyclopedia of Philosophy* (IEP) | <https://iep.utm.edu/kk-princ/> | Completo (fuente abierta de reconstrucción para Familia 5) |
+
+---
+
+## 1. Núcleo del argumento (piezas para F2–F3)
+
+| Código | Premisa / Regla | Fórmula prevista (F2–F3) | Texto (autor, obra, página/sección) | Marca |
+|---|---|---|---|---|
+| `N-E` | Existencia única (`E`) | `(⋁_{d=1}^N E_d) ∧ ∧_{1≤i<j≤N} ¬(E_i ∧ E_j)` (exactamente un día de examen en `{1,…,N}`) | Binkley 1968, p. 134, `(1)–(2)`; Wright & Sudbury 1977, p. 43 (`A_n`, disyunción exclusiva de `E_1,…,E_n`); Halpern & Moses 1986, p. 284 (`I1`); Dietzfelbinger 2026, §3.1 (`Ax_=1`) | `DIRECTA` |
+| `N-S` | Sorpresa no autorreferencial (`S`) | `∧_{d=1}^N (E_d → ¬K_{d-1} E_d)` (en la víspera del día `d` en que ocurra, el alumno no sabe `E_d`) | Binkley 1968, p. 134, `(3)–(4)`; Wright & Sudbury 1977, p. 44 (`C*: (m)[E_m → ¬D^s_{m-1} E_m]`); Baltag et al. KR 2022, §4, pp. 38–39 (`SURPRISE`, reconstruyendo Gerbrandy 2007) | `DIRECTA (Binkley, W&S, Baltag et al.) / INDIRECTA (Gerbrandy 2007)` |
+| `N-Sauto` | Sorpresa autorreferencial (`S_auto`) | Sintáctica: `S ↔ (E ∧ ∧_{d=1}^N (E_d → ¬Pr(⌜(S ∧ ∧_{j<d} ¬E_j) → E_d⌝)))`; topológica: `⊙⊤ = νP.(X ∩ d(P))` | Kaplan & Montague 1960, pp. 82–83 (`D2–D3`, reconstruyendo Shaw 1958); Chow 1998, p. 6 (`(†)`, reconstruyendo Fitch 1964); Breitner 2016, pp. 4–5; Halpern & Moses 1986, pp. 290–292 (`I2'`); Kritchman & Raz 2010, p. 6 (`S`); Baltag et al. KR 2022, §2.1 p. 35, §3 p. 37, §5 p. 40 (`⊙⊤`) | `DIRECTA (K&M, Chow, Breitner, H&M, K&R, Baltag et al.) / INDIRECTA (Shaw 1958, Fitch 1964)` |
+| `N-KAnun` | Conocimiento inicial del anuncio (`K-Anuncio`) | `K_0(E ∧ S)` (o `J_1(1∧2∧3∧4)` en Binkley / `D^s_0{A_n, C*}` en W&S) | Binkley 1968, p. 134 (línea 1); Wright & Sudbury 1977, p. 43 (`d(i)`); Chow 1998, p. 8 (`K_a K_b (‡)`); Williams 2007, §§II, VIII | `DIRECTA (Binkley, W&S, Chow, Williams) / INDIRECTA (Quine 1953)` |
+| `N-T` | Factividad (`T`) / Consistencia doxástica (`D`) | Epistémica (`T`): `K_d φ → φ`; versión doxástica (`D`): `J_d φ → ¬J_d ¬φ` | Kaplan & Montague 1960, p. 88 (`S1: K_s(⌜φ⌝) → φ`); Binkley 1968, p. 129 (`A1: J_i p → ¬J_i ¬p`); Wright & Sudbury 1977, p. 49 (`d(vi)`); Sorensen 1982, p. 359 (`KE`); Chow 1998, p. 8 (`KE`) | `DIRECTA` |
+| `N-Cierre` | Cierre deductivo / Distribución (`Cierre`) | `(K_d(φ → ψ) ∧ K_d φ) → K_d ψ` y regla de necesitación (`⊢ φ ⇒ ⊢ K_d φ`) | Kaplan & Montague 1960, p. 88 (`S3`); Binkley 1968, pp. 129–130 (`R1, DR1, A2`); Wright & Sudbury 1977, p. 43 (`d(ii)`); Sorensen 1982, p. 359 (`KD, KI`); Chow 1998, p. 8 (`KD, KI`) | `DIRECTA` |
+| `N-Obs` | Observación de días sin examen (`Obs`) | `(∧_{j<d} ¬E_j) → K_{d-1}(∧_{j<d} ¬E_j)` (para `1 ≤ d ≤ N`) | Binkley 1968, p. 131 (`A4: ¬e_i → J_k ¬e_i`, `k > i`); Wright & Sudbury 1977, p. 44 (`d(iii): ¬A_m → D^s_m ¬A_m`); Sorensen 1982, p. 359 (`p_2 → K_b ¬p_1` en `(2)`); Dietzfelbinger 2026, §3.4 (`⟨c_T ≥ d⟩`) | `DIRECTA` |
+| `N-Ret` | Retención / anticipación temporal (`Ret`) | Retención: `r < t ⇒ (K_r φ → K_t φ)`; anticipación: `r < t ⇒ (K_r φ → K_r K_t φ)` | Binkley 1968, pp. 131, 133–134 (`A5a: J_i p → J_k p`, `A5b: J_i p → J_i J_k p`); Wright & Sudbury 1977, pp. 44, 57 (`d(iv): D_r p → D_t p`, `d(vii): D_r A ⊢ D_r D_t A`); Sorensen 1982, pp. 356–358 | `DIRECTA` |
+| `N-KK` | Introspección positiva (`KK`) | `K_d φ → K_d K_d φ` | Binkley 1968, p. 129 (`A3: J_i p → J_i J_i p`); Wright & Sudbury 1977, pp. 46–47 (`d(v): D_t p → D_t D_t p`); IEP "KK Principle" (reconstruyendo McLelland & Chihara 1975 y Williamson 1992, 2000) | `DIRECTA (Binkley, W&S) / INDIRECTA (McLelland–Chihara 1975, Williamson 1992/2000 vía IEP)` |
+| `N-Exito` | Persistencia post-anuncio (`Éxito`) | `[Anuncio]Anuncio` en PAL, o reaplicación iterada `d^k(X)` hasta punto fijo `d_∞(X)` | Baltag et al. KR 2022, §4 pp. 38–39, §5 p. 40 (reconstruyendo Gerbrandy 2007 y comparando `0⊤` con `⊙⊤`); Marcoci 2010, cap. 3 (índice pp. 37–40) | `DIRECTA (Baltag et al.) / INDIRECTA (Gerbrandy 2007, van Ditmarsch & Kooi 2006)` |
+| `N-Clasica` | Lógica clásica bivalente (`Clásica`) | `E_d ∨ ¬E_d` y `¬¬φ → φ` para proposiciones sobre el día futuro del examen | Ramezanian 2013, §§1.1, 3 (contraste entre lógica clásica y `IS6/CEPAL` sobre modelos Beth–Kripke); Kaplan & Montague 1960, p. 89 (citando Weiss 1952) | `DIRECTA (Ramezanian 2013) / INDIRECTA (Weiss 1952, Ardeshir & Ramezanian 2012, Vinogradova 2023)` |
+| `N-IndAtras` | Razonamiento hacia atrás para `N` días | Inducción descendente `d = N, N−1, …, 1`: de `{E, S, K-Anuncio, T, Cierre, Obs, Ret, KK}` se deriva `¬E_d` para todo `d`, contradiciendo `E` | Wright & Sudbury 1977, pp. 43–49 (prueba `d(ii)–d(vi) ⊢ ¬D^s_0{A_n, C*}`); Dietzfelbinger 2026, §4.2 (pasos 1–3 y nota 8); Marcoci 2010, pp. 5–6 | `DIRECTA` |
+| `N-1Dia` | Destilación `N = 1` (forma mooreana) | Anuncio `E_1 ∧ ¬K_0 E_1`: `K_0(E_1 ∧ ¬K_0 E_1) ⊢ ⊥` usando solo `T` (o `D + KK`) y `Cierre`, sin `Obs` ni `Ret` | Binkley 1968, p. 130 (5 líneas, "incredible truth", n. 7 citando Quine 1953); Wright & Sudbury 1977, p. 53 (solo `d(ii), d(v), d(vi)`); Chow 1998, p. 9; Marcoci 2010, p. 10 (Ej. 1) | `DIRECTA (Binkley, W&S, Chow, Marcoci) / INDIRECTA (Quine 1953, p. 66)` |
+| `N-2Dias` | Destilación `N = 2` (caso mínimo con cadena `2 → 1`) | Anuncio de 2 días: sintáctico `D3` / `(†)` y epistémico Binkley `(1)–(4)` / Sorensen–Chow `(2)/(‡)` | Kaplan & Montague 1960, pp. 83–84 (`D3`); Binkley 1968, p. 134 (14 líneas); Sorensen 1982, pp. 359–360 (`(2)`); Chow 1998, pp. 6, 8 (`(†)` y `(‡)`); Breitner 2016, pp. 4–5 | `DIRECTA (K&M, Binkley, Sorensen, Chow, Breitner) / INDIRECTA (Fitch 1964)` |
+
+---
+
+## 2. Las 7 familias de soluciones (para F4)
+
+| Código | Familia y variante | Fórmula prevista para F4 | Texto (autor, obra, página/sección) | Marca |
+|---|---|---|---|---|
+| `F1-KM` | **Fam. 1:** Autorreferencia sintáctica — Kaplan–Montague y El Conocedor (`D3–D5`, `S1–S3`) | `D3 ↔ [(M ∧ ¬T ∧ ¬K_s(⌜D3→M⌝)) ∨ (¬M ∧ T ∧ ¬K_m(⌜D3→T⌝))]` (`⊢ ¬D3`); `D5 ↔ K_s(⌜¬D5⌝)` con `S1: K_s(⌜φ⌝)→φ`, `S2: K_s(⌜K_s(⌜φ⌝)→φ⌝)`, `S3: (I(⌜φ⌝,⌜ψ⌝) ∧ K_s(⌜φ⌝))→K_s(⌜ψ⌝)` (inconsistentes los 3 juntos; consistentes de 2 en 2) | Kaplan & Montague 1960, pp. 82–89 (`D2–D5`, `B1–B4`, `C1–C8`, `S1–S3`, reconstruyendo también Shaw 1958) | `DIRECTA (K&M 1960) / INDIRECTA (O'Connor 1948, Cohen 1950, Shaw 1958)` |
+| `F1-FB` | **Fam. 1:** Autorreferencia gödelizada — Fitch / Breitner (vía GL/HBL abstracto) | Axiomas HBL (`R1`, `K`, `4`) + hipótesis diagonal explícita `S ↔ (Q_1 ∧ ¬Pr(⌜S→Q_1⌝)) ⊻ (Q_2 ∧ ¬Pr(⌜(S∧¬Q_1)→Q_2⌝)) ⊢ ¬S` | Chow 1998, §2, p. 6 (`(†)`); Breitner 2016, pp. 4–5 (Lemas 7, 8, 10–13: `⊢ Neg P`, reproduciendo Fitch 1964) | `DIRECTA (Chow 1998, Breitner 2016) / INDIRECTA (Fitch 1964, pp. 161–164)` |
+| `F1-HM` | **Fam. 1:** Punto fijo con `Pr` y `Con` — Halpern & Moses (`I2'–I5'`) | Lógica `A0–A5, R0–R1` + `Con(φ) := ¬Pr(¬φ)` + `fix p.φ`: `I2'` inconsistente; `I3' := Con(I1'∧I2') → I2'` consistente con `{1,…,N}`; `I4' := I3' ∧ [Con(I1') → ∧_d (T_d → ¬Pr(I1' ∧ ∧_{j<d} ¬T_j → T_d))]` consistente con `{1,…,N−1}` y descarta `N`; `I5'` (`(**)`) sin solución | Halpern & Moses 1986, pp. 283–294 (`I1'–I5'`, `A0–A5, R0–R1`, teoremas pp. 291–294; §5 pp. 299–301 traducción a Binkley) | `DIRECTA` |
+| `F2-Q` | **Fam. 2:** Epistémica estática / Dos reducciones — Quine y Williams | Distinción entre reducción fuerte `⊢ ¬(E ∧ S)` (refutada por modelo) y reducción débil `⊢ ¬K_0(E ∧ S)` (válida); el alumno no sabe `E ∧ S` y mantiene las 4 alternativas `(a)–(d)` la víspera del último día | Williams 2007, §§II, VIII, X (cita Quine 1953 pp. 65–66); Kaplan & Montague 1960, pp. 80–82 (`D1`, falacia `A2` vs `A2'`); Wright & Sudbury 1977, pp. 48–49 | `DIRECTA (Williams 2007, K&M 1960, W&S 1977) / INDIRECTA (Quine 1953, pp. 65–67)` |
+| `F2-BC` | **Fam. 2:** Epistémica modal temporal — Binkley y Chow | Binkley `KD4` (`A1–A4`): con `A5b` (`J_i p → J_i J_k p`) se prueba `¬J_1(Anuncio)` mientras `Anuncio` es satisfacible; sustituyendo `A5b` por `A5c` (`J_i p → ¬J_i ¬J_k p`) se bloquea el paso 7. En Chow `(‡)` sobre `KT`: `¬K_a K_b (‡)` | Binkley 1968, pp. 129–135 (`A1–A4, A5a–c`, pruebas pp. 130, 134–135); Chow 1998, §3, pp. 7–9 (`(‡)`, `KD, KI, KE`) | `DIRECTA` |
+| `F3-WS` | **Fam. 3:** Pérdida de conocimiento / sin retención — Wright & Sudbury | Sistema `D^s_t` con `d(i), d(ii), d(iii), d(v), d(vi)` **sin** `d(iv)` (`D_r p → D_t p`) ni `d(vii)`: consistente con `D^s_0{A_n, C*}` para `N ≥ 2`; prueba pérdida en la penúltima víspera `¬A_{n-1} → (D^s_{n-1} A_n → ¬D^s_{n-1} C*)` | Wright & Sudbury 1977, §III pp. 43–49 y §V pp. 53–57 (teoremas pp. 53–54) | `DIRECTA` |
+| `F3-KB` | **Fam. 3:** Revisión de creencias / evidencia derrotadora — Kripke y Baltag–Smets | Actualización revisable (plausibilidad / doxástica blanda): el alumno cree/sabe inicialmente el anuncio, pero revisar con `∧_{j<N} ¬E_j` derrota la creencia en el anuncio (y rechaza el criterio (9) de unidad entre variaciones en Baltag–Smets) | Marcoci 2010, pp. 13–15, 18 (citando Kripke 2011 n. 8 y Baltag & Smets 2010 cap. 3); Oxford Academic resumen Kripke 2011 | `INDIRECTA (vía Marcoci 2010 y resumen OUP)` |
+| `F4-PAL` | **Fam. 4:** Anuncios públicos no autorreferenciales (PAL) — Gerbrandy | Modelo S5 `X = {x_1,…,x_N}`, `SURPRISE := ∧_{i=1}^N [∧_{j<i} ¬p_j] ¬K p_i ⇔ ∧_{i=1}^N ¬K(∨_{j=1}^i p_j)`; una actualización `[SURPRISE]` produce `‖SURPRISE‖ = {x_1,…,x_{N-1}}`; iterar `N` veces vacía `X` (`Éxito` falla) | Baltag et al. KR 2022, §4, pp. 38–39 (reconstrucción formal completa de Gerbrandy 2007); Marcoci 2010, cap. 3 (índice p. 37) | `DIRECTA (Baltag et al. KR 2022 §4) / INDIRECTA (Gerbrandy 2007, pp. 21–33; van Ditmarsch & Kooi 2006; Holliday 2016/2018)` |
+| `F4-TOP` | **Fam. 4:** Topología evidencial (derivada y núcleo perfecto) — Baltag, Bezhanishvili & Fernández-Duque | Espacio `(X, T)` generado por base fuerte `B`, `d(A) = {x : x ∈ Cl(A \ {x})}`, `d_∞(A) = νP.(A ∩ d(P))`, `SURPRISE := 0⊤`, `SURPRISE_∞ := ⊙⊤`. En `N` días discretos (`B = {O_1,…,O_N}` con `O_i = {x_j : i ≤ j}`): `‖0⊤‖ = X \ {x_N}` y `‖⊙⊤‖ = d_∞(X) = ∅`. En espacios sin puntos aislados (p. ej. intervalos racionales en `ℝ`/`ℚ` o clúster indiscreto no-`T_0` con `≥ 2` puntos): `d_∞(X) = X ≠ ∅` | Baltag, Bezhanishvili & Fernández-Duque, KR 2022, §§2–5, pp. 34–41 (y preprint extendido UB 2025, §5) | `DIRECTA` |
+| `F5-KK` | **Fam. 5:** Rechazo de `KK` / Margen de error — McLelland–Chihara y Williamson | Modelo epistémico reflexivo (y simétrico en margen de error `(M1)/(M2)` sobre distancia `|i − j| ≤ 1`) **no transitivo**: falla `Kφ → KKφ` (`KK`), bloqueando pasos de iteración de orden superior | IEP "KK Principle" (secciones sobre McLelland & Chihara 1975 *JPL* 4:71–89, Williamson 1992 *Mind* 101:226–232 y Williamson 2000 pp. 95–97, 135–146); Marcoci 2010, pp. 12–13, 15 | `INDIRECTA (vía IEP "KK Principle", SEP 2022 §2 y Marcoci 2010)` |
+| `F5-NC` | **Fam. 5:** Rechazo del cierre deductivo (`Cierre`) — Immerman | Semántica de vecindad (o estados epistémicos no cerrados bajo consecuencia/conjunción) donde `Kφ ∧ K(φ → ψ)` no garantiza `Kψ`, rompiendo el encadenamiento desde el paso 1 | SEP 2022, §1 (referencia a Immerman 2017, *Synthese* 194(11):4583–4596) | `INDIRECTA (vía SEP 2022 §1)` |
+| `F6-KR` | **Fam. 6:** Segundo teorema de incompletitud (`Con(T,S)`) — Kritchman & Raz | Condiciones HBL 1–3, `Con(T,S) := ¬Pr_{T,S}(⌜⊥⌝)`, anuncio revisado `S ≡ [m ∈ {1..N}] ∧ ∧_i [(Pr_{T,S}(⌜m≥i→m=i⌝) ∧ ∧_{j≠i} ¬Pr_{T,S}(⌜m≥i→m=j⌝)) → m ≠ i]`: solo prueba `Con(T,S) → m ≠ N`, no `m ≠ N`; el paso `N−1` queda bloqueado porque `T + S ⊬ Con(T,S)` | Kritchman & Raz 2010 (`arXiv:1011.4974`), pp. 4–8 (HBL p. 4, `S` inicial p. 6, `S` revisado y diagonalización pp. 7–8, nota 3 vínculo con `I5` de H&M 1986) | `DIRECTA` |
+| `F6-DZ` | **Fam. 6:** Proposicional / S5 y lectura existencial (`◇σ`) — Dietzfelbinger | Proposicional: `R = D ∪ {none}`, `Ax_=1`, `K_𝒜`, `D^𝒜_surpr = D ∩ K_𝒜 \ {max K_𝒜}` (Lema 3.7), Teorema 4.1 (`K_{𝒜_R} = R`, `D^{𝒜_R}_surpr = D`). Modal S5 (§6): el anuncio de un profesor racional solo entrega `◇σ` (o `□◇σ`), no `□σ`; consistente sin restringir `K_{𝒜_R}` | Dietzfelbinger 2026 (`arXiv:2601.19418v2`), §§3–4.3 (Lema 3.7, `(A_iter)`, Teorema 4.1), §5 (lectura existencial) y §6 (versión S5 `□σ` vs `◇σ`/`□◇σ`) | `DIRECTA` |
+| `F7-RAM` | **Fam. 7:** Constructivismo / Futuros no predeterminados — Ramezanian (y línea Weiss / Vinogradova) | Lógica epistémica constructiva `IS6` + actualización `CEPAL` en modelos Beth–Kripke `M = ⟨S, (∼_i)⟩` con ramas `Θ_s = {α_s, β, γ, δ}`; anuncio `φ_0 ∧ (φ_1 ∨ φ_2 ∨ φ_3)` satisfacible aunque `(M,s) ⊨ ¬φ_3`, porque `(M,s) ⊭ p_3` y `(M,s) ⊭ ¬p_3` (falla tercero excluido futuro) | Ramezanian 2013 (`arXiv:1302.0975v1`), §§1.1, 2.2, 3 (Def. 1.5, `IS6`, `CEPAL`, modelo de 3 días); Kaplan & Montague 1960, p. 89 (citando Weiss 1952) | `DIRECTA (Ramezanian 2013) / INDIRECTA (Weiss 1952, Ardeshir & Ramezanian 2012, Vinogradova 2023)` |
+
+---
+
+## 3. Batería de pruebas C1–C10 (criterios + variaciones recalcitrantes para F5)
+
+| Código | Prueba | Formulación operativa prevista para F5 | Texto (autor, obra, página/sección) | Marca |
+|---|---|---|---|---|
+| `C1` | Existencia de modelo consistente del anuncio | `Sat(Anuncio)` | Wright & Sudbury 1977, p. 42 (`(A)`); Marcoci 2010, p. 17 (`(1)`) | `DIRECTA` |
+| `C2` | Ejecutabilidad tras ser anunciado | `Sat([Anuncio]E)` (o ejecución compatible con la emisión del anuncio) | Wright & Sudbury 1977, p. 42 (`(B)`); Marcoci 2010, p. 17 (`(2)`) | `DIRECTA` |
+| `C3` | Contenido informativo no trivial | El anuncio reduce estrictamente el conjunto de mundos posibles / estado epistémico respecto al inicial (`K_después ⊊ K_antes`) | Wright & Sudbury 1977, p. 42 (`(E)`); Marcoci 2010, pp. 17–18 (`(5)` y `(8)`) | `DIRECTA` |
+| `C4` | Conservación de lógica clásica, factividad `T` y cierre deductivo `K` | Validez simultánea de `φ ∨ ¬φ`, `Kφ → φ` y `(K(φ → ψ) ∧ Kφ) → Kψ` | Kaplan & Montague 1960, p. 88 (`S1, S3`); Binkley 1968, pp. 129–130; Sorensen 1982, p. 359 (`KD, KI, KE`) | `DIRECTA` |
+| `C5` | Vigencia post-anuncio de "sorpresa" | `[Anuncio]Sorpresa` o punto fijo autorreferencial `⊙⊤` (no mera verdad pre-anuncio) | Baltag et al. KR 2022, §5, pp. 40–41; Halpern & Moses 1986, pp. 284–285; Marcoci 2010, p. 17 (`(3)`) | `DIRECTA` |
+| `C6` | Variante de 1 día ("regalo de cumpleaños") | `N = 1`, forma mooreana `E_1 ∧ ¬K_0 E_1`, sin `Obs`, `Ret` ni `KK` | Binkley 1968, p. 130; Wright & Sudbury 1977, p. 53; Chow 1998, p. 9; Marcoci 2010, p. 10 (Ej. 1) | `DIRECTA (Binkley, W&S, Chow, Marcoci) / INDIRECTA (Quine 1953, p. 66)` |
+| `C7` | Baraja de Ayer / sobre sellado | `E` fijado físicamente de antemano (`L = D`), sin futuro abierto ni falibilidad del profesor | Wright & Sudbury 1977, pp. 43, 54; Marcoci 2010, pp. 12, 14 (Ej. 6); Dietzfelbinger 2026, §3.1 (`L = D`) | `DIRECTA (W&S, Marcoci, Dietzfelbinger) / INDIRECTA (Ayer 1973, pp. 125–126; Sorensen 1988, p. 311)` |
+| `C8` | Estudiante designado sincrónico | Multiagente sin paso del tiempo ni `Ret` ni `KK`; fórmula `(2)` en `KT` | Sorensen 1982, pp. 357–360 (`(1)` y `(2)`); Chow 1998, pp. 8–9; Marcoci 2010, pp. 10–11, 14 (Ej. 3) | `DIRECTA (Sorensen 1982, Chow, Marcoci) / INDIRECTA (Sorensen 1988, pp. 317–318)` |
+| `C9` | Examen sorpresa condicional | "Si hay examen, será sorpresa" (`E → S`), sin exigir `E` | Marcoci 2010, p. 10 (Ej. 2, reconstruyendo Sorensen 1988, p. 337 y Williamson 2000, p. 144) | `INDIRECTA (vía Marcoci 2010, p. 10)` |
+| `C10` | Garantía de retención de Chihara y/o topología infinita | Escalabilidad fuera de los `N` días discretos: garantía contra pérdida de conocimiento (Chihara); conjunto infinito `A` y espacios sin puntos aislados (Baltag et al.) | Baltag et al. KR 2022, §4 pp. 39–40 ("Infinite Surprise") y §5 pp. 40–41; Marcoci 2010, pp. 14–15 (objeción de Chihara 1985 a W&S) | `DIRECTA (Baltag et al., Marcoci) / INDIRECTA (Chihara 1985, Phil. Studies 47(2):191–199)` |
+
+---
+
+## 4. Correcciones y notas bibliográficas verificadas en F1
+
+### 4.1 Correcciones detectadas respecto a la Primera Entrega (diario §2.1)
+
+- **Sorensen (1982):** *Australasian Journal of Philosophy* **60(4):355–362** (título *"Recalcitrant Variations of the Prediction Paradox"*), DOI `10.1080/00048408212340761`. La página 1 del PDF escaneado contiene una errata de imprenta ("Vol. 69, No. 4") que se propagó a Chow (1998) y a Wikipedia; el registro editorial de Taylor & Francis confirma el volumen 60, número 4 (diciembre de 1982).
+- **Chihara (1985):** *Philosophical Studies* **47(2):191–199**, DOI `10.1007/BF00354146` (confirmado por Chow 2011 y por el preprint abierto PhilSci-Archive 19303; corrige el rango `19–26` procedente de Wikipedia que figuraba en §2.1 de la sesión 1).
+
+### 4.2 Datos completados de fuentes secundarias citadas en §2.1
+
+- **Cohen, L. J. (1950):** *"Mr. O'Connor's 'Pragmatic Paradoxes'"*, *Mind* **59(233):85–87** (vía Kaplan & Montague 1960, p. 89).
+- **Weiss, P. (1952):** *"The Prediction Paradox"*, *Mind* **61(242):265–269** (vía Kaplan & Montague 1960, p. 89).
+- **Ayer, A. J. (1973):** *"On a Supposed Antinomy"*, *Mind* **82(325):125–126**, DOI `10.1093/mind/LXXXII.325.125` (vía Marcoci 2010, pp. 12, 14).
+- **McLelland, J. y Chihara, C. S. (1975):** *"The Surprise Examination Paradox"*, *Journal of Philosophical Logic* **4(1):71–89** (vía IEP "KK Principle" y Marcoci 2010, p. 13).
+- **Levy, K. (2009):** *"The Solution to the Surprise Exam Paradox"*, *Southern Journal of Philosophy* **47(2):131–158**, DOI `10.1111/j.2041-6962.2009.tb00088.x` (citado en Marcoci 2010, p. 6; copia institucional abierta ubicada, no leída completa en F1).
+- **Baltag, A. y Smets, S. (2010):** conferencia NASSLLI 2010 (lección 3), citada vía Marcoci 2010, cap. 3 (pp. 41–46 del índice) y pp. 13, 18.
+
+### 4.3 Ascensos a `DIRECTA` frente a textos que permanecen `INDIRECTA`
+
+- **Ascendidos desde `[NO LEÍDO COMPLETO]` (o recién añadidos) a `DIRECTA`:**
+  1. Kaplan y Montague (1960) — PDF abierto completo.
+  2. Binkley (1968) — PDF docente abierto (pp. 127–135).
+  3. Wright y Sudbury (1977) — PDF abierto completo.
+  4. Sorensen (1982) — PDF abierto completo.
+  5. Halpern y Moses (1986) — PDF abierto de autor (pp. 281–302).
+  6. Chow (1998; v4 2011) — PDF abierto completo.
+  7. Ramezanian (2013) — HTML arXiv completo.
+  8. Breitner (2016) — `outline.pdf` oficial AFP completo.
+  9. Hemp, D. (s.f.), *"KK Principle"* (IEP) — enciclopedia abierta completa (fuente de reconstrucción para Familia 5).
+- **Permanecen como `INDIRECTA` (sin copia abierta completa localizada o no leída completa en F1):** O'Connor (1948), Cohen (1950), Scriven (1951), Weiss (1952), Quine (1953), Shaw (1958), Fitch (1964), Ayer (1973), McLelland y Chihara (1975), Chihara (1985), Sorensen (1988), Williamson (1992, 2000), Franceschi (2005), van Ditmarsch y Kooi (2006), Gerbrandy (2007), Levy (2009), Baltag y Smets (2010), Kripke (2011), Ardeshir y Ramezanian (2012), Holliday (2016/2018), Immerman (2017) y Vinogradova (2023). *Advertencia para la auditoría de Claude y el paper final (F10):* toda afirmación sobre fidelidad textual de estas obras debe señalar su reconstrucción secundaria.

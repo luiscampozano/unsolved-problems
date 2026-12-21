@@ -319,3 +319,23 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
 - **No hecho (a propósito en F0):** ninguna formalización de la paradoja, ningún archivo `isabelle/*.thy` ni descarga de `Isabelle2026` hasta F7.
 - **Parada obligatoria:** F0 completada; esperando aprobación de Luis para iniciar **F1 (Textos y citas exactas en `textos/citas.md`)**.
 
+---
+
+## 10. Sesión 3 — Fase F1: Textos y citas exactas
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 15:04`.
+- **Cierre de F0 en CI (aprobado por Luis):** corrida de GitHub Actions **`50884496610`** (workflow `filosofia-examen-sorpresa`, push `140f638c`) completada con **3/3 trabajos en verde**: `verificar (lean)` (`31 s`), `verificar (z3)` (`12 s`) y `verificar (isabelle)` (`10 s`, omitido automáticamente mientras no existan archivos `*.thy`).
+- **Política aplicada en F1:** siguiendo la indicación de Luis (sin acceso institucional), se buscaron primero versiones abiertas de los autores (preprints, arXiv, repositorios universitarios, archivos docentes y enciclopedias abiertas) y se utilizó la marca **`INDIRECTA`** declarada donde no se localizó copia abierta del original (mismo criterio honesto que en `problems/philosophy-fitch-knowability/textos/citas.md`).
+- **Fuentes abiertas leídas directamente (`DIRECTA`):** se consolidaron **15 fuentes abiertas** en la sección 0 de `problems/philosophy-surprise-exam/textos/citas.md` (entre ellas, 8 textos ascendidos desde `[NO LEÍDO COMPLETO]`: Kaplan y Montague 1960, Binkley 1968, Wright y Sudbury 1977, Sorensen 1982, Halpern y Moses 1986, Chow 1998/v4 2011, Ramezanian 2013 y Breitner 2016; además del artículo *"KK Principle"* de la IEP para reconstruir la Familia 5). Con ello, **6 de las 7 familias** cuentan con al menos una formalización primaria `DIRECTA`; únicamente la **Familia 5** y los clásicos tras muro de pago permanecen bajo `INDIRECTA` declarada.
+- **Entregable creado:** `problems/philosophy-surprise-exam/textos/citas.md` (y se retiró `textos/.gitkeep`).
+- **Conteos verificados sobre `textos/citas.md` (38 entradas totales):**
+  - **§1 Núcleo (14 entradas):** `6` `DIRECTA` puras, `8` mixtas (`DIRECTA / INDIRECTA`), `0` `INDIRECTA` puras.
+  - **§2 Las 7 familias (14 variantes):** `6` `DIRECTA` puras, `5` mixtas (`DIRECTA / INDIRECTA`), `3` `INDIRECTA` puras (`F3-KB`, `F5-KK`, `F5-NC`).
+  - **§3 Batería C1–C10 (10 pruebas):** `5` `DIRECTA` puras, `4` mixtas (`DIRECTA / INDIRECTA`), `1` `INDIRECTA` pura (`C9`).
+  - **Total general (38 entradas):** **`17` `DIRECTA` puras**, **`17` mixtas (`DIRECTA / INDIRECTA`)** y **`4` `INDIRECTA` puras**.
+- **Correcciones y datos bibliográficos completados en F1 (respecto a §2.1):**
+  - **Sorensen (1982):** el volumen correcto es **60(4):355–362** (*"Recalcitrant Variations of the Prediction Paradox"*, DOI `10.1080/00048408212340761`); el PDF escaneado trae una errata de imprenta ("Vol. 69, No. 4") que se propagó a Chow (1998) y Wikipedia.
+  - **Chihara (1985):** el rango correcto es **47(2):191–199** (DOI `10.1007/BF00354146`, confirmado por Chow 2011 y PhilSci-Archive 19303; corrige el `19–26` procedente de Wikipedia que quedó anotado en §2.1).
+  - **Datos completados de fuentes secundarias:** Cohen (1950, *Mind* 59(233):85–87), Weiss (1952, *Mind* 61(242):265–269), Ayer (1973, *Mind* 82(325):125–126, DOI `10.1093/mind/LXXXII.325.125`), McLelland y Chihara (1975, *JPL* 4(1):71–89), Levy (2009, *SJP* 47(2):131–158, DOI `10.1111/j.2041-6962.2009.tb00088.x`) y Baltag y Smets (2010, NASSLLI, citado vía Marcoci 2010).
+- **No hecho (a propósito en F1):** no se escribió código Lean, Z3 ni Isabelle, ni se modificó el borrador de pre-registro (§7); todas las afirmaciones lógicas siguen **`[NO VERIFICADO]`**.
+- **Parada obligatoria:** F1 completada; esperando aprobación de Luis para avanzar a **F2 (Pre-registro congelado en el diario)**.
