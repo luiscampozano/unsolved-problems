@@ -1,0 +1,262 @@
+{
+ "atoms": [
+  "A+B → 0 ; A → 2A",
+  "A → 2B ; 2B → 2A",
+  "A → 2B ; 2B → A+B",
+  "A → 2B ; A+B → 2A",
+  "A → A+B ; 2B → 2A",
+  "A → A+B ; 2B → A",
+  "A → A+B ; 2B → A+B",
+  "A → A+B ; A+B → 2A",
+  "A → 2A ; A+B → 2A ; A+B → B",
+  "A → 2A ; A+B → A ; A+B → 2B",
+  "A → 2A ; A+B → A ; A+B → B",
+  "A → 2A ; A → 2B ; 2B → A",
+  "A → 2A ; A → B ; 2B → A",
+  "A → B ; A+B → 2A ; A → 2A",
+  "A → B ; A → 2A ; 2B → 2A",
+  "B → A ; 2A → A+B ; B → 2B"
+ ],
+ "maximal": [
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → B ; A+B → A ; B → A ; B → 2A ; 2B → 0 ; 2B → B",
+   "size": 15,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.03
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → B ; A+B → B ; B → A ; B → 2A ; 2B → 0 ; 2B → B",
+   "size": 15,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.04
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → B ; A+B → 0 ; A+B → A ; A+B → B ; B → A ; B → 2A ; 2B → 0 ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.03
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; A+B → 0 ; A+B → A ; A+B → B ; B → A ; B → 2A ; B → A+B ; 2B → 0 ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.03
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → A ; B → 2B ; 2B → 0 ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.02
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → B ; A+B → B ; B → A ; B → 2A ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 15,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.08
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → B ; A+B → A ; A+B → 2A ; B → A ; B → 2A ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.03
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; A+B → A ; B → A ; B → 2A ; B → A+B ; B → 2B ; 2B → 0 ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.02
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → A ; B → A ; 2B → 0 ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.02
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → B ; A+B → 2B ; B → 2B ; 2B → 0 ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.02
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → 2A ; A+B → 2B ; B → 2B ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.06
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → A ; A+B → 2A ; B → 2B ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.05
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → 2A ; A+B → 2B ; B → A ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.24
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → B ; A+B → 2B ; B → A ; 2B → 0 ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.03
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → B ; A+B → 2B ; B → A ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.15
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → A+B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → 0 ; A+B → A ; A+B → B ; A+B → 2B ; B → A ; 2B → 0 ; 2B → B",
+   "size": 18,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.03
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → 0 ; A+B → A ; A+B → 2A ; A+B → B ; A+B → 2B ; B → A ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 20,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 0.02
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → 2A ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → A ; A+B → 2A ; B → A ; 2B → 0 ; 2B → A ; 2B → 2A ; 2B → A+B ; 2B → B",
+   "size": 17,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 1.65
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → B ; A+B → 0 ; A+B → A ; A+B → B ; B → A ; B → 2A ; 2B → 0 ; 2B → A ; 2B → B",
+   "size": 16,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 14.27
+  },
+  {
+   "reactions": "0 → 2A ; 0 → A+B ; 0 → 2B ; A → B ; A → 2B ; 2A → 0 ; 2A → A ; 2A → A+B ; 2A → B ; 2A → 2B ; A+B → 0 ; A+B → A ; A+B → B ; A+B → 2B ; B → A ; 2B → 0 ; 2B → A ; 2B → B",
+   "size": 18,
+   "z3": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "unsat"
+   ],
+   "model": null,
+   "s": 32.16
+  }
+ ]
+}
