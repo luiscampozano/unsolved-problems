@@ -1,0 +1,5 @@
+name = "surprise_exam"
+defaultTargets = ["SurpriseExam"]
+
+[[lean_lib]]
+name = "SurpriseExam"

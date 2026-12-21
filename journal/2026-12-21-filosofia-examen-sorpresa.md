@@ -293,3 +293,29 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
   1. Aprobar alcance completo (7 familias) o enfocado (Plan B, 5 familias abiertas).
   2. Aprobar o no el segundo motor independiente (Isabelle/HOL + Nitpick en F7).
   3. Indicar si tiene acceso a alguno de los textos clave de pago listados en §5.
+
+---
+
+## 9. Sesión 2 — Fase F0: Herramientas e infraestructura
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 14:47–14:48`.
+- **Decisiones aprobadas por Luis antes de iniciar F0:**
+  1. **Alcance completo:** las **7 familias** y las fases **F0–F10** completas. En las familias sin texto abierto, usar marca `[INDIRECTA]` declarada explícitamente y señalarlo tanto en la matriz como en el paper.
+  2. **Segundo motor independiente (F7):** aprobado **Isabelle/HOL (`Isabelle2026`) + Nitpick** para los 10–15 resultados críticos. Contingencia acordada: si la instalación se complica o consume demasiado, anotarlo en `TABLERO.md` y seguir sin él.
+  3. **Acceso a fuentes:** Luis no cuenta con acceso institucional. En F1 se buscarán primero versiones abiertas de los autores (preprints, PhilPapers, repositorios universitarios); si no existen, se usará `[INDIRECTA]` declarada como en Fitch.
+- **Archivos e infraestructura creados (sin formalizar la paradoja todavía):**
+  - `problems/philosophy-surprise-exam/.gitignore` (ignora `__pycache__/` y `lean/.lake/`).
+  - `problems/philosophy-surprise-exam/lean/lean-toolchain` (`leanprover/lean4:v4.33.1`, sin Mathlib).
+  - `problems/philosophy-surprise-exam/lean/lakefile.toml` y `lean/lake-manifest.json` (generado por `lake build`).
+  - `problems/philosophy-surprise-exam/lean/SurpriseExam.lean` y `lean/SurpriseExam/Basico.lean` (teorema trivial `SurpriseExam.prueba_trivial : True := trivial`).
+  - `problems/philosophy-surprise-exam/lean/teoremas.txt` (lista inicial con `SurpriseExam.prueba_trivial`).
+  - `problems/philosophy-surprise-exam/z3/humo.py` (prueba determinista `sat`/`unsat`).
+  - Carpetas rastreadas con `.gitkeep`: `isabelle/`, `textos/` y `resultados/`.
+  - `.github/workflows/filosofia-examen-sorpresa.yml` (modelado sobre `filosofia-fitch.yml`, `max-parallel: 4`, filtrado a `problems/philosophy-surprise-exam/**` y al propio workflow; revisa `sorry`, `sorryAx`, que la cantidad de salidas de `#print axioms` coincida con `teoremas.txt` y que solo se usen axiomas estándar; el trabajo `isabelle` sale en limpio mientras no haya archivos `*.thy`).
+- **Verificación local ejecutada en la VM:**
+  - **Z3:** `pip3 install z3-solver==5.4.1.0` y `python3 -I z3/humo.py` → `Z3 version: 5.4.1`, `OK: Z3 operativo` (código `0`).
+  - **Lean 4:** `elan` instalado en `~/.elan/bin`; `lake build` descargó `leanprover/lean4:v4.33.1` y compiló `SurpriseExam.Basico` (246 ms) y `SurpriseExam` (197 ms) (`Build completed successfully (4 jobs)`).
+  - **Auditoría de axiomas y ausencia de `sorry`:** `'SurpriseExam.prueba_trivial' does not depend on any axioms`; sin `sorryAx` ni palabra `sorry` en `*.lean`; `OK: todos los teoremas usan solo axiomas estándar de Lean (o ninguno).`
+- **No hecho (a propósito en F0):** ninguna formalización de la paradoja, ningún archivo `isabelle/*.thy` ni descarga de `Isabelle2026` hasta F7.
+- **Parada obligatoria:** F0 completada; esperando aprobación de Luis para iniciar **F1 (Textos y citas exactas en `textos/citas.md`)**.
+

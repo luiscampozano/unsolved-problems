@@ -1,0 +1,85 @@
+# Paradoja del examen sorpresa (filosofía, "formalizar para resolver"): compila Lean 4 (sin Mathlib), corre Z3 y, si hay teorías, Isabelle.
+# Tope: 4 máquinas a la vez para este problema (regla de Luis). No comparte archivos con otros problemas.
+name: filosofia-examen-sorpresa
+on:
+  workflow_dispatch:
+  push:
+    paths: ['problems/philosophy-surprise-exam/**', '.github/workflows/filosofia-examen-sorpresa.yml']
+concurrency:
+  group: filosofia-examen-sorpresa-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        parte: [lean, z3, isabelle]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.parte == 'z3'
+        with: {python-version: '3.12'}
+      - name: Z3
+        if: matrix.parte == 'z3'
+        working-directory: problems/philosophy-surprise-exam
+        run: |
+          pip install z3-solver==5.4.1.0
+          if ls z3/*.py >/dev/null 2>&1; then for f in z3/*.py; do echo "== $f"; python3 -I "$f"; done; else echo "sin scripts Z3 todavía"; fi
+      - name: Lean 4 (sin Mathlib)
+        if: matrix.parte == 'lean'
+        working-directory: problems/philosophy-surprise-exam/lean
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build
+          { echo 'import SurpriseExam'; while read -r n; do [ -n "$n" ] && echo "#print axioms $n"; done < teoremas.txt; } > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.out
+          ! grep -q sorryAx /tmp/ax.out
+          ! grep -rn --include='*.lean' -w sorry SurpriseExam SurpriseExam.lean
+          python3 - <<'PY'
+          import re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          with open("teoremas.txt", "r", encoding="utf-8") as f:
+              theorems = [line.strip() for line in f if line.strip()]
+          with open("/tmp/ax.out", "r", encoding="utf-8") as f:
+              lines = [line.strip() for line in f if line.strip()]
+          matched = [
+              line for line in lines
+              if "does not depend on any axioms" in line or "depends on axioms:" in line
+          ]
+          if len(matched) != len(theorems):
+              print(f"ERROR: se esperaban {len(theorems)} salidas de axiomas, se obtuvieron {len(matched)}", file=sys.stderr)
+              sys.exit(1)
+          for line in matched:
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              if m:
+                  used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                  extra = used - allowed
+                  if extra:
+                      print(f"ERROR: axiomas no estándar detectados: {sorted(extra)} en: {line}", file=sys.stderr)
+                      sys.exit(1)
+          print("OK: todos los teoremas usan solo axiomas estándar de Lean (o ninguno).")
+          PY
+      - name: Isabelle/HOL (Nitpick), segundo motor
+        if: matrix.parte == 'isabelle'
+        run: |
+          cd problems/philosophy-surprise-exam
+          if ! ls isabelle/*.thy >/dev/null 2>&1; then echo "sin teorías Isabelle todavía"; exit 0; fi
+          cd isabelle
+          ok=0
+          for u in "https://dists.isabelle.cit.tum.de/dist/Isabelle2026_linux.tar.gz?token=Isabelle" \
+                   "https://isabelle.sketis.net/dist/Isabelle2026_linux.tar.gz" \
+                   "https://www.cl.cam.ac.uk/research/hvg/Isabelle/dist/Isabelle2026_linux.tar.gz"; do
+            echo "probando $u"
+            if curl -sSfL --retry 2 --connect-timeout 30 "$u" -o /tmp/isa.tgz; then ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "no se pudo descargar Isabelle"; exit 1; }
+          tar -xzf /tmp/isa.tgz -C /tmp
+          /tmp/Isabelle2026/bin/isabelle build -v -D .
+          echo "== mensajes de la sesión (Nitpick incluido)"
+          /tmp/Isabelle2026/bin/isabelle build_log SurpriseExam | tee /tmp/isalog.txt
+          grep -q "Nitpick found a counterexample" /tmp/isalog.txt || { echo "Nitpick no reportó contramodelo"; exit 1; }
