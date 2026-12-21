@@ -1,0 +1,295 @@
+# Diario: la paradoja del examen sorpresa con el método "formalizar para resolver"
+
+- **Fecha:** 2026-12-21 (hora de Ecuador, UTC−5; sesión 1: 14:26–14:32).
+- **Autor del proyecto:** Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090).
+- **Rama de trabajo:** `antigravity/examen-sorpresa` (nunca se hace *push* a `main` ni se fusionan ramas aquí; la integración la realiza otra sesión).
+- **Carpeta del problema:** `problems/philosophy-surprise-exam/` (por ahora solo contiene `TABLERO.md`; la infraestructura de pruebas se creará cuando Luis apruebe F0).
+- **Sesión 1:** Gemini (Antigravity Remote, constructor). Disección, revisión de literatura, recomendación, hoja de ruta, riesgos y borrador de pre-registro. **No se ha formalizado nada todavía.** *(Nota: el nombre exacto del modelo Gemini que ejecutó cada fase se confirmará y asentará en el párrafo de "Contribuciones y uso de IA" antes de la publicación final; ningún modelo de IA figura como autor.)*
+- **Método, marcas y referencia de formato:** los de los diarios previos de filosofía del repositorio (`journal/2026-12-14-filosofia-bella-durmiente.md`, `journal/2026-12-14-filosofia-newcomb.md`, `journal/2026-12-14-filosofia-fitch.md` y `journal/2026-12-14-etica-tranvia.md`). Se leyeron sus diarios e infraestructura sin modificar ninguna carpeta ajena ni el `README.md` principal.
+
+> **Marcas** (las mismas de los otros diarios):
+> - **[PUBLICADO]**: sale de una fuente verificada en esta sesión, con su enlace o DOI comprobado.
+> - **[NO LEÍDO COMPLETO]**: la fuente existe (DOI, URL o registro bibliográfico comprobado en esta sesión), pero no pude leer el texto completo (por muro de pago o acceso restringido); solo se leyó su resumen, extractos públicos o la cita en otra fuente abierta.
+> - **[SUPUESTO]**: es una decisión de diseño o alcance nuestra.
+> - **[HIPÓTESIS]**: es lo que se espera encontrar antes de correr las pruebas por máquina.
+> - **[NO VERIFICADO]**: es una afirmación lógica que todavía no compiló en ningún demostrador ni buscador de modelos. **Hoy todas las afirmaciones lógicas de este diario están en este estado.**
+
+---
+
+## 0. Vocabulario mínimo (con analogías de planta)
+
+| Término | Qué es | Analogía de planta |
+|---|---|---|
+| **Proposición** | Una afirmación concreta que puede ser verdadera o falsa (por ejemplo: "el examen será el miércoles"). | Una lectura puntual del tablero: "la bomba B-102 falló en el turno del miércoles". |
+| **Operador de conocimiento** (`K_d p`) | Se lee "en la víspera del día `d`, el alumno **sabe** que `p` es verdad". | Que antes de arrancar el turno del día `d`, el operador ya tiene confirmado el dato en la bitácora oficial. |
+| **Factividad (axioma T)** | `Kp → p`: solo se puede saber lo que de hecho es verdad. | Si una lectura está certificada como conocimiento real en la bitácora, ese evento efectivamente ocurrió; un instrumento roto no produce "conocimiento". |
+| **Cierre deductivo / Distribución (axioma K)** | Si sabes `p` y sabes que `p` implica `q`, entonces sabes `q`. | Si sabes que el tanque está lleno y sabes la regla "tanque lleno activa la alarma", sabes que la alarma se activará. |
+| **Introspección positiva (principio KK)** | `Kp → KKp`: si sabes algo, también sabes que lo sabes. | No solo tienes el dato en pantalla: además estás seguro de que tu sistema de medición realmente lo sabe (y no está en modo duda). |
+| **Inducción hacia atrás** | Empezar descartando el último día posible (viernes), usar ese descarte para eliminar el penúltimo (jueves), y así retroceder hasta el primero (lunes). | Revisar una secuencia de lotes desde el último contenedor hacia atrás: si el último no puede tener el defecto, tratar al penúltimo como si fuera el nuevo último. |
+| **Retención temporal / memoria epistémica** | Suponer que lo que sabes hoy lo seguirás sabiendo mañana (si no ocurre algo que lo desmienta). | Confiar en que el reporte de laboratorio aprobado el domingo sigue siendo válido el jueves por la noche. |
+| **Autorreferencia** (y **gödelización / punto fijo**) | Una frase que habla sobre sí misma (por ejemplo: "no sabrán el día usando *este mismo anuncio*"). En lógica formal se construye sin trucos usando numeración de fórmulas (gödelización) y el teorema del punto fijo. | Un procedimiento operativo estándar (POE) que dice: "esta orden no puede deducirse a partir de las reglas de este mismo POE". |
+| **Oración de Moore** | Una frase del tipo "`p` es verdad, pero tú no sabes que `p`" (`p ∧ ¬Kp`). Puede ser cierta, pero nadie puede *saberla* ni creerla consistentemente sin contradecirse. | "La válvula V-3 tiene fuga y el operador no lo sabe": puede ser cierto ahora mismo, pero apenas lo registras en el tablero deja de ser verdad. |
+| **Lógica epistémica dinámica (DEL)** y **de anuncios públicos (PAL)** (`[φ]ψ`) | Familias de lógica que modelan cómo cambia lo que alguien sabe *después* de recibir un anuncio público verdadero `φ`. `[φ]ψ` significa "si `φ` es verdad y se anuncia, después valdrá `ψ`". | Una simulación en dos tiempos: antes y después de leer por el altoparlante de la planta un aviso confirmado. |
+| **Actualización exitosa vs. no exitosa** | Un anuncio es *exitoso* si sigue siendo verdad después de anunciarse (como "la reunión es el martes"); es *no exitoso* si el solo hecho de anunciarlo lo vuelve falso (como una oración de Moore). | Anunciar "hoy hay fuga sin detectar": antes de decirlo podía ser cierto; al decirlo por radio, ya todos la detectaron y el aviso dejó de ser cierto. |
+| **Derivada de Cantor** (`d`) y **Núcleo perfecto** (`d_∞`) | En **topología evidencial** (modelar mediciones posibles como conjuntos abiertos), `d(A)` son los puntos que no puedes aislar con ninguna medición dada la información `A`; `d_∞(A)` es la versión autorreferencial (el mayor subconjunto donde ningún punto queda aislado incluso sabiendo que estás ahí). | Un rango de temperatura que no puedes fijar exactamente con tus sensores disponibles (`d`); el núcleo perfecto (`d_∞`) pregunta si sigue quedando incertidumbre irreducible aun sabiendo que la lectura cae dentro de ese subconjunto. |
+| **Choque mínimo (MUS)** y **Posición coherente máxima (MSS)** | Un **MUS** (*minimal unsatisfiable subset*) es el grupo más pequeño de reglas que chocan entre sí: si quitas *cualquiera*, el choque desaparece. Un **MSS** (*maximal satisfiable subset*) es el grupo más grande de reglas compatibles sin choque. | MUS: tres especificaciones de producto imposibles de cumplir juntas, pero que sí cierran de dos en dos. MSS: el manual más completo que la planta sí puede operar. |
+| **Variación recalcitrante** | Una versión modificada del acertijo (por ejemplo, sin profesor, o en un solo día, o sin paso del tiempo) pensada para hacer fallar a una solución particular. | Una prueba de estrés de planta (cambiar la materia prima o quitar un lazo de control) para ver si la solución aguanta o solo funcionaba en el caso de libro. |
+| **Lógica constructiva / intuicionista** | Lógica que rechaza usar el tercero excluido (`p ∨ ¬p`) o eliminar la doble negación (`¬¬p → p`) cuando no hay un procedimiento o evidencia directa para `p` (por ejemplo, en hechos futuros aún no decididos). | No aceptar "no es imposible que la mezcla cristalice" como equivalente a "ya tenemos prueba de que cristalizó". |
+| **Segundo teorema de incompletitud de Gödel** (`Con(T)`) | Ningún sistema lógico consistente lo bastante rico como para hacer aritmética puede demostrar dentro de sí mismo su propia consistencia (`Con(T)`). | Un sistema de control no puede usar únicamente su propio código para certificar que nunca se va a contradecir. |
+
+---
+
+## 1. Disección
+
+### 1.1 El anuncio y su origen **[PUBLICADO]**
+
+**El problema estándar (5 días):** Un viernes (o domingo), un profesor anuncia a sus alumnos:
+
+> *"La próxima semana (de lunes a viernes) habrá exactamente un examen, y será sorpresa: la víspera del examen no podrán saber que será al día siguiente."*
+
+Existe la versión equivalente del **ahorcado inesperado** (un juez condena a un reo a ser ejecutado un día laborable de la semana siguiente, sin que pueda saber qué día será hasta que toquen su puerta).
+
+**Analogía de planta.** El gerente de seguridad anuncia el domingo: *"Esta semana habrá una auditoría de seguridad en la planta (lunes a viernes) y será sorpresa: al cerrar el turno del día anterior nadie podrá saber que la auditoría toca al día siguiente."* Un ingeniero hace la cuenta hacia atrás, concluye que no puede haber auditoría, baja la guardia... y el miércoles a las 8:00 entran los auditores. Nadie los esperaba, así que el anuncio pareció cumplirse al pie de la letra.
+
+**Origen histórico [PUBLICADO, según Marcoci 2010, p. 6; SEP 2022, §1.1]:**
+- La historia habría surgido durante la Segunda Guerra Mundial (1943–1944) a partir de una transmisión de la defensa civil sueca que anunciaba un ejercicio sorpresa esa semana; el matemático sueco Lennart Ekbom la recogió y la llevó a sus clases.
+- **Primera publicación filosófica:** D. J. O'Connor (1948), *"Pragmatic Paradoxes"*, *Mind* 57(227):358–359.
+- Quine (1953) relató haberla oído alrededor de 1943 en Washington (probablemente vía Tarski). Martin Gardner la popularizó en *Scientific American* (marzo de 1963).
+
+### 1.2 El razonamiento hacia atrás paso a paso **[PUBLICADO; validez lógica: NO VERIFICADO]**
+
+| Paso | Qué concluye el alumno | Por qué cree poder concluirlo | Supuesto oculto que entra en juego |
+|---|---|---|---|
+| **0 (Partida)** | Habrá examen en algún día de `{L, M, X, J, V}` y será sorpresa (`E ∧ S`). | El profesor es confiable y acaba de anunciarlo. | `K-Anuncio`: el alumno **sabe** que el anuncio es verdadero *y lo seguirá sabiendo* toda la semana. |
+| **1 (Elimina V)** | El examen **no** puede ser el viernes (`¬V`). | Si llegara el jueves por la noche sin examen (`¬L ∧ ¬M ∧ ¬X ∧ ¬J`), el viernes sería el único día restante; por `E` deduciría `V` y lo sabría (`K_V V`), violando `S`. | `T` (factividad), `Cierre` deductivo, `Obs` (ver que no hubo examen antes), `Ret` (seguir sabiendo `E ∧ S` el jueves) y que la actualización con el anuncio sigue vigente (`Éxito`). |
+| **2 (Elimina J)** | El examen **no** puede ser el jueves (`¬J`). | Ya eliminó el viernes. Si llegara el miércoles por la noche sin examen, solo quedaría el jueves; lo deduciría (`K_J J`), violando `S`. | Además de los anteriores, exige saber *ahora* que `¬V` seguirá siendo sabible/deducible el miércoles (**reaplicación de `K_J(E ∧ S)`** o **`KK`**, o tratar `¬V` como premisa fija). |
+| **3 (Elimina X)** | No puede ser el miércoles (`¬X`). | Igual que el paso 2, descartando `J` y `V`. | Mismos supuestos iterados. |
+| **4 (Elimina M)** | No puede ser el martes (`¬M`). | Igual, descartando `X, J, V`. | Mismos supuestos iterados. |
+| **5 (Elimina L)** | No puede ser el lunes (`¬L`). | Solo queda el lunes, así que desde el domingo ya sabría `L`, violando `S`. | Cierre + `K-Anuncio` el domingo. |
+| **6 (Contradicción)** | "Entonces **no puede haber examen**" (`¬E`). | Eliminó todos los días de `{L, M, X, J, V}`. | **Salto lógico advertido por varios autores (p. ej. Dietzfelbinger 2026, §1.1):** el alumno partió de `E ∧ S` y derivó `¬E`, lo cual es una *contradicción* (solo refuta alguna premisa inicial), no una prueba libre de que no habrá examen. |
+| **7 (Miércoles)** | Llega el miércoles y hay examen; el alumno se sorprende. | Al creerse salvo, dejó de esperarlo. | El hecho empírico (miércoles sorpresa) choca con la supuesta "prueba" del paso 6. |
+
+**La destilación a 1 día y a 2 días (clave para el laboratorio lógico):**
+- **Versión de 1 día ("regalo de cumpleaños")** (Quine 1953; Binkley 1968; Marcoci 2010, p. 10): el profesor anuncia el domingo *"mañana lunes habrá examen y hoy domingo no sabrás que habrá examen mañana"*. Tiene la forma exacta de una **oración de Moore**: `L ∧ ¬K_L L`. Aquí **no hace falta** memoria de días pasados (`Obs`), ni retención entre días (`Ret`), ni inducción hacia atrás (`KK`). Por eso esta variante sirve para detectar qué soluciones solo esquivan el caso de 5 días.
+- **Versión de 2 días** (Fitch 1964; Chow 1998): lunes o martes (`L ∨ M`). Es el caso más pequeño donde sí aparece la cadena de eliminación del último día (`M`) al penúltimo (`L`), y el paso crítico donde `S` se aplica a sí misma (*autorreferencia*).
+
+**Lista de supuestos candidatos (las "perillas" del modelo para F3):**
+1. `E`: Existencia (habrá exactamente un examen en `{1, ..., N}`).
+2. `S`: Sorpresa (en la víspera del día `d` en que ocurra, el alumno no sabrá que ocurre en `d`; versión no autorreferencial o versión autorreferencial `S_auto`).
+3. `K-Anuncio`: El alumno *sabe* desde el inicio que el anuncio es verdadero.
+4. `T`: Factividad del conocimiento (`Kp → p`).
+5. `Cierre`: Cierre deductivo / distribución (`K(p → q) → (Kp → Kq)`).
+6. `Obs`: El alumno observa correctamente cuando pasa un día sin examen.
+7. `Ret`: Retención temporal (el conocimiento del anuncio sobrevive al paso de los días).
+8. `KK`: Introspección positiva (`Kp → KKp`).
+9. `Éxito`: El anuncio sigue siendo verdadero y utilizable después de anunciarse (actualización exitosa en DEL).
+10. `Clásica`: Lógica clásica bivalente (tercero excluido / futuro predeterminado).
+
+### 1.3 Las 7 familias de soluciones **[PUBLICADO; la columna "precio / objeción" es lectura preliminar, NO VERIFICADO]**
+
+| # | Familia | Lectura de "sorpresa" y "saber" | Autores clave | Qué abandona o cambia | Precio / objeción (variación recalcitrante) |
+|---|---|---|---|---|---|
+| **1** | **Autocontradicción pragmática o lógica (autorreferencia sintáctica)** | "Sorpresa" = no deducible a partir del *propio anuncio* (vía punto fijo / gödelización). | O'Connor (1948), Cohen (1950), Shaw (1958), Kaplan y Montague (1960), Fitch (1964), Halpern y Moses (1986, I1–I4) | Acepta que el anuncio autorreferencial es **falso / inconsistente** (como un pariente del Mentiroso o el Conocedor). | Choca con la intuición de que un profesor *sí* parece poder anunciar y tomar un examen sorpresa en la vida real (criterios C1 y C2 de Marcoci 2010). |
+| **2** | **Epistémica estática / Dos reducciones** | "Saber" exige certeza epistémica; el alumno *no sabe* que el profesor cumplirá el anuncio. | Quine (1953), Binkley (1968), Chow (1998), Williams (2007) | **`K-Anuncio`**: distingue la *reducción fuerte* ("no puede ser verdad") de la *reducción débil* ("no puedes saber que es verdad"). | **Baraja de cartas** (Ayer 1973; Sorensen 1988; Marcoci 2010, pp. 12, 14): si en vez de un profesor hay una baraja normal con un as de picas, ¿cómo no vas a saber que el as está ahí al quedar una sola carta? |
+| **3** | **Pérdida de conocimiento / Revisión de creencias** | Se puede *empezar* sabiendo el anuncio, pero se pierde el conocimiento al llegar a la víspera del último día (colapso mooreano / evidencia derrotadora). | Wright y Sudbury (1977), Kripke (2011), Baltag y Smets (2010, citado vía Marcoci 2010) | **`Ret`** (retención temporal): el conocimiento inicial es derrotable cuando pasan los días. | **Estudiante designado sincrónico** (Sorensen 1988; Marcoci 2010, pp. 10–11, 14) donde no hay paso del tiempo; y **garantía de retención** de Chihara (1985; Marcoci 2010, pp. 14–15). |
+| **4** | **Lógica epistémica dinámica (PAL/DEL) y topológica** | Distingue *antes* y *después* del anuncio público `[φ]` (o la topología de la evidencia observable). | van Ditmarsch y Kooi (2006), Gerbrandy (2007), Marcoci (2010), Holliday (2016/2018), Baltag, Bezhanishvili y Fernández-Duque (KR 2022) | En lectura no autorreferencial (Gerbrandy 2007), abandona **`Éxito`**: el anuncio solo elimina el viernes y puede volverse falso tras anunciarse. En lectura autorreferencial (Baltag et al. 2022), el núcleo perfecto `d_∞` vacía los 5 días, pero **no** otros espacios topológicos (sin puntos aislados). | Gerbrandy deja la pregunta de si el profesor mintió respecto a lo que *ocurrirá* después de anunciar (Baltag et al. 2022, §5, p. 40). Baltag et al. (2022) recuperan el veredicto de Quine para la topología finita de 5 días. |
+| **5** | **Epistemología no idealizada (margen de error / falla de cierre)** | "Saber" es una actitud real con límites o márgenes de error (no omnisciencia lógica ni introspección perfecta). | McLelland y Chihara (1975/76), Chihara (1985), Williamson (1992, 2000), Immerman (2017) | **`KK`** (introspección positiva) o **`Cierre`** deductivo (Immerman 2017). | **Caso de 1 día** y agentes lógicamente idealizados: la paradoja de 1 día no usa `KK`; abandonar `Cierre` es un precio epistémico muy alto. |
+| **6** | **Límites de demostrabilidad (Gödel) y lectura existencial** | "Saber" = demostrable en una teoría `T` (sin poder probar `Con(T+S)`), o el anuncio solo afirma existencia (`◇σ`), no necesidad (`□σ`). | Kritchman y Raz (2010, aritmética con `Con(T+S)`, cercana a `I_5` de Halpern y Moses 1986); Dietzfelbinger (2026, proposicional / S5) | Kritchman–Raz: abandona que `T+S` pruebe su propia consistencia (`Con(T+S)`). Dietzfelbinger: debilita `□σ` a `◇σ` (el profesor puede elegir libremente, sin atar su conducta como axioma). | Kritchman–Raz exige teorías ricas con aritmética gödelizada (y no impide eliminar el viernes si se asume `Con(T+S)`). Dietzfelbinger parece sacrificar el criterio informativo (C3): según su propio resumen, *los alumnos no aprenden nada del anuncio*. |
+| **7** | **Revisión de la lógica clásica (futuros contingentes / constructivismo)** | Las proposiciones sobre el día futuro del examen aún no están predeterminadas; no vale el tercero excluido (`p ∨ ¬p`). | Weiss (1952), Ardeshir y Ramezanian (2012), Ramezanian (2013, modelos Beth–Kripke), Vinogradova (2023, Coq) | **`Clásica`** (bivalencia / predeterminación del futuro). | **Sobre sellado / baraja ya barajada** (Ayer 1973): si el día ya está escrito en un sobre sellado antes del anuncio, el futuro ya está fijado y el problema parece subsistir. |
+
+### 1.4 Por qué sigue abierto **[PUBLICADO]**
+
+1. **La "metaparadoja" de Chow (1998, p. 2):** casi todo lector que ve el acertijo por primera vez siente que el fallo es obvio, y sin embargo hasta 1998 había cerca de cien artículos publicados —y hacia 2011 la bibliografía ampliada de Chow rondaba las doscientas referencias (Dietzfelbinger 2026, §2)— con publicaciones activas hasta 2026, **sin consenso ni siquiera sobre cuál es la formulación correcta**.
+2. **Las variaciones recalcitrantes (Sorensen 1982, 1988; Marcoci 2010, pp. 8–15):** cada escuela parece resolver limpiamente la versión de los 5 días, pero otra escuela responde con una variante que conserva el "sabor" paradójico y rompe esa solución concreta (1 día, condicional, baraja de Ayer, estudiante designado sincrónico de Sorensen, garantía de retención de Chihara, examen infinito de Baltag et al.).
+3. **Desacuerdo sobre los criterios de éxito:** Marcoci (2010, pp. 17–18) recopila 9 condiciones de adecuación (ampliando las 6 de Wright y Sudbury 1977) y reconoce que no todos los autores aceptan las mismas (por ejemplo, Kaplan y Montague 1960 sostienen que *sí* hay contradicción real, y Baltag y Smets 2010 niegan que todas las variantes sean el mismo problema).
+
+### 1.5 Tipo de salida probable **[HIPÓTESIS]**
+
+- **Nivel 1 (validez del razonamiento hacia atrás bajo premisas fuertes):** salida **(a)**, resuelta por máquina. Bajo las premisas clásicas fuertes, la contradicción se deriva y se certifica sin margen de duda.
+- **Nivel 2 (elección entre lecturas de "sorpresa", "saber" y "actualización"):** salida **(c)**, como sospecha Luis. Ninguna familia parece cumplir todos los criterios clásicos y sobrevivir a todas las variaciones recalcitrantes a la vez; cada una elige un paquete coherente pagando un precio distinto.
+- **Nivel 3 (pretensiones puntuales de cada solución):** podrían aparecer salidas **(a) negativas** si alguna formulación concreta promete satisfacer un criterio o resistir una variación y el demostrador encuentra un contramodelo.
+
+---
+
+## 2. Revisión de literatura (fuentes verificadas el 21-dic-2026)
+
+### 2.1 Textos del debate
+
+| # | Obra | Referencia / DOI o enlace | Estado en esta sesión |
+|---|---|---|---|
+| 1 | Sorensen, R. (2022, rev.) | "Epistemic Paradoxes", *Stanford Encyclopedia of Philosophy*, <https://plato.stanford.edu/entries/epistemic-paradoxes/> | Leído parcial (§1–§5.1) |
+| 2 | Chow, T. Y. (1998; v4 2011) | "The Surprise Examination or Unexpected Hanging Paradox", *Amer. Math. Monthly* 105(1):41–51, DOI [10.1080/00029890.1998.12004847](https://doi.org/10.1080/00029890.1998.12004847) / [arXiv:math/9903160](https://arxiv.org/abs/math/9903160) / [PDF](https://timothychow.net/unexpected.pdf) | Leído parcial (pp. 1–3 y bibliografía) |
+| 3 | Kritchman, S. y Raz, R. (2010) | "The Surprise Examination Paradox and the Second Incompleteness Theorem", *Notices of the AMS* 57(11):1454–1458, [arXiv:1011.4974](https://arxiv.org/abs/1011.4974), DOI [10.48550/arXiv.1011.4974](https://doi.org/10.48550/arXiv.1011.4974) | **Leído completo** (HTML arXiv) |
+| 4 | Marcoci, A. (2010) | *The Surprise Examination Paradox in Dynamic Epistemic Logic*, MSc Thesis (MoL-2010-18), ILLC, Univ. of Amsterdam, [PDF](https://eprints.illc.uva.nl/id/document/1979) | Leído parcial (cap. 1, pp. 1–18 del PDF) |
+| 5 | Baltag, A., Bezhanishvili, N. y Fernández-Duque, D. (2022) | "The Topology of Surprise", *Proc. KR 2022*, pp. 33–42, DOI [10.24963/kr.2022/4](https://doi.org/10.24963/kr.2022/4), [PDF](https://proceedings.kr.org/2022/4/kr2022-0004-baltag-et-al.pdf) | Leído parcial (§1–§4 y resumen de §5) |
+| 6 | Dietzfelbinger, M. (2026) | "Dismantling the Surprise Test 'Paradox'", [arXiv:2601.19418v2](https://arxiv.org/abs/2601.19418), DOI [10.48550/arXiv.2601.19418](https://doi.org/10.48550/arXiv.2601.19418) | Leído parcial (resumen, §1–§4.2 y extractos) |
+| 7 | Coquand, T. (2026) | "Auto formalisation of Chaitin and of the surprise incompleteness Theorem", [arXiv:2606.12462v1](https://arxiv.org/abs/2606.12462), DOI [10.48550/arXiv.2606.12462](https://doi.org/10.48550/arXiv.2606.12462) | **Leído completo** (HTML arXiv) |
+| 8 | Breitner, J. (2016) | "Surprise Paradox", *Archive of Formal Proofs*, <https://isa-afp.org/entries/Surprise_Paradox.html> (versión de desarrollo: <https://devel.isa-afp.org/entries/Surprise_Paradox.html>) | Ficha y extractos de `document.pdf` leídos |
+| 9 | Ramezanian, R. (2013) | "A Constructive Epistemic Logic with Public Announcement (Non-Predetermined Possibilities)", [arXiv:1302.0975v1](https://arxiv.org/abs/1302.0975), DOI [10.48550/arXiv.1302.0975](https://doi.org/10.48550/arXiv.1302.0975) | Leído parcial (resumen y extractos de §1–§3) |
+| 10 | Kaplan, D. y Montague, R. (1960) | "A Paradox Regained", *Notre Dame J. Formal Logic* 1(3):79–90, DOI [10.1305/ndjfl/1093956549](https://doi.org/10.1305/ndjfl/1093956549), [PDF](https://andrewmbailey.com/kap/Kaplan1960APR.pdf) | Leído parcial (extractos + Marcoci 2010, p. 15) |
+| 11 | Wright, C. y Sudbury, A. (1977) | "The Paradox of the Unexpected Examination", *Australasian J. Philos.* 55:41–58, DOI [10.1080/00048407712341031](https://doi.org/10.1080/00048407712341031), [PDF](http://fitelson.org/piksi/wright_sudbury.pdf) | Leído parcial (extractos + Marcoci 2010, pp. 14–18) |
+| 12 | Williams, J. N. (2007) | "The Surprise Exam Paradoxes: Disentangling Two Reductios", *J. Philosophical Research* 32:67–94, DOI [10.5840/jpr20073235](https://doi.org/10.5840/jpr20073235), [PDF](https://ink.library.smu.edu.sg/cgi/viewcontent.cgi?article=1147&context=soss_research) | Leído parcial (extractos §VIII y §X) |
+| 13 | O'Connor, D. J. (1948) | "Pragmatic Paradoxes", *Mind* 57(227):358–359, DOI [10.1093/mind/LVII.227.358](https://doi.org/10.1093/mind/LVII.227.358) | **[NO LEÍDO COMPLETO]** (pago; vía SEP §1.1) |
+| 14 | Quine, W. V. O. (1953) | "On a So-called Paradox", *Mind* 62(245):65–67, DOI [10.1093/mind/lxii.245.65](https://doi.org/10.1093/mind/lxii.245.65) | **[NO LEÍDO COMPLETO]** (pago; vía SEP §1.3, §2 y Williams 2007) |
+| 15 | Shaw, R. (1958) | "The Paradox of the Unexpected Examination", *Mind* 67(267):382–384, DOI [10.1093/mind/LXVII.267.382](https://doi.org/10.1093/mind/LXVII.267.382) | **[NO LEÍDO COMPLETO]** (pago; vía Chow 1998 y Dietzfelbinger 2026) |
+| 16 | Fitch, F. B. (1964) | "A Goedelized Formulation of the Prediction Paradox", *Amer. Phil. Quart.* 1(2):161–164 | **[NO LEÍDO COMPLETO]** (reproducido en Breitner AFP 2016) |
+| 17 | Binkley, R. (1968) | "The Surprise Examination in Modal Logic", *J. Philosophy* 65(5):127–136, DOI [10.2307/2024556](https://doi.org/10.2307/2024556) | **[NO LEÍDO COMPLETO]** (pago; vía Dietzfelbinger 2026 y Marcoci 2010) |
+| 18 | Sorensen, R. A. (1982) | "Recalcitrant Versions of the Prediction Paradox", *Australasian J. Philos.* (pp. 355–362; volumen a cotejar en F1), DOI [10.1080/00048408212340761](https://doi.org/10.1080/00048408212340761) | **[NO LEÍDO COMPLETO]** (pago; cita verificada) |
+| 19 | Chihara, C. S. (1985) | "Olin, Quine, and the Surprise Examination", *Philosophical Studies* 47:19–26, DOI [10.1007/bf00354146](https://doi.org/10.1007/bf00354146) | **[NO LEÍDO COMPLETO]** (vía Marcoci 2010, pp. 14–15) |
+| 20 | Halpern, J. Y. y Moses, Y. (1986) | "Taken by Surprise: The Paradox of the Surprise Test Revisited", *J. Philosophical Logic* 15(3):281–304, DOI [10.1007/BF00248573](https://doi.org/10.1007/BF00248573) | **[NO LEÍDO COMPLETO]** (resumen leído; vía Kritchman y Raz 2010 n. 3) |
+| 21 | Sorensen, R. A. (1988) | *Blindspots*, Oxford: Clarendon Press, ISBN `978-0-19-824981-8` | **[NO LEÍDO COMPLETO]** (vía Marcoci 2010 y SEP 2022) |
+| 22 | Williamson, T. (1992) | "Inexact Knowledge", *Mind* 101(402):217–242, DOI [10.1093/mind/101.402.217](https://doi.org/10.1093/mind/101.402.217) | **[NO LEÍDO COMPLETO]** (metadatos Oxford Academic; vía Chow 1998) |
+| 23 | Williamson, T. (2000) | *Knowledge and Its Limits*, Oxford University Press | **[NO LEÍDO COMPLETO]** (vía Marcoci 2010, pp. 10, 12, 13, 15) |
+| 24 | Franceschi, P. (2005) | "Une analyse dichotomique du paradoxe de l'examen-surprise", *Philosophiques* 32(2):399–421, DOI [10.7202/011875ar](https://doi.org/10.7202/011875ar) | **[NO LEÍDO COMPLETO]** (resumen leído en Érudit) |
+| 25 | van Ditmarsch, H. y Kooi, B. (2006) | "The Secret of My Success", *Synthese* 151:201–232 (republ. corr. *Synthese* 153:339) | **[NO LEÍDO COMPLETO]** (extractos en ResearchGate; vía Holliday 2016) |
+| 26 | Gerbrandy, J. (2007) | "The Surprise Examination in Dynamic Epistemic Logic", *Synthese* 155(1):21–33, DOI [10.1007/s11229-005-2211-7](https://doi.org/10.1007/s11229-005-2211-7) | **[NO LEÍDO COMPLETO]** (resumen leído; formalización reconstruida en Baltag et al. KR 2022 §4) |
+| 27 | Kripke, S. (2011) | "Two Paradoxes of Knowledge", en *Philosophical Troubles*, Oxford University Press | **[NO LEÍDO COMPLETO]** (vía Marcoci 2010 n. 8 y ORA) |
+| 28 | Ardeshir, M. y Ramezanian, R. (2012) | "A Solution to the Surprise Exam Paradox in Constructive Mathematics", *Rev. Symb. Logic* 5(4):679–686 | **[NO LEÍDO COMPLETO]** (resumen leído en Cambridge Core) |
+| 29 | Holliday, W. H. (2016/2018) | "Knowledge, Time, and Paradox: Introducing Sequential Epistemic Logic", en *Hintikka on Knowledge and Game Theoretical Semantics*, Springer | **[NO LEÍDO COMPLETO]** (extractos vía ResearchGate) |
+| 30 | Immerman, D. (2017) | "Question Closure to Solve the Surprise Test", *Synthese* 194(11):4583–4596 | **[NO LEÍDO COMPLETO]** (vía SEP 2022 §1) |
+| 31 | Vinogradova, P. (2023) | "Formalizing the Unexpected Hanging Paradox: A Classical Surprise", *CLAR 2023*, LNCS, pp. 44–58, DOI [10.1007/978-3-031-40875-5_4](https://doi.org/10.1007/978-3-031-40875-5_4) | **[NO LEÍDO COMPLETO]** (registro DBLP + nota 4 de Dietzfelbinger 2026) |
+
+*Otras fuentes secundarias citadas en el debate (pendientes de verificar sus datos completos en F1 si se usan):* Cohen (1950), Weiss (1952), Ayer (1973), McLelland y Chihara (1975/1976), Levy (2009), Baltag y Smets (2010).
+
+### 2.2 Formalizaciones por máquina existentes (búsqueda del 21-dic-2026) **[PUBLICADO]**
+
+A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos previos verificados por máquina** (todos con objetivos distintos y parciales):
+
+1. **Joachim Breitner (2016), Isabelle/HOL — AFP `Surprise_Paradox`** (<https://isa-afp.org/entries/Surprise_Paradox.html>):
+   - Reproduce paso a paso **Fitch (1964)** para **2 días**, construyendo sobre la formalización de Paulson de los teoremas de incompletitud de Gödel y el lema de diagonalización.
+   - Demuestra que la proposición autorreferencial del juez es inconsistente.
+   - *Qué NO hace:* solo cubre la versión sintáctica gödelizada de Fitch (1964) para 2 días. No modela las soluciones epistémicas, dinámicas, topológicas ni constructivas, ni compara familias rivales.
+
+2. **Polina Vinogradova (2023), Coq — *CLAR 2023*** (DOI [10.1007/978-3-031-40875-5_4](https://doi.org/10.1007/978-3-031-40875-5_4)) **[NO LEÍDO COMPLETO]**:
+   - Según el extracto de ResearchGate, mecaniza el ahorcado inesperado en el asistente de pruebas Coq; según Dietzfelbinger (2026, nota 4), subraya la diferencia entre certeza y posibilidad en el marco de la matemática constructiva.
+   - *Qué NO hace:* desarrolla un enfoque particular (constructivo), no un mapa comparativo de familias rivales ni una matriz de criterios y variaciones.
+
+3. **Thierry Coquand (2026), Agda — `arXiv:2606.12462`** (<https://github.com/coquand/agda-godel-tree>):
+   - Autoformaliza en Agda (con ayuda de Claude, en aritmética recursiva básica sin tácticas ni librerías, `--safe --without-K`) la prueba de Kritchman y Raz (2010) del Segundo Teorema de Incompletitud de Gödel, reformulada como descenso estilo sorites.
+   - *Qué NO hace:* verifica el teorema aritmético de incompletitud, no la sentencia del profesor, ni el debate epistémico, ni las soluciones filosóficas rivales.
+
+**Infraestructura adicional en AFP (no resuelve la paradoja por sí sola):** las entradas `Epistemic_Logic` (<https://isa-afp.org/entries/Epistemic_Logic.html>) y `Public_Announcement_Logic` (<https://isa-afp.org/entries/Public_Announcement_Logic.html>) formalizan completitud de lógicas epistémicas y de anuncios públicos.
+
+**Búsqueda en GitHub (21-dic-2026):** no se halló ninguna formalización verificada en Lean 4, Isabelle o Z3 de la paradoja del examen sorpresa (salvo el repositorio de Agda de Coquand ya citado, documentos informales en Markdown como `cafebedouin/deferential_realism`, y la taxonomía sin pruebas `Horsocrates/theory-of-systems-coq` ya identificada en el diario de Newcomb).
+
+**Lo que NO está hecho (el vacío concreto que podemos cubrir):**
+- Ninguna formalización en **Lean 4**.
+- Ningún análisis exhaustivo por máquina (Z3 + Lean 4) de **choques mínimos (MUS) y posiciones coherentes máximas (MSS)** para una semana de *N* días general.
+- Ningún **mapa comparativo verificado por máquina** que enfrente las 7 familias de soluciones bajo el mismo protocolo.
+- Ninguna **matriz certificada `Familia × (Criterios de Wright–Sudbury/Marcoci + Variaciones recalcitrantes)`**.
+- Ninguna verificación por máquina de los resultados centrales de los dos análisis formales recientes más influyentes: la **topología evidencial del núcleo perfecto** de Baltag, Bezhanishvili y Fernández-Duque (KR 2022) y el **análisis proposicional/S5 de lectura existencial** de Dietzfelbinger (2026).
+
+*Límite de la búsqueda [SUPUESTO]:* se buscó en web abierta, SEP, arXiv, AFP, DBLP y GitHub. Podría existir algún código no indexado o tesis en repositorio local; se repetirá la búsqueda antes de F10.
+
+---
+
+## 3. Recomendación: el aporte nuevo concreto
+
+**Propuesta:** construir el primer **mapa de costos y prueba de banco verificados por máquina** de la paradoja del examen sorpresa, con dos ejes complementarios:
+
+1. **Anatomía del choque (MUS/MSS para *N* días):**
+   - Z3 (en Python) enumera exhaustivamente los **choques mínimos (MUS)** y las **posiciones coherentes máximas (MSS)** del conjunto `{E, S, K-Anuncio, T, Cierre, Obs, Ret, KK, Éxito, Clásica}` para `N = 1, 2, 3, 5`.
+   - Lean 4 certifica por inducción los teoremas generales para todo `N ≥ 1` (sin `sorry` ni axiomas extra) y exhibe un **contramodelo explícito** cada vez que se retira una pieza necesaria.
+
+2. **Matriz de banco `7 Familias × 10 Pruebas (C1–C10)`:**
+   Probamos cada una de las 7 familias con el mismo protocolo fijo (combinando los criterios de Wright–Sudbury 1977 y Marcoci 2010 con las variaciones recalcitrantes clásicas), más la verificación directa de los teoremas centrales de **Gerbrandy (2007)**, **Baltag et al. (KR 2022)** y **Dietzfelbinger (2026)**.
+
+| Código | Prueba (criterio o variación recalcitrante) | Fuente del requisito | Qué mide |
+|---|---|---|---|
+| **C1** | ¿El anuncio resulta satisfacible (existe un modelo consistente)? | Marcoci 2010, p. 17 (1) | Si evita el colapso lógico inmediato. |
+| **C2** | ¿El profesor puede cumplir el anuncio *después* de anunciarlo? | Marcoci 2010, p. 17 (2) | Si sobrevive al acto de anunciar. |
+| **C3** | ¿El alumno aprende *algo* no trivial del anuncio (reduce sus posibilidades)? | Marcoci 2010, p. 17 (5) | Si la información sirve para algo o queda vacía. |
+| **C4** | ¿Conserva lógica clásica, factividad `T` y cierre deductivo `K`? | Estándar epistémico | El precio lógico/epistémico de la solución. |
+| **C5** | ¿"Sorpresa" sigue valiendo *después* de anunciar (no solo antes)? | Baltag et al. 2022, §5 | Si el profesor dice verdad sobre el futuro real. |
+| **C6** | ¿Resuelve la variante de **1 día** ("regalo de cumpleaños")? | Quine 1953 / Marcoci 2010, p. 10 | Detecta soluciones que dependen de `N ≥ 2`. |
+| **C7** | ¿Resuelve la **baraja de Ayer / sobre sellado** (sin profesor ni futuro abierto)? | Ayer 1973 / Marcoci 2010, pp. 12, 14 | Pone a prueba a Quine (familia 2) y a los no predeterministas (familia 7). |
+| **C8** | ¿Resuelve el **estudiante designado sincrónico** (sin paso del tiempo)? | Sorensen 1988 / Marcoci 2010, pp. 10–11, 14 | Pone a prueba las salidas de pérdida de memoria/retención (familia 3). |
+| **C9** | ¿Resuelve la versión **condicional** ("si hay examen, será sorpresa")? | Sorensen 1988 / Marcoci 2010, p. 10 | Elimina soluciones que dependen de `E` (seguridad de que habrá examen). |
+| **C10** | ¿Resuelve la **garantía de retención** de Chihara y/o la **topología infinita**? | Chihara 1985 / Baltag et al. 2022, §4 | Evalúa si el mecanismo escala fuera de los 5 días discretos. |
+
+**Infraestructura (reutilizando `problems/philosophy-fitch-knowability/`):**
+- **Lean 4 `v4.33.1` sin Mathlib** (inmersión semántica superficial: compilación en decenas de segundos, sin descargas pesadas).
+- **Z3 (`z3-solver==5.4.1.0`) en Python** para enumerar MUS/MSS y buscar contramodelos finitos.
+- **Isabelle/HOL (`Isabelle2026`) + Nitpick**, como segundo motor independiente para los 10–15 teoremas y contramodelos críticos (recomendado, siguiendo la lección de Oppenheimer y Zalta ya documentada en el diario de la Bella Durmiente).
+
+**Qué NO prometemos:** no elegimos por decreto qué definición de "saber" o "sorpresa" es la "única correcta". Separamos estrictamente los teoremas certificados por máquina de la interpretación filosófica `(a)/(b)/(c)` (que se argumenta aparte en F8).
+
+---
+
+## 4. Hoja de ruta por fases (con paradas obligatorias)
+
+- **Regla de parada:** al terminar cada fase nos detenemos a esperar la aprobación de Luis. No se avanza de fase automáticamente.
+- **Tope de cómputo:** si se usa GitHub Actions, máximo **4 máquinas** en paralelo (`max-parallel: 4`) en un workflow propio (`filosofia-examen-sorpresa.yml`), sin tocar workflows de otros problemas y sin cancelar corridas sin consultar a Luis.
+- **Uso eficiente:** compilar solo los archivos cambiados durante el desarrollo; la compilación completa desde cero se hace una sola vez al final (F9). Sin `/swarm` ni agentes en paralelo.
+
+| Fase | Qué se hace | Criterio de "terminado" |
+|---|---|---|
+| **F0. Herramientas** | Crear estructura de `problems/philosophy-surprise-exam/` (`lean/`, `z3/`, `isabelle/` si se aprueba, `textos/`, `resultados/`), Lean 4 `v4.33.1` sin Mathlib, Z3 en Python y workflow `filosofia-examen-sorpresa.yml` con `max-parallel: 4`, rechazo de `sorry` y revisión de `#print axioms`. | Un archivo Lean trivial compila limpio (sin `sorry`) y Z3 corre una prueba de humo. **Parada.** |
+| **F1. Textos y citas** | Extraer en `textos/citas.md` el pasaje exacto (autor, obra, página o sección) de cada premisa, familia y prueba C1–C10, marcando `[DIRECTA]` (textos abiertos) o `[INDIRECTA]` (textos de pago). | Tabla `ítem → autor/obra/página → marca → fórmula prevista` revisable por un filósofo. **Parada.** |
+| **F2. Pre-registro** | Congelar el §7 de este diario con las fórmulas exactas fijadas en F1 (incluida la batería C1–C10 y las predicciones H1–H6). | Commit fechado antes de iniciar F3. **Parada.** |
+| **F3. Núcleo y MUS/MSS** | (i) Z3 enumera MUS/MSS para `N = 1, 2, 3, 5`; (ii) Lean 4 certifica los teoremas generales para todo `N ≥ 1` (incluyendo la distinción `N = 1` vs. `N ≥ 2`) y exhibe contramodelos al quitar cada pieza. | Salidas JSON/MD reproducibles de Z3 + teoremas Lean sin `sorry` ni axiomas extra. **Parada.** |
+| **F4. Las 7 familias** | Formalizar cada familia en Lean 4 / Z3: (1) autorreferencia vía lógica de demostrabilidad abstracta GL/HBL; (2) Quine/Binkley/Chow/Williams; (3) Wright–Sudbury/revisión; (4) Gerbrandy PAL + Baltag et al. topología finita/infinita; (5) no-KK / cierre; (6) Kritchman–Raz abstracto + Dietzfelbinger proposicional/S5; (7) Beth–Kripke / constructivo (Ramezanian 2013). | Cada familia tiene archivo compilable con teorema de consistencia/inconsistencia de su anuncio. **Parada.** |
+| **F5. Batería C1–C10** | Evaluar cada familia contra las 10 pruebas C1–C10; generar `resultados/matriz.md` donde cada celda enlace a su teorema o contramodelo. | Matriz completa 7 × 10 con cada celda certificada (teorema o contramodelo) o marcada explícitamente como fuera de alcance semántico. **Parada.** |
+| **F6. Abogado del diablo** | Para cada celda en que una solución rival pierda una prueba en F5, construir la **mejor versión caritativa** posible de esa solución (por ejemplo: versión de Quine con confianza parcial, versión de Gerbrandy con anuncios secuenciales o condicionados, lectura de Dietzfelbinger restringida a juegos estratégicos, versión constructiva con futuros abiertos vs. cerrados, lectura de Wright–Sudbury con creencia en vez de conocimiento) y volver a correr la batería. | Cada réplica caritativa formalizada, citada y comparada en `resultados/abogado_del_diablo.md`. **Parada.** |
+| **F7. Segundo motor** *(si Luis aprueba Isabelle)* | Replicar en Isabelle/HOL + Nitpick los 10–15 teoremas y contramodelos clave (núcleo `N = 1, 2`, PAL de Gerbrandy, núcleo perfecto finito vs. infinito, lectura existencial de Dietzfelbinger). | Coincidencia total de veredictos entre Lean/Z3 e Isabelle/Nitpick. **Parada.** |
+| **F8. Clasificación (aparte)** | Argumentar en `textos/clasificacion.md` si el resultado es `(a)`, `(b)` o `(c)` en cada nivel, separado estrictamente de los teoremas. | Documento que distingue "qué probó la máquina" de "qué interpretamos". **Parada.** |
+| **F9. Revisión y auditoría** | Redactar `REVIEW.md` adversarial, `GUIA-AUDITORIA.md` con pruebas de sabotaje (quitar una premisa, cambiar una regla de actualización, alterar una cita) y `reproducir.sh`. Hacer la única compilación completa desde cero. | Todo compila desde cero sin `sorry` y listo para la auditoría independiente de Claude. **Parada.** |
+| **F10. Paper ES/EN** *(solo tras auditoría)* | Redactar papers en español e inglés (LaTeX con `lmodern`) para público culto no especialista, con anexo técnico. Único autor: Ing. Luis Campozano, MBA (ORCID 0009-0008-4424-9090). Un solo párrafo de "Contribuciones y uso de IA" con el nombre exacto del modelo Gemini y de la sesión auditora de Claude, terminando con *"Ningún modelo de IA figura como autor"*. | PDFs compilados tras atender la auditoría de Claude; integración y publicación a cargo de otra sesión. |
+
+---
+
+## 5. Recursos y decisiones que necesito de Luis
+
+1. **Alcance del proyecto:** ¿apruebas la **versión completa** (las 7 familias, F0–F10) o prefieres una **versión enfocada** (Plan B: 5 familias con fuentes abiertas directas: autorreferencia abstracta, Quine/Williams, Gerbrandy PAL + Baltag et al. topología, Dietzfelbinger 2026 + Kritchman–Raz abstracto, y constructiva de Ramezanian 2013)?
+2. **Segundo motor independiente (F7):** ¿apruebas incluir Isabelle/HOL (`Isabelle2026`) + Nitpick para re-verificar los 10–15 resultados clave (como se hizo en Fitch)?
+3. **Acceso a textos de pago (opcional):** si tienes acceso institucional (por ejemplo, ESPOL) a alguno de los textos cerrados clave —en especial **Gerbrandy (2007)**, **Binkley (1968)**, **Quine (1953)**, **Halpern y Moses (1986)**, **Sorensen (1988)**, **Williamson (2000)** o **Vinogradova (2023)**—, nos permitiría pasar esas citas de `[INDIRECTA]` a `[DIRECTA]`. Si no tienes acceso, seguiremos el mismo criterio honesto que en Fitch: citas `[DIRECTA]` de los 12 textos abiertos y citas `[INDIRECTA]` declaradas explícitamente para el resto.
+
+---
+
+## 6. Riesgos y plan alternativo
+
+| Riesgo | Probabilidad | Mitigación |
+|---|---|---|
+| **1. Versión de paja** (formalizar una caricatura que ningún filósofo defiende) | Media (algunos clásicos son de pago) | Regla estricta: ninguna premisa sin autor, obra y página en F1 (`textos/citas.md`); priorizar fuentes abiertas directas; fase **F6 Abogado del diablo** obligatoria; auditoría independiente de Claude enfocada en fidelidad textual. |
+| **2. Trabajo ya publicado** | Media (ya hallamos 3 trabajos mecanizados: Breitner 2016, Vinogradova 2023, Coquand 2026) | Citar los tres desde el primer día y delimitar con precisión el vacío: ninguno hace mapa comparativo multi-familia ni MUS/MSS ni matriz C1–C10 ni verifica Baltag et al. (2022) / Dietzfelbinger (2026). Repetir la búsqueda antes de F10. |
+| **3. Resultado trivial** ("solo muestra que hay varias lecturas") | Media-baja | El aporte técnico no es decir "depende de cómo definas sorpresa", sino certificar (i) los MUS/MSS para todo `N ≥ 1`, (ii) la asimetría `N = 1` vs. `N ≥ 2`, (iii) los teoremas de imposibilidad sobre C1–C10 y (iv) las propiedades exactas de Baltag et al. (2022) y Dietzfelbinger (2026). |
+| **4. Artefacto de codificación** (como Oppenheimer y Zalta 2011) | Media | Doble/triple verificación independiente (Z3 + Lean 4 + Isabelle/Nitpick) y pruebas de sabotaje en `GUIA-AUDITORIA.md` (F9). |
+| **5. Sobrecosto de gödelización completa en Lean 4** | Alta si se intenta codificar aritmética completa | No re-mecanizar la codificación de Gödel en Lean 4 (eso ya lo hicieron Breitner 2016 en Isabelle y Coquand 2026 en Agda). Para Fitch y Kritchman–Raz usar **lógica de demostrabilidad abstracta** (axiomas de Hilbert–Bernays–Löb / GL) con el lema diagonal como hipótesis explícita declarada y referenciada a esos dos trabajos. |
+
+**Planes alternativos:**
+- **Plan B (alcance enfocado):** reducir F4 a las **5 familias con fuentes abiertas directas** (autorreferencia vía GL/HBL, Quine/Williams, PAL + topología de Baltag et al. 2022, Dietzfelbinger 2026 + Kritchman–Raz 2010, y constructiva de Ramezanian 2013), manteniendo F3, F5, F6, F8 y F9 completos.
+- **Plan C (pivote a salida (a) técnica):** si antes o durante F1 apareciera un mapa comparativo ya verificado por máquina, pivotar el aporte a **arbitrar por máquina un choque técnico puntual** entre **Baltag et al. (KR 2022)** y **Dietzfelbinger (2026)** —en concreto, comprobar formalmente en qué condiciones la lectura existencial `◇σ` conserva o pierde todo contenido informativo (criterio C3) y si ambos enfoques coinciden o discrepan sobre el mismo modelo de *N* días.
+
+---
+
+## 7. Borrador de pre-registro (antes de formalizar nada; se congela en F2)
+
+**Hipótesis pre-registradas `[HIPÓTESIS, todas NO VERIFICADO]`:**
+
+- **H1 (Núcleo general para todo `N ≥ 1`):** El conjunto completo `{E, S_auto, K-Anuncio, T, Cierre, Ret, Obs, KK}` es inconsistente para todo `N ≥ 1`; retirar al menos una pieza de cada MUS abre un modelo explícito certificable en Lean 4.
+- **H2 (Asimetría `N = 1` vs. `N ≥ 2`):** Para `N = 1` basta un subconjunto tipo Moore (`E + S + K-Anuncio + T + Cierre`), sin usar `Obs`, `Ret` ni `KK`; a partir de `N ≥ 2` aparecen MUS que necesariamente involucran `Obs` y `Ret` (o la persistencia dinámica del anuncio).
+- **H3 (PAL no autorreferencial — Gerbrandy 2007):** Una única actualización pública `[SURPRISE]` sobre el modelo S5 de `N` días elimina únicamente el último día `N` y mantiene los días `1, ..., N − 1` posibles; iterar la actualización elimina un día adicional por paso hasta vaciar el modelo tras `N` iteraciones (*extinción*).
+- **H4 (Topología del núcleo perfecto — Baltag et al. KR 2022):** En la topología evidencial finita de `N` días, el núcleo perfecto `d_∞(X)` es vacío (inconsistencia autorreferencial). En cambio, en un espacio sin puntos aislados (por ejemplo, intervalos abiertos sobre los racionales o una estructura densa apropiada), `d_∞(X)` puede ser no vacío: luego la autorreferencia por sí sola **no** es la única causa de la contradicción.
+- **H5 (Lectura existencial — Dietzfelbinger 2026):** Debilitar el anuncio de `□σ` a `◇σ` preserva simultáneamente lógica clásica, poder deductivo completo y autorreferencia sin contradicción, pero paga el costo demostrable de violar **C3** (no reduce el conjunto de mundos posibles respecto a `K_{A_R} = R`).
+- **H6 (Teorema de mapa de costos sobre C1–C10):** Ninguna de las 7 familias satisface simultáneamente C1–C10 sin renunciar a alguna propiedad clásica o criterio de adecuación; al menos dos familias resultan formalmente consistentes pero pagan costos distintos e incomparables.
+
+**Qué contaría como cada salida (interpretación, se argumentará aparte en F8):**
+- **(a) Se resolvió:** una única familia satisface toda la batería C1–C10 sin violar sus propias premisas declaradas (o todas las rivales resultan internamente inconsistentes).
+- **(b) Queda un hecho empírico o matemático por saber:** la elección entre las soluciones sobrevivientes depende de una cuestión externa a la lógica misma (por ejemplo, si el futuro está físicamente predeterminado o qué topología de observaciones/memoria posee un agente real).
+- **(c) Elección entre axiomas o definiciones igualmente coherentes:** dos o más familias son consistentes y satisfacen subconjuntos distintos e incomparables de C1–C10, de modo que adoptar una exige renunciar explícitamente a un criterio o axioma que otra sí conserva.
+
+**Regla anti-sesgo:** una vez congelado en F2, no se cambiará la lista C1–C10 ni las fórmulas de F1 tras ver salidas de Z3 o Lean 4 sin registrar la modificación con fecha y motivo como desviación explícita en este diario.
+
+---
+
+## 8. Estado al cierre de la sesión 1 (Primera Entrega)
+
+- **Hecho:**
+  - Rama `antigravity/examen-sorpresa` creada desde `main` (sin tocar `main`, otras carpetas ni el `README.md`).
+  - Tablero `problems/philosophy-surprise-exam/TABLERO.md` creado y actualizado (horas de Ecuador, UTC−5).
+  - Este diario con vocabulario y analogías de planta, disección completa (anuncio, tabla hacia atrás, `N = 1` y `N = 2`, 7 familias, metaparadoja de Chow y variaciones recalcitrantes), revisión de literatura (31 referencias verificadas, 12 leídas total o parcialmente, 3 formalizaciones por máquina identificadas), recomendación, hoja de ruta F0–F10 con paradas, riesgos, planes alternativos B/C y borrador de pre-registro (H1–H6).
+- **No hecho (a propósito, según lo pedido):** cero código Lean, cero scripts Z3, cero teorías Isabelle, cero workflows de GitHub Actions y cero corridas de cómputo.
+- **Pendiente de Luis (parada obligatoria):**
+  1. Aprobar alcance completo (7 familias) o enfocado (Plan B, 5 familias abiertas).
+  2. Aprobar o no el segundo motor independiente (Isabelle/HOL + Nitpick en F7).
+  3. Indicar si tiene acceso a alguno de los textos clave de pago listados en §5.
