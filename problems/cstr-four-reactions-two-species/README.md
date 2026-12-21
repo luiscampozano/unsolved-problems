@@ -1,6 +1,6 @@
 # CSTR completamente abierto, dos especies, cuatro reacciones reversibles
 
-**Estado: F1 y F2 terminadas.** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). La completitud de los 16 átomos con reacciones **irreversibles** y su minimalidad siguen **[NO VERIFICADO]** en Lean (F3; hoy solo Z3).
+**Estado: F1, F2 y F3 terminadas; falta la auditoría.** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). Con reacciones **irreversibles** también: una red es multiestacionaria **si y solo si** contiene uno de los 16 átomos (`classification_dir`), y esos 16 son todas las redes mínimas (`minimal_iff`).
 
 **Alcance (aprobado por Luis el 21-dic-2026):** las 370 redes de cuatro reacciones, todos los tamaños de 1 a 13 y la lista completa de 16 átomos de dos especies.
 
@@ -45,6 +45,18 @@ Regenerar: `python3 scripts/f1_witnesses.py 4 && python3 scripts/f1_lean.py && p
 | Redes de dos especies con a lo sumo un estado | 6 | 33 | 70 | **76** | 46 | 14 | 2 | 0 |
 
 Regenerar: `python3 scripts/f2b_lean.py`. Comparar los 76 enunciados con el catálogo: `python3 scripts/f2b_check.py`.
+
+## F3 en Lean: los 16 átomos son la lista completa
+
+- `DirTables.lean`: las 26 reacciones dirigidas (`dirs`), los 16 átomos (`atoms16`) y los 36 conjuntos maximales sin átomo.
+- `DirFamilies.lean`: los pesos de los 20 maximales (salvo A↔B), con el argumento de los dos tanques.
+- `DirCover.lean`: todo conjunto sin átomo cabe en uno de los 36. Va por ramas, sin recorrer los 2²⁶ subconjuntos.
+- `Inherit.lean`: herencia, `StrongMS.mono`. Se dejan fijos los dos estados y se despejan entrada y salida de un sistema 2×2.
+- `DirWitnesses.lean`: testigos reales de los 16 átomos y de sus imágenes al intercambiar A y B.
+- `OneSpecies.lean`: con una sola especie y complejos de hasta dos moléculas hay a lo sumo un estado.
+- `DirAll.lean`: `classification_dir`, `atoms_minimal`, `minimal_iff`, `atoms_species` y `reversible_minimal` (con cuatro o más reacciones reversibles no aparece ninguna red mínima nueva).
+
+Regenerar: `python3 scripts/f3_lean.py`. Comprobación aparte, sin el generador: `python3 scripts/f3_check.py`.
 
 ## Clasificación de las 370 redes
 

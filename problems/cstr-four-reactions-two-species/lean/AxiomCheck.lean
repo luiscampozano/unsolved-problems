@@ -41,3 +41,12 @@ run_cmd do
 #print axioms CSTR.Unique4.atmostone_4_0
 #print axioms CSTR.Coverage.unique_of_not_hasMin
 #print axioms CSTR.Coverage.classification
+#print axioms CSTR.Coverage.dirs_complete
+#print axioms CSTR.Coverage.StrongMS.mono
+#print axioms CSTR.Coverage.unique_of_not_hasAtom
+#print axioms CSTR.Coverage.classification_dir
+#print axioms CSTR.Coverage.atoms_minimal
+#print axioms CSTR.Coverage.minimal_iff
+#print axioms CSTR.Coverage.atoms_species
+#print axioms CSTR.Coverage.reversible_minimal
+#print axioms CSTR.Coverage.minimal_sizes

@@ -13,7 +13,8 @@ rx = lambda n: [(V[u], V[v]) for u, v in (q.split("-") for q in n.split())]
 DOC = lambda r: show([tuple(map(tuple, e)) for e in r])
 # nonnegative factors by region: name -> expression
 FACT = {"l>=m>=1": dict(hl=l-1, hm=m-1, hlm=l-m, hll=l**2-m), "m>=l>=1": dict(hl=l-1, hm=m-1, hlm=m-l, hmm=m**2-l),
-        "l>1>m": dict(hl=l-1, hm=1-m, hlm=l-m), "lm>=1": dict(hl=l-1, hm=1-m, hlm=l-m, hp=l*m-1), "lm<1": dict(hl=l-1, hm=1-m, hlm=l-m, hp=1-l*m)}
+        "l>1>m": dict(hl=l-1, hm=1-m, hlm=l-m, hll=l**2-m, hmm=l-m**2), "lm>=1": dict(hl=l-1, hm=1-m, hlm=l-m, hp=l*m-1), "lm<1": dict(hl=l-1, hm=1-m, hlm=l-m, hp=1-l*m)}
+SOS = {"sos1": m*(l-1)**2 + l*(m-1)**2, "sos2": (l-m)**2 + m*(l-1)**2, "sos3": (l-m)**2 + l*(m-1)**2}  # sums of squares, used in F3
 lean = lambda e: str(e).replace("**", "^")
 def nonneg(c, reg):
     """(expression, proof) of c as a product of nonnegative factors."""
@@ -23,7 +24,7 @@ def nonneg(c, reg):
     for f, e in fs:
         if f in (l, m): n = "l0.le" if f == l else "m0.le"; g = f
         else:
-            hit = [(n, g, s) for n, g in FACT[reg].items() for s in (1, -1) if sp.expand(f - s * g) == 0]; assert hit, (c, f, reg)
+            hit = [(n, g, s) for n, g in [*FACT[reg].items(), *((f"({k} l0 m0)", sp.expand(g)) for k, g in SOS.items())] for s in (1, -1) if sp.expand(f - s * g) == 0]; assert hit, (c, f, reg)
             n, g, s = hit[0]; k *= s ** e
         if e == 1: ex.append(f"({lean(g)})"); pr.append(n)
         else: assert e == 2 or f in (l, m); ex.append(f"({lean(g)})^{e}"); pr.append(f"(pow_nonneg {n} {e})")
@@ -61,12 +62,16 @@ def strict(j, reg, p):
 PRE = {"l>=m>=1": ("have hll : 0 ≤ l ^ 2 - m := by nlinarith\n",), "m>=l>=1": ("have hmm : 0 ≤ m ^ 2 - l := by nlinarith\n",)}
 def ind(s, n): return "\n".join(" " * n + x if x else x for x in s.split("\n"))
 def family(j):
-    n = f"R{j+1}"; r = rx(NETS[j]); d = C.directed({"n": 2, "reactions": [list(map(list, e)) for e in r]}); w = W[j]
-    o = [f"/-- Family {j+1}: {DOC(r)}. -/\ndef {n} : List (Cx × Cx) :=\n  [" + ",\n   ".join(", ".join(f"({vec(a)}, {vec(b)})" for a, b in d[i:i+4]) for i in range(0, len(d), 4)) + "]\n"]
+    r = rx(NETS[j]); d = C.directed({"n": 2, "reactions": [list(map(list, e)) for e in r]}); w = W[j]
+    return family_of(f"R{j+1}", f"weights{j+1}", f"Family {j+1}: {DOC(r)}.", d, w, {g: strict(j, g, p) for g, p in w.items()})
+def family_of(n, th, doc, d, w, st):
+    o = [f"/-- {doc} -/\ndef {n} : List (Cx × Cx) :=\n  [" + ",\n   ".join(", ".join(f"({vec(a)}, {vec(b)})" for a, b in d[i:i+4]) for i in range(0, len(d), 4)) + "]\n"]
     def body(reg):
-        L = [x.replace("NAME", n) for x in region(d, reg, w[reg])]; s = strict(j, reg, w[reg]); L = [x if x != "· STRICT" else "· " + ind(s, 2).lstrip() for x in L]
-        return "".join(PRE.get(reg, ())) + "\n".join(L)
-    o.append(f"theorem weights{j+1} : HasWeights {n} := by\n  intro l m l0 m0 hs\n  have hl : 0 ≤ l - 1 := by rcases hs with h | ⟨h, -⟩ <;> linarith\n"
+        L = [x.replace("NAME", n) for x in region(d, reg, w[reg])]; s = st[reg]; L = [x if x != "· STRICT" else "· " + ind(s, 2).lstrip() for x in L]
+        T = "\n".join(L)
+        if reg == "l>1>m": T = "".join(h for k, h in (("hll", "have hll : 0 ≤ l ^ 2 - m := by nlinarith\n"), ("hmm", "have hmm : 0 ≤ l - m ^ 2 := by nlinarith\n")) if k in T) + T
+        return "".join(PRE.get(reg, ())) + T
+    o.append(f"theorem {th} : HasWeights {n} := by\n  intro l m l0 m0 hs\n  have hl : 0 ≤ l - 1 := by rcases hs with h | ⟨h, -⟩ <;> linarith\n"
              "  rcases le_or_gt 1 m with hm' | hm'\n  · have hm : 0 ≤ m - 1 := by linarith\n    rcases le_total m l with h1 | h1\n"
              f"    · have hlm : 0 ≤ l - m := by linarith\n      have hs : 1 < l := by\n        rcases hs with h | ⟨-, h⟩ <;> linarith\n{ind(body('l>=m>=1').replace('rcases hs with h | ⟨h, ', 'rcases Or.inl (b := l = 1 ∧ 1 < m) hs with h | ⟨h, '), 6)}\n"
              f"    · have hlm : 0 ≤ m - l := by linarith\n{ind(body('m>=l>=1'), 6)}\n"

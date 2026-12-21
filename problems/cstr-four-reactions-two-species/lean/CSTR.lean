@@ -6,3 +6,10 @@ import CSTR.All
 import CSTR.Unique8
 import CSTR.Unique4
 import CSTR.AllSizes
+import CSTR.OneSpecies
+import CSTR.Inherit
+import CSTR.DirFamilies
+import CSTR.DirTables
+import CSTR.DirCover
+import CSTR.DirWitnesses
+import CSTR.DirAll
