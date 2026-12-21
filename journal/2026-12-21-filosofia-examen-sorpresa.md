@@ -339,3 +339,82 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
   - **Datos completados de fuentes secundarias:** Cohen (1950, *Mind* 59(233):85–87), Weiss (1952, *Mind* 61(242):265–269), Ayer (1973, *Mind* 82(325):125–126, DOI `10.1093/mind/LXXXII.325.125`), McLelland y Chihara (1975, *JPL* 4(1):71–89), Levy (2009, *SJP* 47(2):131–158, DOI `10.1111/j.2041-6962.2009.tb00088.x`) y Baltag y Smets (2010, NASSLLI, citado vía Marcoci 2010).
 - **No hecho (a propósito en F1):** no se escribió código Lean, Z3 ni Isabelle, ni se modificó el borrador de pre-registro (§7); todas las afirmaciones lógicas siguen **`[NO VERIFICADO]`**.
 - **Parada obligatoria:** F1 completada; esperando aprobación de Luis para avanzar a **F2 (Pre-registro congelado en el diario)**.
+
+---
+
+## 11. Sesión 4 — Fase F2: PRE-REGISTRO CONGELADO (21-dic-2026, antes de cualquier formalización de fondo)
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 15:17`.
+- **Cierre de F1 en CI (aprobado por Luis):** corrida de GitHub Actions **`50887552037`** (commit `36099471`, workflow `filosofia-examen-sorpresa`) completada con **3/3 trabajos en verde**: `verificar (lean)` (`26 s`), `verificar (isabelle)` (`15 s`, omitido automáticamente sin `*.thy`) y `verificar (z3)` (`11 s`).
+- **Alcance de esta congelación:** esta sección **reemplaza y congela** el borrador del §7 tras incorporar los textos exactos de F1 (`problems/philosophy-surprise-exam/textos/citas.md`) y las **4 correcciones indicadas por Luis** antes de congelar. **Todas las afirmaciones lógicas e hipótesis siguen `[NO VERIFICADO]`** hasta F3–F7.
+
+### 11.1 Marcos formales previstos para F3–F4 `[SUPUESTO]`
+
+- **M1 (Epistémico temporal / multiagente y operadores generalizados para MUS/MSS):** tipo de mundos `W`, proposiciones de día `E_d` (`1 ≤ d ≤ N`) y operadores indexados `K_d` (en inmersión superficial de Kripke normal en Lean 4, y en álgebras/vecindades finitas en Z3 para poder activar o desactivar independientemente `T`, `D`, `Cierre`, `Obs`, `Ret`, `KK` y `Éxito`). Cubre `H1a`, `H2`, Familias 2, 3 y 5 (`F5-KK`, más `F5-NC` en apéndice).
+- **M2 (Demostrabilidad abstracta HBL/GL + lema diagonal como hipótesis explícita):** predicado abstracto `Pr` con condiciones/reglas de Hilbert–Bernays–Löb (`R1`, `K`, `4`) y `Con(T,S) := ¬Pr(⊥)`, sin re-gödelizar aritmética completa en Lean 4 (referenciando a Breitner 2016 en Isabelle y Coquand 2026 en Agda). Cubre `H1b`, Familia 1 (`F1-KM`, `F1-FB`, `F1-HM`) y `F6-KR`.
+- **M3 (Dinámica PAL y topología evidencial):** modelos S5 con operador de anuncio público `[φ]ψ` (`F4-PAL`, Gerbrandy 2007) y espacios topológicos evidenciales `(X, T)` con base fuerte `B`, derivada de Cantor `d(A)` y núcleo perfecto `d_∞(A) = νP.(A ∩ d(P))` (`F4-TOP`, Baltag et al. KR 2022, tanto en `N` días discretos como en espacios infinitos y sin puntos aislados). Cubre `H3`, `H4` y `C10b`.
+- **M4 (Proposicional/S5 existencial y constructivo Beth–Kripke):**
+  - **M4a** (`F6-DZ`, Dietzfelbinger 2026): universo `R = D ∪ {none}`, `Ax_=1`, `K_𝒜`, `D^𝒜_surpr` y versión modal S5 (`□σ` frente a `◇σ`/`□◇σ`). Cubre `H5`.
+  - **M4b** (`F7-RAM`, Ramezanian 2013): modelos Beth–Kripke con lógica epistémica constructiva `IS6` y actualización `CEPAL`, sin `Clásica`.
+
+### 11.2 Hipótesis pre-registradas congeladas `[HIPÓTESIS; todas NO VERIFICADO]`
+
+- **H1a (Núcleo epistémico temporal con `S` no autorreferencial y `K_d`, para todo `N ≥ 1`):** En lógica epistémica temporal clásica (`Clásica`), `E ∧ S` por sí solo es **satisfacible** (si falta `K-Anuncio`), pero el conjunto suficiente `{E, S, K-Anuncio, T, Cierre, Obs, Ret, KK}` —donde `K-Anuncio := K_0(E ∧ S)`— y su variante doxástica con `D` en lugar de `T` son **inconsistentes** para todo `N ≥ 1`. En `H1a`, **`K-Anuncio` es necesario** en los MUS epistémicos; retirar al menos una pieza de cada MUS abre un modelo explícito certificable en Lean 4.
+- **H1b (Núcleo sintáctico autorreferencial con `S_auto` y `Pr`, para todo `N ≥ 1`):** Bajo el lema diagonal (hipótesis explícita) y las reglas HBL (`R1`, `K`, `4` sobre `Pr`, más `Clásica`), `S_auto` refuta su propia verdad (`⊢ ¬S_auto`, como en `F1-FB` y en `I2'` de `F1-HM`) para todo `N ≥ 1`. **En `H1b`, `K-Anuncio` NO es necesario** (tampoco se requiere factividad `T` sobre `Pr`): la inconsistencia ya reside en la propia definición autorreferencial de `S_auto` con `Pr`, por lo que añadir `K-Anuncio` sería estrictamente redundante para derivar `⊥`. Retirar la autorreferencia o debilitar la demostrabilidad (`I3'`/`I4'` en `F1-HM`, `Con(T,S)` en `F6-KR`) abre modelos consistentes.
+- **H2 (Asimetría `N = 1` vs. `N ≥ 2` y distinción *conjunto suficiente* vs. *MUS*):**
+  - *Redundancia bajo `T`:* con `K-Anuncio := K_0(E ∧ S)` y factividad `T`, las premisas separadas `E` y `S` se deducen de `K-Anuncio + T` (vía distribución sobre conjunción) y resultan **redundantes**. Por tanto, `{E, S, K-Anuncio, T, Cierre}` es un **conjunto suficiente** para derivar `⊥` en `N = 1`, pero **no es un MUS**.
+  - *Para `N = 1`:* existen **MUS** de tipo Moore que no usan `Obs`, `Ret` ni `E`/`S` como premisas independientes —en concreto `{K-Anuncio, T, Cierre}` (sin `KK`) y `{K-Anuncio, D, Cierre, KK}` (Binkley 1968, p. 130)—. Si además se desdobla `K-Anuncio` en `K_0(E)` y `K_0(S)`, aparece también el MUS `{E, S, K_0(E)}` sin `T` ni `Cierre`.
+  - *Para `N ≥ 2`:* con `K-Anuncio := K_0(E ∧ S)` y `S` no autorreferencial, ningún subconjunto puramente estático evaluado en `t = 0` basta; todo **MUS** involucra necesariamente acoplamiento entre días (`Obs` y `Ret` —o anticipación `A5b` / persistencia `Éxito`—), mientras `E` y `S` siguen siendo redundantes siempre que `K-Anuncio` y `T` estén presentes. En F3, Z3 enumerará exhaustivamente todos los MUS y MSS exactos para `N = 1, 2, 3, 5`.
+- **H3 (PAL no autorreferencial — `F4-PAL`, Gerbrandy 2007):** Una única actualización `[SURPRISE]` sobre el modelo S5 de `N` días elimina exactamente el último día `N` y deja posibles `{1, …, N−1}`; iterar `N` actualizaciones vacía el modelo (*extinción*).
+- **H4 (Topología evidencial y núcleo perfecto — `F4-TOP`, Baltag et al. KR 2022):** En la topología evidencial finita de `N` días (`B = {O_1, …, O_N}` con `O_i = {x_j : i ≤ j}`), `‖0⊤‖ = X \ {x_N}` y `‖⊙⊤‖ = d_∞(X) = ∅` (y en `Infinite Surprise`, `d_∞(A) = ∅` en rango 3). En cambio, en espacios sin puntos aislados (p. ej., intervalos abiertos racionales en `ℝ`/`ℚ` o un bloque indiscreto no-`T_0` con al menos 2 mundos), `d_∞(X) = X ≠ ∅`: la autorreferencia por sí sola **no** produce contradicción sin una topología dispersa.
+- **H5 (Lectura existencial — `F6-DZ`, Dietzfelbinger 2026):** Debilitar el anuncio de `□σ` a `◇σ` (o `□◇σ` en S5) conserva simultáneamente lógica clásica, cierre deductivo completo y autorreferencia sin contradicción, pero incurre en un **`FALLO DESCUBIERTO`** en **`C3`** (no reduce `K_{𝒜_R} = R`).
+- **H6 (Mapa de costes sobre `C1–C10`, separando fallos por diseño de fallos descubiertos):** Ninguna de las 7 familias logra `PASA` simultáneamente en las 11 pruebas congeladas (`C1–C9`, `C10a`, `C10b`). Al distinguir explícitamente los **`FALLO POR DISEÑO`** (costes declarados por la propia familia al rechazar esa regla o criterio —p. ej., `F1` en `C1–C2`, `F4-PAL` en `C5`, `F7-RAM` en `C4`, y `F5-NC` [apéndice] en `C4`—) de los **`FALLO DESCUBIERTO`** (costes o límites no declarados certificados por máquina ante `C3` o las variaciones recalcitrantes `C6–C10b`), al menos dos familias consistentes del cuerpo principal pagan perfiles de costes distintos e incomparables.
+
+### 11.3 Batería congelada `C1–C10` (11 pruebas sin `"y/o"`) y rúbrica de veredictos
+
+| Código | Prueba | Regla operativa congelada para F5 | Marca en `citas.md` |
+|---|---|---|---|
+| `C1` | Satisfacibilidad del anuncio | `Sat(Anuncio)` | `DIRECTA` |
+| `C2` | Ejecutabilidad post-anuncio | `Sat([Anuncio]E)` (o ejecución compatible con la emisión del anuncio) | `DIRECTA` |
+| `C3` | Contenido informativo no trivial | Reducción estricta del espacio de posibilidades (`K_después ⊊ K_antes`) | `DIRECTA` |
+| `C4` | Clásica + factividad `T` + cierre `K` | Validez simultánea de `φ ∨ ¬φ`, `Kφ → φ` y `(K(φ → ψ) ∧ Kφ) → Kψ`. Los fallos de familias que rechazan explícitamente alguna de estas reglas se marcan **`FALLO POR DISEÑO`** | `DIRECTA` |
+| `C5` | Vigencia post-anuncio de "sorpresa" | `[Anuncio]Sorpresa` o punto fijo autorreferencial `⊙⊤` (no mera verdad pre-anuncio) | `DIRECTA` |
+| `C6` | Variante de 1 día (Moore) | `N = 1`: `E_1 ∧ ¬K_0 E_1`, sin `Obs`, `Ret` ni `KK` | `DIRECTA / INDIRECTA` |
+| `C7` | Baraja de Ayer / sobre sellado | `E` fijado físicamente de antemano (`L = D`), sin futuro abierto ni falibilidad del profesor | `DIRECTA / INDIRECTA` |
+| `C8` | Estudiante designado sincrónico | Multiagente sin paso del tiempo, ni `Ret`, ni `KK`; fórmula `(2)` en `KT` | `DIRECTA / INDIRECTA` |
+| `C9` | Examen sorpresa condicional | `"Si hay examen, será sorpresa"` (`E → S`), sin exigir `E` | `INDIRECTA` |
+| `C10a` | Garantía de retención de Chihara | `Ret` garantizado externamente por el escenario (bloquea pérdida de conocimiento previo) | `INDIRECTA` |
+| `C10b` | Topología evidencial infinita | Escalabilidad a espacios infinitos: *(i)* `Infinite Surprise` (`d_∞(A) = ∅`, rango 3) y *(ii)* espacio sin puntos aislados (`d_∞(X) = X ≠ ∅`) | `DIRECTA` |
+
+**Rúbrica congelada de 4 veredictos:**
+- **`PASA`**: existe prueba o testigo formal que certifica el cumplimiento.
+- **`FALLO POR DISEÑO`**: la variante rechaza *explícitamente* esa regla o criterio como parte de su mecanismo declarado (precio asumido, no fallo oculto).
+- **`FALLO DESCUBIERTO`**: contramodelo o teorema de imposibilidad certificado por máquina que refuta una propiedad que la variante *no* declaró renunciar.
+- **`FUERA DE ALCANCE`**: el formalismo carece de la estructura semántica mínima para decidir la prueba sin añadir supuestos ajenos.
+
+### 11.4 Reconstrucciones secundarias y decisión de apéndice
+
+- **Etiqueta obligatoria:** en `textos/citas.md` (y en F4, F5, matriz y paper F10), **`F3-KB`**, **`F5-KK`** y **`F5-NC`** quedan marcadas como **`INDIRECTA — reconstrucción propia a partir de fuente secundaria`**.
+- **Relegación de `F5-NC` a apéndice:** tras verificar nuevamente `http://danielimmerman.com/research.html` (menciona "Preprint" sin enlace PDF indexado), PhilPapers y PhilArchive el 21-dic-2026, no se localizó copia abierta de Immerman (2017) más allá de la mención de una oración en SEP §1. Por ello **`F5-NC` sale del cuerpo principal** y se documentará únicamente en un apéndice (salvo aparición posterior de fuente primaria, registrada como desviación fechada).
+- **Conteo verificado en `problems/philosophy-surprise-exam/textos/citas.md` tras las correcciones de F2 (39 entradas):**
+  - **§1 Núcleo (14):** `6` `DIRECTA`, `8` mixtas (`DIRECTA / INDIRECTA`), `0` `INDIRECTA` puras.
+  - **§2 Las 7 familias (14 variantes; 13 en cuerpo principal + `F5-NC` en apéndice):** `6` `DIRECTA`, `5` mixtas, `3` `INDIRECTA` puras (`F3-KB`, `F5-KK`, `F5-NC`).
+  - **§3 Batería `C1–C10` (11 pruebas: `C1–C9`, `C10a`, `C10b`):** `6` `DIRECTA`, `3` mixtas, `2` `INDIRECTA` puras (`C9`, `C10a`).
+  - **Total general (39 entradas):** **`18` `DIRECTA` puras**, **`16` mixtas** y **`5` `INDIRECTA` puras**.
+
+### 11.5 Criterio congelado de clasificación `(a)/(b)/(c)` (interpretación aparte en F8)
+
+- **Nivel 1 (núcleo: `H1a`, `H1b`, `H2`):**
+  - **(a)** si `H1a`, `H1b` y `H2` quedan decididas por máquina sin axiomas extra ni `sorry`, delimitando con precisión los MUS/MSS para todo `N ≥ 1` (y si alguna hipótesis falla, se reporta el resultado real como hallazgo).
+- **Nivel 2 (comparación de las familias del cuerpo principal sobre las 11 pruebas congeladas):**
+  - **(a)** si una única familia consistente obtiene `PASA` en las 11 pruebas (o sin ningún `FALLO POR DISEÑO` ni `FALLO DESCUBIERTO`), o si todas las rivales resultan internamente inconsistentes.
+  - **(b)** si distinguir entre las familias sobrevivientes depende de un hecho empírico o matemático externo a la lógica misma (p. ej., si el futuro está físicamente fijado o qué topología de observaciones/memoria posee un agente real).
+  - **(c)** si dos o más familias consistentes del cuerpo principal obtienen subconjuntos distintos e incomparables de `PASA` (separando sus `FALLO POR DISEÑO` de sus `FALLO DESCUBIERTO`), de modo que elegir una obliga a pagar un coste que otra evita.
+
+### 11.6 Congelación y regla anti-sesgo
+
+- **Artefactos congelados antes de F3:** `problems/philosophy-surprise-exam/textos/citas.md` y este **§11**.
+- **Regla anti-sesgo:** cualquier modificación posterior a `H1a–H6`, a las 11 pruebas `C1–C9 / C10a / C10b`, a la rúbrica de 4 veredictos o a las fórmulas de `textos/citas.md` tras ver salidas de Z3, Lean 4 o Isabelle deberá registrarse con fecha y motivo como **desviación explícita** en este diario.
+- **No hecho (a propósito en F2):** no se escribió código Lean, Z3 ni Isabelle de F3–F7.
+- **Parada obligatoria:** F2 congelada en un commit fechado; esperando aprobación de Luis para iniciar **F3 (Núcleo y MUS/MSS en Z3 y Lean 4)**.
+
