@@ -1,0 +1,31 @@
+# CSTR, two species: clean build of problems/cstr-four-reactions-two-species/lean and axiom check. One machine.
+name: cstr-4r2s
+on:
+  push:
+    branches: ['claude-code/cstr-4r2s']
+    paths:
+      - 'problems/cstr-four-reactions-two-species/lean/**'
+      - '.github/workflows/cstr-4r2s.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: problems/cstr-four-reactions-two-species/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean + Mathlib (prebuilt cache)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH=$HOME/.elan/bin:$PATH
+          lake exe cache get
+      - name: No sorry, no native_decide
+        run: '! grep -rnwE "sorry|admit|native_decide|axiom" CSTR CSTR.lean'
+      - name: Build
+        run: lake build 2>&1 | tail -60; exit ${PIPESTATUS[0]}
+      - name: Axioms
+        run: lake env lean AxiomCheck.lean
