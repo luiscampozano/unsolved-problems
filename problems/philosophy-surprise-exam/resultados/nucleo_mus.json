@@ -20,7 +20,7 @@
   ],
   "n_5_estado": "diferido (aprobado por Luis; F3b demuestra todo N >= 1 en Lean 4)",
   "nota_unsat": "todo UNSAT de Z3 es acotado (M <= M_max) y no constituye prueba general",
-  "tiempo_total_s": 15.2696
+  "tiempo_total_s": 13.5311
  },
  "piezas_h1a": [
   "E",

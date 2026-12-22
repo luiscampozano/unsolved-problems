@@ -362,4 +362,182 @@ theorem F2BC_chow_modelo_sin_KaKb :
     exact hAn0
   · exact F2BC_chow_KT M 0 trivial (fun _ _ => rfl)
 
+/-! ## 3. Refuerzo Paso 0(a) (F4b): `m_semana N` como modelo principal de `F2-BC (A5c)` y `F3-WS` -/
+
+/--
+Modelo semanal de `N + 1` mundos (`Fin (N + 1)`): el mundo `N` es "sin examen" y cada
+mundo `d < N` tiene examen exactamente el día `d`.
+- En `t = 0`: `R_0 w v := v.val < N ∨ w.val = N` (todo día `< N` es posible desde
+  cualquier día de examen, y el mundo sin examen sigue viendo todos).
+- En `t ≥ 1`: idéntico a `m_F2Q` (los exámenes pasados ya se distinguen; los futuros y
+  el mundo sin examen siguen indistinguibles).
+-/
+def m_semana (N : Nat) : Modelo (Fin (N + 1)) N where
+  E d w := w.val = d.val
+  R t w v :=
+    if t.val = 0 then (v.val < N ∨ w.val = N)
+    else (w.val < t.val ∧ v = w) ∨ (t.val ≤ w.val ∧ t.val ≤ v.val)
+
+/--
+Refuerzo Paso 0(a) (F4b): para todo `N ≥ 2`, `m_semana N` satisface `T, D, KK, Obs` y
+`A5c` globales, refuta `Ret_global` y `Ret_ant_w0_r0` en `0`, cumple `E_exacto`, `S` y
+`K_Anuncio` en **todo** día `d < N` (no solo en los días `0` y `1` como `m_sin_Ret N`),
+y pierde `K(Anuncio)` en la víspera del último día `N − 1`.
+-/
+theorem F2BC_semana_modelo (N : Nat) (hN2 : 2 ≤ N) :
+    let hN : 0 < N := by omega
+    let M := m_semana N
+    let dlast : Fin N := ⟨N - 1, by omega⟩
+    let wlast : Fin (N + 1) := ⟨N - 1, by omega⟩
+    M.T_global ∧ M.D_global ∧ M.KK_global ∧ M.Obs_global ∧
+    A5c_global M ∧ ¬ M.Ret_global ∧ ¬ M.Ret_ant_w0_r0 hN ⟨0, by omega⟩ ∧
+    (∀ d : Fin N,
+      let wd : Fin (N + 1) := ⟨d.val, by omega⟩
+      M.E_exacto wd ∧ M.S wd ∧ M.K_Anuncio hN wd) ∧
+    ¬ M.K dlast M.Anuncio wlast := by
+  intro hN M dlast wlast
+  have hT : M.T_global := by
+    intro t w
+    dsimp [M, m_semana]
+    by_cases ht0 : t.val = 0
+    · simp only [ht0, ↓reduceIte]
+      have hwlt := w.isLt
+      by_cases hlt : w.val < N
+      · left; exact hlt
+      · right; omega
+    · simp only [ht0, ↓reduceIte]
+      by_cases hlt : w.val < t.val
+      · left; exact ⟨hlt, trivial⟩
+      · right; exact ⟨by omega, by omega⟩
+  have hEx : ∀ d : Fin N, M.E_exacto ⟨d.val, by omega⟩ := fun d =>
+    ⟨⟨d, rfl⟩, fun d₁ d₂ h1 h2 => Fin.ext (h1.symm.trans h2)⟩
+  have hS : ∀ d : Fin N, M.S ⟨d.val, by omega⟩ := by
+    intro d d' hd' hK
+    have hdv : d'.val = d.val := hd'.symm
+    by_cases hd0 : d'.val = 0
+    · let w1 : Fin (N + 1) := ⟨1, by omega⟩
+      have hR : M.R d' ⟨d.val, by omega⟩ w1 := by
+        dsimp [M, m_semana]
+        simp only [hd0, ↓reduceIte]
+        left; change 1 < N; omega
+      have hbad : (1 : Nat) = d'.val := hK w1 hR
+      omega
+    · let wnone : Fin (N + 1) := ⟨N, Nat.lt_succ_self N⟩
+      have hR : M.R d' ⟨d.val, by omega⟩ wnone := by
+        dsimp [M, m_semana]
+        simp only [hd0, ↓reduceIte]
+        right; exact ⟨by change d'.val ≤ d.val; omega, by change d'.val ≤ N; omega⟩
+      have hbad : N = d'.val := hK wnone hR
+      have := d'.isLt
+      omega
+  refine ⟨hT, fun t w => ⟨w, hT t w⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro t w u v h1 h2
+    dsimp [M, m_semana] at h1 h2 ⊢
+    by_cases ht0 : t.val = 0
+    · simp only [ht0, ↓reduceIte] at h1 h2 ⊢
+      rcases h1 with hu | hw
+      · rcases h2 with hv | huN
+        · left; exact hv
+        · omega
+      · right; exact hw
+    · simp only [ht0, ↓reduceIte] at h1 h2 ⊢
+      rcases h1 with ⟨_, huw⟩ | ⟨htw, htu⟩
+      · subst huw; exact h2
+      · rcases h2 with ⟨hult, _⟩ | ⟨_, htv⟩
+        · omega
+        · right; exact ⟨htw, htv⟩
+  · intro t w hprev v hR j hj
+    dsimp [M, m_semana] at hR ⊢
+    by_cases ht0 : t.val = 0
+    · omega
+    · simp only [ht0, ↓reduceIte] at hR
+      have htw : t.val ≤ w.val := by
+        by_cases hwlt : w.val < t.val
+        · exfalso
+          exact hprev ⟨w.val, by omega⟩ hwlt rfl
+        · omega
+      have htv : t.val ≤ v.val := by
+        rcases hR with ⟨h1, _⟩ | ⟨_, h2⟩
+        · omega
+        · exact h2
+      intro hveqj
+      omega
+  · intro r t hrt w
+    rw [F2BC_A5c_correspondencia]
+    by_cases hr0 : r.val = 0
+    · have ht0 : t.val ≠ 0 := by omega
+      by_cases hwN : w.val = N
+      · refine ⟨w, ?_, ?_⟩
+        · dsimp [M, m_semana]; simp only [hr0, ↓reduceIte]; right; exact hwN
+        · intro _ _; dsimp [M, m_semana]; simp only [hr0, ↓reduceIte]; right; exact hwN
+      · let w0 : Fin (N + 1) := ⟨0, by omega⟩
+        refine ⟨w0, ?_, ?_⟩
+        · dsimp [M, m_semana]; simp only [hr0, ↓reduceIte]; left; exact hN
+        · intro v htv
+          dsimp [M, m_semana] at htv ⊢
+          simp only [ht0, ↓reduceIte] at htv
+          simp only [hr0, ↓reduceIte]
+          rcases htv with ⟨_, hvw⟩ | ⟨htle, _⟩
+          · subst hvw; left; exact hN
+          · change t.val ≤ 0 at htle; omega
+    · have ht0 : t.val ≠ 0 := by omega
+      refine ⟨w, hT r w, ?_⟩
+      intro v htv
+      dsimp [M, m_semana] at htv ⊢
+      simp only [ht0, ↓reduceIte] at htv
+      simp only [hr0, ↓reduceIte]
+      rcases htv with ⟨hwlt, hvw⟩ | ⟨htw, htv⟩
+      · by_cases hwr : w.val < r.val
+        · left; exact ⟨hwr, hvw⟩
+        · right; subst hvw; exact ⟨by omega, by omega⟩
+      · right; exact ⟨by omega, by omega⟩
+  · intro hRet
+    let w1 : Fin (N + 1) := ⟨1, by omega⟩
+    let wnone : Fin (N + 1) := ⟨N, Nat.lt_succ_self N⟩
+    have hR1 : M.R ⟨1, by omega⟩ w1 wnone := by
+      dsimp [M, m_semana]
+      right; exact ⟨by change 1 ≤ 1; omega, by change 1 ≤ N; omega⟩
+    have hR0 : M.R ⟨0, hN⟩ w1 wnone := hRet ⟨0, hN⟩ ⟨1, by omega⟩ (by change 0 < 1; omega) w1 wnone hR1
+    dsimp [M, m_semana] at hR0
+    rcases hR0 with h | h
+    · change N < N at h; omega
+    · change 1 = N at h; omega
+  · intro hRA
+    let w0 : Fin (N + 1) := ⟨0, by omega⟩
+    let w1 : Fin (N + 1) := ⟨1, by omega⟩
+    let wnone : Fin (N + 1) := ⟨N, Nat.lt_succ_self N⟩
+    have h01 : M.R ⟨0, hN⟩ w0 w1 := by
+      dsimp [M, m_semana]
+      left; change 1 < N; omega
+    have h1n : M.R ⟨1, by omega⟩ w1 wnone := by
+      dsimp [M, m_semana]
+      right; exact ⟨by change 1 ≤ 1; omega, by change 1 ≤ N; omega⟩
+    have h0n : M.R ⟨0, hN⟩ w0 wnone := hRA ⟨1, by omega⟩ (by change 0 < 1; omega) w1 wnone h01 h1n
+    dsimp [M, m_semana] at h0n
+    rcases h0n with h | h
+    · change N < N at h; omega
+    · change 0 = N at h; omega
+  · intro d wd
+    refine ⟨hEx d, hS d, ?_⟩
+    intro v hv
+    dsimp [M, m_semana] at hv
+    have hvlt : v.val < N := by
+      rcases hv with h | h
+      · exact h
+      · have : d.val = N := h
+        have := d.isLt
+        omega
+    exact ⟨hEx ⟨v.val, hvlt⟩, hS ⟨v.val, hvlt⟩⟩
+  · intro hKl
+    let wnone : Fin (N + 1) := ⟨N, Nat.lt_succ_self N⟩
+    have hR : M.R dlast wlast wnone := by
+      dsimp [M, m_semana]
+      have hne0 : dlast.val ≠ 0 := by change N - 1 ≠ 0; omega
+      simp only [hne0, ↓reduceIte]
+      right; exact ⟨Nat.le_refl (N - 1), by change N - 1 ≤ N; omega⟩
+    have ⟨d', hd'⟩ := (hKl wnone hR).1.1
+    have hbad : N = d'.val := hd'
+    have := d'.isLt
+    omega
+
 end SurpriseExam.Familia2

@@ -404,12 +404,69 @@ theorem F3KB_modelo_derrota (N : Nat) (hN2 : 2 ≤ N) :
     omega
 
 /--
+Refuerzo Paso 0(a) (F4b): `m_semana N` como modelo principal de `F3-WS` (`∀ N ≥ 2`).
+Permite examen en **todo** día `d < N` (no solo días 0 y 1), cumple `T, D, KK, Obs`
+globales y `E_exacto, S, K_Anuncio` en cada día `d < N`, abandona `Ret_global` y
+`Ret_ant_global`, y pierde `K(Anuncio)` en la víspera del último día `N − 1`.
+-/
+theorem F3WS_modelo_semana (N : Nat) (hN2 : 2 ≤ N) :
+    let hN : 0 < N := by omega
+    let M := m_semana N
+    M.T_global ∧ M.D_global ∧ M.KK_global ∧ M.Obs_global ∧
+    ¬ M.Ret_global ∧ ¬ M.Ret_ant_global ∧
+    (∀ d : Fin N,
+      let wd : Fin (N + 1) := ⟨d.val, by omega⟩
+      M.E_exacto wd ∧ M.S wd ∧ M.K_Anuncio hN wd) ∧
+    ¬ M.K ⟨N - 1, by omega⟩ M.Anuncio ⟨N - 1, by omega⟩ := by
+  intro hN M
+  have hbase := F2BC_semana_modelo N hN2
+  rcases hbase with ⟨hT, hD, hKK, hObs, _, hnoRet, hnoRetAnt0, hall, hloss⟩
+  refine ⟨hT, hD, hKK, hObs, hnoRet, ?_, hall, hloss⟩
+  intro hRA
+  apply hnoRetAnt0
+  intro t ht u v h0u htv
+  exact hRA ⟨0, hN⟩ t ht ⟨0, by omega⟩ u v h0u htv
+
+/-- Principio del buen orden en `Nat` (sin depender de `Nat.find` de Mathlib). -/
+private theorem existe_min_nat {P : Nat → Prop} (n : Nat) (hn : P n) :
+    ∃ m : Nat, P m ∧ ∀ k : Nat, P k → m ≤ k := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases hlt : ∃ k : Nat, k < n ∧ P k
+    · rcases hlt with ⟨k, hkn, hPk⟩
+      exact ih k hkn hPk
+    · refine ⟨n, hn, ?_⟩
+      intro k hPk
+      by_cases hkn : k < n
+      · exact False.elim (hlt ⟨k, hkn, hPk⟩)
+      · omega
+
+/--
+Refuerzo Paso 0(b) (F4b): como `R_K` es reflexiva y `rank : W → Nat` toma valores en los
+naturales, siempre existe un mundo accesible de rango mínimo; por tanto `D_global` vale
+automáticamente para todo `ModeloPlaus`.
+-/
+theorem F3KB_D_global_auto {W : Type} {N : Nat} (M : ModeloPlaus W N) :
+    M.aModeloB.D_global := by
+  intro t w
+  have hex : ∃ n : Nat, ∃ v : W, M.R_K t w v ∧ M.rank v = n :=
+    ⟨M.rank w, w, fun _ _ => Iff.rfl, rfl⟩
+  rcases hex with ⟨n, hn⟩
+  have ⟨m, hm, hmin⟩ := existe_min_nat (P := fun k => ∃ v : W, M.R_K t w v ∧ M.rank v = k) n hn
+  rcases hm with ⟨v, hKv, hrv⟩
+  refine ⟨v, hKv, ?_⟩
+  intro u hKu
+  rw [hrv]
+  exact hmin (M.rank u) ⟨u, hKu, rfl⟩
+
+/--
 Teorema de coste para `F3-KB` (`∀ N ≥ 1`): si la sorpresa se interpreta doxásticamente
 (`S_B` dentro de `aModeloB`), cualquier modelo de plausibilidad con orden fijo `rank`
 (monotonía racional AGM) sigue refutando `B_0(E ∧ S_B)`.
+Paso 0(b): ya **no** requiere la hipótesis `hD`, pues se deduce de `F3KB_D_global_auto`.
 -/
 theorem F3KB_colapso_RM_doxastico {W : Type} {N : Nat} (M : ModeloPlaus W N)
-    (hN : 0 < N) (w0 : W) (hD : M.aModeloB.D_w0_t0 hN w0) :
+    (hN : 0 < N) (w0 : W) :
     ¬ M.aModeloB.K_Anuncio hN w0 := by
   intro hKA
   have hElim : ∀ (k : Nat) (v : W), M.R_B ⟨0, hN⟩ w0 v →
@@ -453,7 +510,7 @@ theorem F3KB_colapso_RM_doxastico {W : Type} {N : Nat} (M : ModeloPlaus W N)
         · have hfin : d' = d := Fin.ext heq
           exact hnotEu (hfin ▸ hd')
         · exact ih u hR0u d' (by omega) hd'
-  have ⟨v, hv⟩ := hD
+  have ⟨v, hv⟩ := F3KB_D_global_auto M ⟨0, hN⟩ w0
   have ⟨d, hd⟩ := (hKA v hv).1.1
   exact hElim N v hv d (by omega) hd
 

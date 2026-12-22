@@ -604,3 +604,114 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
   - `[propext, Classical.choice, Quot.sound]` (`37`): los `37` teoremas restantes.
 - **Parada obligatoria:** F4a completada (commit y corrida CI en `TABLERO.md`); esperando aprobación de Luis para iniciar **F4b (Familia 1 y `F6-KR`, con la prueba sintáctica de `H1b` con `K_Pr` y `4_Pr`)**.
 
+
+---
+
+## 15. Sesión 8 — Fase F4b: Refuerzos de F4a, Familia 1 (`H1b` mínimo, `F1-KM`, `F1-HM`) y `F6-KR` en Lean 4
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 23:12`.
+- **Cierre de F4a en CI (aprobado por Luis):** commit **`d783561e`**, corrida de GitHub Actions **`50958762390`** (workflow `filosofia-examen-sorpresa`) completada con **3/3 trabajos en verde**: `verificar (lean)` (`30 s`), `verificar (z3)` (`20 s`) y `verificar (isabelle)` (`12 s`, omitido automáticamente sin `*.thy`).
+- **Archivos nuevos / actualizados en F4b:**
+  - Refuerzos de F4a: `problems/philosophy-surprise-exam/lean/SurpriseExam/Familia2.lean` (`m_semana`, `F2BC_semana_modelo`) y `problems/philosophy-surprise-exam/lean/SurpriseExam/Familia3.lean` (`F3WS_modelo_semana`, `existe_min_nat`, `F3KB_D_global_auto`, y eliminación de `hD` en `F3KB_colapso_RM_doxastico`).
+  - Nuevos módulos Lean 4: `problems/philosophy-surprise-exam/lean/SurpriseExam/Familia1.lean` (`15` teoremas) y `problems/philosophy-surprise-exam/lean/SurpriseExam/F6KR.lean` (`4` teoremas).
+  - Cableado: `SurpriseExam.lean` (imports `Familia1`, `F6KR`) y `teoremas.txt` (`55 + 22 = 77` teoremas).
+  - Corrección fechada de `H1b`: `z3/nucleo_mus.py` (regenerados `resultados/nucleo_mus.json` y `resultados/nucleo_mus.md` en `13.531 s`, `14/14` cross-check OK; ningún número MUS/MSS cambió).
+  - Sin cambios en `§§1–14` (en especial `§11` congelado) ni en `textos/citas.md`.
+
+### 15.1 Paso 0 — Dos refuerzos a F4a (`2026-12-21`)
+
+- **0(a) `m_semana N` (`∀ N ≥ 2`) sobre `Fin (N + 1)`** (`N` = sin examen; `E d w := w.val = d.val`; `t = 0`: `R w v := v.val < N ∨ w.val = N`; `t ≥ 1`: igual que `m_F2Q`):
+  - En **`F2BC_semana_modelo`** (`Familia2.lean`) y **`F3WS_modelo_semana`** (`Familia3.lean`) se prueba que `m_semana N` satisface `T`, `D`, `KK`, `Obs` y `A5c` globales; refuta `Ret_global` y `Ret_ant_global` (y `Ret_ant_w0_r0` en `0`); cumple `E_exacto`, `S` y `K_Anuncio` en **todo** día `d < N` (superando la limitación de `m_sin_Ret N`, que solo permitía examen en días `0` y `1`); y pierde `K(Anuncio)` en la víspera del último día `N − 1`.
+  - Se convierte en el modelo principal de `F2-BC (A5c)` y `F3-WS`, conservando intactos todos los teoremas previos de F4a.
+- **0(b) Eliminación de `hD` en `F3KB_colapso_RM_doxastico` (`Familia3.lean`):**
+  - Se prueba `existe_min_nat` (buen orden en `Nat` por inducción fuerte, sin Mathlib) y **`F3KB_D_global_auto`**: como `R_K` es reflexiva y `rank : W → Nat` toma valores naturales, todo mundo alcanza un mundo accesible de rango mínimo, por lo que `M.aModeloB.D_global` vale automáticamente para todo `ModeloPlaus`.
+  - Se eliminó la hipótesis redundante `hD` de `F3KB_colapso_RM_doxastico`.
+
+### 15.2 Paso 1 — Base sintáctica inductiva modular (`Familia1.lean`)
+
+- **Sintaxis y derivabilidad puras:** fórmulas modales parametrizadas `Form ι` (`bot`, `atom`, `imp`, `box`) y derivabilidad inductiva `Prov Γ R Δ φ` (deducción natural clásica; **no** se usa `Pr` extensional sobre conjuntos de mundos).
+- **Interruptores separados (`Reglas`):** `usarR1`, `usarK`, `usar4`, `usarLob`, `usarT`, `usarS2`, `usarS3`. `R` es índice de `Prov` para que `rS3` (Kaplan–Montague `S3`) invoque únicamente el cálculo proposicional puro `{}` sobre `Γ`.
+- **Semántica y corrección:** `evalK` multi-modal, `sound_base` (para `{}`), `sound_GL` (para cualquier marco transitivo y conversamente bien fundado), y el marco finito canónico `Rel_GL2` (`Fin 2`, `0 → 1`, transitivo, irreflexivo y bien fundado).
+- **No vacuidad del lema diagonal (hipótesis explícita):**
+  - Sintáctica: **`F1_diagonal_instancia_sintactica`** demuestra `Prov (fun _ => False) rSoloR1 [] (diag_FB N .bot)` (la instancia `S = ⊥` es derivable en `rSoloR1` sin axiomas extra).
+  - Semántica en marco `GL` finito: **`F1_diagonal_modelo_GL_finito`** (`∀ N ≥ 1`) exhibe en `Rel_GL2` (`0 → 1`) un átomo distinto de `⊥` (`S = atom (N + 10)`) que satisface `E_unico_f N` en `0` y `diag_FB N S` en ambos mundos.
+
+### 15.3 Paso 2 — `H1b` y `F1-FB` mínimos, refinamiento fechado y cotejo con Breitner (2016)
+
+- **Conjetura de Luis CONFIRMADA (`∀ N ≥ 1`, incluso `∀ N : Nat`):** **`F1FB_H1b_minimo`** prueba `Prov (fun φ => φ = diag_FB N S) rSoloR1 [] S.neg` usando **únicamente** lógica proposicional clásica, el lema diagonal `diag_FB N S` y la regla **`R1`** (`usarK = false`, `usar4 = false`, `usarLob = false`, `usarT = false`, `usarS2 = false`, `usarS3 = false`, y sin `K_Anuncio`).
+- **Refinamiento fechado de `H1b` (`2026-12-21`) y corrección en `nucleo_mus`:** en F3a/F3b se conjeturó que la prueba sintáctica de `H1b` requeriría `K_Pr` y `4_Pr` además de `R1`. En F4b queda demostrado que `K_Pr` y `4_Pr` **no** hacen falta. Se actualizó con fecha `2026-12-21` la nota metodológica de `z3/nucleo_mus.py` (línea 924) y se regeneró `resultados/nucleo_mus.md` (línea 82) y `resultados/nucleo_mus.json` (`13.531 s`), sin tocar el `§11` congelado.
+- **Contramodelos de minimalidad:**
+  - Sin diagonal: **`F1FB_contramodelo_sin_diagonal`** (`∀ N ≥ 1`) prueba en `Rel_GL2` que ni siquiera `GL` completo (`rGL`) deriva `¬S`.
+  - Sin `R1`: **`F1FB_contramodelo_sin_R1`** (`∀ N ≥ 1`) define `eval_sin_R1` (toda `Pr φ` falsa) y prueba que incluso con `diag_FB N S`, `K_Pr`, `4_Pr`, `Löb` y `T` (`rSinR1`), no se deriva `¬S`.
+- **Comparación exacta con Breitner (2016, AFP `Surprise_Paradox`, pp. 4–5):**
+  - `lemma 7`: definición diagonal (`P 0` desplegada).
+  - `lemma 8`: `{} ⊢ (P AND Neg Q1) IMP Q2` (`propositional-calculus 7-E`).
+  - `lemma 10`: `{} ⊢ PfP «(P AND Neg Q1) IMP Q2»` (`using 8 by (rule proved-imp-proved-PfP)` — regla **`R1`**).
+  - `lemma 11`: `{} ⊢ P IMP Q1` (`propositional-calculus 7-E 10-I`).
+  - `lemma 12`: `{} ⊢ PfP «P IMP Q1»` (`using 11 by (rule proved-imp-proved-PfP)` — regla **`R1`**).
+  - `lemma 13`: `{} ⊢ Neg P` (`propositional-calculus 7-E 10-I 12-I`).
+  - **Cero** usos de `K_Pr` o `4_Pr`, coincidiendo exactamente con `F1FB_H1b_minimo`.
+
+### 15.4 Paso 3 — `F1-KM` (Kaplan y Montague 1960, pp. 83–89)
+
+- **`D3` (pp. 83–84, ecuación `(12)`):** **`F1KM_refuta_D3`** prueba `B1 ∧ B2 ∧ B3 ∧ B4 ⊢ ¬D3` en el lenguaje tri-modal (`pr`, `ks`, `km`) usando únicamente `diag_D3`, lógica proposicional clásica y `R1` sobre `pr` (`rSoloR1`, **sin axiomas de Lean**).
+- **El Conocedor `D5` (pp. 87–88):** **`F1KM_D5_inconsistente`** prueba que `diag_D5` (`D5 ↔ K(¬D5)`) junto con `S1` (`T`), `S2` (`K(Kφ → φ)`) y `S3` (cierre bajo implicación derivable en `{}`) deriva `⊥` (`rKM_all`, **sin axiomas de Lean**).
+- **Independencia por pares (pp. 88–89):**
+  - **`F1KM_D5_modelo_S2_S3`** (sin `S1`): 1 mundo irreflexivo (`V = True`), satisface `diag_D5`, `S2`, `S3`; refuta `S1` en `⊥`; no deriva `⊥`.
+  - **`F1KM_D5_modelo_S1_S3`** (sin `S2`): 2 mundos (`0 → 0`, `0 → 1`, `V(D5) = {1}`), satisface `diag_D5` en ambos, `S1` y `S3` en `0`; refuta `S2` en `0` para `¬D5`; no deriva `⊥`.
+  - **`F1KM_D5_modelo_S1_S2`** (sin `S3`): interpretación sintáctica `eval_S1_S2` (`Pr φ` vale iff `isS1 φ = true`), satisface `diag_D5`, `S1` y `S2`; refuta `S3`; no deriva `⊥`.
+
+### 15.5 Paso 4 — `F1-HM` (Halpern y Moses 1986, pp. 290–295)
+
+Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
+
+- **`I1'`** (`E_unico_f N`, p. 290): exactamente un día de examen en `{0, …, N − 1}`.
+- **`I2'`** (ecuación `(*)`, p. 291): **`F1HM_I2_inconsistente`** prueba `⊢ ¬(I1' ∧ I2')` solo desde `diag_HM_I2` y `R1` (`rSoloR1`). Semánticamente, `I2_sem N := no_antes_f N` realiza el punto fijo bajo la semántica universal `S5` de §4 (p. 295, `evalHM`, probada equivalente a `evalK` universal en `evalHM_eq_evalK`).
+- **`I3'`** (pp. 292–293, condicionada a `Con(I1' ∧ I2')`): **`F1HM_I3_consistente_todos_dias`** (`∀ N ≥ 1`) prueba que `I1' ∧ I3'` es consistente con **todo** día `d ∈ {0, …, N − 1}`.
+- **`I4'`** (p. 293, `I3'` más la condición bajo `Con(I1')`): **`F1HM_I4_descarta_ultimo`** (`∀ N ≥ 1`) deriva `I4' → ¬E_{N−1}` solo con `Con(I1')` (`A3`) y `R1`; **`F1HM_I4_consistente_salvo_ultimo`** (`∀ N ≥ 2`) prueba que `I1' ∧ I4'` es consistente con `{0, …, N − 2}` y descarta `N − 1`.
+- **`I5'`** (ecuación `(**)`, pp. 293–294): **`F1HM_I5_sin_solucion`** prueba `⊢ ⊥` desde `diag_HM_I5`, `Con(I1')` (`A3`), `R1` y `T` (dual de `A1`). **Ajuste F4b:** se estrechó `rHM_I5` a `{ usarR1 := true, usarT := true }`, ya que `K_Pr` tampoco se usa en la derivación.
+
+### 15.6 Paso 5 — `F6-KR` (Kritchman y Raz 2010, `arXiv:1011.4974`, pp. 6–8): hipótesis adicional y marca para auditoría
+
+- **Citas textuales verificadas de `arXiv:1011.4974`:**
+  - **p. 6 (ítem 2):** *"2. On Tuesday night, the students are able to prove that the exam will be held on Wednesday, but they are also able to prove for some other day that the exam will be held on that day. (Note that this possibility can only occur if the system is inconsistent, and is in fact equivalent to the inconsistency of the system)."*
+  - **p. 7 (paso `Con(T, S) → m ≠ 5`):** *"As before, m ≥ 5 together with m ∈ {1,...,5} imply m = 5. Hence, PrT,S (pm ≥ 5 → m = 5q). However, this time one cannot use S to conclude m ≠ 5, since it is possible that for some j ≠ 5 we also have PrT,S (pm ≥ 5 → m = jq). This happens iff the system T + S is inconsistent. Formally, this time one cannot use S to deduce m ≠ 5, but rather the formula Con(T, S) → (m ≠ 5), where Con(T, S) ≡ ¬PrT,S(p0 = 1q) expresses the consistency of T + S."*
+  - **p. 7 (bloqueo hacia `N − 1`):** *"More precisely, since S doesn't imply m ∈ {1,...,4}, but rather Con(T,S) → m ∈ {1,...,4}, when we try to work our way down we do not get the desired formula PrT,S(pm ≥ 4 → m = 4q), but rather the formula PrT,S(pCon(T,S) ∧ (m ≥ 4) → m = 4q), which is not enough to continue the argument."*
+- **Decisión `(ii)` para todo `N ≥ 2` (en `N = 1` no existe `j ≠ 0`):**
+  - En nuestra formalización de `diag_KR N S`, las premisas `Pr_{T,S}(m ≥ N → m = N)` y `Pr_{T,S}(m ≥ N → m = j)` (`j ≠ N`) implican conjuntamente `Pr_{T,S}(m ≠ N)`, **no** directamente `Pr_{T,S}(⊥)`.
+  - **`F6KR_contramodelo_sin_hipotesis_extra`** (`∀ N ≥ 2`, `V_KR_gap` sobre `Rel_GL2`: `0 → 1`, `m = N − 1` en `0`, `m = 0` en `1`) certifica en `GL` completo que `diag_KR N S` vale en ambos mundos, y `S`, `Con(T, S)` y `E_{N−1}` valen en `0`; por tanto `Con(T, S) → ¬E_{N−1}` **no** es derivable en `GL` solo desde `diag_KR N S`.
+  - **Conclusión con redacción exacta y marca de auditoría:** **la derivación necesita esta hipótesis adicional en nuestra formalización** — queda marcado explícitamente para la auditoría independiente de Claude (posible lectura aritmética: en `PA`, cuando `m = N` es decidible / `Σ_1`, vale `m = N → Pr_{T,S}(m ≥ N)` por completitud `Σ_1`, lo cual no está disponible automáticamente para átomos opacos en `GL` proposicional).
+- **Dos refuerzos positivos verificados (`∀ N ≥ 1`, solo `rR1K` = `R1 + K_Pr`):**
+  1. **`F6KR_ultimo_dia_con_noPr_neq`:** añade `¬Pr_{T,S}(m ≠ N)` y deriva `S → (¬Pr_{T,S}(m ≠ N) → ¬E_{N−1})`.
+  2. **`F6KR_ultimo_dia_con_obs_y_Con`:** añade `m = N → Pr_{T,S}(m ≥ N)` junto con `Con(T, S)` y deriva `S → (Con(T, S) → ((E_{N−1} → Pr_{T,S}(no_antes_{N−1})) → ¬E_{N−1}))`.
+- **Bloqueo del penúltimo día (`∀ N ≥ 2`, `d < N − 1`):**
+  - **`F6KR_bloqueo_penultimo`** (`V_KR_bloqueo` sobre `Rel_GL2`: `m = d` en `0`, `m = N − 1` en `1`) prueba que incluso satisfaciéndose `diag_KR N S` globalmente, `S`, `Con(T, S)` y **ambas** hipótesis adicionales en `0`, no vale `Pr_{T,S}(Con(T, S))`, vale `E_d` en `0`, y en `GL` completo **no** se deriva ni `¬E_d` (bajo cualquiera de los dos refuerzos) ni `Pr_{T,S}(m ≥ d → m = d)`.
+
+### 15.7 Tabla consolidada F4b (texto y página, reglas usadas, modelo, coste)
+
+| Variante | Texto citado (autor, obra, pág.) | Reglas usadas (`Reglas`) | Modelo / contramodelo certificado | Coste / qué se pierde |
+|---|---|---|---|---|
+| **`F2-BC (A5c)`** (refuerzo Paso 0a) | Binkley 1968 (pp. 129–135) | `T, D, KK, Obs, A5c` globales | `m_semana N` (`F2BC_semana_modelo`, `∀ N ≥ 2`) | Pierde `Ret_global`, `Ret_ant` y `K(Anuncio)` en víspera de `N − 1`; falla `N = 1` (`F2BC_binkley_A5c_falla_n1`) |
+| **`F3-WS`** (refuerzo Paso 0a) | W&S 1977 (pp. 43–57) | `T, D, KK, Obs` globales | `m_semana N` (`F3WS_modelo_semana`, `∀ N ≥ 2`) | Pierde `Ret_global`, `Ret_ant_global` y `K(Anuncio)` en víspera de `N − 1`; en `C10a`/`C6` cae |
+| **`F3-KB`** (refuerzo Paso 0b) | Marcoci 2010 (pp. 13–15, 18) `[INDIRECTA]` | `F3KB_D_global_auto` sin `hD` | Todo `ModeloPlaus` (`F3KB_colapso_RM_doxastico` sin `hD`) | Reafirma que con `rank : W → Nat` y `S_B` doxástica el anuncio colapsa sin hipótesis extra `D` |
+| **`F1-FB` / `H1b`** | Chow 1998 (p. 6); Breitner 2016 (pp. 4–5); Fitch 1964 `[INDIRECTA]` | `rSoloR1` (clásica + diagonal + `R1`) | `F1_diagonal_instancia_sintactica`, `F1_diagonal_modelo_GL_finito`, `F1FB_contramodelo_sin_diagonal`, `F1FB_contramodelo_sin_R1` | Refuta `S` sin `K_Pr`, `4_Pr`, `Löb` ni `K_Anuncio`; requiere `diag` y `R1` (sin cualquiera de las dos falla) |
+| **`F1-KM (D3)`** | K&M 1960 (pp. 83–84, ec. `(12)`) | `rSoloR1` (`R1` sobre `pr`, sin axiomas Lean) | `F1KM_refuta_D3` | `B1 ∧ B2 ∧ B3 ∧ B4 ⊢ ¬D3`; abandona al menos uno de `B1–B4` o la diagonal |
+| **`F1-KM (D5)`** | K&M 1960 (pp. 87–89) | `rKM_all` (`T/S1, S2, S3`, sin axiomas Lean) | `F1KM_D5_modelo_S2_S3`, `F1KM_D5_modelo_S1_S3`, `F1KM_D5_modelo_S1_S2` | Los tres juntos derivan `⊥`; cada par es consistente y pierde el tercer principio |
+| **`F1-HM (I2'–I5')`** | H&M 1986 (pp. 290–295) | `I2'`: `rSoloR1`; `I4'`: `rSoloR1+Con(I1')`; `I5'`: `rHM_I5` (`R1+T`) | `evalHM` (`F1HM_I3_consistente_todos_dias`, `F1HM_I4_consistente_salvo_ultimo`) | `I2'` inconsistente; `I3'` no descarta `N − 1`; `I4'` descarta `N − 1` pero permite `0..N−2`; `I5'` sin solución |
+| **`F6-KR`** | K&R 2010 (`arXiv:1011.4974`, pp. 4–8) | `rR1K` (refuerzos positivos); `rGL` (contramodelos) | `V_KR_gap` (`F6KR_contramodelo_sin_hipotesis_extra`); `V_KR_bloqueo` (`F6KR_bloqueo_penultimo`) | **La derivación necesita esta hipótesis adicional en nuestra formalización** (`¬Pr_{T,S}(m ≠ N)` o `m = N → Pr_{T,S}(m ≥ N)` + `Con`); el paso a `d < N − 1` queda bloqueado incluso con ambas |
+
+### 15.8 Separación estricta: lo probado por máquina vs. lo interpretado
+
+- **Probado por máquina (`[VERIFICADO: Lean 4 v4.33.1, 77/77 teoremas]` y `Z3 5.4.1`):** todos los enunciados de `m_semana`, `F3KB_D_global_auto`, `F1FB_H1b_minimo`, ambos contramodelos de minimalidad, `F1KM_refuta_D3`, `F1KM_D5_inconsistente` y los 3 modelos de pares, `F1HM_I2/I3/I4/I5`, `F6KR_contramodelo_sin_hipotesis_extra`, ambos refuerzos positivos de `F6-KR`, `F6KR_bloqueo_penultimo`, y la regeneración `14/14` de `z3/nucleo_mus.py`.
+- **Interpretado (no formalizado ni decidido aquí; se argumenta en F8 y se audita por Claude):** (1) si las hipótesis adicionales de `F6-KR` se entienden como implícitas por completitud `Σ_1` en `PA` o como supuesto faltante en la presentación informal de K&R (2010); (2) qué variante de la Familia 1 o `F6-KR` resulta filosóficamente más fiel al anuncio cotidiano en lenguaje natural; (3) la clasificación global `(a)/(b)/(c)` del problema.
+
+### 15.9 Auditoría de limpieza y axiomas (`77/77`)
+
+- **`lake build`:** `Build completed successfully (11 jobs)`, `0` errores, `0` advertencias.
+- **Guardias:** `grep -rn --include='*.lean' -w sorry SurpriseExam SurpriseExam.lean` → `0` coincidencias; `grep -rn --include='*.lean' -w native_decide SurpriseExam SurpriseExam.lean` → `0` coincidencias; `grep -q sorryAx /tmp/ax.out` → `0` coincidencias.
+- **`#print axioms` (`77/77` teoremas en orden exacto de `teoremas.txt`):**
+  - Sin axiomas (`6`): `prueba_trivial`, `F2BC_chow_KT`, `F3KB_K_es_S5_Obs_Ret`, `F3KB_B_es_K45_Obs_RM`, `F1KM_refuta_D3`, `F1KM_D5_inconsistente`.
+  - `[propext]` (`3`): `cm_sin_T_D_S`, `cm_sin_T_D_E`, `F2BC_chow_modelo_sin_KaKb`.
+  - `[propext, Quot.sound]` (`12`): `choque_n1_T`, `cm_sin_Obs`, `cm_regimen_local`, `cm_sin_KK`, `cm_n1_M3_Cierre_D_E_KAnuncio`, `cm_n1_M2_Cierre_D_S_KAnuncio`, `F2Q_modelo_S5`, `F2Q_coste_KE_ultimo_dia`, `F2Q_coste_KE_n1`, `F3WS_perdida_conocimiento_ultimo_dia`, `F3WS_coste_n1_C6`, `F1_diagonal_instancia_sintactica`.
+  - `[propext, Classical.choice, Quot.sound]` (`56`): los `56` teoremas restantes.
+- **Parada obligatoria:** F4b completada; esperando aprobación de Luis para iniciar **F4c (`F4-TOP`, `F5-KK`, `F6-DZ` y `F7-RAM`; `F5-NC` solo en apéndice)**.
