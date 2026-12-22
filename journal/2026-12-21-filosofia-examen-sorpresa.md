@@ -1005,3 +1005,16 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 - **Hora de cierre F5b (Ecuador, UTC−5):** `2026-12-22 08:40`.
 - **Commits de F5b:** `09759630` (Paso 1), `b160b1ff` (Paso 2), `36d28f83` (Pasos 2–5: generador y `matriz_v2`) y commit de cierre (diario §18 y tablero).
 - **Estado:** F5b completada; **detenido esperando aprobación de Luis** (no se inicia **F6**).
+
+## 19. Sesión 12 — Fase F6: Abogado del diablo
+
+- **Fecha y hora de inicio (Ecuador, UTC−5):** `2026-12-22 08:49`
+- **Aprobación de F5b por Luis y cierre CI de F5b:** F5b fue aprobada por Luis; corrida de GitHub Actions **`#51072340927`** sobre `219d9088` (**`3/3` jobs en verde**: `lean`, `z3`, `isabelle`).
+- **Rama:** `antigravity/examen-sorpresa` (sin `/swarm`, sin tocar `main`, `README.md`, otras carpetas, `textos/citas.md`, `§§1–18` ni `resultados/matriz_v1.{json,md}`, `resultados/matriz_v2.{json,md}` o `resultados/matriz.{json,md}`).
+- **Reglas de F6:** defender lo mejor posible cada solución que falló (no confirmar nuestra conclusión); máximo una versión reforzada por variante en fila aparte con sufijo `+` (sin reemplazar filas de `v2`); declarar procedencia (`texto + pág.` o `reconstrucción propia`) y si cambia la vara; *commit* con *push* por paso; **no** añadir el coste exploratorio de `F3-KB+` como prueba nueva; **no** clasificar en `(a)/(b)/(c)` (eso es F8); detenerse antes de F7.
+- **Atribución `[Claude]` (nota de independencia):** en esta fase la sesión coordinadora (**Claude**) propuso **`F3-KB+`** (actitud mixta declarada desde el inicio) y **`F2-Q+`** (`K_0 E` sin `K_0 S` en dos clases aisladas), aprobadas por Luis. Su auditoría por Claude no es independiente en esas piezas y debe declararse en el paper.
+
+### 19.1 Definiciones congeladas de las versiones `+` (previas a veredictos)
+
+- **Regla anti-sesgo:** antes de formalizar veredictos ni generar `matriz_v3`, se congelan las definiciones operativas, procedencias, varas y testigos objetivo de las **7 variantes `+`** (`F3-KB+` `[Claude]`, `F2-Q+` `[Claude]`, `F6-DZ+`, `F7-RAM+`, `F6-KR+`, `F2-C+`, `F1-HM+`) y de los **5 candidatos a verificación de imposibilidad** (`F4-PAL+`, `F5-KK+`, `F2-B+`, `F3-WS+`, `F4-TOP+`) en [`resultados/definiciones_f6.md`](../problems/philosophy-surprise-exam/resultados/definiciones_f6.md), **sin** incluir tablas de veredictos.
+- **Declaración previa de cambio de vara:** `F6-KR+` cambia explícitamente la vara de `C4` respecto a `v2` (evaluando lógica clásica y `T` en la metateoría clásica en lugar de `Pr φ → φ` interno en `GL`); se detallará lo que se pierde al hacerlo.
