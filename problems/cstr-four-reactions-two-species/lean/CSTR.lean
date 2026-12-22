@@ -13,3 +13,5 @@ import CSTR.DirTables
 import CSTR.DirCover
 import CSTR.DirWitnesses
 import CSTR.DirAll
+import CSTR.Jacobian
+import CSTR.SizeTable

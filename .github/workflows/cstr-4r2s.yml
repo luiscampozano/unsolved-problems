@@ -1,31 +1,36 @@
-# CSTR, two species: clean build of problems/cstr-four-reactions-two-species/lean and axiom check. One machine.
+# CSTR, two species: problems/cstr-four-reactions-two-species/reproducir.sh from a clean machine. Two machines.
 name: cstr-4r2s
 on:
   push:
     branches: ['claude-code/cstr-4r2s']
     paths:
       - 'problems/cstr-four-reactions-two-species/lean/**'
+      - 'problems/cstr-four-reactions-two-species/scripts/**'
+      - 'problems/cstr-four-reactions-two-species/reproducir.sh'
       - '.github/workflows/cstr-4r2s.yml'
 permissions:
   contents: read
+defaults:
+  run:
+    working-directory: problems/cstr-four-reactions-two-species
 jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: ./reproducir.sh rapido
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    defaults:
-      run:
-        working-directory: problems/cstr-four-reactions-two-species/lean
     steps:
       - uses: actions/checkout@v4
-      - name: Lean + Mathlib (prebuilt cache)
+      - name: elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-          export PATH=$HOME/.elan/bin:$PATH
-          lake exe cache get
-      - name: No sorry, no native_decide
-        run: '! grep -rnwE "sorry|admit|native_decide|axiom" CSTR CSTR.lean'
-      - name: Build
-        run: lake build 2>&1 | tail -60; exit ${PIPESTATUS[0]}
-      - name: Axioms
-        run: lake env lean AxiomCheck.lean
+      - run: ./reproducir.sh lean

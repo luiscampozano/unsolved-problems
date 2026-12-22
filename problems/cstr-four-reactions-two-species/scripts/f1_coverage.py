@@ -82,5 +82,5 @@ end CSTR.Coverage
           "theorem multistationary_of_hasMin (s : ℕ) (hs : s < 8192) (hm : hasMin s = true) :", "    NondegMultistationary 2 (netOf (rep s)) := by",
           "  obtain ⟨h1, h2, h3⟩ := rep_mem s hs hm", "  generalize size s = r at h1 h2 h3", "  have : " + " ∨ ".join(f"r = {r}" for r in range(2, 14)) + " := by omega", "  rcases this with " + " | ".join(["rfl"] * 12), *[f"  · exact ms{r} _ h3" for r in range(2, 14)], "", "end CSTR.Coverage", ""]
     open("lean/CSTR/All.lean", "w").write("\n".join(o))
-    open("lean/CSTR.lean", "w").write("import CSTR.Nondeg\nimport CSTR.AtomsDir\nimport CSTR.Witnesses\nimport CSTR.Coverage\nimport CSTR.All\nimport CSTR.Unique8\nimport CSTR.Unique4\nimport CSTR.AllSizes\nimport CSTR.OneSpecies\nimport CSTR.Inherit\nimport CSTR.DirFamilies\nimport CSTR.DirTables\nimport CSTR.DirCover\nimport CSTR.DirWitnesses\nimport CSTR.DirAll\n")
+    open("lean/CSTR.lean", "w").write("import CSTR.Nondeg\nimport CSTR.AtomsDir\nimport CSTR.Witnesses\nimport CSTR.Coverage\nimport CSTR.All\nimport CSTR.Unique8\nimport CSTR.Unique4\nimport CSTR.AllSizes\nimport CSTR.OneSpecies\nimport CSTR.Inherit\nimport CSTR.DirFamilies\nimport CSTR.DirTables\nimport CSTR.DirCover\nimport CSTR.DirWitnesses\nimport CSTR.DirAll\nimport CSTR.Jacobian\nimport CSTR.SizeTable\n")
     print("masks", len(mk), tot)

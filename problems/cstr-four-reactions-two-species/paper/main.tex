@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cstr-four-reactions-two-species}}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\title{Multistationarity of fully open bimolecular networks\\ on two species:\\ a complete classification, verified in Lean~4}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{\pending{Draft for audit, DOI pending}\\[2pt] 21 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Which reaction networks, with mass-action kinetics in a continuous-flow stirred-tank reactor in which every species flows in and out (a fully open network, or CFSTR), admit more than one positive steady state? We answer the question for all bimolecular networks on two species, with any number of reactions, reversible or irreversible: a network is multistationary if and only if it contains one of 16 atoms, up to exchanging the two species. The list is complete and every atom is minimal. For reversible reactions this is equivalent to containing one of 13 minimal networks, all with two or three reactions; in particular, of the 370 networks with four reversible reactions, 294 are multistationary and 76 have at most one positive steady state, and no new minimal network appears with four or more reactions. Uniqueness is proved by a short argument, the two-tank argument: for each way in which two steady states could differ there is a weighted balance that forbids it. Inheritance is proved without the implicit function theorem, by keeping the two states fixed and readjusting the inflows and outflows. Every claim of the classification is a theorem of Lean~4 with Mathlib, checked by its kernel, using only the standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+A continuous-flow stirred-tank reactor (CSTR) is \emph{multistationary} when, for some choice of the rate constants and of the feed, it has two or more positive steady states. For the plant operator it means that, with the same valves and the same feed, the material balance closes at more than one operating point. It is the mathematical form of ignition and extinction phenomena. For each fixed network the question is decidable in principle, but there is no general characterization and in practice it can be hard \cite{JoshiShiuSurvey}.
+
+Joshi and Shiu proposed to study it through \emph{atoms of multistationarity}, minimal multistationary networks that make every network containing them multistationary \cite{JoshiShiuAtoms}. They classified the fully open bimolecular networks with one reaction \cite{JoshiOne} and with two reversible reactions \cite{JoshiShiuAtoms}. In earlier work we extended the classification to three reversible reactions on two and three species, with every proof in Lean \cite{Campozano}; there the list of atoms was complete only relative to the networks studied, and inheritance was not formalized. Other small classes have been treated by several authors \cite{JoshiShiuSmall,TangXu,PanteaVoitiuk,JiaoTangZeng,Peng,YaoSadeghimaneshEngland}.
+
+\paragraph{Results.} Here we settle the case of two species.
+\begin{itemize}[leftmargin=*]
+\item A network of directed reactions is multistationary if and only if it contains one of 16 atoms (Theorem~\ref{thm:dir}). The 16 are minimal and none is missing (Theorem~\ref{thm:min}).
+\item A network of reversible reactions is multistationary if and only if it contains one of 13 minimal networks (Theorem~\ref{thm:rev}). Table~\ref{tab:sizes} gives the counts for all sizes.
+\item Two short arguments replace the certificate search of the earlier work: the two-tank argument for uniqueness (Section~\ref{sec:tanks}) and the readjustment of valves for inheritance (Section~\ref{sec:inherit}).
+\end{itemize}
+The 16 atoms already appeared in \cite{Campozano}. What is added is the proof that the list is complete. As far as we could find, the literature contains neither a classification of the fully open bimolecular networks with four reversible reactions nor a list of atoms proved complete for two species.
+
+\paragraph{Formal verification.} Every claim of the classification is a theorem of Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}, depending only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. Computer algebra, linear programming and Z3 \cite{Z3} were used to find witnesses, weights and maximal sets; none of them is part of what the proofs rely on.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Networks.} With two species $A$ and $B$ and molecularity at most two there are six complexes: $0$, $A$, $B$, $2A$, $A+B$ and $2B$. The flow reactions $0 \rightleftharpoons A$ and $0 \rightleftharpoons B$ are always present and are not counted. This leaves 26 directed reactions between different complexes, that is, 13 reversible pairs. A \emph{network} is a set of these reactions. Networks are considered up to exchanging $A$ and $B$.
+
+\paragraph{Dynamics.} We write a complex as the vector $a = (a_1, a_2)$ of its coefficients. For reactions $a_j \to b_j$ with constants $k_j > 0$, inflows $u_i > 0$ and outflow rates $d_i > 0$, the system is
+\begin{equation}\label{eq:field}
+\dot x_i = f_i(x) := u_i - d_i x_i + \sum_{j} k_j\, x^{a_j} (b_{j,i} - a_{j,i}), \qquad x \in \R^2_{>0},\quad x^{a} = x_1^{a_1}x_2^{a_2}.
+\end{equation}
+
+\begin{definition}
+A network is \emph{multistationary} if for some positive $k, u, d$ the field \eqref{eq:field} has two different zeros in $\R^2_{>0}$, and \emph{nondegenerately multistationary} if moreover the Jacobian $Df$ is invertible at both. It has \emph{at most one positive steady state} if for all positive $k, u, d$ any two positive zeros coincide. An \emph{atom} is a multistationary network that stops being so when any directed reaction or any species is removed.
+\end{definition}
+
+In the second case we do not claim that a steady state exists: with autocatalysis there may be none.
+
+\subsection{Multistationary is not the same as bistable}\label{sec:bistable}
+Multistationary means that the balance closes at two or more operating points. \emph{Bistable} asks for more: two of those points must be stable, so that the reactor can keep running at either of them. An unstable point is like a ball on top of a hill: it is in equilibrium, but the slightest disturbance takes it away. Every bistable network is multistationary; the converse is false, even in the smallest cases.
+
+\paragraph{Example.} Take the atom $A \to A+B;\ 2B \to A$ (each $A$ catalyses the formation of $B$, and two $B$ give back one $A$) with $k = (17, \tfrac32)$, $u = (1, 1)$ and $d = (7, 3)$. The balances are
+\[
+1 - 7a + \tfrac32 b^2 = 0, \qquad 1 - 3b + 17a - 3b^2 = 0 .
+\]
+Solving the first for $a$, the second becomes $4.5\,b^2 - 21\,b + 24 = 0$, with roots $b = 2$ and $b = \tfrac83$. There are exactly two steady states, $(1, 2)$ and $(\tfrac53, \tfrac83)$. The trace of the Jacobian is negative at both, and its determinant is $3$ at the first and $-3$ at the second: the first is stable and the second is a saddle, hence unstable. The network is multistationary, but with these parameters it is not bistable. In fact it is not bistable with any parameters: for arbitrary constants, eliminating $a$ leaves an equation $\varphi(b) = 0$ of degree two with $\varphi' = -\det Df/d_A$, so there are at most two states and, if there are two, the determinants have opposite signs. (This computation is elementary and was done by hand; it is not part of the Lean development.)
+
+Peng \cite{Peng} classified bistability in a nearby class: two species, up to three directed reactions among the five complexes other than $0$, and equal or independent removal rates. According to its abstract, 27 of 681 networks are bistable. Our count of that class also gives 681 networks, of which 129 contain one of the 16 atoms. The two numbers answer different questions and do not contradict each other. We also checked that each of the 27 networks contains an atom, as Theorem~\ref{thm:dir} requires. \pending{Pending: compare the list of the 27 networks that we used with Table~1 of the original article; it was obtained with an automatic reading tool.}
+
+\section{Results}\label{sec:results}
+
+\begin{theorem}[\lean{classification\_dir}]\label{thm:dir}
+A fully open bimolecular network on two species is multistationary if and only if it contains, up to exchanging $A$ and $B$, one of the 16 atoms of Table~\ref{tab:atoms}. In that case it is nondegenerately multistationary.
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+\multicolumn{2}{@{}l}{Two reactions} & \multicolumn{2}{l}{Three reactions}\\
+\midrule
+1 & $A+B \to 0;\ A \to 2A$ & 9 & $A \to 2A;\ A+B \to 2A;\ A+B \to B$\\
+2 & $A \to 2B;\ 2B \to 2A$ & 10 & $A \to 2A;\ A+B \to A;\ A+B \to 2B$\\
+3 & $A \to 2B;\ 2B \to A+B$ & 11 & $A \to 2A;\ A+B \to A;\ A+B \to B$\\
+4 & $A \to 2B;\ A+B \to 2A$ & 12 & $A \to 2A;\ A \to 2B;\ 2B \to A$\\
+5 & $A \to A+B;\ 2B \to 2A$ & 13 & $A \to 2A;\ A \to B;\ 2B \to A$\\
+6 & $A \to A+B;\ 2B \to A$ & 14 & $A \to 2A;\ A \to B;\ A+B \to 2A$\\
+7 & $A \to A+B;\ 2B \to A+B$ & 15 & $A \to 2A;\ A \to B;\ 2B \to 2A$\\
+8 & $A \to A+B;\ A+B \to 2A$ & 16 & $B \to 2B;\ B \to A;\ 2A \to A+B$\\
+\bottomrule
+\end{tabular}
+\caption{The 16 atoms on two species. The inflows and outflows of $A$ and $B$ are implicit. Appendix~\ref{app:atoms} gives two steady states of each.}
+\label{tab:atoms}
+\end{table}
+
+\begin{theorem}[\lean{minimal\_iff}, \lean{atoms\_minimal}, \lean{unique\_keep}]\label{thm:min}
+The multistationary networks that stop being so when any reaction is removed are exactly the 16 atoms and their images under exchanging $A$ and $B$. Removing a species, from an atom or from any other network of the class, leaves at most one positive steady state.
+\end{theorem}
+
+\begin{theorem}[\lean{classification}, \lean{classification\_nondeg}, \lean{reversible\_minimal}]\label{thm:rev}
+Each of the $2^{13} = 8192$ sets of reversible reactions is multistationary if and only if it contains, up to exchanging $A$ and $B$, one of these 13 minimal networks:
+\begin{gather*}
+0 \rightleftharpoons A+B;\ A \rightleftharpoons 2A, \qquad A \rightleftharpoons 2A;\ A \rightleftharpoons 2B, \qquad A \rightleftharpoons A+B;\ A \rightleftharpoons 2B,\\
+A \rightleftharpoons A+B;\ 2A \rightleftharpoons A+B, \qquad A \rightleftharpoons 2B;\ 2A \rightleftharpoons A+B, \qquad A \rightleftharpoons A+B;\ 2A \rightleftharpoons 2B,\\
+A \rightleftharpoons 2B;\ 2A \rightleftharpoons 2B, \qquad A \rightleftharpoons A+B;\ A+B \rightleftharpoons 2B, \qquad A \rightleftharpoons 2B;\ A+B \rightleftharpoons 2B,\\
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons A+B, \qquad A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons 2B,\\
+A \rightleftharpoons 2A;\ A \rightleftharpoons A+B;\ A+B \rightleftharpoons B, \qquad A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ A+B \rightleftharpoons 2B .
+\end{gather*}
+\end{theorem}
+
+The thirteen were already known: nine have two reactions and four have three. The theorem says that with four or more reversible reactions no new cause of multistationarity appears on two species.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Reversible reactions & 1 & 2 & 3 & \textbf{4} & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+Networks & 6 & 42 & 151 & \textbf{370} & 661 & 878 & 878 & 661 & 370 & 151 & 43 & 8 & 1\\
+Multistationary & 0 & 9 & 81 & \textbf{294} & 615 & 864 & 876 & 661 & 370 & 151 & 43 & 8 & 1\\
+At most one state & 6 & 33 & 70 & \textbf{76} & 46 & 14 & 2 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Reversible networks using both species, up to exchanging $A$ and $B$, by number of reactions (\lean{size\_table}). There are 4,220 in total: 3,973 multistationary and 247 with at most one positive steady state. With eight or more reversible reactions all of them are multistationary.}
+\label{tab:sizes}
+\end{table}
+
+\section{At most one state: the two-tank argument}\label{sec:tanks}
+
+\paragraph{The idea.} Suppose that the same reactor had two steady states. Imagine two identical tanks, with the same valves and the same constants, each one at rest in one of the two states. All balances close in both. Now compare the two tanks with a well-chosen meter: the balance of $A$, that of $B$, the total moles $A+B$, or $A+2B$. If with that meter the inflows, the outflows and all the reactions push the difference to the same side, nothing makes up for it and the second tank cannot be at rest.
+
+\paragraph{The computation.} Let $x$ and $y = (\lambda x_1, \mu x_2)$ be two steady states with the same constants. Fix weights $p_1, p_2$ for the balances at $x$ and $q_1, q_2$ for the balances at $y$. Since all balances are zero,
+\begin{equation}\label{eq:weights}
+0 = \sum_i \big(p_i f_i(x) - q_i f_i(y)\big) = \sum_i u_i\,(p_i - q_i) + \sum_i d_i x_i\,(\lambda_i q_i - p_i) + \sum_j k_j x^{a_j}\, c(a_j \to b_j),
+\end{equation}
+with $\lambda_1 = \lambda$, $\lambda_2 = \mu$ and
+\[
+c(a \to b) = \sum_i (b_i - a_i)\big(p_i - q_i\, \lambda^{a_1}\mu^{a_2}\big).
+\]
+
+\begin{lemma}[\lean{TwoTanks.no\_second\_state}]\label{lem:tanks}
+If $q_i \le p_i \le \lambda_i q_i$ for $i = 1, 2$, some of these four inequalities is strict and $c(a_j \to b_j) \ge 0$ for every reaction of the network, then $x$ and $y$ cannot both be steady states. This also holds if some of the constants $k_j$ are zero.
+\end{lemma}
+\begin{proof}
+No term on the right-hand side of \eqref{eq:weights} is negative and one is positive, so the sum cannot be zero.
+\end{proof}
+
+The weights depend on the ratios $(\lambda, \mu)$, not on the constants. Hence, if a list of reactions has weights for every $(\lambda, \mu) \ne (1, 1)$, every network made of reactions of that list has at most one positive steady state. Exchanging the two states, one may assume $\lambda > 1$, or $\lambda = 1$ and $\mu > 1$.
+
+\paragraph{The meters.} The weights of Table~\ref{tab:weights} are enough for the whole article. Each has a physical reading. With $P_A$ one looks only at the balance of $A$. With $P_+$ one looks at the total moles: the reaction $A \rightleftharpoons B$ does not change them and drops out of the computation. With $P_{A+2B}$ the reaction $2A \rightleftharpoons B$ drops out, and with $P_{2A+B}$, $A \rightleftharpoons 2B$. $P_*$ weighs each balance by how much its species changed.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Name & Weights $(p_1, p_2;\ q_1, q_2)$ & What is measured\\
+\midrule
+$P_A$ & $(\lambda, 0;\ 1, 0)$ & balance of $A$\\
+$P_B$ & $(0, \mu;\ 0, 1)$ & balance of $B$\\
+$P_B^-$ & $(0, -\mu;\ 0, -1)$ & balance of $B$, when $B$ goes down\\
+$P_+$ & $(\nu, \nu;\ 1, 1)$, with $\nu = \min(\lambda, \mu)$ & total moles $A + B$\\
+$P_{A+2B}$ & $(\lambda, 2\lambda;\ 1, 2)$ & $A + 2B$\\
+$P_{2A+B}$ & $(2\mu, \mu;\ 2, 1)$ & $2A + B$\\
+$P_*$ & $(\lambda\mu(\lambda-1), \lambda\mu(\mu-1);\ \mu(\lambda-1), \lambda(\mu-1))$ & each species by its change\\
+$P_{AB}$ & $(\lambda\mu, 0;\ 1, 0)$ if $\lambda\mu \ge 1$; $(0, -\lambda\mu;\ 0, -1)$ if $\lambda\mu < 1$ & $A$ or $B$, whichever changed more\\
+\bottomrule
+\end{tabular}
+\caption{The weights used in all the uniqueness proofs.}
+\label{tab:weights}
+\end{table}
+
+\paragraph{A complete case.} Take the network $0 \rightleftharpoons A+B;\ A \rightleftharpoons B;\ 2A \rightleftharpoons 2B$ and suppose $\lambda \ge \mu > 1$: the second tank holds more of both species. With $P_+$, that is $p = (\mu, \mu)$ and $q = (1, 1)$, the reactions $A \rightleftharpoons B$ and $2A \rightleftharpoons 2B$ conserve total moles and contribute nothing. The inflow contributes $(\mu - 1)(u_1 + u_2) > 0$; the outflow, $(\lambda - \mu)\,d_1x_1 \ge 0$; the reaction $0 \to A+B$, $2(\mu - 1)k > 0$; and $A+B \to 0$, $2\mu(\lambda - 1)\,k'x_1x_2 > 0$. The sum is positive, not zero. In words: with more of everything in the tank, more flows out and more is consumed, while the feed is the same; the total balance cannot close in both.
+
+\paragraph{Reversible networks.} The sets of reversible reactions that contain none of the 13 minimal networks lie in seven maximal families (Table~\ref{tab:families}). With the weights shown, each $c(a \to b)$ is a product of factors that are not negative in their region, such as $\lambda - 1$, $\lambda - \mu$ or $\lambda^2 - \mu$. In family 2 the factors are squares, for instance $2\mu(\lambda-1)^2$ for $0 \to 2A$ and $\lambda(\lambda-\mu)^2$ for $2A \to A+B$, and one formula covers all cases. Lean checks each factorization and each sign.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rp{7.6cm}lll@{}}
+\toprule
+ & Family & $\lambda \ge \mu \ge 1$ & $\mu \ge \lambda \ge 1$ & $\lambda > 1 > \mu$\\
+\midrule
+1 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons B}$; ${2A \rightleftharpoons A+B}$; ${2A \rightleftharpoons 2B}$; ${A+B \rightleftharpoons 2B}$ & $P_+$ & $P_+$ & $P_{AB}$\\[2pt]
+2 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${2A \rightleftharpoons A+B}$; ${2A \rightleftharpoons 2B}$; ${A+B \rightleftharpoons 2B}$; ${B \rightleftharpoons 2B}$ & $P_*$ & $P_*$ & $P_*$\\[2pt]
+3 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${2A \rightleftharpoons B}$ & $P_A$ & $P_{A+2B}$ & $P_{AB}$\\[2pt]
+4 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${A+B \rightleftharpoons B}$ & $P_A$ & $P_B$ & $P_{AB}$\\[2pt]
+5 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons B}$; ${A \rightleftharpoons 2B}$; ${2A \rightleftharpoons B}$ & $P_{2A+B}$ & $P_{A+2B}$ & $P_{AB}$\\[2pt]
+6 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${2A \rightleftharpoons B}$ & $P_A$ & $P_{A+2B}$ & $P_A$\\[2pt]
+7 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${B \rightleftharpoons 2B}$ & $P_A$ & $P_B$ & $P_A$\\
+\bottomrule
+\end{tabular}
+\caption{The seven maximal reversible families without a minimal network, up to exchanging $A$ and $B$, and the weights in each region.}
+\label{tab:families}
+\end{table}
+
+\paragraph{Directed reactions.} The sets of directed reactions that contain no atom lie in 36 maximal sets, 20 up to exchanging $A$ and $B$, and the same weights are enough for the 20 (Appendix~\ref{app:maximal}). Only three new factors appear, all of them sums of squares: $\mu(\lambda-1)^2 + \lambda(\mu-1)^2$, $(\lambda-\mu)^2 + \mu(\lambda-1)^2$ and $(\lambda-\mu)^2 + \lambda(\mu-1)^2$.
+
+It remains to see that every set without atoms lies in one of the 36. The $2^{26}$ sets (about 67 million) are not enumerated. One starts from the 26 reactions and opens a tree: if the current set contains an atom, a network without atoms misses at least one of its reactions, and one branch is opened for each; if it lies in a maximal set, the branch ends. The tree has 27,659 nodes and is traversed by the Lean kernel (\lean{cov\_all}, \lean{cov\_sound}).
+
+\section{Inheritance: readjusting the valves}\label{sec:inherit}
+
+\paragraph{The idea.} A plant has two operating points and a slow side reaction appears. Instead of looking for the new points, keep the same two and ask how the valves must be moved so that they are still steady states. For each species there are two equations, the balance at each point, and two valves, inflow and outflow. It is a two-by-two linear system. If the reaction is slow, the adjustment is small and the valves stay open.
+
+\begin{theorem}[\lean{StrongMS.mono}]\label{thm:inherit}
+Let $N_0$ be a network on two species with two nondegenerate positive steady states $x$, $y$ such that $x_1 \ne y_1$ and $x_2 \ne y_2$. Then every network on two species that contains $N_0$ also has $x$ and $y$ as nondegenerate steady states, for other positive constants.
+\end{theorem}
+\begin{proof}
+Give each added reaction the constant $\varepsilon > 0$, and let $g_i(z)$ be the contribution of all of them to the balance of $i$ with constant 1. Put
+\[
+\delta_i = \frac{g_i(x) - g_i(y)}{x_i - y_i}, \qquad \nu_i = \delta_i x_i - g_i(x), \qquad u_i' = u_i + \varepsilon \nu_i, \qquad d_i' = d_i + \varepsilon \delta_i .
+\]
+At $x$ the new balance is $f_i(x) + \varepsilon(\nu_i - \delta_i x_i + g_i(x)) = 0$, and at $y$ it is $f_i(y) + \varepsilon(\nu_i - \delta_i y_i + g_i(y)) = \varepsilon\big(\delta_i(x_i - y_i) - g_i(x) + g_i(y)\big) = 0$. The $u_i'$ and $d_i'$ are positive for small $\varepsilon$. The determinant of the Jacobian at each state is a polynomial in $\varepsilon$ that is not zero at $\varepsilon = 0$, so it is not zero for small $\varepsilon$ either.
+\end{proof}
+
+Inheritance of nondegenerate multistationarity is known in greater generality \cite{JoshiShiuAtoms,BanajiPantea}. This version is more special, because it asks the two states to differ in both species, but its proof is purely algebraic. The 16 atoms have witnesses that satisfy this condition (Appendix~\ref{app:atoms}), so every network that contains an atom is nondegenerately multistationary.
+
+\section{Minimality}
+
+\paragraph{Removing a reaction.} This follows from the classification: when a reaction is removed from an atom, what is left contains none of the 16, directly or after exchanging $A$ and $B$ (a finite check), and by Theorem~\ref{thm:dir} it is not multistationary. Conversely, a multistationary minimal network contains an atom, and any extra reaction could be removed without losing multistationarity; so it is the atom.
+
+\paragraph{Removing a species.} One species is left, with complexes of at most two molecules, and its balance is $f(x) = c_0 + c_1 x + c_2 x^2$ with $c_0 > 0$ (the inflow) and $c_2 \le 0$, because a reaction that starts from two molecules cannot produce more than two. If $f(x) = f(y) = 0$, then $y f(x) - x f(y) = (y - x)(c_0 - c_2\,xy) = 0$, and the second factor is positive; hence $x = y$ (\lean{unique\_one\_species}).
+
+\section{The formal development}\label{sec:formal}
+
+The definitions on which the result depends are short. A complex is the list of its two coefficients, a reaction is a pair of complexes, and a network is a list of reactions without repetitions.
+\begin{lstlisting}
+def fieldR (rx : List (List ℕ × List ℕ)) (k : List ℕ × List ℕ → ℝ) (u d x : Fin 2 → ℝ) (i : Fin 2) : ℝ :=
+  u i - d i * x i + (rx.map fun e => k e * F.mono x (cx e.1) * ((cx e.2 i : ℝ) - cx e.1 i)).sum
+
+def MultistationaryR (rx : List (List ℕ × List ℕ)) : Prop :=
+  ∃ (k : List ℕ × List ℕ → ℝ) (u d x y : Fin 2 → ℝ), (∀ e ∈ rx, 0 < k e) ∧ (∀ i, 0 < u i) ∧ (∀ i, 0 < d i) ∧
+    (∀ i, 0 < x i) ∧ (∀ i, 0 < y i) ∧ x ≠ y ∧ (∀ i, fieldR rx k u d x i = 0) ∧ (∀ i, fieldR rx k u d y i = 0)
+
+def HasAtom (rx : List (List ℕ × List ℕ)) : Prop :=
+  ∃ a ∈ atoms16, (∀ e ∈ a, e ∈ rx) ∨ ∀ e ∈ a.map swE, e ∈ rx
+
+theorem classification_dir (rx : List (List ℕ × List ℕ)) (hn : rx.Nodup) (hd : ∀ e ∈ rx, e ∈ dirs) :
+    MultistationaryR rx ↔ HasAtom rx
+\end{lstlisting}
+The list \lean{dirs} contains the 26 reactions; \lean{dirs\_complete} proves that they are all the reactions between two different complexes that are not flow reactions.
+
+\paragraph{The Jacobian.} The Jacobian matrix (\lean{jacR}) is written with its explicit formula. The theorem \lean{jacR\_hasDerivAt} proves that each entry is the partial derivative of the field \eqref{eq:field} in the sense of Mathlib (\lean{HasDerivAt}), for every network, all constants and all states. So ``nondegenerate'' means in Lean the same as in the definition.
+
+\paragraph{Results proved twice.} Each of the 3,973 multistationary reversible networks also has its own exact rational witness, so that half of Theorem~\ref{thm:rev} is proved without using inheritance. Each of the 76 four-reaction networks with at most one state has its own statement (\lean{Unique4.atmostone\_4\_<id>}), with its reactions written out.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Lean modules & NMOD\\
+Lines of Lean (mostly generated) & NLIN\\
+Named theorems and lemmas & NTHM\\
+\quad of which witnesses of reversible networks & 3,973\\
+\bottomrule
+\end{tabular}
+\caption{Size of the development.}
+\end{table}
+
+The project (Lean v4.33.1, pinned Mathlib) is compiled from scratch on a GitHub Actions machine, with 0 errors, no \lean{sorry} and no \lean{native\_decide}. One file goes through all the constants of the project and fails if any depends on an axiom other than the three standard ones, and \lean{leanchecker} passes all the proofs through the kernel again. The script \texttt{reproducir.sh} repeats the whole process; it also regenerates the Lean files, confirms that they are the same, and compares the statements with the catalog using programs that do not use the generators.
+
+\section{Discussion and limitations}
+\begin{itemize}[leftmargin=*]
+\item The result is about two species and complexes of at most two molecules. For three species the complete list of atoms remains open.
+\item All species are assumed to flow in and out. If some inflow or outflow is closed, the classification may change.
+\item ``At most one'' is what is proved; existence of a positive steady state is not claimed.
+\item We do not decide which multistationary networks are bistable (Section~\ref{sec:bistable}).
+\item The trusted base is the Lean kernel, Mathlib, and the correspondence between the Lean statements and the intended networks.
+\item The claim of novelty rests on a literature search, not on a proof that no earlier work exists. We did not read the full text of \cite{Peng}.
+\end{itemize}
+The natural next step is to take the two-tank argument to three species. There would be six weights instead of four, and the question is whether a few meters are enough, as they are here.
+
+\section*{Contributions and use of AI}
+Luis Campozano conceived and directed the project, chose the problem and its scope, set the verification standard (every claim of the classification checked in Lean), approved each phase and commissioned the external audit; he alone is responsible for the content. Claude (Anthropic), used as an AI agent under his direction, wrote the enumeration and search code, found the witnesses and the weights, wrote the Lean proofs and drafted this article; a separate AI-assisted working session suggested the algebraic proof of inheritance and the covering by branches, which were checked before being used. Gemini Hydrogen (Google) is in charge of the independent audit of the repository. \pending{Result of the audit: pending. Date, commit reviewed, verdict and observations.} No AI model is listed as an author.
+
+\section*{Data and code availability}
+All code, catalogs and Lean sources are at \repo.
+
+\appendix
+\section{Two steady states of each atom}\label{app:atoms}
+Each row gives the two steady states $(a, b)$ of the Lean witness; the constants are in the file \texttt{lean/CSTR/DirWitnesses.lean}, under the name shown. In all cases the two states differ in both species.
+{\small\input{app_atoms.tex}}
+
+\section{The 20 maximal sets of directed reactions without atoms}\label{app:maximal}
+Up to exchanging $A$ and $B$. The last three columns give the weights of Table~\ref{tab:weights} in each region (module \texttt{DirFamilies.lean}).
+{\footnotesize\input{app_maximal.tex}}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{Campozano} L.~Campozano, Multistationarity of fully open bimolecular networks with three reversible reactions, classified and verified in Lean~4, version 2, Zenodo (2026). doi:10.5281/zenodo.24974170.
+
+\bibitem{JiaoTangZeng} Y.~Jiao, X.~Tang, X.~Zeng, Multistability of small zero-one reaction networks, \emph{J.\ Math.\ Biol.} 91 (2025) 82. doi:10.1007/s00285-025-02306-w.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219 (2013). arXiv:1207.6018.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{JoshiShiuSurvey} B.~Joshi, A.~Shiu, A survey of methods for deciding whether a reaction network is multistationary, \emph{Math.\ Model.\ Nat.\ Phenom.} 10(5) (2015) 47--67. doi:10.1051/mmnp/201510504.
+
+\bibitem{JoshiShiuSmall} B.~Joshi, A.~Shiu, Which small reaction networks are multistationary?, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} 16(2) (2017) 802--833. doi:10.1137/16M1069705.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{PanteaVoitiuk} C.~Pantea, G.~Voitiuk, Classification of multistationarity for mass action networks with one-dimensional stoichiometric subspace, arXiv:2208.06310 (2022).
+
+\bibitem{Peng} Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangXu} X.~Tang, H.~Xu, Multistability of small reaction networks, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} (2021). doi:10.1137/20M1358761.
+
+\bibitem{YaoSadeghimaneshEngland} T.~Yao, A.~Sadeghimanesh, M.~England, Understanding multistationarity of fully open reaction networks, arXiv:2407.01760 (2025).
+
+\bibitem{Z3} L.~de Moura, N.~Bjørner, Z3: an efficient SMT solver, in: \emph{TACAS 2008}, LNCS 4963, Springer, 2008, pp.~337--340. doi:10.1007/978-3-540-78800-3\_24.
+
+\end{thebibliography}
+\end{document}

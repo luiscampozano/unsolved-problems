@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cstr-four-reactions-two-species}}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\title{Multiestacionariedad de las redes bimoleculares\\ completamente abiertas con dos especies:\\ clasificación completa, verificada en Lean~4}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{\pending{Borrador para auditoría, DOI pendiente}\\[2pt] 21 de diciembre de 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+¿Qué redes de reacciones, con cinética de acción de masas en un reactor continuo de tanque agitado en el que todas las especies entran y salen (una red completamente abierta, o CFSTR), admiten más de un estado estacionario positivo? Respondemos la pregunta para todas las redes bimoleculares con dos especies, con cualquier número de reacciones, reversibles o irreversibles: una red es multiestacionaria si y solo si contiene uno de 16 átomos, salvo intercambio de las dos especies. La lista es completa y cada átomo es mínimo. Para reacciones reversibles esto equivale a contener una de 13 redes mínimas, todas de dos o tres reacciones; en particular, de las 370 redes con cuatro reacciones reversibles, 294 son multiestacionarias y 76 tienen a lo sumo un estado estacionario positivo, y con cuatro o más reacciones no aparece ninguna red mínima nueva. La unicidad se demuestra con un argumento corto, el de los dos tanques: para cada forma en que podrían diferir dos estados estacionarios hay un balance ponderado que lo impide. La herencia se demuestra sin el teorema de la función implícita, dejando fijos los dos estados y reajustando las entradas y salidas. Cada afirmación de la clasificación es un teorema de Lean~4 con Mathlib, revisado por su núcleo, que usa solo los axiomas estándar.
+\end{abstract}
+
+\section{Introducción}
+
+Un reactor continuo de tanque agitado (CSTR) es \emph{multiestacionario} cuando, para alguna elección de las constantes de velocidad y de la alimentación, tiene dos o más estados estacionarios positivos. Para quien opera la planta significa que, con las mismas válvulas y la misma alimentación, el balance de materia cierra en más de un punto de operación. Es la forma matemática de los fenómenos de ignición y extinción. Para cada red fija la pregunta es decidible en principio, pero no hay una caracterización general y en la práctica puede ser difícil \cite{JoshiShiuSurvey}.
+
+Joshi y Shiu propusieron estudiarla mediante los \emph{átomos de multiestacionariedad}, redes multiestacionarias mínimas que hacen multiestacionaria a toda red que las contiene \cite{JoshiShiuAtoms}. Clasificaron las redes bimoleculares completamente abiertas con una reacción \cite{JoshiOne} y con dos reacciones reversibles \cite{JoshiShiuAtoms}. En un trabajo anterior extendimos la clasificación a tres reacciones reversibles con dos y tres especies, con todas las pruebas en Lean \cite{Campozano}; allí la lista de átomos era completa solo respecto de las redes estudiadas, y la herencia no estaba formalizada. Otros autores han tratado otras clases pequeñas \cite{JoshiShiuSmall,TangXu,PanteaVoitiuk,JiaoTangZeng,Peng,YaoSadeghimaneshEngland}.
+
+\paragraph{Resultados.} Aquí cerramos el caso de dos especies.
+\begin{itemize}[leftmargin=*]
+\item Una red con reacciones dirigidas es multiestacionaria si y solo si contiene uno de 16 átomos (Teorema~\ref{thm:dir}). Los 16 son mínimos y no falta ninguno (Teorema~\ref{thm:min}).
+\item Una red con reacciones reversibles es multiestacionaria si y solo si contiene una de 13 redes mínimas (Teorema~\ref{thm:rev}). La Tabla~\ref{tab:sizes} da el conteo para todos los tamaños.
+\item Dos argumentos cortos sustituyen a la búsqueda de certificados del trabajo anterior: el de los dos tanques para la unicidad (Sección~\ref{sec:tanks}) y el reajuste de válvulas para la herencia (Sección~\ref{sec:inherit}).
+\end{itemize}
+Los 16 átomos ya aparecían en \cite{Campozano}. Lo que se agrega es la prueba de que la lista está completa. Hasta donde encontramos, no hay en la literatura una clasificación de las redes bimoleculares completamente abiertas con cuatro reacciones reversibles, ni una lista de átomos demostrada completa para dos especies.
+
+\paragraph{Verificación formal.} Cada afirmación de la clasificación es un teorema de Lean~4 \cite{Lean4} con Mathlib \cite{Mathlib}, que depende solo de los axiomas \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}. El álgebra computacional, la programación lineal y Z3 \cite{Z3} se usaron para encontrar testigos, pesos y conjuntos maximales; ninguno forma parte de la confianza de las pruebas.
+
+\section{Planteamiento}\label{sec:setting}
+
+\paragraph{Redes.} Con dos especies $A$ y $B$ y molecularidad a lo sumo dos hay seis complejos: $0$, $A$, $B$, $2A$, $A+B$ y $2B$. Las reacciones de flujo $0 \rightleftharpoons A$ y $0 \rightleftharpoons B$ están siempre presentes y no se cuentan. Quedan 26 reacciones dirigidas entre complejos distintos, es decir, 13 pares reversibles. Una \emph{red} es un conjunto de esas reacciones. Las redes se consideran salvo el intercambio de $A$ y $B$.
+
+\paragraph{Dinámica.} Escribimos un complejo como el vector $a = (a_1, a_2)$ de sus coeficientes. Para reacciones $a_j \to b_j$ con constantes $k_j > 0$, entradas $u_i > 0$ y tasas de salida $d_i > 0$, el sistema es
+\begin{equation}\label{eq:field}
+\dot x_i = f_i(x) := u_i - d_i x_i + \sum_{j} k_j\, x^{a_j} (b_{j,i} - a_{j,i}), \qquad x \in \R^2_{>0},\quad x^{a} = x_1^{a_1}x_2^{a_2}.
+\end{equation}
+
+\begin{definition}
+Una red es \emph{multiestacionaria} si para algunos $k, u, d$ positivos el campo \eqref{eq:field} tiene dos ceros distintos en $\R^2_{>0}$, y es \emph{multiestacionaria no degenerada} si además el jacobiano $Df$ es invertible en ambos. Tiene \emph{a lo sumo un estado estacionario positivo} si para todos los $k, u, d$ positivos cualesquiera dos ceros positivos coinciden. Un \emph{átomo} es una red multiestacionaria que deja de serlo al quitarle cualquier reacción dirigida o cualquier especie.
+\end{definition}
+
+En el segundo caso no afirmamos que exista un estado estacionario: con autocatálisis puede no haber ninguno.
+
+\subsection{Multiestacionaria no es lo mismo que biestable}\label{sec:bistable}
+Multiestacionaria quiere decir que el balance cierra en dos o más puntos de operación. \emph{Biestable} pide más: que dos de esos puntos sean estables, de modo que el reactor pueda quedarse trabajando en cualquiera de ellos. Un punto inestable es como una pelota en la cima de una loma: está en equilibrio, pero la menor perturbación la saca de allí. Toda red biestable es multiestacionaria; la afirmación inversa es falsa, incluso en los casos más pequeños.
+
+\paragraph{Ejemplo.} Tomemos el átomo $A \to A+B;\ 2B \to A$ (cada $A$ cataliza la formación de $B$, y dos $B$ regeneran una $A$) con $k = (17, \tfrac32)$, $u = (1, 1)$ y $d = (7, 3)$. Los balances son
+\[
+1 - 7a + \tfrac32 b^2 = 0, \qquad 1 - 3b + 17a - 3b^2 = 0 .
+\]
+Al despejar $a$ de la primera, la segunda se reduce a $4{,}5\,b^2 - 21\,b + 24 = 0$, cuyas raíces son $b = 2$ y $b = \tfrac83$. Los estados estacionarios son exactamente dos, $(1, 2)$ y $(\tfrac53, \tfrac83)$. La traza del jacobiano es negativa en ambos, y su determinante vale $3$ en el primero y $-3$ en el segundo: el primero es estable y el segundo es un punto de silla, inestable. La red es multiestacionaria, pero con estos parámetros no es biestable. De hecho no lo es con ningunos: para constantes cualesquiera, eliminar $a$ deja una ecuación $\varphi(b) = 0$ de grado dos con $\varphi' = -\det Df/d_A$, así que hay a lo sumo dos estados y, si son dos, los determinantes tienen signos opuestos. (Este cálculo es elemental y se hizo a mano; no forma parte del desarrollo en Lean.)
+
+Peng \cite{Peng} clasificó la biestabilidad en una clase cercana: dos especies, hasta tres reacciones dirigidas entre los cinco complejos distintos de $0$, y tasas de remoción iguales o independientes. Según su resumen, de 681 redes, 27 son biestables. Nuestro recuento de esa clase da también 681 redes, de las cuales 129 contienen uno de los 16 átomos. Los dos números responden a preguntas distintas y no se contradicen. Comprobamos además que cada una de las 27 redes contiene un átomo, como exige el Teorema~\ref{thm:dir}. \pending{Pendiente: cotejar con la Tabla~1 del artículo original la lista de las 27 redes que usamos; se obtuvo con una herramienta de lectura automática.}
+
+\section{Resultados}\label{sec:results}
+
+\begin{theorem}[\lean{classification\_dir}]\label{thm:dir}
+Una red bimolecular completamente abierta con dos especies es multiestacionaria si y solo si contiene, salvo intercambio de $A$ y $B$, uno de los 16 átomos de la Tabla~\ref{tab:atoms}. En ese caso es multiestacionaria no degenerada.
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+\multicolumn{2}{@{}l}{Dos reacciones} & \multicolumn{2}{l}{Tres reacciones}\\
+\midrule
+1 & $A+B \to 0;\ A \to 2A$ & 9 & $A \to 2A;\ A+B \to 2A;\ A+B \to B$\\
+2 & $A \to 2B;\ 2B \to 2A$ & 10 & $A \to 2A;\ A+B \to A;\ A+B \to 2B$\\
+3 & $A \to 2B;\ 2B \to A+B$ & 11 & $A \to 2A;\ A+B \to A;\ A+B \to B$\\
+4 & $A \to 2B;\ A+B \to 2A$ & 12 & $A \to 2A;\ A \to 2B;\ 2B \to A$\\
+5 & $A \to A+B;\ 2B \to 2A$ & 13 & $A \to 2A;\ A \to B;\ 2B \to A$\\
+6 & $A \to A+B;\ 2B \to A$ & 14 & $A \to 2A;\ A \to B;\ A+B \to 2A$\\
+7 & $A \to A+B;\ 2B \to A+B$ & 15 & $A \to 2A;\ A \to B;\ 2B \to 2A$\\
+8 & $A \to A+B;\ A+B \to 2A$ & 16 & $B \to 2B;\ B \to A;\ 2A \to A+B$\\
+\bottomrule
+\end{tabular}
+\caption{Los 16 átomos con dos especies. Las entradas y salidas de $A$ y $B$ están implícitas. El Apéndice~\ref{app:atoms} da dos estados estacionarios de cada uno.}
+\label{tab:atoms}
+\end{table}
+
+\begin{theorem}[\lean{minimal\_iff}, \lean{atoms\_minimal}, \lean{unique\_keep}]\label{thm:min}
+Las redes multiestacionarias que dejan de serlo al quitar cualquier reacción son exactamente los 16 átomos y sus imágenes al intercambiar $A$ y $B$. Al quitar una especie, a un átomo o a cualquier otra red de la clase, queda a lo sumo un estado estacionario positivo.
+\end{theorem}
+
+\begin{theorem}[\lean{classification}, \lean{classification\_nondeg}, \lean{reversible\_minimal}]\label{thm:rev}
+Cada uno de los $2^{13} = 8192$ conjuntos de reacciones reversibles es multiestacionario si y solo si contiene, salvo intercambio de $A$ y $B$, una de estas 13 redes mínimas:
+\begin{gather*}
+0 \rightleftharpoons A+B;\ A \rightleftharpoons 2A, \qquad A \rightleftharpoons 2A;\ A \rightleftharpoons 2B, \qquad A \rightleftharpoons A+B;\ A \rightleftharpoons 2B,\\
+A \rightleftharpoons A+B;\ 2A \rightleftharpoons A+B, \qquad A \rightleftharpoons 2B;\ 2A \rightleftharpoons A+B, \qquad A \rightleftharpoons A+B;\ 2A \rightleftharpoons 2B,\\
+A \rightleftharpoons 2B;\ 2A \rightleftharpoons 2B, \qquad A \rightleftharpoons A+B;\ A+B \rightleftharpoons 2B, \qquad A \rightleftharpoons 2B;\ A+B \rightleftharpoons 2B,\\
+A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons A+B, \qquad A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ 2A \rightleftharpoons 2B,\\
+A \rightleftharpoons 2A;\ A \rightleftharpoons A+B;\ A+B \rightleftharpoons B, \qquad A \rightleftharpoons 2A;\ A \rightleftharpoons B;\ A+B \rightleftharpoons 2B .
+\end{gather*}
+\end{theorem}
+
+Las trece ya se conocían: nueve tienen dos reacciones y cuatro tienen tres. El teorema dice que con cuatro o más reacciones reversibles no aparece ninguna causa nueva de multiestacionariedad con dos especies.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Reacciones reversibles & 1 & 2 & 3 & \textbf{4} & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+Redes & 6 & 42 & 151 & \textbf{370} & 661 & 878 & 878 & 661 & 370 & 151 & 43 & 8 & 1\\
+Multiestacionarias & 0 & 9 & 81 & \textbf{294} & 615 & 864 & 876 & 661 & 370 & 151 & 43 & 8 & 1\\
+A lo sumo un estado & 6 & 33 & 70 & \textbf{76} & 46 & 14 & 2 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Redes reversibles que usan las dos especies, salvo intercambio de $A$ y $B$, por número de reacciones (\lean{size\_table}). En total son 4.220: 3.973 multiestacionarias y 247 con a lo sumo un estado estacionario positivo. Con ocho o más reacciones reversibles todas son multiestacionarias.}
+\label{tab:sizes}
+\end{table}
+
+\section{A lo sumo un estado: el argumento de los dos tanques}\label{sec:tanks}
+
+\paragraph{La idea.} Supongamos que el mismo reactor tuviera dos estados estacionarios. Imaginemos dos tanques idénticos, con las mismas válvulas y las mismas constantes, cada uno detenido en uno de los dos estados. En ambos cierran todos los balances. Comparemos entonces los dos tanques con un medidor bien elegido: el balance de $A$, el de $B$, el total de moles $A+B$, o $A+2B$. Si con ese medidor las entradas, las salidas y todas las reacciones empujan la diferencia hacia el mismo lado, nada la compensa y el segundo tanque no puede estar detenido.
+
+\paragraph{El cálculo.} Sean $x$ e $y = (\lambda x_1, \mu x_2)$ dos estados estacionarios con las mismas constantes. Fijemos pesos $p_1, p_2$ para los balances en $x$ y $q_1, q_2$ para los balances en $y$. Como todos los balances valen cero,
+\begin{equation}\label{eq:weights}
+0 = \sum_i \big(p_i f_i(x) - q_i f_i(y)\big) = \sum_i u_i\,(p_i - q_i) + \sum_i d_i x_i\,(\lambda_i q_i - p_i) + \sum_j k_j x^{a_j}\, c(a_j \to b_j),
+\end{equation}
+con $\lambda_1 = \lambda$, $\lambda_2 = \mu$ y
+\[
+c(a \to b) = \sum_i (b_i - a_i)\big(p_i - q_i\, \lambda^{a_1}\mu^{a_2}\big).
+\]
+
+\begin{lemma}[\lean{TwoTanks.no\_second\_state}]\label{lem:tanks}
+Si $q_i \le p_i \le \lambda_i q_i$ para $i = 1, 2$, alguna de esas cuatro desigualdades es estricta y $c(a_j \to b_j) \ge 0$ para toda reacción de la red, entonces $x$ e $y$ no pueden ser ambos estados estacionarios. Vale también si algunas constantes $k_j$ son cero.
+\end{lemma}
+\begin{proof}
+Ningún sumando del lado derecho de \eqref{eq:weights} es negativo y uno es positivo, así que la suma no puede ser cero.
+\end{proof}
+
+Los pesos dependen de las proporciones $(\lambda, \mu)$, no de las constantes. Por eso, si una lista de reacciones tiene pesos para cada $(\lambda, \mu) \ne (1, 1)$, toda red formada con reacciones de esa lista tiene a lo sumo un estado estacionario positivo. Al intercambiar los dos estados se puede suponer $\lambda > 1$, o $\lambda = 1$ y $\mu > 1$.
+
+\paragraph{Los medidores.} En todo el artículo bastan los pesos de la Tabla~\ref{tab:weights}. Cada uno tiene una lectura física. Con $P_A$ se mira solo el balance de $A$. Con $P_+$ se mira el total de moles: la reacción $A \rightleftharpoons B$ no lo cambia y desaparece del cálculo. Con $P_{A+2B}$ desaparece $2A \rightleftharpoons B$, y con $P_{2A+B}$, $A \rightleftharpoons 2B$. $P_*$ pondera cada balance según cuánto cambió su especie.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Nombre & Pesos $(p_1, p_2;\ q_1, q_2)$ & Qué se mide\\
+\midrule
+$P_A$ & $(\lambda, 0;\ 1, 0)$ & balance de $A$\\
+$P_B$ & $(0, \mu;\ 0, 1)$ & balance de $B$\\
+$P_B^-$ & $(0, -\mu;\ 0, -1)$ & balance de $B$, cuando $B$ baja\\
+$P_+$ & $(\nu, \nu;\ 1, 1)$, con $\nu = \min(\lambda, \mu)$ & total de moles $A + B$\\
+$P_{A+2B}$ & $(\lambda, 2\lambda;\ 1, 2)$ & $A + 2B$\\
+$P_{2A+B}$ & $(2\mu, \mu;\ 2, 1)$ & $2A + B$\\
+$P_*$ & $(\lambda\mu(\lambda-1), \lambda\mu(\mu-1);\ \mu(\lambda-1), \lambda(\mu-1))$ & cada especie según su cambio\\
+$P_{AB}$ & $(\lambda\mu, 0;\ 1, 0)$ si $\lambda\mu \ge 1$; $(0, -\lambda\mu;\ 0, -1)$ si $\lambda\mu < 1$ & $A$ o $B$, según cuál cambió más\\
+\bottomrule
+\end{tabular}
+\caption{Los pesos usados en todas las pruebas de unicidad.}
+\label{tab:weights}
+\end{table}
+
+\paragraph{Un caso completo.} Tomemos la red $0 \rightleftharpoons A+B;\ A \rightleftharpoons B;\ 2A \rightleftharpoons 2B$ y supongamos $\lambda \ge \mu > 1$: en el segundo tanque hay más de las dos especies. Con $P_+$, es decir $p = (\mu, \mu)$ y $q = (1, 1)$, las reacciones $A \rightleftharpoons B$ y $2A \rightleftharpoons 2B$ conservan los moles totales y no aportan nada. La entrada aporta $(\mu - 1)(u_1 + u_2) > 0$; la salida, $(\lambda - \mu)\,d_1x_1 \ge 0$; la reacción $0 \to A+B$, $2(\mu - 1)k > 0$; y $A+B \to 0$, $2\mu(\lambda - 1)\,k'x_1x_2 > 0$. La suma es positiva, no cero. En palabras: con más de todo en el tanque sale más y se consume más, mientras que la alimentación es la misma; el balance total no puede cerrar en los dos.
+
+\paragraph{Redes reversibles.} Los conjuntos de reacciones reversibles que no contienen ninguna de las 13 redes mínimas caben en siete familias maximales (Tabla~\ref{tab:families}). Con los pesos indicados, cada $c(a \to b)$ es un producto de factores que no son negativos en su región, como $\lambda - 1$, $\lambda - \mu$ o $\lambda^2 - \mu$. En la familia 2 los factores son cuadrados, por ejemplo $2\mu(\lambda-1)^2$ para $0 \to 2A$ y $\lambda(\lambda-\mu)^2$ para $2A \to A+B$, y una sola fórmula sirve para todos los casos. Lean comprueba cada factorización y cada signo.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rp{7.6cm}lll@{}}
+\toprule
+ & Familia & $\lambda \ge \mu \ge 1$ & $\mu \ge \lambda \ge 1$ & $\lambda > 1 > \mu$\\
+\midrule
+1 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons B}$; ${2A \rightleftharpoons A+B}$; ${2A \rightleftharpoons 2B}$; ${A+B \rightleftharpoons 2B}$ & $P_+$ & $P_+$ & $P_{AB}$\\[2pt]
+2 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${2A \rightleftharpoons A+B}$; ${2A \rightleftharpoons 2B}$; ${A+B \rightleftharpoons 2B}$; ${B \rightleftharpoons 2B}$ & $P_*$ & $P_*$ & $P_*$\\[2pt]
+3 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${2A \rightleftharpoons B}$ & $P_A$ & $P_{A+2B}$ & $P_{AB}$\\[2pt]
+4 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${A+B \rightleftharpoons B}$ & $P_A$ & $P_B$ & $P_{AB}$\\[2pt]
+5 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons A+B}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons B}$; ${A \rightleftharpoons 2B}$; ${2A \rightleftharpoons B}$ & $P_{2A+B}$ & $P_{A+2B}$ & $P_{AB}$\\[2pt]
+6 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${2A \rightleftharpoons B}$ & $P_A$ & $P_{A+2B}$ & $P_A$\\[2pt]
+7 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${B \rightleftharpoons 2B}$ & $P_A$ & $P_B$ & $P_A$\\
+\bottomrule
+\end{tabular}
+\caption{Las siete familias reversibles maximales sin una red mínima, salvo intercambio de $A$ y $B$, y los pesos en cada región.}
+\label{tab:families}
+\end{table}
+
+\paragraph{Reacciones dirigidas.} Los conjuntos de reacciones dirigidas que no contienen ningún átomo caben en 36 conjuntos maximales, 20 salvo intercambio de $A$ y $B$, y para los 20 bastan los mismos pesos (Apéndice~\ref{app:maximal}). Aparecen solo tres factores nuevos, los tres sumas de cuadrados: $\mu(\lambda-1)^2 + \lambda(\mu-1)^2$, $(\lambda-\mu)^2 + \mu(\lambda-1)^2$ y $(\lambda-\mu)^2 + \lambda(\mu-1)^2$.
+
+Falta ver que todo conjunto sin átomos cabe en uno de los 36. No se recorren los $2^{26}$ conjuntos (unos 67 millones). Se parte de las 26 reacciones y se abre un árbol: si el conjunto actual contiene un átomo, a una red sin átomos le falta al menos una de sus reacciones, y se abre una rama por cada una; si cabe en un conjunto maximal, la rama termina. El árbol tiene 27.659 nodos y lo recorre el núcleo de Lean (\lean{cov\_all}, \lean{cov\_sound}).
+
+\section{Herencia: reajustar las válvulas}\label{sec:inherit}
+
+\paragraph{La idea.} Una planta tiene dos puntos de operación y aparece una reacción lateral lenta. En lugar de buscar los puntos nuevos, se dejan los mismos dos y se pregunta cómo hay que mover las válvulas para que sigan siendo estados estacionarios. Para cada especie hay dos ecuaciones, el balance en cada punto, y dos válvulas, la de entrada y la de salida. Es un sistema lineal de dos por dos. Si la reacción es lenta, el ajuste es pequeño y las válvulas siguen abiertas.
+
+\begin{theorem}[\lean{StrongMS.mono}]\label{thm:inherit}
+Sea $N_0$ una red de dos especies con dos estados estacionarios positivos no degenerados $x$, $y$ tales que $x_1 \ne y_1$ y $x_2 \ne y_2$. Entonces toda red de dos especies que contiene a $N_0$ tiene también a $x$ e $y$ como estados estacionarios no degenerados, para otras constantes positivas.
+\end{theorem}
+\begin{proof}
+Démosle constante $\varepsilon > 0$ a cada reacción agregada, y sea $g_i(z)$ el aporte de todas ellas al balance de $i$ con constante 1. Pongamos
+\[
+\delta_i = \frac{g_i(x) - g_i(y)}{x_i - y_i}, \qquad \nu_i = \delta_i x_i - g_i(x), \qquad u_i' = u_i + \varepsilon \nu_i, \qquad d_i' = d_i + \varepsilon \delta_i .
+\]
+En $x$ el balance nuevo es $f_i(x) + \varepsilon(\nu_i - \delta_i x_i + g_i(x)) = 0$, y en $y$ es $f_i(y) + \varepsilon(\nu_i - \delta_i y_i + g_i(y)) = \varepsilon\big(\delta_i(x_i - y_i) - g_i(x) + g_i(y)\big) = 0$. Los $u_i'$ y $d_i'$ son positivos para $\varepsilon$ pequeño. El determinante del jacobiano en cada estado es un polinomio en $\varepsilon$ que no se anula en $\varepsilon = 0$, así que tampoco se anula para $\varepsilon$ pequeño.
+\end{proof}
+
+La herencia de la multiestacionariedad no degenerada es conocida en mayor generalidad \cite{JoshiShiuAtoms,BanajiPantea}. Esta versión es más particular, porque pide que los dos estados difieran en ambas especies, pero su prueba es puramente algebraica. Los 16 átomos tienen testigos que cumplen esa condición (Apéndice~\ref{app:atoms}), así que toda red que contiene un átomo es multiestacionaria no degenerada.
+
+\section{Minimalidad}
+
+\paragraph{Quitar una reacción.} Sale de la clasificación: al quitar una reacción a un átomo, lo que queda no contiene ninguno de los 16, ni directamente ni intercambiando $A$ y $B$ (una comprobación finita), y por el Teorema~\ref{thm:dir} no es multiestacionario. Al revés, si una red es multiestacionaria y mínima, contiene un átomo, y cualquier reacción que le sobrara podría quitarse sin perder la multiestacionariedad; luego es el átomo.
+
+\paragraph{Quitar una especie.} Queda una sola especie con complejos de hasta dos moléculas, y su balance es $f(x) = c_0 + c_1 x + c_2 x^2$ con $c_0 > 0$ (la entrada) y $c_2 \le 0$, porque una reacción que parte de dos moléculas no puede producir más de dos. Si $f(x) = f(y) = 0$, entonces $y f(x) - x f(y) = (y - x)(c_0 - c_2\,xy) = 0$, y el segundo factor es positivo; luego $x = y$ (\lean{unique\_one\_species}).
+
+\section{El desarrollo formal}\label{sec:formal}
+
+Las definiciones de las que depende el resultado son cortas. Un complejo es la lista de sus dos coeficientes, una reacción es un par de complejos y una red es una lista de reacciones sin repeticiones.
+\begin{lstlisting}
+def fieldR (rx : List (List ℕ × List ℕ)) (k : List ℕ × List ℕ → ℝ) (u d x : Fin 2 → ℝ) (i : Fin 2) : ℝ :=
+  u i - d i * x i + (rx.map fun e => k e * F.mono x (cx e.1) * ((cx e.2 i : ℝ) - cx e.1 i)).sum
+
+def MultistationaryR (rx : List (List ℕ × List ℕ)) : Prop :=
+  ∃ (k : List ℕ × List ℕ → ℝ) (u d x y : Fin 2 → ℝ), (∀ e ∈ rx, 0 < k e) ∧ (∀ i, 0 < u i) ∧ (∀ i, 0 < d i) ∧
+    (∀ i, 0 < x i) ∧ (∀ i, 0 < y i) ∧ x ≠ y ∧ (∀ i, fieldR rx k u d x i = 0) ∧ (∀ i, fieldR rx k u d y i = 0)
+
+def HasAtom (rx : List (List ℕ × List ℕ)) : Prop :=
+  ∃ a ∈ atoms16, (∀ e ∈ a, e ∈ rx) ∨ ∀ e ∈ a.map swE, e ∈ rx
+
+theorem classification_dir (rx : List (List ℕ × List ℕ)) (hn : rx.Nodup) (hd : ∀ e ∈ rx, e ∈ dirs) :
+    MultistationaryR rx ↔ HasAtom rx
+\end{lstlisting}
+La lista \lean{dirs} contiene las 26 reacciones; \lean{dirs\_complete} demuestra que son todas las reacciones entre dos complejos distintos que no son de flujo.
+
+\paragraph{El jacobiano.} La matriz jacobiana (\lean{jacR}) está escrita con su fórmula explícita. El teorema \lean{jacR\_hasDerivAt} demuestra que cada entrada es la derivada parcial del campo \eqref{eq:field} en el sentido de Mathlib (\lean{HasDerivAt}), para toda red, todas las constantes y todos los estados. Así, ``no degenerado'' significa en Lean lo mismo que en la definición.
+
+\paragraph{Pruebas repetidas por otro camino.} Cada una de las 3.973 redes reversibles multiestacionarias tiene también su propio testigo racional exacto, así que esa mitad del Teorema~\ref{thm:rev} está demostrada sin usar la herencia. Cada una de las 76 redes de cuatro reacciones con a lo sumo un estado tiene su propio enunciado (\lean{Unique4.atmostone\_4\_<id>}), con sus reacciones escritas.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Módulos de Lean & NMOD\\
+Líneas de Lean (en su mayoría generadas) & NLIN\\
+Teoremas y lemas con nombre & NTHM\\
+\quad de ellos, testigos de redes reversibles & 3.973\\
+\bottomrule
+\end{tabular}
+\caption{Tamaño del desarrollo.}
+\end{table}
+
+El proyecto (Lean v4.33.1, Mathlib fijado) se compila desde cero en una máquina de GitHub Actions, con 0 errores, sin \lean{sorry} ni \lean{native\_decide}. Un archivo recorre todas las constantes del proyecto y falla si alguna depende de un axioma distinto de los tres estándar, y \lean{leanchecker} vuelve a pasar todas las pruebas por el núcleo. El script \texttt{reproducir.sh} repite todo el proceso; además vuelve a generar los archivos de Lean, confirma que son los mismos y compara los enunciados con el catálogo mediante programas que no usan los generadores.
+
+\section{Discusión y limitaciones}
+\begin{itemize}[leftmargin=*]
+\item El resultado es sobre dos especies y complejos de hasta dos moléculas. Con tres especies la lista completa de átomos sigue abierta.
+\item Se supone que todas las especies entran y salen. Si alguna entrada o salida se cierra, la clasificación puede cambiar.
+\item Lo que se demuestra es ``a lo sumo uno''; no se afirma que exista un estado estacionario positivo.
+\item No se decide cuáles de las redes multiestacionarias son biestables (Sección~\ref{sec:bistable}).
+\item La base de confianza es el núcleo de Lean, Mathlib y la correspondencia entre los enunciados de Lean y las redes que se quieren describir.
+\item La afirmación de novedad se apoya en una búsqueda bibliográfica, no en una prueba de que no exista un trabajo anterior. No leímos el texto completo de \cite{Peng}.
+\end{itemize}
+El paso natural es llevar el argumento de los dos tanques a tres especies. Los pesos serían seis en lugar de cuatro, y la pregunta es si bastan unos pocos medidores, como aquí.
+
+\section*{Contribuciones y uso de IA}
+Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, fijó el estándar de verificación (toda afirmación de la clasificación comprobada en Lean), aprobó cada fase y encargó la auditoría externa; es el único responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió el código de enumeración y búsqueda, encontró los testigos y los pesos, escribió las pruebas en Lean y redactó el borrador de este artículo; otra sesión de trabajo asistida por IA propuso la prueba algebraica de la herencia y la cobertura por ramas, que se comprobaron antes de usarse. Gemini Hydrogen (Google) tiene a su cargo la auditoría independiente del repositorio. \pending{Resultado de la auditoría: pendiente. Fecha, commit revisado, veredicto y observaciones.} Ningún modelo de IA figura como autor.
+
+\section*{Disponibilidad de datos y código}
+Todo el código, los catálogos y las fuentes de Lean están en \repo.
+
+\appendix
+\section{Dos estados estacionarios de cada átomo}\label{app:atoms}
+Cada fila da los dos estados estacionarios $(a, b)$ del testigo de Lean; las constantes están en el archivo \texttt{lean/CSTR/DirWitnesses.lean}, con el nombre indicado. En todos los casos los dos estados difieren en ambas especies.
+{\small\input{app_atoms_es.tex}}
+
+\section{Los 20 conjuntos maximales de reacciones dirigidas sin átomos}\label{app:maximal}
+Salvo intercambio de $A$ y $B$. Las tres últimas columnas dan los pesos de la Tabla~\ref{tab:weights} en cada región (módulo \texttt{DirFamilies.lean}).
+{\footnotesize\input{app_maximal_es.tex}}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{Campozano} L.~Campozano, Multiestacionariedad de redes bimoleculares completamente abiertas con tres reacciones reversibles, clasificada y verificada en Lean~4, versión 2, Zenodo (2026). doi:10.5281/zenodo.24974170.
+
+\bibitem{JiaoTangZeng} Y.~Jiao, X.~Tang, X.~Zeng, Multistability of small zero-one reaction networks, \emph{J.\ Math.\ Biol.} 91 (2025) 82. doi:10.1007/s00285-025-02306-w.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219 (2013). arXiv:1207.6018.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{JoshiShiuSurvey} B.~Joshi, A.~Shiu, A survey of methods for deciding whether a reaction network is multistationary, \emph{Math.\ Model.\ Nat.\ Phenom.} 10(5) (2015) 47--67. doi:10.1051/mmnp/201510504.
+
+\bibitem{JoshiShiuSmall} B.~Joshi, A.~Shiu, Which small reaction networks are multistationary?, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} 16(2) (2017) 802--833. doi:10.1137/16M1069705.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, en: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, en: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{PanteaVoitiuk} C.~Pantea, G.~Voitiuk, Classification of multistationarity for mass action networks with one-dimensional stoichiometric subspace, arXiv:2208.06310 (2022).
+
+\bibitem{Peng} Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangXu} X.~Tang, H.~Xu, Multistability of small reaction networks, \emph{SIAM J.\ Appl.\ Dyn.\ Syst.} (2021). doi:10.1137/20M1358761.
+
+\bibitem{YaoSadeghimaneshEngland} T.~Yao, A.~Sadeghimanesh, M.~England, Understanding multistationarity of fully open reaction networks, arXiv:2407.01760 (2025).
+
+\bibitem{Z3} L.~de Moura, N.~Bjørner, Z3: an efficient SMT solver, en: \emph{TACAS 2008}, LNCS 4963, Springer, 2008, pp.~337--340. doi:10.1007/978-3-540-78800-3\_24.
+
+\end{thebibliography}
+\end{document}

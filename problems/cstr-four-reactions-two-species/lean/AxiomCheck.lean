@@ -50,3 +50,7 @@ run_cmd do
 #print axioms CSTR.Coverage.atoms_species
 #print axioms CSTR.Coverage.reversible_minimal
 #print axioms CSTR.Coverage.minimal_sizes
+#print axioms CSTR.Coverage.jacR_hasDerivAt
+#print axioms CSTR.Coverage.classification_nondeg
+#print axioms CSTR.Coverage.hasMin_iff_hasAtom
+#print axioms CSTR.Coverage.size_table
