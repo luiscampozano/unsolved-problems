@@ -163,3 +163,6 @@ SurpriseExam.Abogado.Abogado_F6KRplus_C4_metateoria
 SurpriseExam.Abogado.Abogado_F4PALplus_imposible_Ndias
 SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb
 SurpriseExam.Abogado.Abogado_F1HMplus_I3_C3_no_reduce
+SurpriseExam.FidelidadF6b.F3BS_punto_fijo_lineal
+SurpriseExam.FidelidadF6b.F3BS_C8_colapso_doxastico
+SurpriseExam.FidelidadF6b.F3BS_C9_condicional_colapso
