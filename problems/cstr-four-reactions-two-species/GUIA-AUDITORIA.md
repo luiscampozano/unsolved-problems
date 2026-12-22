@@ -31,7 +31,7 @@ El núcleo de Lean garantiza las pruebas. Lo que **no** garantiza es que los enu
     ./reproducir.sh            # todo
 
 - Lean v4.33.1 (lo instala `elan`), Mathlib fijado en `lean/lake-manifest.json`.
-- Conviene tener 16 GB de memoria y unos 10 GB de disco. En GitHub Actions tarda alrededor de un cuarto de hora.
+- Conviene tener 16 GB de memoria y unos 10 GB de disco. En GitHub Actions tarda cerca de media hora (la segunda pasada del núcleo va por grupos para caber en esa memoria).
 - Si no puedes compilar, dilo en el informe y apóyate en el registro de la corrida `cstr-4r2s` del commit revisado.
 
 ## 4. Preguntas concretas

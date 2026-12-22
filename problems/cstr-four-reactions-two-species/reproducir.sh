@@ -46,7 +46,12 @@ if [ "$modo" != rapido ]; then
   paso "6. Axiomas de todas las constantes del proyecto"
   lake env lean AxiomCheck.lean
   paso "7. Segunda pasada del núcleo (leanchecker)"
-  lake env leanchecker CSTR
+  # por grupos: revisar todos los módulos a la vez pasa de 16 GB; DirCover solo ya usa unos 9 GB
+  revisa() { lake env leanchecker "$@" || falla "leanchecker: $*"; echo "  ok: $*"; }
+  revisa CSTR.DirCover; revisa CSTR.AllSizes
+  mapfile -t mods < <(ls CSTR/*.lean | sed 's|/|.|; s|\.lean$||' | grep -vxE 'CSTR\.(DirCover|AllSizes)')
+  for ((i = 0; i < ${#mods[@]}; i += 4)); do revisa "${mods[@]:i:4}"; done
+  echo "  módulos revisados: $((${#mods[@]} + 2))"
   cd ..
 fi
 paso "Todo correcto ($modo)"
