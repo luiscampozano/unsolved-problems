@@ -1243,3 +1243,32 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
      - `§19.3` l. 1034, segunda oración: *"Es lógicamente imposible tener contenido sobre `E` y sorpresa a la vez cuando solo hay un día."* (la primera oración ya decía `con factividad local T_w0_t0`, pero la frase resumida aislada la omite).
      - `§19.6` l. 1095 y `§20.5` l. 1195: al mencionar en una línea *"el intercambio estructural `C3 ↔ C6`"*, no repiten la condición `T_w0_t0`.
      - **Regla fijada para F8 (`textos/clasificacion.md`), F9 (`GUIA-AUDITORIA.md`), `§21–22` y el futuro paper F10:** enunciar **siempre** `KK` (en `w0, t = 0`) junto al choque general y factividad `T` (en `w0, t = 0`) junto al intercambio `N = 1`. *(También señalar que `F2Q_coste_KE_n1` en `Familia2.lean:194` recibe `hE : M.E_exacto w0` como hipótesis explícita, la cual se obtiene de `hKE` gracias a `T_w0_t0`.)*
+
+### 21.2 Paso 1 (F8) — Clasificación `(a)/(b)/(c)` (**INTERPRETACIÓN**, ver `textos/clasificacion.md`)
+
+- **Nivel 1 (núcleo `H1a`, `H1b`, `H2`) → `(a)` resuelto por máquina:** Lean 4 (`Nucleo.lean`, `Contramodelos.lean`, `Familia1.lean`), Z3 (`N = 1, 2, 3`) e Isabelle/HOL (`P1–P3`, `P6`, `C1_sin_KK_no_hay_choque`, `C6_H1b_no_trivial`, `NP1–NP5`, `NP7`) deciden el núcleo para todo `N ≥ 1`. El choque general exige `Obs` y `Ret` globales más `T` (o `D`) y **`KK` locales en `w0, t = 0`**; `H1b` solo exige clásica, diagonal y `R1` (sin `K_Pr`, `4_Pr` ni `K-Anuncio`).
+- **Nivel 2 — Hallazgo metodológico: `§11.5 (a)` y `§11.5 (c)` se cumplen A LA VEZ (el criterio congelado no era excluyente):**
+  - Con `F3-MIX` incluida en `F3` (`16` filas en `matriz_principal`, `C4` sobre `K`) y agregación **existencial** de familia, **`(a)` se cumple** (`F3`, vía `F3-MIX`: `10 P / 0 FD / 0 F! / 1 FA`) **y `(c)` se cumple simultáneamente**: `15/21` pares de familias consistentes distintas contienen pares de variantes estrictamente incomparables (`34` pares en total; `7` sobreviven a todo LOO, anclados en `F2-Q`); `3` pares (`F1 vs F6`, `F1 vs F7`, `F4 vs F6`) lo son en **todos** sus representantes consistentes; y `F1 vs F7` lo sigue siendo incluso bajo unión de `P` contra fallos unánimes.
+  - **No se elige en silencio la lectura conveniente:** ambos cortes y ambas agregaciones se publican lado a lado.
+
+### 21.3 Los dos cortes de `matriz_principal`
+
+- **Corte 1 — Solo soluciones publicadas (`15` filas, sin `F3-MIX`):** `(a)` **no** se cumple en ninguna lectura (ni variante, ni familia existencial, ni conjuntiva, ni sin `F5-KK`); `(b)` es parcial (importan el futuro fijado `C7`, la retención `C10a` y la topología `C10b`, pero fijado el escenario subsisten elecciones conceptuales); **`(c)` sí se cumple** (`34` pares / `7` LOO; `15/21` pares de familias; `3` en todo representante; `1` bajo unión). Salvedad de F6 (`CARTERA SOLO '+'` sin `INDIRECTA`): LOO cae de `7` a `2` (`0` sin `F1-HM+` y `C5`) y quitar `C6` deja sin fallos a `F6-DZ+` y `F6-KR+`.
+- **Corte 2 — Con `F3-MIX` incluida (`16` filas):** bajo agregación existencial hay **colisión literal `(a) + (c)`**; bajo agregación conjuntiva **`(a)` falla** (`F3-WS` `3 F!`, `F3-BS` `5 FD, 3 F!`) y queda solo **`(c)`**. En la sensibilidad `v2` (`C4` sobre `B`, post-hoc Claude), `(a)` también desaparece (`43` pares / `7` LOO). Costes probados de `F3-MIX`: en la víspera del último día ya cree `E_{N−1}` (`B_{N−1} E_{N−1}`, Isabelle `P9_F3MIX_vispera`), y si la sorpresa se mide con `B`, colapsa todo `ModeloPlaus` (`F3KB_colapso_RM_doxastico` / Isabelle `P10_F3BS_colapso`).
+- **Resultados `(a)` negativos:** `F1-KM-D3`, `F1-KM-D5` (`D5 + T + R1 ⊢ ⊥`, Isabelle `P7_D5_T_R1`), `F1-FB` (`⊢ ¬S_auto`), `F3-BS` (`K ¬S_B` + `C8`/`C9`), `PAL` persistente en `N` días (Isabelle `P12_PAL_no_persistente`), `F4-TOP` en `N` días / `T_0` finito, y el intercambio en `N = 1` **con factividad `T` local (`T_w0_t0`)** (`Abogado_intercambio_N1_KE_impide_S`, Isabelle `P11_intercambio_n1`, `NP8`).
+
+### 21.4 ¿"Sorpresa" es *no saber* (`¬K`) o *no creer* (`¬B`)?
+
+- **Mejor caso de `¬K`:** literalidad (*"no podrán saber"*), distinción real entre apostar/creer y saber con certeza factiva mientras `wnone` sea posible, y coherencia de `F3-MIX` (`10/10` en `C1–C10a`).
+- **Mejor caso de `¬B`:** intuición cotidiana (creer firmemente que el examen es mañana elimina la sorpresa), una sola vara (`B` para recibir y evaluar) y respaldo explícito en Baltag (2009, slide 47) y Marcoci (2010, p. 42 n. 5 y p. 51).
+- **Tipo de pregunta:** **primariamente de significado (elección definicional/conceptual)** — no de matemática (ambas ramas ya están demostradas) ni puramente empírica.
+
+### 21.5 Redacción sobre `F3-MIX` ("no encontramos") y conclusión en 5 líneas
+
+- **Atribución exacta:** *"En la literatura que pudimos consultar, **no encontramos** ningún autor publicado que proponga `F3-MIX`."* En `textos/clasificacion.md` §4 figuran completas la **Lista A** (`17` fuentes abiertas leídas directamente) y la **Lista B** (`23` fuentes relevantes no leídas directamente tras muro de pago).
+- **Conclusión en 5 líneas y punto más débil:** transcritas íntegramente en `textos/clasificacion.md` §5 (resumen: choque real bajo certeza + retención + **`KK` en `w0, t = 0`**; ninguna de las 15 publicadas pasa las 11; solo `F3-MIX` evita fallos pero ya cree el examen en la víspera y colapsa si "sorpresa" es `¬B`; por tanto **`(c)`** en soluciones publicadas y colisión `(a)+(c)` bajo existencial con `F3-MIX`; punto más débil: exclusión/coste de `F3-MIX`, exigibilidad de `C6` y `23` obras cerradas).
+
+### 21.6 Separación estricta (probado vs. interpretado)
+
+- **Probado por máquina:** los `168/168` teoremas de Lean 4, Z3 (`N = 1..3`), las `12/12` piezas replicadas en Isabelle2026 (`#51109207129`, `19` teoremas sin oráculos, `12` búsquedas Nitpick) y todos los conteos de `matriz_principal` (`15/21`, `3`, `1`, `34/7`).
+- **Interpretado (en `textos/clasificacion.md`):** la asignación `(a)/(b)/(c)`, el juicio sobre `¬K` vs. `¬B`, si `F3-MIX` entra en `F3` y qué regla de agregación de familia debe prevalecer.
