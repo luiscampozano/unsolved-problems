@@ -80,6 +80,8 @@ if len(f7_no_choice) != 8:
 print(f"OK: {len(matched)}/{len(theorems)} teoremas Lean 4 sin sorry/native_decide y solo axiomas estándar (8 F7-RAM sin Classical.choice).")
 PY
 )
+echo "-- Verificando huella de enunciados (#check) contra lean/enunciados.txt (cierre sabotaje B)"
+python3 -I scripts/generar_enunciados.py --check
 
 echo "== 3. Matrices (regeneración de matriz_principal y control de v1/v2/v3)"
 python3 -I scripts/generar_matriz_principal.py
