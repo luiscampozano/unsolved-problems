@@ -475,4 +475,93 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
 - **Hallazgo en `H1b` (`2026-12-21`):** confirma en semántica extensional que **`K_Anuncio_Pr` no es necesario para refutar `S_true`** (`{Diag_global, R1_Pr, S_true}` es MUS), pero documenta dos precisiones que no estaban en la aserción preliminar: *(i)* al no fijar `S_true`, `K_Anuncio_Pr` entra en dos MUS secundarios con `Con_Pr` y `T_Pr`; *(ii)* en `P(W)` extensional basta `R1_Pr` (sin `K_Pr` ni `4_Pr`), a diferencia de la derivabilidad sintáctica (Fitch/Breitner, F4).
 - **Parada obligatoria:** F3a completada; cero archivos Lean modificados; esperando aprobación de Luis para iniciar **F3b (Lean 4: teoremas generales para todo `N ≥ 1` y certificación de contramodelos)**.
 
+---
 
+## 13. Sesión 6 — Fase F3b: Núcleo general (`N ≥ 1`) y contramodelos en Lean 4
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 20:01`.
+- **Cierre de F3a en CI (aprobado por Luis):** commit **`02215cd6`**, corrida de GitHub Actions **`50892468390`** (workflow `filosofia-examen-sorpresa`) completada con **3/3 trabajos en verde**: `verificar (z3)` (`26 s`), `verificar (lean)` (`22 s`) y `verificar (isabelle)` (`9 s`, omitido automáticamente sin `*.thy`).
+- **Recursos de la máquina virtual (Punto 7 de Luis, salida literal):**
+  - `nproc`:
+    ```text
+    4
+    ```
+  - `free -h`:
+    ```text
+                   total        used        free      shared  buff/cache   available
+    Mem:            15Gi       589Mi        15Gi        14Mi       149Mi        15Gi
+    Swap:          8.0Gi          0B       8.0Gi
+    ```
+  - `df -h`:
+    ```text
+    Filesystem      Size  Used Avail Use% Mounted on
+    tmpfs           7.9G  296K  7.9G   1% /run
+    /dev/vda         98G   12G   82G  13% /overlay
+    overlay          98G   12G   82G  13% /
+    tmpfs           7.9G   15M  7.9G   1% /.vm
+    tmpfs           7.9G     0  7.9G   0% /dev/shm
+    tmpfs           5.0M     0  5.0M   0% /run/lock
+    tmpfs           7.9G  4.0K  7.9G   1% /var/lib/systemd
+    julesfs        1004G   44G  961G   5% /.vm/virtiofs
+    /dev/loop0      258M  258M     0 100% /mnt/disks/antigravity_plugins
+    /dev/loop1      375M  375M     0 100% /mnt/disks/gcloud
+    ```
+
+### 13.1 Corrección en el generador Z3 (`Ret_ant` en §4.2 y aclaración `H1b`, Puntos 4 y 5)
+
+- En `problems/philosophy-surprise-exam/z3/nucleo_mus.py` (no a mano en los resultados):
+  - Se añadió `PIEZAS_H1A_ANT = ["E", "S", "K_Anuncio", "T", "D", "Cierre", "Obs", "Ret_ant", "KK"]` y se manejó `Ret_ant` explícitamente en los resolvedores y verificadores, de modo que la tabla **§4.2** de `resultados/nucleo_mus.md` muestra `{Cierre, K_Anuncio, Obs, Ret_ant, T}` y `{Cierre, D, KK, K_Anuncio, Obs, Ret_ant}` (corrigiendo el rótulo previo `Ret`).
+  - Se ajustó la nota metodológica de **§5 (`H1b`)** para dejar explícito que la versión extensional sobre `P(W)` es **solo exploratoria** (no resultado principal) y que la prueba sintáctica con `K_Pr` y `4_Pr` corresponde a **F4**.
+- Regenerado `resultados/nucleo_mus.json` y `resultados/nucleo_mus.md` mediante `python3 -I z3/nucleo_mus.py` (`Z3 5.4.1`, semilla `0`, **`15.270 s`**, código de salida `0`, todas las aserciones y el control `14/14` Capa 1 vs. Capa 2 en verde).
+
+### 13.2 Núcleo general `N ≥ 1` en Lean 4 (`SurpriseExam/Nucleo.lean`)
+
+`[VERIFICADO: Lean 4 v4.33.1, 26/26 teoremas en teoremas.txt, sin sorry, sin native_decide, solo axiomas estándar]`
+
+- **Hipótesis mínimas comprobadas (Punto 1):** para todo `N ≥ 1` (`hN : 0 < N`, mundo real `w0`), bastan **`Obs_global`** y **`Ret_global`**, junto con **`T_w0_t0`**, **`D_w0_t0`** y **`KK_w0_t0`** restringidos **únicamente a `w0` y a `t = 0`**. Ninguna de estas hipótesis requirió fortalecerse.
+- **Inducción general y los 3 choques mínimos de F3a (Puntos 1 y 2):**
+  - `eliminacion_hacia_atras` y `R0_vacia`: prueban que `K_Anuncio`, `Obs_global`, `Ret_global` y `KK_w0_t0` vacían por completo la relación epistémica inicial `R_0 w0`.
+  - `choque_general_T` (con `T_w0_t0`), `choque_general_D` (con `D_w0_t0`) y `choque_general_ES` (con `E_exacto w0` y `S w0`, sin `T` ni `D`).
+- **Anticipación de Binkley `Ret_ant` (`A5b`):**
+  - `eliminacion_RetAnt` y `solo_dia0_RetAnt`: bajo `Ret_ant_w0_r0` (solo en `w0`, `r = 0`), todo mundo accesible en `t = 0` solo puede tener examen en `d = 0`.
+  - `choque_general_RetAnt_T` (**sin `KK`**) y `choque_general_RetAnt_D_KK` (con `D_w0_t0` y `KK_w0_t0`).
+- **Caso `N = 1` aparte (Punto 2):**
+  - `choque_n1_T` (`{Cierre, K_Anuncio, T_w0_t0}`) y `choque_n1_ES` (control de Luis `{Cierre, E, S, K_Anuncio}`), ambos **sin `Obs`, sin `Ret` y sin `KK`**.
+  - `choque_n1_D_KK` (`{Cierre, D_w0_t0, KK_w0_t0, K_Anuncio}`, Binkley 1968, p. 130), **sin `Obs` ni `Ret`**.
+
+### 13.3 Contramodelos certificados en Lean 4 (`SurpriseExam/Contramodelos.lean`)
+
+`[VERIFICADO: Lean 4 v4.33.1, sin sorry, sin native_decide, solo axiomas estándar]`
+
+- **Una pieza retirada por contramodelo (Punto 3):**
+  - `cm_sin_K_Anuncio` (`∀ N ≥ 2`, `W = Fin N`).
+  - `cm_sin_Obs` (`∀ N ≥ 2`, `W = Fin 2`).
+  - `cm_sin_Ret` (`∀ N ≥ 2`, `W = Fin 3`).
+  - `cm_sin_KK` (`∀ N ≥ 2`, `W = Fin 3`, refuta incluso `KK_w0_t0`).
+  - `cm_sin_T_D_S` (`∀ N ≥ 1`, `W = Fin 1`).
+  - `cm_sin_T_D_E` (`∀ N ≥ 1`, `W = Fin 1`).
+  - `cm_sin_Cierre` (`∀ N ≥ 1`, `W = Fin 2`, `ModeloAlg` con operador `k_no_cierre` no normal): nota explícita de rigor — `Obs` se enuncia para `0 < t.val`, coincidiendo exactamente con `z3/nucleo_mus.py` línea 249 (`for t in range(1, N):`), ya que en `t = 0` no hay días previos que observar y `k_no_cierre` no satisface `K_0(⊤)`.
+- **Regímenes local / mixto y `Ret_ant`:**
+  - `cm_regimen_local` (`∀ N ≥ 2`, `W = Fin 2`): coincide con `cm_sin_Obs`; satisface `Obs_local 0` y además `T`, `D`, `Ret` y `KK` **globales** (más fuerte aún, pues implican sus versiones locales en `w0`).
+  - `cm_solo_Ret_local` (`∀ N ≥ 2`, `W = Fin 3`): coincide con `cm_sin_Ret`; satisface `Ret_local 0` con `Obs`, `T`, `D` y `KK` globales.
+  - `cm_RetAnt_ES` (`∀ N ≥ 2`, `W = Fin 2`): certifica que con `Ret_ant_global` (`A5b`), `{Cierre, E, S, K_Anuncio, Obs, Ret_ant, KK}` es satisfacible sin `T` ni `D`.
+- **Artefacto acotado `N = 1` (Punto 3):**
+  - `cm_n1_M3_Cierre_D_E_KAnuncio` (`W = Fin 3`, `E_0 = {0, 2}`, `R_0 = {0→2, 1→2, 2→1}`): testigo certificado en Lean de `{Cierre, D, E, K_Anuncio}` en `M = 3`.
+  - `imposible_n1_M2_Cierre_D_E_KAnuncio` (`W = Fin 2`): prueba que el mismo conjunto es imposible en `M = 2`.
+  - `cm_n1_M2_Cierre_D_S_KAnuncio` (`W = Fin 2`, `E_0 = {1}`, `R_0 = {0→1, 1→0}`): testigo del 6.º MSS (`{Cierre, D, S, K_Anuncio}`) en `M = 2`.
+
+### 13.4 Auditoría de axiomas y endurecimiento del CI (Punto 6)
+
+- **`lake build`:** `Build completed successfully (6 jobs)`, `0` errores, `0` advertencias.
+- **Guardias de limpieza:** `grep -rn --include='*.lean' -w sorry` → `0` coincidencias; `grep -rn --include='*.lean' -w native_decide` → `0` coincidencias (se sustituyó la mención literal en comentarios de cabecera por "sin tácticas de decisión nativa").
+- **Resumen `#print axioms` (`26/26` teoremas de `teoremas.txt`):**
+  - Sin axiomas (`1`): `SurpriseExam.prueba_trivial`.
+  - `[propext]` (`2`): `cm_sin_T_D_S`, `cm_sin_T_D_E`.
+  - `[propext, Quot.sound]` (`6`): `choque_n1_T`, `cm_sin_Obs`, `cm_regimen_local`, `cm_sin_KK`, `cm_n1_M3_Cierre_D_E_KAnuncio`, `cm_n1_M2_Cierre_D_S_KAnuncio`.
+  - `[propext, Classical.choice, Quot.sound]` (`17`): `eliminacion_hacia_atras`, `R0_vacia`, `choque_general_T`, `choque_general_D`, `choque_general_ES`, `eliminacion_RetAnt`, `solo_dia0_RetAnt`, `choque_general_RetAnt_T`, `choque_general_RetAnt_D_KK`, `choque_n1_ES`, `choque_n1_D_KK`, `cm_sin_K_Anuncio`, `cm_sin_Ret`, `cm_solo_Ret_local`, `cm_sin_Cierre`, `cm_RetAnt_ES`, `imposible_n1_M2_Cierre_D_E_KAnuncio`.
+- **Hallazgo y mejora en `.github/workflows/filosofia-examen-sorpresa.yml`:** Lean 4 parte en 3 líneas el `#print axioms` de `imposible_n1_M2_Cierre_D_E_KAnuncio`, lo que habría omitido la verificación de su lista de axiomas con el parser de una sola línea. Se reemplazó por un regex multilínea (`re.S`) que además comprueba el orden y los nombres exactos de `teoremas.txt`, y se añadió la guardia `! grep -rn --include='*.lean' -w native_decide`. Validado localmente (`OK: 26/26`).
+
+### 13.5 Aclaración sobre `H1b` (Punto 4) y parada obligatoria
+
+- **No presentado como resultado principal:** la formalización extensional de `H1b` sobre `P(W)` realizada en F3a tiene carácter estrictamente exploratorio (en `P(W)` basta `R1_Pr`). La demostración sintáctica general con `K_Pr` y `4_Pr` (Fitch 1964 / Breitner 2016) se realizará en **F4**.
+- **Parada obligatoria:** F3b completada (commit y corrida CI registrados en `TABLERO.md`); esperando aprobación de Luis para iniciar **F4 (Formalización de las 7 familias de soluciones)**.

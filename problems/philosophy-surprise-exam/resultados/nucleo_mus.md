@@ -3,7 +3,7 @@
 Archivo **generado automáticamente** por `z3/nucleo_mus.py` (no editar a mano).
 
 - **Versión de Z3:** `5.4.1` (semilla fija `0`).
-- **Tiempo total de ejecución:** `11.691 s`.
+- **Tiempo total de ejecución:** `15.270 s`.
 - **Alcance acotado:** Capa 1 (Kripke, `Cierre ∈ sub`) con `M = 1..5`; Capa 2 (álgebra `P(W)`, `Cierre ∉ sub`) con `M = 2..3`; `H1b` (`Pr` extensional sobre `P(W)`) con `M = 2..3`.
 - **`N = 5`:** diferido para después según lo aprobado por Luis (F3b demostrará el caso general `N ≥ 1` en Lean 4).
 
@@ -66,10 +66,10 @@ Archivo **generado automáticamente** por `z3/nucleo_mus.py` (no editar a mano).
 
 | `N` | Llamadas Z3 | MUS (`UNSAT acotado`) con `Ret_ant` |
 |---|---|---|
-| `2` | `26` | `{Cierre, K_Anuncio, Obs, Ret, T}`; `{Cierre, D, KK, K_Anuncio, Obs, Ret}` |
-| `3` | `26` | `{Cierre, K_Anuncio, Obs, Ret, T}`; `{Cierre, D, KK, K_Anuncio, Obs, Ret}` |
+| `2` | `26` | `{Cierre, K_Anuncio, Obs, Ret_ant, T}`; `{Cierre, D, KK, K_Anuncio, Obs, Ret_ant}` |
+| `3` | `26` | `{Cierre, K_Anuncio, Obs, Ret_ant, T}`; `{Cierre, D, KK, K_Anuncio, Obs, Ret_ant}` |
 
-**Lectura de §4.2 (`Ret` vs. `Ret_ant`):** con `Ret` simple (`A5a`, §3) aparecen **3 MUS** y todos incluyen `KK`. Con `Ret_ant` (`A5b`, Binkley) quedan **2 MUS**: `{Cierre, K_Anuncio, Obs, Ret, T}` —donde `Ret_ant` absorbe `KK`— y `{Cierre, D, KK, K_Anuncio, Obs, Ret}` —que aún requiere `KK` en `t = 0`—. En cambio, `{Cierre, E, KK, K_Anuncio, Obs, Ret_ant, S}` (sin `T` ni `D`) resulta **`SAT`**, porque sin reflexividad en `w0`, `R_0 ∘ R_1 ⊆ R_0` no implica `R_1(w0, u) → R_0(w0, u)`.
+**Lectura de §4.2 (`Ret` vs. `Ret_ant`):** con `Ret` simple (`A5a`, §3) aparecen **3 MUS** y todos incluyen `KK`. Con `Ret_ant` (`A5b`, Binkley) quedan **2 MUS**: `{Cierre, K_Anuncio, Obs, Ret_ant, T}` —donde `Ret_ant` absorbe `KK`— y `{Cierre, D, KK, K_Anuncio, Obs, Ret_ant}` —que aún requiere `KK` en `t = 0`—. En cambio, `{Cierre, E, KK, K_Anuncio, Obs, Ret_ant, S}` (sin `T` ni `D`) resulta **`SAT`**, porque sin reflexividad en `w0`, `R_0 ∘ R_1 ⊆ R_0` no implica `R_1(w0, u) → R_0(w0, u)`.
 
 ## 5. Núcleo `H1b` (`S_auto` con predicado extensional `Pr`, `M = 2..3`)
 
@@ -79,4 +79,4 @@ Archivo **generado automáticamente** por `z3/nucleo_mus.py` (no editar a mano).
 | `2` | `92` | `{Diag_global, R1_Pr, S_true}`; `{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}`; `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}` | `NO` |
 | `3` | `92` | `{Diag_global, R1_Pr, S_true}`; `{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}`; `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}` | `NO` |
 
-*Nota metodológica sobre `H1b`:* en la semántica booleana extensional sobre `P(W)` (`S == rhs`), la condición `S ⊆ E_mask` hace que `(S ∧ ∧_{j<d} ¬E_j) → E_d` sea la tautología `⊤` en inducción descendente, de modo que `{Diag_global, R1_Pr, S_true}` ya resulta `UNSAT acotado` sin usar `K_Anuncio_Pr`, `K_Pr`, `4_Pr`, `T_Pr` ni `Con_Pr`. Cuando se omite `S_true`, aparecen dos MUS secundarios con `K_Anuncio_Pr` (`{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}` y `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}`): como `Diag_global + R1_Pr` fuerza `S = ⊥`, exigir `Pr(S)` en `w0` equivale a `Pr(⊥)` y choca con `Con_Pr` (`¬Pr(⊥)`) o con `T_Pr` (`Pr(⊥) → ⊥`). En la derivabilidad sintáctica (Fitch 1964 / Breitner 2016), la inducción interna requiere además `K_Pr` y `4_Pr` (pero tampoco `K_Anuncio_Pr`). La certificación general en Lean 4 corresponde a F3b y F4.
+*Nota metodológica sobre `H1b`:* en la semántica booleana extensional sobre `P(W)` (`S == rhs`), la condición `S ⊆ E_mask` hace que `(S ∧ ∧_{j<d} ¬E_j) → E_d` sea la tautología `⊤` en inducción descendente, de modo que `{Diag_global, R1_Pr, S_true}` ya resulta `UNSAT acotado` sin usar `K_Anuncio_Pr`, `K_Pr`, `4_Pr`, `T_Pr` ni `Con_Pr`. Cuando se omite `S_true`, aparecen dos MUS secundarios con `K_Anuncio_Pr` (`{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}` y `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}`): como `Diag_global + R1_Pr` fuerza `S = ⊥`, exigir `Pr(S)` en `w0` equivale a `Pr(⊥)` y choca con `Con_Pr` (`¬Pr(⊥)`) o con `T_Pr` (`Pr(⊥) → ⊥`). En la derivabilidad sintáctica (Fitch 1964 / Breitner 2016), la inducción interna requiere además `K_Pr` y `4_Pr` (pero tampoco `K_Anuncio_Pr`). Esta versión extensional sobre `P(W)` es solo exploratoria (no resultado principal); la prueba sintáctica con `K_Pr` y `4_Pr` corresponde a F4.

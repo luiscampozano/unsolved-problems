@@ -20,7 +20,7 @@
   ],
   "n_5_estado": "diferido (aprobado por Luis; F3b demuestra todo N >= 1 en Lean 4)",
   "nota_unsat": "todo UNSAT de Z3 es acotado (M <= M_max) y no constituye prueba general",
-  "tiempo_total_s": 11.6913
+  "tiempo_total_s": 15.2696
  },
  "piezas_h1a": [
   "E",
@@ -1979,7 +1979,7 @@
      "Cierre",
      "K_Anuncio",
      "Obs",
-     "Ret",
+     "Ret_ant",
      "T"
     ],
     [
@@ -1988,7 +1988,7 @@
      "KK",
      "K_Anuncio",
      "Obs",
-     "Ret"
+     "Ret_ant"
     ]
    ],
    "mss": [
@@ -1999,7 +1999,7 @@
       "E",
       "K_Anuncio",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S"
      ],
      "testigo": {
@@ -2065,7 +2065,7 @@
       "KK",
       "K_Anuncio",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S"
      ],
      "testigo": {
@@ -2166,7 +2166,7 @@
       "E",
       "KK",
       "K_Anuncio",
-      "Ret",
+      "Ret_ant",
       "S",
       "T"
      ],
@@ -2217,7 +2217,7 @@
       "E",
       "KK",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S",
       "T"
      ],
@@ -2268,7 +2268,7 @@
       "KK",
       "K_Anuncio",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S",
       "T"
      ],
@@ -2309,7 +2309,7 @@
      "Cierre",
      "K_Anuncio",
      "Obs",
-     "Ret",
+     "Ret_ant",
      "T"
     ],
     [
@@ -2318,7 +2318,7 @@
      "KK",
      "K_Anuncio",
      "Obs",
-     "Ret"
+     "Ret_ant"
     ]
    ],
    "mss": [
@@ -2329,7 +2329,7 @@
       "E",
       "K_Anuncio",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S"
      ],
      "testigo": {
@@ -2417,7 +2417,7 @@
       "KK",
       "K_Anuncio",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S"
      ],
      "testigo": {
@@ -2546,7 +2546,7 @@
       "E",
       "KK",
       "K_Anuncio",
-      "Ret",
+      "Ret_ant",
       "S",
       "T"
      ],
@@ -2611,7 +2611,7 @@
       "E",
       "KK",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S",
       "T"
      ],
@@ -2676,7 +2676,7 @@
       "KK",
       "K_Anuncio",
       "Obs",
-      "Ret",
+      "Ret_ant",
       "S",
       "T"
      ],

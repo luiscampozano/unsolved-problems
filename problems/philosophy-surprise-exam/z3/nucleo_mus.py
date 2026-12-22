@@ -60,6 +60,7 @@ OUT_JSON = ROOT / "resultados" / "nucleo_mus.json"
 OUT_MD = ROOT / "resultados" / "nucleo_mus.md"
 
 PIEZAS_H1A = ["E", "S", "K_Anuncio", "T", "D", "Cierre", "Obs", "Ret", "KK"]
+PIEZAS_H1A_ANT = ["E", "S", "K_Anuncio", "T", "D", "Cierre", "Obs", "Ret_ant", "KK"]
 PIEZAS_H1B = [
     "S_true",
     "Diag_global",
@@ -164,20 +165,21 @@ def resolver_kripke(N, sub_set, scopes, M, ret_mode="Ret"):
                     no_prev_v = And(*[Not(E[j][v]) for j in range(t)])
                     s.add(Or(Not(no_prev_w), Not(R[t][w][v]), no_prev_v))
 
-    if "Ret" in sub_set:
+    if "Ret" in sub_set or "Ret_ant" in sub_set:
+        mode_eff = "Ret_ant" if "Ret_ant" in sub_set else ret_mode
         ws = W if scopes["Ret"] == "global" else (0,)
         for r in range(N):
             for t in range(r + 1, N):
                 for w in ws:
-                    if ret_mode == "Ret":
+                    if mode_eff == "Ret":
                         for v in W:
                             s.add(Or(Not(R[t][w][v]), R[r][w][v]))
-                    elif ret_mode == "Ret_ant":
+                    elif mode_eff == "Ret_ant":
                         for u in W:
                             for v in W:
                                 s.add(Or(Not(R[r][w][u]), Not(R[t][u][v]), R[r][w][v]))
                     else:
-                        raise ValueError(f"ret_mode desconocido: {ret_mode}")
+                        raise ValueError(f"ret_mode desconocido: {mode_eff}")
 
     if "KK" in sub_set:
         ws = W if scopes["KK"] == "global" else (0,)
@@ -250,12 +252,13 @@ def verificar_kripke(modelo, sub_set, scopes):
                     for v in W:
                         if R[t][w][v] and not all(not E[j][v] for j in range(t)):
                             return False, f"falla Obs(t={t}, w={w}, v={v})"
-    if "Ret" in sub_set:
+    if "Ret" in sub_set or "Ret_ant" in sub_set:
+        mode_eff = "Ret_ant" if "Ret_ant" in sub_set else ret_mode
         ws = W if scopes["Ret"] == "global" else (0,)
         for r in range(N):
             for t in range(r + 1, N):
                 for w in ws:
-                    if ret_mode == "Ret":
+                    if mode_eff == "Ret":
                         for v in W:
                             if R[t][w][v] and not R[r][w][v]:
                                 return False, f"falla Ret(r={r}, t={t}, w={w}, v={v})"
@@ -371,10 +374,11 @@ def resolver_algebra(N, sub_set, scopes, M, ret_mode="Ret"):
                     )
                 )
 
-    if "Ret" in sub_set:
+    if "Ret" in sub_set or "Ret_ant" in sub_set:
+        mode_eff = "Ret_ant" if "Ret_ant" in sub_set else ret_mode
         for r in range(N):
             for t in range(r + 1, N):
-                if ret_mode == "Ret":
+                if mode_eff == "Ret":
                     if scopes["Ret"] == "global":
                         for x in range(U):
                             s.add((K[r][x] & (~K[t][x])) == ZERO_BV)
@@ -386,7 +390,7 @@ def resolver_algebra(N, sub_set, scopes, M, ret_mode="Ret"):
                                     Extract(0, 0, K[t][x]) == ONE_1,
                                 )
                             )
-                elif ret_mode == "Ret_ant":
+                elif mode_eff == "Ret_ant":
                     if scopes["Ret"] == "global":
                         for x in range(U):
                             kr_kt = bv_lookup(K[r], K[t][x], U)
@@ -401,7 +405,7 @@ def resolver_algebra(N, sub_set, scopes, M, ret_mode="Ret"):
                                 )
                             )
                 else:
-                    raise ValueError(f"ret_mode desconocido: {ret_mode}")
+                    raise ValueError(f"ret_mode desconocido: {mode_eff}")
 
     if "KK" in sub_set:
         for t in range(N):
@@ -501,17 +505,18 @@ def verificar_algebra(modelo, sub_set, scopes):
             else:
                 if bit(no_prev, 0) == 1 and bit(K[t][no_prev], 0) != 1:
                     return False, f"falla Obs local(t={t})"
-    if "Ret" in sub_set:
+    if "Ret" in sub_set or "Ret_ant" in sub_set:
+        mode_eff = "Ret_ant" if "Ret_ant" in sub_set else ret_mode
         for r in range(N):
             for t in range(r + 1, N):
                 for x in range(U):
-                    rhs = K[t][x] if ret_mode == "Ret" else K[r][K[t][x]]
+                    rhs = K[t][x] if mode_eff == "Ret" else K[r][K[t][x]]
                     if scopes["Ret"] == "global":
                         if (K[r][x] & (TOP ^ rhs)) != 0:
-                            return False, f"falla {ret_mode} global(r={r}, t={t}, x={x})"
+                            return False, f"falla {mode_eff} global(r={r}, t={t}, x={x})"
                     else:
                         if bit(K[r][x], 0) == 1 and bit(rhs, 0) != 1:
-                            return False, f"falla {ret_mode} local(r={r}, t={t}, x={x})"
+                            return False, f"falla {mode_eff} local(r={r}, t={t}, x={x})"
     if "KK" in sub_set:
         for t in range(N):
             for x in range(U):
@@ -901,7 +906,7 @@ def escribir_markdown(data):
 
     L.extend([
         "",
-        "**Lectura de §4.2 (`Ret` vs. `Ret_ant`):** con `Ret` simple (`A5a`, §3) aparecen **3 MUS** y todos incluyen `KK`. Con `Ret_ant` (`A5b`, Binkley) quedan **2 MUS**: `{Cierre, K_Anuncio, Obs, Ret, T}` —donde `Ret_ant` absorbe `KK`— y `{Cierre, D, KK, K_Anuncio, Obs, Ret}` —que aún requiere `KK` en `t = 0`—. En cambio, `{Cierre, E, KK, K_Anuncio, Obs, Ret_ant, S}` (sin `T` ni `D`) resulta **`SAT`**, porque sin reflexividad en `w0`, `R_0 ∘ R_1 ⊆ R_0` no implica `R_1(w0, u) → R_0(w0, u)`.",
+        "**Lectura de §4.2 (`Ret` vs. `Ret_ant`):** con `Ret` simple (`A5a`, §3) aparecen **3 MUS** y todos incluyen `KK`. Con `Ret_ant` (`A5b`, Binkley) quedan **2 MUS**: `{Cierre, K_Anuncio, Obs, Ret_ant, T}` —donde `Ret_ant` absorbe `KK`— y `{Cierre, D, KK, K_Anuncio, Obs, Ret_ant}` —que aún requiere `KK` en `t = 0`—. En cambio, `{Cierre, E, KK, K_Anuncio, Obs, Ret_ant, S}` (sin `T` ni `D`) resulta **`SAT`**, porque sin reflexividad en `w0`, `R_0 ∘ R_1 ⊆ R_0` no implica `R_1(w0, u) → R_0(w0, u)`.",
         "",
         "## 5. Núcleo `H1b` (`S_auto` con predicado extensional `Pr`, `M = 2..3`)",
         "",
@@ -916,7 +921,7 @@ def escribir_markdown(data):
 
     L.extend([
         "",
-        "*Nota metodológica sobre `H1b`:* en la semántica booleana extensional sobre `P(W)` (`S == rhs`), la condición `S ⊆ E_mask` hace que `(S ∧ ∧_{j<d} ¬E_j) → E_d` sea la tautología `⊤` en inducción descendente, de modo que `{Diag_global, R1_Pr, S_true}` ya resulta `UNSAT acotado` sin usar `K_Anuncio_Pr`, `K_Pr`, `4_Pr`, `T_Pr` ni `Con_Pr`. Cuando se omite `S_true`, aparecen dos MUS secundarios con `K_Anuncio_Pr` (`{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}` y `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}`): como `Diag_global + R1_Pr` fuerza `S = ⊥`, exigir `Pr(S)` en `w0` equivale a `Pr(⊥)` y choca con `Con_Pr` (`¬Pr(⊥)`) o con `T_Pr` (`Pr(⊥) → ⊥`). En la derivabilidad sintáctica (Fitch 1964 / Breitner 2016), la inducción interna requiere además `K_Pr` y `4_Pr` (pero tampoco `K_Anuncio_Pr`). La certificación general en Lean 4 corresponde a F3b y F4.",
+        "*Nota metodológica sobre `H1b`:* en la semántica booleana extensional sobre `P(W)` (`S == rhs`), la condición `S ⊆ E_mask` hace que `(S ∧ ∧_{j<d} ¬E_j) → E_d` sea la tautología `⊤` en inducción descendente, de modo que `{Diag_global, R1_Pr, S_true}` ya resulta `UNSAT acotado` sin usar `K_Anuncio_Pr`, `K_Pr`, `4_Pr`, `T_Pr` ni `Con_Pr`. Cuando se omite `S_true`, aparecen dos MUS secundarios con `K_Anuncio_Pr` (`{Con_Pr, Diag_global, K_Anuncio_Pr, R1_Pr}` y `{Diag_global, K_Anuncio_Pr, R1_Pr, T_Pr}`): como `Diag_global + R1_Pr` fuerza `S = ⊥`, exigir `Pr(S)` en `w0` equivale a `Pr(⊥)` y choca con `Con_Pr` (`¬Pr(⊥)`) o con `T_Pr` (`Pr(⊥) → ⊥`). En la derivabilidad sintáctica (Fitch 1964 / Breitner 2016), la inducción interna requiere además `K_Pr` y `4_Pr` (pero tampoco `K_Anuncio_Pr`). Esta versión extensional sobre `P(W)` es solo exploratoria (no resultado principal); la prueba sintáctica con `K_Pr` y `4_Pr` corresponde a F4.",
         "",
     ])
     OUT_MD.write_text("\n".join(L), encoding="utf-8")
@@ -985,7 +990,7 @@ def main():
     ret_ant = {}
     for N in (2, 3):
         res = enumerar_mus_mss(
-            PIEZAS_H1A,
+            PIEZAS_H1A_ANT,
             lambda sub, N=N: resolver_h1a(N, sub, scopes_g, ret_mode="Ret_ant"),
         )
         ret_ant[str(N)] = res
