@@ -1,0 +1,268 @@
+# Corrida de GitHub Actions 51109207129 (commit 02161f12), Isabelle2026; salida literal de build_log (símbolos pasados a Unicode, rutas acortadas)
+
+Theory "SurpriseExam.Busqueda_Nitpick" (in SurpriseExam):
+
+Output (line 12 of "Busqueda_Nitpick.thy"):
+consts
+  unico2 :: "('w ⇒ bool) ⇒ ('w ⇒ bool) ⇒ 'w ⇒ bool"
+
+Output (line 15 of "Busqueda_Nitpick.thy"):
+consts
+  sorpresa2 ::
+    "('a ⇒ bool)
+     ⇒ ('a ⇒ bool) ⇒ ('a ⇒ 'a ⇒ bool) ⇒ ('a ⇒ 'a ⇒ bool) ⇒ 'a ⇒ bool"
+
+Output (line 18 of "Busqueda_Nitpick.thy"):
+consts
+  anuncio2 ::
+    "('a ⇒ bool)
+     ⇒ ('a ⇒ bool) ⇒ ('a ⇒ 'a ⇒ bool) ⇒ ('a ⇒ 'a ⇒ bool) ⇒ 'a ⇒ bool"
+
+Output (line 21 of "Busqueda_Nitpick.thy"):
+consts
+  obs2 :: "('a ⇒ bool) ⇒ ('a ⇒ 'a ⇒ bool) ⇒ bool"
+
+Output (line 24 of "Busqueda_Nitpick.thy"):
+consts
+  ret2 :: "('a ⇒ 'b ⇒ bool) ⇒ ('a ⇒ 'b ⇒ bool) ⇒ bool"
+
+Output (line 27 of "Busqueda_Nitpick.thy"):
+consts
+  refl2 :: "('a ⇒ 'a ⇒ bool) ⇒ bool"
+
+Output (line 30 of "Busqueda_Nitpick.thy"):
+consts
+  trans2 :: "('a ⇒ 'a ⇒ bool) ⇒ bool"
+
+Output (line 37 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 37 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 3:
+  Free variables:
+    A = (λx. _)(a_1 := False, a_2 := False, a_3 := True)
+    B = (λx. _)(a_1 := False, a_2 := True, a_3 := False)
+    Q = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := False, a_3 := False),
+           a_2 := (λx. _)(a_1 := True, a_2 := True, a_3 := False),
+           a_3 := (λx. _)(a_1 := False, a_2 := True, a_3 := True))
+    R = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := False, a_3 := False),
+           a_2 := (λx. _)(a_1 := True, a_2 := True, a_3 := True),
+           a_3 := (λx. _)(a_1 := False, a_2 := True, a_3 := True))
+    w0 = a_3
+  Skolem constants:
+    λv. ??.v = (λx. _)(a_1 := a_2, a_2 := a_2, a_3 := a_2)
+    λv. ??.v = (λx. _)(a_1 := a_1, a_2 := a_1, a_3 := a_3)
+
+Output (line 42 of "Busqueda_Nitpick.thy"):
+theorem
+  NP2_completo:
+    ⟦∀v. ?R ?w0.0 v ⟶ anuncio2 ?A ?B ?R ?Q v; ?R ?w0.0 ?w0.0;
+     ret2 (λu v. ?R u v ⟶ ?R ?w0.0 v) (λu v. ?R ?w0.0 u);
+     ret2 (λw v. ?Q w v ⟶ ¬ ?A v) (λw v. ¬ ?A w); ret2 ?R ?Q⟧
+    ⟹ False
+
+Output (line 45 of "Busqueda_Nitpick.thy"):
+Nitpicking goal:
+  ⟦∀v. R w0 v ⟶ anuncio2 A B R Q v; R w0 w0;
+   ret2 (λu v. R u v ⟶ R w0 v) (λu v. R w0 u);
+   ret2 (λw v. Q w v ⟶ ¬ A v) (λw v. ¬ A w); ret2 R Q⟧
+  ⟹ False
+
+Output (line 45 of "Busqueda_Nitpick.thy"):
+Nitpick found no counterexample
+
+Output (line 72 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 72 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 2:
+  Free variables:
+    A = (λx. _)(a_1 := False, a_2 := False)
+    B = (λx. _)(a_1 := False, a_2 := True)
+    Q = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := False),
+           a_2 := (λx. _)(a_1 := True, a_2 := True))
+    R = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := False),
+           a_2 := (λx. _)(a_1 := False, a_2 := True))
+    w0 = a_2
+  Skolem constants:
+    λv. ??.v = (λx. _)(a_1 := a_1, a_2 := a_2)
+    λv. ??.v = (λx. _)(a_1 := a_1, a_2 := a_1)
+
+Output (line 79 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 79 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 2:
+  Free variables:
+    A = (λx. _)(a_1 := False, a_2 := True)
+    B = (λx. _)(a_1 := True, a_2 := False)
+    Q = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := True),
+           a_2 := (λx. _)(a_1 := False, a_2 := True))
+    R = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := True),
+           a_2 := (λx. _)(a_1 := True, a_2 := True))
+    w0 = a_1
+  Skolem constants:
+    λv. ??.v = (λx. _)(a_1 := a_1, a_2 := a_1)
+    λv. ??.v = (λx. _)(a_1 := a_2, a_2 := a_2)
+
+Output (line 86 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 86 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 3:
+  Free variables:
+    A = (λx. _)(a_1 := True, a_2 := True, a_3 := False)
+    B = (λx. _)(a_1 := False, a_2 := False, a_3 := False)
+    Q = (λx. _)
+        (a_1 := (λx. _)(a_1 := False, a_2 := False, a_3 := False),
+           a_2 := (λx. _)(a_1 := True, a_2 := True, a_3 := False),
+           a_3 := (λx. _)(a_1 := False, a_2 := False, a_3 := False))
+    R = (λx. _)
+        (a_1 := (λx. _)(a_1 := False, a_2 := False, a_3 := False),
+           a_2 := (λx. _)(a_1 := True, a_2 := True, a_3 := True),
+           a_3 := (λx. _)(a_1 := False, a_2 := False, a_3 := False))
+    w0 = a_3
+  Skolem constants:
+    λv. ??.v = (λx. _)(a_1 := a_1, a_2 := a_3, a_3 := a_1)
+    λv. ??.v = (λx. _)(a_1 := a_3, a_2 := a_1, a_3 := a_1)
+
+Output (line 94 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 94 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 2:
+  Free variables:
+    A = (λx. _)(a_1 := False, a_2 := True)
+    B = (λx. _)(a_1 := False, a_2 := False)
+    Q = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := False),
+           a_2 := (λx. _)(a_1 := False, a_2 := True))
+    R = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := True),
+           a_2 := (λx. _)(a_1 := True, a_2 := True))
+    w0 = a_2
+  Skolem constants:
+    v = a_1
+    v = a_1
+
+Output (line 101 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 101 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 2:
+  Free variables:
+    A = (λx. _)(a_1 := True, a_2 := False)
+    R = (λx. _)
+        (a_1 := (λx. _)(a_1 := True, a_2 := True),
+           a_2 := (λx. _)(a_1 := True, a_2 := False))
+    w0 = a_2
+  Skolem constants:
+    λv. u = (λx. _)(a_1 := a_2, a_2 := a_2)
+    λw. v = (λx. _)(a_1 := a_1, a_2 := a_1)
+
+Output (line 108 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 108 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 1:
+  Free variables:
+    A = (λx. _)(a_1 := False)
+    R = (λx. _)(a_1 := (λx. _)(a_1 := False))
+    w0 = a_1
+  Skolem constant:
+    v = a_1
+
+Output (line 116 of "Busqueda_Nitpick.thy"):
+consts
+  prS :: "('a ⇒ 'b ⇒ bool) ⇒ ('b ⇒ bool) ⇒ ('b ⇒ bool) ⇒ 'a ⇒ bool"
+
+Output (line 125 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 125 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 3:
+  Free variables:
+    A = (λx. _)(a_1 := False, a_2 := False, a_3 := True)
+    B = (λx. _)(a_1 := False, a_2 := True, a_3 := False)
+    G = (λx. _)
+        (a_1 := (λx. _)(a_1 := False, a_2 := False, a_3 := False),
+           a_2 := (λx. _)(a_1 := False, a_2 := False, a_3 := True),
+           a_3 := (λx. _)(a_1 := False, a_2 := False, a_3 := False))
+    S = (λx. _)(a_1 := False, a_2 := True, a_3 := True)
+    w0 = a_2
+  Skolem constant:
+    u = a_3
+
+Output (line 133 of "Busqueda_Nitpick.thy"):
+consts
+  mejor0 :: "('a ⇒ bool) ⇒ 'a ⇒ bool"
+
+Output (line 136 of "Busqueda_Nitpick.thy"):
+consts
+  mejor1 :: "('a ⇒ bool) ⇒ ('a ⇒ bool) ⇒ 'a ⇒ 'a ⇒ bool"
+
+Output (line 142 of "Busqueda_Nitpick.thy"):
+Nitpicking formula...
+
+Output (line 142 of "Busqueda_Nitpick.thy"):
+Nitpick found a counterexample for card 'a = 2:
+  Free variables:
+    A = (λx. _)(a_1 := False, a_2 := False)
+    B = (λx. _)(a_1 := False, a_2 := True)
+    P = (λx. _)(a_1 := False, a_2 := True)
+    w0 = a_2
+  Skolem constants:
+    λv. u = (λx. _)(a_1 := a_2, a_2 := a_1)
+    v = a_1
+    v = a_1
+    λv. ??.v = (λx. _)(a_1 := a_1, a_2 := a_2)
+    λv. ??.v = (λx. _)(a_1 := a_2, a_2 := a_1)
+
+Output (line 147 of "Busqueda_Nitpick.thy"):
+theorem
+  NP11_F3BS:
+    ∀v. mejor0 ?P v ⟶
+        unico2 ?A ?B v ∧
+        (?A v ⟶ (∃v. mejor0 ?P v ∧ ¬ ?A v)) ∧
+        (?B v ⟶
+         (∃va. (?A v = ?A va ∧ (?P va ∨ (∀u. ?A v = ?A u ⟶ ¬ ?P u))) ∧
+               ¬ ?B va)) ⟹
+    False
+
+Output (line 149 of "Busqueda_Nitpick.thy"):
+Nitpicking goal:
+  ∀v. mejor0 P v ⟶
+      unico2 A B v ∧
+      (A v ⟶ (∃v. mejor0 P v ∧ ¬ A v)) ∧
+      (B v ⟶
+       (∃va. (A v = A va ∧ (P va ∨ (∀u. A v = A u ⟶ ¬ P u))) ∧ ¬ B va)) ⟹
+  False
+
+Output (line 149 of "Busqueda_Nitpick.thy"):
+Nitpick found no counterexample
+
+Output (line 171 of "Busqueda_Nitpick.thy"):
+consts
+  desde :: "dia ⇒ dia ⇒ bool"
+
+Output (line 171 of "Busqueda_Nitpick.thy"):
+Found termination order: "{}"
+
+Output (line 176 of "Busqueda_Nitpick.thy"):
+theorem
+  NP12_PAL:
+    ∀w. ?F w ⟶ (∀i. desde i w ⟶ ¬ (∀v. ?F v ∧ desde i v ⟶ v = i)) ⟹
+    ¬ ?F ?w
+
+Output (line 178 of "Busqueda_Nitpick.thy"):
+Nitpicking goal:
+  ∀w. F w ⟶ (∀i. desde i w ⟶ ¬ (∀v. F v ∧ desde i v ⟶ v = i)) ⟹ ¬ F w
+
+Output (line 178 of "Busqueda_Nitpick.thy"):
+Nitpick found no counterexample

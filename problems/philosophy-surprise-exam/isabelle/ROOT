@@ -1,0 +1,10 @@
+session SurpriseExam = HOL +
+  options [document = false, timeout = 600]
+  theories
+    Nucleo
+    Busqueda_Nitpick
+    Semana
+    Plausibilidad
+    PAL
+    Demostrabilidad
+    Resumen

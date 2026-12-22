@@ -1,0 +1,206 @@
+# Corrida de GitHub Actions 51109207129 (commit 02161f12), Isabelle2026; salida literal de build_log (símbolos pasados a Unicode, rutas acortadas)
+
+Theory "SurpriseExam.Resumen" (in SurpriseExam):
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P1_choque_general_T
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P2_choque_general_D
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P3_choque_n1_T
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P3_choque_n1_ES
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P3_choque_n1_D_KK
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P4_semana_modelo
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P5_F2Q_modelo
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P6_H1b
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P7_D5_T_R1
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P8_F6KR_contramodelo
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P9_F3MIX_modelo
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P9_F3MIX_vispera
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P10_F3BS_colapso
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P11_intercambio_n1
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P12_PAL_no_persistente
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: P12_PAL_forma_Lean
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: C1_sin_KK_no_hay_choque
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: C6_H1b_no_trivial
+
+Output (line 7 of "Resumen.thy"):
+SIN ORACULOS: C7_D5_sin_T_consistente
+
+Output (line 7 of "Resumen.thy"):
+val finales =
+   [("P1_choque_general_T",
+     ["⟦1 ≤ ?N; ?w0.0 ∈ ?W; K ?W ?R 0 (anuncio ?N ?W ?E ?R) ?w0.0;
+        Obs ?N ?W ?E ?R; Ret ?N ?W ?R; KK0 ?W ?R ?w0.0; T0 ?R ?w0.0⟧
+       ⟹ False"]),
+    ("P2_choque_general_D",
+     ["⟦1 ≤ ?N; ?w0.0 ∈ ?W; K ?W ?R 0 (anuncio ?N ?W ?E ?R) ?w0.0;
+        Obs ?N ?W ?E ?R; Ret ?N ?W ?R; KK0 ?W ?R ?w0.0; D0 ?W ?R ?w0.0⟧
+       ⟹ False"]),
+    ("P3_choque_n1_T",
+     ["⟦?w0.0 ∈ ?W; K ?W ?R 0 (anuncio 1 ?W ?E ?R) ?w0.0; T0 ?R ?w0.0⟧
+       ⟹ False"]),
+    ("P3_choque_n1_ES",
+     ["⟦?w0.0 ∈ ?W; unico 1 ?E ?w0.0; sorpresa 1 ?W ?E ?R ?w0.0;
+        K ?W ?R 0 (anuncio 1 ?W ?E ?R) ?w0.0⟧
+       ⟹ False"]),
+    ("P3_choque_n1_D_KK",
+     ["⟦?w0.0 ∈ ?W; K ?W ?R 0 (anuncio 1 ?W ?E ?R) ?w0.0; D0 ?W ?R ?w0.0;
+        KK0 ?W ?R ?w0.0⟧
+       ⟹ False"]),
+    ("P4_semana_modelo",
+     ["2 ≤ ?N ⟹ Tg ?N {..?N} (R_semana ?N)",
+      "2 ≤ ?N ⟹ Dg ?N {..?N} (R_semana ?N)",
+      "2 ≤ ?N ⟹ KKg ?N {..?N} (R_semana ?N)",
+      "2 ≤ ?N ⟹ Obs ?N {..?N} Edia (R_semana ?N)",
+      "2 ≤ ?N ⟹ ¬ Ret ?N ...?N... (... ?N)",
+      "2 ≤ ?N ⟹ ¬ RetAnt ?N ...?N... (... ...)",
+      "2 ... ?N ⟹ A5c ?N ...?N... (... ...)",
+      "2 ... ?N ⟹ ...d...?N... ... ... ...", "... ... ... ... ... ..."]),
+    ("P5_F2Q_modelo",
+     ["1 ≤ ?N ⟹ Tg ?N {..?N} R_F2Q", "1 ≤ ?N ⟹ Dg ?N {..?N} R_F2Q",
+      "1 ≤ ?N ⟹ Symg ?N {..?N} R_F2Q", "1 ≤ ?N ⟹ KKg ?N {..?N} R_F2Q",
+      "1 ≤ ?N ⟹ Obs ?N ...?N... Edia R_F2Q",
+      "... ... ?N ⟹ Ret ?N ...?N... R_F2Q",
+      "... ... ?N ⟹ ...d...?N... ... ... ...",
+      "... ... ... ... ... ... ..."]),
+    ("P6_H1b", ["1 ≤ ?N ⟹ prov {diagFB ?N ?S} {R1} {} (neg ?S)"]),
+    ("P7_D5_T_R1", ["prov {diagD5} {R1, RT} {} Bot"]),
+    ("P8_F6KR_contramodelo",
+     ["2 ≤ ?N ⟹ ∀w. ev (... ?N) (... ?N .........) w",
+      "2 ≤ ?N ⟹ ev (... ?N) (... ?N) False",
+      "2 ... ?N ⟹ ev (... ...) (... ...) False",
+      "2 ... ?N ⟹ ... ......... ......... ...",
+      "... ... ... ... ... ..."]),
+    ("P9_F3MIX_modelo",
+     ["1 ≤ ?N ⟹ Tg ?N ...?N... (... ?N)",
+      "... ... ?N ⟹ Symg ?N ...?N... (... ...)",
+      "... ... ?N ⟹ ... ?N ......... .........",
+      "... ... ... ... ... ... ... ... ...", "... ... ...", "... ... ...",
+      "...", "...", ..., ...]),
+    ("P9_F3MIX_vispera",
+     ["... ... ?N ⟹
+       K ...?N... (... ...) ...... ... ...... (... ...)
+        ...... ... ......"]),
+    ("P10_F3BS_colapso", ["?w0.0 ... ?W ⟹ ... ... ... ... ... ... ..."]),
+    ("P11_intercambio_n1", ["......; ...; ...... ... ... ... ..."]),
+    ("P12_PAL_no_persistente", ["......... ...... ... ..."]),
+    ("P12_PAL_forma_Lean", ["... ... ..."]),
+    ("C1_sin_KK_no_hay_choque", ["...", "...", ..., ...]),
+    ("C6_H1b_no_trivial", ["..."]), ("C7_D5_sin_T_consistente", [...])]:
+   (string * thm list) list
+
+Output (line 33 of "Resumen.thy"):
+  ⟦1 ≤ ?N; ?w0.0 ∈ ?W; K ?W ?R 0 (anuncio ?N ?W ?E ?R) ?w0.0;
+   Obs ?N ?W ?E ?R; Ret ?N ?W ?R; KK0 ?W ?R ?w0.0; T0 ?R ?w0.0⟧
+  ⟹ False
+  ⟦1 ≤ ?N; ?w0.0 ∈ ?W; K ?W ?R 0 (anuncio ?N ?W ?E ?R) ?w0.0;
+   Obs ?N ?W ?E ?R; Ret ?N ?W ?R; KK0 ?W ?R ?w0.0; D0 ?W ?R ?w0.0⟧
+  ⟹ False
+  ⟦?w0.0 ∈ ?W; K ?W ?R 0 (anuncio 1 ?W ?E ?R) ?w0.0; T0 ?R ?w0.0⟧ ⟹ False
+  ⟦?w0.0 ∈ ?W; unico 1 ?E ?w0.0; sorpresa 1 ?W ?E ?R ?w0.0;
+   K ?W ?R 0 (anuncio 1 ?W ?E ?R) ?w0.0⟧
+  ⟹ False
+  ⟦?w0.0 ∈ ?W; K ?W ?R 0 (anuncio 1 ?W ?E ?R) ?w0.0; D0 ?W ?R ?w0.0;
+   KK0 ?W ?R ?w0.0⟧
+  ⟹ False
+
+Output (line 34 of "Resumen.thy"):
+  2 ≤ ?N ⟹ Tg ?N {..?N} (R_semana ?N)
+  2 ≤ ?N ⟹ Dg ?N {..?N} (R_semana ?N)
+  2 ≤ ?N ⟹ KKg ?N {..?N} (R_semana ?N)
+  2 ≤ ?N ⟹ Obs ?N {..?N} Edia (R_semana ?N)
+  2 ≤ ?N ⟹ ¬ Ret ?N {..?N} (R_semana ?N)
+  2 ≤ ?N ⟹ ¬ RetAnt ?N {..?N} (R_semana ?N)
+  2 ≤ ?N ⟹ A5c ?N {..?N} (R_semana ?N)
+  2 ≤ ?N ⟹
+  ∀d<?N.
+     unico ?N Edia d ∧
+     sorpresa ?N {..?N} Edia (R_semana ?N) d ∧
+     K {..?N} (R_semana ?N) 0 (anuncio ?N {..?N} Edia (R_semana ?N)) d
+  2 ≤ ?N ⟹
+  ¬ K {..?N} (R_semana ?N) (?N - 1) (anuncio ?N {..?N} Edia (R_semana ?N))
+     (?N - 1)
+  1 ≤ ?N ⟹ Tg ?N {..?N} R_F2Q
+  1 ≤ ?N ⟹ Dg ?N {..?N} R_F2Q
+  1 ≤ ?N ⟹ Symg ?N {..?N} R_F2Q
+  1 ≤ ?N ⟹ KKg ?N {..?N} R_F2Q
+  1 ≤ ?N ⟹ Obs ?N {..?N} Edia R_F2Q
+  1 ≤ ?N ⟹ Ret ?N {..?N} R_F2Q
+  1 ≤ ?N ⟹
+  ∀d<?N.
+     unico ?N Edia d ∧
+     sorpresa ?N {..?N} Edia R_F2Q d ∧
+     ¬ K {..?N} R_F2Q 0 (anuncio ?N {..?N} Edia R_F2Q) d
+  1 ≤ ?N ⟹
+  R_F2Q (?N - 1) (?N - 1) (?N - 1) ∧
+  R_F2Q (?N - 1) (?N - 1) ?N ∧ ¬ unico ?N Edia ?N
+  1 ≤ ?N ⟹ prov {diagFB ?N ?S} {R1} {} (neg ?S)
+  prov {diagD5} {R1, RT} {} Bot
+  2 ≤ ?N ⟹ ∀w. ev (V_KR ?N) (diagKR ?N (At ?N)) w
+  2 ≤ ?N ⟹ ev (V_KR ?N) (At ?N) False
+  2 ≤ ?N ⟹ ev (V_KR ?N) (ConS (At ?N)) False
+  2 ≤ ?N ⟹ ev (V_KR ?N) (At (?N - 1)) False
+  2 ≤ ?N ⟹
+  ¬ prov {diagKR ?N (At ?N)} GL {}
+     (Imp (At ?N) (Imp (ConS (At ?N)) (neg (At (?N - 1)))))
+
+Output (line 35 of "Resumen.thy"):
+  1 ≤ ?N ⟹ Tg ?N {..?N} (RKm ?N)
+  1 ≤ ?N ⟹ Symg ?N {..?N} (RKm ?N)
+  1 ≤ ?N ⟹ KKg ?N {..?N} (RKm ?N)
+  1 ≤ ?N ⟹ Obs ?N {..?N} Edia (RKm ?N)
+  1 ≤ ?N ⟹ Ret ?N {..?N} (RKm ?N)
+  1 ≤ ?N ⟹ Dg ?N {..?N} (RBm ?N)
+  1 ≤ ?N ⟹ KKg ?N {..?N} (RBm ?N)
+  1 ≤ ?N ⟹ Obs ?N {..?N} Edia (RBm ?N)
+  1 ≤ ?N ⟹ Ret ?N {..?N} (RBm ?N)
+  1 ≤ ?N ⟹
+  ∀d<?N.
+     unico ?N Edia d ∧
+     sorpresa ?N {..?N} Edia (RKm ?N) d ∧
+     K {..?N} (RBm ?N) 0 (anuncio ?N {..?N} Edia (RKm ?N)) d ∧
+     ¬ K {..?N} (RKm ?N) 0 (anuncio ?N {..?N} Edia (RKm ?N)) d ∧
+     RBm ?N 0 d d ∧ RKm ?N 0 d ?N ∧ ¬ RBm ?N 0 d ?N
+  1 ≤ ?N ⟹ ¬ Tg ?N {..?N} (RBm ?N)
+  1 ≤ ?N ⟹ K {..?N} (RBm ?N) (?N - 1) (Edia (?N - 1)) (?N - 1)
+  ?w0.0 ∈ ?W ⟹
+  ¬ K ?W (RB ?N ?W ?E ?rk) 0 (anuncio ?N ?W ?E (RB ?N ?W ?E ?rk)) ?w0.0
+  ⟦?w0.0 ∈ ?W; T0 ?R ?w0.0; K ?W ?R 0 (unico 1 ?E) ?w0.0⟧
+  ⟹ K ?W ?R 0 (?E 0) ?w0.0 ∧ ¬ sorpresa 1 ?W ?E ?R ?w0.0
+
+Output (line 36 of "Resumen.thy"):
+  ⟦?A ⊆ {..<?N}; ∀w∈?A. sorpresa_PAL ?N ?A w⟧ ⟹ ?A = {}
+  ∀w<?N. ?A w ⟶ sorpresa_PAL ?N {v. v < ?N ∧ ?A v} w ⟹ ∀w<?N. ¬ ?A w
