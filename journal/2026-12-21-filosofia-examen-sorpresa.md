@@ -839,3 +839,89 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 3. **Tautologías clásicas en todo poset/árbol de Beth finito (`Familia7RAM.lean`, `+2` → `109` teoremas):**
    - `F7RAM_beth_finito_tautologias_clasicas` (`[propext, Classical.choice, Quot.sound]`): **en todo poset (y en particular todo árbol) de Beth finito**, toda tautología clásica proposicional es forzada en todos los nodos y en la raíz (para `M_SEP3` se acredita mediante `beth3_esPosetFinito`). Por contraste, `F7RAM_beth_infinito_refuta_LEM_objeto` prueba que un árbol infinito (`M_inf`) sí refuta `p_3 ∨ ¬p_3`.
    - `F7RAM_T_y_Cierre_S5` (**sin axiomas**): en todo modelo Beth–Kripke reflexivo, el operador `K` satisface factividad `T` y `Cierre` deductivo.
+
+### 17.2 Paso 1 — Traducción operativa previa a veredictos (`cbd2ee68`) y enmiendas fechadas (`2026-12-22`)
+
+- **Tabla congelada antes de veredictos:** `problems/philosophy-surprise-exam/resultados/traduccion_operativa.md` mapea las **13 variantes** del cuerpo principal (`F5-NC` excluida, solo en apéndice) a los **7 formalismos Lean 4** (`M1`, `M1-Plaus`, `M2`, `M3a`, `M3b`, `M4a`, `M4b`) en las **11 pruebas** (`C1–C9`, `C10a`, `C10b`), fijando la fórmula exacta o `FUERA DE ALCANCE` con su motivo estructural. Se confirmó en el commit `cbd2ee68` (verificada libre de veredictos) antes de escribir `Bateria.lean` (CI `#51065604804`, verde).
+- **Dos enmiendas fechadas (`2026-12-22`) registradas en §3 de `traduccion_operativa.md` (sin borrar la tabla original):**
+  1. **`C9` en `M1` y `M1-Plaus`:** se sustituyen los modelos testigo por `m_semana_cond N` (`N ≥ 3`, donde `R 0` visita `{0..N−2, N}`) y `m_F3KB_derrota N` (`N ≥ 2`, donde `rank 0 = {0..N−2}`), porque en `m_semana N` y `m_F3KB_dos_niveles N` la fórmula `AnuncioCond` resulta falsa en `N − 1` cuando el mundo sin examen (`wnone`) refuta `E_exacto`. La definición común `S_cond` / `AnuncioCond` (`Marcoci 2010, p. 10 Ej. 2`) no cambia.
+  2. **`C10a` en `M3a` (`F4-PAL`):** en simetría con `F2-Q`, se aclara que `C10a` evalúa si el propio mecanismo de actualización única `m_PAL (paso_PAL (X_inicial N))` (`N ≥ 2`) preserva `Ret_global` (`F4PAL_puente_Nucleo` + `F4PAL_consistente_e_informativo_ge2`), sin duplicar el fallo de `C5` ya declarado (`¬[SURPRISE]SURPRISE`).
+
+### 17.3 Paso 2 — `Bateria.lean` y auditoría de axiomas (`d04e67ff`, CI `#51068539866`)
+
+- **37 teoremas nuevos** en `problems/philosophy-surprise-exam/lean/SurpriseExam/Bateria.lean` (reutilizando los 109 previos) → **`146/146` teoremas** registrados en `lean/teoremas.txt`.
+- **Compilación y guardias:** `lake build SurpriseExam.Bateria SurpriseExam` (`16 jobs`, `0` errores, `0` advertencias); `grep -rnw -E 'sorry|native_decide' SurpriseExam/ SurpriseExam.lean` → `0` coincidencias; corrida CI `#51068539866` en verde.
+- **Desglose exacto de `#print axioms` (`146/146`, solo axiomas estándar):**
+  - Sin axiomas (`[]`): **`18`** teoremas.
+  - Solo `[propext]`: **`10`** teoremas.
+  - `[Quot.sound, propext]`: **`39`** teoremas.
+  - `[Classical.choice, Quot.sound, propext]`: **`79`** teoremas.
+- **Verificación constructiva de los 4 teoremas de `F7-RAM` en `Bateria.lean` (sin `Classical.choice`):**
+  - `Bateria_F7RAM_C3_elimina_mundo_sin_examen`: `[propext]`.
+  - `Bateria_F7RAM_C5_post_anuncio`: `[propext]`.
+  - `Bateria_F7RAM_C6_fallo_n1`: sin axiomas (`[]`).
+  - `Bateria_F7RAM_C9_condicional`: `[propext]`.
+  - *(Los únicos 4 teoremas de `F7-RAM` con `Classical.choice` en todo el repo son los 3 de colapso clásico y `F7RAM_beth_finito_tautologias_clasicas`.)*
+
+### 17.4 Paso 3 — Script verificador y matriz certificada `13 × 11` (`f6d6f7d0`)
+
+- **Artefactos generados por `scripts/generar_matriz.py` (`python3 -I`, código de salida `0`):** `resultados/matriz.json` (`315 KB`) y `resultados/matriz.md` (`46 KB`).
+- **Controles automáticos superados:** exactamente `13 × 11 = 143` casillas (`F5-NC` excluida); solo los 4 veredictos congelados (`P` = `PASA`, `FD` = `FALLO POR DISEÑO`, `F!` = `FALLO DESCUBIERTO`, `FA` = `FUERA DE ALCANCE`); todos los teoremas citados existen literalmente en `lean/teoremas.txt` (`146`); todo `FD` incluye cita con página o sección; todo `P` y `F!` tiene respaldo `LEAN` o `LEAN+TEXTO` y `≥ 1` teorema; **`0` casillas solo `ARGUMENTO`**.
+
+| Variante | Fam. | Fidelidad | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10a | C10b | P / FD / F! / FA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `F1-KM` | F1 | DIRECTA / INDIRECTA | FD | FD | FD | P | FD | FD | F! | FA | F! | FA | FA | 1 / 5 / 2 / 3 |
+| `F1-FB` | F1 | DIRECTA / INDIRECTA | FD | FD | FD | P | FD | FD | F! | FA | F! | FA | FA | 1 / 5 / 2 / 3 |
+| `F1-HM` | F1 | DIRECTA | P | P | P | P | F! | F! | P | FA | P | FA | FA | 6 / 0 / 2 / 3 |
+| `F2-Q` | F2 | DIRECTA / INDIRECTA | P | P | F! | P | FD | P | P | P | P | P | FA | 8 / 1 / 1 / 1 |
+| `F2-BC` | F2 | DIRECTA | P | P | P | P | P | F! | P | P | P | F! | FA | 8 / 0 / 2 / 1 |
+| `F3-WS` | F3 | DIRECTA | P | P | P | P | P | F! | P | F! | P | F! | FA | 7 / 0 / 3 / 1 |
+| `F3-KB` | F3 | INDIRECTA* | P | P | P | P | P | P | P | P | P | P | FA | 10 / 0 / 0 / 1 |
+| `F4-PAL` | F4 | DIRECTA / INDIRECTA | P | P | P | P | FD | F! | P | FA | P | P | FA | 7 / 1 / 1 / 2 |
+| `F4-TOP` | F4 | DIRECTA | P | P | P | P | P | F! | F! | FA | P | FA | P | 7 / 0 / 2 / 2 |
+| `F5-KK` | F5 | INDIRECTA* | P | P | P | P | P | F! | P | F! | P | P | FA | 8 / 0 / 2 / 1 |
+| `F6-KR` | F6 | DIRECTA | P | P | P | FD | P | F! | P | FA | P | FA | FA | 6 / 1 / 1 / 3 |
+| `F6-DZ` | F6 | DIRECTA | P | P | F! | P | P | P | P | FA | P | FA | FA | 7 / 0 / 1 / 3 |
+| `F7-RAM` | F7 | DIRECTA / INDIRECTA | P | P | P | FD | P | F! | F! | FA | P | FA | FA | 5 / 1 / 2 / 3 |
+| **Totales (`P/FD/F!/FA`)** | — | — | 11/2/0/0 | 11/2/0/0 | 9/2/2/0 | 11/2/0/0 | 8/4/1/0 | 3/2/8/0 | 9/0/4/0 | 3/0/2/8 | 11/0/2/0 | 4/0/2/7 | 1/0/0/12 | **81 / 14 / 21 / 27** |
+
+- **Respaldos (`143` casillas):** `LEAN` = `102`, `LEAN+TEXTO` = `14`, `TEXTO` = `27` (exactamente las `27` casillas `FA`), `ARGUMENTO` = `0`.
+- **Desglose explícito en 3 niveles de `(F7-RAM, C4)`:**
+  1. `M_SEP3` (3 días): valen `p_3 ∨ ¬p_3`, `T` y `Cierre`, pero falla la bivalencia semántica (`F7RAM_no_bivalencia_p3_y_LEM_finito`, `F7RAM_T_y_Cierre_S5`).
+  2. Todo poset/árbol de Beth **finito**: valen todas las tautologías clásicas proposicionales (`F7RAM_beth_finito_tautologias_clasicas`).
+  3. Clase general `IS6`/`CEPAL` (incl. árboles infinitos `M_inf`): falla incluso `p_3 ∨ ¬p_3` objeto (`FALLO POR DISEÑO`, Ramezanian 2013 §1.1 `A1`, §3; `F7RAM_beth_infinito_refuta_LEM_objeto`, `F7RAM_T_y_Cierre_S5`).
+
+### 17.5 Paso 4 — Veredicto `H6` y robustez (`a`, `b`, `c`)
+
+- **Base (`13 × 11`):** **`0` de `13`** variantes pasan las 11 pruebas (`H6` no produce ganadora única; máximo **`10/11`** por `F3-KB`, que es `INDIRECTA`). Variantes consistentes (`C1 = PASA`): `11` de `13`. Frontera de Pareto: `{F3-KB, F4-TOP}`. Pares consistentes incomparables: **`31`** (`16` entre familias distintas).
+- **Robustez `(a)` — sin `INDIRECTA` (`F3-KB`, `F5-KK`):** sobre `11` variantes (`9` consistentes), **`0` de `11`** pasan las 11; máximo **`8/11`** (`F2-Q`, `F2-BC`); frontera de Pareto `{F2-Q, F2-BC, F4-PAL, F4-TOP, F6-DZ}`; **`26`** pares consistentes incomparables.
+- **Robustez `(b)` — solo casillas `LEAN`/`LEAN+TEXTO`:** **idéntica a la base** (`True`), porque el 100 % de las `116` casillas `PASA`, `FD` y `F!` tiene respaldo en Lean 4.
+- **Robustez `(c)` — *leave-one-out* (quitando una prueba `C` cada vez):**
+  - **Lo que sobrevive a TODAS las eliminaciones de 1 prueba:**
+    - Sobre las `13` variantes: **`9`** pares incomparables (`F2-Q vs F2-BC`, `F2-Q vs F3-WS`, `F2-Q vs F4-TOP`, `F2-Q vs F5-KK`, `F2-Q vs F6-KR`, `F2-Q vs F7-RAM`, `F4-PAL vs F4-TOP`, `F4-PAL vs F6-DZ`, `F4-TOP vs F6-DZ`).
+    - Sobre las `11` no-`INDIRECTA`: **`8`** pares incomparables (los mismos quitando `F2-Q vs F5-KK`), y **`0` variantes alcanzan `10/10`** en ninguna de las 11 eliminaciones.
+  - **Lo que depende de una sola prueba (o de `INDIRECTA`):**
+    - `F3-KB` alcanza **`10/10`** únicamente cuando se omite `C10b` (sobre las `13` variantes), combinando: (i) incluir una variante `INDIRECTA`, (ii) omitir `C10b`, y (iii) mantener las lecturas divididas `K`/`B` de `(F3-KB, C4)` y `(F3-KB, C10a)`.
+    - Pares frágiles en *leave-one-out* (sobre `13`): `F1-HM vs F6-DZ` (`C3`), `F1-HM vs F2-Q` (`C3`), `F1-HM vs F4-TOP` (`C7`), `F1-HM vs F7-RAM` (`C5`), `F2-BC vs F4-PAL` (`C10a`), `F2-BC vs F4-TOP` (`C10b`), `F2-BC vs F6-DZ` (`C6`), `F2-Q vs F4-PAL` (`C3`), `F2-Q vs F6-DZ` (`C5`), `F3-KB vs F4-TOP` (`C10b`), `F4-PAL vs F6-KR` (`C5`), `F4-PAL vs F7-RAM` (`C5`), `F4-TOP vs F6-KR` (`C7`), `F5-KK vs F6-DZ` (`C6`), `F6-DZ vs F7-RAM` (`C3`), `F6-KR vs F6-DZ` (`C3`), además de 6 pares que caen con cualquiera de dos pruebas (detalle completo en `resultados/matriz.md` §3.3).
+- **Sin clasificación `(a)/(b)/(c)` todavía:** conforme al plan, la clasificación final del problema queda reservada para **F8**.
+
+### 17.6 Las 5 casillas más dudosas (y precaución sobre `(F6-KR, C3)`)
+
+1. **`(F3-KB, C4)` → `PASA`:** evalúa `C4` sobre conocimiento duro `K` (`S5`), no sobre creencia revisable `B` (`KD45`), que rechaza `T`. Evaluar sobre `B` cambiaría la casilla a `FALLO POR DISEÑO`.
+2. **`(F3-KB, C10a)` → `PASA`:** variante `INDIRECTA` (reconstrucción propia). Pasa en `m_F3KB_dos_niveles` (`Ret_B` se cumple), pero `Ret_B` falla en `m_F3KB_derrota` (el modelo de evidencia derrotadora).
+3. **`(F6-KR, C4)` → `FALLO POR DISEÑO`:** distingue la factividad interna de `Pr` en `GL` (`GL + T ⊢ ⊥`, `Bateria_GL_con_T_inconsistente`) frente a la metateoría aritmética clásica de Kritchman y Raz (donde no pretenden que `Pr` sea `T`). Evaluar `T` sobre la metateoría cambiaría a `PASA`.
+4. **`(F2-Q, C3)` → `FALLO DESCUBIERTO`:** demostrado sobre nuestro modelo testigo `m_F2Q N` (`R 0` universal); no refuta necesariamente toda lectura filosófica posible de Quine (1953) o Williams (2007).
+5. **`(F2-BC, C8)` → `PASA`:** `F2-BC` agrupa dos sub-variantes (Binkley `A5c` temporal y Chow `(‡)` sincrónico). El `PASA` proviene de Chow (`F2BC_chow_modelo_sin_KaKb`); Binkley `A5c` por separado no resuelve `C8` (`F2BC_chow_KT`).
+
+- **Precaución adicional en `(F6-KR, C3)`:** el `PASA` depende de la hipótesis adicional explícita de F4b (`¬Pr_{T,S}(m≠N)` o `(m=N → Pr_{T,S}(m≥N))` + `Con(T,S)`), porque sin ella existe el contramodelo `0 → 1` (`F6KR_contramodelo_sin_hipotesis_extra`); pieza propuesta por Claude que requiere revisión humana independiente.
+
+### 17.7 Separación estricta: probado por máquina vs. interpretado
+
+- **Probado por máquina (`[VERIFICADO: Lean 4 v4.33.1, 146/146 teoremas]` + `scripts/generar_matriz.py`):** cada una de las `116` casillas `PASA`, `FALLO POR DISEÑO` y `FALLO DESCUBIERTO` enlaza con teoremas existentes en `lean/teoremas.txt` sin `sorry`, sin `native_decide` y solo con axiomas estándar; el script comprueba `143` casillas, citas en todos los `FD`, totales `81/14/21/27` y los cálculos exactos de `H6` y robustez `(a)`, `(b)`, `(c)`.
+- **Interpretado (no decidido por máquina; sujeto a F6, auditoría y F8):** (1) la fidelidad filosófica de las formalizaciones (`m_F2Q N` para Quine/Williams, `m_margen N` para Williamson, `m_F3KB_*` para Kripke/Baltag–Smets); (2) la decisión de evaluar `C4` sobre `K` en `F3-KB` y sobre `Pr` interno en `F6-KR`, así como agrupar Binkley y Chow en `F2-BC`; (3) el peso relativo de los criterios `C1–C10b` y la clasificación global `(a)/(b)/(c)` (reservada para F8).
+
+### 17.8 Parada obligatoria antes de F6
+
+- **Hora de cierre F5 (Ecuador, UTC−5):** `2026-12-22 08:26`.
+- **Commits de F5:** `b77603a1` (Paso 0), `cbd2ee68` (Paso 1), `d04e67ff` (Paso 2), `f6d6f7d0` (Paso 3) y commit de cierre (Paso 4 / diario §17 / tablero).
+- **Estado:** F5 completada; **detenido esperando aprobación de Luis** para iniciar **F6 (Abogado del diablo)**.
