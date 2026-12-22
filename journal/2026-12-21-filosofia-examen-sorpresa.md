@@ -1105,3 +1105,50 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 - **Hora de cierre F6 (Ecuador, UTC−5):** `2026-12-22 08:56`.
 - **Commits de F6:** `784a06c5` (Paso 0: `definiciones_f6.md` + apertura §19), `6e27504f` (Pasos 1–3: `Abogado.lean`, `165` teoremas), `dac69445` (Paso 4: `generar_matriz_v3.py` y `matriz_v3.{json,md}`) y commit de cierre (diario §19 y `TABLERO.md`).
 - **Estado:** F6 completada; **detenido esperando aprobación de Luis** (no se inicia **F7**).
+
+---
+
+## 20. Sesión 13 — Fase F6b: Fidelidad textual y análisis principal
+
+- **Fecha y hora de apertura (Ecuador, UTC−5):** `2026-12-22 09:19`.
+- **Aprobación formal de F6 y corrida CI:** F6 aprobada en lo formal por Luis; corrida de GitHub Actions de cierre de F6 **`#51075692159`** (commit `29b735c7`, **`3/3` jobs en verde**: `verificar (isabelle)` `10 s`, `verificar (z3)` `27 s`, `verificar (lean)` `37 s`).
+- **Rama y preservación:** `antigravity/examen-sorpresa` (sin `/swarm`, sin tocar `main`, `README.md`, otras carpetas). **No se editan** el pre-registro congelado `§11` (ni `§§1–19`), `textos/citas.md` ni las matrices archivadas `resultados/matriz_v1.{json,md}`, `resultados/matriz_v2.{json,md}`, `resultados/matriz.{json,md}` y `resultados/matriz_v3.{json,md}`.
+- **Alcance:** auditar la atribución real de `F3-KB`, formalizar en Lean 4 la propuesta efectiva de Baltag & Smets (`F3-BS`), renombrar la variante híbrida a `F3-MIX` (`reconstrucción propia`), construir `resultados/matriz_principal.{json,md}` respetando la regla congelada *antes* de los veredictos (`resultados/traduccion_operativa.md` l. 71), y listar qué puede y qué no puede decir el paper. **Sin clasificación `(a)/(b)/(c)`** (reservada para F8). **Parada obligatoria antes de F7.**
+
+### 20.1 Paso 1 — ¿De quién es `F3-KB`? (auditoría de fuentes primarias)
+
+1. **Marcoci (2010), cap. 3 completo (pp. 37–45 impreso; PDF recuperado vía Wayback Machine de `https://eprints.illc.uva.nl/id/document/1979`, archivo `MoL-2010-18.text.pdf`, offset PDF `+1`; acceso abierto `DIRECTA`):**
+   - **Definición de `Surprise` de Baltag y Smets (§3.3, p. 42 y nota 5):** usan **creencia `B`** (mundos maximales en un orden de plausibilidad), **no** conocimiento `K`.
+     - Cita literal (p. 42): *"To begin with, Baltag and Smets construe the fact that the exam will be a surprise as 'the evening before the exam day, the students will not believe that the exam is tomorrow':"*
+     - Fórmula impresa (p. 42): `Surprise = ⋀_{we ≤ i ≤ fr} (i → [!(⋀_{we ≤ j < fr} ¬j)]¬Bi)` *(nota: errata tipográfica literal `j < fr` en el impreso de Marcoci en lugar de `j < i`; Baltag 2009 slide 47 imprime `j ≤ i − 1`).*
+     - Nota 5 (p. 42): *"Remark that here believe is not a regular Kripke modality, but a modality defined in terms of the maximal worlds in a plausibility ordering. Compare to Gerbrandy who takes 'surprise' to be a K45 (Kripke) modality."*
+   - **Anuncio autorreferencial, política `T` y qué termina creyendo/sabiendo el alumno (pp. 41–43):** el anuncio es `*(NEXT surprise)` (p. 42, n. 6), evaluado frente a `!, ⇑, ↑, MAGM` (`MAGM`, p. 41, n. 4: `[*φ]¬K¬(BEFORE φ) ⇒ [*φ]B(BEFORE φ)`). La política única `T` respetuosa de `MAGM` (p. 43) impone `[T]¬K¬surprise ⇒ [T]Bsurprise`, **pero** se demuestra `K(⋁_{1 ≤ i ≤ 5} i) ⇒ ¬Bsurprise` (p. 43 — **contraparte exacta de nuestro teorema `F3KB_colapso_RM_doxastico`**). Ello fuerza `[T]¬K¬surprise ⇒ [T]FALSE`, es decir **`K¬surprise`**, y produce el orden lineal de plausibilidad **`we ← th ← fr`** (el día más temprano remanente es siempre el más plausible).
+     - Cita literal (p. 43): *"So the student will know the teacher lied, and the exam will not be a surprise, whenever it comes (even on Monday!)."*
+   - **¿Es satisfacible el anuncio? NO (§3.4(1), p. 43):**
+     - Cita literal (p. 43): *"Baltag and Smets' solution imply that after the announcement not only that the students do not believe what the teacher announced, but they actually believe the opposite. Therefore, their solution does not make the announcement satisfiable (they even refer to it as a Moore sentence)."*
+   - **Resumen de evaluación §3.4(1)–(9) (pp. 43–45):** falla `(1)` satisfacibilidad (p. 43), `(2)` ejecutabilidad (p. 43), `(4)` razonamiento de los alumnos (pp. 43–44), `(5)` bajo la lectura de confianza de Sorensen (p. 44: los alumnos aprenden lo opuesto, `K¬surprise`, como en Quine), `(8)` motivación contraintuitiva del profesor (pp. 44–45) y `(9)` variaciones (p. 45: genera una paradoja del mentiroso si los alumnos siempre confían). Cumple `(3)` significado autorreferencial (p. 43) y `(6)` rol de la audiencia (p. 44); `(7)` resulta parcial/remediable (p. 44).
+
+2. **Baltag (2009), *"Surprise! Or How to Avoid Unexpected Exams"* (70 diapositivas abiertas en `https://rmi.tsu.ge/tolo5/Abstracts/Surprise.pdf`, enlazado desde `https://archive.illc.uva.nl/lgc/del/r17-philre.html`; fuente primaria `DIRECTA`):**
+   - **Slide 47:** `surprise = ⋀_{1 ≤ i ≤ 5} (i ⇒ [!¬1] … [!¬(i - 1)] ¬Bi)` (*"the student will still not BELIEVE that the exam is tomorrow"*, con `B` maximal en plausibilidad, slides 10 y 27).
+   - **Slide 48 (*`"surprise is a Moore sentence"`*):** `K(⋁_{1 ≤ i ≤ 5} i) ⇒ ¬Bsurprise`, por inducción hacia atrás desde el viernes.
+   - **Slides 60–65 y 70:** la actualización radical iterada `⇑(surprise)` (o conservadora `↑(surprise)`) converge desde cualquier orden inicial de plausibilidad al **punto fijo negativo lineal único `1 ← 2 ← 3 ← 4 ← 5`**, donde vale `K¬surprise`; aun así, el anuncio altera las creencias (*"Even if known to be false, the announcement can still change one's beliefs"*, slide 70).
+
+3. **Baltag & Smets (2025), *"How to Avoid Unexpected Exams"*, LORI 2025, LNCS 16010, pp. 34–50, DOI `10.1007/978-981-95-2481-5_3`:**
+   - **No se encontró copia abierta y legal.** Verificado directamente en DBLP (`https://dblp.org/rec/conf/lori/BaltagS25.html`: entrada cerrada `[c39]`, sin enlace *unpaywalled*; la cadena `"unpaywalled version"` vista en resúmenes previos correspondía a plantilla genérica oculta de DBLP en registros cerrados) y en OpenAlex API (`https://api.openalex.org/works/doi:10.1007%2F978-981-95-2481-5_3`: `is_oa: false`, `oa_status: "closed"`, `oa_url: null`, `any_repository_has_fulltext: false`). Tanto Springer DOI como `pure.uva.nl` mostraron bloqueos anti-bot/CAPTCHA y **no se eludieron**. En consecuencia, LORI 2025 permanece `[INDIRECTA]`, mientras que Baltag (2009, 70 slides) y Marcoci (2010, cap. 3) quedan como fuentes abiertas **`DIRECTA`**.
+
+4. **Kripke (2011), *"On Two Paradoxes of Knowledge"*, *Philosophical Troubles*, Vol. 1, pp. 27–40+ (PDF abierto leído directamente en `https://ugphilclub.wordpress.com/wp-content/uploads/2013/11/kripke-on-two-paradoxes-of-knowledge.pdf`; lectura `DIRECTA`):**
+   - **Kripke NO propone la mezcla `K/B`.**
+   - Formaliza todo el argumento con conocimiento factivo uniforme `K_i(p)` (`(1)–(8)`, `(1')–(3')`, pp. 30–33; nota 12, p. 40: el conocimiento implica verdad `T`, a diferencia de la creencia).
+   - Defiende explícitamente el principio `KK` (premisa `(10)`, pp. 34–35: *"the fallacy does not lie here at all"*).
+   - Diagnostica la **premisa `(9)` (`K_i(p) → K_j(p)` para `0 ≤ i ≤ j ≤ N`, retención del conocimiento entre días)** como **"the basic fallacy in the argument"** (pp. 35–38): el alumno puede saber el día 0 que habrá examen sorpresa y **perder ese conocimiento** la víspera del último día (o antes si operan reglas institucionales, explicando la acumulación tipo *"heap"*, pp. 37–38).
+   - **Conclusión de atribución:** Kripke (2011) pertenece al mecanismo de **`F3-WS`** (Wright & Sudbury 1977: pérdida de conocimiento / rechazo de `Ret`), **no** a `F3-BS` ni a `F3-MIX`.
+
+5. **Búsqueda de autores que defiendan `F3-MIX` (`B` para recibir el anuncio, `K` para la sorpresa):**
+   - **Ningún autor encontrado.** Marcoci (2010, cap. 4, p. 51) rechaza explícitamente la sorpresa basada en `K` de `S5` (*"surprise cannot be a (S5) knowledge-based phenomenon, but it has to be a belief based one"*); Baltag (2009) usa `B` puro; Kripke (2011) usa `K` factivo puro perdiendo `Ret`; Wright & Sudbury (1977) usan `D^s_t` uniforme; Binkley (1968) usa `J_t` uniforme; Williams (2007) separa la paradoja de creencia justificada (§§III–VI) de la de conocimiento (§§VII–IX); Holliday y Olin tampoco defienden ese híbrido. Por tanto, **`F3-MIX` es estrictamente `reconstrucción propia` (sin autor publicado atribuido)**.
+
+### 20.2 Paso 2 — Desviación fechada de atribución (`2026-12-22`, sin editar `textos/citas.md`)
+
+- Respecto a `F1–F6` y `textos/citas.md` (que **permanece intacto** como registro histórico), se registra la siguiente corrección de atribución:
+  1. **Kripke (2011)** pasa de `F3-KB` a **`F3-WS`** (mismo mecanismo: pérdida de conocimiento / rechazo de `Ret`; lectura `DIRECTA` registrada en este §20 sin editar `textos/citas.md`).
+  2. La propuesta efectiva de **Baltag & Smets** (sorpresa medida con `B`) se crea como fila propia **`F3-BS`** (`DIRECTA` vía Baltag 2009 slides + Marcoci 2010 cap. 3 / `INDIRECTA` respecto a Baltag & Smets LORI 2025).
+  3. La antigua fila **`F3-KB`** (`B` para recibir el anuncio, `K` para la sorpresa) pasa a llamarse **`F3-MIX`**, etiquetada exclusivamente como **`reconstrucción propia` (sin autor publicado)**, retirando toda atribución a Baltag–Smets o Kripke.
