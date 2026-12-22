@@ -944,3 +944,64 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 - **Texto congelado literal de `§11.5 (a)` (Nivel 2):** *"si una única familia consistente obtiene `PASA` en las 11 pruebas (o sin ningún `FALLO POR DISEÑO` ni `FALLO DESCUBIERTO`), o si todas las rivales resultan internamente inconsistentes."*
 - **Lectura estricta sobre `v1` (`13 × 11`):** en `matriz_v1.{json,md}`, la variante **`F3-KB`** (`INDIRECTA — reconstrucción propia`) obtiene **`10 PASA, 0 FALLO POR DISEÑO, 0 FALLO DESCUBIERTO, 1 FUERA DE ALCANCE`**. Por tanto, **`F3-KB` cumple la cláusula `"(o sin ningún FALLO POR DISEÑO ni FALLO DESCUBIERTO)"` de `§11.5 (a)` a nivel de variante** *(precisión: a nivel de familia, `F3` incluye también a `F3-WS`, que acumula `3 F!`, por lo que `F3` completa no queda libre de fallos)*.
 - **Sin clasificación todavía:** conforme al mandato de F5b, no se clasifica aún en `(a)/(b)/(c)` (eso corresponde a F8).
+
+### 18.2 Paso 2 — Una sola vara, separación de filas fusionadas, `C4` con diagonal y 8 teoremas nuevos (`b160b1ff`)
+
+- **Una sola vara (`F3-KB`):** en `v2` todas las pruebas de `F3-KB` se evalúan con la actitud `B` (`KD45`) que recibe el anuncio; `(F3-KB, C4)` pasa de `PASA` (`v1`) a **`FALLO POR DISEÑO`** (`F3KB_modelo_dos_niveles`, `F3KB_B_es_K45_Obs_RM`; Marcoci 2010 pp. 13–15, 18 citando Baltag & Smets 2010 cap. 3 y Kripke 2011 n. 8, `INDIRECTA`). La lectura alternativa **`solo K`** se muestra aparte (no sumada a los totales `15 × 11`): (i) exigiendo `K_0(Anuncio_K)` colapsa (`1 P / 0 FD / 9 F! / 1 FA`, `Bateria_F3KB_soloK_colapso`); (ii) sin exigir `K_0(Anuncio_K)` reproduce exactamente a `F2-Q` (`8 P / 1 FD / 1 F! / 1 FA`).
+- **Filas separadas:**
+  - `F1-KM` → **`F1-KM-D3`** (2 días, `C6 = FA`, `C4 = PASA` con `diag_D3` vía `Bateria_F1KM_D3_C4_consistente`) y **`F1-KM-D5`** (El Conocedor, `C7 = FA`, `C9 = FA`, **`C4 = FALLO POR DISEÑO`** porque `diag_D5 + R1 + T ⊢ ⊥` en `Bateria_F1KM_D5_C4_inconsistente`).
+  - `F2-BC` → **`F2-B`** (Binkley `A5c`, `C8 = FALLO DESCUBIERTO` vía `F2BC_chow_KT`) y **`F2-C`** (Chow `(‡)`, vara `K_a ∧ K_b` sin `K_a K_b`, con `m_chow_fuerte` único en `S5` para `C1–C5, C8`, `C6 = F!`, `C7 = F!` vía `Bateria_F2C_C7_baraja_imposible` y `C9 = F!` vía `Bateria_F2C_C9_condicional_imposible`).
+- **`C4` revisada con diagonal en `F1-FB`:** `Bateria_F1FB_C4_consistente` prueba en un modelo `S5` de 1 mundo (`E_0 = True, S = False`) que `rR1KT + diag_FB + E_unico_f` es consistente (`C4` sigue `PASA`; solo se refuta `S`).
+- **Columna aparte `PASA CONDICIONADO` (sin crear quinto veredicto):** `(F6-KR, C3)` conserva el veredicto congelado `PASA` y lleva la columna aparte **`Condición: PASA CONDICIONADO`** por requerir la hipótesis adicional explícita de F4b (`¬Pr_{T,S}(m≠N)` o `(m=N → Pr_{T,S}(m≥N))` + `Con(T,S)`).
+- **Auditoría de los `154/154` teoremas (`Bateria.lean`, `+8`, `0` errores, `0` advertencias, `0` `sorry`, `0` `native_decide`):**
+  - Sin axiomas (`[]`): **`21`** (nuevos sin axiomas: `Bateria_F1KM_D5_C4_inconsistente`, `Bateria_F2C_C7_baraja_imposible`, `Bateria_F2C_C9_condicional_imposible`).
+  - Solo `[propext]`: **`11`** (nuevo: `Bateria_F2C_chow_fuerte`).
+  - `[Quot.sound, propext]`: **`40`** (nuevo: `Bateria_F4TOP_soloNdias_C9_vacio`).
+  - `[Classical.choice, Quot.sound, propext]`: **`82`** (nuevos: `Bateria_F1KM_D3_C4_consistente`, `Bateria_F1FB_C4_consistente`, `Bateria_F3KB_soloK_colapso`).
+  - Los 4 teoremas constructivos de `F7-RAM` en `Bateria.lean` siguen sin `Classical.choice` (`C3, C5, C9`: `[propext]`; `C6`: `[]`).
+
+### 18.3 Paso 3 — Coherencia de testigos en `C1–C5` y lectura `F4-TOP (solo N días)`
+
+- **Coherencia de testigos (`resultados/matriz_v2.md` §3):** `F2-C` usa **un único modelo** (`m_chow_fuerte`) para `C1–C5` y `C8`; `F2-Q`, `F2-B`, `F3-WS`, `F4-PAL`, `F5-KK`, `F6-DZ` y `F1-HM` (`C1–C4`) usan **una misma familia parametrizada en `N`**; `F3-KB` usa `m_F3KB_dos_niveles N` en `C1–C5` (y cambia a `m_F3KB_derrota N` en `C9`); `F6-KR` usa `V_KR_bloqueo` en `C1, C2, C5` (`C3` sintáctico condicionado, `C4` es `GL + T ⊢ ⊥`). **No** comparten un solo modelo `F4-TOP` (múltiples espacios, ninguno es `N` días) ni `F7-RAM` (`M_SEP3`, `M_antes_RAM`, `M_inf` y `M_SEP3_cond`).
+- **Lectura `F4-TOP (solo N días)` (`baseDias N hN`):** `Bateria_F4TOP_soloNdias_C9_vacio` prueba `d_∞(E) = ∅` para todo `E ⊆ Fin N`. En esa lectura aparte, `F4-TOP` cae de **`7 P / 0 FD / 2 F! / 2 FA`** a **`1 P / 0 FD / 7 F! / 3 FA`** (solo pasa `C4`) y sale de las variantes consistentes (`11` consistentes en `v2`, `9` sin `INDIRECTA`).
+
+### 18.4 Paso 4 — Comparación estricta (`FA` no es fallo) y `C10b` estructural (`36d28f83`)
+
+- **Verificación del recálculo de Claude sobre `v1` (`13 × 11`):** **COINCIDE EXACTAMENTE (`True`)**:
+  - `26` pares estrictos incomparables (`P` frente a `FD`/`F!`, sin contar `FA`).
+  - `6` sobreviven a quitar cualquier 1 prueba `C`: `F2-Q` con `F2-BC`, `F3-WS`, `F4-TOP`, `F5-KK`, `F6-KR` y `F7-RAM`.
+  - Sin `INDIRECTA` en `v1`: `0` sin fallos (`§11.5a`), `23` pares, `5` sobreviven LOO.
+- **Matriz principal `v2` (`15 × 11 = 165` casillas; `85 P / 20 FD / 25 F! / 35 FA`; `LEAN` = `110`, `LEAN+TEXTO` = `20`, `TEXTO` = `35`, `ARGUMENTO` = `0`):**
+
+| Escenario (`v2`) | Variantes | Consistentes | `0 FD, 0 F!` (`§11.5a`) | Pares incomp. | Sobreviven LOO criterios |
+|---|---|---|---|---|---|
+| Base `v2` (`F3-KB` vara `B`, `F4-TOP` general) | 15 | 12 | ninguna | **43** | **7** (`F2-Q` con `F2-B, F2-C, F3-WS, F4-TOP, F5-KK, F6-KR, F7-RAM`) |
+| Sin `INDIRECTA` (`F3-KB`, `F5-KK`) | 13 | 10 | ninguna | **31** | **6** (los mismos sin `F5-KK`) |
+| Sin casilla `(F6-KR, C3)` (`PASA CONDICIONADO` → `FA`) | 15 | 12 | ninguna | **42** | **6** (los mismos sin `F6-KR`) |
+| Sin `(F6-KR, C3)` y sin `INDIRECTA` | 13 | 10 | ninguna | **30** | **5** |
+| Con `F4-TOP (solo N días)` | 15 | 11 | ninguna | **37** | **6** (los mismos sin `F4-TOP`) |
+| Con `F4-TOP (solo N días)` y sin `INDIRECTA` | 13 | 9 | ninguna | **26** | **5** |
+| Sin `F2-Q` y sin `INDIRECTA` | 12 | 9 | ninguna | **23** | **0** |
+
+- ***Leave-one-criterion-out* en `v2`:** solo dos eliminaciones dejan una variante sin fallos en `v2` (`sin C3` → `F6-DZ`, incluso sin `INDIRECTA`; `sin C4` → `F3-KB`, solo con `INDIRECTA`). En `sin C10b`, nadie queda sin fallos y siguen los `43` pares (`31` sin `INDIRECTA`).
+- ***Leave-one-variant-out* en `v2` (detalle en `resultados/matriz_v2.md` §4.4):** al quitar cualquier variante distinta de `F2-Q` quedan `33–39` pares base y `6–7` pares fijos que sobreviven a todo LOO. **Al quitar `F2-Q`** siguen quedando **`33`** pares base (`23` sin `INDIRECTA`) y al menos **`20`** bajo cualquier eliminación de 1 criterio, pero **`0`** pares concretos sobreviven simultáneamente a las 11 eliminaciones.
+- **Declaración estructural sobre `"ninguna pasa las 11"`:** `C10b` (topología evidencial infinita) solo es expresable en `F4-TOP`, que a su vez es `FA` en `C8` y `C10a`. Por tanto, `"0 pasan las 11"` es **en parte estructural**; la cláusula no trivial es `§11.5 (a)` (`0 FD` y `0 F!`).
+
+### 18.5 Paso 5 — Decisión de `H6` en `v1` y en `v2` por separado, y qué cambia vs. qué se mantiene
+
+- **`H6` en `v1` (`13 × 11`):** ninguna variante pasa las 11 (artefacto estructural de `C10b`); `26` pares estrictos incomparables (`6` sobreviven LOO). **Salvedad de `§11.5 (a)`:** `F3-KB` (`INDIRECTA`) obtiene `10 P / 0 FD / 0 F! / 1 FA` y cumple esa cláusula a nivel de variante (no como familia completa `F3`, ni sin `INDIRECTA`).
+- **`H6` en `v2` (`15 × 11`):** **CONFIRMADA** en la cláusula sustantiva (`0` variantes pasan las 11 **y** `0` variantes quedan con `0 FD, 0 F!`, tanto con `INDIRECTA` como sin `INDIRECTA`, y también sin `(F6-KR, C3)` o con `F4-TOP solo N días`); `43` pares estrictos incomparables (`31` sin `INDIRECTA`), `7` sobreviven a todo LOO (`6` sin `INDIRECTA`, `5` además sin `(F6-KR, C3)`).
+- **Qué cambia entre `v1` y `v2`:** (1) `13 × 11 = 143` → `15 × 11 = 165` al separar `D3`/`D5` y `F2-B`/`F2-C`; (2) `§11.5 (a)`: `['F3-KB']` en `v1` → `[]` en `v2` (vara `B` en `C4`); (3) `(F1-KM-D5, C4)`: `P` → `FD`; (4) `(F2-B, C8)`: `P` → `F!` mientras `F2-C` pasa `C1–C5, C8` y falla `C7, C9`; (5) pares estrictos: `26` (`6` LOO) → `43` (`7` LOO); (6) `F4-TOP (solo N días)` explicitado (`1 P / 0 FD / 7 F! / 3 FA`); (7) `(F6-KR, C3)` marcado aparte `PASA CONDICIONADO`.
+- **Qué se mantiene entre `v1` y `v2`:** (1) `0` variantes pasan las 11 (en parte por `C10b`); (2) sin `INDIRECTA`, `0` variantes quedan con `0 FD, 0 F!` y `0` alcanzan `10/10` en LOO; (3) `100 %` de `P`, `FD` y `F!` con respaldo Lean (`0` solo `ARGUMENTO`); (4) los pares que resisten todo LOO se anclan por entero en `F2-Q`; (5) fallos `C6` y asimetría `F4-TOP` (`C10b` vs. `C6–C7`); (6) los 3 niveles de `(F7-RAM, C4)` y el contraste `GL + T ⊢ ⊥` de `F6-KR`.
+- **Sin clasificación `(a)/(b)/(c)` todavía:** reservada para F8.
+
+### 18.6 Separación estricta: probado por máquina vs. interpretado
+
+- **Probado por máquina (`[VERIFICADO: Lean 4 v4.33.1, 154/154 teoremas]` + `scripts/generar_matriz.py`):** los 8 teoremas nuevos de F5b (incluidos `diag_D5 + R1 + T ⊢ ⊥` sin axiomas, consistencia de `diag_D3`/`diag_FB` con `rR1KT`, `Bateria_F3KB_soloK_colapso`, `m_chow_fuerte`, imposibilidades `C7`/`C9` en `F2-C` y `Bateria_F4TOP_soloNdias_C9_vacio`), las `165` casillas (`130` con respaldo Lean + `35` `FA`), la identidad byte a byte de `matriz_v1.{json,md}`, el recálculo exacto `26/6` en `v1` y los conteos `43/7`, `31/6`, `42/6`, `37/6`, `33/0` en `v2`.
+- **Interpretado (no decidido por máquina; sujeto a F6, auditoría y F8):** las decisiones metodológicas post-hoc propuestas por Claude (evaluar `F3-KB` con vara `B`, incluir `diag_D5` en `C4`, separar `F2-B`/`F2-C` y `D3`/`D5`, marcar `PASA CONDICIONADO`), la fidelidad filosófica de las reconstrucciones `INDIRECTA` (`F3-KB`, `F5-KK`) y la clasificación global `(a)/(b)/(c)`.
+
+### 18.7 Parada obligatoria antes de F6
+
+- **Hora de cierre F5b (Ecuador, UTC−5):** `2026-12-22 08:40`.
+- **Commits de F5b:** `09759630` (Paso 1), `b160b1ff` (Paso 2), `36d28f83` (Pasos 2–5: generador y `matriz_v2`) y commit de cierre (diario §18 y tablero).
+- **Estado:** F5b completada; **detenido esperando aprobación de Luis** (no se inicia **F6**).
