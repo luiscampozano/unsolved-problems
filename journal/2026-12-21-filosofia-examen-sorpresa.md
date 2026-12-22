@@ -565,3 +565,42 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
 
 - **No presentado como resultado principal:** la formalización extensional de `H1b` sobre `P(W)` realizada en F3a tiene carácter estrictamente exploratorio (en `P(W)` basta `R1_Pr`). La demostración sintáctica general con `K_Pr` y `4_Pr` (Fitch 1964 / Breitner 2016) se realizará en **F4**.
 - **Parada obligatoria:** F3b completada (commit y corrida CI registrados en `TABLERO.md`); esperando aprobación de Luis para iniciar **F4 (Formalización de las 7 familias de soluciones)**.
+
+---
+
+## 14. Sesión 7 — Fase F4a: Familias 2, 3 y 4-PAL en Lean 4
+
+- **Fecha y hora (Ecuador, UTC−5):** `2026-12-21 21:57`.
+- **Cierre de F3b en CI (aprobado por Luis):** commit **`a19a35ac`**, corrida de GitHub Actions **`50940798918`** (workflow `filosofia-examen-sorpresa`) completada con **3/3 trabajos en verde**: `verificar (lean)` (`29 s`), `verificar (z3)` (`29 s`) y `verificar (isabelle)` (`9 s`, omitido automáticamente sin `*.thy`).
+- **Archivos nuevos en Lean 4 (reutilizando `SurpriseExam.Nucleo` y `SurpriseExam.Contramodelos`):**
+  - `problems/philosophy-surprise-exam/lean/SurpriseExam/Familia2.lean` (`11` teoremas: `F2-Q` y `F2-BC`).
+  - `problems/philosophy-surprise-exam/lean/SurpriseExam/Familia3.lean` (`9` teoremas: `F3-WS` y `F3-KB`).
+  - `problems/philosophy-surprise-exam/lean/SurpriseExam/Familia4PAL.lean` (`9` teoremas: `F4-PAL`).
+  - Actualizados `SurpriseExam.lean` y `teoremas.txt` (`26 + 29 = 55` teoremas).
+
+### 14.1 Resumen verificado por variante (`[VERIFICADO: Lean 4 v4.33.1, 55/55 teoremas, sin sorry, sin native_decide, solo axiomas estándar]`)
+
+| Variante | Texto citado (autor, obra, pág./secc.) | Marca de fidelidad | Premisa / regla que abandona | Modelo explícito verificado | Qué se pierde / coste certificado en Lean 4 |
+|---|---|---|---|---|---|
+| **`F2-Q`** (Quine / Williams) | Williams 2007 (§§II, VIII, X); K&M 1960 (pp. 80–82); W&S 1977 (pp. 48–49); Quine 1953 (pp. 65–66) | `DIRECTA` (Williams, K&M, W&S) / `INDIRECTA` (Quine 1953) | Solo `K_Anuncio` (`K_0(E ∧ S)`) | `m_F2Q N` (`F2Q_modelo_S5`, `∀ N ≥ 1`): marco `S5` completo (`T, D, B, KK`), `Obs` y `Ret` globales, sorpresa en todo día incluido `N − 1` | Si el alumno sabe aunque sea `E_exacto` (`K_E`, p. ej. baraja de Ayer / sobre sellado `C7`), el último día deja de ser sorpresa (`F2Q_coste_KE_ultimo_dia`, `F2Q_coste_KE_n1`); incluso reteniendo `K_E`, `¬K_0 S` (`F2Q_coste_KE_sin_KS`) |
+| **`F2-BC`** (Binkley `A5b`/`A5c` y Chow `(‡)`) | Binkley 1968 (pp. 129–135: `A1–A4, A5a–c`, pp. 130, 134–135); Chow 1998 (§3, pp. 7–9, `(‡)`); Sorensen 1982 (pp. 359–360) | `DIRECTA` | `A5a` (`Ret`) y `A5b` (`Ret_ant`), sustituidas por `A5c` (`J_r P → ¬J_r ¬J_t P`, correspondencia `F2BC_A5c_correspondencia`); en Chow `(‡)`, `K_a K_b (‡)` | `m_sin_Ret N` (`F2BC_binkley_A5c_modelo`, `∀ N ≥ 2`: `T, D, Obs, KK, A5c_global, K_Anuncio`); `m_chow_sin_KaKb` (`F2BC_chow_modelo_sin_KaKb`: `(‡)` y `K_b (‡)` verdaderos) | En `N = 1` (`C6`), `A5c_global` es vacua pero `K_Anuncio` sigue cayendo con `D + KK` (`F2BC_binkley_A5c_falla_n1`). En `Modelo2A` sincrónico (`C8`), `K_a K_b (‡)` es imposible en `KT` sin `Ret` ni `KK` (`F2BC_chow_KT`). Con `A5b`, `¬K_Anuncio` (`F2BC_binkley_A5b_niega_KAnuncio`) |
+| **`F3-WS`** (Wright & Sudbury) | Wright & Sudbury 1977 (§III pp. 43–49, §V pp. 53–57, pp. 53–54); Chihara 1985 (vía Marcoci 2010, pp. 14–15) | `DIRECTA` (W&S) / `INDIRECTA` (Chihara) | `d(iv)` (`Ret`) y `d(vii)` (`Ret_ant`) | `m_sin_Ret N` en `w = 1` (`F3WS_modelo_perdida`, `∀ N ≥ 2`): cumple `d(i), d(ii), d(iii), d(v), d(vi)` y pierde `K_1(Anuncio)` al pasar de `t = 0` a `t = 1` | Pérdida forzada del conocimiento de `S` y `Anuncio` en la víspera del último día (`F3WS_perdida_conocimiento_ultimo_dia`). Si se repone `Ret` (garantía de Chihara `C10a`), vuelve `False` (`F3WS_coste_chihara_C10a`); en `N = 1` (`C6`) también cae (`F3WS_coste_n1_C6`) |
+| **`F3-KB`** (Kripke / Baltag–Smets) | Marcoci 2010 (pp. 13–15, 18, citando Kripke 2011 n. 8 y Baltag & Smets 2010 cap. 3); resumen OUP de Kripke 2011 | **`INDIRECTA — reconstrucción propia a partir de fuente secundaria`** | Factividad de la creencia inicial (`B_0` en vez de `K_0`; `¬T_B`) y `K_0(E ∧ S_K)` | `m_F3KB_dos_niveles N` (`F3KB_modelo_dos_niveles`, `∀ N ≥ 1`: `K` es `S5+Obs+Ret` y `B` es `KD45+Obs+RM` por `F3KB_K_es_S5_Obs_Ret` y `F3KB_B_es_K45_Obs_RM`); `m_F3KB_derrota N` (`F3KB_modelo_derrota`, `∀ N ≥ 2`: evidencia derrota `B_{N−1} E`) | `B` no es factiva (`¬T_B`) y falla `K_0(E ∧ S_K)`. Además, si la sorpresa se lee doxásticamente (`S_B`) sobre cualquier modelo con orden fijo `rank` (monotonía racional AGM), `B_0(E ∧ S_B)` vuelve a colapsar para todo `N ≥ 1` (`F3KB_colapso_RM_doxastico`) |
+| **`F4-PAL`** (Gerbrandy) | Baltag et al. KR 2022 (§4, pp. 38–39, reconstrucción de Gerbrandy 2007); Marcoci 2010 (cap. 3, p. 37); Gerbrandy 2007 | `DIRECTA` (Baltag et al., Marcoci) / `INDIRECTA` (Gerbrandy 2007) | `Éxito` (persistencia post-anuncio `[SURPRISE]SURPRISE`) | `paso_PAL (X_inicial N)` (`F4PAL_una_actualizacion`, `∀ N ≥ 1`: sobreviven `w < N − 1`; puente a `Nucleo.Modelo` en `F4PAL_puente_Nucleo`). Para `N ≥ 2` cumple consistencia e informatividad en 1 paso (`F4PAL_consistente_e_informativo_ge2`) | Falla `Éxito` / `C5` en el nuevo último día `N − 2` (`F4PAL_fallo_exito_C5`); en `N = 2` todo sobreviviente refuta `SURPRISE` (`F4PAL_n2_mooreano`); iterar `N` veces vacía el modelo (`F4PAL_iteracion_exacta`, `F4PAL_extincion` — **certifica `H3`**); en `N = 1` (`C6`) una sola actualización vacía el modelo (`F4PAL_fallo_n1_C6`) |
+
+### 14.2 Cotejo frente a F2 y desviación fechada
+
+- **Hipótesis `H3` (`F4-PAL`):** confirmada por máquina en Lean 4 para todo `N ≥ 1` (`F4PAL_una_actualizacion`, `F4PAL_iteracion_exacta`, `F4PAL_extincion`).
+- **Desviación fechada (`2026-12-21`):** en `textos/citas.md` línea 71, la equivalencia abreviada de Gerbrandy omitía repetir el antecedente `(∧_{j<i} ¬p_j) →` al aplicar el axioma de reducción PAL `[φ]¬Kψ ↔ (φ → ¬K(φ → ψ))`. En `Familia4PAL.lean` se formaliza la forma exacta `SURPRISE_PAL_reducida` conservando `no_antes i w` y se demuestra `F4PAL_equivalencia_reduccion`. No se edita `textos/citas.md` para preservar la versión congelada en F2.
+
+### 14.3 Auditoría de limpieza y axiomas
+
+- **`lake build`:** `Build completed successfully (9 jobs)`, `0` errores, `0` advertencias.
+- **Guardias:** `grep -rn --include='*.lean' -w sorry` → `0` coincidencias; `grep -rn --include='*.lean' -w native_decide` → `0` coincidencias.
+- **`#print axioms` (`55/55` teoremas de `teoremas.txt`):**
+  - Sin axiomas (`4`): `prueba_trivial`, `F2BC_chow_KT`, `F3KB_K_es_S5_Obs_Ret`, `F3KB_B_es_K45_Obs_RM`.
+  - `[propext]` (`3`): `cm_sin_T_D_S`, `cm_sin_T_D_E`, `F2BC_chow_modelo_sin_KaKb`.
+  - `[propext, Quot.sound]` (`11`): `choque_n1_T`, `cm_sin_Obs`, `cm_regimen_local`, `cm_sin_KK`, `cm_n1_M3_Cierre_D_E_KAnuncio`, `cm_n1_M2_Cierre_D_S_KAnuncio`, `F2Q_modelo_S5`, `F2Q_coste_KE_ultimo_dia`, `F2Q_coste_KE_n1`, `F3WS_perdida_conocimiento_ultimo_dia`, `F3WS_coste_n1_C6`.
+  - `[propext, Classical.choice, Quot.sound]` (`37`): los `37` teoremas restantes.
+- **Parada obligatoria:** F4a completada (commit y corrida CI en `TABLERO.md`); esperando aprobación de Luis para iniciar **F4b (Familia 1 y `F6-KR`, con la prueba sintáctica de `H1b` con `K_Pr` y `4_Pr`)**.
+
