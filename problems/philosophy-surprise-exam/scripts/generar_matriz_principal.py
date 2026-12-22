@@ -57,10 +57,12 @@ VALID_BACKING = {"LEAN", "LEAN+TEXTO", "TEXTO", "ARGUMENTO"}
 FAILS = {FD, F_DISC}
 SHORT = {P: "P", FD: "FD", F_DISC: "F!", FA: "FA"}
 
+NUC = "SurpriseExam.Nucleo."
 F3 = "SurpriseExam.Familia3."
 F4T = "SurpriseExam.Familia4TOP."
 BAT = "SurpriseExam.Bateria."
 F6B = "SurpriseExam.FidelidadF6b."
+DF9B = "SurpriseExam.DiagnosticoF9b."
 
 FAMILIES_ORDER = ["F1", "F2", "F3", "F4", "F5", "F6", "F7"]
 
@@ -109,8 +111,8 @@ def build_f3_bs_row() -> dict[str, dict]:
         "C3": cell(
             P, "LEAN",
             [F6B + "F3BS_punto_fijo_lineal"],
-            "Operador B_0 en m_BS_lineal N (∀ N ≥ 2)",
-            "En m_BS_lineal N (N ≥ 2), R_B 0 restringe estrictamente {0..N−1} a {0}, aprendiendo B_0 E_0 ∧ K ¬S_B (Baltag 2009 slide 70; traduccion_operativa.md l. 59). Nota de sensibilidad: si C3 exige supervivencia del anuncio, C3 sería FD (no altera consistencia ni pares porque F3-BS es inconsistente en C1/C2).",
+            "Operador B_0 en m_BS_lineal N (∀ N ≥ 2; fila añadida en F6b, posterior al congelamiento de traduccion_operativa.md)",
+            "En m_BS_lineal N (N ≥ 2), R_B 0 restringe estrictamente {0..N−1} a {0}, aprendiendo B_0 E_0 ∧ K ¬S_B (Baltag 2009 slide 70; traduccion_operativa.md l. 59). Aviso H5 (F9b): F3-BS se creó en F6b (después de congelar traduccion_operativa.md); se mantiene P y se muestra sensibilidad con C3 = FD en la tabla H2–H8 (no altera consistencia ni pares porque F3-BS es inconsistente en C1/C2).",
         ),
         "C4": cell(
             P, "LEAN",
@@ -151,11 +153,9 @@ def build_f3_bs_row() -> dict[str, dict]:
             "ModeloPlaus W N (∀ N ≥ 1, con a lo sumo un examen por mundo)",
             "En todo ModeloPlaus W N (∀ N ≥ 1, con a lo sumo un examen por mundo), B_0(E → S_cond_B) fuerza B_0(¬E_exacto) e impide E_exacto ∧ AnuncioCond_B.",
         ),
-        "C10a": cell(
-            F_DISC, "LEAN",
-            [F3 + "F3KB_colapso_RM_doxastico", F6B + "F3BS_punto_fijo_lineal"],
-            "ModeloPlaus W N (Ret_K global) y m_BS_lineal N (¬Ret_B para N ≥ 2)",
-            "Aunque K cumple Ret_global, B_0(Anuncio_B) es imposible en todo ModeloPlaus W N y en m_BS_lineal N (N ≥ 2) también falla Ret_B.",
+        "C10a": fa_cell(
+            "Regla H4 (F9b), análoga a F4-PAL/C10a (traduccion_operativa.md l. 169): evita duplicar el fallo de C1 (FD), ya que B_0(E ∧ S_B) colapsa en todo ModeloPlaus W N (F3KB_colapso_RM_doxastico) aun cuando K cumple Ret_global. Nota: en m_BS_lineal N (N ≥ 2) sí falla Ret_B (F3BS_punto_fijo_lineal).",
+            "ModeloPlaus W N (no duplicación de C1 = FD; ver traduccion_operativa.md l. 169)",
         ),
         "C10b": fa_cell(
             "Horizonte temporal finito Fin N y plausibilidad en Nat, sin topología evidencial ni d_∞.",
@@ -212,7 +212,38 @@ def build_principal(v2_data: dict) -> tuple[list[dict], dict[str, dict[str, dict
                 "Kripke (2011, pp. 30–40, rechazo de premisa (9) / retención)"
             )
         vars_out.append(entry)
-        matrix_out[vid] = copy.deepcopy(v2_matrix[vid])
+        row_copy = copy.deepcopy(v2_matrix[vid])
+        if vid == "F3-WS":
+            # H2 (F9b): rechazo explícito de Ret / d(iv) / premisa (9) -> FALLO POR DISEÑO
+            row_copy["C10a"] = cell(
+                FD, "LEAN+TEXTO",
+                [F3 + "F3WS_coste_chihara_C10a"],
+                "Variante F3-WS bajo Ret_global externo",
+                "Corrección H2 (F9b): Wright & Sudbury y Kripke rechazan explícitamente la retención (d(iv) / premisa (9)), por lo que imponer Ret_global produce FALLO POR DISEÑO (no descubierto).",
+                "Wright & Sudbury (1977), pp. 53, 56 ('So it appears that the invalid d(iv) is indeed the crux of the puzzle'; 'derivable from what is given only by recourse to a rule, d(iv), which is invalid for this interpretation of the D-operators.'); Kripke (2011), pp. 35–38 (rechazo explícito de la premisa (9) de retención, 'the basic fallacy in the argument').",
+            )
+        elif vid == "F2-B":
+            # H3 (F9b): citar choque_general_D (acorde con KD4 de Binkley), no el teorema con T
+            row_copy["C10a"] = cell(
+                F_DISC, "LEAN",
+                [NUC + "choque_general_D"],
+                "Variante F2-B (A5c, marco KD4: D + KK + Obs) con Ret_global impuesto",
+                "Corrección H3 (F9b): se cita Nucleo.choque_general_D (acorde con D en KD4 de Binkley, sin requerir T); exigir Ret_global junto con Obs, KK, D y K_0 Anuncio produce contradicción.",
+            )
+        elif vid == "F2-Q":
+            # H6 (F9b): mantener F! por regla congelada (traduccion_operativa.md l. 58), acotado a m_F2Q N
+            row_copy["C3"] = cell(
+                F_DISC, "LEAN",
+                [
+                    BAT + "Bateria_F2Q_C3_mF2Q_no_reduce",
+                    DF9B + "DiagF9b_F2Q_mQ2_reduce",
+                    "SurpriseExam.Familia2.F2Q_coste_KE_ultimo_dia",
+                    "SurpriseExam.Familia2.F2Q_coste_KE_n1",
+                ],
+                "Modelo testigo m_F2Q N (regla congelada traduccion_operativa.md l. 58); NO es imposibilidad general de la variante F2-Q",
+                "En m_F2Q N, R 0 es universal sobre Fin (N+1): no elimina ningún mundo (tampoco wnone). Si se añade K_0 E, colapsan el último día y N = 1. Aviso H6 (F9b): mQ2_F9b (DiagF9b_F2Q_mQ2_reduce) sí descarta el día 1 (¬R 0 0 1) con sorpresa no trivial (¬S 1), pero sigue sin descartar wnone = 2 (R 0 0 2) y falla K_0 E. Los 7 pares LOO bajan a 0 si esta casilla pasa a FA o PASA.",
+            )
+        matrix_out[vid] = row_copy
 
         if vid == "F3-WS":
             vars_out.append({
@@ -531,6 +562,69 @@ def analyze_scenario(name: str, matrix: dict[str, dict[str, dict]], var_ids: lis
     }
 
 
+def compute_audit_sensitivity(matrix: dict[str, dict[str, dict]], vars_list: list[dict],
+                              crit_ids: list[str]) -> list[dict]:
+    fam_map = {v["id"]: v["familia"] for v in vars_list}
+    ids_16 = [v["id"] for v in vars_list]
+    ids_15 = [v["id"] for v in vars_list if v["id"] != "F3-MIX"]
+
+    def run_case(label: str, changes: list[tuple[str, str, str]]) -> dict:
+        m = copy.deepcopy(matrix)
+        for vid, cid, ver in changes:
+            m[vid][cid] = copy.deepcopy(m[vid][cid])
+            m[vid][cid]["veredicto"] = ver
+
+        def summarize(ids: list[str]) -> dict:
+            cons = [v for v in ids if is_consistent(m, v, crit_ids, False)]
+            fams_cons = sorted({fam_map[v] for v in cons})
+            total_fam_pairs = len(fams_cons) * (len(fams_cons) - 1) // 2
+            pairs = [
+                (a, b) for a, b in itertools.combinations(cons, 2)
+                if strict_incomparable(m, a, b, crit_ids, False)
+            ]
+            interfam_pairs = [(a, b) for a, b in pairs if fam_map[a] != fam_map[b]]
+            surviving = set(pairs)
+            for drop_c in crit_ids:
+                sub_c = [c for c in crit_ids if c != drop_c]
+                surviving &= {
+                    (a, b) for a, b in itertools.combinations(cons, 2)
+                    if strict_incomparable(m, a, b, sub_c, False)
+                }
+            surv_interfam = [p for p in surviving if fam_map[p[0]] != fam_map[p[1]]]
+            fp = {tuple(sorted((fam_map[a], fam_map[b]))) for a, b in interfam_pairs}
+            clean = [v for v in cons if has_no_fails(m, v, crit_ids, False)]
+            return {
+                "n_consistentes": len(cons),
+                "n_pares": len(pairs),
+                "n_pares_interfamilia": len(interfam_pairs),
+                "n_sobreviven_loo": len(surviving),
+                "n_sobreviven_loo_interfamilia": len(surv_interfam),
+                "n_pares_familias": len(fp),
+                "total_pares_familias": total_fam_pairs,
+                "sin_fallos": clean,
+            }
+
+        return {
+            "escenario": label,
+            "con_f3mix_16": summarize(ids_16),
+            "sin_f3mix_15": summarize(ids_15),
+        }
+
+    h5_h8 = [
+        ("F3-BS", "C3", FD),
+        ("F1-HM", "C5", FD),
+        ("F4-TOP", "C6", FD),
+        ("F4-TOP", "C7", FD),
+    ]
+    return [
+        run_case("Base corregida F9b (`H2, H3, H4`)", []),
+        run_case("`+ H5 (F3-BS/C3=FD) + H8 (F1-HM/C5=FD, F4-TOP/C6–C7=FD)`", h5_h8),
+        run_case("`+ H5 + H8 + F6-KR/C4=FA`", h5_h8 + [("F6-KR", "C4", FA)]),
+        run_case("`H6: F2-Q/C3=FA` (desde base F9b)", [("F2-Q", "C3", FA)]),
+        run_case("`H6: F2-Q/C3=PASA` (desde base F9b)", [("F2-Q", "C3", P)]),
+    ]
+
+
 def fmt_cell(c: dict) -> str:
     s = SHORT[c["veredicto"]]
     if c.get("condicion") == "PASA CONDICIONADO":
@@ -551,24 +645,34 @@ def render_md(data: dict) -> str:
     br = data["totales"]["por_respaldo"]
     lines: list[str] = []
 
-    lines.append("# Matriz principal certificada (`16 × 11`, Fase F6b — fidelidad textual)")
+    lines.append("# Matriz principal certificada (`16 × 11`, Fase F6b + correcciones F9b)")
     lines.append("")
     lines.append("- **Rama:** `antigravity/examen-sorpresa`.")
     lines.append("- **Regla anti-sesgo (por qué esta es la matriz principal):** `resultados/traduccion_operativa.md` (congelada **antes** de asignar veredictos, línea 71) evalúa `C4` de `M1-Plaus` sobre `K` (`S5`). El cambio a `B` (`KD45`) en `v2` se decidió *después* de ver `v1` y fue propuesto por la sesión coordinadora (Claude). Por tanto:")
-    lines.append("  - **`matriz_principal.{json,md}`** es **`v1` corregida solo en errores objetivos**: `(F1-KM-D5, C4) = FD`, separación de filas fusionadas (`F1-KM → D3/D5`, `F2-BC → F2-B/F2-C`) y corrección de atribución de F6b.")
+    lines.append("  - **`matriz_principal.{json,md}`** es **`v1` corregida solo en errores objetivos**: `(F1-KM-D5, C4) = FD`, separación de filas fusionadas (`F1-KM → D3/D5`, `F2-BC → F2-B/F2-C`), corrección de atribución de F6b y desviación fechada de F9b (`2026-12-22`: `H2`, `H3`, `H4` más notas `H5`, `H6` y tabla `H8`).")
     lines.append("  - **`matriz_v2.{json,md}`** (vara `B` post-hoc en `C4`) y **`matriz_v3.{json,md}`** (abogado del diablo `+` y `CARTERA SOLO '+'`) se conservan intactas como **análisis de sensibilidad secundarios**.")
-    lines.append("- **Teoremas verificados en Lean 4:** `168/168` (`lean/teoremas.txt`; `+3` en `FidelidadF6b.lean`).")
+    lines.append(f"- **Teoremas verificados en Lean 4:** `{data['n_teoremas_leidos']}/{data['n_teoremas_leidos']}` (`lean/teoremas.txt`).")
     lines.append("- **Leyenda:** `P` = `PASA`, `FD` = `FALLO POR DISEÑO`, `F!` = `FALLO DESCUBIERTO`, `FA` = `FUERA DE ALCANCE`, `P*` = `PASA` con columna aparte `Condición: PASA CONDICIONADO` (`(F6-KR, C3)`).")
     lines.append(f"- **Totales globales (`16 × 11 = {data['totales']['total_casillas']}` casillas):** **`{gt[P]} P / {gt[FD]} FD / {gt[F_DISC]} F! / {gt[FA]} FA`** (`LEAN`: `{br.get('LEAN', 0)}`, `LEAN+TEXTO`: `{br.get('LEAN+TEXTO', 0)}`, `TEXTO`: `{br.get('TEXTO', 0)}`, `ARGUMENTO`: `{br.get('ARGUMENTO', 0)}`).")
     lines.append("")
 
-    lines.append("## 1. Correcciones de atribución aplicadas en F6b (sin editar `textos/citas.md`)")
+    lines.append("## 1. Correcciones de atribución (F6b) y desviación fechada F9b (sin editar `textos/citas.md`)")
     lines.append("")
     lines.append("| Variante | Cambio en F6b | Procedencia verificada |")
     lines.append("|---|---|---|")
     lines.append("| **`F3-WS`** | Incorpora a **Kripke (2011)** (antes mal ubicado en `F3-KB`) | `DIRECTA`: Wright & Sudbury (1977, pp. 49–53) + Kripke (2011, pp. 30–40, rechazo de premisa `(9)` / retención; nota 12 p. 40). |")
     lines.append("| **`F3-BS`** *(nueva)* | Formaliza la propuesta real de **Baltag & Smets** (sorpresa con `B`) | `DIRECTA`: Baltag (2009, 70 slides abiertas, slides 47–48, 60–70) y Marcoci (2010, cap. 3, pp. 41–45). `INDIRECTA`: LORI 2025, DOI `10.1007/978-981-95-2481-5_3` (sin copia abierta legal en DBLP/OpenAlex). |")
     lines.append("| **`F3-MIX`** *(ex `F3-KB`)* | Renombrada; retirada toda atribución a Kripke o Baltag–Smets | **`RECONSTRUCCIÓN PROPIA`** (ningún autor publicado encontrado tras revisar Marcoci 2010 cap. 3–4, Baltag 2009, Kripke 2011, Wright–Sudbury, Binkley, Williams, Holliday y Olin). |")
+    lines.append("")
+    lines.append("**Desviación fechada F9b (`2026-12-22`, tras la auditoría `review/claude_review.md`):**")
+    lines.append("")
+    lines.append("| Hallazgo | Casilla | Cambio | Motivo |")
+    lines.append("|---|---|---|---|")
+    lines.append("| `H2` | `(F3-WS, C10a)` | `F!` → **`FD`** | Wright & Sudbury (1977, pp. 53, 56: `d(iv)`) y Kripke (2011, pp. 35–38: premisa `(9)`) rechazan explícitamente `Ret`. |")
+    lines.append("| `H3` | `(F2-B, C10a)` | `F!` (sin cambio) | Se sustituye la cita con `T` por `Nucleo.choque_general_D` (acorde con `KD4` de Binkley). |")
+    lines.append("| `H4` | `(F3-BS, C10a)` | `F!` → **`FA`** | Misma regla de no duplicación que `F4-PAL/C10a` (`traduccion_operativa.md` l. 169): evita duplicar `C1 = FD`. |")
+    lines.append("| `H5` | `(F3-BS, C3)` | `P` (sin cambio) | Se declara que `F3-BS` es posterior al congelamiento de `traduccion_operativa.md`; sensibilidad `C3 = FD` en §7. |")
+    lines.append("| `H6` | `(F2-Q, C3)` | `F!` (sin cambio) | Regla congelada l. 58 acotada al modelo `m_F2Q N`; `DiagF9b_F2Q_mQ2_reduce` muestra que no es imposibilidad general. |")
     lines.append("")
 
     lines.append("## 2. Matriz principal (`16 × 11`)")
@@ -703,7 +807,27 @@ def render_md(data: dict) -> str:
     lines.append(f"  - Con `C4` bajo vara `B` (`FD`): perfil `F3-BS` = `{bs_s['vara_b_c4']['perfil_f3_bs']}`; `n_pares` = `{bs_s['vara_b_c4']['n_pares']}`; `n_sobreviven_loo` = `{bs_s['vara_b_c4']['n_sobreviven_loo']}`; `sin_fallos` = {fmt_list(bs_s['vara_b_c4']['sin_fallos'])}.")
     lines.append(f"  - Con `C4` bajo vara `B` y `C3` exigiendo anuncio (`FD`): perfil `F3-BS` = `{bs_s['vara_b_c4_y_c3']['perfil_f3_bs']}`; `n_pares` = `{bs_s['vara_b_c4_y_c3']['n_pares']}`; `n_sobreviven_loo` = `{bs_s['vara_b_c4_y_c3']['n_sobreviven_loo']}`; `sin_fallos` = {fmt_list(bs_s['vara_b_c4_y_c3']['sin_fallos'])}.")
     lines.append("")
-    lines.append("*Nota final: no se clasifica el problema en `(a)/(b)/(c)` aquí; eso corresponde a la fase F8.*")
+
+    lines.append("## 7. Sensibilidad a hallazgos de auditoría (`H2–H8`, F9b)")
+    lines.append("")
+    lines.append("Tabla calculada dinámicamente desde `matriz_principal` (contraste con `review/claude_checks/sensibilidad_hallazgos.py`). Las filas `H5` y `H8` (`F1-HM/C5`, `F4-TOP/C6–C7`, `F6-KR/C4`) **no** modifican la matriz principal; solo muestran el efecto de aplicarlas.")
+    lines.append("")
+    lines.append("| Escenario (`16` filas / `15` sin `F3-MIX`) | Consist. | Pares incomp. (tot. / interfam.) | Sobreviven LOO `C` (tot. / interfam.) | Pares familias | `0 FD, 0 F!` (`16` / `15`) |")
+    lines.append("|---|---|---|---|---|---|")
+    for row in data["sensibilidad_auditoria_f9b"]:
+        a = row["con_f3mix_16"]
+        b = row["sin_f3mix_15"]
+        lines.append(
+            f"| {row['escenario']} | {a['n_consistentes']} / {b['n_consistentes']} | "
+            f"**{a['n_pares']}** / {a['n_pares_interfamilia']} | "
+            f"**{a['n_sobreviven_loo']}** / {a['n_sobreviven_loo_interfamilia']} | "
+            f"{a['n_pares_familias']}/{a['total_pares_familias']} | "
+            f"{fmt_list(a['sin_fallos'])} / {fmt_list(b['sin_fallos'])} |"
+        )
+    lines.append("")
+    lines.append("*(Nota: los pares y LOO coinciden exactamente entre `16` filas y `15` filas sin `F3-MIX` porque `F3-MIX` tiene `0` fallos y no entra en ningún par estrictamente incomparable.)*")
+    lines.append("")
+    lines.append("*Nota final: no se clasifica el problema en `(a)/(b)/(c)` aquí; eso corresponde a la fase F8 (`textos/clasificacion.md`).*")
     lines.append("")
     return "\n".join(lines)
 
@@ -880,9 +1004,11 @@ def main() -> int:
         },
     ]
 
+    sens_f9b = compute_audit_sensitivity(matrix, vars_list, crit_ids)
+
     out_data = {
-        "fase": "F6b",
-        "version": "principal (v1 corregida solo en errores objetivos y atribucion F6b)",
+        "fase": "F6b + F9b",
+        "version": "principal (v1 corregida en errores objetivos, atribucion F6b y desviacion fechada F9b 2026-12-22: H2, H3, H4 + notas H5, H6, tabla H8)",
         "regla_c4_m1plaus": "traduccion_operativa.md l. 71 (congelada antes de veredictos): C4 sobre K (S5)",
         "analisis_sensibilidad_secundarios": ["matriz_v2.json", "matriz_v3.json"],
         "excluida_apendice": "F5-NC",
@@ -898,6 +1024,7 @@ def main() -> int:
         "evaluacion_11_5_a": eval_a,
         "escenarios": escenarios,
         "sensibilidad_f3_bs": sens_bs,
+        "sensibilidad_auditoria_f9b": sens_f9b,
         "comparacion_sensibilidad": comp_sens,
     }
 

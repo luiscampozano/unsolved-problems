@@ -1,13 +1,13 @@
 {
-  "fase": "F6b",
-  "version": "principal (v1 corregida solo en errores objetivos y atribucion F6b)",
+  "fase": "F6b + F9b",
+  "version": "principal (v1 corregida en errores objetivos, atribucion F6b y desviacion fechada F9b 2026-12-22: H2, H3, H4 + notas H5, H6, tabla H8)",
   "regla_c4_m1plaus": "traduccion_operativa.md l. 71 (congelada antes de veredictos): C4 sobre K (S5)",
   "analisis_sensibilidad_secundarios": [
     "matriz_v2.json",
     "matriz_v3.json"
   ],
   "excluida_apendice": "F5-NC",
-  "n_teoremas_leidos": 168,
+  "n_teoremas_leidos": 176,
   "variantes": [
     {
       "id": "F1-KM-D3",
@@ -713,12 +713,13 @@
         "respaldo": "LEAN",
         "teoremas": [
           "SurpriseExam.Bateria.Bateria_F2Q_C3_mF2Q_no_reduce",
+          "SurpriseExam.DiagnosticoF9b.DiagF9b_F2Q_mQ2_reduce",
           "SurpriseExam.Familia2.F2Q_coste_KE_ultimo_dia",
           "SurpriseExam.Familia2.F2Q_coste_KE_n1"
         ],
         "cita_diseno": "",
-        "alcance": "Modelo testigo m_F2Q N (y subvariante con K_0 E); no refuta necesariamente toda lectura filosófica de Quine/Williams",
-        "nota": "En m_F2Q N, R 0 es universal sobre Fin (N+1): no elimina ningún mundo (tampoco wnone). Si se añade K_0 E, colapsan el último día y N=1."
+        "alcance": "Modelo testigo m_F2Q N (regla congelada traduccion_operativa.md l. 58); NO es imposibilidad general de la variante F2-Q",
+        "nota": "En m_F2Q N, R 0 es universal sobre Fin (N+1): no elimina ningún mundo (tampoco wnone). Si se añade K_0 E, colapsan el último día y N = 1. Aviso H6 (F9b): mQ2_F9b (DiagF9b_F2Q_mQ2_reduce) sí descarta el día 1 (¬R 0 0 1) con sorpresa no trivial (¬S 1), pero sigue sin descartar wnone = 2 (R 0 0 2) y falla K_0 E. Los 7 pares LOO bajan a 0 si esta casilla pasa a FA o PASA."
       },
       "C4": {
         "veredicto": "PASA",
@@ -916,11 +917,11 @@
         "condicion": "",
         "respaldo": "LEAN",
         "teoremas": [
-          "SurpriseExam.Familia3.F3WS_coste_chihara_C10a"
+          "SurpriseExam.Nucleo.choque_general_D"
         ],
         "cita_diseno": "",
-        "alcance": "Variante F2-B (A5c) con Ret_global impuesto",
-        "nota": "Exigir externamente Ret_global junto con Obs, KK, T y K_0 Anuncio produce contradicción."
+        "alcance": "Variante F2-B (A5c, marco KD4: D + KK + Obs) con Ret_global impuesto",
+        "nota": "Corrección H3 (F9b): se cita Nucleo.choque_general_D (acorde con D en KD4 de Binkley, sin requerir T); exigir Ret_global junto con Obs, KK, D y K_0 Anuncio produce contradicción."
       },
       "C10b": {
         "veredicto": "FUERA DE ALCANCE",
@@ -1154,15 +1155,15 @@
         "nota": "Satisface E_exacto, AnuncioCond y K_0 AnuncioCond para d < N − 1."
       },
       "C10a": {
-        "veredicto": "FALLO DESCUBIERTO",
+        "veredicto": "FALLO POR DISEÑO",
         "condicion": "",
-        "respaldo": "LEAN",
+        "respaldo": "LEAN+TEXTO",
         "teoremas": [
           "SurpriseExam.Familia3.F3WS_coste_chihara_C10a"
         ],
-        "cita_diseno": "",
+        "cita_diseno": "Wright & Sudbury (1977), pp. 53, 56 ('So it appears that the invalid d(iv) is indeed the crux of the puzzle'; 'derivable from what is given only by recourse to a rule, d(iv), which is invalid for this interpretation of the D-operators.'); Kripke (2011), pp. 35–38 (rechazo explícito de la premisa (9) de retención, 'the basic fallacy in the argument').",
         "alcance": "Variante F3-WS bajo Ret_global externo",
-        "nota": "Al imponer externamente Ret_global sobre Obs, KK, T y K_0 Anuncio, se restablece False."
+        "nota": "Corrección H2 (F9b): Wright & Sudbury y Kripke rechazan explícitamente la retención (d(iv) / premisa (9)), por lo que imponer Ret_global produce FALLO POR DISEÑO (no descubierto)."
       },
       "C10b": {
         "veredicto": "FUERA DE ALCANCE",
@@ -1206,8 +1207,8 @@
           "SurpriseExam.FidelidadF6b.F3BS_punto_fijo_lineal"
         ],
         "cita_diseno": "",
-        "alcance": "Operador B_0 en m_BS_lineal N (∀ N ≥ 2)",
-        "nota": "En m_BS_lineal N (N ≥ 2), R_B 0 restringe estrictamente {0..N−1} a {0}, aprendiendo B_0 E_0 ∧ K ¬S_B (Baltag 2009 slide 70; traduccion_operativa.md l. 59). Nota de sensibilidad: si C3 exige supervivencia del anuncio, C3 sería FD (no altera consistencia ni pares porque F3-BS es inconsistente en C1/C2)."
+        "alcance": "Operador B_0 en m_BS_lineal N (∀ N ≥ 2; fila añadida en F6b, posterior al congelamiento de traduccion_operativa.md)",
+        "nota": "En m_BS_lineal N (N ≥ 2), R_B 0 restringe estrictamente {0..N−1} a {0}, aprendiendo B_0 E_0 ∧ K ¬S_B (Baltag 2009 slide 70; traduccion_operativa.md l. 59). Aviso H5 (F9b): F3-BS se creó en F6b (después de congelar traduccion_operativa.md); se mantiene P y se muestra sensibilidad con C3 = FD en la tabla H2–H8 (no altera consistencia ni pares porque F3-BS es inconsistente en C1/C2)."
       },
       "C4": {
         "veredicto": "PASA",
@@ -1280,16 +1281,13 @@
         "nota": "En todo ModeloPlaus W N (∀ N ≥ 1, con a lo sumo un examen por mundo), B_0(E → S_cond_B) fuerza B_0(¬E_exacto) e impide E_exacto ∧ AnuncioCond_B."
       },
       "C10a": {
-        "veredicto": "FALLO DESCUBIERTO",
+        "veredicto": "FUERA DE ALCANCE",
         "condicion": "",
-        "respaldo": "LEAN",
-        "teoremas": [
-          "SurpriseExam.Familia3.F3KB_colapso_RM_doxastico",
-          "SurpriseExam.FidelidadF6b.F3BS_punto_fijo_lineal"
-        ],
+        "respaldo": "TEXTO",
+        "teoremas": [],
         "cita_diseno": "",
-        "alcance": "ModeloPlaus W N (Ret_K global) y m_BS_lineal N (¬Ret_B para N ≥ 2)",
-        "nota": "Aunque K cumple Ret_global, B_0(Anuncio_B) es imposible en todo ModeloPlaus W N y en m_BS_lineal N (N ≥ 2) también falla Ret_B."
+        "alcance": "ModeloPlaus W N (no duplicación de C1 = FD; ver traduccion_operativa.md l. 169)",
+        "nota": "Regla H4 (F9b), análoga a F4-PAL/C10a (traduccion_operativa.md l. 169): evita duplicar el fallo de C1 (FD), ya que B_0(E ∧ S_B) colapsa en todo ModeloPlaus W N (F3KB_colapso_RM_doxastico) aun cuando K cumple Ret_global. Nota: en m_BS_lineal N (N ≥ 2) sí falla Ret_B (F3BS_punto_fijo_lineal)."
       },
       "C10b": {
         "veredicto": "FUERA DE ALCANCE",
@@ -2170,14 +2168,14 @@
     "total_casillas": 176,
     "por_veredicto": {
       "PASA": 88,
-      "FALLO POR DISEÑO": 24,
-      "FALLO DESCUBIERTO": 28,
-      "FUERA DE ALCANCE": 36
+      "FALLO POR DISEÑO": 25,
+      "FALLO DESCUBIERTO": 26,
+      "FUERA DE ALCANCE": 37
     },
     "por_respaldo": {
-      "LEAN+TEXTO": 24,
-      "LEAN": 116,
-      "TEXTO": 36
+      "LEAN+TEXTO": 25,
+      "LEAN": 114,
+      "TEXTO": 37
     },
     "casillas_argumento": [],
     "casillas_condicionadas": [
@@ -2228,15 +2226,15 @@
       },
       "F3-WS": {
         "PASA": 7,
-        "FALLO POR DISEÑO": 0,
-        "FALLO DESCUBIERTO": 3,
+        "FALLO POR DISEÑO": 1,
+        "FALLO DESCUBIERTO": 2,
         "FUERA DE ALCANCE": 1
       },
       "F3-BS": {
         "PASA": 2,
         "FALLO POR DISEÑO": 5,
-        "FALLO DESCUBIERTO": 3,
-        "FUERA DE ALCANCE": 1
+        "FALLO DESCUBIERTO": 2,
+        "FUERA DE ALCANCE": 2
       },
       "F3-MIX": {
         "PASA": 10,
@@ -2338,9 +2336,9 @@
       },
       "C10a": {
         "PASA": 4,
-        "FALLO POR DISEÑO": 0,
-        "FALLO DESCUBIERTO": 3,
-        "FUERA DE ALCANCE": 9
+        "FALLO POR DISEÑO": 1,
+        "FALLO DESCUBIERTO": 1,
+        "FUERA DE ALCANCE": 10
       },
       "C10b": {
         "PASA": 1,
@@ -5897,7 +5895,7 @@
   },
   "sensibilidad_f3_bs": {
     "vara_b_c4": {
-      "perfil_f3_bs": "1 P / 6 FD / 3 F! / 1 FA",
+      "perfil_f3_bs": "1 P / 6 FD / 2 F! / 2 FA",
       "sin_fallos": [
         "F3-MIX"
       ],
@@ -5905,7 +5903,7 @@
       "n_sobreviven_loo": 7
     },
     "vara_b_c4_y_c3": {
-      "perfil_f3_bs": "0 P / 7 FD / 3 F! / 1 FA",
+      "perfil_f3_bs": "0 P / 7 FD / 2 F! / 2 FA",
       "sin_fallos": [
         "F3-MIX"
       ],
@@ -5913,6 +5911,133 @@
       "n_sobreviven_loo": 7
     }
   },
+  "sensibilidad_auditoria_f9b": [
+    {
+      "escenario": "Base corregida F9b (`H2, H3, H4`)",
+      "con_f3mix_16": {
+        "n_consistentes": 12,
+        "n_pares": 34,
+        "n_pares_interfamilia": 29,
+        "n_sobreviven_loo": 7,
+        "n_sobreviven_loo_interfamilia": 5,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": [
+          "F3-MIX"
+        ]
+      },
+      "sin_f3mix_15": {
+        "n_consistentes": 11,
+        "n_pares": 34,
+        "n_pares_interfamilia": 29,
+        "n_sobreviven_loo": 7,
+        "n_sobreviven_loo_interfamilia": 5,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": []
+      }
+    },
+    {
+      "escenario": "`+ H5 (F3-BS/C3=FD) + H8 (F1-HM/C5=FD, F4-TOP/C6–C7=FD)`",
+      "con_f3mix_16": {
+        "n_consistentes": 12,
+        "n_pares": 34,
+        "n_pares_interfamilia": 29,
+        "n_sobreviven_loo": 7,
+        "n_sobreviven_loo_interfamilia": 5,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": [
+          "F3-MIX"
+        ]
+      },
+      "sin_f3mix_15": {
+        "n_consistentes": 11,
+        "n_pares": 34,
+        "n_pares_interfamilia": 29,
+        "n_sobreviven_loo": 7,
+        "n_sobreviven_loo_interfamilia": 5,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": []
+      }
+    },
+    {
+      "escenario": "`+ H5 + H8 + F6-KR/C4=FA`",
+      "con_f3mix_16": {
+        "n_consistentes": 12,
+        "n_pares": 30,
+        "n_pares_interfamilia": 25,
+        "n_sobreviven_loo": 6,
+        "n_sobreviven_loo_interfamilia": 4,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": [
+          "F3-MIX"
+        ]
+      },
+      "sin_f3mix_15": {
+        "n_consistentes": 11,
+        "n_pares": 30,
+        "n_pares_interfamilia": 25,
+        "n_sobreviven_loo": 6,
+        "n_sobreviven_loo_interfamilia": 4,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": []
+      }
+    },
+    {
+      "escenario": "`H6: F2-Q/C3=FA` (desde base F9b)",
+      "con_f3mix_16": {
+        "n_consistentes": 12,
+        "n_pares": 32,
+        "n_pares_interfamilia": 27,
+        "n_sobreviven_loo": 0,
+        "n_sobreviven_loo_interfamilia": 0,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": [
+          "F3-MIX"
+        ]
+      },
+      "sin_f3mix_15": {
+        "n_consistentes": 11,
+        "n_pares": 32,
+        "n_pares_interfamilia": 27,
+        "n_sobreviven_loo": 0,
+        "n_sobreviven_loo_interfamilia": 0,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": []
+      }
+    },
+    {
+      "escenario": "`H6: F2-Q/C3=PASA` (desde base F9b)",
+      "con_f3mix_16": {
+        "n_consistentes": 12,
+        "n_pares": 33,
+        "n_pares_interfamilia": 28,
+        "n_sobreviven_loo": 0,
+        "n_sobreviven_loo_interfamilia": 0,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": [
+          "F3-MIX"
+        ]
+      },
+      "sin_f3mix_15": {
+        "n_consistentes": 11,
+        "n_pares": 33,
+        "n_pares_interfamilia": 28,
+        "n_sobreviven_loo": 0,
+        "n_sobreviven_loo_interfamilia": 0,
+        "n_pares_familias": 15,
+        "total_pares_familias": 21,
+        "sin_fallos": []
+      }
+    }
+  ],
   "comparacion_sensibilidad": [
     {
       "nombre": "`matriz_principal` (con `F3-MIX`)",

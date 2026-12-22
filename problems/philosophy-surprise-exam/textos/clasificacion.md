@@ -1,7 +1,7 @@
 # F8 — Clasificación `(a)`, `(b)` o `(c)`: **INTERPRETACIÓN**, separada de lo probado
 
 - **Fecha (Ecuador, UTC−5):** `2026-12-22`.
-- **Base probada por máquina (NO se modifica aquí):** `lean/` (`168/168` teoremas en Lean 4 `v4.33.1`, sin `sorry`, sin `native_decide`, solo axiomas estándar), `z3/nucleo_mus.py` (`Z3 5.4.1`, `N = 1, 2, 3`), `isabelle/` (`12/12` piezas replicadas por Claude Code en Isabelle2026, `19` teoremas finales sin oráculos, `12` búsquedas Nitpick, corrida CI `#51109207129`, ver `review/f7_replica.md`) y `resultados/matriz_principal.{json,md}` (`16 × 11 = 176` casillas, `88 P / 24 FD / 28 F! / 36 FA`, `0` casillas `ARGUMENTO`).
+- **Base probada por máquina (NO se modifica aquí):** `lean/` (`168/168` teoremas en Lean 4 `v4.33.1`, sin `sorry`, sin `native_decide`, solo axiomas estándar), `z3/nucleo_mus.py` (`Z3 5.4.1`, `N = 1, 2, 3`), `isabelle/` (`12/12` piezas replicadas por Claude Code en Isabelle2026, `19` teoremas finales sin oráculos, `12` búsquedas Nitpick, corrida CI `#51109207129`, ver `review/f7_replica.md`) y `resultados/matriz_principal.{json,md}` (`16 × 11 = 176` casillas, `88 P / 25 FD / 26 F! / 37 FA`, `0` casillas `ARGUMENTO`; tras `H2`/`H4` en `F9b`).
 - **Naturaleza de este documento:** **toda clasificación `(a)/(b)/(c)` es interpretación filosófica**, separada de lo que demuestran las máquinas. Ninguna frase de clasificación es un teorema; cada afirmación remite al teorema o dato exacto en que se apoya.
 - **Regla de precisión heredada del aviso de F7:** cada vez que se enuncie el choque general se incluye explícitamente **`KK` en `w0, t = 0`**; cada vez que se enuncie el intercambio de `N = 1` se incluye explícitamente **factividad `T` en `w0, t = 0`**.
 
@@ -47,7 +47,7 @@ El texto congelado de `§11.5` (Nivel 2) dice literalmente:
 |---|---|
 | **`(a)`** — variante `11/11` | **No** (`0` variantes; en parte estructural por `C10b`, solo expresable en `F4-TOP`, que es `FA` en `C8` y `C10a`). |
 | **`(a)`** — variante `0 FD, 0 F!` | **No** (`0` variantes, tanto con `F5-KK` [`INDIRECTA`] como sin ella [`14` filas]). |
-| **`(a)`** — familia existencial | **No** (`0` familias; en `F3`, `F3-WS` tiene `3 F!` y `F3-BS` es inconsistente con `5 FD, 3 F!`). |
+| **`(a)`** — familia existencial | **No** (`0` familias; en `F3`, `F3-WS` tiene `1 FD, 2 F!` y `F3-BS` es inconsistente con `5 FD, 2 F!`). |
 | **`(a)`** — familia conjuntiva | **No** (`0` familias, tanto sobre variantes consistentes como sobre todas). |
 | **`(a)`** — todas las rivales inconsistentes | **No** (`11` variantes consistentes en `7` familias). |
 | **`(b)`** — hecho externo a la lógica | **Parcial (no dominante):** qué escenario se modela importa (`C7`: futuro físicamente fijado; `C10a`: retención garantizada; `C10b`: topología evidencial sin puntos aislados), pero **incluso fijando el escenario** persisten elecciones puramente conceptuales/axiomáticas (p. ej., `F2-Q` vs `F4-PAL` vs `F5-KK` vs `F6-KR` vs `F6-DZ`). |
@@ -64,7 +64,7 @@ El texto congelado de `§11.5` (Nivel 2) dice literalmente:
 | Agregación / Vara | `(a)` | `(c)` | Lectura |
 |---|---|---|---|
 | **Principal (`C4` sobre `K`, `traduccion_operativa.md` l. 71) — Familia existencial** | **Solo en la letra (`F3`, vía `F3-MIX`; NO sustantiva por `S_K` trivial)** | **Sí (`15/21` pares fam., `34` var.; `7` LOO → `0` si `F2-Q/C3` es `FA`/`PASA`)** | **Colisión literal `(a)` + `(c)`** |
-| **Principal (`C4` sobre `K`) — Familia conjuntiva** | **No** (`F3-WS`: `3 F!`; `F3-BS`: `5 FD, 3 F!`) | **Sí (`15/21` pares fam., `34` var.; `7` LOO → `0` si `F2-Q/C3` es `FA`/`PASA`)** | Solo **`(c)`** |
+| **Principal (`C4` sobre `K`) — Familia conjuntiva** | **No** (`F3-WS`: `1 FD, 2 F!`; `F3-BS`: `5 FD, 2 F!`) | **Sí (`15/21` pares fam., `34` var.; `7` LOO → `0` si `F2-Q/C3` es `FA`/`PASA`)** | Solo **`(c)`** |
 | **Sensibilidad `v2` (`C4` sobre `B`, post-hoc Claude)** | **No** (`F3-MIX` cae a `C4 = FD`) | **Sí (`43` var.; `7` LOO → `0` si `F2-Q/C3` es `FA`/`PASA`)** | Solo **`(c)`** |
 | **Sensibilidad `v3` (`CARTERA SOLO '+'` con `F3-KB+`)** | **Solo en la letra (`F3`, vía `F3-KB+`; NO sustantiva si usa `S_K` trivial)** | **Sí (`24` var., `2` LOO)** | Colisión literal `(a)` + `(c)` |
 
