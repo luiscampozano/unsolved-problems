@@ -1,0 +1,7412 @@
+{
+  "fase": "F6",
+  "version": "v3",
+  "pre_registro_definiciones": "resultados/definiciones_f6.md (commit 784a06c5)",
+  "nota_independencia": "F3-KB+ y F2-Q+ fueron propuestas por la sesión coordinadora (Claude) y aprobadas por Luis; su auditoría por Claude no es independiente.",
+  "n_teoremas_leidos": 165,
+  "variantes": [
+    {
+      "id": "F1-KM-D3",
+      "familia": "F1",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "vara": "rSoloR1 / rR1KT con diag_D3",
+      "nombre": "Kaplan–Montague (1960) — D3 (2 días)",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F1-KM-D5",
+      "familia": "F1",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "vara": "rKM_all / {R1, T} con diag_D5",
+      "nombre": "Kaplan–Montague (1960) — D5 (El Conocedor)",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F1-FB",
+      "familia": "F1",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "vara": "rSoloR1 / rR1KT con diag_FB",
+      "nombre": "Fitch (1964) / Chow (1998) / Breitner (2016) — gödelizada",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F1-HM",
+      "familia": "F1",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "evalHM (S5 universal, propuesta I4')",
+      "nombre": "Halpern–Moses (1986) — punto fijo I4'",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F2-Q",
+      "familia": "F2",
+      "formalismo": "M1",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "vara": "K_d (S5 temporal sin K_0 Anuncio)",
+      "nombre": "Quine (1953) / Williams (2007) — dos reducciones",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F2-B",
+      "familia": "F2",
+      "formalismo": "M1",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "J_t / K_t (T, D, KK, Obs, A5c sin Ret)",
+      "nombre": "Binkley (1968) — A5c temporal",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F2-C",
+      "familia": "F2",
+      "formalismo": "M1-2A",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "K_a ∧ K_b (S5 sincrónico, sin K_a K_b)",
+      "nombre": "Chow (1998) — (‡) sincrónico",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F3-WS",
+      "familia": "F3",
+      "formalismo": "M1",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "D^s_t (T, D, KK, Obs sin Ret)",
+      "nombre": "Wright–Sudbury (1977) — sin retención",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F3-KB",
+      "familia": "F3",
+      "formalismo": "M1-Plaus",
+      "fidelidad": "INDIRECTA",
+      "indirecta_pura": true,
+      "vara": "B_t (KD45 revisable, actitud que recibe el anuncio)",
+      "nombre": "Kripke (2011) / Baltag–Smets (2010) — plausibilidad (vara B)",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F4-PAL",
+      "familia": "F4",
+      "formalismo": "M3a",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "vara": "K_PAL (S5 con 1 actualización [SURPRISE])",
+      "nombre": "Gerbrandy (2007) / Baltag et al. (2022 §4) — PAL",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F4-TOP",
+      "familia": "F4",
+      "formalismo": "M3b",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "intT (S4) y d_∞ sobre BaseFuerte general",
+      "nombre": "Baltag–Bezhanishvili–Fernández-Duque (KR 2022) — topológica",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F5-KK",
+      "familia": "F5",
+      "formalismo": "M1",
+      "fidelidad": "INDIRECTA",
+      "indirecta_pura": true,
+      "vara": "K_t (T, B, Obs, Ret sin KK)",
+      "nombre": "McLelland–Chihara (1975) / Williamson (1992, 2000) — sin KK",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F6-KR",
+      "familia": "F6",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "Pr_{T,S} en GL + diag_KR",
+      "nombre": "Kritchman–Raz (2010) — incompletitud / Con(T,S)",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F6-DZ",
+      "familia": "F6",
+      "formalismo": "M4a",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "vara": "◇σ / □◇σ en S5",
+      "nombre": "Dietzfelbinger (2026) — S5 existencial (◇σ)",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F7-RAM",
+      "familia": "F7",
+      "formalismo": "M4b",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "vara": "K constructivo en Beth–Kripke (IS6/CEPAL)",
+      "nombre": "Ramezanian (2013) — IS6/CEPAL constructiva",
+      "es_plus": false,
+      "propuesta_claude": false,
+      "cambia_vara": false
+    },
+    {
+      "id": "F3-KB+",
+      "base_id": "F3-KB",
+      "familia": "F3",
+      "formalismo": "M1-Plaus",
+      "fidelidad": "INDIRECTA",
+      "indirecta_pura": true,
+      "es_plus": true,
+      "propuesta_claude": true,
+      "cambia_vara": false,
+      "procedencia": "INDIRECTA — reconstrucción propia vía Marcoci (2010, pp. 13–15, 18) sobre Baltag & Smets (2010, cap. 3) y Kripke (2011, n. 8)",
+      "vara": "Mixta declarada desde el inicio: K (S5) para hechos y sorpresa S_K; B (KD45) para recibir el anuncio",
+      "nombre": "Kripke / Baltag–Smets — actitud mixta declarada (K + B) [Claude]",
+      "coherencia_testigos": "m_F3KB_dos_niveles N (∀ N ≥ 1) en C1–C5, C10a; reutiliza C6–C9 de v2"
+    },
+    {
+      "id": "F2-Q+",
+      "base_id": "F2-Q",
+      "familia": "F2",
+      "formalismo": "M1",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "es_plus": true,
+      "propuesta_claude": true,
+      "cambia_vara": false,
+      "procedencia": "reconstrucción propia sobre Quine (1953, p. 66, [INDIRECTA]) y Williams (2007, §§II, VIII, X, [DIRECTA])",
+      "vara": "K_t (S5 temporal, Obs + Ret) con K_0 E_exacto y sin K_0 S",
+      "nombre": "Quine / Williams — K_0 E sin K_0 S en dos clases aisladas [Claude]",
+      "coherencia_testigos": "m_F2Q_plus N (∀ N ≥ 2) en C1–C5, C9, C10a; m_F2Qplus_C8 en C8; C7 baraja Fin N"
+    },
+    {
+      "id": "F6-DZ+",
+      "base_id": "F6-DZ",
+      "familia": "F6",
+      "formalismo": "M4a",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "es_plus": true,
+      "propuesta_claude": false,
+      "cambia_vara": false,
+      "procedencia": "reconstrucción propia sobre Dietzfelbinger (2026, §§4.3, 6, [DIRECTA], cf. A_d en Thm. 4.1(d))",
+      "vara": "◇σ ∧ □E (S5 con días < N aislados de none)",
+      "nombre": "Dietzfelbinger (2026) — S5 existencial con □E (◇σ ∧ □E)",
+      "coherencia_testigos": "m_S5_DZ_plus N (∀ N ≥ 2) en C1–C5, C9; m_S5_D N en C7"
+    },
+    {
+      "id": "F7-RAM+",
+      "base_id": "F7-RAM",
+      "familia": "F7",
+      "formalismo": "M4b",
+      "fidelidad": "DIRECTA / INDIRECTA",
+      "indirecta_pura": false,
+      "es_plus": true,
+      "propuesta_claude": false,
+      "cambia_vara": false,
+      "procedencia": "reconstrucción propia sobre Ramezanian (2013, §3, [DIRECTA])",
+      "vara": "CEPAL restringida a posets/árboles de Beth finitos reflexivos",
+      "nombre": "Ramezanian (2013) — CEPAL en posets de Beth finitos",
+      "coherencia_testigos": "Subclase finita reflexiva (M_SEP3, M_antes_RAM, M_SEP1, M_SEP3_cond)"
+    },
+    {
+      "id": "F6-KR+",
+      "base_id": "F6-KR",
+      "familia": "F6",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "es_plus": true,
+      "propuesta_claude": false,
+      "cambia_vara": true,
+      "procedencia": "reconstrucción propia sobre Kritchman & Raz (2010, pp. 4, 7–8, [DIRECTA])",
+      "vara": "CAMBIO DE VARA: clásica y T evaluadas en la metateoría clásica (evalHM), Pr_{T,S} en GL",
+      "nombre": "Kritchman–Raz (2010) — T metateórica (cambia vara en C4)",
+      "coherencia_testigos": "Mismos testigos de F6-KR en C1–C3, C5–C9; evalHM metateórica en C4"
+    },
+    {
+      "id": "F2-C+",
+      "base_id": "F2-C",
+      "familia": "F2",
+      "formalismo": "M1-2A",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "es_plus": true,
+      "propuesta_claude": false,
+      "cambia_vara": false,
+      "procedencia": "reconstrucción propia sobre Chow (1998, §3, pp. 8–9, [DIRECTA]); sin cita de renuncia a K_a (‡)",
+      "vara": "Solo K_b (‡) en S5 sincrónico (sin exigir K_a (‡))",
+      "nombre": "Chow (1998) — solo K_b (‡) en baraja sincrónica",
+      "coherencia_testigos": "Testigo único m_chow_baraja_Kb (Fin 2, S5, L=D) en C1–C5, C7–C9"
+    },
+    {
+      "id": "F1-HM+",
+      "base_id": "F1-HM",
+      "familia": "F1",
+      "formalismo": "M2",
+      "fidelidad": "DIRECTA",
+      "indirecta_pura": false,
+      "es_plus": true,
+      "propuesta_claude": false,
+      "cambia_vara": false,
+      "procedencia": "DIRECTA: Halpern & Moses (1986, pp. 292–293), fórmula I3' := Con(I1' ∧ I2') → I2'",
+      "vara": "evalHM (S5 universal, propuesta I3')",
+      "nombre": "Halpern–Moses (1986) — punto fijo I3'",
+      "coherencia_testigos": "Familia evalHM sobre {0..N−1} (∀ N ≥ 1) en C1–C7, C9"
+    }
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "descripcion": "Satisfacibilidad del anuncio"
+    },
+    {
+      "id": "C2",
+      "descripcion": "Ejecutabilidad post-anuncio"
+    },
+    {
+      "id": "C3",
+      "descripcion": "Contenido informativo no trivial"
+    },
+    {
+      "id": "C4",
+      "descripcion": "Clásica + factividad T + cierre K (axiomas propios incl. diagonal)"
+    },
+    {
+      "id": "C5",
+      "descripcion": "Vigencia post-anuncio de sorpresa"
+    },
+    {
+      "id": "C6",
+      "descripcion": "Variante de 1 día (N=1, mooreana)"
+    },
+    {
+      "id": "C7",
+      "descripcion": "Baraja de Ayer / sobre sellado (L=D)"
+    },
+    {
+      "id": "C8",
+      "descripcion": "Estudiante designado sincrónico (multiagente)"
+    },
+    {
+      "id": "C9",
+      "descripcion": "Examen sorpresa condicional (E → S_cond)"
+    },
+    {
+      "id": "C10a",
+      "descripcion": "Retención externa de Chihara (Ret_global)"
+    },
+    {
+      "id": "C10b",
+      "descripcion": "Topología evidencial infinita"
+    }
+  ],
+  "cartera_solo_plus_ids": [
+    "F1-KM-D3",
+    "F1-KM-D5",
+    "F1-FB",
+    "F1-HM+",
+    "F2-Q+",
+    "F2-B",
+    "F2-C+",
+    "F3-WS",
+    "F3-KB+",
+    "F4-PAL",
+    "F4-TOP",
+    "F5-KK",
+    "F6-KR+",
+    "F6-DZ+",
+    "F7-RAM+"
+  ],
+  "candidatos_sin_plus": [
+    {
+      "id": "F4-PAL+",
+      "base_id": "F4-PAL",
+      "estado": "IMPOSIBLE (probado en Lean)",
+      "teoremas": [
+        "SurpriseExam.Abogado.Abogado_F4PALplus_imposible_Ndias"
+      ],
+      "nota": "Ningún subconjunto no vacío A : Fin N → Prop puede satisfacer ∀ w, A w → SURPRISE_PAL A w (anuncio persistente). Fuera de este esquema en N días: no encontré otra mejora dentro de PAL monoagente S5."
+    },
+    {
+      "id": "F5-KK+",
+      "base_id": "F5-KK",
+      "estado": "Bloqueos C6 y C8 probados en Lean; resto: no encontré",
+      "teoremas": [
+        "SurpriseExam.Familia5KK.F5KK_coste_N1_general",
+        "SurpriseExam.Familia2.F2BC_chow_KT"
+      ],
+      "nota": "Dentro de T + Cierre + K_0(Anuncio) + Obs + Ret, C6 (N=1) y C8 (KT 2 agentes) siguen imposibles; fuera de esa vara: no encontré refuerzo."
+    },
+    {
+      "id": "F2-B+",
+      "base_id": "F2-B",
+      "estado": "Bloqueos C6, C8 y C10a probados en Lean; resto: no encontré",
+      "teoremas": [
+        "SurpriseExam.Familia2.F2BC_binkley_A5c_falla_n1",
+        "SurpriseExam.Familia2.F2BC_chow_KT",
+        "SurpriseExam.Familia3.F3WS_coste_chihara_C10a"
+      ],
+      "nota": "Con T + D + KK + Obs + K_0(Anuncio), C6, C8 y C10a siguen bloqueadas; fuera de esa vara: no encontré refuerzo."
+    },
+    {
+      "id": "F3-WS+",
+      "base_id": "F3-WS",
+      "estado": "Bloqueos C6, C8 y C10a probados en Lean; resto: no encontré",
+      "teoremas": [
+        "SurpriseExam.Familia3.F3WS_coste_n1_C6",
+        "SurpriseExam.Familia2.F2BC_chow_KT",
+        "SurpriseExam.Familia3.F3WS_coste_chihara_C10a"
+      ],
+      "nota": "Con T + D + KK + Obs + K_0(Anuncio), C6, C8 y C10a siguen bloqueadas; fuera de esa vara: no encontré refuerzo."
+    },
+    {
+      "id": "F4-TOP+",
+      "base_id": "F4-TOP",
+      "estado": "Bloqueos C6, C7 y N días probados en Lean; resto: no encontré",
+      "teoremas": [
+        "SurpriseExam.Bateria.Bateria_F4TOP_C6_C7_finito_T0_vacio",
+        "SurpriseExam.Familia4TOP.F4TOP_N_dias_nucleo_vacio",
+        "SurpriseExam.Bateria.Bateria_F4TOP_C3_C5_nucleo_propio"
+      ],
+      "nota": "En Fin 1 (C6), en todo espacio finito T_0 (C7) y en la topología discreta de N días, d_∞ es vacío; baseMixto3' unifica testigos de C1–C5 y C9 sin cambiar ningún veredicto. Fuera de BaseFuerte: no encontré."
+    }
+  ],
+  "totales_v3": {
+    "FALLO POR DISEÑO": 21,
+    "PASA": 136,
+    "FUERA DE ALCANCE": 51,
+    "FALLO DESCUBIERTO": 34
+  },
+  "respaldos_v3": {
+    "LEAN+TEXTO": 21,
+    "LEAN": 170,
+    "TEXTO": 51
+  },
+  "matriz": {
+    "F1-KM-D3": {
+      "C1": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_refuta_D3"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 83–84 (D3, prueba de ¬D3).",
+        "alcance": "Variante F1-KM-D3 (D3 de 2 días con B1–B4)",
+        "nota": "B1–B4 prueban ¬D3 usando solo R1 y diag_D3."
+      },
+      "C2": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_refuta_D3"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 83–84 (D3).",
+        "alcance": "Variante F1-KM-D3",
+        "nota": "Al derivarse ⊢ ¬D3, no hay ejecución consistente bajo el anuncio D3."
+      },
+      "C3": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_refuta_D3"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 83–84 (D3).",
+        "alcance": "Variante F1-KM-D3",
+        "nota": "Sin modelo consistente sobreviviente de D3, no hay reducción informativa consistente."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1KM_D3_C4_consistente"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F1-KM-D3 bajo rR1KT (clásica + T + cierre + R1) + diag_D3 + B1–B4 + E2_km",
+        "nota": "Consistente en modelo S5 de 1 mundo (M=True, T=False, D3=False): las reglas propias más diag_D3 no derivan ⊥ por sí solas (sin imponer D3 como verdadero)."
+      },
+      "C5": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_refuta_D3"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 82–84 (D2–D3).",
+        "alcance": "Variante F1-KM-D3",
+        "nota": "La sorpresa autorreferencial D3 se autoderriba por diseño con B1–B4."
+      },
+      "C6": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Variante F1-KM-D3",
+        "nota": "D3 formula un anuncio de 2 días (M, T) con dos índices ks y km; el caso de 1 día (N=1) corresponde a F1-KM-D5."
+      },
+      "C7": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_refuta_D3"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F1-KM-D3 (2 días sin mundo sin examen)",
+        "nota": "La refutación de D3 no usa un mundo sin examen; fijar la fecha de antemano (L=D) no restaura consistencia."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "ks y km en D3 representan dos instantes de un único estudiante con puente B4, no dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1KM_C9_condicional_refuta_E"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F1-KM-D3 (D3 condicional de 2 días)",
+        "nota": "Incluso en forma condicional (E → S_cond), D3_cond con B1c–B4c refuta la existencia del examen (M ⊻ T)."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 (Pr y ks/km) carece de operadores temporales indexados K_r, K_t para formular Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni derivada de Cantor d_∞."
+      }
+    },
+    "F1-KM-D5": {
+      "C1": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_D5_inconsistente"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 87–88 (D5 y S1–S3).",
+        "alcance": "Variante F1-KM-D5 (D5 ↔ Pr(¬D5) con S1–S3)",
+        "nota": "El Conocedor es inconsistente con S1, S2 y S3."
+      },
+      "C2": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_D5_inconsistente"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 87–88 (D5 y S1–S3).",
+        "alcance": "Variante F1-KM-D5",
+        "nota": "Al derivarse ⊥, no existe ejecución consistente."
+      },
+      "C3": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_D5_inconsistente"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 87–88 (D5 y S1–S3).",
+        "alcance": "Variante F1-KM-D5",
+        "nota": "Sin modelo consistente, no hay reducción informativa consistente."
+      },
+      "C4": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1KM_D5_C4_inconsistente"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 87–88 (D5 y S1/T; la propia diagonal D5 es incompatible con T y necesitación R1).",
+        "alcance": "Variante F1-KM-D5 con sus axiomas propios (diag_D5 + R1 + T, sin axiomas extra)",
+        "nota": "CORREGIDA en F5b: T da ¬D5, R1 da Pr(¬D5) y diag_D5 da D5, derivando ⊥ sin necesitar S2, S3 ni K_Pr."
+      },
+      "C5": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_D5_inconsistente"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 87–88 (D5).",
+        "alcance": "Variante F1-KM-D5",
+        "nota": "D5 se autoderriba por diseño al exigir su propia incognoscibilidad."
+      },
+      "C6": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1KM_D5_inconsistente"
+        ],
+        "cita_diseno": "Kaplan & Montague (1960), pp. 87–88 (D5).",
+        "alcance": "Variante F1-KM-D5 (forma mooreana sintáctica, 1 proposición)",
+        "nota": "D5 es el núcleo inconsistente de 1 día/proposición con S1–S3 (y ya con R1 + T)."
+      },
+      "C7": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Variante F1-KM-D5",
+        "nota": "D5 consta de una sola proposición autorreferencial sin días ni estructura de baraja (L=D)."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Variante F1-KM-D5",
+        "nota": "D5 no posee antecedente de existencia de examen E para construir E → S_cond."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de operadores temporales indexados K_r, K_t para formular Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni derivada de Cantor d_∞."
+      }
+    },
+    "F1-FB": {
+      "C1": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1FB_H1b_minimo"
+        ],
+        "cita_diseno": "Chow (1998), §2 p. 6 ((†)); Breitner (2016), pp. 4–5 (⊢ Neg P, N=2).",
+        "alcance": "Variante F1-FB (∀ N ≥ 1, solo R1 + diagonal)",
+        "nota": "Prueba ⊢ ¬S_auto para todo N ≥ 1."
+      },
+      "C2": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1FB_H1b_minimo"
+        ],
+        "cita_diseno": "Chow (1998), §2 p. 6 ((†)); Breitner (2016), pp. 4–5.",
+        "alcance": "Variante F1-FB (∀ N ≥ 1)",
+        "nota": "Como ⊢ ¬S_auto, no admite ejecución consistente junto con el anuncio."
+      },
+      "C3": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1FB_H1b_minimo"
+        ],
+        "cita_diseno": "Chow (1998), §2 p. 6 ((†)); Breitner (2016), pp. 4–5.",
+        "alcance": "Variante F1-FB (∀ N ≥ 1)",
+        "nota": "Sin satisfacibilidad del anuncio, no hay reducción consistente."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1FB_C4_consistente"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F1-FB (∀ N ≥ 1) bajo rR1KT + diag_FB N S + E_unico_f N",
+        "nota": "Revisada en F5b: consistente en modelo S5 de 1 mundo (E_0=True, S=False); clásica + T + cierre + R1 + diag_FB no derivan ⊥ (solo refutan S)."
+      },
+      "C5": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1FB_H1b_minimo"
+        ],
+        "cita_diseno": "Chow (1998), §2 p. 6 ((†)); Breitner (2016), pp. 4–5.",
+        "alcance": "Variante F1-FB (∀ N ≥ 1)",
+        "nota": "La sorpresa autorreferencial S se autorrefuta ya con R1 y lema diagonal."
+      },
+      "C6": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1FB_H1b_minimo"
+        ],
+        "cita_diseno": "Chow (1998), §2 p. 6 y §4 p. 9; Breitner (2016), pp. 4–5.",
+        "alcance": "Variante F1-FB (instancia N=1)",
+        "nota": "En N=1, F1FB_H1b_minimo 1 S deriva ⊢ ¬S."
+      },
+      "C7": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1FB_H1b_minimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F1-FB (∀ N ≥ 1, sin mundo sin examen)",
+        "nota": "La derivación ⊢ ¬S no usa un mundo sin examen; fijar la fecha (L=D) no la evita."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1FB_C9_condicional_refuta_E"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F1-FB (∀ N ≥ 1, forma condicional)",
+        "nota": "diag_FB_cond N S deriva ⊢ S → ¬E_unico_f N solo con R1."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Pr no posee índices temporales K_r, K_t para formular Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni derivada de Cantor d_∞."
+      }
+    },
+    "F1-HM": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I4_consistente_salvo_ultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta consistente I4' de F1-HM (∀ N ≥ 2)",
+        "nota": "diag_HM_I2 y I1' ∧ I4' son satisfacibles en evalHM para todo d < N − 1."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I4_consistente_salvo_ultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta consistente I4' de F1-HM (∀ N ≥ 2)",
+        "nota": "Ejecutable en todo día d ∈ {0..N−2} bajo I1' ∧ I4'."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I4_descarta_ultimo",
+          "SurpriseExam.Familia1.F1HM_I4_consistente_salvo_ultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta consistente I4' de F1-HM (∀ N ≥ 2)",
+        "nota": "Bajo Con(I1') y R1, I4' descarta estrictamente N − 1 y conserva {0..N−2}."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1HM_evalHM_C4"
+        ],
+        "cita_diseno": "",
+        "alcance": "Semántica S5 universal evalHM de F1-HM",
+        "nota": "Valida lógica clásica (LEM), factividad T y cierre deductivo K."
+      },
+      "C5": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1HM_I4_fallo_C5",
+          "SurpriseExam.Familia1.F1HM_I5_sin_solucion"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I4' (y nota sobre I5') en F1-HM",
+        "nota": "I4' prueba Pr(((I1' ∧ I4') ∧ no_antes(N−2)) → E_{N−2}), rompiendo sorpresa en el nuevo último día; I5' carece de solución."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1HM_I4_fallo_n1_C6"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I4' de F1-HM en N=1",
+        "nota": "Para N=1, Con(I1') y R1 derivan ¬(I1' ∧ I4')."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I4_consistente_salvo_ultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I4' de F1-HM (∀ N ≥ 2)",
+        "nota": "I1' fija el examen en {0..N−1} sin mundo sin examen, y I1' ∧ I4' sigue satisfacible en {0..N−2}."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1HM_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I4' de F1-HM (∀ N ≥ 2, forma condicional)",
+        "nota": "I4' es consistente tanto con ¬I1' como con I1' ∧ E_d para todo d < N − 1."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "El operador Pr de H&M (1986) no tiene índices temporales K_r, K_t para Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni d_∞."
+      }
+    },
+    "F2-Q": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2Q_modelo_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q N (∀ N ≥ 1, S5 temporal)",
+        "nota": "E ∧ S es verdadero en todo día d ∈ {0..N−1} (sin exigir K_0(E ∧ S))."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2Q_modelo_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q N (∀ N ≥ 1)",
+        "nota": "Compatible con examen sorpresa en cualquier día d, incluido N − 1."
+      },
+      "C3": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2Q_C3_mF2Q_no_reduce",
+          "SurpriseExam.Familia2.F2Q_coste_KE_ultimo_dia",
+          "SurpriseExam.Familia2.F2Q_coste_KE_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo testigo m_F2Q N (y subvariante con K_0 E); no refuta necesariamente toda lectura filosófica de Quine/Williams",
+        "nota": "En m_F2Q N, R 0 es universal sobre Fin (N+1): no elimina ningún mundo (tampoco wnone). Si se añade K_0 E, colapsan el último día y N=1."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_M1_C4_clasica_y_cierre",
+          "SurpriseExam.Familia2.F2Q_modelo_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q N (S5 temporal)",
+        "nota": "Mantiene lógica clásica, factividad T y cierre deductivo K (más B, KK, Obs y Ret)."
+      },
+      "C5": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2Q_modelo_S5",
+          "SurpriseExam.Familia2.F2Q_reduccion_debil"
+        ],
+        "cita_diseno": "Williams (2007), §§II, VIII, X; Kaplan & Montague (1960), pp. 80–82; Wright & Sudbury (1977), pp. 48–49.",
+        "alcance": "Variante F2-Q (∀ N ≥ 1)",
+        "nota": "Por diseño niega K_0(E ∧ S), distinguiendo la reducción débil ⊢ ¬K_0(E ∧ S) de la fuerte."
+      },
+      "C6": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2Q_modelo_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q 1 (N=1)",
+        "nota": "Sobrevive en N=1 porque no adquiere K_0(E_1 ∧ ¬K_0 E_1)."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2Q_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo baraja de F2-Q sobre Fin N (∀ N ≥ 2, sin wnone)",
+        "nota": "Con E fijado en Fin N y S5 + Obs + Ret, E ∧ S vale en d < N − 1 (con ¬K_0 Anuncio)."
+      },
+      "C8": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_chow_KT",
+          "SurpriseExam.Familia2.F2BC_chow_modelo_sin_KaKb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo sincrónico Modelo2A en KT (Chow 1998, (‡))",
+        "nota": "Rechazar conocimiento del anuncio (¬K_a K_b (‡)) resuelve el caso sincrónico multiagente."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2Q_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q N (∀ N ≥ 2, forma condicional)",
+        "nota": "E_exacto y AnuncioCond valen en d < N − 1 (con ¬K_0 AnuncioCond)."
+      },
+      "C10a": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2Q_modelo_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q N (∀ N ≥ 1)",
+        "nota": "Conserva Ret_global de Chihara sin contradicción."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1",
+        "nota": "Horizonte temporal finito Fin N sin base topológica evidencial ni d_∞."
+      }
+    },
+    "F2-B": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_semana_modelo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2, Binkley A5c)",
+        "nota": "Satisface E, S y K_0 Anuncio en todo día d < N con T, D, KK, Obs y A5c globales."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_semana_modelo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "Permite examen sorpresa ejecutable en todo día d < N."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2BC_F3WS_C3_reduce"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "R 0 retiene {0..N−1} y excluye wnone."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_M1_C4_clasica_y_cierre",
+          "SurpriseExam.Familia2.F2BC_semana_modelo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "Valida lógica clásica, factividad T y cierre deductivo K globales."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_semana_modelo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "K_0 Anuncio y S valen conjuntamente en todo día d < N."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_binkley_A5c_falla_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F2-B (A5c de Binkley, N=1)",
+        "nota": "Sustituir A5b por A5c no salva la variante mooreana de 1 día."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2BC_F3WS_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo baraja sobre Fin N (∀ N ≥ 3, sin wnone)",
+        "nota": "Con E fijado en Fin N y T, D, KK, Obs, A5c globales, E ∧ S y K_0 Anuncio valen en todo d < N − 1."
+      },
+      "C8": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_chow_KT"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F2-B frente a caso sincrónico multiagente (sin paso del tiempo ni A5c)",
+        "nota": "CORREGIDA en F5b al separar Binkley de Chow: A5c temporal no bloquea ¬K_a K_b (‡) en KT."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2BC_F3WS_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo testigo m_semana_cond N (∀ N ≥ 3)",
+        "nota": "Conserva T, D, KK, Obs y A5c globales junto con E_exacto, AnuncioCond y K_0 AnuncioCond en d < N − 1."
+      },
+      "C10a": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3WS_coste_chihara_C10a"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F2-B (A5c) con Ret_global impuesto",
+        "nota": "Exigir externamente Ret_global junto con Obs, KK, T y K_0 Anuncio produce contradicción."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1",
+        "nota": "Horizonte temporal finito Fin N sin base topológica evidencial ni d_∞."
+      }
+    },
+    "F2-C": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_chow_fuerte"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo S5 m_chow_fuerte (Fin 3, vara K_a ∧ K_b)",
+        "nota": "En un único modelo S5 de 3 mundos valen P1 0, AnuncioChow 0, K_a AnuncioChow 0 y K_b AnuncioChow 0 (con ¬K_a K_b)."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_chow_fuerte"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo S5 m_chow_fuerte (Fin 3)",
+        "nota": "La situación P1 0 es ejecutable junto con K_a AnuncioChow 0 y K_b AnuncioChow 0."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_chow_fuerte"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo S5 m_chow_fuerte (Fin 3)",
+        "nota": "Tanto Ra 0 como Rb 0 retienen el mundo 0 y excluyen estrictamente el mundo 2 (sin opción)."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_chow_fuerte"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo S5 m_chow_fuerte (Ra y Rb reflexivas, simétricas y transitivas)",
+        "nota": "Conserva lógica clásica, factividad T y cierre deductivo K para ambos agentes a y b."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_chow_fuerte"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo S5 m_chow_fuerte (Fin 3)",
+        "nota": "K_a AnuncioChow 0, K_b AnuncioChow 0 y sorpresa ¬K_a P1 0 persisten simultáneamente (renunciando solo a K_a K_b)."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Nucleo.choque_n1_T"
+        ],
+        "cita_diseno": "",
+        "alcance": "Forma de 1 opción / 1 día (choque_n1_T en KT)",
+        "nota": "Con un solo agente y 1 día, T y K_0(E_1 ∧ ¬K_0 E_1) derivan contradicción sin requerir K_a K_b."
+      },
+      "C7": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_C7_baraja_imposible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo Modelo2A con L=D (∀ w, P1 w ∨ P2 w) y Ra reflexiva",
+        "nota": "Sin mundo 'ninguno', K_a(AnuncioChow) es imposible en todo marco reflexivo para a."
+      },
+      "C8": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_chow_fuerte",
+          "SurpriseExam.Familia2.F2BC_chow_KT"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo S5 m_chow_fuerte (Fin 3, vara K_a ∧ K_b sin K_a K_b)",
+        "nota": "Es el escenario nativo de Chow (1998, p. 8): K_a y K_b valen por separado aunque ¬K_a K_b."
+      },
+      "C9": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2C_C9_condicional_imposible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo Modelo2A con Ra reflexiva bajo K_a(AnuncioChowCond)",
+        "nota": "Bajo K_a(AnuncioChowCond) y reflexividad de a, se refuta P1 ∨ P2 en w0."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1-2A",
+        "nota": "Modelo2A es estático/sincrónico sin índices temporales r < t para formular Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1-2A",
+        "nota": "Modelo finito de 3 mundos sin base topológica evidencial ni derivada de Cantor d_∞."
+      }
+    },
+    "F3-WS": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3WS_modelo_semana"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2, sin Ret ni Ret_ant)",
+        "nota": "Satisface E, S y K_0 Anuncio en todo día d < N con T, D, KK y Obs globales."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3WS_modelo_semana"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "Ejecutable en todo día d < N, perdiendo conocimiento del anuncio en la víspera de N − 1."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2BC_F3WS_C3_reduce"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "R 0 retiene {0..N−1} y excluye wnone."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_M1_C4_clasica_y_cierre",
+          "SurpriseExam.Familia3.F3WS_modelo_semana"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "Valida lógica clásica, factividad T y cierre deductivo K globales."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3WS_modelo_semana"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_semana N (∀ N ≥ 2)",
+        "nota": "Sostiene K_0 Anuncio y S en todo día d < N."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3WS_coste_n1_C6"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F3-WS (N=1)",
+        "nota": "Abandonar Ret y Ret_ant no salva N=1."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2BC_F3WS_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo baraja sobre Fin N (∀ N ≥ 3, sin wnone)",
+        "nota": "Sin Ret, el modelo sobre Fin N mantiene T, D, KK, Obs, E ∧ S y K_0 Anuncio para d < N − 1."
+      },
+      "C8": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_chow_KT"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F3-WS frente a caso sincrónico",
+        "nota": "El estudiante designado sincrónico no usa Ret; quitar Ret no bloquea Chow en KT."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2BC_F3WS_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo testigo m_semana_cond N (∀ N ≥ 3)",
+        "nota": "Satisface E_exacto, AnuncioCond y K_0 AnuncioCond para d < N − 1."
+      },
+      "C10a": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3WS_coste_chihara_C10a"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F3-WS bajo Ret_global externo",
+        "nota": "Al imponer externamente Ret_global sobre Obs, KK, T y K_0 Anuncio, se restablece False."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1",
+        "nota": "Horizonte temporal finito Fin N sin base topológica evidencial ni d_∞."
+      }
+    },
+    "F3-KB": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "Satisface Anuncio_K y creencia inicial B_0(Anuncio_K) en todo día d < N."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "Ejecutable con sorpresa S_K en todo día d ∈ {0..N−1}, incluido el último."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C3_reduce_doxastico"
+        ],
+        "cita_diseno": "",
+        "alcance": "Operador B_0 en m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "R_B 0 excluye wnone mientras retiene {0..N−1}."
+      },
+      "C4": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles",
+          "SurpriseExam.Familia3.F3KB_B_es_K45_Obs_RM"
+        ],
+        "cita_diseno": "Marcoci (2010), pp. 13–15, 18 (reconstruyendo Baltag & Smets 2010 cap. 3 y Kripke 2011 n. 8: actitud revisable/doxástica no factiva; INDIRECTA).",
+        "alcance": "Operador B (KD45 revisable), que es la actitud que recibe el anuncio en F3-KB (INDIRECTA)",
+        "nota": "CORREGIDA en F5b (una sola vara): B satisface lógica clásica, cierre K y D/4/5, pero rechaza factividad T (¬T_B). Ver lectura aparte 'solo K' en §3."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "B_0(Anuncio_K) y S_K valen en todo día d < N."
+      },
+      "C6": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles",
+          "SurpriseExam.Nucleo.choque_n1_T",
+          "SurpriseExam.Familia3.F3KB_colapso_RM_doxastico"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles 1 (actitud B_0 sobre contenido epistémico Anuncio_K; INDIRECTA)",
+        "nota": "En N=1, B_0(E_1 ∧ ¬K_0 E_1) es consistente (en contraste, K_0 cae por choque_n1_T y B_0 sobre S_B cae por F3KB_colapso_RM_doxastico)."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo plausibilidad sobre Fin N (∀ N ≥ 2, sin wnone; INDIRECTA)",
+        "nota": "Con E fijado en Fin N, Anuncio_K y B_0(Anuncio_K) valen para todo d < N − 1."
+      },
+      "C8": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C8_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo sincrónico 2 agentes con Ka,Kb (S5) y Ba,Bb (KD45) (INDIRECTA)",
+        "nota": "Satisface AnuncioChow_K, Bb(AnuncioChow_K) y Ba(Bb(AnuncioChow_K)) en w = 0."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo testigo m_F3KB_derrota N (∀ N ≥ 2; INDIRECTA)",
+        "nota": "Satisface E_exacto, AnuncioCond_K y B_0(AnuncioCond_K) en w = 0 (usa m_F3KB_derrota, distinto del testigo de C1–C5)."
+      },
+      "C10a": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C10a_retencion_y_derrota",
+          "SurpriseExam.Familia3.F3KB_K_es_S5_Obs_Ret"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (Ret_K y Ret_B; contraste con m_F3KB_derrota; INDIRECTA)",
+        "nota": "En m_F3KB_dos_niveles, Ret_K y Ret_B se cumplen (B_{N−1} cree E_{N−1} sin saberlo). En m_F3KB_derrota falla Ret_B."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1-Plaus",
+        "nota": "Horizonte temporal finito Fin N y plausibilidad en Nat, sin topología evidencial ni d_∞."
+      }
+    },
+    "F4-PAL": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_consistente_e_informativo_ge2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo PAL sobre Fin N (∀ N ≥ 2)",
+        "nota": "Tras 1 actualización [SURPRISE], el submodelo resultante es no vacío ({0..N−2})."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_consistente_e_informativo_ge2",
+          "SurpriseExam.Familia4PAL.F4PAL_puente_Nucleo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo PAL sobre Fin N (∀ N ≥ 2)",
+        "nota": "Sobrevive al menos un día ejecutable con E_exacto tras actualizar."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_consistente_e_informativo_ge2",
+          "SurpriseExam.Familia4PAL.F4PAL_una_actualizacion"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo PAL sobre Fin N (∀ N ≥ 2)",
+        "nota": "Elimina exactamente N − 1 y retiene {0..N−2}."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_M1_C4_clasica_y_cierre",
+          "SurpriseExam.Familia4PAL.F4PAL_puente_Nucleo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Submodelo m_PAL A (S5, ∀ A no vacío)",
+        "nota": "En cada etapa no vacía satisface lógica clásica, T y cierre deductivo K."
+      },
+      "C5": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_fallo_exito_C5",
+          "SurpriseExam.Familia4PAL.F4PAL_n2_mooreano"
+        ],
+        "cita_diseno": "Baltag, Bezhanishvili & Fernández-Duque (KR 2022), §4 pp. 38–39 (reconstrucción de Gerbrandy 2007).",
+        "alcance": "Variante F4-PAL (∀ N ≥ 2)",
+        "nota": "Falla Éxito ([SURPRISE]SURPRISE): en N − 2 la fórmula SURPRISE pasa a ser falsa tras actualizar."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_fallo_n1_C6"
+        ],
+        "cita_diseno": "",
+        "alcance": "Variante F4-PAL (N=1)",
+        "nota": "Para N=1, [SURPRISE] vacía por completo X_inicial 1."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_consistente_e_informativo_ge2",
+          "SurpriseExam.Familia4PAL.F4PAL_una_actualizacion"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo PAL sobre Fin N (∀ N ≥ 2, sin wnone)",
+        "nota": "Ya fija E sobre Fin N (L=D) y sobrevive con {0..N−2}."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M3a",
+        "nota": "Familia4PAL formaliza un único agente sobre Fin N (K_PAL), sin dos agentes sincrónicos K_a, K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4PAL_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Actualización condicional paso_PAL_cond sobre Fin (N+1) (∀ N ≥ 2)",
+        "nota": "Elimina N − 1 y preserva {0..N−2} y N."
+      },
+      "C10a": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4PAL.F4PAL_puente_Nucleo",
+          "SurpriseExam.Familia4PAL.F4PAL_consistente_e_informativo_ge2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Submodelo m_PAL (paso_PAL (X_inicial N)) (∀ N ≥ 2)",
+        "nota": "El puente m_PAL ya satisface Ret_global manteniendo {0..N−2}."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M3a",
+        "nota": "Modelos S5 discretos finitos Fin N sin base topológica infinita ni d_∞."
+      }
+    },
+    "F4-TOP": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4TOP.F4TOP_indiscreto_2_nucleo_total",
+          "SurpriseExam.Familia4TOP.F4TOP_cofinita_Nat_nucleo_total"
+        ],
+        "cita_diseno": "",
+        "alcance": "Espacios evidenciales sin puntos aislados (NO la semana de N días; ver lectura aparte)",
+        "nota": "d_∞ es no vacío en bases fuertes sin puntos aislados (en N días discretos es vacío)."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4TOP.F4TOP_indiscreto_2_nucleo_total",
+          "SurpriseExam.Familia4TOP.F4TOP_sin_aislados_nucleo_total"
+        ],
+        "cita_diseno": "",
+        "alcance": "Espacios evidenciales sin puntos aislados (NO la semana de N días)",
+        "nota": "Los puntos de d_∞(X) = X sobreviven ejecutables a la actualización iterada."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4TOP_C3_C5_nucleo_propio"
+        ],
+        "cita_diseno": "",
+        "alcance": "Base mixta finita baseMixto3' sobre Fin 3 (NO baseDias N)",
+        "nota": "d_∞(univ) = {0, 1}: retiene dos puntos y descarta el aislado 2."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4TOP_C4_interior_S4"
+        ],
+        "cita_diseno": "",
+        "alcance": "Operador interior topológico intT sobre toda BaseFuerte X",
+        "nota": "Valida lógica clásica, factividad T y cierre deductivo K (S4)."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4TOP_C3_C5_nucleo_propio",
+          "SurpriseExam.Familia4TOP.F4TOP_dInf_punto_fijo_maximo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Toda BaseFuerte X (idempotencia) y testigo no vacío baseMixto3'",
+        "nota": "d_∞(d_∞(A)) = d_∞(A): la sorpresa persiste tras actualizar (en N días es vacío)."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4TOP_C6_C7_finito_T0_vacio",
+          "SurpriseExam.Familia4TOP.F4TOP_N_dias_nucleo_vacio"
+        ],
+        "cita_diseno": "",
+        "alcance": "N=1 y todo espacio finito T_0",
+        "nota": "En Fin 1 (y todo finito T_0), d_∞(univ) = ∅."
+      },
+      "C7": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4TOP_C6_C7_finito_T0_vacio",
+          "SurpriseExam.Familia4TOP.F4TOP_N_dias_nucleo_vacio"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo espacio finito T_0 sobre Fin N",
+        "nota": "Cartas distinguibles (T_0 finito) vacían necesariamente d_∞ = ∅."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M3b",
+        "nota": "Familia4TOP usa una única base topológica monoagente (X, T), sin K_a, K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F4TOP_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Subconjunto E = {0, 1} ⊊ Fin 3 en baseMixto3' (en baseDias N falla por Bateria_F4TOP_soloNdias_C9_vacio)",
+        "nota": "El núcleo perfecto condicional coincide exactamente con E en baseMixto3'."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M3b",
+        "nota": "Topología estática (X, T) sin operadores temporalmente indexados K_r, K_t."
+      },
+      "C10b": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia4TOP.F4TOP_infinite_surprise_rango3",
+          "SurpriseExam.Familia4TOP.F4TOP_A_KR_literal_rango2",
+          "SurpriseExam.Familia4TOP.F4TOP_cofinita_Nat_nucleo_total",
+          "SurpriseExam.Familia4TOP.F4TOP_racionales_nucleo_total",
+          "SurpriseExam.Familia4TOP.F4TOP_sin_aislados_nucleo_total"
+        ],
+        "cita_diseno": "",
+        "alcance": "Espacios infinitos: PtInf (Infinite Surprise) y cofinita/ℚ",
+        "nota": "d_∞(A) = ∅ rango 3 en variante (posible errata KR 2022 p. 39: fórmula literal rango 2) y d_∞ = X ≠ ∅ sin puntos aislados."
+      }
+    },
+    "F5-KK": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia5KK.F5KK_modelo_N_ge_3"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3; INDIRECTA)",
+        "nota": "Satisface E, S y K_0 Anuncio en w = 0 con T, Obs y Ret globales (sin KK)."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia5KK.F5KK_modelo_N_ge_3"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3; INDIRECTA)",
+        "nota": "Examen sorpresa ejecutable tras K_0 Anuncio."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F5KK_C3_reduce"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3; INDIRECTA)",
+        "nota": "En w = 0, R 0 retiene 0 y excluye N − 1."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_M1_C4_clasica_y_cierre",
+          "SurpriseExam.Familia5KK.F5KK_propiedades_marco"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 1; INDIRECTA)",
+        "nota": "Conserva lógica clásica, T y cierre K (más B, Obs y Ret), rechazando KK para N ≥ 3."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia5KK.F5KK_modelo_N_ge_3",
+          "SurpriseExam.Familia5KK.F5KK_iteracion_exacta"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3; INDIRECTA)",
+        "nota": "Sostiene K_0^k(Anuncio) exactamente mientras w + k < N − 1."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia5KK.F5KK_coste_N1_general"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo modelo reflexivo con N=1 (no solo m_margen)",
+        "nota": "En N=1, choque_n1_T no emplea KK."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia5KK.F5KK_modelo_N_ge_3"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3 sobre Fin N sin wnone; INDIRECTA)",
+        "nota": "Ya fija E sobre Fin N (L=D); el fallo en N=2 es propio de m_margen 2."
+      },
+      "C8": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia2.F2BC_chow_KT"
+        ],
+        "cita_diseno": "",
+        "alcance": "Caso sincrónico multiagente en KT (sin KK)",
+        "nota": "La prueba de Chow en KT no requiere KK."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F5KK_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3; INDIRECTA)",
+        "nota": "E_exacto, AnuncioCond y K_0 AnuncioCond valen en w = 0."
+      },
+      "C10a": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia5KK.F5KK_propiedades_marco",
+          "SurpriseExam.Familia5KK.F5KK_modelo_N_ge_3"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_margen N (∀ N ≥ 3; INDIRECTA)",
+        "nota": "m_margen N cumple Ret_global junto con T, Obs y K_0 Anuncio."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1",
+        "nota": "Horizonte temporal finito Fin N sin base topológica evidencial ni d_∞."
+      }
+    },
+    "F6-KR": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "diag_KR N S en modelo GL Rel_GL2 (∀ N ≥ 2)",
+        "nota": "Satisfacible en V_KR_bloqueo junto con S y Con(T, S)."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo V_KR_bloqueo (∀ N ≥ 2, d < N − 1)",
+        "nota": "Compatible con E_d para todo d < N − 1 y Con(T, S)."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "PASA CONDICIONADO",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_ultimo_dia_con_noPr_neq",
+          "SurpriseExam.F6KR.F6KR_ultimo_dia_con_obs_y_Con",
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo",
+          "SurpriseExam.F6KR.F6KR_contramodelo_sin_hipotesis_extra"
+        ],
+        "cita_diseno": "",
+        "alcance": "Derivación sintáctica CON hipótesis adicional de F4b (sin ella existe contramodelo 0→1)",
+        "nota": "PASA CONDICIONADO (en columna aparte, sin crear quinto veredicto): requiere ¬Pr_{T,S}(m≠N) o (m=N → Pr_{T,S}(m≥N)) + Con(T,S). Pieza propuesta por Claude; requiere revisión humana."
+      },
+      "C4": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_GL_con_T_inconsistente"
+        ],
+        "cita_diseno": "Kritchman & Raz (2010), arXiv:1011.4974, pp. 4 (condiciones HBL) y 7 (Con(T,S) no demostrable en T+S).",
+        "alcance": "Operador interno Pr en GL (no la metateoría aritmética clásica)",
+        "nota": "GL + T ⊢ ⊥ (factividad interna refutada; evaluar sobre la metateoría clásica cambiaría a PASA)."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo V_KR_bloqueo (∀ N ≥ 2, d < N − 1)",
+        "nota": "Persiste ¬Pr_{T,S}(m≥d → m=d) junto con S, Con(T,S) y E_d."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6KR_C6_fallo_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "diag_KR 1 S (N=1)",
+        "nota": "Para N=1, Prov {diag_KR 1 S} rSoloR1 [] S.neg."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo V_KR_bloqueo (∀ N ≥ 2, días en 0..N−1 sin wnone)",
+        "nota": "El dominio ya fija el examen en {0..N−1} (L=D)."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6KR_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "diag_KR_cond N S en V_KR_bloqueo (∀ N ≥ 2, d < N − 1)",
+        "nota": "Satisfacible en ambos mundos de Rel_GL2 junto con S, Con(T,S) y E_d en el mundo 0."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Pr_{T,S} no posee índices temporales K_r, K_t para Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni d_∞."
+      }
+    },
+    "F6-DZ": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia6DZ.F6DZ_S5_existencial_H5",
+          "SurpriseExam.Familia6DZ.F6DZ_teorema_4_1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Lectura existencial ◇σ en m_S5_R N (∀ N ≥ 1) y Teorema 4.1",
+        "nota": "El anuncio entendido como ◇σ (o □◇σ) es consistente."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia6DZ.F6DZ_S5_existencial_H5",
+          "SurpriseExam.Familia6DZ.F6DZ_teorema_4_1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_R N (∀ N ≥ 1) y Teorema 4.1",
+        "nota": "Todos los días de examen siguen ejecutables tras el anuncio existencial."
+      },
+      "C3": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia6DZ.F6DZ_S5_C3_no_reduce",
+          "SurpriseExam.Familia6DZ.F6DZ_teorema_4_1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Lectura existencial ◇σ en m_S5_R N (∀ N ≥ 1) y Teorema 4.1",
+        "nota": "◇σ no elimina ninguna posibilidad previa (K_{𝒜_R} = R)."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6DZ_C4_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "ModeloS5DZ W N (operador Box en S5)",
+        "nota": "Conserva lógica clásica, factividad T y cierre deductivo K."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia6DZ.F6DZ_S5_existencial_H5",
+          "SurpriseExam.Familia6DZ.F6DZ_S5_Dia_iff_BoxDia"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_R N (∀ N ≥ 1)",
+        "nota": "◇σ ↔ □◇σ vale tras actualizar en S5."
+      },
+      "C6": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia6DZ.F6DZ_S5_existencial_H5"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_R 1 (lectura ◇σ, N=1)",
+        "nota": "En N=1, ◇σ es consistente (□σ es inconsistente)."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6DZ_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_D N sobre Fin N (∀ N ≥ 2, L=D)",
+        "nota": "◇σ y □◇σ siguen siendo consistentes para N ≥ 2."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4a",
+        "nota": "Familia6DZ es monoagente, sin dos agentes K_a, K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6DZ_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_R N con sigma_cond (∀ N ≥ 2)",
+        "nota": "◇sigma_cond y □◇sigma_cond valen en todo mundo."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4a",
+        "nota": "Formalismo estático/sincrónico sin índices temporales K_r, K_t."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4a",
+        "nota": "Universo finito Run N = Fin (N + 1) sin topología evidencial ni d_∞."
+      }
+    },
+    "F7-RAM": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_modelo_3dias_satisfacible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo Beth–Kripke M_SEP3 (constructivo sin Classical.choice)",
+        "nota": "anuncio_RAM es satisfacible en la raíz de M_SEP3."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_modelo_3dias_satisfacible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo Beth–Kripke M_SEP3 (constructivo sin Classical.choice)",
+        "nota": "Ejecutable en las tres ramas (días 1, 2 y 3)."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C3_elimina_mundo_sin_examen"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo M_antes_RAM (constructivo, sin Classical.choice)",
+        "nota": "Conserva beth3 y elimina el mundo clásico vacío sin examen."
+      },
+      "C4": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_no_bivalencia_p3_y_LEM_finito",
+          "SurpriseExam.Familia7RAM.F7RAM_beth_finito_tautologias_clasicas",
+          "SurpriseExam.Familia7RAM.F7RAM_beth_infinito_refuta_LEM_objeto",
+          "SurpriseExam.Familia7RAM.F7RAM_T_y_Cierre_S5"
+        ],
+        "cita_diseno": "Ramezanian (2013), arXiv:1302.0975v1, §1.1 (axioma A1, IS6) y §3 (CEPAL sobre Beth–Kripke).",
+        "alcance": "3 niveles: (1) M_SEP3 (p_3∨¬p_3, T y Cierre valen; falla bivalencia); (2) todo poset/árbol finito (valen todas las tautologías clásicas proposicionales); (3) clase general IS6/CEPAL (M_inf refuta p_3∨¬p_3 objeto)",
+        "nota": "El rechazo de lógica clásica en la clase general es por diseño (IS6/CEPAL)."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C5_post_anuncio"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo M_SEP3 (constructivo, sin Classical.choice)",
+        "nota": "Satisface [anuncio_RAM]anuncio_RAM y ⟨anuncio_RAM⟩anuncio_RAM."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C6_fallo_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo modelo Beth–Kripke reflexivo y M_SEP1 (constructivo, sin Classical.choice)",
+        "nota": "K(p_1 ∧ ¬K p_1) es insatisfacible en todo modelo reflexivo, y p_1 ∧ ¬K p_1 falla en M_SEP1."
+      },
+      "C7": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_clasico_ejecutabilidad_imposible",
+          "SurpriseExam.Familia7RAM.F7RAM_clasico_retroceso_K_colapso"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelos clásicos predeterminados (esClasico M)",
+        "nota": "Al fijar el futuro de antemano (L=D), se recupera lógica clásica y la ejecutabilidad colapsa."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4b",
+        "nota": "BethKripkeModel es monoagente, sin dos agentes K_a, K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo M_SEP3_cond (4 hojas; constructivo sin Classical.choice)",
+        "nota": "anuncio_RAM_cond ∧ ⟨p_1⟩⊤ es satisfacible en la raíz."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4b",
+        "nota": "CEPAL formalizado posee un único operador K sin índices temporales K_r, K_t."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4b",
+        "nota": "Aunque M_inf es un árbol infinito, carece de topología evidencial y derivada de Cantor d_∞."
+      }
+    },
+    "F3-KB+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F3KBplus_exploratorio_cree_ultimo",
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (∀ N ≥ 1, actitud mixta declarada)",
+        "nota": "E_exacto, S_K y B_0(Anuncio_K) valen en todo día d < N."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "Ejecutable con sorpresa S_K en todo día d ∈ {0..N−1}, incluido el último."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C3_reduce_doxastico"
+        ],
+        "cita_diseno": "",
+        "alcance": "Operador B_0 en m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "R_B 0 excluye wnone mientras retiene {0..N−1}."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F3KBplus_exploratorio_cree_ultimo",
+          "SurpriseExam.Familia3.F3KB_K_es_S5_Obs_Ret"
+        ],
+        "cita_diseno": "",
+        "alcance": "Componente K (S5 + Obs + Ret) bajo actitud mixta declarada K/B",
+        "nota": "Clásica, factividad T y cierre K valen en K (S5); B (KD45) recibe el anuncio sin exigirle T. Coste exploratorio fuera de batería: B_{N−1} E_{N−1} y colapso si la sorpresa usa B (F3KB_colapso_RM_doxastico)."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (∀ N ≥ 1; INDIRECTA, vara B)",
+        "nota": "B_0(Anuncio_K) y S_K valen en todo día d < N."
+      },
+      "C6": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia3.F3KB_modelo_dos_niveles",
+          "SurpriseExam.Nucleo.choque_n1_T",
+          "SurpriseExam.Familia3.F3KB_colapso_RM_doxastico"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles 1 (actitud B_0 sobre contenido epistémico Anuncio_K; INDIRECTA)",
+        "nota": "En N=1, B_0(E_1 ∧ ¬K_0 E_1) es consistente (en contraste, K_0 cae por choque_n1_T y B_0 sobre S_B cae por F3KB_colapso_RM_doxastico)."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo plausibilidad sobre Fin N (∀ N ≥ 2, sin wnone; INDIRECTA)",
+        "nota": "Con E fijado en Fin N, Anuncio_K y B_0(Anuncio_K) valen para todo d < N − 1."
+      },
+      "C8": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C8_dos_niveles"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo sincrónico 2 agentes con Ka,Kb (S5) y Ba,Bb (KD45) (INDIRECTA)",
+        "nota": "Satisface AnuncioChow_K, Bb(AnuncioChow_K) y Ba(Bb(AnuncioChow_K)) en w = 0."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo testigo m_F3KB_derrota N (∀ N ≥ 2; INDIRECTA)",
+        "nota": "Satisface E_exacto, AnuncioCond_K y B_0(AnuncioCond_K) en w = 0 (usa m_F3KB_derrota, distinto del testigo de C1–C5)."
+      },
+      "C10a": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F3KB_C10a_retencion_y_derrota",
+          "SurpriseExam.Familia3.F3KB_K_es_S5_Obs_Ret"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F3KB_dos_niveles N (Ret_K y Ret_B; contraste con m_F3KB_derrota; INDIRECTA)",
+        "nota": "En m_F3KB_dos_niveles, Ret_K y Ret_B se cumplen (B_{N−1} cree E_{N−1} sin saberlo). En m_F3KB_derrota falla Ret_B."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1-Plaus",
+        "nota": "Horizonte temporal finito Fin N y plausibilidad en Nat, sin topología evidencial ni d_∞."
+      }
+    },
+    "F2-Q+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q_plus N (∀ N ≥ 2)",
+        "nota": "E_exacto, S y K_0 E_exacto son satisfacibles para todo día d < N − 1."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q_plus N (∀ N ≥ 2)",
+        "nota": "Ejecutable con sorpresa en todo día d < N − 1 (coste: el último día pierde S)."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q_plus N (∀ N ≥ 2)",
+        "nota": "MEJORA frente a F2-Q: R 0 retiene los días < N y excluye estrictamente wnone = N."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_M1_C4_clasica_y_cierre",
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q_plus N (S5 temporal + Obs + Ret)",
+        "nota": "Conserva lógica clásica, factividad T y cierre deductivo K."
+      },
+      "C5": {
+        "veredicto": "FALLO POR DISEÑO",
+        "condicion": "",
+        "respaldo": "LEAN+TEXTO",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2",
+          "SurpriseExam.Familia2.F2Q_coste_KE_sin_KS"
+        ],
+        "cita_diseno": "Quine (1953), p. 66 [INDIRECTA]; Williams (2007), §§II, VIII, X [DIRECTA].",
+        "alcance": "Variante F2-Q+ (∀ N ≥ 2)",
+        "nota": "Mantiene por diseño ¬K_0 S (aun sabiendo E_exacto)."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_intercambio_N1_KE_impide_S",
+          "SurpriseExam.Familia2.F2Q_coste_KE_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo Modelo W 1 con T_w0_t0 local (N = 1)",
+        "nota": "INTERCAMBIO C3 ↔ C6: con K factivo en N = 1, saber E_exacto implica K_0 E_0 e impide la sorpresa (¬S w0)."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F2Q_C7_baraja",
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Baraja Fin N (∀ N ≥ 2, sin wnone)",
+        "nota": "La clase < N de m_F2Q_plus N coincide con la baraja sin wnone y satisface E ∧ S en d < N − 1."
+      },
+      "C8": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_C8_modelo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Qplus_C8 (Fin 3, S5)",
+        "nota": "K_a(P1 ∨ P2), K_b(P1 ∨ P2), AnuncioChow 0, ¬K_a AnuncioChow 0 y exclusión estricta de 2."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q_plus N (∀ N ≥ 2, forma condicional)",
+        "nota": "E_exacto y AnuncioCond valen en todo día d < N − 1."
+      },
+      "C10a": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Qplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_F2Q_plus N (∀ N ≥ 2)",
+        "nota": "Conserva Ret_global de Chihara junto con Obs_global y S5."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1",
+        "nota": "Horizonte temporal finito Fin (N + 1) sin topología evidencial ni d_∞."
+      }
+    },
+    "F6-DZ+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6DZplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_DZ_plus N (∀ N ≥ 2, ◇σ ∧ □E)",
+        "nota": "◇σ, □◇σ y □isDay son satisfacibles simultáneamente."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6DZplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_DZ_plus N (∀ N ≥ 2)",
+        "nota": "Ejecutable con σ en todo día d < N − 1."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6DZplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_DZ_plus N (∀ N ≥ 2)",
+        "nota": "MEJORA frente a F6-DZ: la clase de días < N excluye estrictamente none_run N."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6DZ_C4_S5"
+        ],
+        "cita_diseno": "",
+        "alcance": "ModeloS5DZ W N (operador Box en S5)",
+        "nota": "Conserva lógica clásica, factividad T y cierre deductivo K."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6DZplus_modelo_N_ge_2",
+          "SurpriseExam.Familia6DZ.F6DZ_S5_Dia_iff_BoxDia"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_DZ_plus N (∀ N ≥ 2)",
+        "nota": "◇σ ↔ □◇σ y □isDay persisten tras actualizar en S5."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6DZplus_N1_imposible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo ModeloS5DZ W 1 (N = 1)",
+        "nota": "MISMO INTERCAMBIO C3 ↔ C6 que en F2-Q+: en N = 1, □isDay implica ¬◇σ."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6DZ_C7_baraja"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_D N sobre Fin N (∀ N ≥ 2, L = D)",
+        "nota": "Coincide con la clase de días < N de m_S5_DZ_plus N."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4a",
+        "nota": "Familia6DZ es monoagente, sin dos agentes K_a, K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6DZplus_modelo_N_ge_2"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo m_S5_DZ_plus N con sigma_cond (∀ N ≥ 2)",
+        "nota": "◇sigma_cond vale en todo día d < N."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4a",
+        "nota": "Formalismo estático/sincrónico sin índices temporales K_r, K_t."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4a",
+        "nota": "Universo finito Run N = Fin (N + 1) sin topología evidencial ni d_∞."
+      }
+    },
+    "F7-RAM+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_modelo_3dias_satisfacible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo Beth–Kripke M_SEP3 (constructivo sin Classical.choice)",
+        "nota": "anuncio_RAM es satisfacible en la raíz de M_SEP3."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_modelo_3dias_satisfacible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo Beth–Kripke M_SEP3 (constructivo sin Classical.choice)",
+        "nota": "Ejecutable en las tres ramas (días 1, 2 y 3)."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C3_elimina_mundo_sin_examen"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo M_antes_RAM (constructivo, sin Classical.choice)",
+        "nota": "Conserva beth3 y elimina el mundo clásico vacío sin examen."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F7RAMplus_C4_completa",
+          "SurpriseExam.Familia7RAM.F7RAM_beth_finito_tautologias_clasicas"
+        ],
+        "cita_diseno": "",
+        "alcance": "Subclase de modelos Beth–Kripke finitos y reflexivos (incluye beth3 vía beth3_esPosetFinito)",
+        "nota": "MEJORA frente a F7-RAM: en todo poset de Beth finito reflexivo valen φ ∨ ¬φ objeto para TODA φ : FormCEPAL (incluidas know, boxA, diaA), T y Cierre. Precio: la bivalencia semántica en la raíz sigue fallando y la demostración inspecciona hojas con Classical.choice en la metateoría."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C5_post_anuncio"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo M_SEP3 (constructivo, sin Classical.choice)",
+        "nota": "Satisface [anuncio_RAM]anuncio_RAM y ⟨anuncio_RAM⟩anuncio_RAM."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C6_fallo_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "Todo modelo Beth–Kripke reflexivo y M_SEP1 (constructivo, sin Classical.choice)",
+        "nota": "K(p_1 ∧ ¬K p_1) es insatisfacible en todo modelo reflexivo, y p_1 ∧ ¬K p_1 falla en M_SEP1."
+      },
+      "C7": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia7RAM.F7RAM_clasico_ejecutabilidad_imposible",
+          "SurpriseExam.Familia7RAM.F7RAM_clasico_retroceso_K_colapso"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelos clásicos predeterminados (esClasico M)",
+        "nota": "Al fijar el futuro de antemano (L=D), se recupera lógica clásica y la ejecutabilidad colapsa."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4b",
+        "nota": "BethKripkeModel es monoagente, sin dos agentes K_a, K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F7RAM_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo M_SEP3_cond (4 hojas; constructivo sin Classical.choice)",
+        "nota": "anuncio_RAM_cond ∧ ⟨p_1⟩⊤ es satisfacible en la raíz."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4b",
+        "nota": "CEPAL formalizado posee un único operador K sin índices temporales K_r, K_t."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M4b",
+        "nota": "Aunque M_inf es un árbol infinito, carece de topología evidencial y derivada de Cantor d_∞."
+      }
+    },
+    "F6-KR+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "diag_KR N S en modelo GL Rel_GL2 (∀ N ≥ 2)",
+        "nota": "Satisfacible en V_KR_bloqueo junto con S y Con(T, S)."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo V_KR_bloqueo (∀ N ≥ 2, d < N − 1)",
+        "nota": "Compatible con E_d para todo d < N − 1 y Con(T, S)."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "PASA CONDICIONADO",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_ultimo_dia_con_noPr_neq",
+          "SurpriseExam.F6KR.F6KR_ultimo_dia_con_obs_y_Con",
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo",
+          "SurpriseExam.F6KR.F6KR_contramodelo_sin_hipotesis_extra"
+        ],
+        "cita_diseno": "",
+        "alcance": "Derivación sintáctica CON hipótesis adicional de F4b (sin ella existe contramodelo 0→1)",
+        "nota": "PASA CONDICIONADO (en columna aparte, sin crear quinto veredicto): requiere ¬Pr_{T,S}(m≠N) o (m=N → Pr_{T,S}(m≥N)) + Con(T,S). Pieza propuesta por Claude; requiere revisión humana."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F6KRplus_C4_metateoria",
+          "SurpriseExam.Bateria.Bateria_GL_con_T_inconsistente"
+        ],
+        "cita_diseno": "",
+        "alcance": "CAMBIO DE VARA: clásica y T evaluadas en la metateoría clásica (evalHM), Pr_{T,S} en GL",
+        "nota": "MEJORA SOLO POR CAMBIO DE VARA: clásica y factividad T valen metateóricamente y Pr_{T,S} conserva K interno en rGL. Lo perdido: GL + T ⊢ ⊥ sigue intacto internamente y Con(T,S) permanece externa/indemostrable en T + S."
+      },
+      "C5": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo V_KR_bloqueo (∀ N ≥ 2, d < N − 1)",
+        "nota": "Persiste ¬Pr_{T,S}(m≥d → m=d) junto con S, Con(T,S) y E_d."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6KR_C6_fallo_n1"
+        ],
+        "cita_diseno": "",
+        "alcance": "diag_KR 1 S (N=1)",
+        "nota": "Para N=1, Prov {diag_KR 1 S} rSoloR1 [] S.neg."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.F6KR.F6KR_bloqueo_penultimo"
+        ],
+        "cita_diseno": "",
+        "alcance": "Modelo V_KR_bloqueo (∀ N ≥ 2, días en 0..N−1 sin wnone)",
+        "nota": "El dominio ya fija el examen en {0..N−1} (L=D)."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F6KR_C9_condicional"
+        ],
+        "cita_diseno": "",
+        "alcance": "diag_KR_cond N S en V_KR_bloqueo (∀ N ≥ 2, d < N − 1)",
+        "nota": "Satisfacible en ambos mundos de Rel_GL2 junto con S, Con(T,S) y E_d en el mundo 0."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Pr_{T,S} no posee índices temporales K_r, K_t para Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni d_∞."
+      }
+    },
+    "F2-C+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (Fin 2, S5, L=D)",
+        "nota": "P1 0, AnuncioChow 0 y K_b(AnuncioChow) 0 valen simultáneamente."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (Fin 2, S5, L=D)",
+        "nota": "Ejecutable en el mundo 0 con K_b(AnuncioChow) 0."
+      },
+      "C3": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (Fin 2, S5, L=D)",
+        "nota": "R_b 0 retiene el mundo 0 y excluye estrictamente el mundo 1."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (Ra y Rb son S5)",
+        "nota": "Conserva lógica clásica, factividad T y cierre deductivo K para ambos agentes."
+      },
+      "C5": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb",
+          "SurpriseExam.Bateria.Bateria_F2C_C7_baraja_imposible"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (vara solo K_b)",
+        "nota": "COSTE: ¬K_a(AnuncioChow) 0. Se clasifica F! (no FD) porque Chow (1998) no declara renunciar a K_a (‡)."
+      },
+      "C6": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Nucleo.choque_n1_T"
+        ],
+        "cita_diseno": "",
+        "alcance": "Forma de 1 opción / 1 día (choque_n1_T en KT)",
+        "nota": "Con un solo agente y 1 día, T y K_0(E_1 ∧ ¬K_0 E_1) derivan contradicción."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (∀ w, P1 w ∨ P2 w)",
+        "nota": "MEJORA frente a F2-C: sin exigir K_a (‡), K_b (‡) sobrevive en la baraja L = D."
+      },
+      "C8": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (vara solo K_b)",
+        "nota": "K_b(AnuncioChow) 0 vale en el escenario sincrónico (a coste de perder K_a)."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F2Cplus_solo_Kb"
+        ],
+        "cita_diseno": "",
+        "alcance": "Testigo único m_chow_baraja_Kb (forma condicional)",
+        "nota": "MEJORA frente a F2-C: AnuncioChowCond 0 y K_b(AnuncioChowCond) 0 son consistentes en L = D."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1-2A",
+        "nota": "Modelo2A es estático/sincrónico sin índices temporales r < t para Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M1-2A",
+        "nota": "Modelo finito de 2 mundos sin base topológica evidencial ni d_∞."
+      }
+    },
+    "F1-HM+": {
+      "C1": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I3_consistente_todos_dias"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' de Halpern–Moses (1986, pp. 292–293, ∀ N ≥ 1)",
+        "nota": "diag_HM_I2 y I1' ∧ I3' son satisfacibles en evalHM en todos los días d < N."
+      },
+      "C2": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I3_consistente_todos_dias"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' (∀ N ≥ 1)",
+        "nota": "Ejecutable en todo día d ∈ {0..N−1} bajo I1' ∧ I3'."
+      },
+      "C3": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F1HMplus_I3_C3_no_reduce"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' (∀ N ≥ 1)",
+        "nota": "COSTE (tercera instancia del intercambio C3 ↔ C6): I3' vale vacuamente por ¬Con(I1' ∧ I2') y no elimina ninguna valoración que satisfaga I1'."
+      },
+      "C4": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Bateria.Bateria_F1HM_evalHM_C4"
+        ],
+        "cita_diseno": "",
+        "alcance": "Semántica S5 universal evalHM de F1-HM",
+        "nota": "Valida lógica clásica (LEM), factividad T y cierre deductivo K."
+      },
+      "C5": {
+        "veredicto": "FALLO DESCUBIERTO",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F1HMplus_I3_C3_no_reduce"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' (∀ N ≥ 1)",
+        "nota": "En evalHM se prueba Pr(((I1' ∧ I3') ∧ no_antes(N−1)) → E_{N−1}), rompiendo sorpresa en el último día."
+      },
+      "C6": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I3_consistente_todos_dias"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' en N = 1",
+        "nota": "MEJORA frente a F1-HM (I4'): para N = 1, I1' ∧ I3' es consistente en el día 0."
+      },
+      "C7": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Familia1.F1HM_I3_consistente_todos_dias"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' (∀ N ≥ 1)",
+        "nota": "I1' fija el examen en {0..N−1} sin mundo sin examen, y I1' ∧ I3' sigue satisfacible en todos los días."
+      },
+      "C8": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "M2 carece de dos agentes sincrónicos independientes K_a ≠ K_b."
+      },
+      "C9": {
+        "veredicto": "PASA",
+        "condicion": "",
+        "respaldo": "LEAN",
+        "teoremas": [
+          "SurpriseExam.Abogado.Abogado_F1HMplus_I3_C3_no_reduce"
+        ],
+        "cita_diseno": "",
+        "alcance": "Propuesta I3' (∀ N ≥ 1, forma condicional)",
+        "nota": "Consistente tanto con ¬I1' como con I1' ∧ E_d para todo d < N."
+      },
+      "C10a": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "El operador Pr de H&M (1986) no tiene índices temporales K_r, K_t para Ret_global."
+      },
+      "C10b": {
+        "veredicto": "FUERA DE ALCANCE",
+        "condicion": "",
+        "respaldo": "TEXTO",
+        "teoremas": [],
+        "cita_diseno": "",
+        "alcance": "Formalismo M2",
+        "nota": "Sintaxis modal finitaria sin topología evidencial infinita ni d_∞."
+      }
+    }
+  },
+  "escenarios": {
+    "v3_completo": {
+      "nombre": "v3 completo (22 filas)",
+      "n_variantes": 22,
+      "n_consistentes": 19,
+      "consistentes": [
+        "F1-HM",
+        "F2-Q",
+        "F2-B",
+        "F2-C",
+        "F3-WS",
+        "F3-KB",
+        "F4-PAL",
+        "F4-TOP",
+        "F5-KK",
+        "F6-KR",
+        "F6-DZ",
+        "F7-RAM",
+        "F3-KB+",
+        "F2-Q+",
+        "F6-DZ+",
+        "F7-RAM+",
+        "F6-KR+",
+        "F2-C+",
+        "F1-HM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 92,
+      "pares": [
+        [
+          "F1-HM",
+          "F2-Q"
+        ],
+        [
+          "F1-HM",
+          "F2-C"
+        ],
+        [
+          "F1-HM",
+          "F3-KB"
+        ],
+        [
+          "F1-HM",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM",
+          "F6-KR"
+        ],
+        [
+          "F1-HM",
+          "F6-DZ"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM+"
+        ],
+        [
+          "F1-HM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F3-KB"
+        ],
+        [
+          "F2-Q",
+          "F4-PAL"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F5-KK"
+        ],
+        [
+          "F2-Q",
+          "F6-KR"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F2-Q+"
+        ],
+        [
+          "F2-Q",
+          "F6-DZ+"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q",
+          "F6-KR+"
+        ],
+        [
+          "F2-Q",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F3-KB"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-B",
+          "F6-DZ"
+        ],
+        [
+          "F2-B",
+          "F2-Q+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F1-HM+"
+        ],
+        [
+          "F2-C",
+          "F3-WS"
+        ],
+        [
+          "F2-C",
+          "F3-KB"
+        ],
+        [
+          "F2-C",
+          "F4-PAL"
+        ],
+        [
+          "F2-C",
+          "F5-KK"
+        ],
+        [
+          "F2-C",
+          "F6-KR"
+        ],
+        [
+          "F2-C",
+          "F6-DZ"
+        ],
+        [
+          "F2-C",
+          "F7-RAM"
+        ],
+        [
+          "F2-C",
+          "F2-Q+"
+        ],
+        [
+          "F2-C",
+          "F2-C+"
+        ],
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F3-WS",
+          "F3-KB"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F3-WS",
+          "F6-DZ"
+        ],
+        [
+          "F3-WS",
+          "F2-Q+"
+        ],
+        [
+          "F3-WS",
+          "F2-C+"
+        ],
+        [
+          "F3-WS",
+          "F1-HM+"
+        ],
+        [
+          "F3-KB",
+          "F4-PAL"
+        ],
+        [
+          "F3-KB",
+          "F4-TOP"
+        ],
+        [
+          "F3-KB",
+          "F5-KK"
+        ],
+        [
+          "F3-KB",
+          "F6-DZ"
+        ],
+        [
+          "F3-KB",
+          "F2-Q+"
+        ],
+        [
+          "F3-KB",
+          "F6-DZ+"
+        ],
+        [
+          "F3-KB",
+          "F7-RAM+"
+        ],
+        [
+          "F3-KB",
+          "F6-KR+"
+        ],
+        [
+          "F3-KB",
+          "F2-C+"
+        ],
+        [
+          "F3-KB",
+          "F1-HM+"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F6-KR"
+        ],
+        [
+          "F4-PAL",
+          "F6-DZ"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ],
+        [
+          "F4-PAL",
+          "F1-HM+"
+        ],
+        [
+          "F4-TOP",
+          "F6-KR"
+        ],
+        [
+          "F4-TOP",
+          "F6-DZ"
+        ],
+        [
+          "F4-TOP",
+          "F2-Q+"
+        ],
+        [
+          "F4-TOP",
+          "F2-C+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F5-KK",
+          "F6-DZ"
+        ],
+        [
+          "F5-KK",
+          "F2-Q+"
+        ],
+        [
+          "F5-KK",
+          "F2-C+"
+        ],
+        [
+          "F5-KK",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ],
+        [
+          "F6-KR",
+          "F2-Q+"
+        ],
+        [
+          "F6-KR",
+          "F7-RAM+"
+        ],
+        [
+          "F6-KR",
+          "F2-C+"
+        ],
+        [
+          "F6-KR",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM"
+        ],
+        [
+          "F6-DZ",
+          "F2-Q+"
+        ],
+        [
+          "F6-DZ",
+          "F6-DZ+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM+"
+        ],
+        [
+          "F6-DZ",
+          "F6-KR+"
+        ],
+        [
+          "F6-DZ",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F2-Q+"
+        ],
+        [
+          "F7-RAM",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ+",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR+",
+          "F1-HM+"
+        ],
+        [
+          "F2-C+",
+          "F1-HM+"
+        ]
+      ],
+      "n_sobreviven_loo": 13,
+      "sobreviven_loo": [
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F5-KK"
+        ],
+        [
+          "F2-Q",
+          "F6-KR"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 92
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 92
+        },
+        "C3": {
+          "sin_fallos": [
+            "F6-DZ",
+            "F3-KB+"
+          ],
+          "n_pares": 69
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB",
+            "F3-KB+"
+          ],
+          "n_pares": 69
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 64
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-DZ+",
+            "F6-KR+"
+          ],
+          "n_pares": 70
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 82
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 85
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 91
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 90
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 92
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 92,
+          "min_pares_loo_c": 64,
+          "n_sobreviven_loo_c": 13
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 92,
+          "min_pares_loo_c": 64,
+          "n_sobreviven_loo_c": 13
+        },
+        "F1-FB": {
+          "n_pares_base": 92,
+          "min_pares_loo_c": 64,
+          "n_sobreviven_loo_c": 13
+        },
+        "F1-HM": {
+          "n_pares_base": 83,
+          "min_pares_loo_c": 60,
+          "n_sobreviven_loo_c": 13
+        },
+        "F2-Q": {
+          "n_pares_base": 77,
+          "min_pares_loo_c": 49,
+          "n_sobreviven_loo_c": 5
+        },
+        "F2-B": {
+          "n_pares_base": 84,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 12
+        },
+        "F2-C": {
+          "n_pares_base": 79,
+          "min_pares_loo_c": 55,
+          "n_sobreviven_loo_c": 11
+        },
+        "F3-WS": {
+          "n_pares_base": 84,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 12
+        },
+        "F3-KB": {
+          "n_pares_base": 77,
+          "min_pares_loo_c": 49,
+          "n_sobreviven_loo_c": 13
+        },
+        "F4-PAL": {
+          "n_pares_base": 81,
+          "min_pares_loo_c": 60,
+          "n_sobreviven_loo_c": 13
+        },
+        "F4-TOP": {
+          "n_pares_base": 83,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 11
+        },
+        "F5-KK": {
+          "n_pares_base": 85,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 12
+        },
+        "F6-KR": {
+          "n_pares_base": 82,
+          "min_pares_loo_c": 58,
+          "n_sobreviven_loo_c": 11
+        },
+        "F6-DZ": {
+          "n_pares_base": 77,
+          "min_pares_loo_c": 49,
+          "n_sobreviven_loo_c": 13
+        },
+        "F7-RAM": {
+          "n_pares_base": 84,
+          "min_pares_loo_c": 60,
+          "n_sobreviven_loo_c": 11
+        },
+        "F3-KB+": {
+          "n_pares_base": 92,
+          "min_pares_loo_c": 64,
+          "n_sobreviven_loo_c": 13
+        },
+        "F2-Q+": {
+          "n_pares_base": 80,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 13
+        },
+        "F6-DZ+": {
+          "n_pares_base": 88,
+          "min_pares_loo_c": 60,
+          "n_sobreviven_loo_c": 13
+        },
+        "F7-RAM+": {
+          "n_pares_base": 83,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 11
+        },
+        "F6-KR+": {
+          "n_pares_base": 88,
+          "min_pares_loo_c": 60,
+          "n_sobreviven_loo_c": 13
+        },
+        "F2-C+": {
+          "n_pares_base": 80,
+          "min_pares_loo_c": 59,
+          "n_sobreviven_loo_c": 13
+        },
+        "F1-HM+": {
+          "n_pares_base": 77,
+          "min_pares_loo_c": 49,
+          "n_sobreviven_loo_c": 8
+        }
+      }
+    },
+    "v3_sin_indirecta": {
+      "nombre": "v3 sin INDIRECTA (19 filas)",
+      "n_variantes": 19,
+      "n_consistentes": 16,
+      "consistentes": [
+        "F1-HM",
+        "F2-Q",
+        "F2-B",
+        "F2-C",
+        "F3-WS",
+        "F4-PAL",
+        "F4-TOP",
+        "F6-KR",
+        "F6-DZ",
+        "F7-RAM",
+        "F2-Q+",
+        "F6-DZ+",
+        "F7-RAM+",
+        "F6-KR+",
+        "F2-C+",
+        "F1-HM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [],
+      "n_pares": 71,
+      "pares": [
+        [
+          "F1-HM",
+          "F2-Q"
+        ],
+        [
+          "F1-HM",
+          "F2-C"
+        ],
+        [
+          "F1-HM",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM",
+          "F6-KR"
+        ],
+        [
+          "F1-HM",
+          "F6-DZ"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM+"
+        ],
+        [
+          "F1-HM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F4-PAL"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F6-KR"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F2-Q+"
+        ],
+        [
+          "F2-Q",
+          "F6-DZ+"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q",
+          "F6-KR+"
+        ],
+        [
+          "F2-Q",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-B",
+          "F6-DZ"
+        ],
+        [
+          "F2-B",
+          "F2-Q+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F1-HM+"
+        ],
+        [
+          "F2-C",
+          "F3-WS"
+        ],
+        [
+          "F2-C",
+          "F4-PAL"
+        ],
+        [
+          "F2-C",
+          "F6-KR"
+        ],
+        [
+          "F2-C",
+          "F6-DZ"
+        ],
+        [
+          "F2-C",
+          "F7-RAM"
+        ],
+        [
+          "F2-C",
+          "F2-Q+"
+        ],
+        [
+          "F2-C",
+          "F2-C+"
+        ],
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F3-WS",
+          "F6-DZ"
+        ],
+        [
+          "F3-WS",
+          "F2-Q+"
+        ],
+        [
+          "F3-WS",
+          "F2-C+"
+        ],
+        [
+          "F3-WS",
+          "F1-HM+"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F6-KR"
+        ],
+        [
+          "F4-PAL",
+          "F6-DZ"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ],
+        [
+          "F4-PAL",
+          "F1-HM+"
+        ],
+        [
+          "F4-TOP",
+          "F6-KR"
+        ],
+        [
+          "F4-TOP",
+          "F6-DZ"
+        ],
+        [
+          "F4-TOP",
+          "F2-Q+"
+        ],
+        [
+          "F4-TOP",
+          "F2-C+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ],
+        [
+          "F6-KR",
+          "F2-Q+"
+        ],
+        [
+          "F6-KR",
+          "F7-RAM+"
+        ],
+        [
+          "F6-KR",
+          "F2-C+"
+        ],
+        [
+          "F6-KR",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM"
+        ],
+        [
+          "F6-DZ",
+          "F2-Q+"
+        ],
+        [
+          "F6-DZ",
+          "F6-DZ+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM+"
+        ],
+        [
+          "F6-DZ",
+          "F6-KR+"
+        ],
+        [
+          "F6-DZ",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F2-Q+"
+        ],
+        [
+          "F7-RAM",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ+",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR+",
+          "F1-HM+"
+        ],
+        [
+          "F2-C+",
+          "F1-HM+"
+        ]
+      ],
+      "n_sobreviven_loo": 12,
+      "sobreviven_loo": [
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F6-KR"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [],
+          "n_pares": 71
+        },
+        "C2": {
+          "sin_fallos": [],
+          "n_pares": 71
+        },
+        "C3": {
+          "sin_fallos": [
+            "F6-DZ"
+          ],
+          "n_pares": 50
+        },
+        "C4": {
+          "sin_fallos": [],
+          "n_pares": 63
+        },
+        "C5": {
+          "sin_fallos": [],
+          "n_pares": 45
+        },
+        "C6": {
+          "sin_fallos": [
+            "F6-DZ+",
+            "F6-KR+"
+          ],
+          "n_pares": 53
+        },
+        "C7": {
+          "sin_fallos": [],
+          "n_pares": 61
+        },
+        "C8": {
+          "sin_fallos": [],
+          "n_pares": 67
+        },
+        "C9": {
+          "sin_fallos": [],
+          "n_pares": 70
+        },
+        "C10a": {
+          "sin_fallos": [],
+          "n_pares": 69
+        },
+        "C10b": {
+          "sin_fallos": [],
+          "n_pares": 71
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 71,
+          "min_pares_loo_c": 45,
+          "n_sobreviven_loo_c": 12
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 71,
+          "min_pares_loo_c": 45,
+          "n_sobreviven_loo_c": 12
+        },
+        "F1-FB": {
+          "n_pares_base": 71,
+          "min_pares_loo_c": 45,
+          "n_sobreviven_loo_c": 12
+        },
+        "F1-HM": {
+          "n_pares_base": 63,
+          "min_pares_loo_c": 42,
+          "n_sobreviven_loo_c": 12
+        },
+        "F2-Q": {
+          "n_pares_base": 58,
+          "min_pares_loo_c": 32,
+          "n_sobreviven_loo_c": 5
+        },
+        "F2-B": {
+          "n_pares_base": 64,
+          "min_pares_loo_c": 41,
+          "n_sobreviven_loo_c": 11
+        },
+        "F2-C": {
+          "n_pares_base": 60,
+          "min_pares_loo_c": 38,
+          "n_sobreviven_loo_c": 10
+        },
+        "F3-WS": {
+          "n_pares_base": 64,
+          "min_pares_loo_c": 41,
+          "n_sobreviven_loo_c": 11
+        },
+        "F4-PAL": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 42,
+          "n_sobreviven_loo_c": 12
+        },
+        "F4-TOP": {
+          "n_pares_base": 63,
+          "min_pares_loo_c": 41,
+          "n_sobreviven_loo_c": 10
+        },
+        "F6-KR": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 39,
+          "n_sobreviven_loo_c": 10
+        },
+        "F6-DZ": {
+          "n_pares_base": 58,
+          "min_pares_loo_c": 32,
+          "n_sobreviven_loo_c": 12
+        },
+        "F7-RAM": {
+          "n_pares_base": 63,
+          "min_pares_loo_c": 41,
+          "n_sobreviven_loo_c": 10
+        },
+        "F2-Q+": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 42,
+          "n_sobreviven_loo_c": 12
+        },
+        "F6-DZ+": {
+          "n_pares_base": 68,
+          "min_pares_loo_c": 42,
+          "n_sobreviven_loo_c": 12
+        },
+        "F7-RAM+": {
+          "n_pares_base": 63,
+          "min_pares_loo_c": 41,
+          "n_sobreviven_loo_c": 10
+        },
+        "F6-KR+": {
+          "n_pares_base": 68,
+          "min_pares_loo_c": 42,
+          "n_sobreviven_loo_c": 12
+        },
+        "F2-C+": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 42,
+          "n_sobreviven_loo_c": 12
+        },
+        "F1-HM+": {
+          "n_pares_base": 58,
+          "min_pares_loo_c": 32,
+          "n_sobreviven_loo_c": 7
+        }
+      }
+    },
+    "v3_sin_pasa_cond": {
+      "nombre": "v3 sin PASA CONDICIONADO (22 filas)",
+      "n_variantes": 22,
+      "n_consistentes": 19,
+      "consistentes": [
+        "F1-HM",
+        "F2-Q",
+        "F2-B",
+        "F2-C",
+        "F3-WS",
+        "F3-KB",
+        "F4-PAL",
+        "F4-TOP",
+        "F5-KK",
+        "F6-KR",
+        "F6-DZ",
+        "F7-RAM",
+        "F3-KB+",
+        "F2-Q+",
+        "F6-DZ+",
+        "F7-RAM+",
+        "F6-KR+",
+        "F2-C+",
+        "F1-HM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 90,
+      "pares": [
+        [
+          "F1-HM",
+          "F2-Q"
+        ],
+        [
+          "F1-HM",
+          "F2-C"
+        ],
+        [
+          "F1-HM",
+          "F3-KB"
+        ],
+        [
+          "F1-HM",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM",
+          "F6-KR"
+        ],
+        [
+          "F1-HM",
+          "F6-DZ"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM+"
+        ],
+        [
+          "F1-HM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F3-KB"
+        ],
+        [
+          "F2-Q",
+          "F4-PAL"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F5-KK"
+        ],
+        [
+          "F2-Q",
+          "F6-KR"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F2-Q+"
+        ],
+        [
+          "F2-Q",
+          "F6-DZ+"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q",
+          "F6-KR+"
+        ],
+        [
+          "F2-Q",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F3-KB"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-B",
+          "F6-DZ"
+        ],
+        [
+          "F2-B",
+          "F2-Q+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F1-HM+"
+        ],
+        [
+          "F2-C",
+          "F3-WS"
+        ],
+        [
+          "F2-C",
+          "F3-KB"
+        ],
+        [
+          "F2-C",
+          "F4-PAL"
+        ],
+        [
+          "F2-C",
+          "F5-KK"
+        ],
+        [
+          "F2-C",
+          "F6-KR"
+        ],
+        [
+          "F2-C",
+          "F6-DZ"
+        ],
+        [
+          "F2-C",
+          "F7-RAM"
+        ],
+        [
+          "F2-C",
+          "F2-Q+"
+        ],
+        [
+          "F2-C",
+          "F2-C+"
+        ],
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F3-WS",
+          "F3-KB"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F3-WS",
+          "F6-DZ"
+        ],
+        [
+          "F3-WS",
+          "F2-Q+"
+        ],
+        [
+          "F3-WS",
+          "F2-C+"
+        ],
+        [
+          "F3-WS",
+          "F1-HM+"
+        ],
+        [
+          "F3-KB",
+          "F4-PAL"
+        ],
+        [
+          "F3-KB",
+          "F4-TOP"
+        ],
+        [
+          "F3-KB",
+          "F5-KK"
+        ],
+        [
+          "F3-KB",
+          "F6-DZ"
+        ],
+        [
+          "F3-KB",
+          "F2-Q+"
+        ],
+        [
+          "F3-KB",
+          "F6-DZ+"
+        ],
+        [
+          "F3-KB",
+          "F7-RAM+"
+        ],
+        [
+          "F3-KB",
+          "F6-KR+"
+        ],
+        [
+          "F3-KB",
+          "F2-C+"
+        ],
+        [
+          "F3-KB",
+          "F1-HM+"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F6-KR"
+        ],
+        [
+          "F4-PAL",
+          "F6-DZ"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ],
+        [
+          "F4-PAL",
+          "F1-HM+"
+        ],
+        [
+          "F4-TOP",
+          "F6-KR"
+        ],
+        [
+          "F4-TOP",
+          "F6-DZ"
+        ],
+        [
+          "F4-TOP",
+          "F2-Q+"
+        ],
+        [
+          "F4-TOP",
+          "F2-C+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F5-KK",
+          "F6-DZ"
+        ],
+        [
+          "F5-KK",
+          "F2-Q+"
+        ],
+        [
+          "F5-KK",
+          "F2-C+"
+        ],
+        [
+          "F5-KK",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR",
+          "F2-Q+"
+        ],
+        [
+          "F6-KR",
+          "F7-RAM+"
+        ],
+        [
+          "F6-KR",
+          "F2-C+"
+        ],
+        [
+          "F6-KR",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM"
+        ],
+        [
+          "F6-DZ",
+          "F2-Q+"
+        ],
+        [
+          "F6-DZ",
+          "F6-DZ+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM+"
+        ],
+        [
+          "F6-DZ",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F2-Q+"
+        ],
+        [
+          "F7-RAM",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ+",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR+",
+          "F1-HM+"
+        ],
+        [
+          "F2-C+",
+          "F1-HM+"
+        ]
+      ],
+      "n_sobreviven_loo": 11,
+      "sobreviven_loo": [
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F5-KK"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 90
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 90
+        },
+        "C3": {
+          "sin_fallos": [
+            "F6-DZ",
+            "F3-KB+"
+          ],
+          "n_pares": 69
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB",
+            "F3-KB+"
+          ],
+          "n_pares": 67
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 58
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-DZ+",
+            "F6-KR+"
+          ],
+          "n_pares": 69
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 80
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 83
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 89
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 88
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 90
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 90,
+          "min_pares_loo_c": 58,
+          "n_sobreviven_loo_c": 11
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 90,
+          "min_pares_loo_c": 58,
+          "n_sobreviven_loo_c": 11
+        },
+        "F1-FB": {
+          "n_pares_base": 90,
+          "min_pares_loo_c": 58,
+          "n_sobreviven_loo_c": 11
+        },
+        "F1-HM": {
+          "n_pares_base": 81,
+          "min_pares_loo_c": 54,
+          "n_sobreviven_loo_c": 11
+        },
+        "F2-Q": {
+          "n_pares_base": 75,
+          "min_pares_loo_c": 45,
+          "n_sobreviven_loo_c": 4
+        },
+        "F2-B": {
+          "n_pares_base": 82,
+          "min_pares_loo_c": 53,
+          "n_sobreviven_loo_c": 10
+        },
+        "F2-C": {
+          "n_pares_base": 77,
+          "min_pares_loo_c": 49,
+          "n_sobreviven_loo_c": 9
+        },
+        "F3-WS": {
+          "n_pares_base": 82,
+          "min_pares_loo_c": 53,
+          "n_sobreviven_loo_c": 10
+        },
+        "F3-KB": {
+          "n_pares_base": 75,
+          "min_pares_loo_c": 43,
+          "n_sobreviven_loo_c": 11
+        },
+        "F4-PAL": {
+          "n_pares_base": 79,
+          "min_pares_loo_c": 54,
+          "n_sobreviven_loo_c": 11
+        },
+        "F4-TOP": {
+          "n_pares_base": 81,
+          "min_pares_loo_c": 53,
+          "n_sobreviven_loo_c": 9
+        },
+        "F5-KK": {
+          "n_pares_base": 83,
+          "min_pares_loo_c": 53,
+          "n_sobreviven_loo_c": 10
+        },
+        "F6-KR": {
+          "n_pares_base": 81,
+          "min_pares_loo_c": 55,
+          "n_sobreviven_loo_c": 11
+        },
+        "F6-DZ": {
+          "n_pares_base": 77,
+          "min_pares_loo_c": 45,
+          "n_sobreviven_loo_c": 11
+        },
+        "F7-RAM": {
+          "n_pares_base": 82,
+          "min_pares_loo_c": 54,
+          "n_sobreviven_loo_c": 9
+        },
+        "F3-KB+": {
+          "n_pares_base": 90,
+          "min_pares_loo_c": 58,
+          "n_sobreviven_loo_c": 11
+        },
+        "F2-Q+": {
+          "n_pares_base": 78,
+          "min_pares_loo_c": 54,
+          "n_sobreviven_loo_c": 11
+        },
+        "F6-DZ+": {
+          "n_pares_base": 86,
+          "min_pares_loo_c": 54,
+          "n_sobreviven_loo_c": 11
+        },
+        "F7-RAM+": {
+          "n_pares_base": 81,
+          "min_pares_loo_c": 53,
+          "n_sobreviven_loo_c": 9
+        },
+        "F6-KR+": {
+          "n_pares_base": 87,
+          "min_pares_loo_c": 57,
+          "n_sobreviven_loo_c": 11
+        },
+        "F2-C+": {
+          "n_pares_base": 78,
+          "min_pares_loo_c": 54,
+          "n_sobreviven_loo_c": 11
+        },
+        "F1-HM+": {
+          "n_pares_base": 75,
+          "min_pares_loo_c": 45,
+          "n_sobreviven_loo_c": 7
+        }
+      }
+    },
+    "v3_sin_ind_sin_cond": {
+      "nombre": "v3 sin INDIRECTA y sin PASA CONDICIONADO (19 filas)",
+      "n_variantes": 19,
+      "n_consistentes": 16,
+      "consistentes": [
+        "F1-HM",
+        "F2-Q",
+        "F2-B",
+        "F2-C",
+        "F3-WS",
+        "F4-PAL",
+        "F4-TOP",
+        "F6-KR",
+        "F6-DZ",
+        "F7-RAM",
+        "F2-Q+",
+        "F6-DZ+",
+        "F7-RAM+",
+        "F6-KR+",
+        "F2-C+",
+        "F1-HM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [],
+      "n_pares": 69,
+      "pares": [
+        [
+          "F1-HM",
+          "F2-Q"
+        ],
+        [
+          "F1-HM",
+          "F2-C"
+        ],
+        [
+          "F1-HM",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM",
+          "F6-KR"
+        ],
+        [
+          "F1-HM",
+          "F6-DZ"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM"
+        ],
+        [
+          "F1-HM",
+          "F7-RAM+"
+        ],
+        [
+          "F1-HM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F4-PAL"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F6-KR"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F2-Q+"
+        ],
+        [
+          "F2-Q",
+          "F6-DZ+"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q",
+          "F6-KR+"
+        ],
+        [
+          "F2-Q",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-B",
+          "F6-DZ"
+        ],
+        [
+          "F2-B",
+          "F2-Q+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F1-HM+"
+        ],
+        [
+          "F2-C",
+          "F3-WS"
+        ],
+        [
+          "F2-C",
+          "F4-PAL"
+        ],
+        [
+          "F2-C",
+          "F6-KR"
+        ],
+        [
+          "F2-C",
+          "F6-DZ"
+        ],
+        [
+          "F2-C",
+          "F7-RAM"
+        ],
+        [
+          "F2-C",
+          "F2-Q+"
+        ],
+        [
+          "F2-C",
+          "F2-C+"
+        ],
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F3-WS",
+          "F6-DZ"
+        ],
+        [
+          "F3-WS",
+          "F2-Q+"
+        ],
+        [
+          "F3-WS",
+          "F2-C+"
+        ],
+        [
+          "F3-WS",
+          "F1-HM+"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F6-KR"
+        ],
+        [
+          "F4-PAL",
+          "F6-DZ"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ],
+        [
+          "F4-PAL",
+          "F1-HM+"
+        ],
+        [
+          "F4-TOP",
+          "F6-KR"
+        ],
+        [
+          "F4-TOP",
+          "F6-DZ"
+        ],
+        [
+          "F4-TOP",
+          "F2-Q+"
+        ],
+        [
+          "F4-TOP",
+          "F2-C+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR",
+          "F2-Q+"
+        ],
+        [
+          "F6-KR",
+          "F7-RAM+"
+        ],
+        [
+          "F6-KR",
+          "F2-C+"
+        ],
+        [
+          "F6-KR",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM"
+        ],
+        [
+          "F6-DZ",
+          "F2-Q+"
+        ],
+        [
+          "F6-DZ",
+          "F6-DZ+"
+        ],
+        [
+          "F6-DZ",
+          "F7-RAM+"
+        ],
+        [
+          "F6-DZ",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F2-Q+"
+        ],
+        [
+          "F7-RAM",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ+",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR+",
+          "F1-HM+"
+        ],
+        [
+          "F2-C+",
+          "F1-HM+"
+        ]
+      ],
+      "n_sobreviven_loo": 10,
+      "sobreviven_loo": [
+        [
+          "F2-C",
+          "F1-HM+"
+        ],
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-Q",
+          "F3-WS"
+        ],
+        [
+          "F2-Q",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM"
+        ],
+        [
+          "F2-Q",
+          "F7-RAM+"
+        ],
+        [
+          "F4-TOP",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [],
+          "n_pares": 69
+        },
+        "C2": {
+          "sin_fallos": [],
+          "n_pares": 69
+        },
+        "C3": {
+          "sin_fallos": [
+            "F6-DZ"
+          ],
+          "n_pares": 50
+        },
+        "C4": {
+          "sin_fallos": [],
+          "n_pares": 61
+        },
+        "C5": {
+          "sin_fallos": [],
+          "n_pares": 39
+        },
+        "C6": {
+          "sin_fallos": [
+            "F6-DZ+",
+            "F6-KR+"
+          ],
+          "n_pares": 52
+        },
+        "C7": {
+          "sin_fallos": [],
+          "n_pares": 59
+        },
+        "C8": {
+          "sin_fallos": [],
+          "n_pares": 65
+        },
+        "C9": {
+          "sin_fallos": [],
+          "n_pares": 68
+        },
+        "C10a": {
+          "sin_fallos": [],
+          "n_pares": 67
+        },
+        "C10b": {
+          "sin_fallos": [],
+          "n_pares": 69
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 69,
+          "min_pares_loo_c": 39,
+          "n_sobreviven_loo_c": 10
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 69,
+          "min_pares_loo_c": 39,
+          "n_sobreviven_loo_c": 10
+        },
+        "F1-FB": {
+          "n_pares_base": 69,
+          "min_pares_loo_c": 39,
+          "n_sobreviven_loo_c": 10
+        },
+        "F1-HM": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 36,
+          "n_sobreviven_loo_c": 10
+        },
+        "F2-Q": {
+          "n_pares_base": 56,
+          "min_pares_loo_c": 28,
+          "n_sobreviven_loo_c": 4
+        },
+        "F2-B": {
+          "n_pares_base": 62,
+          "min_pares_loo_c": 35,
+          "n_sobreviven_loo_c": 9
+        },
+        "F2-C": {
+          "n_pares_base": 58,
+          "min_pares_loo_c": 32,
+          "n_sobreviven_loo_c": 8
+        },
+        "F3-WS": {
+          "n_pares_base": 62,
+          "min_pares_loo_c": 35,
+          "n_sobreviven_loo_c": 9
+        },
+        "F4-PAL": {
+          "n_pares_base": 59,
+          "min_pares_loo_c": 36,
+          "n_sobreviven_loo_c": 10
+        },
+        "F4-TOP": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 35,
+          "n_sobreviven_loo_c": 8
+        },
+        "F6-KR": {
+          "n_pares_base": 60,
+          "min_pares_loo_c": 36,
+          "n_sobreviven_loo_c": 10
+        },
+        "F6-DZ": {
+          "n_pares_base": 58,
+          "min_pares_loo_c": 28,
+          "n_sobreviven_loo_c": 10
+        },
+        "F7-RAM": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 35,
+          "n_sobreviven_loo_c": 8
+        },
+        "F2-Q+": {
+          "n_pares_base": 59,
+          "min_pares_loo_c": 36,
+          "n_sobreviven_loo_c": 10
+        },
+        "F6-DZ+": {
+          "n_pares_base": 66,
+          "min_pares_loo_c": 36,
+          "n_sobreviven_loo_c": 10
+        },
+        "F7-RAM+": {
+          "n_pares_base": 61,
+          "min_pares_loo_c": 35,
+          "n_sobreviven_loo_c": 8
+        },
+        "F6-KR+": {
+          "n_pares_base": 67,
+          "min_pares_loo_c": 39,
+          "n_sobreviven_loo_c": 10
+        },
+        "F2-C+": {
+          "n_pares_base": 59,
+          "min_pares_loo_c": 36,
+          "n_sobreviven_loo_c": 10
+        },
+        "F1-HM+": {
+          "n_pares_base": 56,
+          "min_pares_loo_c": 28,
+          "n_sobreviven_loo_c": 6
+        }
+      }
+    },
+    "solo_7_plus": {
+      "nombre": "SOLO las 7 filas '+'",
+      "n_variantes": 7,
+      "n_consistentes": 7,
+      "consistentes": [
+        "F3-KB+",
+        "F2-Q+",
+        "F6-DZ+",
+        "F7-RAM+",
+        "F6-KR+",
+        "F2-C+",
+        "F1-HM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 7,
+      "pares": [
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ+",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR+",
+          "F1-HM+"
+        ],
+        [
+          "F2-C+",
+          "F1-HM+"
+        ]
+      ],
+      "n_sobreviven_loo": 1,
+      "sobreviven_loo": [
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        },
+        "C3": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 5
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 5
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-DZ+",
+            "F6-KR+"
+          ],
+          "n_pares": 3
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 5
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 7
+        }
+      },
+      "loo_variantes": {
+        "F3-KB+": {
+          "n_pares_base": 7,
+          "min_pares_loo_c": 3,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-Q+": {
+          "n_pares_base": 5,
+          "min_pares_loo_c": 2,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-DZ+": {
+          "n_pares_base": 6,
+          "min_pares_loo_c": 3,
+          "n_sobreviven_loo_c": 1
+        },
+        "F7-RAM+": {
+          "n_pares_base": 4,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F6-KR+": {
+          "n_pares_base": 6,
+          "min_pares_loo_c": 3,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-C+": {
+          "n_pares_base": 5,
+          "min_pares_loo_c": 2,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-HM+": {
+          "n_pares_base": 2,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        }
+      }
+    },
+    "solo_7_plus_sin_indirecta": {
+      "nombre": "SOLO filas '+' sin INDIRECTA (6 filas)",
+      "n_variantes": 6,
+      "n_consistentes": 6,
+      "consistentes": [
+        "F2-Q+",
+        "F6-DZ+",
+        "F7-RAM+",
+        "F6-KR+",
+        "F2-C+",
+        "F1-HM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [],
+      "n_pares": 7,
+      "pares": [
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F1-HM+"
+        ],
+        [
+          "F6-DZ+",
+          "F1-HM+"
+        ],
+        [
+          "F7-RAM+",
+          "F2-C+"
+        ],
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ],
+        [
+          "F6-KR+",
+          "F1-HM+"
+        ],
+        [
+          "F2-C+",
+          "F1-HM+"
+        ]
+      ],
+      "n_sobreviven_loo": 1,
+      "sobreviven_loo": [
+        [
+          "F7-RAM+",
+          "F1-HM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [],
+          "n_pares": 7
+        },
+        "C2": {
+          "sin_fallos": [],
+          "n_pares": 7
+        },
+        "C3": {
+          "sin_fallos": [],
+          "n_pares": 5
+        },
+        "C4": {
+          "sin_fallos": [],
+          "n_pares": 7
+        },
+        "C5": {
+          "sin_fallos": [],
+          "n_pares": 5
+        },
+        "C6": {
+          "sin_fallos": [
+            "F6-DZ+",
+            "F6-KR+"
+          ],
+          "n_pares": 3
+        },
+        "C7": {
+          "sin_fallos": [],
+          "n_pares": 5
+        },
+        "C8": {
+          "sin_fallos": [],
+          "n_pares": 7
+        },
+        "C9": {
+          "sin_fallos": [],
+          "n_pares": 7
+        },
+        "C10a": {
+          "sin_fallos": [],
+          "n_pares": 7
+        },
+        "C10b": {
+          "sin_fallos": [],
+          "n_pares": 7
+        }
+      },
+      "loo_variantes": {
+        "F2-Q+": {
+          "n_pares_base": 5,
+          "min_pares_loo_c": 2,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-DZ+": {
+          "n_pares_base": 6,
+          "min_pares_loo_c": 3,
+          "n_sobreviven_loo_c": 1
+        },
+        "F7-RAM+": {
+          "n_pares_base": 4,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F6-KR+": {
+          "n_pares_base": 6,
+          "min_pares_loo_c": 3,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-C+": {
+          "n_pares_base": 5,
+          "min_pares_loo_c": 2,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-HM+": {
+          "n_pares_base": 2,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        }
+      }
+    },
+    "cartera_solo_plus": {
+      "nombre": "CARTERA SOLO '+' (15 filas)",
+      "n_variantes": 15,
+      "n_consistentes": 12,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F3-KB+",
+        "F4-PAL",
+        "F4-TOP",
+        "F5-KK",
+        "F6-KR+",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 24,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F5-KK"
+        ],
+        [
+          "F1-HM+",
+          "F6-KR+"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q+",
+          "F5-KK"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F4-TOP"
+        ],
+        [
+          "F2-C+",
+          "F5-KK"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 2,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C3": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 21
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 10
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-KR+",
+            "F6-DZ+"
+          ],
+          "n_pares": 16
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 18
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 22
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 10,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 10,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-FB": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 10,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-HM+": {
+          "n_pares_base": 14,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 18,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-B": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-C+": {
+          "n_pares_base": 18,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-WS": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-KB+": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 10,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-PAL": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-TOP": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        },
+        "F5-KK": {
+          "n_pares_base": 21,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F6-KR+": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F6-DZ+": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F7-RAM+": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        }
+      }
+    },
+    "cartera_solo_plus_sin_indirecta": {
+      "nombre": "CARTERA SOLO '+' sin INDIRECTA (13 filas)",
+      "n_variantes": 13,
+      "n_consistentes": 10,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F4-PAL",
+        "F4-TOP",
+        "F6-KR+",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [],
+      "n_pares": 21,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F6-KR+"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F4-TOP"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 2,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [],
+          "n_pares": 21
+        },
+        "C2": {
+          "sin_fallos": [],
+          "n_pares": 21
+        },
+        "C3": {
+          "sin_fallos": [],
+          "n_pares": 18
+        },
+        "C4": {
+          "sin_fallos": [],
+          "n_pares": 21
+        },
+        "C5": {
+          "sin_fallos": [],
+          "n_pares": 9
+        },
+        "C6": {
+          "sin_fallos": [
+            "F6-KR+",
+            "F6-DZ+"
+          ],
+          "n_pares": 14
+        },
+        "C7": {
+          "sin_fallos": [],
+          "n_pares": 15
+        },
+        "C8": {
+          "sin_fallos": [],
+          "n_pares": 19
+        },
+        "C9": {
+          "sin_fallos": [],
+          "n_pares": 21
+        },
+        "C10a": {
+          "sin_fallos": [],
+          "n_pares": 19
+        },
+        "C10b": {
+          "sin_fallos": [],
+          "n_pares": 21
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 21,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 21,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-FB": {
+          "n_pares_base": 21,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-HM+": {
+          "n_pares_base": 12,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-B": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-C+": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-WS": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-PAL": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-TOP": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-KR+": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F6-DZ+": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F7-RAM+": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        }
+      }
+    },
+    "cartera_solo_plus_sin_cond": {
+      "nombre": "CARTERA SOLO '+' sin PASA CONDICIONADO (15 filas)",
+      "n_variantes": 15,
+      "n_consistentes": 12,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F3-KB+",
+        "F4-PAL",
+        "F4-TOP",
+        "F5-KK",
+        "F6-KR+",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 24,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F5-KK"
+        ],
+        [
+          "F1-HM+",
+          "F6-KR+"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q+",
+          "F5-KK"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F4-TOP"
+        ],
+        [
+          "F2-C+",
+          "F5-KK"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 2,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C3": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 21
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 9
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-KR+",
+            "F6-DZ+"
+          ],
+          "n_pares": 16
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 18
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 22
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 24
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-FB": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-HM+": {
+          "n_pares_base": 14,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 18,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-B": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-C+": {
+          "n_pares_base": 18,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-WS": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-KB+": {
+          "n_pares_base": 24,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-PAL": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-TOP": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F5-KK": {
+          "n_pares_base": 21,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F6-KR+": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F6-DZ+": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F7-RAM+": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        }
+      }
+    },
+    "cartera_solo_plus_sin_krplus": {
+      "nombre": "CARTERA SOLO '+' sin F6-KR+ (14 filas)",
+      "n_variantes": 14,
+      "n_consistentes": 11,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F3-KB+",
+        "F4-PAL",
+        "F4-TOP",
+        "F5-KK",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 23,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F5-KK"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q+",
+          "F5-KK"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F4-TOP"
+        ],
+        [
+          "F2-C+",
+          "F5-KK"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 2,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 23
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 23
+        },
+        "C3": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 23
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 9
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-DZ+"
+          ],
+          "n_pares": 16
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 17
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 19
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 23
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 21
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 23
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-FB": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-HM+": {
+          "n_pares_base": 14,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-B": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-C+": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-WS": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-KB+": {
+          "n_pares_base": 23,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-PAL": {
+          "n_pares_base": 18,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-TOP": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F5-KK": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F6-DZ+": {
+          "n_pares_base": 22,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F7-RAM+": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        }
+      }
+    },
+    "cartera_solo_plus_sin_ind_sin_krplus": {
+      "nombre": "CARTERA SOLO '+' sin INDIRECTA ni F6-KR+ (12 filas)",
+      "n_variantes": 12,
+      "n_consistentes": 9,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F4-PAL",
+        "F4-TOP",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [],
+      "n_pares": 20,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F4-TOP"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F4-TOP"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 2,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F4-TOP"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [],
+          "n_pares": 20
+        },
+        "C2": {
+          "sin_fallos": [],
+          "n_pares": 20
+        },
+        "C3": {
+          "sin_fallos": [],
+          "n_pares": 17
+        },
+        "C4": {
+          "sin_fallos": [],
+          "n_pares": 20
+        },
+        "C5": {
+          "sin_fallos": [],
+          "n_pares": 8
+        },
+        "C6": {
+          "sin_fallos": [
+            "F6-DZ+"
+          ],
+          "n_pares": 14
+        },
+        "C7": {
+          "sin_fallos": [],
+          "n_pares": 14
+        },
+        "C8": {
+          "sin_fallos": [],
+          "n_pares": 18
+        },
+        "C9": {
+          "sin_fallos": [],
+          "n_pares": 20
+        },
+        "C10a": {
+          "sin_fallos": [],
+          "n_pares": 18
+        },
+        "C10b": {
+          "sin_fallos": [],
+          "n_pares": 20
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-FB": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 2
+        },
+        "F1-HM+": {
+          "n_pares_base": 12,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 15,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-B": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 2
+        },
+        "F2-C+": {
+          "n_pares_base": 15,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 2
+        },
+        "F3-WS": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-PAL": {
+          "n_pares_base": 15,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 2
+        },
+        "F4-TOP": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-DZ+": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 2
+        },
+        "F7-RAM+": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        }
+      }
+    },
+    "cartera_solo_plus_top_ndias": {
+      "nombre": "CARTERA SOLO '+' con F4-TOP (solo N días)",
+      "n_variantes": 15,
+      "n_consistentes": 11,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F3-KB+",
+        "F4-PAL",
+        "F5-KK",
+        "F6-KR+",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [
+        "F3-KB+"
+      ],
+      "n_pares": 20,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F5-KK"
+        ],
+        [
+          "F1-HM+",
+          "F6-KR+"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F5-KK"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F5-KK"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 1,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C2": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C3": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 17
+        },
+        "C4": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C5": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 9
+        },
+        "C6": {
+          "sin_fallos": [
+            "F3-KB+",
+            "F6-KR+",
+            "F6-DZ+"
+          ],
+          "n_pares": 12
+        },
+        "C7": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 17
+        },
+        "C8": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 16
+        },
+        "C9": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        },
+        "C10a": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 18
+        },
+        "C10b": {
+          "sin_fallos": [
+            "F3-KB+"
+          ],
+          "n_pares": 20
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-FB": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-HM+": {
+          "n_pares_base": 11,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 15,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-B": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-C+": {
+          "n_pares_base": 15,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F3-WS": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F3-KB+": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        },
+        "F4-PAL": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F4-TOP": {
+          "n_pares_base": 20,
+          "min_pares_loo_c": 9,
+          "n_sobreviven_loo_c": 1
+        },
+        "F5-KK": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-KR+": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-DZ+": {
+          "n_pares_base": 19,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F7-RAM+": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 0
+        }
+      }
+    },
+    "cartera_solo_plus_top_ndias_sin_ind": {
+      "nombre": "CARTERA SOLO '+' con F4-TOP (solo N días) sin INDIRECTA",
+      "n_variantes": 13,
+      "n_consistentes": 9,
+      "consistentes": [
+        "F1-HM+",
+        "F2-Q+",
+        "F2-B",
+        "F2-C+",
+        "F3-WS",
+        "F4-PAL",
+        "F6-KR+",
+        "F6-DZ+",
+        "F7-RAM+"
+      ],
+      "pasa_todas": [],
+      "sin_fallos": [],
+      "n_pares": 17,
+      "pares": [
+        [
+          "F1-HM+",
+          "F2-Q+"
+        ],
+        [
+          "F1-HM+",
+          "F2-B"
+        ],
+        [
+          "F1-HM+",
+          "F2-C+"
+        ],
+        [
+          "F1-HM+",
+          "F3-WS"
+        ],
+        [
+          "F1-HM+",
+          "F4-PAL"
+        ],
+        [
+          "F1-HM+",
+          "F6-KR+"
+        ],
+        [
+          "F1-HM+",
+          "F6-DZ+"
+        ],
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-Q+",
+          "F2-B"
+        ],
+        [
+          "F2-Q+",
+          "F3-WS"
+        ],
+        [
+          "F2-Q+",
+          "F7-RAM+"
+        ],
+        [
+          "F2-B",
+          "F2-C+"
+        ],
+        [
+          "F2-B",
+          "F4-PAL"
+        ],
+        [
+          "F2-C+",
+          "F3-WS"
+        ],
+        [
+          "F2-C+",
+          "F7-RAM+"
+        ],
+        [
+          "F3-WS",
+          "F4-PAL"
+        ],
+        [
+          "F4-PAL",
+          "F7-RAM+"
+        ]
+      ],
+      "n_sobreviven_loo": 1,
+      "sobreviven_loo": [
+        [
+          "F1-HM+",
+          "F7-RAM+"
+        ]
+      ],
+      "loo_criterios": {
+        "C1": {
+          "sin_fallos": [],
+          "n_pares": 17
+        },
+        "C2": {
+          "sin_fallos": [],
+          "n_pares": 17
+        },
+        "C3": {
+          "sin_fallos": [],
+          "n_pares": 14
+        },
+        "C4": {
+          "sin_fallos": [],
+          "n_pares": 17
+        },
+        "C5": {
+          "sin_fallos": [],
+          "n_pares": 8
+        },
+        "C6": {
+          "sin_fallos": [
+            "F6-KR+",
+            "F6-DZ+"
+          ],
+          "n_pares": 10
+        },
+        "C7": {
+          "sin_fallos": [],
+          "n_pares": 14
+        },
+        "C8": {
+          "sin_fallos": [],
+          "n_pares": 15
+        },
+        "C9": {
+          "sin_fallos": [],
+          "n_pares": 17
+        },
+        "C10a": {
+          "sin_fallos": [],
+          "n_pares": 15
+        },
+        "C10b": {
+          "sin_fallos": [],
+          "n_pares": 17
+        }
+      },
+      "loo_variantes": {
+        "F1-KM-D3": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-KM-D5": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-FB": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F1-HM+": {
+          "n_pares_base": 9,
+          "min_pares_loo_c": 0,
+          "n_sobreviven_loo_c": 0
+        },
+        "F2-Q+": {
+          "n_pares_base": 13,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-B": {
+          "n_pares_base": 13,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F2-C+": {
+          "n_pares_base": 13,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F3-WS": {
+          "n_pares_base": 13,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F4-PAL": {
+          "n_pares_base": 13,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F4-TOP": {
+          "n_pares_base": 17,
+          "min_pares_loo_c": 8,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-KR+": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F6-DZ+": {
+          "n_pares_base": 16,
+          "min_pares_loo_c": 7,
+          "n_sobreviven_loo_c": 1
+        },
+        "F7-RAM+": {
+          "n_pares_base": 13,
+          "min_pares_loo_c": 6,
+          "n_sobreviven_loo_c": 0
+        }
+      }
+    }
+  }
+}
