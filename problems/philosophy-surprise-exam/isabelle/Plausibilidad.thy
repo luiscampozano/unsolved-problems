@@ -58,7 +58,7 @@ proof -
 qed
 
 lemma RB_Dg: "Dg N W (RB N W E rk)"
-  unfolding Dg_def using RB_existe by blast
+  unfolding Dg_def by (intro allI impI ballI) (rule RB_existe)
 
 lemma RB_KKg: "KKg N W (RB N W E rk)"
   unfolding KKg_def

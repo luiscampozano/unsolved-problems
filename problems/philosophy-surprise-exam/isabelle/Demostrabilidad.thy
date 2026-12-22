@@ -341,6 +341,9 @@ subsection \<open>Pieza 7: D5 + T + R1\<close>
 definition diagD5 :: fm where
   "diagD5 = iff (At 0) (Pr (neg (At 0)))"
 
+lemma tv_D5: "tv v diagD5 \<longleftrightarrow> (v (At 0) \<longleftrightarrow> v (Pr (neg (At 0))))"
+  unfolding diagD5_def tv_iff by (simp only: tv.simps)
+
 theorem P7_D5_T_R1: "prov {diagD5} {R1, RT} {} Bot"
 proof -
   let ?P = "prov {diagD5} {R1, RT} {}"
@@ -349,13 +352,21 @@ proof -
   have t: "?P (Imp (Pr ?n) ?n)" by (rule prov.tt) simp
   have n: "?P ?n"
   proof (rule consecuencia[of "{diagD5, Imp (Pr ?n) ?n}"])
+    show "finite {diagD5, Imp (Pr ?n) ?n}" by simp
     show "\<forall>p\<in>{diagD5, Imp (Pr ?n) ?n}. ?P p" using ax t by blast
-  qed (auto simp: diagD5_def)
+    fix v assume a: "\<forall>p\<in>{diagD5, Imp (Pr ?n) ?n}. tv v p"
+    then have "tv v diagD5" and "tv v (Imp (Pr ?n) ?n)" by blast+
+    then show "tv v ?n" unfolding tv_D5 tv.simps by blast
+  qed
   have pn: "?P (Pr ?n)" by (rule prov.r1[OF _ n]) simp
   show ?thesis
   proof (rule consecuencia[of "{diagD5, ?n, Pr ?n}"])
+    show "finite {diagD5, ?n, Pr ?n}" by simp
     show "\<forall>p\<in>{diagD5, ?n, Pr ?n}. ?P p" using ax n pn by blast
-  qed (auto simp: diagD5_def)
+    fix v assume a: "\<forall>p\<in>{diagD5, ?n, Pr ?n}. tv v p"
+    then have "tv v diagD5" and "tv v ?n" and "tv v (Pr ?n)" by blast+
+    then show "tv v Bot" unfolding tv_D5 tv.simps by blast
+  qed
 qed
 
 subsection \<open>Semántica de Kripke en el marco de dos mundos False → True\<close>
