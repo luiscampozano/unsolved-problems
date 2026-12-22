@@ -1152,3 +1152,73 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
   1. **Kripke (2011)** pasa de `F3-KB` a **`F3-WS`** (mismo mecanismo: pérdida de conocimiento / rechazo de `Ret`; lectura `DIRECTA` registrada en este §20 sin editar `textos/citas.md`).
   2. La propuesta efectiva de **Baltag & Smets** (sorpresa medida con `B`) se crea como fila propia **`F3-BS`** (`DIRECTA` vía Baltag 2009 slides + Marcoci 2010 cap. 3 / `INDIRECTA` respecto a Baltag & Smets LORI 2025).
   3. La antigua fila **`F3-KB`** (`B` para recibir el anuncio, `K` para la sorpresa) pasa a llamarse **`F3-MIX`**, etiquetada exclusivamente como **`reconstrucción propia` (sin autor publicado)**, retirando toda atribución a Baltag–Smets o Kripke.
+
+### 20.3 Resultados de Lean 4 (`FidelidadF6b.lean`, `168/168` teoremas, commit `1dce98fd`)
+
+- **3 teoremas nuevos en `SurpriseExam.FidelidadF6b` (reutilizando `Familia3.F3KB_colapso_RM_doxastico` sin hipótesis `hD`):**
+  1. `F3BS_punto_fijo_lineal` (`∀ N ≥ 1`, modelo canónico `m_BS_lineal N` con `rank w := w.val`, i.e., `0 ← 1 ← … ← N − 1`): prueba que `K` es `S5 + Obs + Ret`, que `B` es `KD45 + Obs` (con `¬T_B` y `¬Ret_B` si `N ≥ 2`), que **`∀ w, ¬S_B w`** (`K ¬S_B` en todo tiempo y mundo), que el orden lineal es **punto fijo de la actualización radical `upgradeRadicalBS` (`⇑(S_B)`)**, y que si `N ≥ 2`, `R_B 0` restringe estrictamente `R_K 0` (aprende `B_0 E_0 ∧ K ¬S_B`, contraparte exacta de Baltag 2009 slides 48, 60–65, 70 y Marcoci 2010 §3.3 p. 43).
+  2. `F3BS_C8_colapso_doxastico` (**`0` axiomas `[]`**): en todo modelo `Modelo2A W` con serialidad `D_a` y transitividad `4_a` (sin `T` ni `D_b`), `Ba(‡_B) ∧ Ba(Bb(‡_B))` deriva `False` (`C8 = F!`).
+  3. `F3BS_C9_condicional_colapso` (`∀ N ≥ 1`): en todo `ModeloPlaus W N` con a lo sumo un examen por mundo (`hAtMost`), creer el anuncio condicional `B_0(E → S_cond_B)` obliga a creer que no habrá examen (`∀ v, R_B 0 w0 v → ¬E_exacto v`) e impide `E_exacto w0 ∧ AnuncioCond_B w0` (`C9 = F!`).
+- **Verificación `lake build SurpriseExam.FidelidadF6b SurpriseExam`:** `0` errores, `0` advertencias, `0` `sorry`, `0` `native_decide`, `168` teoremas únicos en `lean/teoremas.txt`.
+- **Auditoría `#print axioms` (parser multilínea sobre `168/168` teoremas; solo axiomas estándar):**
+  - Ninguno (`[]`): **`22`** (`+1`: `F3BS_C8_colapso_doxastico`).
+  - Solo `[propext]`: **`13`**.
+  - `[Quot.sound, propext]`: **`42`**.
+  - `[Classical.choice, Quot.sound, propext]`: **`91`** (`+2`: `F3BS_punto_fijo_lineal`, `F3BS_C9_condicional_colapso`).
+  - Los **`8` teoremas constructivos de `F7-RAM`** (`Familia7RAM.lean` 4, `Bateria.lean` 4) siguen estrictamente libres de `Classical.choice`.
+
+### 20.4 Paso 3 — Análisis principal (`matriz_principal.{json,md}`) vs. sensibilidad (`v2`, `v3`) y lectura literal de `§11.5 (a)` (commit `12b4b0c0`)
+
+- **Por qué `matriz_principal` es el análisis principal:** `resultados/traduccion_operativa.md` (congelada *antes* de los veredictos, línea 71) evalúa `C4` de `M1-Plaus` sobre `K` (`S5`). El cambio a `B` en `v2` se decidió *después* de ver `v1` y fue propuesto por Claude. Control del script `scripts/generar_matriz_principal.py`: **`0` diferencias** entre `matriz_v1.json` y `matriz_v2.json` en todas las filas compartidas fuera de `F3-KB`.
+- **Matriz principal (`16 × 11 = 176` casillas, `0` `ARGUMENTO`, `168/168` teoremas):** **`88 P / 24 FD / 28 F! / 36 FA`** (`LEAN`: `116`, `LEAN+TEXTO`: `24`, `TEXTO`: `36`).
+  - **`F3-BS`:** `2 P / 5 FD / 3 F! / 1 FA` (`C1, C2, C5, C6, C7 = FD`; `C3 = P`, `C4 = P` sobre `K`; `C8, C9, C10a = F!`; `C10b = FA`; inconsistente). *Sensibilidad interna de `F3-BS`:* con `C4` bajo vara `B` → `1/6/3/1`; además con `C3` exigiendo supervivencia del anuncio → `0/7/3/1`; sin efecto en pares (`34/7`) ni en `§11.5 (a)`.
+  - **`F3-MIX`** *(ex `F3-KB`, `reconstrucción propia` sin autor publicado)*: `10 P / 0 FD / 0 F! / 1 FA` (consistente).
+  - **`F3-WS`** *(Wright & Sudbury 1977 + Kripke 2011, `DIRECTA`)*: `7 P / 0 FD / 3 F! / 1 FA` (consistente).
+- **Aplicación literal de `§11.5 (a)` (presentando ambos niveles y ambas agregaciones de familia, sin elegir la conveniente):**
+  - **Nivel de variante:**
+    - `16` filas (con `F3-MIX`): `11/11 = []` (artefacto estructural de `C10b`); `0 FD, 0 F! = ['F3-MIX']` *(cumple literalmente la cláusula `"(o sin ningún FALLO POR DISEÑO ni FALLO DESCUBIERTO)"`, pero es reconstrucción propia sin autor publicado)*.
+    - `15` filas (**solo literatura publicada atribuida**, sin `F3-MIX`): `11/11 = []`; **`0 FD, 0 F! = []`**.
+    - `14` filas (solo literatura atribuida directa, sin `F3-MIX` ni `F5-KK`): **`0 FD, 0 F! = []`**.
+  - **Nivel de familia** (*el texto congelado dice literalmente `"una única familia consistente"` y no define cómo agregar variantes*):
+    - **Agregación A — Existencial** (*alguna variante consistente con `0 FD, 0 F!`*): con `F3-MIX` → **`F3`** (única, solo gracias a `F3-MIX`); sin `F3-MIX` → **`ninguna`**; sin `F3-MIX` ni `F5-KK` → **`ninguna`**.
+    - **Agregación B — Conjuntiva** (*todas las variantes consistentes —y todas las variantes— con `0 FD, 0 F!`*): **`ninguna / ninguna`** en los cuatro cortes *(incluso con `F3-MIX`, porque `F3-WS` es consistente con `3 F!` y `F3-BS` es inconsistente con `5 FD, 3 F!`)*.
+  - **Segunda cláusula (*"todas las rivales resultan internamente inconsistentes"*):** **`False`** en todos los cortes (`10–12` consistentes en `6–7` familias).
+- **Pares estrictos incomparables y comparación frente a sensibilidad secundaria (`v2`, `v3`):**
+  - `matriz_principal` con `F3-MIX` (`16` filas): **`34` pares / `7` LOO** (`F2-Q` con `F2-B, F2-C, F3-WS, F4-TOP, F5-KK, F6-KR, F7-RAM`; `sin F2-Q` → `25` pares / `0` LOO; `sin C3` → `F3-MIX, F6-DZ`).
+  - `matriz_principal` sin `F3-MIX` (`15` filas, solo literatura publicada): **`34` pares / `7` LOO** (`sin F2-Q` → `25` / `0` LOO; `sin C3` → `F6-DZ`). *(Nota: los `9` pares de diferencia frente a los `43` de `v2` provienen exclusivamente de que `F3-MIX` tiene `0 FD, 0 F!` con `C4` sobre `K`.)*
+  - `matriz_v1` (histórica, `13 × 11`): `F3-KB` sin fallos; `26` pares / `6` LOO.
+  - `matriz_v2` (sensibilidad secundaria, vara `B` post-hoc en `C4`, `15 × 11`): `0` sin fallos; `43` pares / `7` LOO.
+  - `matriz_v3` (sensibilidad secundaria, abogado del diablo `+`, `22 × 11`): `F3-KB+` sin fallos; `92` pares / `13` LOO. En **`CARTERA SOLO '+'`**: `F3-KB+` sin fallos (`24` pares / `2` LOO); sin `INDIRECTA`: `0` sin fallos (`21` pares / `2` LOO; `sin F1-HM+ y sin C5` = `0` pares).
+
+### 20.5 Paso 4 — Qué puede y qué no puede decir el paper (sin clasificación `(a)/(b)/(c)`)
+
+1. **Afirmaciones PROBADAS por máquina (Lean 4 / Z3 / script; independientes de la vara de `C4`):**
+   - El núcleo `H1a` (`∀ N ≥ 1`: 3 choques mínimos, `Obs` y `Ret` globales, `T`/`D`/`KK` locales en `w0, t = 0`; `N = 1` sin `Obs`, `Ret` ni `KK`) y `H1b` sintáctico mínimo (`R1` + lema diagonal para todo `N ≥ 1`, con contramodelos de minimalidad).
+   - Imposibilidades verificadas por familia: **`F3-BS`** colapsa en `C1, C2, C5–C10a` (`F3KB_colapso_RM_doxastico`, `F3BS_punto_fijo_lineal`, `F3BS_C8_colapso_doxastico`, `F3BS_C9_condicional_colapso`); **intercambio estructural `C3 ↔ C6`** en tres formalismos (`F2-Q+`, `F6-DZ+`, `F1-HM+`); imposibilidad de anuncio persistente `PAL` en `N` días (`Abogado_F4PALplus_imposible_Ndias`); `F4-TOP` vacío en `N` días finitos y `T_0` frente a núcleo no vacío sin puntos aislados (`H4`); `F6-DZ` `◇σ` consistente pero sin reducción (`H5`); `F7-RAM` cumple `φ ∨ ¬φ` objeto en todo poset de Beth finito reflexivo y refuta `LEM` objeto solo en `M_inf`; `F6-KR` requiere hipótesis adicional explícita en nuestra formalización (`V_KR_gap`, pendiente de revisión humana).
+   - **Coste central de `F3-MIX`:** `F3-MIX` (`B` para recibir el anuncio, `K` para la sorpresa) supera `10/10` pruebas expresables (`C1–C10a`, `0 FD, 0 F!`) cuando `C4` se evalúa sobre `K`, **pero** (i) la víspera del último día el alumno ya cree el examen (`B_{N−1} E_{N−1}`, `Abogado_F3KBplus_exploratorio_cree_ultimo`), y (ii) **si la sorpresa se mide con `B` en lugar de `K`, colapsa en todo `ModeloPlaus`** (`F3KB_colapso_RM_doxastico` + `F3BS_punto_fijo_lineal`), cayendo al perfil de `F3-BS` (`2 P / 5 FD / 3 F! / 1 FA`).
+   - **Ausencia de ganador en la literatura publicada:** entre las **`15` variantes atribuidas a autores publicados** (`matriz_principal` sin `F3-MIX`, y también en `v2`), ninguna obtiene `0 FD, 0 F!` sobre las `11` pruebas completas.
+   - **Pregunta filosófica central destilada por la formalización:** **¿"sorpresa" significa *no saber* (`¬K`) o *no creer* (`¬B`)?** Si significa `¬K` (con anuncio recibido por `B`), existe una construcción híbrida coherente (`F3-MIX`, sin autor publicado) que pasa `C1–C10a` pero deja al alumno creyendo el examen en la víspera; si significa `¬B` (como definen explícitamente Baltag & Smets y Marcoci), todo modelo de plausibilidad colapsa al punto fijo lineal donde el alumno sabe que el profesor mintió (`K ¬S_B`).
+
+2. **Afirmaciones DEPENDIENTES de la vara o de la lectura (solo enunciables condicionadas):**
+   - Si se cumple o no la cláusula `§11.5 (a)` (`0 FD, 0 F!`): depende simultáneamente de **(i) la vara de `C4`** (`K` congelada en `traduccion_operativa.md` l. 71 vs. `B` post-hoc en `v2`), **(ii) incluir o no `F3-MIX`** (`reconstrucción propia` sin autor publicado), y **(iii) la regla de agregación de familia** (existencial vs. conjuntiva).
+   - El número de pares incomparables que sobreviven a todo *leave-one-criterion-out* (`7` en `matriz_principal`/`v2`, todos anclados en `F2-Q`, frente a `2` en `CARTERA SOLO '+'`, y `0` al quitar `F2-Q` en `principal`/`v2` o al quitar `F1-HM+` y `C5` en `CARTERA SOLO '+'`).
+   - Si `C6` (`N = 1`, caso mooreano degenerado) es exigible al examen semanal: sin `C6` y sin `INDIRECTA` en `CARTERA SOLO '+'`, tanto `F6-DZ+` como `F6-KR+` quedan sin fallos.
+   - Si `F4-TOP` se evalúa en espacios evidenciales generales (`7 P`) o restringida a la semana discreta de `N` días (`1 P`, inconsistente).
+   - El alcance de `C3` en `F6-KR` (`PASA CONDICIONADO` a hipótesis adicional) y de `C4` en `F6-KR+` (cambio de vara a metateoría clásica).
+
+3. **Afirmaciones RETIRADAS (no pueden figurar en el paper):**
+   - *Retirada:* "Baltag & Smets (2010/2025) o Kripke (2011) proponen la mezcla `B` para el anuncio + `K` para la sorpresa (`F3-KB`)." **Corregido:** Baltag & Smets miden la sorpresa con `B` (`F3-BS`, insatisfacible); Kripke (2011) usa `K` factivo puro rechazando la retención `(9)` (`F3-WS`).
+   - *Retirada:* "Kripke (2011) es únicamente fuente `INDIRECTA`." **Corregido:** leído directamente (`DIRECTA`) en §20.1; pertenece a `F3-WS`.
+   - *Retirada:* "Existe copia abierta de Baltag & Smets (LORI 2025)." **Corregido:** acceso cerrado verificado en DBLP y OpenAlex; las fuentes abiertas `DIRECTA` son Baltag (2009, 70 slides) y Marcoci (2010, cap. 3).
+   - *Retirada:* "En `M_SEP3` falla el tercero excluido objeto `p_3 ∨ ¬p_3`" (ya corregida en F5) y "en todo árbol de Beth finito falla `C4`" (refutada en F6 por `Abogado_F7RAMplus_C4_completa`).
+   - *Retirada:* "Los `7` pares LOO de `v2` son incondicionalmente robustos frente al abogado del diablo" (refutada en F6: `CARTERA SOLO '+'` cae a `2` pares LOO y a `0` sin `F1-HM+` y `C5`).
+   - *Retirada:* "`v2` es el análisis pre-registrado principal." **Corregido:** la regla congelada antes de veredictos (`traduccion_operativa.md` l. 71) produce `matriz_principal`; `v2` y `v3` son análisis de sensibilidad post-hoc.
+
+### 20.6 Separación estricta (probado por máquina vs. interpretado) y parada obligatoria antes de F7
+
+- **Probado por máquina (`[VERIFICADO: Lean 4 v4.33.1, 168/168 teoremas]` + `scripts/generar_matriz_principal.py`):** los `3` nuevos teoremas de `FidelidadF6b.lean`, el desglose exacto de axiomas (`22 / 13 / 42 / 91`), los `8` constructivos de `F7-RAM` sin `Classical.choice`, las `176` casillas de `matriz_principal` (`140` con respaldo Lean, `36` `FA`, `0` `ARGUMENTO`), la identidad de las filas compartidas `v1`/`v2` fuera de `F3-KB`, los conteos `§11.5 (a)` por variante y por familia (existencial y conjuntiva), y los cruces numéricos exactos con `v1`, `v2` y `v3`.
+- **Interpretado (no decidido por máquina; sujeto a auditoría humana/externa y a F8):** la decisión sobre si "sorpresa" debe formalizarse como `¬K` o `¬B`, si debe admitirse `F3-MIX` (reconstrucción sin autor publicado) dentro de `F3`, qué regla de agregación de familia debe prevalecer en `§11.5 (a)`, la fidelidad filosófica de las reconstrucciones y cualquier clasificación global `(a)/(b)/(c)` (reservada exclusivamente para F8).
+- **Nota de independencia:** los resultados de `F6b` (auditoría textual de Marcoci/Baltag/Kripke, `FidelidadF6b.lean` y `matriz_principal`) corrigen desviaciones previas, pero siguen vigentes las marcas previas de independencia para F4b (`m_semana`, eliminación de `hD`, conjetura `R1` de `H1b`, contramodelo `F6-KR`), F5b (`v2`) y F6 (`F3-KB+`, `F2-Q+`), todas a declarar en el paper.
+- **Hora de cierre F6b (Ecuador, UTC−5):** `2026-12-22 09:22`.
+- **Commits de F6b:** `7450006e` (Pasos 1–2 textuales en §20.1–20.2), `1dce98fd` (Paso 2: `FidelidadF6b.lean`, `168` teoremas), `12b4b0c0` (Paso 3: `generar_matriz_principal.py` y `matriz_principal.{json,md}`) y commit de cierre (Pasos 4, diario §20.3–20.6 y `TABLERO.md`).
+- **Estado:** F6b completada; **detenido esperando aprobación de Luis** (no se inicia **F7**).
