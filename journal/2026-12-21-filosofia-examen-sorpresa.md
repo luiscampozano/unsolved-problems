@@ -1272,3 +1272,46 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 
 - **Probado por máquina:** los `168/168` teoremas de Lean 4, Z3 (`N = 1..3`), las `12/12` piezas replicadas en Isabelle2026 (`#51109207129`, `19` teoremas sin oráculos, `12` búsquedas Nitpick) y todos los conteos de `matriz_principal` (`15/21`, `3`, `1`, `34/7`).
 - **Interpretado (en `textos/clasificacion.md`):** la asignación `(a)/(b)/(c)`, el juicio sobre `¬K` vs. `¬B`, si `F3-MIX` entra en `F3` y qué regla de agregación de familia debe prevalecer.
+
+---
+
+## 22. Sesión 14 — Fase F9: Revisión adversarial, reproducibilidad y guía de auditoría
+
+- **Fecha y hora de cierre (Ecuador, UTC−5):** `2026-12-22 14:53`.
+- **Rama y preservación:** `antigravity/examen-sorpresa` (sin `/swarm`, sin tocar `main`, `README.md`, `§§1–20` ni `§11`, `textos/citas.md` ni ninguna matriz). **No se empieza el paper (F10).**
+
+### 22.1 Batería de `10` sabotajes deliberados (`S1–S10`, uno por vez, revertidos, ninguno subido)
+
+| ID | Sabotaje | Detectado por |
+|---|---|---|
+| `S1` | Quitar `hKK` de `Nucleo.choque_general_T` | **Sí — Lean 4** (`rc = 1`, `Unknown identifier hKK`; además Isabelle `C1_sin_KK_no_hay_choque`/`NP1`) |
+| `S2` | Quitar `hT` de `Abogado_intercambio_N1_KE_impide_S` | **Sí — Lean 4** (`rc = 1`, `Unknown identifier hT`; además Isabelle `NP8`) |
+| `S3` | Introducir `sorry` en `F3BS_C8_colapso_doxastico` | **Sí — Warning Lean + `#print axioms` (`[sorryAx]`) + `grep -rnw sorry`** *(solo `lake build` da `rc = 0`)* |
+| `S4` | Alterar `m_BS_lineal` (`rank _ := 0`) | **Sí — Lean 4** (`rc = 1`, `Type mismatch`) |
+| `S5` | Citar teorema inexistente `F3BS_teorema_inventado` en `(F3-BS, C8)` | **Sí — `generar_matriz_principal.py`** (`rc = 1`, `AssertionError`) |
+| `S6` | Borrar `cita_diseno` de `(F3-BS, C1)` (`FD`) | **Sí — `generar_matriz_principal.py`** (`rc = 1`, `AssertionError`) |
+| `S7` | Comentar cláusula `Obs` en `z3/nucleo_mus.py` | **Sí — verificador Python puro de Z3** (`rc = 1`, `AssertionError: falla Obs(t=1, w=1, v=0)`) |
+| `S8` | Cambiar `(F3-BS, C8)` de `F!` a `P` conservando `F3BS_C8_colapso_doxastico` | **NO detectado** (`rc = 0`; cambio silencioso `2/5/3/1 → 3/5/2/1`) |
+| `S9` | Cita inventada con formato válido (`"Autor Inventado (1999), p. 42."`) en `FD` | **NO detectado** (`rc = 0`; regex solo revisa formato) |
+| `S10` | Omitir mención de `KK` en prosa de Nivel 1 (`textos/clasificacion.md`) | **NO detectado** (`lake build` y script `rc = 0`; mismo punto ciego que el aviso F7) |
+
+- **Estado tras los `10` sabotajes:** cada archivo fue restaurado con `git checkout --` inmediatamente después de observar el resultado; `git diff` quedó vacío antes de continuar.
+
+### 22.2 `reproducir.sh` probado desde cero (una sola compilación completa)
+
+- **Ejecución real (`./reproducir.sh`, `rc = 0`, ~`30 s` totales):**
+  1. **Z3 (`13.332 s`):** `humo.py` OK + `nucleo_mus.py` OK (`14/14` cross-check, control Luis `N = 1`, artefacto `M = 3`); `nucleo_mus.json` **matemáticamente idéntico a `HEAD`** (solo varía `meta.tiempo_total_s`, restaurado luego para no dejar diff espurio).
+  2. **Lean 4 (`lake clean && lake build`):** `Build completed successfully (18 jobs)`, `0` `sorry`, `0` `native_decide`, `0` `sorryAx`, **`168/168`** teoremas solo con axiomas estándar (`{propext, Classical.choice, Quot.sound}`), **`8` constructivos de `F7-RAM` sin `Classical.choice`**.
+  3. **Matrices:** `generar_matriz_principal.py` regenera `matriz_principal.{json,md}` sin diferencias byte a byte frente a `HEAD`; `v1`, `v2`, `matriz`, `v3` y `principal` intactas y con `100 %` de teoremas existentes en `lean/teoremas.txt`.
+  4. **Isabelle/HOL:** no instalado localmente (opcional); verificado en `.github/workflows/filosofia-examen-sorpresa.yml` (corrida **`#51109207129`**, `12/12` réplicas).
+
+### 22.3 `GUIA-AUDITORIA.md`, piezas de Claude y fuentes no leídas directamente
+
+- Creado [`problems/philosophy-surprise-exam/GUIA-AUDITORIA.md`](../problems/philosophy-surprise-exam/GUIA-AUDITORIA.md) para una sesión auditora de Claude que no participó: reproducción, orden en 6 pasos, tabla de las **10 afirmaciones más importantes** (con archivo, teorema Lean, réplica Isabelle F7 e independencia), lista completa de **piezas propuestas por Claude** no auditables como independientes por Claude (con prioridad #1 humana en **`F6-KR`**), resultados exactos de los `10` sabotajes (`S1–S10`, incluidos los `3` no detectados `S8–S10`), y tabla completa de las **`23` fuentes no leídas directamente (`INDIRECTA`)** indicando qué afirmación exacta depende de cada una.
+
+### 22.4 Separación probado vs. interpretado y parada obligatoria antes de Auditoría / F10
+
+- **Probado por máquina:** integración limpia de F7 (`11` archivos, `#51109207129`), resultados exactos `S1–S10`, ejecución desde cero de `./reproducir.sh` (`168/168` teoremas, Z3 idéntico, matrices intactas).
+- **Interpretado / pendiente de revisión humana:** clasificación `(a)/(b)/(c)` de `textos/clasificacion.md`, fidelidad de las `23` fuentes `INDIRECTA`, auditoría semántica humana (`S8–S10`) y revisión humana externa de las piezas propuestas por Claude (especialmente `F6-KR`).
+- **Commits de la Sesión 14:** merge F7 + `11e66a34` (Paso 0: tablero F6b/F7 y auditoría aviso `KK`/`T`), `fd8d0914` (Paso 1/F8: `textos/clasificacion.md` y `§21.2–21.6`), `3a7197a6` (Paso 2/F9: `reproducir.sh` y `GUIA-AUDITORIA.md`) y commit de cierre (`§22` y `TABLERO.md`).
+- **Estado:** F8 y F9 completadas; **detenido esperando aprobación de Luis antes de la auditoría independiente y F10 (no se empieza el paper)**.
