@@ -925,3 +925,22 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 - **Hora de cierre F5 (Ecuador, UTC−5):** `2026-12-22 08:26`.
 - **Commits de F5:** `b77603a1` (Paso 0), `cbd2ee68` (Paso 1), `d04e67ff` (Paso 2), `f6d6f7d0` (Paso 3) y commit de cierre (Paso 4 / diario §17 / tablero).
 - **Estado:** F5 completada; **detenido esperando aprobación de Luis** para iniciar **F6 (Abogado del diablo)**.
+
+---
+
+## 18. Sesión 11 — Fase F5b: Correcciones metodológicas (matriz `v2` frente a `v1`)
+
+- **Fecha y hora de apertura (Ecuador, UTC−5):** `2026-12-22 08:37`.
+- **Estado de F5 v1:** **`EN REVISIÓN` (no aprobada)**; corrida GitHub Actions de cierre de F5 v1: **`51069269267`** (`3/3` jobs en verde: `verificar (lean)` `33 s`, `verificar (z3)` `22 s`, `verificar (isabelle)` `8 s`; commit `3496a39f`).
+- **Declaración explícita de origen y momento (regla anti-sesgo e independencia):** **estas correcciones de F5b se deciden DESPUÉS de ver los veredictos de `v1` y fueron propuestas por la sesión coordinadora (Claude)** (aprobadas por Luis). Por ello:
+  - `§11` y `textos/citas.md` permanecen intactos (no se editan).
+  - La matriz original queda archivada sin cambios en `problems/philosophy-surprise-exam/resultados/matriz_v1.json` y `problems/philosophy-surprise-exam/resultados/matriz_v1.md` (copias exactas del commit `f6d6f7d0`).
+  - La matriz corregida se publica como `resultados/matriz_v2.json` y `resultados/matriz_v2.md` (y se refleja en `resultados/matriz.{json,md}` mostrando **ambas** conclusiones, `v1` y `v2`).
+  - Su auditoría por Claude no es independiente en estas correcciones; debe declararse en el paper y revisarse por humano junto con las piezas de F4b.
+- **Rama:** `antigravity/examen-sorpresa` (sin `/swarm`, sin tocar `main`, `README.md`, otras carpetas ni §§1–17 de este diario).
+
+### 18.1 Paso 1 — Criterio congelado `§11.5 (a)` sobre `v1` y preservación de `v1`
+
+- **Texto congelado literal de `§11.5 (a)` (Nivel 2):** *"si una única familia consistente obtiene `PASA` en las 11 pruebas (o sin ningún `FALLO POR DISEÑO` ni `FALLO DESCUBIERTO`), o si todas las rivales resultan internamente inconsistentes."*
+- **Lectura estricta sobre `v1` (`13 × 11`):** en `matriz_v1.{json,md}`, la variante **`F3-KB`** (`INDIRECTA — reconstrucción propia`) obtiene **`10 PASA, 0 FALLO POR DISEÑO, 0 FALLO DESCUBIERTO, 1 FUERA DE ALCANCE`**. Por tanto, **`F3-KB` cumple la cláusula `"(o sin ningún FALLO POR DISEÑO ni FALLO DESCUBIERTO)"` de `§11.5 (a)` a nivel de variante** *(precisión: a nivel de familia, `F3` incluye también a `F3-WS`, que acumula `3 F!`, por lo que `F3` completa no queda libre de fallos)*.
+- **Sin clasificación todavía:** conforme al mandato de F5b, no se clasifica aún en `(a)/(b)/(c)` (eso corresponde a F8).
