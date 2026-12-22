@@ -1018,3 +1018,90 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 
 - **Regla anti-sesgo:** antes de formalizar veredictos ni generar `matriz_v3`, se congelan las definiciones operativas, procedencias, varas y testigos objetivo de las **7 variantes `+`** (`F3-KB+` `[Claude]`, `F2-Q+` `[Claude]`, `F6-DZ+`, `F7-RAM+`, `F6-KR+`, `F2-C+`, `F1-HM+`) y de los **5 candidatos a verificación de imposibilidad** (`F4-PAL+`, `F5-KK+`, `F2-B+`, `F3-WS+`, `F4-TOP+`) en [`resultados/definiciones_f6.md`](../problems/philosophy-surprise-exam/resultados/definiciones_f6.md), **sin** incluir tablas de veredictos.
 - **Declaración previa de cambio de vara:** `F6-KR+` cambia explícitamente la vara de `C4` respecto a `v2` (evaluando lógica clásica y `T` en la metateoría clásica en lugar de `Pr φ → φ` interno en `GL`); se detallará lo que se pierde al hacerlo.
+
+### 19.2 Paso 1 — `F3-KB+` (`[Claude]`, `INDIRECTA — reconstrucción propia`)
+
+- **Resultado en las 11 pruebas (`matriz_v3`):** **`10 P / 0 FD / 0 F! / 1 FA`** (`C1–C10a = P`, `C10b = FA`), respaldado por `Abogado_F3KBplus_exploratorio_cree_ultimo`, `F3KB_K_es_S5_Obs_Ret` y `F3KB_modelo_dos_niveles` (vía Marcoci 2010, pp. 13–15 y 18, sobre Baltag & Smets 2010 cap. 3 y Kripke 2011 n. 8).
+- **Cláusula `§11.5 (a)`:** **`F3-KB+` cumple `0 FD` y `0 F!` a nivel de variante**, con su etiqueta **`INDIRECTA`**. *(Precisiones: no es fuente primaria directa, ni cierra la familia `F3` completa porque `F3-WS` acumula `3 F!`.)*
+- **¿Es legítimo exigir factividad `T` (`C4`) a una solución basada en creencia?**
+  - *A favor de exigir `T` (vara uniforme de `v2`):* el enunciado clásico dice *"no podrán **saber** de antemano"* y el anuncio funciona como entrada fáctica de la deducción; si se permite rebajar la actitud receptora a creencia no factiva `B` (`KD45`) sin penalización en `C4`, el choque se evita precisamente relajando una de las piezas de los MUS de F3a/F3b (la factividad de la recepción).
+  - *En contra de exigir `T` a `B` (defensa de `F3-KB+`):* en la epistemología formal de revisión de creencias (Baltag–Smets / Kripke), recibir un testimonio verbal nunca garantiza verdad infalible; la actitud racional ante un anuncio es creencia revisable `B`, mientras el conocimiento duro `K` sigue siendo plenamente clásico y factivo (`S5`). Exigir `T` sobre `B` equivale a descartar por definición el marco de plausibilidad entero.
+- **Coste exploratorio fuera de la batería (NO añadido como prueba nueva):** `Abogado_F3KBplus_exploratorio_cree_ultimo` confirma que en `m_F3KB_dos_niveles N`, en la víspera del último día, el alumno **ya cree** que el examen es mañana (`B_{N-1} E_{N-1}`), y que si la sorpresa se midiera con `B` en lugar de `K`, **todo** `ModeloPlaus` colapsa (`F3KB_colapso_RM_doxastico`, sin hipótesis `hD`).
+
+### 19.3 Paso 2 — `F2-Q+` (`[Claude]`) y el intercambio general `C3 ↔ C6`
+
+- **`F2-Q+` (`m_F2Q_plus N`, `Abogado_F2Qplus_modelo_N_ge_2`, `Abogado_F2Qplus_C8_modelo`):** para `N ≥ 2` mantiene `S5 + Obs + Ret`, sabe `E` (`K_0 E_exacto`), **pasa `C3`** (excluye estrictamente `wnone = N`) y conserva `C1, C2, C4, C7, C8, C9, C10a` (mantiene `C5 = FD` por `¬K_0 S`), pero **ahora falla `C6` (`N = 1`, `F!`)** y pierde la sorpresa el último día (`¬S (N − 1)`). Perfil: **`8 P / 1 FD / 1 F! / 1 FA`** (intercambio exacto `C3 ↔ C6`).
+- **Teorema general de intercambio en `N = 1` (`Abogado_intercambio_N1_KE_impide_S`):** en **todo** `Modelo W 1` con factividad local `T_w0_t0`, `K_0 E_exacto → K_0 E_0 ∧ ¬S`. Es lógicamente imposible tener contenido sobre `E` y sorpresa a la vez cuando solo hay un día.
+- **Mismo intercambio en `F6-DZ+` (`Abogado_F6DZplus_N1_imposible`):** añadir `□E` (`Box isDay`) a `◇σ` en `m_S5_DZ_plus N` (`N ≥ 2`) pasa `C3`, pero en `N = 1` prueba generalmente `□isDay → ¬◇σ`. Perfil: **`7 P / 0 FD / 1 F! / 3 FA`** (intercambio exacto `C3 ↔ C6`).
+- **Tercera instancia independiente (`F1-HM+`, `I3'`):** en sentido inverso, cambiar `I4'` por `I3'` salva `C6` (`N = 1`) pero hace perder `C3` (`Abogado_F1HMplus_I3_C3_no_reduce`).
+
+### 19.4 Paso 3 — Las demás versiones `+`, imposibilidades probadas y axiomas Lean (`165/165`)
+
+- **7 filas `+` añadidas en `v3` (`15 + 7 = 22`, sin reemplazar `v2`):** ver tabla completa en [`resultados/matriz_v3.md`](../problems/philosophy-surprise-exam/resultados/matriz_v3.md) §2:
+  - `F3-KB+` (`[Claude]`, `INDIRECTA — reconstrucción propia`): `10/0/0/1` (`C4: FD→P`).
+  - `F2-Q+` (`[Claude]`, `reconstrucción propia`): `8/1/1/1` (`C3: F!→P`, `C6: P→F!`).
+  - `F6-DZ+` (`reconstrucción propia`): `7/0/1/3` (`C3: F!→P`, `C6: P→F!`).
+  - `F7-RAM+` (`reconstrucción propia`): `6/0/2/3` (`C4: FD→P` — `Abogado_F7RAMplus_C4_completa` prueba `φ ∨ ¬φ` objeto para **toda** `FormCEPAL`, `T` y `Cierre` en todo poset de Beth finito y reflexivo; *salvedad:* usa `Classical.choice` en la metateoría para inspeccionar hojas, y la bivalencia semántica en la raíz sigue fallando).
+  - `F6-KR+` (`reconstrucción propia`, **`CAMBIA VARA`**): `7/0/1/3` (`C4: FD→P` con `Abogado_F6KRplus_C4_metateoria`, evaluando clásica y `T` en la metateoría `evalHM`; *lo perdido:* `GL + T ⊢ ⊥` sigue intacto internamente y `Con(T,S)` permanece externa; `C3` sigue **`PASA CONDICIONADO`**).
+  - `F2-C+` (`reconstrucción propia`, testigo único `m_chow_baraja_Kb`): `7/0/2/2` (`C7, C9: F!→P`; `C5: P→F!`, no `FD`, porque Chow 1998 no declara renunciar a `K_a (‡)`).
+  - `F1-HM+` (`DIRECTA`, Halpern & Moses 1986 pp. 292–293, `I3'`): `6/0/2/3` (`C6: F!→P`, `C3: P→F!`).
+- **5 candidatos sin fila `+`:**
+  - `F4-PAL+`: **imposible en `N` días** (`Abogado_F4PALplus_imposible_Ndias`: ningún subconjunto no vacío `A : Fin N → Prop` satisface `∀ w, A w → SURPRISE_PAL A w`). Fuera de este esquema en `N` días: `"no encontré"`.
+  - `F5-KK+`: bloqueos `C6` (`F5KK_coste_N1_general`) y `C8` (`F2BC_chow_KT`) probados en Lean; fuera de su vara: `"no encontré"`.
+  - `F2-B+`: bloqueos `C6` (`F2BC_binkley_A5c_falla_n1`), `C8` (`F2BC_chow_KT`) y `C10a` (`F3WS_coste_chihara_C10a`) probados en Lean; fuera de su vara: `"no encontré"`.
+  - `F3-WS+`: bloqueos `C6` (`F3WS_coste_n1_C6`), `C8` (`F2BC_chow_KT`) y `C10a` (`F3WS_coste_chihara_C10a`) probados en Lean; fuera de su vara: `"no encontré"`.
+  - `F4-TOP+`: bloqueos `C6`, `C7` (`Bateria_F4TOP_C6_C7_finito_T0_vacio`) y `N` días (`F4TOP_N_dias_nucleo_vacio`) probados en Lean; `baseMixto3'` unifica testigos de `C1–C5, C9` sin cambiar veredictos; fuera de `BaseFuerte`: `"no encontré"`.
+- **Auditoría Lean de `165/165` teoremas (`Abogado.lean` +11, commit `6e27504f`, `0` errores, `0` advertencias, `0` `sorry`, `0` `native_decide`):**
+  - Sin axiomas (`[]`): **`21`**.
+  - Solo `[propext]`: **`13`** (nuevos: `Abogado_F2Qplus_C8_modelo`, `Abogado_F2Cplus_solo_Kb`).
+  - `[Quot.sound, propext]`: **`42`** (nuevos: `Abogado_intercambio_N1_KE_impide_S`, `Abogado_F6DZplus_N1_imposible`).
+  - `[Classical.choice, Quot.sound, propext]`: **`89`** (los 7 restantes de `Abogado.lean`).
+  - Los 8 teoremas constructivos de `F7-RAM` en `Familia7RAM.lean` (4) y `Bateria.lean` (4) siguen estrictamente libres de `Classical.choice`.
+
+### 19.5 Paso 4 — Recálculo en `matriz_v3` y pregunta clave (`SOLO "+"`, commit `dac69445`)
+
+- **Totales `v3` (`22 × 11 = 242` casillas):** `136 P / 21 FD / 34 F! / 51 FA` (`LEAN`: `170`, `LEAN+TEXTO`: `21`, `TEXTO`: `51`, `ARGUMENTO`: `0`). Las `15` filas de `v2` coinciden íntegramente con `resultados/matriz_v2.json`.
+
+| Escenario (`v3`) | Var. | Consist. | `0 FD, 0 F!` (`§11.5a`) | Pares incomp. | Sobreviven LOO criterios |
+|---|---|---|---|---|---|
+| `v3` completo | 22 | 19 | `F3-KB+` | **92** | **13** |
+| `v3` sin `INDIRECTA` | 19 | 16 | ninguna | **71** | **12** |
+| `v3` sin `PASA CONDICIONADO` | 22 | 19 | `F3-KB+` | **90** | **11** |
+| `SOLO las 7 filas '+'` | 7 | 7 | `F3-KB+` | **7** | **1** (`F7-RAM+ vs F1-HM+`) |
+| `SOLO filas '+'` sin `INDIRECTA` | 6 | 6 | ninguna | **7** | **1** (`F7-RAM+ vs F1-HM+`) |
+| `CARTERA SOLO '+'` (`15` filas) | 15 | 12 | `F3-KB+` | **24** | **2** (`F1-HM+ vs F4-TOP`, `F1-HM+ vs F7-RAM+`) |
+| `CARTERA SOLO '+'` sin `INDIRECTA` (`13` filas) | 13 | 10 | ninguna | **21** | **2** (`F1-HM+ vs F4-TOP`, `F1-HM+ vs F7-RAM+`) |
+| `CARTERA SOLO '+'` sin `INDIRECTA` ni `F6-KR+` (`12` filas) | 12 | 9 | ninguna | **20** | **2** (`F1-HM+ vs F4-TOP`, `F1-HM+ vs F7-RAM+`) |
+| `CARTERA SOLO '+'` con `F4-TOP (solo N días)` sin `INDIRECTA` | 13 | 9 | ninguna | **17** | **1** (`F1-HM+ vs F7-RAM+`) |
+
+- **Hallazgo crítico en `CARTERA SOLO '+'` (`sin C6`):** al retirar **`C6` (`N = 1`)** sin `INDIRECTA`, **tanto `F6-DZ+` como `F6-KR+` quedan con `0 FD, 0 F!`** (`14` pares restantes). Con `INDIRECTA`, `F3-KB+` ya tiene `0 FD, 0 F!` en los 11 escenarios LOO.
+- **Hallazgo crítico en *leave-one-variant-out* (`CARTERA SOLO '+'`):** al retirar **`F1-HM+`**, los pares base bajan a `14`, pero al retirar además **`C5`** caen a **`0` pares** (`min_pares_loo_c = 0`).
+- **Respuesta a la pregunta clave (*¿sobrevive la conclusión si se usan SOLO las versiones `+`?*):** **NO sobrevive intacta.** Con `INDIRECTA` admitida, **`F3-KB+`** gana `§11.5 (a)` (`10/0/0/1`); sin `INDIRECTA`, aunque nadie logra `0 FD, 0 F!` en las 11 pruebas completas, el número de pares LOO fijos se desploma de `7` (`v2`) a `2` (`1` en las 6 filas `+` sin `INDIRECTA` o con `F4-TOP solo N días`), desaparecen al quitar `F1-HM+` y `C5`, y quitar `C6` deja **dos** variantes sin fallos (`F6-DZ+` y `F6-KR+`).
+
+### 19.6 Paso 5 — Informe del abogado del diablo (sin clasificación `(a)/(b)/(c)`)
+
+**El mejor argumento contra nuestra conclusión (en un solo párrafo, sin suavizarlo):**
+
+> La aparente ausencia de una solución ganadora en `v2` depende de haber juzgado a las mejores soluciones rivales con una vara innecesariamente hostil —y en varios puntos fijada *después* de ver los resultados de `v1`—: si se declara explícitamente desde el inicio la arquitectura estándar de la epistemología doxástica (`K` factivo para hechos y sorpresa, `B` revisable para recibir un anuncio verbal), **`F3-KB+`** obtiene `10 PASA, 0 FALLO POR DISEÑO, 0 FALLO DESCUBIERTO` y satisface la propia cláusula `§11.5 (a)` sin perder ninguna prueba de la batería; e incluso si un escéptico descarta `F3-KB+` por su etiqueta `INDIRECTA`, el resto del mapa tampoco conserva la robustez proclamada en `v2` cuando cada rival se reemplaza por su versión reforzada (`CARTERA SOLO '+'`), porque los pares incomparables fijos bajo *leave-one-criterion-out* se derrumban de `7` a solo `2` (y a `0` si se retiran `F1-HM+` y `C5`), mientras que si se discute que el caso degenerado de 1 día (`C6`, la paradoja mooreana) sea un requisito exigible al examen semanal, **tanto `F6-DZ+` como `F6-KR+` quedan simultáneamente libres de todo fallo** incluso sin ninguna fuente indirecta.
+
+- **Conclusiones que cayeron en F6:**
+  1. Que ninguna variante reforzada cumpla `§11.5 (a)` cuando se admite `INDIRECTA`: **`F3-KB+`** la cumple (`10/0/0/1`).
+  2. Que el argumento contra `F7-RAM` en `C4` fuera el fallo del tercero excluido objeto en árboles finitos: **`Abogado_F7RAMplus_C4_completa`** prueba `φ ∨ ¬φ` objeto para **toda** `FormCEPAL`, `T` y `Cierre` en todo poset de Beth finito reflexivo.
+  3. Que el núcleo de `7` pares fijos LOO en `v2` (anclados en `F2-Q`) permanezca robusto al sustituir por versiones `+`: en `CARTERA SOLO '+'` cae a `2` (`1` en `solo_7_plus` o con `F4-TOP solo N días`).
+- **Conclusiones que se debilitaron:**
+  1. La invariancia frente a eliminar una sola prueba `C`: en `CARTERA SOLO '+'` sin `INDIRECTA`, quitar `C6` deja **dos** variantes sin fallos (`F6-DZ+`, `F6-KR+`), y quitar `F1-HM+` junto con `C5` deja `0` pares incomparables.
+  2. El alcance de `F2-Q` y `F6-DZ` como variantes "sin contenido (`C3 = F!`)" y de `F2-C` como "incapaz de `C7/C9`": las tres son reparables a cambio de pagar `C6` o `C5`.
+- **Conclusiones que resistieron:**
+  1. **El intercambio estructural `C3 ↔ C6`**, ahora probado en tres formalismos independientes (`F2-Q+` vía `Abogado_intercambio_N1_KE_impide_S`, `F6-DZ+` vía `Abogado_F6DZplus_N1_imposible` y `F1-HM+` vía `Abogado_F1HMplus_I3_C3_no_reduce`).
+  2. **La imposibilidad del anuncio persistente en `PAL` sobre `N` días** (`Abogado_F4PALplus_imposible_Ndias`), y la persistencia de los bloqueos Lean en `F5-KK+`, `F2-B+`, `F3-WS+` y `F4-TOP+`.
+  3. **Ausencia de ganador sin `INDIRECTA` y con las 11 pruebas completas:** ni siquiera en `v3` (`22` filas, `16` consistentes no indirectas) ninguna variante directa queda con `0 FD, 0 F!` sobre las 11 pruebas a la vez.
+  4. **Trazabilidad total:** `165/165` teoremas verificados en Lean (`0` `ARGUMENTO`), preservación intacta de `v1` y `v2`, y separación explícita del cambio de vara en `F6-KR+`.
+- **Sin clasificación `(a)/(b)/(c)` todavía:** reservada exclusivamente para F8.
+
+### 19.7 Separación estricta (probado por máquina vs. interpretado) y parada antes de F7
+
+- **Probado por máquina (`[VERIFICADO: Lean 4 v4.33.1, 165/165 teoremas]` + `scripts/generar_matriz_v3.py`):** los 11 teoremas nuevos de `Abogado.lean`, el desglose exacto de axiomas (`21 / 13 / 42 / 89`), los `8` constructivos de `F7-RAM` sin `Classical.choice`, las `242` casillas de `matriz_v3` (`191` con respaldo Lean, `51` `FA`, `0` `ARGUMENTO`), la identidad de las 15 filas de `v2`, todos los conteos `v3` y `CARTERA SOLO '+'`, y el hallazgo `sin F1-HM+ y sin C5 = 0 pares`.
+- **Interpretado (sujeto a auditoría humana/externa y a F8):** la legitimidad de la actitud mixta de `F3-KB+` (exigir o no `T` a `B`), la legitimidad del cambio de vara en `F6-KR+`, si `C6` (`N = 1`) debe pesar igual que el examen de varios días, la fidelidad filosófica de las reconstrucciones `INDIRECTA` y cualquier clasificación global `(a)/(b)/(c)`.
+- **Hora de cierre F6 (Ecuador, UTC−5):** `2026-12-22 08:56`.
+- **Commits de F6:** `784a06c5` (Paso 0: `definiciones_f6.md` + apertura §19), `6e27504f` (Pasos 1–3: `Abogado.lean`, `165` teoremas), `dac69445` (Paso 4: `generar_matriz_v3.py` y `matriz_v3.{json,md}`) y commit de cierre (diario §19 y `TABLERO.md`).
+- **Estado:** F6 completada; **detenido esperando aprobación de Luis** (no se inicia **F7**).
