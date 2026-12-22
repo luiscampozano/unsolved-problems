@@ -1,0 +1,5 @@
+session SurpriseExam = HOL +
+  options [document = false, timeout = 1200, quick_and_dirty = false]
+  theories
+    Nucleo
+    Busqueda_Nitpick
