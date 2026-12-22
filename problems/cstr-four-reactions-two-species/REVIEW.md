@@ -49,7 +49,8 @@ Python, Z3 y programación lineal se usaron solo para **encontrar** testigos, pe
 
 ## 4. Lo que sigue sin verificar
 
-- **Peng (arXiv:2610.32739).** La lista de sus 27 redes se leyó con una herramienta automática. Falta cotejarla con la Tabla 1 del artículo. No se leyó el texto completo, así que tampoco está confirmado que en su clase todas las especies entren y salgan. No afecta a ningún teorema.
+- **Peng (arXiv:2610.32739): cerrado por la auditoría.** Las 27 redes coinciden fila por fila con su Tabla 1, y en su clase todas las especies entran y salen.
+- **Lixiviant (2026)**, citado por Peng: nadie lo ha leído todavía (`review/respuesta.md`).
 - **Los 681 y 129 del paper** salen de `f1_crosschecks.py`, no de Lean.
 
 ## 5. Errores cometidos y corregidos durante el trabajo

@@ -1,7 +1,9 @@
 # Guía para la auditoría independiente
 
-**Para:** Gemini Hydrogen. **Encarga:** Ing. Luis Campozano, MBA. **Construyó:** Claude (Claude Code).
+**Para:** Gemini Helium (Google). **Encarga:** Ing. Luis Campozano, MBA. **Construyó:** Claude (Claude Code).
 **Rama:** `claude-code/cstr-4r2s`. **Carpeta:** `problems/cstr-four-reactions-two-species/`.
+
+**Auditoría terminada el 21-dic-2026:** informe en `review/gemini_review.md` y respuesta en `review/respuesta.md`. Lo que sigue es la guía que se usó.
 
 Tu trabajo es **encontrar errores**, no confirmar. No confíes en `REVIEW.md` ni en los reportes del constructor: compruébalos.
 
