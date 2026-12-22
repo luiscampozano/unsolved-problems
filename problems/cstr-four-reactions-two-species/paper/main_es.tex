@@ -76,9 +76,9 @@ Multiestacionaria quiere decir que el balance cierra en dos o más puntos de ope
 \[
 1 - 7a + \tfrac32 b^2 = 0, \qquad 1 - 3b + 17a - 3b^2 = 0 .
 \]
-Al despejar $a$ de la primera, la segunda se reduce a $4{,}5\,b^2 - 21\,b + 24 = 0$, cuyas raíces son $b = 2$ y $b = \tfrac83$. Los estados estacionarios son exactamente dos, $(1, 2)$ y $(\tfrac53, \tfrac83)$. La traza del jacobiano es negativa en ambos, y su determinante vale $3$ en el primero y $-3$ en el segundo: el primero es estable y el segundo es un punto de silla, inestable. La red es multiestacionaria, pero con estos parámetros no es biestable. De hecho no lo es con ningunos: para constantes cualesquiera, eliminar $a$ deja una ecuación $\varphi(b) = 0$ de grado dos con $\varphi' = -\det Df/d_A$, así que hay a lo sumo dos estados y, si son dos, los determinantes tienen signos opuestos. (Este cálculo es elemental y se hizo a mano; no forma parte del desarrollo en Lean.)
+Al despejar $a$ de la primera, la segunda se reduce a $4{,}5\,b^2 - 21\,b + 24 = 0$, cuyas raíces son $b = 2$ y $b = \tfrac83$. Los estados estacionarios son exactamente dos, $(1, 2)$ y $(\tfrac53, \tfrac83)$. La traza del jacobiano es negativa en ambos, y su determinante vale $3$ en el primero y $-3$ en el segundo: el primero es estable y el segundo es un punto de silla, inestable. La red es multiestacionaria, pero con estos parámetros no es biestable. De hecho no lo es con ningunos: para constantes cualesquiera, eliminar $a$ deja una ecuación $\varphi(b) = 0$ de grado a lo sumo dos con $\varphi' = -\det Df/d_A$, así que hay a lo sumo dos estados y, si son dos, los determinantes tienen signos opuestos. (Este cálculo es elemental y se hizo a mano; no forma parte del desarrollo en Lean.)
 
-Peng \cite{Peng} clasificó la biestabilidad en una clase cercana: dos especies, hasta tres reacciones dirigidas entre los cinco complejos distintos de $0$, y tasas de remoción iguales o independientes. Según su resumen, de 681 redes, 27 son biestables. Nuestro recuento de esa clase da también 681 redes, de las cuales 129 contienen uno de los 16 átomos. Los dos números responden a preguntas distintas y no se contradicen. Comprobamos además que cada una de las 27 redes contiene un átomo, como exige el Teorema~\ref{thm:dir}. \pending{Pendiente: cotejar con la Tabla~1 del artículo original la lista de las 27 redes que usamos; se obtuvo con una herramienta de lectura automática.}
+Peng \cite{Peng} clasificó la biestabilidad en una clase cercana: dos especies, hasta tres reacciones dirigidas entre los cinco complejos distintos de $0$, y tasas de remoción iguales o independientes. Según su resumen, de 681 redes, 27 son biestables. Nuestro recuento de esa clase da también 681 redes, de las cuales 129 contienen uno de los 16 átomos. Los dos números responden a preguntas distintas y no se contradicen. Comprobamos además que cada una de las 27 redes contiene un átomo, como exige el Teorema~\ref{thm:dir} si en esa clase, igual que aquí, todas las especies entran y salen. \pending{Pendiente: cotejar con la Tabla~1 del artículo original la lista de las 27 redes que usamos; se obtuvo con una herramienta de lectura automática.}
 
 \section{Resultados}\label{sec:results}
 
@@ -201,7 +201,7 @@ $P_{AB}$ & $(\lambda\mu, 0;\ 1, 0)$ si $\lambda\mu \ge 1$; $(0, -\lambda\mu;\ 0,
 7 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${B \rightleftharpoons 2B}$ & $P_A$ & $P_B$ & $P_A$\\
 \bottomrule
 \end{tabular}
-\caption{Las siete familias reversibles maximales sin una red mínima, salvo intercambio de $A$ y $B$, y los pesos en cada región.}
+\caption{Las siete familias reversibles maximales sin una red mínima, salvo intercambio de $A$ y $B$, y los pesos en cada región (sin el punto $\lambda=\mu=1$, en el que los dos estados coinciden).}
 \label{tab:families}
 \end{table}
 
@@ -259,9 +259,9 @@ La lista \lean{dirs} contiene las 26 reacciones; \lean{dirs\_complete} demuestra
 \centering\small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Módulos de Lean & NMOD\\
-Líneas de Lean (en su mayoría generadas) & NLIN\\
-Teoremas y lemas con nombre & NTHM\\
+Módulos de Lean & 72\\
+Líneas de Lean (en su mayoría generadas) & 26.706\\
+Teoremas y lemas con nombre & 4.303\\
 \quad de ellos, testigos de redes reversibles & 3.973\\
 \bottomrule
 \end{tabular}

@@ -73,9 +73,9 @@ Multistationary means that the balance closes at two or more operating points. \
 \[
 1 - 7a + \tfrac32 b^2 = 0, \qquad 1 - 3b + 17a - 3b^2 = 0 .
 \]
-Solving the first for $a$, the second becomes $4.5\,b^2 - 21\,b + 24 = 0$, with roots $b = 2$ and $b = \tfrac83$. There are exactly two steady states, $(1, 2)$ and $(\tfrac53, \tfrac83)$. The trace of the Jacobian is negative at both, and its determinant is $3$ at the first and $-3$ at the second: the first is stable and the second is a saddle, hence unstable. The network is multistationary, but with these parameters it is not bistable. In fact it is not bistable with any parameters: for arbitrary constants, eliminating $a$ leaves an equation $\varphi(b) = 0$ of degree two with $\varphi' = -\det Df/d_A$, so there are at most two states and, if there are two, the determinants have opposite signs. (This computation is elementary and was done by hand; it is not part of the Lean development.)
+Solving the first for $a$, the second becomes $4.5\,b^2 - 21\,b + 24 = 0$, with roots $b = 2$ and $b = \tfrac83$. There are exactly two steady states, $(1, 2)$ and $(\tfrac53, \tfrac83)$. The trace of the Jacobian is negative at both, and its determinant is $3$ at the first and $-3$ at the second: the first is stable and the second is a saddle, hence unstable. The network is multistationary, but with these parameters it is not bistable. In fact it is not bistable with any parameters: for arbitrary constants, eliminating $a$ leaves an equation $\varphi(b) = 0$ of degree at most two with $\varphi' = -\det Df/d_A$, so there are at most two states and, if there are two, the determinants have opposite signs. (This computation is elementary and was done by hand; it is not part of the Lean development.)
 
-Peng \cite{Peng} classified bistability in a nearby class: two species, up to three directed reactions among the five complexes other than $0$, and equal or independent removal rates. According to its abstract, 27 of 681 networks are bistable. Our count of that class also gives 681 networks, of which 129 contain one of the 16 atoms. The two numbers answer different questions and do not contradict each other. We also checked that each of the 27 networks contains an atom, as Theorem~\ref{thm:dir} requires. \pending{Pending: compare the list of the 27 networks that we used with Table~1 of the original article; it was obtained with an automatic reading tool.}
+Peng \cite{Peng} classified bistability in a nearby class: two species, up to three directed reactions among the five complexes other than $0$, and equal or independent removal rates. According to its abstract, 27 of 681 networks are bistable. Our count of that class also gives 681 networks, of which 129 contain one of the 16 atoms. The two numbers answer different questions and do not contradict each other. We also checked that each of the 27 networks contains an atom, as Theorem~\ref{thm:dir} requires if in that class, as here, all species flow in and out. \pending{Pending: compare the list of the 27 networks that we used with Table~1 of the original article; it was obtained with an automatic reading tool.}
 
 \section{Results}\label{sec:results}
 
@@ -198,7 +198,7 @@ $P_{AB}$ & $(\lambda\mu, 0;\ 1, 0)$ if $\lambda\mu \ge 1$; $(0, -\lambda\mu;\ 0,
 7 & ${0 \rightleftharpoons 2A}$; ${0 \rightleftharpoons 2B}$; ${A \rightleftharpoons 2A}$; ${A \rightleftharpoons A+B}$; ${A \rightleftharpoons B}$; ${B \rightleftharpoons 2B}$ & $P_A$ & $P_B$ & $P_A$\\
 \bottomrule
 \end{tabular}
-\caption{The seven maximal reversible families without a minimal network, up to exchanging $A$ and $B$, and the weights in each region.}
+\caption{The seven maximal reversible families without a minimal network, up to exchanging $A$ and $B$, and the weights in each region (without the point $\lambda=\mu=1$, where the two states coincide).}
 \label{tab:families}
 \end{table}
 
@@ -256,9 +256,9 @@ The list \lean{dirs} contains the 26 reactions; \lean{dirs\_complete} proves tha
 \centering\small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Lean modules & NMOD\\
-Lines of Lean (mostly generated) & NLIN\\
-Named theorems and lemmas & NTHM\\
+Lean modules & 72\\
+Lines of Lean (mostly generated) & 26,706\\
+Named theorems and lemmas & 4,303\\
 \quad of which witnesses of reversible networks & 3,973\\
 \bottomrule
 \end{tabular}

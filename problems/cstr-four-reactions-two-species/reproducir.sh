@@ -21,6 +21,8 @@ if [ "$modo" != lean ]; then
   cp -r lean/CSTR lean/CSTR.lean "$copia/"
   for g in f1_lean f1_coverage f2a_lean f2b_lean f3_lean; do python3 "scripts/$g.py" >/dev/null || falla "$g"; done
   diff -r "$copia/CSTR" lean/CSTR && diff "$copia/CSTR.lean" lean/CSTR.lean || falla "un generador cambió los archivos de Lean"
+  cp -r paper "$copia/"; python3 scripts/f5_tables.py >/dev/null || falla f5_tables
+  for a in app_atoms app_atoms_es app_maximal app_maximal_es; do diff "$copia/paper/$a.tex" "paper/$a.tex" || falla "cambió la tabla $a del paper"; done
   echo "  ok: sin diferencias"
   paso "2. Comprobaciones que no usan los generadores"
   espera f0_check.py "witnesses verified independently: 294"
@@ -29,6 +31,7 @@ if [ "$modo" != lean ]; then
   espera f3_check.py "26 directed reactions: True | atoms = catalog: True | 32 masks: True" "maximal sets recomputed: 36 equal to max36: True" \
     "random sets that disagree: 0" "300 of 300" "with negative determinant 0"
   espera peng_check.py "networks 27 different up to A<->B 27 without an atom 0"
+  espera f5_check.py "paper tables: all correct"
 fi
 
 if [ "$modo" != rapido ]; then

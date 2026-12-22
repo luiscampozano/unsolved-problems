@@ -31,6 +31,7 @@ Python, Z3 y programación lineal se usaron solo para **encontrar** testigos, pe
 | ¿Se acepta un testigo falso? | Se cambió una constante de un átomo y de una red de F1 | Lean los rechaza |
 | ¿La herencia vale en casos concretos? | 300 redes al azar con un átomo, resueltas con fracciones exactas | 300 de 300 |
 | ¿La unicidad se ve en los números? | 216 000 estados en los 36 maximales | Ningún determinante negativo |
+| ¿Las tablas del paper dicen lo mismo que Lean? | `f5_check.py` lee el LaTeX de los dos idiomas: átomos, 13 redes, conteos, pesos y testigos; se alteraron cuatro datos | Todo coincide; las cuatro alteraciones se detectan |
 | ¿Hay módulos que nadie compila? | `f4_orphans.py` (falla real en la auditoría del paper anterior) | Ninguno |
 | ¿Axiomas ocultos? | `AxiomCheck.lean` recorre todas las constantes `CSTR.*` y sus dependencias | Solo `propext`, `Classical.choice`, `Quot.sound` |
 | ¿Lean aceptó algo sin pasar por el núcleo? | `leanchecker` repite todas las pruebas | Sin errores |
@@ -48,7 +49,7 @@ Python, Z3 y programación lineal se usaron solo para **encontrar** testigos, pe
 
 ## 4. Lo que sigue sin verificar
 
-- **Peng (arXiv:2610.32739).** La lista de sus 27 redes se leyó con una herramienta automática. Falta cotejarla con la Tabla 1 del artículo. No se leyó el texto completo. No afecta a ningún teorema.
+- **Peng (arXiv:2610.32739).** La lista de sus 27 redes se leyó con una herramienta automática. Falta cotejarla con la Tabla 1 del artículo. No se leyó el texto completo, así que tampoco está confirmado que en su clase todas las especies entren y salgan. No afecta a ningún teorema.
 - **Los 681 y 129 del paper** salen de `f1_crosschecks.py`, no de Lean.
 
 ## 5. Errores cometidos y corregidos durante el trabajo

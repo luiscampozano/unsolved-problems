@@ -1,6 +1,14 @@
 # CSTR completamente abierto, dos especies, cuatro reacciones reversibles
 
-**Estado: F1, F2 y F3 terminadas; falta la auditoría.** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). Con reacciones **irreversibles** también: una red es multiestacionaria **si y solo si** contiene uno de los 16 átomos (`classification_dir`), y esos 16 son todas las redes mínimas (`minimal_iff`).
+**Estado: pruebas terminadas y paper en borrador; falta la auditoría independiente.** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). Con reacciones **irreversibles** también: una red es multiestacionaria **si y solo si** contiene uno de los 16 átomos (`classification_dir`), y esos 16 son todas las redes mínimas (`minimal_iff`).
+
+**Por dónde empezar**
+
+| Quiero… | Archivo |
+|---|---|
+| Leer el resultado | `paper/main_es.pdf` o `paper/main.pdf` (borrador para auditoría, DOI pendiente) |
+| Auditarlo | `GUIA-AUDITORIA.md`, después `REVIEW.md` |
+| Reproducirlo | `./reproducir.sh` (`rapido`: solo datos; `lean`: solo pruebas) |
 
 **Alcance (aprobado por Luis el 21-dic-2026):** las 370 redes de cuatro reacciones, todos los tamaños de 1 a 13 y la lista completa de 16 átomos de dos especies.
 
@@ -57,6 +65,11 @@ Regenerar: `python3 scripts/f2b_lean.py`. Comparar los 76 enunciados con el cat�
 - `DirAll.lean`: `classification_dir`, `atoms_minimal`, `minimal_iff`, `atoms_species` y `reversible_minimal` (con cuatro o más reacciones reversibles no aparece ninguna red mínima nueva).
 
 Regenerar: `python3 scripts/f3_lean.py`. Comprobación aparte, sin el generador: `python3 scripts/f3_check.py`.
+
+## F4 en Lean
+
+- `Jacobian.lean`: `jacR_hasDerivAt`, cada entrada de `jacR` es la derivada parcial del campo en el sentido de Mathlib; `classification_nondeg`, el "si y solo si" reversible con estados no degenerados.
+- `SizeTable.lean`: `size_table`, los conteos de todos los tamaños (4 220 redes = 3 973 + 247).
 
 ## Clasificación de las 370 redes
 
