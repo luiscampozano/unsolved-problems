@@ -51,7 +51,10 @@ lemma RB_existe:
 proof -
   have "\<exists>x. (x \<in> W \<and> RK N E t w x) \<and> (\<forall>y. y \<in> W \<and> RK N E t w y \<longrightarrow> rk x \<le> rk y)"
     by (rule ex_has_least_nat[of "\<lambda>x. x \<in> W \<and> RK N E t w x" w rk]) (simp add: assms RK_refl)
-  then show ?thesis unfolding RB_def by blast
+  then obtain x where x: "x \<in> W" "RK N E t w x"
+    and m: "\<forall>y. y \<in> W \<and> RK N E t w y \<longrightarrow> rk x \<le> rk y" by blast
+  then have "RB N W E rk t w x" by (simp add: RB_def)
+  then show ?thesis using x(1) by (rule bexI)
 qed
 
 lemma RB_Dg: "Dg N W (RB N W E rk)"

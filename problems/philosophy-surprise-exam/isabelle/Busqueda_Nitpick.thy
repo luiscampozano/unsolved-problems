@@ -52,7 +52,7 @@ proof -
     have a: "anuncio2 A B R Q v" using mp[OF spec[OF h] rv] .
     have nA: "\<not> A v" using a Bv by (elim conjE) simp
     have "\<exists>u. Q v u \<and> \<not> B u" using a Bv by (elim conjE) simp
-    then obtain u where u: "Q v u" "\<not> B u" by (elim exE conjE)
+    then obtain u where u: "Q v u" "\<not> B u" by blast
     have "R w0 u" using kk rv ret u(1) by metis
     from mp[OF spec[OF h] this] u(2) have "A u" by simp
     moreover have "\<not> A u" using obs nA u(1) by metis
@@ -61,7 +61,7 @@ proof -
   have a: "anuncio2 A B R Q w0" using mp[OF spec[OF h] t0] .
   then have "A w0" using nB[OF t0] by simp
   then have "\<exists>u. R w0 u \<and> \<not> A u" using a by simp
-  then obtain u where u: "R w0 u" "\<not> A u" by (elim exE conjE)
+  then obtain u where u: "R w0 u" "\<not> A u" by blast
   from mp[OF spec[OF h] u(1)] nB[OF u(1)] u(2) show False by simp
 qed
 

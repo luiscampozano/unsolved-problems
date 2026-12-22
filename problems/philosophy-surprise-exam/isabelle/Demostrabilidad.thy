@@ -244,7 +244,7 @@ lemma tv_na [simp]: "tv v (na d) \<longleftrightarrow> (\<forall>j<d. \<not> v (
 
 lemma tv_uno:
   "tv v (uno N) \<longleftrightarrow> (\<exists>d<N. v (At d)) \<and> (\<forall>d<N. v (At d) \<longrightarrow> (\<forall>j<N. j \<noteq> d \<longrightarrow> \<not> v (At j)))"
-  unfolding uno_def by (simp add: ballN bexN)
+  unfolding uno_def by (simp add: ballN bexN; blast)
 
 subsection \<open>Pieza 6 (H1b): solo R1 y la diagonal\<close>
 
@@ -255,10 +255,15 @@ definition anuncioFB :: "nat \<Rightarrow> fm \<Rightarrow> fm" where
 definition diagFB :: "nat \<Rightarrow> fm \<Rightarrow> fm" where
   "diagFB N S = iff S (anuncioFB N S)"
 
+lemma tv_anuncioFB:
+  "tv v (anuncioFB N S) \<longleftrightarrow> tv v (uno N) \<and>
+     (\<forall>d<N. v (At d) \<longrightarrow> \<not> v (Pr (Imp (conj S (na d)) (At d))))"
+  unfolding anuncioFB_def by (simp add: ballN del: tv_na; blast)
+
 lemma tv_diagFB:
   "tv v (diagFB N S) \<longleftrightarrow> (tv v S \<longleftrightarrow> tv v (uno N) \<and>
      (\<forall>d<N. v (At d) \<longrightarrow> \<not> v (Pr (Imp (conj S (na d)) (At d)))))"
-  unfolding diagFB_def tv_iff anuncioFB_def by (simp add: ballN del: tv_na)
+  unfolding diagFB_def by (simp only: tv_iff tv_anuncioFB)
 
 lemma H1b_descarta:
   assumes "d < N"
@@ -382,7 +387,7 @@ lemma ev_na [simp]: "ev V (na d) w \<longleftrightarrow> (\<forall>j<d. \<not> V
 
 lemma ev_uno:
   "ev V (uno N) w \<longleftrightarrow> (\<exists>d<N. V d w) \<and> (\<forall>d<N. V d w \<longrightarrow> (\<forall>j<N. j \<noteq> d \<longrightarrow> \<not> V j w))"
-  unfolding uno_def by (simp add: ballN bexN)
+  unfolding uno_def by (simp add: ballN bexN; blast)
 
 abbreviation GL :: "regla set" where "GL \<equiv> {R1, RK, R4, RLob}"
 
@@ -443,7 +448,7 @@ lemma ev_anuncioKR:
   "ev V (anuncioKR N S) w \<longleftrightarrow> ev V (uno N) w \<and>
      (\<forall>i<N. ev V (PrS S (Imp (na i) (At i))) w
         \<and> (\<forall>j<N. j \<noteq> i \<longrightarrow> \<not> ev V (PrS S (Imp (na i) (At j))) w) \<longrightarrow> \<not> V i w)"
-  unfolding anuncioKR_def by (simp add: ballN)
+  unfolding anuncioKR_def by (simp add: ballN; blast?)
 
 text \<open>En el mundo real (False) el examen cae el último día, N-1; en el otro (True), el día 0.
   La letra N es el propio anuncio S, verdadero en ambos.\<close>
