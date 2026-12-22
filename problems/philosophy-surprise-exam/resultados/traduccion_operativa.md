@@ -160,3 +160,10 @@ Definición común: `S_cond := ∀ d, E_d → ¬K_d(E → E_d)` (donde `E` es ex
 | **M3a** | **`FUERA DE ALCANCE`**: modelos `S5` discretos finitos `Fin N` sin base topológica infinita ni `d_∞` (la extensión infinita corresponde a `F4-TOP`). |
 | **M4a** | **`FUERA DE ALCANCE`**: universo finito `Run N = Fin (N + 1)` sin base topológica evidencial ni `d_∞`. |
 | **M4b** | **`FUERA DE ALCANCE`**: aunque `M_inf` usa un árbol de Beth infinito, `Familia7RAM` carece de base topológica evidencial y derivada de Cantor `d_∞` para formular `Infinite Surprise` y espacios sin puntos aislados. |
+
+---
+
+## 3. Enmiendas fechadas posteriores a la congelación (Paso 1 → Paso 2)
+
+- **`2026-12-22` — Modelos testigo de `C9` en `M1` y `M1-Plaus`:** en `m_semana N` y `m_F3KB_dos_niveles N`, la fórmula condicional `AnuncioCond` resulta **falsa** en el último día `N − 1` porque el mundo sin examen (`wnone`) refuta `E_exacto` y por ello `K_{N−1}(E_exacto → E_{N−1})` se vuelve verdadero en la víspera del último día. Por tanto, en `Bateria.lean` se sustituyen únicamente los modelos testigo de `C9` por `m_semana_cond N` (`N ≥ 3`, donde `R 0` visita `{0..N−2, N}`) y `m_F3KB_derrota N` (`N ≥ 2`, donde `rank 0 = {0..N−2}`), manteniendo **intacta** la definición común `S_cond` / `AnuncioCond` (`Marcoci 2010, p. 10 Ej. 2`).
+- **`2026-12-22` — Alcance de `C10a` en `M3a` (`F4-PAL`):** en simetría con `F2-Q`, `C10a` evalúa si el propio mecanismo de actualización única `m_PAL (paso_PAL (X_inicial N))` (`N ≥ 2`) conserva `Ret_global` (`F4PAL_puente_Nucleo` + `F4PAL_consistente_e_informativo_ge2`), evitando duplicar el fallo de `C5` ya declarado (`¬[SURPRISE]SURPRISE`).
