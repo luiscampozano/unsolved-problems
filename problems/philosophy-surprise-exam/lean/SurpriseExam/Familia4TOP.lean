@@ -10,16 +10,17 @@ Formalización en Lean 4 (sin Mathlib, sin tácticas de decisión nativa y sin a
   derivada §2.1, `0⊤` y `⊙⊤` §3, `Infinite Surprise` §4 pp. 39–40, `N` días discretos
   p. 40, y espacios sin puntos aislados §5) `[DIRECTA]`.
 
-## Nota sobre `Infinite Surprise` (p. 39)
+## Nota sobre `Infinite Surprise` (p. 39; precisión fechada `2026-12-22`)
 
-- `F4TOP_infinite_surprise_rango3` formaliza un subconjunto de `ℚ` homeomorfo a `ω² + 1`
-  (`{0} ∪ {1/(n+1)} ∪ {1/(n+1) − 1/((n+1)(n+2)(m+2))}`), que realiza exactamente la
-  intención del texto: `d_1 = {0} ∪ {1/(n+1)}`, `d_2 = {0}`, `d_3 = ∅` (rango 3 y
-  `d_∞ = ∅`).
-- `F4TOP_A_KR_literal_rango2` registra neutralmente que la fórmula impresa literalmente
-  en KR 2022 p. 39 (`{0} ∪ {1/n} ∪ {1/(n(n+1))}`) coincide como conjunto con
-  `{0} ∪ {1/k : k ∈ ℕ⁺}` (pues `n(n+1) ∈ ℕ⁺`), por lo que tiene rango 2 (`d_1 = {0}`,
-  `d_2 = ∅`).
+Posible errata en la fórmula impresa de KR 2022 p. 39: la fórmula impresa da rango 2;
+una variante da el rango 3 que enuncia el texto; la conclusión `d_∞ = ∅` no cambia.
+
+- `F4TOP_infinite_surprise_rango3` formaliza esa variante (`ω² + 1 ↪ ℚ`:
+  `{0} ∪ {1/(n+1)} ∪ {1/(n+1) − 1/((n+1)(n+2)(m+2))}`), con `d_1 = {0} ∪ {1/(n+1)}`,
+  `d_2 = {0}`, `d_3 = ∅` (rango 3 y `d_∞ = ∅`).
+- `F4TOP_A_KR_literal_rango2` formaliza la fórmula impresa (`{0} ∪ {1/n} ∪ {1/(n(n+1))}`),
+  que coincide como conjunto con `{0} ∪ {1/k : k ∈ ℕ⁺}` y da rango 2 (`d_1 = {0}`,
+  `d_2 = ∅`, `d_∞ = ∅`).
 -/
 
 namespace SurpriseExam.Familia4TOP

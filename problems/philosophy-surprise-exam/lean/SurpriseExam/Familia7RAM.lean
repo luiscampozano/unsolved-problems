@@ -895,4 +895,338 @@ theorem F7RAM_clasico_retroceso_K_colapso (M : BethKripkeModel) (s : M.World)
     · exact hno2 s (hrefl s) ((clasico_atom_iff hcl a0 s trivial 2).mp hp2s)
     · exact hno3 s (hrefl s) ((clasico_atom_iff hcl a0 s trivial 3).mp hp3s)
 
+/-! ## 6. Tautologías clásicas en posets/árboles de Beth finitos y `T`/`Cierre` (F5 Paso 0) -/
+
+/-- Fragmento proposicional puro de `CEPAL` (sin `know`, `boxA` ni `diaA`). -/
+def esProposicional : FormCEPAL → Prop
+  | .atom _   => True
+  | .top      => True
+  | .bot      => True
+  | .neg φ    => esProposicional φ
+  | .and φ ψ  => esProposicional φ ∧ esProposicional ψ
+  | .or φ ψ   => esProposicional φ ∧ esProposicional ψ
+  | .imp φ ψ  => esProposicional φ ∧ esProposicional ψ
+  | .know _   => False
+  | .boxA _ _ => False
+  | .diaA _ _ => False
+
+/-- Evaluación booleana clásica estándar sobre el fragmento proposicional. -/
+def evalBool (v : Nat → Bool) : FormCEPAL → Bool
+  | .atom p   => v p
+  | .top      => true
+  | .bot      => false
+  | .neg φ    => !evalBool v φ
+  | .and φ ψ  => evalBool v φ && evalBool v ψ
+  | .or φ ψ   => evalBool v φ || evalBool v ψ
+  | .imp φ ψ  => !evalBool v φ || evalBool v ψ
+  | .know _   => false
+  | .boxA _ _ => false
+  | .diaA _ _ => false
+
+/-- Tautología clásica proposicional: fórmula proposicional verdadera bajo toda valuación booleana. -/
+def esTautologiaClasica (φ : FormCEPAL) : Prop :=
+  esProposicional φ ∧ ∀ v : Nat → Bool, evalBool v φ = true
+
+/-- Nodo maximal (hoja) de un modelo de Beth. -/
+def esHoja (Θ : BethModel) (l : Θ.Node) : Prop :=
+  ∀ y, Θ.le l y → y = l
+
+/-- Poset de Beth finito (antisimétrico y enumerado por una lista finita); cubre todo árbol finito. -/
+def esPosetFinito (Θ : BethModel) : Prop :=
+  (∀ x y, Θ.le x y → Θ.le y x → x = y) ∧ ∃ nodes : List Θ.Node, ∀ x, x ∈ nodes
+
+/-- `beth3` (el árbol de 4 nodos de `M_SEP3`) es un poset finito. -/
+theorem beth3_esPosetFinito : esPosetFinito beth3 := by
+  refine ⟨?_, [Node3.r, Node3.d1, Node3.d2, Node3.d3], fun x => ?_⟩
+  · intro x y hxy hyx
+    change le3 x y at hxy; change le3 y x at hyx
+    cases x <;> cases y <;> first | rfl | exact False.elim hxy | exact False.elim hyx
+  · cases x
+    · exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))
+
+private noncomputable def addIfComp {Θ : BethModel} (C : Θ.Node → Bool) (z : Θ.Node) :
+    Θ.Node → Bool :=
+  haveI := Classical.propDecidable (∀ y, C y = true → Θ.le y z ∨ Θ.le z y)
+  if ∀ y, C y = true → Θ.le y z ∨ Θ.le z y then
+    fun x =>
+      haveI := Classical.propDecidable (x = z)
+      if x = z then true else C x
+  else C
+
+private theorem addIfComp_mono {Θ : BethModel} (C : Θ.Node → Bool) (z x : Θ.Node)
+    (hx : C x = true) : addIfComp C z x = true := by
+  unfold addIfComp
+  by_cases h : ∀ y, C y = true → Θ.le y z ∨ Θ.le z y
+  · rw [if_pos h]
+    by_cases hxz : x = z
+    · rw [if_pos hxz]
+    · rw [if_neg hxz]; exact hx
+  · rw [if_neg h]; exact hx
+
+private theorem addIfComp_chain {Θ : BethModel} (C : Θ.Node → Bool) (z : Θ.Node)
+    (hC : isChainOn (fun _ => True) C) : isChainOn (fun _ => True) (addIfComp C z) := by
+  refine ⟨fun _ _ => trivial, ?_⟩
+  intro x y hx hy
+  unfold addIfComp at hx hy
+  by_cases h : ∀ u, C u = true → Θ.le u z ∨ Θ.le z u
+  · rw [if_pos h] at hx hy
+    by_cases hxz : x = z <;> by_cases hyz : y = z
+    · subst hxz; subst hyz; exact Or.inl (Θ.le_refl _)
+    · rw [if_neg hyz] at hy
+      subst hxz
+      rcases h y hy with hyx | hxy
+      · exact Or.inr hyx
+      · exact Or.inl hxy
+    · rw [if_neg hxz] at hx
+      subst hyz
+      exact h x hx
+    · rw [if_neg hxz] at hx; rw [if_neg hyz] at hy
+      exact hC.2 x y hx hy
+  · rw [if_neg h] at hx hy
+    exact hC.2 x y hx hy
+
+private theorem addIfComp_self {Θ : BethModel} (C : Θ.Node → Bool) (z : Θ.Node)
+    (h : ∀ y, C y = true → Θ.le y z ∨ Θ.le z y) : addIfComp C z z = true := by
+  unfold addIfComp
+  rw [if_pos h, if_pos rfl]
+
+private noncomputable def extendChain {Θ : BethModel} (C : Θ.Node → Bool) :
+    List Θ.Node → Θ.Node → Bool
+  | []      => C
+  | z :: zs => extendChain (addIfComp C z) zs
+
+private theorem extendChain_mono {Θ : BethModel} (C : Θ.Node → Bool) (xs : List Θ.Node)
+    (x : Θ.Node) (hx : C x = true) : extendChain C xs x = true := by
+  induction xs generalizing C with
+  | nil => exact hx
+  | cons z zs ih => exact ih (addIfComp C z) (addIfComp_mono C z x hx)
+
+private theorem extendChain_chain {Θ : BethModel} (C : Θ.Node → Bool) (xs : List Θ.Node)
+    (hC : isChainOn (fun _ => True) C) : isChainOn (fun _ => True) (extendChain C xs) := by
+  induction xs generalizing C with
+  | nil => exact hC
+  | cons z zs ih => exact ih (addIfComp C z) (addIfComp_chain C z hC)
+
+private theorem extendChain_max_in {Θ : BethModel} (C : Θ.Node → Bool) (xs : List Θ.Node)
+    (w : Θ.Node) (hw : w ∈ xs)
+    (hcomp : ∀ y, extendChain C xs y = true → Θ.le y w ∨ Θ.le w y) :
+    extendChain C xs w = true := by
+  induction xs generalizing C with
+  | nil => cases hw
+  | cons z zs ih =>
+    rcases List.mem_cons.mp hw with rfl | hmem
+    · have hsub : ∀ y, C y = true → Θ.le y w ∨ Θ.le w y := fun y hy =>
+        hcomp y (extendChain_mono (addIfComp C w) zs y (addIfComp_mono C w y hy))
+      exact extendChain_mono (addIfComp C w) zs w (addIfComp_self C w hsub)
+    · exact ih (addIfComp C z) hmem hcomp
+
+private theorem exists_maxChain_extending_pair {Θ : BethModel}
+    (nodes : List Θ.Node) (hmem : ∀ x, x ∈ nodes)
+    {α β : Θ.Node} (hle : Θ.le α β) :
+    ∃ C : Θ.Node → Bool, isMaxChainOn (fun _ => True) α C ∧ C β = true := by
+  let C0 : Θ.Node → Bool := fun x =>
+    @decide (x = α ∨ x = β) (Classical.propDecidable _)
+  have hC0_iff : ∀ x, C0 x = true ↔ x = α ∨ x = β := fun x =>
+    @decide_eq_true_iff (x = α ∨ x = β) (Classical.propDecidable _)
+  have hC0_ch : isChainOn (fun _ => True) C0 := by
+    refine ⟨fun _ _ => trivial, fun x y hx hy => ?_⟩
+    rcases (hC0_iff x).mp hx with rfl | rfl <;> rcases (hC0_iff y).mp hy with rfl | rfl
+    · exact Or.inl (Θ.le_refl _)
+    · exact Or.inl hle
+    · exact Or.inr hle
+    · exact Or.inl (Θ.le_refl _)
+  refine ⟨extendChain C0 nodes, ⟨?_, extendChain_chain C0 nodes hC0_ch, ?_⟩, ?_⟩
+  · exact extendChain_mono C0 nodes α ((hC0_iff α).mpr (Or.inl rfl))
+  · exact fun z _ hz => extendChain_max_in C0 nodes z (hmem z) hz
+  · exact extendChain_mono C0 nodes β ((hC0_iff β).mpr (Or.inr rfl))
+
+private theorem max_in_list_on_chain {Θ : BethModel}
+    (hanti : ∀ x y, Θ.le x y → Θ.le y x → x = y)
+    (C : Θ.Node → Bool) (xs : List Θ.Node) (a : Θ.Node)
+    (ha : C a = true) :
+    ∃ l, C l = true ∧ Θ.le a l ∧ ∀ w ∈ xs, C w = true → Θ.le l w → w = l := by
+  induction xs generalizing a with
+  | nil => exact ⟨a, ha, Θ.le_refl a, fun _ h => nomatch h⟩
+  | cons z zs ih =>
+    rcases ih a ha with ⟨l1, hl1, hal1, hmax1⟩
+    by_cases hz : C z = true ∧ Θ.le l1 z
+    · refine ⟨z, hz.1, Θ.le_trans hal1 hz.2, ?_⟩
+      intro w hw hCw hzw
+      rcases List.mem_cons.mp hw with rfl | hmem
+      · rfl
+      · have h1 : w = l1 := hmax1 w hmem hCw (Θ.le_trans hz.2 hzw)
+        rw [h1] at hzw ⊢
+        exact hanti l1 z hz.2 hzw
+    · refine ⟨l1, hl1, hal1, ?_⟩
+      intro w hw hCw hlw
+      rcases List.mem_cons.mp hw with rfl | hmem
+      · exact False.elim (hz ⟨hCw, hlw⟩)
+      · exact hmax1 w hmem hCw hlw
+
+private theorem maxChain_has_leaf {Θ : BethModel} (hfin : esPosetFinito Θ)
+    {α : Θ.Node} {C : Θ.Node → Bool} (hC : isMaxChainOn (fun _ => True) α C) :
+    ∃ l, C l = true ∧ Θ.le α l ∧ esHoja Θ l := by
+  rcases hfin with ⟨hanti, nodes, hmem⟩
+  rcases max_in_list_on_chain hanti C nodes α hC.1 with ⟨l, hCl, hαl, hmax⟩
+  refine ⟨l, hCl, hαl, ?_⟩
+  intro y hly
+  have hCy : C y = true := hC.2.2 y trivial fun x hCx => by
+    rcases hC.2.1.2 x l hCx hCl with hxl | hlx
+    · exact Or.inl (Θ.le_trans hxl hly)
+    · have hx_eq : x = l := hmax x (hmem x) hCx hlx
+      subst hx_eq; exact Or.inl hly
+  exact hmax y (hmem y) hCy hly
+
+private theorem exists_leaf_ge {Θ : BethModel} (hfin : esPosetFinito Θ) (α : Θ.Node) :
+    ∃ l, Θ.le α l ∧ esHoja Θ l := by
+  rcases hfin with ⟨hanti, nodes, hmem⟩
+  rcases exists_maxChain_extending_pair nodes hmem (Θ.le_refl α) with ⟨C, hC, _⟩
+  rcases maxChain_has_leaf ⟨hanti, nodes, hmem⟩ hC with ⟨l, _, hαl, hleaf⟩
+  exact ⟨l, hαl, hleaf⟩
+
+private theorem forces_prop_iff_leaves (M : BethKripkeModel) (s : M.World)
+    (hfin : esPosetFinito (M.beth s)) (φ : FormCEPAL) (hp : esProposicional φ) :
+    ∀ α : (M.beth s).Node,
+      forces M φ (todoVivo M) s α ↔
+        ∀ l, esHoja (M.beth s) l → (M.beth s).le α l →
+          evalBool (fun p => @Decidable.decide ((M.beth s).val l p) (Classical.propDecidable _)) φ = true := by
+  let valAt (l : (M.beth s).Node) (p : Nat) : Bool :=
+    @decide ((M.beth s).val l p) (Classical.propDecidable _)
+  rcases hfin with ⟨hanti, nodes, hmem⟩
+  have hfin' : esPosetFinito (M.beth s) := ⟨hanti, nodes, hmem⟩
+  induction φ with
+  | atom p =>
+    intro α
+    constructor
+    · intro hb l hleaf hαl
+      rcases exists_maxChain_extending_pair nodes hmem hαl with ⟨C, hC, hCl⟩
+      rcases hb C hC with ⟨β, hCβ, _, hvalβ⟩
+      have hβl : (M.beth s).le β l := by
+        rcases hC.2.1.2 β l hCβ hCl with h | h
+        · exact h
+        · have heq := hleaf β h; subst heq; exact (M.beth s).le_refl β
+      exact (@decide_eq_true_iff ((M.beth s).val l p) (Classical.propDecidable _)).mpr
+        ((M.beth s).val_mono hβl hvalβ)
+    · intro hall C hC
+      rcases maxChain_has_leaf hfin' hC with ⟨l, hCl, hαl, hleaf⟩
+      exact ⟨l, hCl, hαl,
+        (@decide_eq_true_iff ((M.beth s).val l p) (Classical.propDecidable _)).mp (hall l hleaf hαl)⟩
+  | top =>
+    intro _; exact ⟨fun _ _ _ _ => rfl, fun _ => trivial⟩
+  | bot =>
+    intro α
+    constructor
+    · intro h; exact False.elim h
+    · intro hall
+      rcases exists_leaf_ge hfin' α with ⟨l, hαl, hleaf⟩
+      have := hall l hleaf hαl
+      cases this
+  | neg φ ih =>
+    intro α
+    have ih' := ih hp
+    constructor
+    · intro hneg l hleaf hαl
+      have hnf : ¬ forces M φ (todoVivo M) s l := hneg l trivial hαl
+      have hnb : evalBool (valAt l) φ ≠ true := fun ht =>
+        hnf ((ih' l).mpr fun l' hleaf' hll' => by rw [hleaf l' hll']; exact ht)
+      change (!evalBool (valAt l) φ) = true
+      cases h : evalBool (valAt l) φ <;> first | rfl | exact False.elim (hnb h)
+    · intro hall β _ hαβ hf
+      rcases exists_leaf_ge hfin' β with ⟨l, hβl, hleaf⟩
+      have ht : evalBool (valAt l) φ = true := (ih' β).mp hf l hleaf hβl
+      have hneg_l := hall l hleaf ((M.beth s).le_trans hαβ hβl)
+      change (!evalBool (valAt l) φ) = true at hneg_l
+      rw [ht] at hneg_l; cases hneg_l
+  | and φ ψ ih1 ih2 =>
+    intro α
+    have h1 := ih1 hp.1
+    have h2 := ih2 hp.2
+    constructor
+    · intro ⟨hf1, hf2⟩ l hleaf hαl
+      change (evalBool (valAt l) φ && evalBool (valAt l) ψ) = true
+      rw [(h1 α).mp hf1 l hleaf hαl, (h2 α).mp hf2 l hleaf hαl]; rfl
+    · intro hall
+      refine ⟨(h1 α).mpr fun l hleaf hαl => ?_, (h2 α).mpr fun l hleaf hαl => ?_⟩ <;>
+      · have h := hall l hleaf hαl
+        change (evalBool (valAt l) φ && evalBool (valAt l) ψ) = true at h
+        cases hφ : evalBool (valAt l) φ <;> cases hψ : evalBool (valAt l) ψ <;>
+          simp_all
+  | or φ ψ ih1 ih2 =>
+    intro α
+    have h1 := ih1 hp.1
+    have h2 := ih2 hp.2
+    constructor
+    · intro hb l hleaf hαl
+      rcases exists_maxChain_extending_pair nodes hmem hαl with ⟨C, hC, hCl⟩
+      rcases hb C hC with ⟨β, hCβ, _, hor⟩
+      have hβl : (M.beth s).le β l := by
+        rcases hC.2.1.2 β l hCβ hCl with h | h
+        · exact h
+        · have heq := hleaf β h; subst heq; exact (M.beth s).le_refl β
+      change (evalBool (valAt l) φ || evalBool (valAt l) ψ) = true
+      rcases hor with hf1 | hf2
+      · rw [(h1 β).mp hf1 l hleaf hβl]; rfl
+      · rw [(h2 β).mp hf2 l hleaf hβl]; simp
+    · intro hall C hC
+      rcases maxChain_has_leaf hfin' hC with ⟨l, hCl, hαl, hleaf⟩
+      have h := hall l hleaf hαl
+      change (evalBool (valAt l) φ || evalBool (valAt l) ψ) = true at h
+      cases hφ : evalBool (valAt l) φ with
+      | true =>
+        exact ⟨l, hCl, hαl, Or.inl ((h1 l).mpr fun l' _ hll' => by rw [hleaf l' hll']; exact hφ)⟩
+      | false =>
+        have hψ : evalBool (valAt l) ψ = true := by simpa [hφ] using h
+        exact ⟨l, hCl, hαl, Or.inr ((h2 l).mpr fun l' _ hll' => by rw [hleaf l' hll']; exact hψ)⟩
+  | imp φ ψ ih1 ih2 =>
+    intro α
+    have h1 := ih1 hp.1
+    have h2 := ih2 hp.2
+    constructor
+    · intro himp l hleaf hαl
+      change (!evalBool (valAt l) φ || evalBool (valAt l) ψ) = true
+      cases hφ : evalBool (valAt l) φ with
+      | false => rfl
+      | true =>
+        have hf1 : forces M φ (todoVivo M) s l :=
+          (h1 l).mpr fun l' _ hll' => by rw [hleaf l' hll']; exact hφ
+        have hf2 : forces M ψ (todoVivo M) s l := himp l trivial hαl hf1
+        rw [(h2 l).mp hf2 l hleaf ((M.beth s).le_refl l)]; rfl
+    · intro hall β _ hαβ hf1
+      refine (h2 β).mpr fun l hleaf hβl => ?_
+      have hφ : evalBool (valAt l) φ = true := (h1 β).mp hf1 l hleaf hβl
+      have h := hall l hleaf ((M.beth s).le_trans hαβ hβl)
+      change (!evalBool (valAt l) φ || evalBool (valAt l) ψ) = true at h
+      simpa [hφ] using h
+  | know _ => exact False.elim hp
+  | boxA _ _ => exact False.elim hp
+  | diaA _ _ => exact False.elim hp
+
+/--
+**Teorema 7 (F5 Paso 0):** en **todo** poset (y en particular todo árbol) de Beth finito,
+toda tautología clásica proposicional es forzada en todos los nodos (y por tanto en la raíz).
+Por contraste, `F7RAM_beth_infinito_refuta_LEM_objeto` prueba que en árboles infinitos esto falla.
+-/
+theorem F7RAM_beth_finito_tautologias_clasicas (M : BethKripkeModel) (s : M.World)
+    (hfin : esPosetFinito (M.beth s)) (φ : FormCEPAL) (htaut : esTautologiaClasica φ) :
+    (∀ α : (M.beth s).Node, forces M φ (todoVivo M) s α) ∧ satM M s φ := by
+  have hall : ∀ α : (M.beth s).Node, forces M φ (todoVivo M) s α := fun α =>
+    (forces_prop_iff_leaves M s hfin φ htaut.1 α).mpr fun l _ _ =>
+      htaut.2 (fun p => @Decidable.decide ((M.beth s).val l p) (Classical.propDecidable _))
+  exact ⟨hall, hall (M.beth s).root⟩
+
+/--
+**Teorema 8 (constructivo, sin `Classical.choice`):**
+en todo modelo Beth–Kripke reflexivo, el operador `K` satisface factividad `T` y `Cierre` deductivo.
+-/
+theorem F7RAM_T_y_Cierre_S5 (M : BethKripkeModel) (s : M.World)
+    (hrefl : M.rel s s) (φ ψ : FormCEPAL) :
+    (satM M s (.know φ) → satM M s φ) ∧
+    (satM M s (.know (.imp φ ψ)) → satM M s (.know φ) → satM M s (.know ψ)) :=
+  ⟨fun hK => hK s hrefl trivial (M.beth s).root trivial,
+   fun hKimp hK t hst _ β _ =>
+     hKimp t hst trivial β trivial β trivial ((M.beth t).le_refl β) (hK t hst trivial β trivial)⟩
+
 end SurpriseExam.Familia7RAM

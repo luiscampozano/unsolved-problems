@@ -823,3 +823,19 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
   - **`[propext, Quot.sound]` (`27`):** `choque_n1_T`, `cm_sin_Obs`, `cm_regimen_local`, `cm_sin_KK`, `cm_n1_M3_Cierre_D_E_KAnuncio`, `cm_n1_M2_Cierre_D_S_KAnuncio`, `F2Q_modelo_S5`, `F2Q_coste_KE_ultimo_dia`, `F2Q_coste_KE_n1`, `F3WS_perdida_conocimiento_ultimo_dia`, `F3WS_coste_n1_C6`, `F1_diagonal_instancia_sintactica`, `F6DZ_obs_deduccion`, `F6DZ_teorema_4_1`, `F6DZ_S5_existencial_H5`, `F5KK_iteracion_exacta`, `F5KK_modelo_N_ge_3`, `F5KK_coste_N1_general`, `F5KK_N2_especifico_del_modelo`, `F4TOP_N_dias_derivada`, `F4TOP_N_dias_iterada`, `F4TOP_N_dias_nucleo_vacio`, `F4TOP_indiscreto_2_nucleo_total`, `F4TOP_cofinita_Nat_nucleo_total`, `F4TOP_racionales_nucleo_total`, `F4TOP_infinite_surprise_rango3`, `F4TOP_A_KR_literal_rango2`.
   - **`[propext, Classical.choice, Quot.sound]` (`62`):** los `62` teoremas restantes (incluidos los 3 de colapso clásico de `F7-RAM`, `F6DZ_estudiantes_inconsistente`, `F6DZ_S5_Box_sigma_inconsistente` y `F5KK_propiedades_marco`).
 - **Parada obligatoria:** F4c completada (Pasos 0–5); esperando aprobación de Luis para iniciar **F5 (batería `C1–C10` y matriz certificada)**.
+
+---
+
+## 17. Sesión 10 — Fase F5: Batería `C1–C10b` y matriz certificada (`13 × 11`)
+
+- **Fecha y hora de apertura (Ecuador, UTC−5):** `2026-12-22 08:06`.
+- **Cierre CI de F4c (aprobado por Luis):** commit `5654b27d`, corrida GitHub Actions **`50974306796`** (`3/3` jobs en verde: `verificar (lean)` `33 s`, `verificar (z3)` `25 s`, `verificar (isabelle)` `9 s`).
+- **Rama:** `antigravity/examen-sorpresa` (sin tocar `main`, `README.md`, otras carpetas, `textos/citas.md` ni §§1–16 de este diario; sin `/swarm`).
+
+### 17.1 Paso 0 — Precisiones fechadas (`2026-12-22`) y tautologías clásicas en Beth finito
+
+1. **Posible errata en KR 2022, p. 39 (`Familia4TOP.lean`):** comentario superior actualizado con fecha `2026-12-22` con la redacción acordada: *"la fórmula impresa da rango 2; una variante da el rango 3 que enuncia el texto; la conclusión `d_∞ = ∅` no cambia"*. Se trata como posible errata sin modificar los enunciados ni nombres de `F4TOP_infinite_surprise_rango3` ni `F4TOP_A_KR_literal_rango2`.
+2. **Desviación fechada (`2026-12-22`) respecto a `textos/citas.md` (sin editar `citas.md`):** en el modelo de 3 días `M_SEP3` de Ramezanian (2013, §3), la fórmula objeto `p_3 ∨ ¬p_3` **sí vale** (`F7RAM_no_bivalencia_p3_y_LEM_finito`); lo que falla es la **bivalencia semántica** (`⊭ p_3` y `⊭ ¬p_3`). Por tanto, la nota congelada de `textos/citas.md` línea 77 (*"falla tercero excluido futuro"*) no describe a `M_SEP3`. Se registra aquí como desviación fechada dejando `citas.md` intacto.
+3. **Tautologías clásicas en todo poset/árbol de Beth finito (`Familia7RAM.lean`, `+2` → `109` teoremas):**
+   - `F7RAM_beth_finito_tautologias_clasicas` (`[propext, Classical.choice, Quot.sound]`): **en todo poset (y en particular todo árbol) de Beth finito**, toda tautología clásica proposicional es forzada en todos los nodos y en la raíz (para `M_SEP3` se acredita mediante `beth3_esPosetFinito`). Por contraste, `F7RAM_beth_infinito_refuta_LEM_objeto` prueba que un árbol infinito (`M_inf`) sí refuta `p_3 ∨ ¬p_3`.
+   - `F7RAM_T_y_Cierre_S5` (**sin axiomas**): en todo modelo Beth–Kripke reflexivo, el operador `K` satisface factividad `T` y `Cierre` deductivo.
