@@ -20,4 +20,4 @@
 | Auditoría | Gemini Helium | Completada: **correcto con observaciones** | 2026-12-21 21:20 | Commit c2f6ed0c. 20 afirmaciones: 18 correctas, 2 dudosas, 0 incorrectas. `review/gemini_review.md` |
 | Respuesta a la auditoría | Claude | Completada — **parada: falta solo el DOI** | 2026-12-21, de 21:42 a 21:46 | 10 hallazgos atendidos, sin tocar Lean. `review/respuesta.md`. Lixiviant (2026) no se pudo abrir y no se cita |
 | Repetir la revisión de las 27 redes biestables de Peng (antes de F5) | Claude | Completada con límite | 2026-12-21 17:26 | 27 de 27 contienen un átomo (`scripts/peng_check.py`). La lista la pasó Luis, leída con una herramienta automática; no la comparé con el PDF. Cotejada después por la auditoría con la Tabla 1: coincide fila por fila |
-| F5. Paper ES/EN | Claude | Corregido tras la auditoría; falta el DOI | 2026-12-21 21:46 | `paper/main_es.pdf`, `paper/main.pdf` |
+| F5. Paper ES/EN | Claude | Publicado en Zenodo, DOI 10.5281/zenodo.25511463 | 2026-12-21 | `paper/Campozano_2026_multiestacionariedad_dos_especies_ES.pdf`, `paper/Campozano_2026_multistationarity_two_species_EN.pdf` |

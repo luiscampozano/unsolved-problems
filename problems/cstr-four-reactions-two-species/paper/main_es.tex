@@ -13,6 +13,7 @@
 \usepackage{xcolor}
 \usepackage{longtable}
 \usepackage{listings}
+\usepackage{needspace}
 \lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1}
 
 \newtheorem{theorem}{Teorema}
@@ -24,11 +25,10 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\lean}[1]{\texttt{#1}}
 \newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cstr-four-reactions-two-species}}
-\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
 
 \title{Multiestacionariedad de las redes bimoleculares\\ completamente abiertas con dos especies:\\ clasificación completa, verificada en Lean~4}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{\pending{DOI pendiente}\\[2pt] 21 de diciembre de 2026}
+\date{21 de diciembre de 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25511463}{10.5281/zenodo.25511463}}
 
 \begin{document}
 \sloppy
@@ -110,6 +110,7 @@ Una red bimolecular completamente abierta con dos especies es multiestacionaria 
 Las redes multiestacionarias que dejan de serlo al quitar cualquier reacción son exactamente los 16 átomos y sus imágenes al intercambiar $A$ y $B$. Al quitar una especie, a un átomo o a cualquier otra red de la clase, queda a lo sumo un estado estacionario positivo.
 \end{theorem}
 
+\Needspace{13\baselineskip}
 \begin{theorem}[\lean{classification}, \lean{classification\_nondeg}, \lean{reversible\_minimal}]\label{thm:rev}
 Cada uno de los $2^{13} = 8192$ conjuntos de reacciones reversibles es multiestacionario si y solo si contiene, salvo intercambio de $A$ y $B$, una de estas 13 redes mínimas:
 \begin{gather*}

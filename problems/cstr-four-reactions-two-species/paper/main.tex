@@ -10,6 +10,7 @@
 \usepackage{xcolor}
 \usepackage{longtable}
 \usepackage{listings}
+\usepackage{needspace}
 \lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1}
 
 \newtheorem{theorem}{Theorem}
@@ -21,11 +22,10 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\lean}[1]{\texttt{#1}}
 \newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/main/problems/cstr-four-reactions-two-species}}
-\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
 
 \title{Multistationarity of fully open bimolecular networks\\ on two species:\\ a complete classification, verified in Lean~4}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{\pending{DOI pending}\\[2pt] 21 December 2026}
+\date{21 December 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25511463}{10.5281/zenodo.25511463}}
 
 \begin{document}
 \sloppy
@@ -107,6 +107,7 @@ A fully open bimolecular network on two species is multistationary if and only i
 The multistationary networks that stop being so when any reaction is removed are exactly the 16 atoms and their images under exchanging $A$ and $B$. Removing a species, from an atom or from any other network of the class, leaves at most one positive steady state.
 \end{theorem}
 
+\Needspace{13\baselineskip}
 \begin{theorem}[\lean{classification}, \lean{classification\_nondeg}, \lean{reversible\_minimal}]\label{thm:rev}
 Each of the $2^{13} = 8192$ sets of reversible reactions is multistationary if and only if it contains, up to exchanging $A$ and $B$, one of these 13 minimal networks:
 \begin{gather*}

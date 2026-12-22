@@ -4,7 +4,7 @@
 
 **Author:** Ing. Luis Campozano, MBA ([@luiscampozano](https://github.com/luiscampozano)), with Claude (Anthropic) as the agent.
 
-**Paper:** Campozano, L. (2026). *Multistationarity of fully open bimolecular networks with three reversible reactions, classified and verified in Lean 4* (English and Spanish). Zenodo. [doi:10.5281/zenodo.24885363](https://doi.org/10.5281/zenodo.24885363)
+**Paper:** Campozano, L. (2026). *Multistationarity of fully open bimolecular networks with three reversible reactions, classified and verified in Lean 4* (English and Spanish). Zenodo. [doi:10.5281/zenodo.24974170](https://doi.org/10.5281/zenodo.24974170) (v2; v1: [10.5281/zenodo.24885363](https://doi.org/10.5281/zenodo.24885363)). Continued in [`cstr-four-reactions-two-species/`](../cstr-four-reactions-two-species/): the two-species case, complete
 
 ## Plan
 

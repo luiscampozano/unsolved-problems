@@ -1,12 +1,12 @@
 # CSTR completamente abierto, dos especies, cuatro reacciones reversibles
 
-**Estado: pruebas terminadas y auditoría independiente hecha (correcto con observaciones, ya atendidas); falta el DOI.** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). Con reacciones **irreversibles** también: una red es multiestacionaria **si y solo si** contiene uno de los 16 átomos (`classification_dir`), y esos 16 son todas las redes mínimas (`minimal_iff`).
+**Estado: pruebas terminadas y auditoría independiente hecha (correcto con observaciones, ya atendidas); publicado en Zenodo, DOI [10.5281/zenodo.25511463](https://doi.org/10.5281/zenodo.25511463).** La clasificación de las redes **reversibles** está probada en Lean para todos los tamaños: cada uno de los 8 192 conjuntos de reacciones es multiestacionario **si y solo si** contiene una de las 13 redes mínimas, salvo intercambio A↔B (`CSTR.Coverage.classification`). Con reacciones **irreversibles** también: una red es multiestacionaria **si y solo si** contiene uno de los 16 átomos (`classification_dir`), y esos 16 son todas las redes mínimas (`minimal_iff`).
 
 **Por dónde empezar**
 
 | Quiero… | Archivo |
 |---|---|
-| Leer el resultado | `paper/main_es.pdf` o `paper/main.pdf` (DOI pendiente) |
+| Leer el resultado | [Español](paper/Campozano_2026_multiestacionariedad_dos_especies_ES.pdf) o [inglés](paper/Campozano_2026_multistationarity_two_species_EN.pdf). DOI [10.5281/zenodo.25511463](https://doi.org/10.5281/zenodo.25511463) |
 | Ver la auditoría | `review/gemini_review.md` y `review/respuesta.md` |
 | Auditarlo de nuevo | `GUIA-AUDITORIA.md`, después `REVIEW.md` |
 | Reproducirlo | `./reproducir.sh` (`rapido`: solo datos; `lean`: solo pruebas) |
