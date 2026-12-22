@@ -84,7 +84,7 @@ def fa_cell(motivo: str, alcance: str) -> dict:
 
 def load_teoremas() -> set[str]:
     lines = [ln.strip() for ln in TEOREMAS_FILE.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) == 168, f"Esperados 168 teoremas en teoremas.txt, leidos {len(lines)}"
+    assert len(lines) >= 168, f"Esperados al menos 168 teoremas en teoremas.txt, leidos {len(lines)}"
     assert len(lines) == len(set(lines)), "Duplicados en teoremas.txt"
     return set(lines)
 

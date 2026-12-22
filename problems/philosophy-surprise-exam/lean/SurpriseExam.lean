@@ -13,3 +13,4 @@ import SurpriseExam.Familia7RAM
 import SurpriseExam.Bateria
 import SurpriseExam.Abogado
 import SurpriseExam.FidelidadF6b
+import SurpriseExam.DiagnosticoF9b
