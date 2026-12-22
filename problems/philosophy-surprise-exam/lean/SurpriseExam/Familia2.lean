@@ -379,7 +379,8 @@ def m_semana (N : Nat) : Modelo (Fin (N + 1)) N where
     else (w.val < t.val ∧ v = w) ∨ (t.val ≤ w.val ∧ t.val ≤ v.val)
 
 /--
-Refuerzo Paso 0(a) (F4b): para todo `N ≥ 2`, `m_semana N` satisface `T, D, KK, Obs` y
+Refuerzo Paso 0(a) (F4b; propuesto por la sesión coordinadora (Claude) y aprobado por Luis,
+`2026-12-21`): para todo `N ≥ 2`, `m_semana N` satisface `T, D, KK, Obs` y
 `A5c` globales, refuta `Ret_global` y `Ret_ant_w0_r0` en `0`, cumple `E_exacto`, `S` y
 `K_Anuncio` en **todo** día `d < N` (no solo en los días `0` y `1` como `m_sin_Ret N`),
 y pierde `K(Anuncio)` en la víspera del último día `N − 1`.

@@ -404,7 +404,8 @@ theorem F3KB_modelo_derrota (N : Nat) (hN2 : 2 ≤ N) :
     omega
 
 /--
-Refuerzo Paso 0(a) (F4b): `m_semana N` como modelo principal de `F3-WS` (`∀ N ≥ 2`).
+Refuerzo Paso 0(a) (F4b; propuesto por la sesión coordinadora (Claude) y aprobado por Luis,
+`2026-12-21`): `m_semana N` como modelo principal de `F3-WS` (`∀ N ≥ 2`).
 Permite examen en **todo** día `d < N` (no solo días 0 y 1), cumple `T, D, KK, Obs`
 globales y `E_exacto, S, K_Anuncio` en cada día `d < N`, abandona `Ret_global` y
 `Ret_ant_global`, y pierde `K(Anuncio)` en la víspera del último día `N − 1`.
@@ -442,7 +443,8 @@ private theorem existe_min_nat {P : Nat → Prop} (n : Nat) (hn : P n) :
       · omega
 
 /--
-Refuerzo Paso 0(b) (F4b): como `R_K` es reflexiva y `rank : W → Nat` toma valores en los
+Refuerzo Paso 0(b) (F4b; propuesto por la sesión coordinadora (Claude) y aprobado por Luis,
+`2026-12-21`): como `R_K` es reflexiva y `rank : W → Nat` toma valores en los
 naturales, siempre existe un mundo accesible de rango mínimo; por tanto `D_global` vale
 automáticamente para todo `ModeloPlaus`.
 -/
@@ -463,7 +465,9 @@ theorem F3KB_D_global_auto {W : Type} {N : Nat} (M : ModeloPlaus W N) :
 Teorema de coste para `F3-KB` (`∀ N ≥ 1`): si la sorpresa se interpreta doxásticamente
 (`S_B` dentro de `aModeloB`), cualquier modelo de plausibilidad con orden fijo `rank`
 (monotonía racional AGM) sigue refutando `B_0(E ∧ S_B)`.
-Paso 0(b): ya **no** requiere la hipótesis `hD`, pues se deduce de `F3KB_D_global_auto`.
+Paso 0(b) (eliminación de `hD` propuesta por la sesión coordinadora (Claude) y aprobada
+por Luis, `2026-12-21`): ya **no** requiere la hipótesis `hD`, pues se deduce de
+`F3KB_D_global_auto`.
 -/
 theorem F3KB_colapso_RM_doxastico {W : Type} {N : Nat} (M : ModeloPlaus W N)
     (hN : 0 < N) (w0 : W) :

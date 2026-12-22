@@ -620,10 +620,10 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
 
 ### 15.1 Paso 0 — Dos refuerzos a F4a (`2026-12-21`)
 
-- **0(a) `m_semana N` (`∀ N ≥ 2`) sobre `Fin (N + 1)`** (`N` = sin examen; `E d w := w.val = d.val`; `t = 0`: `R w v := v.val < N ∨ w.val = N`; `t ≥ 1`: igual que `m_F2Q`):
+- **0(a) `m_semana N` (`∀ N ≥ 2`) sobre `Fin (N + 1)`** *(propuesto por la sesión coordinadora (Claude) y aprobado por Luis; corrección de atribución `2026-12-21`)* (`N` = sin examen; `E d w := w.val = d.val`; `t = 0`: `R w v := v.val < N ∨ w.val = N`; `t ≥ 1`: igual que `m_F2Q`):
   - En **`F2BC_semana_modelo`** (`Familia2.lean`) y **`F3WS_modelo_semana`** (`Familia3.lean`) se prueba que `m_semana N` satisface `T`, `D`, `KK`, `Obs` y `A5c` globales; refuta `Ret_global` y `Ret_ant_global` (y `Ret_ant_w0_r0` en `0`); cumple `E_exacto`, `S` y `K_Anuncio` en **todo** día `d < N` (superando la limitación de `m_sin_Ret N`, que solo permitía examen en días `0` y `1`); y pierde `K(Anuncio)` en la víspera del último día `N − 1`.
   - Se convierte en el modelo principal de `F2-BC (A5c)` y `F3-WS`, conservando intactos todos los teoremas previos de F4a.
-- **0(b) Eliminación de `hD` en `F3KB_colapso_RM_doxastico` (`Familia3.lean`):**
+- **0(b) Eliminación de `hD` en `F3KB_colapso_RM_doxastico` (`Familia3.lean`)** *(propuesto por la sesión coordinadora (Claude) y aprobado por Luis; corrección de atribución `2026-12-21`)*:
   - Se prueba `existe_min_nat` (buen orden en `Nat` por inducción fuerte, sin Mathlib) y **`F3KB_D_global_auto`**: como `R_K` es reflexiva y `rank : W → Nat` toma valores naturales, todo mundo alcanza un mundo accesible de rango mínimo, por lo que `M.aModeloB.D_global` vale automáticamente para todo `ModeloPlaus`.
   - Se eliminó la hipótesis redundante `hD` de `F3KB_colapso_RM_doxastico`.
 
@@ -638,7 +638,7 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
 
 ### 15.3 Paso 2 — `H1b` y `F1-FB` mínimos, refinamiento fechado y cotejo con Breitner (2016)
 
-- **Conjetura de Luis CONFIRMADA (`∀ N ≥ 1`, incluso `∀ N : Nat`):** **`F1FB_H1b_minimo`** prueba `Prov (fun φ => φ = diag_FB N S) rSoloR1 [] S.neg` usando **únicamente** lógica proposicional clásica, el lema diagonal `diag_FB N S` y la regla **`R1`** (`usarK = false`, `usar4 = false`, `usarLob = false`, `usarT = false`, `usarS2 = false`, `usarS3 = false`, y sin `K_Anuncio`).
+- **Conjetura propuesta por la sesión coordinadora (Claude) y aprobada por Luis, CONFIRMADA (`∀ N ≥ 1`, incluso `∀ N : Nat`; corrección de atribución `2026-12-21`):** **`F1FB_H1b_minimo`** prueba `Prov (fun φ => φ = diag_FB N S) rSoloR1 [] S.neg` usando **únicamente** lógica proposicional clásica, el lema diagonal `diag_FB N S` y la regla **`R1`** (`usarK = false`, `usar4 = false`, `usarLob = false`, `usarT = false`, `usarS2 = false`, `usarS3 = false`, y sin `K_Anuncio`). **Alcance de la novedad (`2026-12-21`):** Breitner (2016) ya usa solo `R1` (`proved-imp-proved-PfP`) con 2 días; lo que se agrega en F4b es la prueba para todo `N ≥ 1` y los contramodelos de minimalidad.
 - **Refinamiento fechado de `H1b` (`2026-12-21`) y corrección en `nucleo_mus`:** en F3a/F3b se conjeturó que la prueba sintáctica de `H1b` requeriría `K_Pr` y `4_Pr` además de `R1`. En F4b queda demostrado que `K_Pr` y `4_Pr` **no** hacen falta. Se actualizó con fecha `2026-12-21` la nota metodológica de `z3/nucleo_mus.py` (línea 924) y se regeneró `resultados/nucleo_mus.md` (línea 82) y `resultados/nucleo_mus.json` (`13.531 s`), sin tocar el `§11` congelado.
 - **Contramodelos de minimalidad:**
   - Sin diagonal: **`F1FB_contramodelo_sin_diagonal`** (`∀ N ≥ 1`) prueba en `Rel_GL2` que ni siquiera `GL` completo (`rGL`) deriva `¬S`.
@@ -650,7 +650,7 @@ A diferencia de la Bella Durmiente o Fitch, **aquí sí existen tres trabajos pr
   - `lemma 11`: `{} ⊢ P IMP Q1` (`propositional-calculus 7-E 10-I`).
   - `lemma 12`: `{} ⊢ PfP «P IMP Q1»` (`using 11 by (rule proved-imp-proved-PfP)` — regla **`R1`**).
   - `lemma 13`: `{} ⊢ Neg P` (`propositional-calculus 7-E 10-I 12-I`).
-  - **Cero** usos de `K_Pr` o `4_Pr`, coincidiendo exactamente con `F1FB_H1b_minimo`.
+  - **Cero** usos de `K_Pr` o `4_Pr` (Breitner ya logra la derivación de 2 días solo con `R1`; aquí se extiende a todo `N ≥ 1` y se añaden los contramodelos de minimalidad).
 
 ### 15.4 Paso 3 — `F1-KM` (Kaplan y Montague 1960, pp. 83–89)
 
@@ -679,8 +679,8 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
   - **p. 7 (bloqueo hacia `N − 1`):** *"More precisely, since S doesn't imply m ∈ {1,...,4}, but rather Con(T,S) → m ∈ {1,...,4}, when we try to work our way down we do not get the desired formula PrT,S(pm ≥ 4 → m = 4q), but rather the formula PrT,S(pCon(T,S) ∧ (m ≥ 4) → m = 4q), which is not enough to continue the argument."*
 - **Decisión `(ii)` para todo `N ≥ 2` (en `N = 1` no existe `j ≠ 0`):**
   - En nuestra formalización de `diag_KR N S`, las premisas `Pr_{T,S}(m ≥ N → m = N)` y `Pr_{T,S}(m ≥ N → m = j)` (`j ≠ N`) implican conjuntamente `Pr_{T,S}(m ≠ N)`, **no** directamente `Pr_{T,S}(⊥)`.
-  - **`F6KR_contramodelo_sin_hipotesis_extra`** (`∀ N ≥ 2`, `V_KR_gap` sobre `Rel_GL2`: `0 → 1`, `m = N − 1` en `0`, `m = 0` en `1`) certifica en `GL` completo que `diag_KR N S` vale en ambos mundos, y `S`, `Con(T, S)` y `E_{N−1}` valen en `0`; por tanto `Con(T, S) → ¬E_{N−1}` **no** es derivable en `GL` solo desde `diag_KR N S`.
-  - **Conclusión con redacción exacta y marca de auditoría:** **la derivación necesita esta hipótesis adicional en nuestra formalización** — queda marcado explícitamente para la auditoría independiente de Claude (posible lectura aritmética: en `PA`, cuando `m = N` es decidible / `Σ_1`, vale `m = N → Pr_{T,S}(m ≥ N)` por completitud `Σ_1`, lo cual no está disponible automáticamente para átomos opacos en `GL` proposicional).
+  - **`F6KR_contramodelo_sin_hipotesis_extra`** (`∀ N ≥ 2`, `V_KR_gap` sobre `Rel_GL2`: `0 → 1`, `m = N − 1` en `0`, `m = 0` en `1`; *contramodelo candidato propuesto por la sesión coordinadora (Claude) y aprobado por Luis; corrección de atribución `2026-12-21`*) certifica en `GL` completo que `diag_KR N S` vale en ambos mundos, y `S`, `Con(T, S)` y `E_{N−1}` valen en `0`; por tanto `Con(T, S) → ¬E_{N−1}` **no** es derivable en `GL` solo desde `diag_KR N S`.
+  - **Conclusión con redacción exacta y marca de auditoría:** **la derivación necesita esta hipótesis adicional en nuestra formalización** — queda marcado explícitamente para revisión humana (además de la auditoría de Claude, que **no** es independiente en esta pieza) (posible lectura aritmética: en `PA`, cuando `m = N` es decidible / `Σ_1`, vale `m = N → Pr_{T,S}(m ≥ N)` por completitud `Σ_1`, lo cual no está disponible automáticamente para átomos opacos en `GL` proposicional).
 - **Dos refuerzos positivos verificados (`∀ N ≥ 1`, solo `rR1K` = `R1 + K_Pr`):**
   1. **`F6KR_ultimo_dia_con_noPr_neq`:** añade `¬Pr_{T,S}(m ≠ N)` y deriva `S → (¬Pr_{T,S}(m ≠ N) → ¬E_{N−1})`.
   2. **`F6KR_ultimo_dia_con_obs_y_Con`:** añade `m = N → Pr_{T,S}(m ≥ N)` junto con `Con(T, S)` y deriva `S → (Con(T, S) → ((E_{N−1} → Pr_{T,S}(no_antes_{N−1})) → ¬E_{N−1}))`.

@@ -640,9 +640,11 @@ private theorem derivar_Ed_desde_disj {Γ : Formula → Prop} {R : Reglas} {Δ :
 
 /--
 **Resultado principal `H1b` / `F1-FB` para todo `N ≥ 1` (Paso 2):**
-confirma la conjetura de Luis — bastan lógica proposicional clásica, el lema diagonal
+confirma la conjetura propuesta por la sesión coordinadora (Claude) y aprobada por Luis
+(corrección de atribución `2026-12-21`) — bastan lógica proposicional clásica, el lema diagonal
 `diag_FB N S` y la regla **`R1`**, **sin** `K_Pr`, **sin** `4_Pr`, **sin** `Löb` y **sin**
-`K_Anuncio`. (Refinamiento fechado de `H1b` en §15 del diario.)
+`K_Anuncio`. Novedad: Breitner (2016) ya usa solo `R1` con 2 días; aquí se agrega todo
+`N ≥ 1` y los contramodelos de minimalidad. (Refinamiento fechado de `H1b` en §15 del diario.)
 -/
 theorem F1FB_H1b_minimo (N : Nat) (S : Formula) :
     Prov (fun φ => φ = diag_FB N S) rSoloR1 [] S.neg := by

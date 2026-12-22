@@ -25,7 +25,10 @@ conjuntamente `Pr_{T,S}(m ≠ N)`, no directamente `Pr_{T,S}(⊥)`. Por ello:
   ya sea `¬Pr_{T,S}(m ≠ N)` (`F6KR_ultimo_dia_con_noPr_neq`) o bien
   `(m = N → Pr_{T,S}(m ≥ N))` junto con `Con(T, S)` (`F6KR_ultimo_dia_con_obs_y_Con`).
 - Este punto queda marcado explícitamente para la auditoría independiente de Claude
-  (ver §15.5 del diario, donde se cita textualmente `arXiv:1011.4974`, pp. 6–7).
+  (ver §15.6 del diario, donde se cita textualmente `arXiv:1011.4974`, pp. 6–7).
+- Corrección de atribución (`2026-12-21`): el contramodelo candidato `0 → 1` fue propuesto
+  por la sesión coordinadora (Claude) y aprobado por Luis; su auditoría por Claude no es
+  independiente en esta pieza y requiere revisión humana.
 -/
 
 namespace SurpriseExam.F6KR
@@ -87,9 +90,10 @@ def V_KR_gap (N : Nat) (k : Nat) (w : Fin 2) : Prop :=
   k = N + 10 ∨ (w = 0 ∧ k = N - 1) ∨ (w = 1 ∧ k = 0)
 
 /--
-**Contramodelo en `GL` completo (Paso 5):** en el marco transitivo e irreflexivo `0 → 1`
-(`Fin 2`), con `m = N − 1` en el mundo `0` y `m = 0` en el mundo `1` (`∀ N ≥ 2`), se
-cumplen `diag_KR N S` en ambos mundos, `S`, `Con(T, S)` y `E_{N−1}` en `0`.
+**Contramodelo en `GL` completo (Paso 5; contramodelo candidato propuesto por la sesión
+coordinadora (Claude) y aprobado por Luis, `2026-12-21`):** en el marco transitivo e
+irreflexivo `0 → 1` (`Fin 2`), con `m = N − 1` en el mundo `0` y `m = 0` en el mundo `1`
+(`∀ N ≥ 2`), se cumplen `diag_KR N S` en ambos mundos, `S`, `Con(T, S)` y `E_{N−1}` en `0`.
 Por tanto, `Con(T, S) → ¬E_{N−1}` **no** es derivable en `GL` solo desde `diag_KR N S`.
 La derivación necesita una hipótesis adicional en nuestra formalización.
 -/
