@@ -1821,4 +1821,299 @@ theorem Bateria_F3KB_C10a_retencion_y_derrota :
     simp only [show ¬ (N < N - 1) by omega, show 0 < N - 1 by omega, ↓reduceIte] at hbad
     omega
 
+/-! ## 8. F5b: Teoremas de corrección (una sola vara, `C4` con diagonal, `F2-C` y `F4-TOP` solo `N` días) -/
+
+/--
+**F5b — `F1-KM-D5` en `C4` (sin axiomas):**
+`diag_D5` (`D5 ↔ Pr(¬D5)`) junto con `R1` y `T` deriva `⊥` (`T` da `¬D5`, `R1` da `Pr(¬D5)`,
+y `diag_D5` da `D5`). No se necesitan `S2`, `S3` ni `K_Pr`.
+-/
+theorem Bateria_F1KM_D5_C4_inconsistente :
+    Prov (fun φ => φ = diag_D5) { usarR1 := true, usarT := true } [] .bot := by
+  let Γ : Formula → Prop := fun φ => φ = diag_D5
+  let R : Reglas := { usarR1 := true, usarT := true }
+  have hDiag : ∀ Δ, Prov Γ R Δ diag_D5 := fun _ => .ax rfl
+  have hnD5 : Prov Γ R [] D5_f.neg := by
+    apply Prov.impI
+    have hK : Prov Γ R [D5_f] (Pr D5_f.neg) :=
+      Prov.impE (hDiag [D5_f]).iffEL (.hyp List.mem_cons_self)
+    have hn : Prov Γ R [D5_f] D5_f.neg := Prov.impE (.axT rfl) hK
+    exact .impE hn (.hyp List.mem_cons_self)
+  have hPr : Prov Γ R [] (Pr D5_f.neg) := .r1 rfl hnD5
+  have hD5 : Prov Γ R [] D5_f := Prov.impE (hDiag []).iffER hPr
+  exact .impE hnD5 hD5
+
+/-- Auxiliar: corrección de `rR1KT` en un modelo `S5` de un solo mundo (`Unit`). -/
+private theorem sound_rR1KT_unit {ι : Type} {V : Nat → Unit → Prop}
+    {Γ : Form ι → Prop} {R : Reglas} {Δ : List (Form ι)} {φ : Form ι}
+    (hR : R = rR1KT)
+    (hΓ : ∀ ψ, Γ ψ → evalK (fun (_ : ι) (_ _ : Unit) => True) V ψ ())
+    (hp : Prov Γ R Δ φ) :
+    (∀ ψ ∈ Δ, evalK (fun (_ : ι) (_ _ : Unit) => True) V ψ ()) →
+    evalK (fun (_ : ι) (_ _ : Unit) => True) V φ () := by
+  induction hp with
+  | hyp hm => intro hΔ; exact hΔ _ hm
+  | ax ha => intro _; exact hΓ _ ha
+  | impI _ ih =>
+    intro hΔ ha
+    exact ih hR (fun ψ hm => by
+      rcases List.mem_cons.mp hm with rfl | hm'
+      · exact ha
+      · exact hΔ ψ hm')
+  | impE _ _ ih1 ih2 => intro hΔ; exact ih1 hR hΔ (ih2 hR hΔ)
+  | botE _ ih => intro hΔ; exact False.elim (ih hR hΔ)
+  | dne _ ih =>
+    intro hΔ
+    exact Classical.byContradiction fun hn => ih hR hΔ hn
+  | r1 _ _ ih => intro _ _ _; exact ih hR (fun _ h => nomatch h)
+  | kPr _ => intro _ h1 h2 _ _; exact h1 () trivial (h2 () trivial)
+  | four _ => intro _ h _ _ _ _; exact h () trivial
+  | lob h => subst hR; cases h
+  | axT _ => intro _ h; exact h () trivial
+  | axS2 h => subst hR; cases h
+  | rS3 h _ => subst hR; cases h
+
+/--
+**F5b — `F1-KM-D3` en `C4`:**
+en un modelo `S5` de 1 mundo (`M = True`, `T = False`, `D3 = False`), `diag_D3`, `B1–B4` y
+`E2_km` son simultáneamente verdaderos bajo `rR1KT` (clásica + `T` + `Cierre` + `R1`).
+-/
+theorem Bateria_F1KM_D3_C4_consistente :
+    ¬ Prov (fun φ : FormulaKM =>
+        φ = diag_D3 ∨ φ = B1_km ∨ φ = B2_km ∨ φ = B3_km ∨ φ = B4_km ∨ φ = E2_km)
+      rR1KT [] .bot := by
+  let Rel : ModKM → Unit → Unit → Prop := fun _ _ _ => True
+  let V : Nat → Unit → Prop := fun k _ => k = 0
+  have hB1 : evalK Rel V B1_km () := fun h => False.elim (h rfl)
+  have hB2 : evalK Rel V B2_km () := fun _ _ _ hD3 => False.elim (by cases hD3)
+  have hB3 : evalK Rel V B3_km () := fun _ _ => evalK_and.mpr ⟨hB1, hB2⟩
+  have hB4 : evalK Rel V B4_km () := fun _ _ _ hD3 => False.elim (by cases hD3)
+  have hE2 : evalK Rel V E2_km () := fun hn => False.elim (hn (evalK_and.mpr ⟨rfl, fun h => by cases h⟩))
+  have hdiag : evalK Rel V diag_D3 () := by
+    rw [diag_D3, evalK_iff]
+    constructor
+    · intro hD3; cases hD3
+    · intro hor
+      have h1 : ¬ evalK Rel V ((M_km.and T_km.neg).and (Form.box .ks (D3_km.imp M_km)).neg) () := by
+        intro hc
+        exact (evalK_and.mp hc).2 (fun _ _ hD3 => False.elim (by cases hD3))
+      have h2 : evalK Rel V ((M_km.neg.and T_km).and (Form.box .km (D3_km.imp T_km)).neg) () :=
+        hor h1
+      exact False.elim ((evalK_and.mp (evalK_and.mp h2).1).1 rfl)
+  intro hp
+  refine sound_rR1KT_unit (V := V) rfl ?_ hp (fun _ h => nomatch h)
+  intro ψ hψ
+  rcases hψ with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hdiag
+  · exact hB1
+  · exact hB2
+  · exact hB3
+  · exact hB4
+  · exact hE2
+
+/--
+**F5b — `F1-FB` en `C4` (`∀ N ≥ 1`):**
+en un modelo `S5` de 1 mundo (`E_0 = True`, `S = False`), `diag_FB N S` y `E_unico_f N` son
+simultáneamente verdaderos bajo `rR1KT` (clásica + `T` + `Cierre` + `R1`).
+-/
+theorem Bateria_F1FB_C4_consistente (N : Nat) (hN : 0 < N) :
+    let S : Formula := .atom (N + 10)
+    ¬ Prov (fun φ : Formula => φ = diag_FB N S ∨ φ = E_unico_f N) rR1KT [] .bot := by
+  intro S
+  let Rel : Unit → Unit → Unit → Prop := fun _ _ _ => True
+  let V : Nat → Unit → Prop := fun k _ => k = 0
+  have hE : evalK Rel V (E_unico_f N) () := by
+    rw [evalK_E_unico]
+    exact ⟨⟨0, hN, rfl⟩, fun _ _ _ _ h1 h2 => h2.trans h1.symm⟩
+  have hdiag : evalK Rel V (diag_FB N S) () := by
+    rw [diag_FB, evalK_iff]
+    constructor
+    · intro hS; change N + 10 = 0 at hS; omega
+    · intro hrhs
+      rw [rhs_FB, evalK_and, evalK_conj_lista] at hrhs
+      have h0 := hrhs.2
+        ((E_f 0).imp (Pr ((S.and (no_antes_f 0)).imp (E_f 0))).neg)
+        (List.mem_map.mpr ⟨0, List.mem_range.mpr hN, rfl⟩)
+        rfl
+      apply False.elim
+      apply h0
+      intro _ _ hSn
+      have hS0 : N + 10 = 0 := (evalK_and.mp hSn).1
+      omega
+  intro hp
+  refine sound_rR1KT_unit (V := V) rfl ?_ hp (fun _ h => nomatch h)
+  intro ψ hψ
+  rcases hψ with rfl | rfl
+  · exact hdiag
+  · exact hE
+
+/--
+**F5b — `F3-KB`, lectura solo con `K` (`S5`):**
+en todo `ModeloPlaus W N` (`N ≥ 1`), exigir `K_0(Anuncio_K)` colapsa; además, en
+`m_F3KB_dos_niveles N`, `R_K 0` es universal (sin reducir ningún mundo).
+-/
+theorem Bateria_F3KB_soloK_colapso :
+    (∀ {W : Type} {N : Nat} (hN : 0 < N) (M : ModeloPlaus W N) (w0 : W),
+      ¬ M.aModeloK.K_Anuncio hN w0) ∧
+    (∀ (N : Nat) (hN : 0 < N) (w v : Fin (N + 1)),
+      (m_F3KB_dos_niveles N).R_K ⟨0, hN⟩ w v) := by
+  refine ⟨?_, fun _ _ _ _ _ hj => False.elim (Nat.not_lt_zero _ hj)⟩
+  intro W N hN M w0 hKA
+  have hK := F3KB_K_es_S5_Obs_Ret M
+  exact choque_general_T M.aModeloK hN w0 hKA hK.2.2.2.2.1 hK.2.2.2.2.2
+    (hK.2.2.2.1 ⟨0, hN⟩ w0) (hK.1 ⟨0, hN⟩ w0)
+
+/--
+Modelo sincrónico `S5` de 3 mundos para Chow (`F2-C`, `(‡)`):
+- `0`: `p1`; `1`: `p2`; `2`: ninguno (excluido por el anuncio).
+- `Ra` distingue `{2}` de `{0, 1}`; `Rb` distingue `{0}` de `{1, 2}`.
+-/
+def m_chow_fuerte : Modelo2A (Fin 3) where
+  P1 w := w = 0
+  P2 w := w = 1
+  Ra w v := (w = 2 ∧ v = 2) ∨ (w ≠ 2 ∧ v ≠ 2)
+  Rb w v := (w = 0 ∧ v = 0) ∨ (w ≠ 0 ∧ v ≠ 0)
+
+/--
+**F5b — `F2-C` (Chow `(‡)`, lectura fuerte en `S5`):**
+un único modelo `m_chow_fuerte` satisface `S5` para `a` y `b`, `P1 0`, `AnuncioChow 0`,
+`K_a AnuncioChow 0`, `K_b AnuncioChow 0`, `¬K_a K_b AnuncioChow 0`, y reducción estricta
+(`C3`) para ambos agentes (excluye el mundo `2`).
+-/
+theorem Bateria_F2C_chow_fuerte :
+    let M := m_chow_fuerte
+    (∀ w, M.Ra w w) ∧ (∀ w v, M.Ra w v → M.Ra v w) ∧ (∀ w u v, M.Ra w u → M.Ra u v → M.Ra w v) ∧
+    (∀ w, M.Rb w w) ∧ (∀ w v, M.Rb w v → M.Rb v w) ∧ (∀ w u v, M.Rb w u → M.Rb u v → M.Rb w v) ∧
+    M.P1 0 ∧ M.AnuncioChow 0 ∧ M.Ka M.AnuncioChow 0 ∧ M.Kb M.AnuncioChow 0 ∧
+    ¬ M.Ka (M.Kb M.AnuncioChow) 0 ∧
+    (M.Ra 0 0 ∧ ¬ M.Ra 0 2) ∧ (M.Rb 0 0 ∧ ¬ M.Rb 0 2) := by
+  intro M
+  have hAn0 : M.AnuncioChow 0 :=
+    ⟨Or.inl rfl,
+     (fun _ hKa => by have h1 : (1 : Fin 3) = 0 := hKa 1 (Or.inr ⟨by decide, by decide⟩); cases h1),
+     (fun h => by change (0 : Fin 3) = 1 at h; cases h),
+     (fun h => by change (0 : Fin 3) = 1 at h; cases h)⟩
+  have hAn1 : M.AnuncioChow 1 :=
+    ⟨Or.inr rfl,
+     (fun h => by change (1 : Fin 3) = 0 at h; cases h),
+     (fun _ hKb => by have h2 : (2 : Fin 3) = 1 := hKb 2 (Or.inr ⟨by decide, by decide⟩); cases h2),
+     (fun _ v hRb hp1 => by
+       have hv0 : v = 0 := hp1
+       subst hv0
+       rcases hRb with ⟨h10, _⟩ | ⟨_, hne⟩
+       · cases h10
+       · exact hne rfl)⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, rfl, hAn0, ?_, ?_, ?_, ?_, ?_⟩
+  · intro w; match w with | 0 | 1 => exact Or.inr ⟨by decide, by decide⟩ | 2 => exact Or.inl ⟨rfl, rfl⟩
+  · intro w v h; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩; exact Or.inl ⟨h2, h1⟩; exact Or.inr ⟨h2, h1⟩
+  · intro w u v h1 h2
+    rcases h1 with ⟨hw, hu⟩ | ⟨hw, hu⟩ <;> rcases h2 with ⟨hu', hv⟩ | ⟨hu', hv⟩
+    · exact Or.inl ⟨hw, hv⟩
+    · exact False.elim (hu' hu)
+    · exact False.elim (hu hu')
+    · exact Or.inr ⟨hw, hv⟩
+  · intro w; match w with | 0 => exact Or.inl ⟨rfl, rfl⟩ | 1 | 2 => exact Or.inr ⟨by decide, by decide⟩
+  · intro w v h; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩; exact Or.inl ⟨h2, h1⟩; exact Or.inr ⟨h2, h1⟩
+  · intro w u v h1 h2
+    rcases h1 with ⟨hw, hu⟩ | ⟨hw, hu⟩ <;> rcases h2 with ⟨hu', hv⟩ | ⟨hu', hv⟩
+    · exact Or.inl ⟨hw, hv⟩
+    · exact False.elim (hu' hu)
+    · exact False.elim (hu hu')
+    · exact Or.inr ⟨hw, hv⟩
+  · intro v hRa
+    match v with
+    | 0 => exact hAn0
+    | 1 => exact hAn1
+    | 2 =>
+      rcases hRa with ⟨h02, _⟩ | ⟨_, hne⟩
+      · cases h02
+      · exact False.elim (hne rfl)
+  · intro v hRb
+    match v with
+    | 0 => exact hAn0
+    | 1 | 2 =>
+      rcases hRb with ⟨_, hne⟩ | ⟨h0ne, _⟩
+      · cases hne
+      · exact False.elim (h0ne rfl)
+  · exact F2BC_chow_KT M 0 (Or.inr ⟨by decide, by decide⟩) (fun v _ => by
+      match v with | 0 => exact Or.inl ⟨rfl, rfl⟩ | 1 | 2 => exact Or.inr ⟨by decide, by decide⟩)
+  · refine ⟨Or.inr ⟨by decide, by decide⟩, fun h => ?_⟩
+    rcases h with ⟨h02, _⟩ | ⟨_, hne⟩
+    · cases h02
+    · exact hne rfl
+  · refine ⟨Or.inl ⟨rfl, rfl⟩, fun h => ?_⟩
+    rcases h with ⟨_, h20⟩ | ⟨hne, _⟩
+    · cases h20
+    · exact hne rfl
+
+/--
+**F5b — `F2-C` en `C7` (baraja / `L = D`):**
+si `P1 ∨ P2` vale en todo mundo (sin mundo "ninguno"), `K_a(AnuncioChow)` es imposible en
+todo marco reflexivo para `a`.
+-/
+theorem Bateria_F2C_C7_baraja_imposible {W : Type} (M : Modelo2A W) (w0 : W)
+    (hLD : ∀ w : W, M.P1 w ∨ M.P2 w) (hTa : M.Ra w0 w0) :
+    ¬ M.Ka M.AnuncioChow w0 := by
+  intro hKa
+  have hAn0 : M.AnuncioChow w0 := hKa w0 hTa
+  have hKaP1 : M.Ka M.P1 w0 := by
+    intro v hRav
+    have hAnv : M.AnuncioChow v := hKa v hRav
+    rcases hAnv.1 with hp1 | hp2
+    · exact hp1
+    · exfalso
+      have hnotKbP2 : ¬ M.Kb M.P2 v := hAnv.2.2.1 hp2
+      have hKbNotP1 : M.Kb (fun u => ¬ M.P1 u) v := hAnv.2.2.2 hp2
+      apply hnotKbP2
+      intro u hRbu
+      rcases hLD u with hp1u | hp2u
+      · exact False.elim (hKbNotP1 u hRbu hp1u)
+      · exact hp2u
+  exact hAn0.2.1 (hKaP1 w0 hTa) hKaP1
+
+/-- Anuncio condicional sincrónico de Chow (`(P1 ∨ P2) → S_cond`). -/
+def AnuncioChowCond {W : Type} (M : Modelo2A W) (w : W) : Prop :=
+  (M.P1 w ∨ M.P2 w) →
+    (M.P1 w → ¬ M.Ka (fun v => (M.P1 v ∨ M.P2 v) → M.P1 v) w) ∧
+    (M.P2 w → M.Kb (fun v => ¬ M.P1 v) w ∧ ¬ M.Kb (fun v => (M.P1 v ∨ M.P2 v) → M.P2 v) w)
+
+/--
+**F5b — `F2-C` en `C9` (condicional sincrónico):**
+bajo `K_a(AnuncioChowCond)` y reflexividad de `a`, se descarta `P1 ∨ P2` en `w0`.
+-/
+theorem Bateria_F2C_C9_condicional_imposible {W : Type} (M : Modelo2A W) (w0 : W)
+    (hTa : M.Ra w0 w0) (hKa : M.Ka (AnuncioChowCond M) w0) :
+    ¬ (M.P1 w0 ∨ M.P2 w0) := by
+  intro hor0
+  have hAn0 := hKa w0 hTa hor0
+  have hKaImp : M.Ka (fun v => (M.P1 v ∨ M.P2 v) → M.P1 v) w0 := by
+    intro v hRav horv
+    rcases horv with hp1 | hp2
+    · exact hp1
+    · exfalso
+      have ⟨hKbNotP1, hnotKbImp⟩ := (hKa v hRav (Or.inr hp2)).2 hp2
+      apply hnotKbImp
+      intro u hRbu horu
+      rcases horu with hp1u | hp2u
+      · exact False.elim (hKbNotP1 u hRbu hp1u)
+      · exact hp2u
+  rcases hor0 with hp1 | hp2
+  · exact hAn0.1 hp1 hKaImp
+  · have ⟨hKbNotP1, hnotKbImp⟩ := hAn0.2 hp2
+    apply hnotKbImp
+    intro u hRbu horu
+    rcases horu with hp1u | hp2u
+    · exact False.elim (hKbNotP1 u hRbu hp1u)
+    · exact hp2u
+
+/--
+**F5b — `F4-TOP` (lectura solo `N` días) en `C9`:**
+en la topología discreta de `N` días (`baseDias N hN`), el núcleo perfecto `d_∞(E)` es vacío
+para **cualquier** subconjunto `E : Fin N → Prop`.
+-/
+theorem Bateria_F4TOP_soloNdias_C9_vacio (N : Nat) (hN : 0 < N) (E : Fin N → Prop) (x : Fin N) :
+    ¬ dInf (baseDias N hN) E x := by
+  intro ⟨P, hPsub, hPx⟩
+  exact F4TOP_N_dias_nucleo_vacio N hN x ⟨P, fun y hy => ⟨trivial, (hPsub y hy).2⟩, hPx⟩
+
 end SurpriseExam.Bateria
