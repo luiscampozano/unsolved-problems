@@ -18,7 +18,7 @@ Aplicando literalmente `§11.5` (*"(a) si `H1a`, `H1b` y `H2` quedan decididas p
   - **Refinamiento reportado respecto al pre-registro preliminar `§11.2`:** apareció un tercer MUS no anticipado (`{Cierre, E, S, K_Anuncio}` en `N = 1`, y `{Cierre, E, KK, K_Anuncio, Obs, Ret, S}` en `N ≥ 2`), y se comprobó que `KK` basta solo local en `w0, t = 0`.
 - **`H1b` — Decidido para todo `N ≥ 1` (`[Claude]` en la conjetura de minimalidad `R1`):**
   - `Familia1.F1FB_H1b_minimo` (replicado en Isabelle `P6_H1b` + control de no trivialidad `C6_H1b_no_trivial`): para refutar `S_auto` bastan lógica clásica, lema diagonal y `R1`, **sin `K_Pr`, `4_Pr` ni `K-Anuncio`** (con contramodelos de minimalidad en Lean al quitar la diagonal o `R1`).
-  - **Refinamiento reportado frente a `§11.2`:** el pre-registro esperaba necesitar `K_Pr` y `4_Pr`; en realidad basta solo `R1` (como ya había hecho Breitner 2016 para `N = 2`; aquí se extiende a todo `N ≥ 1` con contramodelos).
+  - **Refinamiento reportado frente a `§11.2`:** el pre-registro esperaba necesitar `K_Pr` y `4_Pr`; en realidad basta solo `R1`. En comparación, Breitner (2016) formaliza `N = 2` dentro de la teoría `HF` de Paulson (`Gödel I`), no en un sistema `HBL` abstracto, y el `outline.pdf` oculta las demostraciones (`hproof`), mostrando solo aplicaciones de `PfP` sobre teoremas en los lemas 7–13; aquí se verifica explícitamente para todo `N ≥ 1` solo con `R1` y con contramodelos de minimalidad.
 
 *Veredicto del Nivel 1:* **`(a)`** (la estructura lógica mínima del argumento queda cerrada por tres motores).
 
@@ -84,7 +84,7 @@ El texto congelado de `§11.5` (Nivel 2) dice literalmente:
 - **Anuncio persistente en `PAL` monoagente sobre `N` días:** imposible (`Abogado.Abogado_F4PALplus_imposible_Ndias`; Isabelle `P12_PAL_no_persistente`, `NP12`).
 - **`F4-TOP` restringida a la semana discreta de `N` días** (y todo espacio finito `T_0`): `d_∞ = ∅` (`F4TOP_N_dias_nucleo_vacio`, `Bateria_F4TOP_C6_C7_finito_T0_vacio`).
 - **Intercambio estructural en `N = 1` con factividad `T` local (`T_w0_t0`):** en todo `Modelo W 1` con **`T_w0_t0`**, saber `E_exacto` implica `K_0 E_0 ∧ ¬S` (`Abogado.Abogado_intercambio_N1_KE_impide_S`; Isabelle `P11_intercambio_n1`, `NP8` confirma que sin `T` es falso). Mismo patrón en `F6-DZ+` (`Abogado_F6DZplus_N1_imposible`).
-- **Brecha documentada en `F6-KR` (`[Claude]`, requiere revisión humana):** en nuestra formalización GL, `Con(T,S)` y `S` revisado no bastan para derivar `m ≠ N` sin hipótesis adicional (`F6KR_contramodelo_sin_hipotesis_extra`; Isabelle `P8_F6KR_contramodelo`, `NP9`).
+- **Premisa implícita en `F6-KR` hecha explícita (`[Claude]`, requiere revisión humana):** en Kritchman y Raz (2010, p. 7) el paso de `Con(T,S)` a `m ≠ N` presupone una premisa implícita (no un error suyo) que en nuestra formalización GL hacemos explícita (`F6KR_contramodelo_sin_hipotesis_extra`; Isabelle `P8_F6KR_contramodelo`, `NP9`).
 
 ---
 
@@ -98,7 +98,7 @@ El texto congelado de `§11.5` (Nivel 2) dice literalmente:
 ### 3.2 Mejor argumento a favor de *no creer* (`¬B`)
 1. **Uso ordinario y psicológico de "sorpresa":** si el jueves por la noche ya *crees firmemente* que el examen es mañana, que ocurra el viernes es la confirmación de lo que esperabas, no una sorpresa (el coste `B_{N−1} E_{N−1}` de `F3-MIX` vacía la intuición cotidiana).
 2. **Una sola vara (sin cambiar de operador):** resulta ad hoc usar creencia `B` para aceptar la promesa del profesor y cambiar a conocimiento factivo `K` justo cuando toca evaluar si esa promesa se cumple como sorpresa. Si se mantiene `B` para recibir y evaluar, el anuncio se autodestruye (`F3-BS`).
-3. **Respaldo textual explícito en epistemología dinámica:** Baltag (2009, slide 47) define `surprise` usando `¬Bi` (*"still not BELIEVE"*), y Marcoci (2010, cap. 3, p. 42 n. 5; cap. 4, p. 51) afirma explícitamente: *"surprise cannot be a (S5) knowledge-based phenomenon, but it has to be a belief based one"*.
+3. **Respaldo textual explícito en epistemología dinámica:** Baltag (2009, slide 47) define `surprise` usando `¬Bi` (*"still not BELIEVE"*), y Marcoci (2010, cap. 3, p. 42 n. 5 [p. 43 del PDF, re-verificada en F9b: *"believe is not a regular Kripke modality, but a modality defined in terms of the maximal worlds in a plausibility ordering. Compare to Gerbrandy who takes 'surprise' to be a K45 (Kripke) modality."*]; cap. 4, p. 51 [p. 52 del PDF, verificada también por el auditor Opus 5.5]) afirma explícitamente: *"surprise cannot be a (S5) knowledge-based phenomenon, but it has to be a belief based one"*.
 
 ### 3.3 ¿Es una pregunta de hecho, de matemática o de significado?
 - **No es una pregunta de matemática:** la matemática ya cerró ambas opciones con pruebas verificadas (`F3-MIX` es consistente y pasa `C1–C10a` con el coste `B_{N−1} E_{N−1}` si la sorpresa es `¬K`; `F3-BS` colapsa a `K ¬S_B` en todo `ModeloPlaus` si la sorpresa es `¬B`).
