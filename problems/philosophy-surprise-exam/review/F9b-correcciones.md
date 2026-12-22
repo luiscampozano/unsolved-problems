@@ -1,6 +1,6 @@
 # F9b: correcciones tras la auditoría
 
-Preparado el 22-dic-2026 por la sesión de Claude que coordina. La auditoría la hizo otra sesión (Claude Opus 5.5): `review/claude_review.md`, veredicto CORRECTO CON OBSERVACIONES. Se movió a esta carpeta sin cambiar su texto; solo se ajustó la ruta de un script.
+Preparado el 22-dic-2026 por la sesión de Claude que coordina. La auditoría la hizo otra sesión (Claude Opus 5.5): `review/claude_review.md`, veredicto CORRECTO CON OBSERVACIONES. Se movió a esta carpeta sin cambiar su texto; solo se ajustó la ruta de dos scripts.
 
 La coordinación no es independiente: propuso varias piezas, entre ellas la medida mixta de F3-MIX. Si algo de aquí está mal, dilo y no lo apliques.
 

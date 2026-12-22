@@ -1,7 +1,7 @@
 """Auditoría Claude: extrae el enunciado Lean de cada teorema citado en matriz_principal, por casilla.
 Uso: python3 enunciados.py [F!|FD|P|FA] > salida.md"""
 import json, re, glob, sys, os
-BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'problems', 'philosophy-surprise-exam')
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 src = {}
 for f in glob.glob(os.path.join(BASE, 'lean', 'SurpriseExam', '*.lean')):
     t = open(f, encoding='utf-8').read()
