@@ -230,12 +230,21 @@ definition uno :: "nat \<Rightarrow> fm" where
   "uno N = conj (disjl (map At [0..<N]))
      (conjl (map (\<lambda>d. Imp (At d) (conjl (map (\<lambda>j. neg (At j)) (filter (\<lambda>j. j \<noteq> d) [0..<N])))) [0..<N]))"
 
+lemma ballN: "(\<forall>x\<in>{0..<N}. P x) \<longleftrightarrow> (\<forall>x<N. P x)" for N :: nat
+  by (simp add: Ball_def)
+
+lemma bexN: "(\<exists>x\<in>{0..<N}. P x) \<longleftrightarrow> (\<exists>x<N. P x)" for N :: nat
+  by (simp add: Bex_def)
+
+lemma tv_iff: "tv v (iff p q) \<longleftrightarrow> (tv v p \<longleftrightarrow> tv v q)"
+  by (cases "tv v p"; cases "tv v q"; simp)
+
 lemma tv_na [simp]: "tv v (na d) \<longleftrightarrow> (\<forall>j<d. \<not> v (At j))"
-  unfolding na_def by auto
+  unfolding na_def by (simp add: ballN)
 
 lemma tv_uno:
   "tv v (uno N) \<longleftrightarrow> (\<exists>d<N. v (At d)) \<and> (\<forall>d<N. v (At d) \<longrightarrow> (\<forall>j<N. j \<noteq> d \<longrightarrow> \<not> v (At j)))"
-  unfolding uno_def by auto
+  unfolding uno_def by (simp add: ballN bexN)
 
 subsection \<open>Pieza 6 (H1b): solo R1 y la diagonal\<close>
 
@@ -249,7 +258,7 @@ definition diagFB :: "nat \<Rightarrow> fm \<Rightarrow> fm" where
 lemma tv_diagFB:
   "tv v (diagFB N S) \<longleftrightarrow> (tv v S \<longleftrightarrow> tv v (uno N) \<and>
      (\<forall>d<N. v (At d) \<longrightarrow> \<not> v (Pr (Imp (conj S (na d)) (At d)))))"
-  unfolding diagFB_def anuncioFB_def by auto
+  unfolding diagFB_def tv_iff anuncioFB_def by (simp add: ballN del: tv_na)
 
 lemma H1b_descarta:
   assumes "d < N"
@@ -365,12 +374,15 @@ lemma ev_conjl [simp]: "ev V (conjl ps) w \<longleftrightarrow> (\<forall>p\<in>
 lemma ev_disjl [simp]: "ev V (disjl ps) w \<longleftrightarrow> (\<exists>p\<in>set ps. ev V p w)"
   by (induction ps) auto
 
+lemma ev_iff: "ev V (iff p q) w \<longleftrightarrow> (ev V p w \<longleftrightarrow> ev V q w)"
+  by (cases "ev V p w"; cases "ev V q w"; simp)
+
 lemma ev_na [simp]: "ev V (na d) w \<longleftrightarrow> (\<forall>j<d. \<not> V j w)"
-  unfolding na_def by auto
+  unfolding na_def by (simp add: ballN)
 
 lemma ev_uno:
   "ev V (uno N) w \<longleftrightarrow> (\<exists>d<N. V d w) \<and> (\<forall>d<N. V d w \<longrightarrow> (\<forall>j<N. j \<noteq> d \<longrightarrow> \<not> V j w))"
-  unfolding uno_def by auto
+  unfolding uno_def by (simp add: ballN bexN)
 
 abbreviation GL :: "regla set" where "GL \<equiv> {R1, RK, R4, RLob}"
 
@@ -397,7 +409,7 @@ theorem C6_H1b_no_trivial: "\<exists>S. \<not> prov {diagFB N S} {R1} {} Bot"
 proof
   let ?V = "\<lambda>(n::nat) (w::bool). False"
   have "\<forall>a\<in>{diagFB N (At N)}. \<forall>w. ev ?V a w"
-    unfolding diagFB_def anuncioFB_def by (auto simp: ev_uno)
+    unfolding diagFB_def ev_iff anuncioFB_def by (simp add: ev_uno)
   then show "\<not> prov {diagFB N (At N)} {R1} {} Bot"
     by (rule no_demostrable) auto
 qed
@@ -406,7 +418,7 @@ theorem C7_D5_sin_T_consistente: "\<not> prov {diagD5} GL {} Bot"
 proof -
   let ?V = "\<lambda>(n::nat) (w::bool). w"
   have "\<forall>a\<in>{diagD5}. \<forall>w. ev ?V a w"
-    unfolding diagD5_def by auto
+    unfolding diagD5_def ev_iff by simp
   then show ?thesis by (rule no_demostrable) auto
 qed
 
@@ -431,7 +443,7 @@ lemma ev_anuncioKR:
   "ev V (anuncioKR N S) w \<longleftrightarrow> ev V (uno N) w \<and>
      (\<forall>i<N. ev V (PrS S (Imp (na i) (At i))) w
         \<and> (\<forall>j<N. j \<noteq> i \<longrightarrow> \<not> ev V (PrS S (Imp (na i) (At j))) w) \<longrightarrow> \<not> V i w)"
-  unfolding anuncioKR_def by auto
+  unfolding anuncioKR_def by (simp add: ballN)
 
 text \<open>En el mundo real (False) el examen cae el último día, N-1; en el otro (True), el día 0.
   La letra N es el propio anuncio S, verdadero en ambos.\<close>
@@ -493,7 +505,7 @@ proof -
   have "ev ?V (anuncioKR N (At N)) w" for w
     unfolding ev_anuncioKR using uno otro by blast
   then show dg: "\<forall>w. ev ?V (diagKR N (At N)) w"
-    using S unfolding diagKR_def by simp
+    using S unfolding diagKR_def ev_iff by blast
   show s: "ev ?V (At N) False" by (rule S)
   show c: "ev ?V (ConS (At N)) False"
     using S[of True] by (simp add: ConS_def PrS_def)

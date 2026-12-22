@@ -25,21 +25,32 @@ lemma RK_0: "RK N E 0 w v"
   unfolding RK_def by simp
 
 lemma RK_S5: "Tg N W (RK N E)" "Dg N W (RK N E)" "Symg N W (RK N E)" "KKg N W (RK N E)"
-  unfolding Tg_def Dg_def Symg_def KKg_def
-  using RK_refl RK_sym RK_trans by blast+
+proof -
+  show "Tg N W (RK N E)" unfolding Tg_def by (simp add: RK_refl)
+  show "Dg N W (RK N E)" unfolding Dg_def by (intro allI impI ballI bexI) (rule RK_refl)
+  show "Symg N W (RK N E)" unfolding Symg_def by (simp add: RK_sym)
+  show "KKg N W (RK N E)" unfolding KKg_def by (intro allI impI ballI) (rule RK_trans)
+qed
 
 lemma RK_Obs: "Obs N W E (RK N E)"
-  unfolding Obs_def RK_def by (meson less_trans)
+  unfolding Obs_def
+proof (intro allI impI ballI)
+  fix t w v j
+  assume t: "t < N" and a: "\<forall>j<t. \<not> E j w" and r: "RK N E t w v" and j: "j < t"
+  have "j < N" using j t by simp
+  then have "E j w \<longleftrightarrow> E j v" using r j by (simp add: RK_def)
+  then show "\<not> E j v" using a j by simp
+qed
 
 lemma RK_Ret: "Ret N W (RK N E)"
-  unfolding Ret_def RK_def by (meson less_trans)
+  unfolding Ret_def RK_def by simp
 
 lemma RB_existe:
   assumes "w \<in> W"
   shows "\<exists>v\<in>W. RB N W E rk t w v"
 proof -
   have "\<exists>x. (x \<in> W \<and> RK N E t w x) \<and> (\<forall>y. y \<in> W \<and> RK N E t w y \<longrightarrow> rk x \<le> rk y)"
-    by (rule ex_has_least_nat[of "\<lambda>x. x \<in> W \<and> RK N E t w x" w rk]) (use assms RK_refl in blast)
+    by (rule ex_has_least_nat[of "\<lambda>x. x \<in> W \<and> RK N E t w x" w rk]) (simp add: assms RK_refl)
   then show ?thesis unfolding RB_def by blast
 qed
 
@@ -47,11 +58,28 @@ lemma RB_Dg: "Dg N W (RB N W E rk)"
   unfolding Dg_def using RB_existe by blast
 
 lemma RB_KKg: "KKg N W (RB N W E rk)"
-  unfolding KKg_def RB_def by (meson RK_trans RK_sym)
+  unfolding KKg_def
+proof (intro allI impI ballI)
+  fix t w u v
+  assume a: "RB N W E rk t w u" and b: "RB N W E rk t u v"
+  have wu: "RK N E t w u" and uv: "RK N E t u v" using a b by (simp_all add: RB_def)
+  have "rk v \<le> rk y" if y: "y \<in> W" "RK N E t w y" for y
+  proof -
+    have "RK N E t u y" by (rule RK_trans[OF RK_sym[OF wu] y(2)])
+    then show ?thesis using b y(1) by (simp add: RB_def)
+  qed
+  then show "RB N W E rk t w v" using RK_trans[OF wu uv] by (simp add: RB_def)
+qed
 
 lemma RB_euclideana:
-  "RB N W E rk t w u \<Longrightarrow> RB N W E rk t w v \<Longrightarrow> RB N W E rk t u v"
-  unfolding RB_def by (meson RK_trans RK_sym)
+  assumes a: "RB N W E rk t w u" and b: "RB N W E rk t w v"
+  shows "RB N W E rk t u v"
+proof -
+  have wu: "RK N E t w u" and wv: "RK N E t w v" using a b by (simp_all add: RB_def)
+  have "rk v \<le> rk y" if y: "y \<in> W" "RK N E t u y" for y
+    using b y(1) RK_trans[OF wu y(2)] by (simp add: RB_def)
+  then show ?thesis using RK_trans[OF RK_sym[OF wu] wv] by (simp add: RB_def)
+qed
 
 lemma RB_Obs: "Obs N W E (RB N W E rk)"
   using RK_Obs[of N W E] unfolding Obs_def RB_def by blast
@@ -86,13 +114,13 @@ proof
   then obtain u where uW: "u \<in> W" and uR: "?R d x u" and uE: "\<not> E d u"
     unfolding K_def by blast
   have "rk u \<le> rk x"
-    using uR xW RK_refl unfolding RB_def by blast
+    using uR xW RK_refl[of N E d x] by (simp add: RB_def)
   moreover have "\<forall>y\<in>W. rk x \<le> rk y"
-    using xR RK_0 unfolding RB_def by blast
+    using xR by (simp add: RB_def RK_0)
   ultimately have "\<forall>y\<in>W. rk u \<le> rk y"
     using le_trans by blast
   then have u0: "?R 0 w0 u"
-    using RK_0 unfolding RB_def by blast
+    by (simp add: RB_def RK_0)
   have "\<exists>e<N. E e u" using an[OF uW u0] unfolding anuncio_def unico_def by blast
   then obtain e where eN: "e < N" and eE: "E e u" by blast
   have "e \<in> D" using eN eE uW u0 unfolding D_def by blast
