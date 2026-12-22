@@ -97,28 +97,29 @@ El texto congelado de `§11.5 (a)` dice literalmente: *"si una única **familia*
 | Solo literatura atribuida directa (`14` filas, sin `F3-MIX` ni `F5-KK`) | 14 (10) | 6 | ninguna | ninguna | ninguna | ninguna / ninguna |
 
 - **Segunda cláusula de `§11.5 (a)` (*"todas las rivales resultan internamente inconsistentes"*):** **`False`** en los cuatro cortes (`11–12` variantes consistentes repartidas en `6–7` familias).
-- **Detalle de la familia `F3` en `completa_16`:** `F3-WS` (`DIRECTA`, consistente, `3 F!`), `F3-BS` (`DIRECTA / INDIRECTA`, inconsistente, `5 FD, 3 F!`), `F3-MIX` (`RECONSTRUCCIÓN PROPIA`, consistente, `0 FD, 0 F!`). Por eso:
+- **Detalle de la familia `F3` en `completa_16`:** `F3-WS` (`DIRECTA`, consistente, `1 FD, 2 F!`), `F3-BS` (`DIRECTA / INDIRECTA`, inconsistente, `5 FD, 2 F!`), `F3-MIX` (`RECONSTRUCCIÓN PROPIA`, consistente, `0 FD, 0 F!`). Por eso:
   - **Bajo agregación existencial con `F3-MIX`:** `F3` es la única familia que cumple `§11.5 (a)` (exclusivamente por `F3-MIX`, sin autor publicado).
   - **Bajo agregación conjuntiva (incluso con `F3-MIX`) o excluyendo `F3-MIX` (solo literatura publicada):** **ninguna** familia ni variante cumple `§11.5 (a)`.
 - **Declaración estructural sobre `"11/11"`:** `C10b` solo es expresable en `F4-TOP`, que es `FA` en `C8` y `C10a`; por ello `0` pasan `11/11` es en parte estructural.
 
 ## 5. Comparación estricta de pares incomparables y robustez (`matriz_principal`)
 
-| Escenario (`matriz_principal`) | Var. | Consist. | `0 FD, 0 F!` | Pares incomp. | Sobreviven LOO criterios |
-|---|---|---|---|---|---|
-| Completa (`16` filas, con `F3-MIX`) | 16 | 12 | `F3-MIX` | **34** | **7** |
-| Solo literatura atribuida (`15` filas, sin `F3-MIX`) | 15 | 11 | ninguna | **34** | **7** |
-| Sin `INDIRECTA` pura (`15` filas, sin `F5-KK`, con `F3-MIX`) | 15 | 11 | `F3-MIX` | **31** | **6** |
-| Solo literatura atribuida directa (`14` filas, sin `F3-MIX` ni `F5-KK`) | 14 | 10 | ninguna | **31** | **6** |
-| Sin `(F6-KR, C3)` (`PASA CONDICIONADO` → `FA`, `16` filas) | 16 | 12 | `F3-MIX` | **33** | **6** |
-| Sin `(F6-KR, C3)` y sin `F3-MIX` (`15` filas) | 15 | 11 | ninguna | **33** | **6** |
-| Con `F4-TOP (solo N días)` (`16` filas) | 16 | 11 | `F3-MIX` | **29** | **6** |
-| Con `F4-TOP (solo N días)` y sin `F3-MIX` (`15` filas) | 15 | 10 | ninguna | **29** | **6** |
-| Sin `F2-Q` (`15` filas, con `F3-MIX`) | 15 | 11 | `F3-MIX` | **25** | **0** |
-| Sin `F2-Q` y sin `F3-MIX` (`14` filas) | 14 | 10 | ninguna | **25** | **0** |
+| Escenario (`matriz_principal`) | Var. | Consist. | `0 FD, 0 F!` | Pares incomp. (tot. / interfam.) | Sobreviven LOO `C` (tot. / interfam.) | Pares fam. |
+|---|---|---|---|---|---|---|
+| Completa (`16` filas, con `F3-MIX`) | 16 | 12 | `F3-MIX` | **34** (29 interfam.) | **7** (5 interfam.) | 15/21 |
+| Solo literatura atribuida (`15` filas, sin `F3-MIX`) | 15 | 11 | ninguna | **34** (29 interfam.) | **7** (5 interfam.) | 15/21 |
+| Sin `INDIRECTA` pura (`15` filas, sin `F5-KK`, con `F3-MIX`) | 15 | 11 | `F3-MIX` | **31** (26 interfam.) | **6** (4 interfam.) | 13/15 |
+| Solo literatura atribuida directa (`14` filas, sin `F3-MIX` ni `F5-KK`) | 14 | 10 | ninguna | **31** (26 interfam.) | **6** (4 interfam.) | 13/15 |
+| Sin `(F6-KR, C3)` (`PASA CONDICIONADO` → `FA`, `16` filas) | 16 | 12 | `F3-MIX` | **33** (29 interfam.) | **6** (4 interfam.) | 15/21 |
+| Sin `(F6-KR, C3)` y sin `F3-MIX` (`15` filas) | 15 | 11 | ninguna | **33** (29 interfam.) | **6** (4 interfam.) | 15/21 |
+| Con `F4-TOP (solo N días)` (`16` filas) | 16 | 11 | `F3-MIX` | **29** (25 interfam.) | **6** (4 interfam.) | 14/21 |
+| Con `F4-TOP (solo N días)` y sin `F3-MIX` (`15` filas) | 15 | 10 | ninguna | **29** (25 interfam.) | **6** (4 interfam.) | 14/21 |
+| Sin `F2-Q` (`15` filas, con `F3-MIX`) | 15 | 11 | `F3-MIX` | **25** (22 interfam.) | **0** (0 interfam.) | 15/21 |
+| Sin `F2-Q` y sin `F3-MIX` (`14` filas) | 14 | 10 | ninguna | **25** (22 interfam.) | **0** (0 interfam.) | 15/21 |
 
-- **Pares que sobreviven a todo *leave-one-criterion-out* en `base_16` (7):** `F2-Q vs F2-B`, `F2-Q vs F2-C`, `F2-Q vs F3-WS`, `F2-Q vs F4-TOP`, `F2-Q vs F5-KK`, `F2-Q vs F6-KR`, `F2-Q vs F7-RAM`.
-- **Pares que sobreviven a todo LOO en `solo_lit_15` (7):** `F2-Q vs F2-B`, `F2-Q vs F2-C`, `F2-Q vs F3-WS`, `F2-Q vs F4-TOP`, `F2-Q vs F5-KK`, `F2-Q vs F6-KR`, `F2-Q vs F7-RAM`.
+- **Desglose intra-familia vs. familias distintas en `base_16` (y `solo_lit_15`):** `34` pares totales = **`29` entre familias distintas** + `5` intra-familia (`F2-Q vs F2-B`, `F2-Q vs F2-C`, `F2-B vs F2-C`, `F4-PAL vs F4-TOP`, `F6-KR vs F6-DZ`).
+- **Pares que sobreviven a todo *leave-one-criterion-out* en `base_16` (7 totales = `5` entre familias distintas + `2` intra-familia):** `F2-Q vs F2-B`, `F2-Q vs F2-C`, `F2-Q vs F3-WS`, `F2-Q vs F4-TOP`, `F2-Q vs F5-KK`, `F2-Q vs F6-KR`, `F2-Q vs F7-RAM` *(intra-familia: `F2-Q vs F2-B`, `F2-Q vs F2-C`; todos bajan a `0` si `(F2-Q, C3)` es `FA` o `PASA`)*. 
+- **Pares que sobreviven a todo LOO en `solo_lit_15` (7 totales = `5` interfam.):** `F2-Q vs F2-B`, `F2-Q vs F2-C`, `F2-Q vs F3-WS`, `F2-Q vs F4-TOP`, `F2-Q vs F5-KK`, `F2-Q vs F6-KR`, `F2-Q vs F7-RAM`.
 
 ### 5.1 *Leave-one-criterion-out* (`base_16` y `solo_lit_15`)
 

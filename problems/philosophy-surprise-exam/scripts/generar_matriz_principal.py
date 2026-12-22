@@ -498,7 +498,8 @@ def eval_11_5_a(matrix: dict[str, dict[str, dict]], vars_list: list[dict],
 
 
 def analyze_scenario(name: str, matrix: dict[str, dict[str, dict]], var_ids: list[str],
-                     crit_ids: list[str], drop_kr_cond: bool = False) -> dict:
+                     crit_ids: list[str], drop_kr_cond: bool = False,
+                     fam_map: dict[str, str] | None = None) -> dict:
     consistent = [v for v in var_ids if is_consistent(matrix, v, crit_ids, drop_kr_cond)]
     pasa_todas = [v for v in var_ids if all(verdict_of(matrix[v][c], drop_kr_cond) == P for c in crit_ids)]
     sin_fallos = [v for v in consistent if has_no_fails(matrix, v, crit_ids, drop_kr_cond)]
@@ -546,7 +547,7 @@ def analyze_scenario(name: str, matrix: dict[str, dict[str, dict]], var_ids: lis
             "n_sobreviven_loo_c": len(sub_surv),
         }
 
-    return {
+    out = {
         "nombre": name,
         "n_variantes": len(var_ids),
         "n_consistentes": len(consistent),
@@ -560,6 +561,25 @@ def analyze_scenario(name: str, matrix: dict[str, dict[str, dict]], var_ids: lis
         "loo_criterios": loo_crit,
         "loo_variantes": loo_var,
     }
+    if fam_map is not None:
+        interfam = [p for p in pairs if fam_map[p[0]] != fam_map[p[1]]]
+        intrafam = [p for p in pairs if fam_map[p[0]] == fam_map[p[1]]]
+        surv_sorted = sorted(surviving)
+        surv_inter = [p for p in surv_sorted if fam_map[p[0]] != fam_map[p[1]]]
+        surv_intra = [p for p in surv_sorted if fam_map[p[0]] == fam_map[p[1]]]
+        fams_cons = sorted({fam_map[v] for v in consistent})
+        fp = {tuple(sorted((fam_map[a], fam_map[b]))) for a, b in interfam}
+        out.update({
+            "n_pares_interfamilia": len(interfam),
+            "n_pares_misma_familia": len(intrafam),
+            "pares_misma_familia": [list(p) for p in intrafam],
+            "n_sobreviven_loo_interfamilia": len(surv_inter),
+            "n_sobreviven_loo_misma_familia": len(surv_intra),
+            "sobreviven_loo_misma_familia": [list(p) for p in surv_intra],
+            "n_pares_familias": len(fp),
+            "total_pares_familias": len(fams_cons) * (len(fams_cons) - 1) // 2,
+        })
+    return out
 
 
 def compute_audit_sensitivity(matrix: dict[str, dict[str, dict]], vars_list: list[dict],
@@ -741,7 +761,7 @@ def render_md(data: dict) -> str:
         )
     lines.append("")
     lines.append("- **Segunda cláusula de `§11.5 (a)` (*\"todas las rivales resultan internamente inconsistentes\"*):** **`False`** en los cuatro cortes (`11–12` variantes consistentes repartidas en `6–7` familias).")
-    lines.append("- **Detalle de la familia `F3` en `completa_16`:** `F3-WS` (`DIRECTA`, consistente, `3 F!`), `F3-BS` (`DIRECTA / INDIRECTA`, inconsistente, `5 FD, 3 F!`), `F3-MIX` (`RECONSTRUCCIÓN PROPIA`, consistente, `0 FD, 0 F!`). Por eso:")
+    lines.append("- **Detalle de la familia `F3` en `completa_16`:** `F3-WS` (`DIRECTA`, consistente, `1 FD, 2 F!`), `F3-BS` (`DIRECTA / INDIRECTA`, inconsistente, `5 FD, 2 F!`), `F3-MIX` (`RECONSTRUCCIÓN PROPIA`, consistente, `0 FD, 0 F!`). Por eso:")
     lines.append("  - **Bajo agregación existencial con `F3-MIX`:** `F3` es la única familia que cumple `§11.5 (a)` (exclusivamente por `F3-MIX`, sin autor publicado).")
     lines.append("  - **Bajo agregación conjuntiva (incluso con `F3-MIX`) o excluyendo `F3-MIX` (solo literatura publicada):** **ninguna** familia ni variante cumple `§11.5 (a)`.")
     lines.append("- **Declaración estructural sobre `\"11/11\"`:** `C10b` solo es expresable en `F4-TOP`, que es `FA` en `C8` y `C10a`; por ello `0` pasan `11/11` es en parte estructural.")
@@ -749,8 +769,8 @@ def render_md(data: dict) -> str:
 
     lines.append("## 5. Comparación estricta de pares incomparables y robustez (`matriz_principal`)")
     lines.append("")
-    lines.append("| Escenario (`matriz_principal`) | Var. | Consist. | `0 FD, 0 F!` | Pares incomp. | Sobreviven LOO criterios |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("| Escenario (`matriz_principal`) | Var. | Consist. | `0 FD, 0 F!` | Pares incomp. (tot. / interfam.) | Sobreviven LOO `C` (tot. / interfam.) | Pares fam. |")
+    lines.append("|---|---|---|---|---|---|---|")
     for key in [
         "base_16",
         "solo_lit_15",
@@ -766,13 +786,16 @@ def render_md(data: dict) -> str:
         s = data["escenarios"][key]
         lines.append(
             f"| {s['nombre']} | {s['n_variantes']} | {s['n_consistentes']} | "
-            f"{fmt_list(s['sin_fallos'])} | **{s['n_pares']}** | **{s['n_sobreviven_loo']}** |"
+            f"{fmt_list(s['sin_fallos'])} | **{s['n_pares']}** ({s['n_pares_interfamilia']} interfam.) | "
+            f"**{s['n_sobreviven_loo']}** ({s['n_sobreviven_loo_interfamilia']} interfam.) | "
+            f"{s['n_pares_familias']}/{s['total_pares_familias']} |"
         )
     lines.append("")
     s_base = data["escenarios"]["base_16"]
     s_lit = data["escenarios"]["solo_lit_15"]
-    lines.append(f"- **Pares que sobreviven a todo *leave-one-criterion-out* en `base_16` ({s_base['n_sobreviven_loo']}):** " + ", ".join(f"`{a} vs {b}`" for a, b in s_base["sobreviven_loo"]) + ".")
-    lines.append(f"- **Pares que sobreviven a todo LOO en `solo_lit_15` ({s_lit['n_sobreviven_loo']}):** " + ", ".join(f"`{a} vs {b}`" for a, b in s_lit["sobreviven_loo"]) + ".")
+    lines.append(f"- **Desglose intra-familia vs. familias distintas en `base_16` (y `solo_lit_15`):** `{s_base['n_pares']}` pares totales = **`{s_base['n_pares_interfamilia']}` entre familias distintas** + `{s_base['n_pares_misma_familia']}` intra-familia (" + ", ".join(f"`{a} vs {b}`" for a, b in s_base["pares_misma_familia"]) + f").")
+    lines.append(f"- **Pares que sobreviven a todo *leave-one-criterion-out* en `base_16` ({s_base['n_sobreviven_loo']} totales = `{s_base['n_sobreviven_loo_interfamilia']}` entre familias distintas + `{s_base['n_sobreviven_loo_misma_familia']}` intra-familia):** " + ", ".join(f"`{a} vs {b}`" for a, b in s_base["sobreviven_loo"]) + " *(intra-familia: " + ", ".join(f"`{a} vs {b}`" for a, b in s_base["sobreviven_loo_misma_familia"]) + "; todos bajan a `0` si `(F2-Q, C3)` es `FA` o `PASA`)*. ")
+    lines.append(f"- **Pares que sobreviven a todo LOO en `solo_lit_15` ({s_lit['n_sobreviven_loo']} totales = `{s_lit['n_sobreviven_loo_interfamilia']}` interfam.):** " + ", ".join(f"`{a} vs {b}`" for a, b in s_lit["sobreviven_loo"]) + ".")
     lines.append("")
     lines.append("### 5.1 *Leave-one-criterion-out* (`base_16` y `solo_lit_15`)")
     lines.append("")
@@ -877,18 +900,19 @@ def main() -> int:
     }
 
     # Escenarios de comparación estricta sobre matriz_principal
+    fam_map = {v["id"]: v["familia"] for v in vars_list}
     m_ndias = apply_f4top_solo_n_dias(matrix)
     escenarios = {
-        "base_16": analyze_scenario("Completa (`16` filas, con `F3-MIX`)", matrix, ids_all, crit_ids),
-        "solo_lit_15": analyze_scenario("Solo literatura atribuida (`15` filas, sin `F3-MIX`)", matrix, ids_lit, crit_ids),
-        "sin_indirecta_15": analyze_scenario("Sin `INDIRECTA` pura (`15` filas, sin `F5-KK`, con `F3-MIX`)", matrix, ids_no_ind, crit_ids),
-        "solo_lit_directa_14": analyze_scenario("Solo literatura atribuida directa (`14` filas, sin `F3-MIX` ni `F5-KK`)", matrix, ids_lit_direct, crit_ids),
-        "sin_cond_16": analyze_scenario("Sin `(F6-KR, C3)` (`PASA CONDICIONADO` → `FA`, `16` filas)", matrix, ids_all, crit_ids, drop_kr_cond=True),
-        "sin_cond_solo_lit_15": analyze_scenario("Sin `(F6-KR, C3)` y sin `F3-MIX` (`15` filas)", matrix, ids_lit, crit_ids, drop_kr_cond=True),
-        "f4top_ndias_16": analyze_scenario("Con `F4-TOP (solo N días)` (`16` filas)", m_ndias, ids_all, crit_ids),
-        "f4top_ndias_solo_lit_15": analyze_scenario("Con `F4-TOP (solo N días)` y sin `F3-MIX` (`15` filas)", m_ndias, ids_lit, crit_ids),
-        "sin_f2q_15": analyze_scenario("Sin `F2-Q` (`15` filas, con `F3-MIX`)", matrix, ids_no_f2q, crit_ids),
-        "sin_f2q_solo_lit_14": analyze_scenario("Sin `F2-Q` y sin `F3-MIX` (`14` filas)", matrix, ids_lit_no_f2q, crit_ids),
+        "base_16": analyze_scenario("Completa (`16` filas, con `F3-MIX`)", matrix, ids_all, crit_ids, fam_map=fam_map),
+        "solo_lit_15": analyze_scenario("Solo literatura atribuida (`15` filas, sin `F3-MIX`)", matrix, ids_lit, crit_ids, fam_map=fam_map),
+        "sin_indirecta_15": analyze_scenario("Sin `INDIRECTA` pura (`15` filas, sin `F5-KK`, con `F3-MIX`)", matrix, ids_no_ind, crit_ids, fam_map=fam_map),
+        "solo_lit_directa_14": analyze_scenario("Solo literatura atribuida directa (`14` filas, sin `F3-MIX` ni `F5-KK`)", matrix, ids_lit_direct, crit_ids, fam_map=fam_map),
+        "sin_cond_16": analyze_scenario("Sin `(F6-KR, C3)` (`PASA CONDICIONADO` → `FA`, `16` filas)", matrix, ids_all, crit_ids, drop_kr_cond=True, fam_map=fam_map),
+        "sin_cond_solo_lit_15": analyze_scenario("Sin `(F6-KR, C3)` y sin `F3-MIX` (`15` filas)", matrix, ids_lit, crit_ids, drop_kr_cond=True, fam_map=fam_map),
+        "f4top_ndias_16": analyze_scenario("Con `F4-TOP (solo N días)` (`16` filas)", m_ndias, ids_all, crit_ids, fam_map=fam_map),
+        "f4top_ndias_solo_lit_15": analyze_scenario("Con `F4-TOP (solo N días)` y sin `F3-MIX` (`15` filas)", m_ndias, ids_lit, crit_ids, fam_map=fam_map),
+        "sin_f2q_15": analyze_scenario("Sin `F2-Q` (`15` filas, con `F3-MIX`)", matrix, ids_no_f2q, crit_ids, fam_map=fam_map),
+        "sin_f2q_solo_lit_14": analyze_scenario("Sin `F2-Q` y sin `F3-MIX` (`14` filas)", matrix, ids_lit_no_f2q, crit_ids, fam_map=fam_map),
     }
 
     # Sensibilidad interna de F3-BS

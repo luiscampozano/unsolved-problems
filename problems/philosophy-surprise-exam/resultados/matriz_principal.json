@@ -3191,7 +3191,45 @@
           "min_pares_loo_c": 19,
           "n_sobreviven_loo_c": 6
         }
-      }
+      },
+      "n_pares_interfamilia": 29,
+      "n_pares_misma_familia": 5,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 5,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 15,
+      "total_pares_familias": 21
     },
     "solo_lit_15": {
       "nombre": "Solo literatura atribuida (`15` filas, sin `F3-MIX`)",
@@ -3506,7 +3544,45 @@
           "min_pares_loo_c": 19,
           "n_sobreviven_loo_c": 6
         }
-      }
+      },
+      "n_pares_interfamilia": 29,
+      "n_pares_misma_familia": 5,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 5,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 15,
+      "total_pares_familias": 21
     },
     "sin_indirecta_15": {
       "nombre": "Sin `INDIRECTA` pura (`15` filas, sin `F5-KK`, con `F3-MIX`)",
@@ -3828,7 +3904,45 @@
           "min_pares_loo_c": 17,
           "n_sobreviven_loo_c": 5
         }
-      }
+      },
+      "n_pares_interfamilia": 26,
+      "n_pares_misma_familia": 5,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 4,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 13,
+      "total_pares_familias": 15
     },
     "solo_lit_directa_14": {
       "nombre": "Solo literatura atribuida directa (`14` filas, sin `F3-MIX` ni `F5-KK`)",
@@ -4121,7 +4235,45 @@
           "min_pares_loo_c": 17,
           "n_sobreviven_loo_c": 5
         }
-      }
+      },
+      "n_pares_interfamilia": 26,
+      "n_pares_misma_familia": 5,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 4,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 13,
+      "total_pares_familias": 15
     },
     "sin_cond_16": {
       "nombre": "Sin `(F6-KR, C3)` (`PASA CONDICIONADO` → `FA`, `16` filas)",
@@ -4457,7 +4609,41 @@
           "min_pares_loo_c": 19,
           "n_sobreviven_loo_c": 5
         }
-      }
+      },
+      "n_pares_interfamilia": 29,
+      "n_pares_misma_familia": 4,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 4,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 15,
+      "total_pares_familias": 21
     },
     "sin_cond_solo_lit_15": {
       "nombre": "Sin `(F6-KR, C3)` y sin `F3-MIX` (`15` filas)",
@@ -4764,7 +4950,41 @@
           "min_pares_loo_c": 19,
           "n_sobreviven_loo_c": 5
         }
-      }
+      },
+      "n_pares_interfamilia": 29,
+      "n_pares_misma_familia": 4,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 4,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 15,
+      "total_pares_familias": 21
     },
     "f4top_ndias_16": {
       "nombre": "Con `F4-TOP (solo N días)` (`16` filas)",
@@ -5083,7 +5303,41 @@
           "min_pares_loo_c": 15,
           "n_sobreviven_loo_c": 5
         }
-      }
+      },
+      "n_pares_interfamilia": 25,
+      "n_pares_misma_familia": 4,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 4,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 14,
+      "total_pares_familias": 21
     },
     "f4top_ndias_solo_lit_15": {
       "nombre": "Con `F4-TOP (solo N días)` y sin `F3-MIX` (`15` filas)",
@@ -5373,7 +5627,41 @@
           "min_pares_loo_c": 15,
           "n_sobreviven_loo_c": 5
         }
-      }
+      },
+      "n_pares_interfamilia": 25,
+      "n_pares_misma_familia": 4,
+      "pares_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ],
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 4,
+      "n_sobreviven_loo_misma_familia": 2,
+      "sobreviven_loo_misma_familia": [
+        [
+          "F2-Q",
+          "F2-B"
+        ],
+        [
+          "F2-Q",
+          "F2-C"
+        ]
+      ],
+      "n_pares_familias": 14,
+      "total_pares_familias": 21
     },
     "sin_f2q_15": {
       "nombre": "Sin `F2-Q` (`15` filas, con `F3-MIX`)",
@@ -5646,7 +5934,28 @@
           "min_pares_loo_c": 13,
           "n_sobreviven_loo_c": 0
         }
-      }
+      },
+      "n_pares_interfamilia": 22,
+      "n_pares_misma_familia": 3,
+      "pares_misma_familia": [
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 0,
+      "n_sobreviven_loo_misma_familia": 0,
+      "sobreviven_loo_misma_familia": [],
+      "n_pares_familias": 15,
+      "total_pares_familias": 21
     },
     "sin_f2q_solo_lit_14": {
       "nombre": "Sin `F2-Q` y sin `F3-MIX` (`14` filas)",
@@ -5890,7 +6199,28 @@
           "min_pares_loo_c": 13,
           "n_sobreviven_loo_c": 0
         }
-      }
+      },
+      "n_pares_interfamilia": 22,
+      "n_pares_misma_familia": 3,
+      "pares_misma_familia": [
+        [
+          "F2-B",
+          "F2-C"
+        ],
+        [
+          "F4-PAL",
+          "F4-TOP"
+        ],
+        [
+          "F6-KR",
+          "F6-DZ"
+        ]
+      ],
+      "n_sobreviven_loo_interfamilia": 0,
+      "n_sobreviven_loo_misma_familia": 0,
+      "sobreviven_loo_misma_familia": [],
+      "n_pares_familias": 15,
+      "total_pares_familias": 21
     }
   },
   "sensibilidad_f3_bs": {
