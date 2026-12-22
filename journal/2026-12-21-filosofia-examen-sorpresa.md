@@ -1222,3 +1222,24 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 - **Hora de cierre F6b (Ecuador, UTC−5):** `2026-12-22 09:22`.
 - **Commits de F6b:** `7450006e` (Pasos 1–2 textuales en §20.1–20.2), `1dce98fd` (Paso 2: `FidelidadF6b.lean`, `168` teoremas), `12b4b0c0` (Paso 3: `generar_matriz_principal.py` y `matriz_principal.{json,md}`) y commit de cierre (Pasos 4, diario §20.3–20.6 y `TABLERO.md`).
 - **Estado:** F6b completada; **detenido esperando aprobación de Luis** (no se inicia **F7**).
+
+---
+
+## 21. Sesión 14 — Integración de F7 (Isabelle/HOL) y Fase F8: Clasificación `(a)/(b)/(c)`
+
+- **Fecha y hora de apertura (Ecuador, UTC−5):** `2026-12-22 14:49`.
+- **Aprobación de F6b y cierre CI:** F6b aprobada por Luis; corrida de GitHub Actions **`#51081309479`** sobre `92566d96` (**`3/3` jobs en verde**: `verificar (lean)` `40 s`, `verificar (z3)` `31 s`, `verificar (isabelle)` `10 s`).
+- **Rama y preservación:** `antigravity/examen-sorpresa` (sin `/swarm`, sin tocar `main`, `README.md`, otras carpetas, `§§1–20` ni `§11`, `textos/citas.md`, ni ninguna de las matrices `matriz_v1`, `matriz_v2`, `matriz`, `matriz_v3` y `matriz_principal`). **No se empieza el paper (F10).**
+
+### 21.1 Paso 0 — Integración de F7 (`#51109207129`) y auditoría del aviso de `KK` y `T`
+
+- **Integración limpia desde `origin/claude-code/examen-sorpresa-f7` (`d93cd39b`, sin conflictos):** `merge --no-ff` agregó **únicamente 11 archivos nuevos** bajo `problems/philosophy-surprise-exam/isabelle/` (`Nucleo.thy`, `Busqueda_Nitpick.thy`, `Semana.thy`, `Plausibilidad.thy`, `PAL.thy`, `Demostrabilidad.thy`, `Resumen.thy`, `ROOT`, `nitpick_salida.txt`, `resumen_salida.txt`) y `problems/philosophy-surprise-exam/review/f7_replica.md`.
+- **Corrida CI de F7:** GitHub Actions **`#51109207129`** (commit `02161f12`, Isabelle2026, **`3/3` jobs en verde**: `verificar (isabelle)`, `verificar (lean)`, `verificar (z3)`).
+- **Resultado replicado (`review/f7_replica.md`):** **`12/12` piezas coinciden con Lean 4** (`19` teoremas finales sin oráculos, `12` búsquedas Nitpick; sin `sorry` ni `axiomatization`). Alcances explícitos: en la pieza 9 (`F3-MIX`) se replicó el modelo y la creencia en la víspera, no las 10 pruebas `C1–C10a` una por una; en la pieza 10 (`F3-BS`) se replicó `F3KB_colapso_RM_doxastico`, no el punto fijo lineal ni `C8`/`C9` de `FidelidadF6b.lean`.
+- **Nota de independencia de F7:** ejecutada por **Claude Code**, por lo que en las piezas `4, 6, 8, 9 y 11` propuestas por Claude comprueba la lógica en otro motor, pero **no** es auditoría independiente de la idea (sigue haciendo falta revisión humana, sobre todo en `F6-KR`, pieza 8).
+- **Auditoría del aviso de F7 (`KK` en `choque_general_T` y `T` en `Abogado_intercambio_N1_KE_impide_S`):**
+  1. **Pieza 1 (`Nucleo.choque_general_T`):** *"anuncio sabido + `T` + `Obs` + `Ret` es contradictorio"* requiere además **`KK` en `w0, t = 0`** (`C1_sin_KK_no_hay_choque` en Isabelle, `NP1` 3 mundos, y `cm_sin_KK` en Lean). **Revisión de nuestros textos:** los teoremas de Lean (`Nucleo.lean:167`, `Familia2.lean:153,210`, `Familia3.lean:126`, `Bateria.lean:853,1053,1963`), `§13.2` (l. 521–524), `matriz_v1/v2` y `traduccion_operativa.md` (l. 132, 146) **sí incluyen `KK`**. Ningún texto técnico principal omite `KK`.
+  2. **Pieza 11 (`Abogado.Abogado_intercambio_N1_KE_impide_S`):** *"en `N = 1`, saber que habrá examen impide la sorpresa"* requiere además **factividad `T` en `w0, t = 0`** (`NP8`, 1 mundo, en Isabelle). **Revisión de nuestros textos:** el teorema de Lean (`Abogado.lean:136–139`), su docstring (`Abogado.lean:133–134`), la primera oración de `§19.3` (l. 1034) y la nota de `(F2-Q+, C6)` en `matriz_v3.json:2435` **sí incluyen `T`**. **Frases abreviadas detectadas donde `T` quedaba implícita (no se reescriben secciones congeladas `§§1–20`):**
+     - `§19.3` l. 1034, segunda oración: *"Es lógicamente imposible tener contenido sobre `E` y sorpresa a la vez cuando solo hay un día."* (la primera oración ya decía `con factividad local T_w0_t0`, pero la frase resumida aislada la omite).
+     - `§19.6` l. 1095 y `§20.5` l. 1195: al mencionar en una línea *"el intercambio estructural `C3 ↔ C6`"*, no repiten la condición `T_w0_t0`.
+     - **Regla fijada para F8 (`textos/clasificacion.md`), F9 (`GUIA-AUDITORIA.md`), `§21–22` y el futuro paper F10:** enunciar **siempre** `KK` (en `w0, t = 0`) junto al choque general y factividad `T` (en `w0, t = 0`) junto al intercambio `N = 1`. *(También señalar que `F2Q_coste_KE_n1` en `Familia2.lean:194` recibe `hE : M.E_exacto w0` como hipótesis explícita, la cual se obtiene de `hKE` gracias a `T_w0_t0`.)*
