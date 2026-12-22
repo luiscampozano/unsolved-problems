@@ -1354,3 +1354,33 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
   - Matrices: `matriz_principal` (`88 P / 25 FD / 26 F! / 37 FA`) y `v1/v2/matriz/v3` intactas, `100 %` teoremas presentes en `teoremas.txt`.
   - Isabelle/HOL: omitido localmente (verificado en GitHub Actions CI).
 - **Cierre:** creados `review/respuesta_auditoria.md` (una línea por `H1–H9`, más desglose `29/5` y sabotaje `B`), actualizados `GUIA-AUDITORIA.md`, `TABLERO.md` y este `§23`. Se hace *commit* y *push* para verificar la corrida CI en verde (`3/3` jobs). **Parada obligatoria antes de `F10` (no se inicia el paper).**
+
+---
+
+## 24. Sesión 16 — Fase F10: Paper ES/EN y verificación (`2026-12-22 16:26`, Ecuador, UTC−5)
+
+- **Encargo integrado:** merge *fast-forward* de `claude/encargo-paper-examen` (commit `4e86c8c9`), incorporando `review/F10-paper.md` y `review/claude_checks/sensibilidad_trivialidad.py`.
+- **Rol y límites:** Gemini (Google, en Antigravity, modo Orchestrator) coordinó, integró y ejecutó los *commits* con máximo 3 subagentes en paralelo (`A–C` en Ronda 1; `D–E` en Ronda 2; `F–G` en Ronda 3), sin `/swarm` y sin que dos subagentes editaran el mismo archivo simultáneamente. **No se publicó nada, no se reservó DOI (`DOI: pendiente` / `DOI: pending`) y no se tocó `main`, `README.md`, carpetas de otros problemas, `textos/citas.md`, `§§1–23` ni las matrices congeladas `resultados/matriz_{v1,v2,v3,principal}.{json,md}` / `matriz.{json,md}`.**
+- **Entorno LaTeX:** TeX Live 2023 + `lmodern` + `texlive-lang-spanish` + `texlive-lang-english` + `texlive-fonts-recommended` + `texlive-latex-extra` + `poppler-utils`.
+
+### 24.1 Ronda 1 — Insumos en paralelo (`139ed8ff`)
+
+- **Subagente A (`textos/clasificacion.md`):** aplicó las 4 correcciones de equidad en la discusión de sorpresa trivial (misma regla para las 6 variantes `F3-MIX, F2-Q, F2-B, F2-C, F3-WS, F6-DZ`, tabla completa de `sensibilidad_trivialidad.py`: base `12/34/7/15`, sin 6 triviales `6/7/0/5`, también sin `F4-TOP` `5/4/0/4`, también sin `F6-KR` `4/2/0/2`, encuadre estructural + réplica pro-Quine, alcance acotado a los testigos `mQ2_F9b` y `m_chow_fuerte`).
+- **Subagente B (`scripts/generar_tabla_latex.py`, `review/f10_insumos/tabla_matriz_{es,en}.tex`):** generó las tablas `16 × 11` desde `matriz_principal.json` (`88 P / 25 FD / 26 F! / 37 FA`; `P*` solo en `(F6-KR, C3)`). El coordinador detectó e hizo corregir antes del *commit* un intercambio `FD`/`F!` en el primer borrador.
+- **Subagente C (`review/f10_insumos/referencias_{es,en}.tex`, `referencias_verificacion.md`):** `33` claves `\bibitem` idénticas ES/EN (`17` fuentes directas, `15` indirectas marcadas *"Citada por medio de ..."* / *"Cited via ..."*, `1` precedente `benzmuller2014`), `27` DOIs únicos verificados, `19` URLs activas verificadas y `4` URLs muertas o con bloqueo anti-bot excluidas.
+
+### 24.2 Ronda 2 — Paper en español (`b1b028dd`)
+
+- **Subagente D:** redactó en una sola voz `problems/philosophy-surprise-exam/paper/main_es.tex` y compiló `main_es.pdf` (A4, `lmodern`, único autor: Ing. Luis Campozano, MBA, ORCID `0009-0008-4424-9090`).
+- **Subagente E:** creó el verificador reutilizable `scripts/verificar_paper.py` (`--lang es|en`, `--parity`), revisó las `10` páginas renderizadas en PNG (fuera del repo) y emitió `review/f10_revision_es.md` (*aprobado con correcciones*: `2` hallazgos `MEDIA` — cita de analogía de planta de `15` palabras y cuenta `8 → 9` obras de la Lista B omitidas en bibliografía — y `8` `BAJA`).
+- **Cierre ES (coordinador):** aplicadas todas las correcciones en `main_es.tex` (y `8 → 9` en `referencias_verificacion.md` l. 73), recompilado `main_es.pdf` (2 pasadas), copiado byte a byte a `Campozano_2026_Examen_Sorpresa_formalizado_ES.pdf` (**`10` pp. A4**, `0` errores/advertencias/Overfull/Underfull, `35` fuentes, `0` Type 3). `verificar_paper.py --lang es`: **`8/8 PASS`** (`66` teoremas Lean únicos válidos, `176/176` casillas `88/25/26/37`, `33` `\bibitem` `0` indefinidas/`0` sin citar, `13` citas `< 15` palabras). Páginas modificadas (`1, 4, 6, 8`) inspeccionadas visualmente.
+
+### 24.3 Ronda 3 — Paper en inglés y paridad ES↔EN
+
+- **Subagente F:** redactó `problems/philosophy-surprise-exam/paper/main.tex` y compiló `main.pdf`.
+- **Subagente G:** revisó las páginas PNG renderizadas y la paridad semántica/numérica ES↔EN, emitiendo `review/f10_revision_en.md` (*approved with minor observations*: `0` errores bloqueantes, factuales o de paridad; `4` ajustes menores y pulidos de prosa/espaciado).
+- **Cierre EN (coordinador):** aplicados los ajustes de `main.tex` (resumen, notas de tabla, `\pagebreak` para mantener `F1–F7` juntas, alineación `L{7.3cm}...L{1.7cm}` en Tabla 3, redacción en §§7–10 y espaciado bibliográfico `\itemsep 1.5pt` / `\baselineskip 10.8pt`), recompilado `main.pdf` (2 pasadas), copiado byte a byte a `Campozano_2026_Surprise_Exam_formalized_EN.pdf` (**`11` pp. A4**, `596827` bytes, `0` errores/advertencias/Overfull/Underfull, `35` fuentes, `0` Type 3).
+- **Verificación automática:** `verificar_paper.py --lang es` (`8/8 PASS`) y `verificar_paper.py --lang en --parity` (`8/8 PASS`, `11` citas `< 15` palabras) + **paridad exacta ES↔EN** (`66` teoremas Lean, `33` `\bibitem`, matriz `16 × 11` y `14` marcadores numéricos clave).
+- **Revisión visual:** inspeccionadas las **`11` páginas** renderizadas de `main.pdf` en PNG (fuera del repo, en `scratch/pdf_en/`): páginas equilibradas (`F1–F7` juntas en p. 6; Tabla 2 en p. 5; Tabla 3 en p. 7; Tabla 4 en p. 8; bibliografía en pp. 9–11 con p. 11 ~55 % llena, sin líneas huérfanas).
+- **Nota sobre etiqueta de modelo en §9:** el texto indica `Gemini (Google, en Antigravity, modo Orchestrator)` / `Gemini (Google, in Antigravity, Orchestrator mode)` por si Luis desea precisar una versión comercial de la interfaz antes de publicar.
+- **Estado:** F10 completada; **detenido esperando revisión y aprobación de Luis** (no se publica, no se reserva DOI y no se toca `main`).
