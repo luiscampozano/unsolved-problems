@@ -3,7 +3,7 @@ Definición propia (sin leer el generador): una variante es consistente si su C1
 Dos variantes consistentes i, j son estrictamente incomparables si existe una prueba donde i pasa y
 j falla (FD o F!), y otra donde j pasa e i falla. FA no cuenta como fallo ni como pase."""
 import json, itertools, os, sys
-BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'problems', 'philosophy-surprise-exam')
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 d = json.load(open(os.path.join(BASE, 'resultados', 'matriz_principal.json')))
 M = d['matriz']; fam = {v['id']: v['familia'] for v in d['variantes']}
 CS = ['C1','C2','C3','C4','C5','C6','C7','C8','C9','C10a','C10b']
