@@ -3,3 +3,4 @@ session SurpriseExam = HOL +
   theories
     Nucleo
     Busqueda_Nitpick
+    Semana
