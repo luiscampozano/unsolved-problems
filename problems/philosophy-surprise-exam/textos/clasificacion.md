@@ -1,7 +1,7 @@
 # F8 — Clasificación `(a)`, `(b)` o `(c)`: **INTERPRETACIÓN**, separada de lo probado
 
 - **Fecha (Ecuador, UTC−5):** `2026-12-22`.
-- **Base probada por máquina (NO se modifica aquí):** `lean/` (`168/168` teoremas en Lean 4 `v4.33.1`, sin `sorry`, sin `native_decide`, solo axiomas estándar), `z3/nucleo_mus.py` (`Z3 5.4.1`, `N = 1, 2, 3`), `isabelle/` (`12/12` piezas replicadas por Claude Code en Isabelle2026, `19` teoremas finales sin oráculos, `12` búsquedas Nitpick, corrida CI `#51109207129`, ver `review/f7_replica.md`) y `resultados/matriz_principal.{json,md}` (`16 × 11 = 176` casillas, `88 P / 25 FD / 26 F! / 37 FA`, `0` casillas `ARGUMENTO`; tras `H2`/`H4` en `F9b`).
+- **Base probada por máquina (NO se modifica aquí):** `lean/` (`177/177` teoremas en Lean 4 `v4.33.1`, sin `sorry`, sin `native_decide`, solo axiomas estándar), `z3/nucleo_mus.py` (`Z3 5.4.1`, `N = 1, 2, 3`), `isabelle/` (`12/12` piezas replicadas por Claude Code en Isabelle2026, `19` teoremas finales sin oráculos, `12` búsquedas Nitpick, corrida CI `#51109207129`, ver `review/f7_replica.md`) y `resultados/matriz_principal.{json,md}` (`16 × 11 = 176` casillas, `88 P / 25 FD / 26 F! / 37 FA`, `0` casillas `ARGUMENTO`; tras `H2`/`H4` en `F9b`).
 - **Naturaleza de este documento:** **toda clasificación `(a)/(b)/(c)` es interpretación filosófica**, separada de lo que demuestran las máquinas. Ninguna frase de clasificación es un teorema; cada afirmación remite al teorema o dato exacto en que se apoya.
 - **Regla de precisión heredada del aviso de F7:** cada vez que se enuncie el choque general se incluye explícitamente **`KK` en `w0, t = 0`**; cada vez que se enuncie el intercambio de `N = 1` se incluye explícitamente **factividad `T` en `w0, t = 0`**.
 
@@ -73,6 +73,7 @@ El texto congelado de `§11.5` (Nivel 2) dice literalmente:
   2. La víspera del último día el alumno ya **cree** que el examen será mañana (`B_{N−1} E_{N−1}`, `Abogado.Abogado_F3KBplus_exploratorio_cree_ultimo`; Isabelle `P9_F3MIX_vispera`).
   3. Si la sorpresa se mide con creencia `B` en lugar de conocimiento `K`, **todo `ModeloPlaus` colapsa** (`Familia3.F3KB_colapso_RM_doxastico`, sin hipótesis `hD`; Isabelle `P10_F3BS_colapso`) y `m_BS_lineal N` obliga a `K ¬S_B` (`FidelidadF6b.F3BS_punto_fijo_lineal`, `F3BS_C8_colapso_doxastico`, `F3BS_C9_condicional_colapso`).
   4. A nivel de atribución: **en la literatura que pudimos consultar, no encontramos ningún autor publicado que proponga `F3-MIX`** (ver §4).
+  5. **Mezcla de modelos testigo (`H7`, `F9b`):** en `matriz_principal`, `F3-MIX` usa `m_F3KB_dos_niveles N` para `C1–C6` y `C10a`, `Fin N` para `C7`, un modelo de 2 agentes para `C8` y `m_F3KB_derrota N` para `C9` (tabla completa `16 × 11` en [`resultados/testigos_por_casilla.md`](../resultados/testigos_por_casilla.md)). El teorema `DiagnosticoF9b.DiagF9b_F3MIX_derrota_C1_a_C5` confirma que `m_F3KB_derrota N` **sí pasa `C1–C5` y `C9` para todo `N ≥ 2`** (sin creer `E_{N−1}` en la víspera), pero **falla `C6` (`N = 1`)**, **falla `Ret_B`** y conserva `S_K` trivial.
 
 ---
 

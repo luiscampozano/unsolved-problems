@@ -204,4 +204,85 @@ theorem DiagF9b_F6DZ_mS5R_S_trivial_en_dias (N : Nat) (_hN : 0 < N) (d : Fin N) 
   have := d.isLt
   omega
 
+/--
+`H7` (`F9b`): prueba en Lean 4 si un único testigo (`m_F3KB_derrota N`, `∀ N ≥ 2`)
+pasa `C1–C5` además de `C9`.
+- **SÍ pasa `C1`, `C2`, `C3`, `C4` (sobre `K`) y `C5`** para todo `N ≥ 2` (y pierde la
+  creencia `B_{N−1} E_{N−1}` en la víspera del último día).
+- **NO pasa `C6` (`N = 1`):** para `N = 1` el orden es plano (`rank = 1`) y `¬B_0 Anuncio_K`.
+- **NO pasa `Ret_B`:** `¬(m_F3KB_derrota N).aModeloB.Ret_global` para todo `N ≥ 2`.
+- *(Además, `S_K` sigue siendo trivial en `m_F3KB_derrota N` por `DiagF9b_F3MIX_anuncioK_es_E_exacto`.)*
+-/
+theorem DiagF9b_F3MIX_derrota_C1_a_C5 (N : Nat) (hN2 : 2 ≤ N) :
+    let hN : 0 < N := by omega
+    let M := m_F3KB_derrota N
+    let dlast : Fin N := ⟨N - 1, by omega⟩
+    let wlast : Fin (N + 1) := ⟨N - 1, by omega⟩
+    (∀ d : Fin N,
+      let wd : Fin (N + 1) := ⟨d.val, by omega⟩
+      M.aModeloK.E_exacto wd ∧ M.aModeloK.S wd ∧ M.aModeloB.K ⟨0, hN⟩ M.aModeloK.Anuncio wd) ∧
+    (∀ w : Fin (N + 1),
+      M.R_B ⟨0, hN⟩ w ⟨0, by omega⟩ ∧ ¬ M.R_B ⟨0, hN⟩ w ⟨N, Nat.lt_succ_self N⟩) ∧
+    (M.aModeloK.T_global ∧ M.aModeloK.KK_global ∧ M.aModeloK.Obs_global ∧ M.aModeloK.Ret_global) ∧
+    (∀ d : Fin N,
+      let wd : Fin (N + 1) := ⟨d.val, by omega⟩
+      M.aModeloB.K ⟨0, hN⟩ (M.aModeloB.K ⟨0, hN⟩ M.aModeloK.Anuncio) wd) ∧
+    ¬ M.aModeloB.K dlast (M.E dlast) wlast ∧
+    ¬ (m_F3KB_derrota 1).aModeloB.K ⟨0, by decide⟩ (m_F3KB_derrota 1).aModeloK.Anuncio ⟨0, by decide⟩ ∧
+    ¬ M.aModeloB.Ret_global := by
+  intro hN M dlast wlast
+  have hEx_of_lt : ∀ v : Fin (N + 1), v.val < N → M.aModeloK.E_exacto v := fun v hv =>
+    ⟨⟨⟨v.val, hv⟩, rfl⟩, fun _ _ h1 h2 => Fin.ext (h1.symm.trans h2)⟩
+  have hS_of_lt : ∀ v : Fin (N + 1), v.val < N → M.aModeloK.S v := fun v hv =>
+    DiagF9b_F3MIX_S_K_trivial M ⟨N, Nat.lt_succ_self N⟩
+      (fun j hj => by have : N = j.val := hj; have := j.isLt; omega)
+      v (hEx_of_lt v hv).2
+  have hB0_anuncio : ∀ w : Fin (N + 1), M.aModeloB.K ⟨0, hN⟩ M.aModeloK.Anuncio w := by
+    intro w v hv
+    let w0 : Fin (N + 1) := ⟨0, by omega⟩
+    have hle : M.rank v ≤ M.rank w0 := hv.2 w0 (fun _ hj => False.elim (Nat.not_lt_zero _ hj))
+    dsimp [M, m_F3KB_derrota] at hle
+    have h0lt : w0.val < N - 1 := by change 0 < N - 1; omega
+    simp only [h0lt, ↓reduceIte] at hle
+    have hvlt : v.val < N - 1 := by
+      by_cases h : v.val < N - 1
+      · exact h
+      · simp only [h, ↓reduceIte] at hle; omega
+    have hvN : v.val < N := by omega
+    exact ⟨hEx_of_lt v hvN, hS_of_lt v hvN⟩
+  have hK_props := F3KB_K_es_S5_Obs_Ret M
+  have hder := F3KB_modelo_derrota N hN2
+  have hnoRetB := (Bateria_F3KB_C10a_retencion_y_derrota).2 N hN2
+  refine ⟨?_, ?_, ?_, ?_, hder.2.2.2.2.2, ?_, hnoRetB⟩
+  · intro d
+    exact ⟨hEx_of_lt ⟨d.val, by omega⟩ d.isLt, hS_of_lt ⟨d.val, by omega⟩ d.isLt, hB0_anuncio ⟨d.val, by omega⟩⟩
+  · intro w
+    constructor
+    · refine ⟨fun _ hj => False.elim (Nat.not_lt_zero _ hj), fun u _ => ?_⟩
+      dsimp [M, m_F3KB_derrota]
+      have h0lt : (0 : Nat) < N - 1 := by omega
+      simp only [h0lt, ↓reduceIte]
+      exact Nat.zero_le _
+    · intro hR
+      have hle : M.rank ⟨N, Nat.lt_succ_self N⟩ ≤ M.rank ⟨0, by omega⟩ :=
+        hR.2 ⟨0, by omega⟩ (fun _ hj => False.elim (Nat.not_lt_zero _ hj))
+      dsimp [M, m_F3KB_derrota] at hle
+      have h0lt : (0 : Nat) < N - 1 := by omega
+      have hnot : ¬ (N < N - 1) := by omega
+      simp only [h0lt, hnot, ↓reduceIte] at hle
+      omega
+  · rcases hK_props with ⟨hT, _, _, hKK, hObs, hRet⟩
+    exact ⟨hT, hKK, hObs, hRet⟩
+  · intro d wd v _ u hu
+    exact hB0_anuncio v u hu
+  · intro hB1
+    have hR : (m_F3KB_derrota 1).R_B ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ :=
+      ⟨fun _ hj => False.elim (Nat.not_lt_zero _ hj), fun u _ => by
+        change (if (1 : Nat) < 1 - 1 then 0 else 1) ≤ (if u.val < 1 - 1 then 0 else 1)
+        exact Nat.le_refl 1⟩
+    obtain ⟨⟨⟨d, hd⟩, _⟩, _⟩ := hB1 ⟨1, by decide⟩ hR
+    have : (1 : Nat) = d.val := hd
+    have := d.isLt
+    omega
+
 end SurpriseExam.DiagnosticoF9b

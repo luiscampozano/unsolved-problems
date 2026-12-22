@@ -4,7 +4,7 @@
 - **Regla anti-sesgo (por qué esta es la matriz principal):** `resultados/traduccion_operativa.md` (congelada **antes** de asignar veredictos, línea 71) evalúa `C4` de `M1-Plaus` sobre `K` (`S5`). El cambio a `B` (`KD45`) en `v2` se decidió *después* de ver `v1` y fue propuesto por la sesión coordinadora (Claude). Por tanto:
   - **`matriz_principal.{json,md}`** es **`v1` corregida solo en errores objetivos**: `(F1-KM-D5, C4) = FD`, separación de filas fusionadas (`F1-KM → D3/D5`, `F2-BC → F2-B/F2-C`), corrección de atribución de F6b y desviación fechada de F9b (`2026-12-22`: `H2`, `H3`, `H4` más notas `H5`, `H6` y tabla `H8`).
   - **`matriz_v2.{json,md}`** (vara `B` post-hoc en `C4`) y **`matriz_v3.{json,md}`** (abogado del diablo `+` y `CARTERA SOLO '+'`) se conservan intactas como **análisis de sensibilidad secundarios**.
-- **Teoremas verificados en Lean 4:** `176/176` (`lean/teoremas.txt`).
+- **Teoremas verificados en Lean 4:** `177/177` (`lean/teoremas.txt`).
 - **Leyenda:** `P` = `PASA`, `FD` = `FALLO POR DISEÑO`, `F!` = `FALLO DESCUBIERTO`, `FA` = `FUERA DE ALCANCE`, `P*` = `PASA` con columna aparte `Condición: PASA CONDICIONADO` (`(F6-KR, C3)`).
 - **Totales globales (`16 × 11 = 176` casillas):** **`88 P / 25 FD / 26 F! / 37 FA`** (`LEAN`: `114`, `LEAN+TEXTO`: `25`, `TEXTO`: `37`, `ARGUMENTO`: `0`).
 
