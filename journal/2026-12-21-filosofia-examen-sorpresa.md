@@ -1315,3 +1315,42 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
 - **Interpretado / pendiente de revisión humana:** clasificación `(a)/(b)/(c)` de `textos/clasificacion.md`, fidelidad de las `23` fuentes `INDIRECTA`, auditoría semántica humana (`S8–S10`) y revisión humana externa de las piezas propuestas por Claude (especialmente `F6-KR`).
 - **Commits de la Sesión 14:** merge F7 + `11e66a34` (Paso 0: tablero F6b/F7 y auditoría aviso `KK`/`T`), `fd8d0914` (Paso 1/F8: `textos/clasificacion.md` y `§21.2–21.6`), `3a7197a6` (Paso 2/F9: `reproducir.sh` y `GUIA-AUDITORIA.md`) y commit de cierre (`§22` y `TABLERO.md`).
 - **Estado:** F8 y F9 completadas; **detenido esperando aprobación de Luis antes de la auditoría independiente y F10 (no se empieza el paper)**.
+
+---
+
+## 23. Sesión 15 — Fase F9b: Correcciones tras la auditoría independiente (`2026-12-22 15:37`, Ecuador, UTC−5)
+
+- **Auditoría recibida:** Claude Opus 5.5 (`claude/correcciones-examen-sorpresa`, commit `3da2803a`, integrado en `395f6dae`). Veredicto: **`CORRECTO CON OBSERVACIONES`** (`review/claude_review.md` y `review/F9b-correcciones.md`, `7` archivos nuevos bajo `review/`).
+- **Reglas respetadas:** `§§1–22` (incluido `§11`), `textos/citas.md`, `main`, `README.md`, carpetas de otros problemas y `resultados/matriz_{v1,v2,v3}.{json,md}` / `resultados/matriz.{json,md}` **no fueron modificados**. No se inició el paper (`F10`).
+
+### 23.1 Commits realizados (uno por tarea, con *push* inmediato)
+
+- **Merge inicial:** `395f6dae` (`3da2803a` → `antigravity/examen-sorpresa`).
+- **Tarea A (`3fdd3083`) — Diagnóstico de sorpresa trivial (`H1`):** creado `lean/SurpriseExam/DiagnosticoF9b.lean` (`+8` teoremas: `DiagF9b_F3MIX_S_K_trivial`, `DiagF9b_F3MIX_anuncioK_es_E_exacto`, `DiagF9b_F2Q_S_trivial`, `DiagF9b_F2Q_mQ2_reduce`, `DiagF9b_m_semana_S_trivial`, `DiagF9b_m_chow_fuerte_S_trivial`, `DiagF9b_F5KK_m_margen_S_puede_fallar`, `DiagF9b_F6DZ_mS5R_S_trivial_en_dias`) y `resultados/diagnostico_sorpresa_trivial.md` (`16` variantes). Diagnóstico **posterior** (no es prueba `C` nueva). Hallazgo común: la accesibilidad persistente de un mundo sin examen (`wnone` / `none_run`) vuelve automáticamente verdadera la sorpresa epistémica en los testigos de `F3-MIX`, `F2-Q`, `F2-B`, `F3-WS` y `F6-DZ` (más `m_chow_fuerte` en `F2-C`).
+- **Tarea B (`b78c1723`) — Requalificación de `F3-MIX` (`H1`):** en `textos/clasificacion.md` (`§2.1`, `§2.3`, `§3.1(3)`, `§5.3–5.4` y punto más débil) y `GUIA-AUDITORIA.md` (afirmación 8), se conserva la fila literal pero se declara que `F3-MIX` cumple solo la **letra** de `§11.5 (a)` y **no cuenta como solución sustantiva ni como `"(a)"` real**.
+- **Tarea C (`eeaf901d`) — Alcance de `(F2-Q, C3)` (`H6`) y `mQ2_F9b`:** mantenido `F!` (regla congelada `traduccion_operativa.md`, l. 58, que nombra `m_F2Q N`). Junto a cada mención de los `7` (`5` interfam.) pares LOO se advierte que **bajan a `0`** si esa casilla pasa a `FA` o `PASA`. La conclusión `(c)` se apoya en los `29` pares entre familias distintas (`34` totales) y `15/21` familias, **no** en los `7` LOO. Documentado qué prueba `DiagF9b_F2Q_mQ2_reduce` (descarta el día `1` con `¬S 1` bajo `S5 + Obs + Ret` sin `K_0 Anuncio`) y qué **no** prueba (mantiene `R 0 0 2` y falla `K_0 E`).
+- **Tarea D (`5c13a2ef`) — Desviación fechada en `matriz_principal` (`2026-12-22`, `H2–H6, H8`):**
+  - **`H2` (`F3-WS / C10a`):** `F! → FD` (`LEAN+TEXTO`), con citas verificadas de Wright & Sudbury (1977, pp. 53, 56 sobre `d(iv)`) y Kripke (2011, pp. 35–38 sobre premisa `(9)`).
+  - **`H3` (`F2-B / C10a`):** mantiene `F!`, sustituye la cita con `T` por `SurpriseExam.Nucleo.choque_general_D` (acorde con `KD4` de Binkley).
+  - **`H4` (`F3-BS / C10a`):** `F! → FA` (`TEXTO`), misma regla de no duplicación que `F4-PAL / C10a` (`traduccion_operativa.md` l. 169: evita duplicar `C1 = FD`).
+  - **`H5` (`F3-BS / C3`):** mantiene `P`, declara explícitamente que `F3-BS` es posterior al congelamiento de `traduccion_operativa.md` y añade sensibilidad `C3 = FD`.
+  - **`H6` (`F2-Q / C3`):** mantiene `F!` acotado a `m_F2Q N` con `DiagF9b_F2Q_mQ2_reduce`.
+  - **`H8`:** sin cambios de casillas; añadida `§7. Sensibilidad a hallazgos de auditoría (H2–H8)` en `scripts/generar_matriz_principal.py` → `resultados/matriz_principal.{json,md}`, idéntica a `review/claude_checks/sensibilidad_hallazgos.py` (`H5+H8` → `34/7/15`, `+ F6-KR/C4=FA` → `30/6/15`, `F2-Q/C3=FA` → `32/0/15`, `F2-Q/C3=PASA` → `33/0/15`).
+  - Nuevos totales globales de `matriz_principal` (`16 × 11 = 176`): **`88 P / 25 FD / 26 F! / 37 FA`** (`LEAN`: `114`, `LEAN+TEXTO`: `25`, `TEXTO`: `37`, `ARGUMENTO`: `0`).
+- **Tarea E (`02e8e05a`) — Modelos testigo (`H7`):** añadido `DiagnosticoF9b.DiagF9b_F3MIX_derrota_C1_a_C5` (`∀ N ≥ 2`, elevando `lean/teoremas.txt` de `176` a **`177`** teoremas; solo axiomas estándar `[propext, Classical.choice, Quot.sound]`), y creada la tabla `16 × 11` en `resultados/testigos_por_casilla.md`. Resultado: `m_F3KB_derrota N` **sí** pasa `C1–C5` y `C9` para todo `N ≥ 2` (sin `B_{N−1} E_{N−1}`), pero **falla `C6` (`N = 1`)**, **falla `Ret_B`** y mantiene `S_K` trivial.
+- **Tarea F (`91426df7`) — Desglose de pares:** `scripts/generar_matriz_principal.py` y `textos/clasificacion.md §2.1–2.3` ahora reportan ambos conteos: `34` pares totales = **`29` entre familias distintas + `5` intra-familia** (`F2-Q vs F2-B`, `F2-Q vs F2-C`, `F2-B vs F2-C`, `F4-PAL vs F4-TOP`, `F6-KR vs F6-DZ`); `7` LOO totales = **`5` entre familias distintas + `2` intra-familia** (`F2-Q vs F2-B`, `F2-Q vs F2-C`). Contraste exacto con `review/claude_checks/recalculo_pares.py`. Corregidos además los conteos `F3-WS` (`1 FD, 2 F!`) y `F3-BS` (`5 FD, 2 F!`) en `§4` de `matriz_principal.md`.
+- **Tarea G (`307ed5ca`) — Textos (`H9` y `F6-KR`):**
+  - Suavizada la frase sobre Breitner (2016) en `clasificacion.md §1` y `GUIA-AUDITORIA.md` (afirmación 3): teoría `HF` de Paulson (`Gödel I`), no `HBL` abstracto, demostraciones ocultas (`hproof`) en `outline.pdf` (lemas 7–13 solo muestran `PfP` sobre teoremas).
+  - **Re-verificada la nota 5 de Marcoci (2010), p. 42 impresa = p. 43 del PDF** vía Wayback Machine (`MoL-2010-18.text.pdf#page=43`, confirmada visualmente): *"Remark that here believe is not a regular Kripke modality, but a modality defined in terms of the maximal worlds in a plausibility ordering. Compare to Gerbrandy who takes 'surprise' to be a K45 (Kripke) modality."* Coincide literalmente con `§20.1` (y p. 51 = p. 52 del PDF fue verificada también por Opus 5.5).
+  - Reformulada `F6-KR` en `clasificacion.md §2.4` y `GUIA-AUDITORIA.md` (afirmación 5, `§4(1)`) como **premisa implícita en Kritchman y Raz (2010, p. 7) hecha explícita en nuestra formalización GL**, nunca como error suyo.
+- **Tarea H (`a24a336a`) — Huella `#check` cerrando el sabotaje `B`:** creado `scripts/generar_enunciados.py` (`--write`/`--check` vía `lake env lean --stdin`), generada `lean/enunciados.txt` (`177` líneas) e integrada en `reproducir.sh`. Repetido el sabotaje `B` localmente (sin subirlo): al añadir `(hFalso : False)` a `Bateria_F2Q_C3_mF2Q_no_reduce`, `generar_enunciados.py --check` falló con **`rc = 1`** y diff exacto (`False →`); tras revertir y recompilar, volvió a `OK: 177/177` (`rc = 0`).
+
+### 23.2 Reproducción desde cero (`./reproducir.sh`) y cierre
+
+- **Ejecución de `./reproducir.sh` desde cero (commit `a24a336a`, `rc = 0`, `30.591 s`):**
+  - Z3: `14/14` cross-check OK, `nucleo_mus.json` matemáticamente idéntico a `HEAD` (`14.149 s`).
+  - Lean 4: `lake clean && lake build` (`19 jobs`), **`177/177`** teoremas sin `sorry`/`native_decide`, solo axiomas estándar (`8` `F7-RAM` sin `Classical.choice`).
+  - Huella `#check`: **`177/177`** enunciados coinciden exactamente con `lean/enunciados.txt`.
+  - Matrices: `matriz_principal` (`88 P / 25 FD / 26 F! / 37 FA`) y `v1/v2/matriz/v3` intactas, `100 %` teoremas presentes en `teoremas.txt`.
+  - Isabelle/HOL: omitido localmente (verificado en GitHub Actions CI).
+- **Cierre:** creados `review/respuesta_auditoria.md` (una línea por `H1–H9`, más desglose `29/5` y sabotaje `B`), actualizados `GUIA-AUDITORIA.md`, `TABLERO.md` y este `§23`. Se hace *commit* y *push* para verificar la corrida CI en verde (`3/3` jobs). **Parada obligatoria antes de `F10` (no se inicia el paper).**

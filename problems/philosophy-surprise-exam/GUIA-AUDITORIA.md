@@ -14,20 +14,22 @@ Requisitos locales: `elan` (Lean 4 `v4.33.1`) y Python 3 con `z3-solver==5.4.1.0
 
 Qué verifica `./reproducir.sh`:
 1. Corre `z3/humo.py` y `z3/nucleo_mus.py` desde cero y compara `resultados/nucleo_mus.json` contra `HEAD` en todos los campos matemáticos (ignorando solo `meta.tiempo_total_s`).
-2. Ejecuta `lake clean && lake build` en `lean/`, prohíbe `sorry`, `sorryAx` y `native_decide`, revisa `#print axioms` multilínea de los **`168/168`** teoremas de `lean/teoremas.txt` (solo `{propext, Classical.choice, Quot.sound}`), y confirma que los **`8` teoremas constructivos de `F7-RAM`** siguen sin `Classical.choice`.
+2. Ejecuta `lake clean && lake build` en `lean/`, prohíbe `sorry`, `sorryAx` y `native_decide`, revisa `#print axioms` multilínea de los **`177/177`** teoremas de `lean/teoremas.txt` (solo `{propext, Classical.choice, Quot.sound}`), confirma que los **`8` teoremas constructivos de `F7-RAM`** siguen sin `Classical.choice`, y ejecuta `python3 -I scripts/generar_enunciados.py --check` contra **`lean/enunciados.txt`** (`177/177` huellas `#check`, cierra el sabotaje `B`).
 3. Regenera `resultados/matriz_principal.{json,md}`, comprueba cero diferencias byte a byte en `matriz_principal`, `matriz_v1`, `matriz_v2`, `matriz` y `matriz_v3`, y confirma que el `100 %` de los teoremas citados en las cuatro matrices existe en `lean/teoremas.txt`.
 4. Si Isabelle está instalado localmente, compila `isabelle/` y comprueba la salida de Nitpick.
+
+*(Documentos añadidos tras la auditoría `F9b`: [`review/respuesta_auditoria.md`](review/respuesta_auditoria.md), [`resultados/diagnostico_sorpresa_trivial.md`](resultados/diagnostico_sorpresa_trivial.md) y [`resultados/testigos_por_casilla.md`](resultados/testigos_por_casilla.md).)*
 
 ---
 
 ## 2. Orden recomendado de auditoría (6 pasos)
 
-1. **Reproducir y revisar axiomas:** correr `./reproducir.sh`, comprobar `0` `sorry`/`native_decide`, `168/168` teoremas en Lean y revisar `isabelle/resumen_salida.txt` y `isabelle/nitpick_salida.txt`.
+1. **Reproducir y revisar axiomas y enunciados:** correr `./reproducir.sh`, comprobar `0` `sorry`/`native_decide`, `177/177` teoremas y huellas `#check` en Lean y revisar `isabelle/resumen_salida.txt` y `isabelle/nitpick_salida.txt`.
 2. **Auditar semánticamente las 10 afirmaciones clave (§3):** comprobar que el enunciado de cada teorema Lean (y su réplica Isabelle) respalda realmente la columna `veredicto` de `resultados/matriz_principal.json` *(cubre el punto ciego **`S8`** de §5)*.
 3. **Auditar fidelidad textual y citas `FD`:** contrastar cada cita `cita_diseno` y las fórmulas de `textos/citas.md` (más §20.1 del diario para Marcoci 2010 cap. 3, Baltag 2009 y Kripke 2011) contra los textos originales *(cubre el punto ciego **`S9`** de §5)*.
 4. **Verificar que la prosa no omita hipótesis necesarias:** revisar que todo enunciado del choque general incluya **`KK` en `w0, t = 0`** y todo enunciado del intercambio `N = 1` incluya **factividad `T` en `w0, t = 0`** *(aviso de F7 y punto ciego **`S10`** de §5)*.
 5. **Revisar las piezas propuestas por Claude (§4):** señalar qué resultados requieren **revisión humana externa** (especialmente `F6-KR`, pieza 5 de la tabla).
-6. **Evaluar la interpretación `textos/clasificacion.md` y el peso de las fuentes no leídas (§6):** verificar la separación probado vs. interpretado, la colisión `(a) + (c)` de `§11.5`, los dos cortes (`15` publicadas vs. `16` con `F3-MIX`), la discusión `¬K` vs. `¬B` y la redacción *"no encontramos"*.
+6. **Evaluar la interpretación `textos/clasificacion.md` y el peso de las fuentes no leídas (§6):** verificar la separación probado vs. interpretado, la requalificación de `F3-MIX` (`H1`), el alcance de `(F2-Q, C3)` (`H6`), el desglose `34/7` vs. `29/5`, los dos cortes (`15` publicadas vs. `16` con `F3-MIX`), la discusión `¬K` vs. `¬B` y la redacción *"no encontramos"*.
 
 ---
 
@@ -75,6 +77,7 @@ Cada sabotaje se aplicó **uno por vez**, se verificó localmente y se revirtió
 | `S8` | Cambiar `(F3-BS, C8)` de `F!` a `P` manteniendo el teorema real que prueba lo contrario (`F3BS_C8_colapso_doxastico`) | `scripts/generar_matriz_principal.py` | `rc = 0`; `matriz_principal.json` cambia silenciosamente (`F3-BS`: `2/5/3/1 → 3/5/2/1`) | **NO detectado** *(punto ciego semántico: el script solo valida existencia del nombre en `teoremas.txt`, no que el enunciado pruebe `P` vs. `F!`)* |
 | `S9` | Sustituir `cita_diseno` de `(F3-BS, C1)` por `"Autor Inventado (1999), p. 42."` | `scripts/generar_matriz_principal.py` | `rc = 0`; aceptada por la regex de formato | **NO detectado** *(punto ciego bibliográfico: exige auditoría humana contra los PDFs)* |
 | `S10` | Omitir mención de `KK` en una frase de prosa de Nivel 1 | `textos/clasificacion.md` | `lake build` `rc = 0` y `generar_matriz_principal.py` `rc = 0` | **NO detectado** *(punto ciego de prosa: mismo tipo que el aviso real de F7)* |
+| `SB` | **Sabotaje `B` (auditoría Opus 5.5, §8):** añadir `(hFalso : False)` a `Bateria_F2Q_C3_mF2Q_no_reduce` | `lean/SurpriseExam/Bateria.lean` | Antes de F9b: `NO detectado`. En F9b: `python3 -I scripts/generar_enunciados.py --check` falla con **`rc = 1`** y diff exacto mostrando `False →` | **Cerrado en F9b** *(huella `#check` en `lean/enunciados.txt`, integrada en `reproducir.sh`)* |
 
 *(Nota sobre `S8`: `reproducir.sh` detecta cambios posteriores respecto a `HEAD`, pero no un error semántico ya cometido al escribir la fila original del script. Por eso el paso 2 de auditoría humana/externa de §2 es obligatorio.)*
 
