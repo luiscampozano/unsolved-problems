@@ -715,3 +715,111 @@ Cotejo fórmula a fórmula con `surprise-test.pdf` (pp. 290–295):
   - `[propext, Quot.sound]` (`12`): `choque_n1_T`, `cm_sin_Obs`, `cm_regimen_local`, `cm_sin_KK`, `cm_n1_M3_Cierre_D_E_KAnuncio`, `cm_n1_M2_Cierre_D_S_KAnuncio`, `F2Q_modelo_S5`, `F2Q_coste_KE_ultimo_dia`, `F2Q_coste_KE_n1`, `F3WS_perdida_conocimiento_ultimo_dia`, `F3WS_coste_n1_C6`, `F1_diagonal_instancia_sintactica`.
   - `[propext, Classical.choice, Quot.sound]` (`56`): los `56` teoremas restantes.
 - **Parada obligatoria:** F4b completada; esperando aprobación de Luis para iniciar **F4c (`F4-TOP`, `F5-KK`, `F6-DZ` y `F7-RAM`; `F5-NC` solo en apéndice)**.
+
+---
+
+## 16. Sesión 9 — Fase F4c: `F6-DZ`, `F5-KK`, `F4-TOP`, `F7-RAM` y apéndice `F5-NC`
+
+- **Fecha y hora de cierre local (Ecuador, UTC−5):** `2026-12-21 23:41`.
+- **Rama:** `antigravity/examen-sorpresa` (sin tocar `main`, otras carpetas ni `README.md`; sin `/swarm`).
+- **Alcance:** cierre CI de F4b + Paso 0 (correcciones fechadas de atribución y novedad de `H1b`) + Pasos 1–4 en Lean 4 sin Mathlib (`Familia6DZ.lean`, `Familia5KK.lean`, `Familia4TOP.lean`, `Familia7RAM.lean`) + Paso 5 (nota de apéndice para `F5-NC`).
+
+### 16.1 Cierre CI de F4b
+
+- Commit `262c691d` (`F4b`), corrida GitHub Actions **`#50969988364`** (`3/3` jobs en verde):
+  - `verificar (lean)`: `28 s`
+  - `verificar (z3)`: `23 s`
+  - `verificar (isabelle)`: `9 s`
+
+### 16.2 Paso 0 — Correcciones de atribución y novedad de `H1b` (commit `86c797a4`)
+
+- Correcciones fechadas (`2026-12-21`) en `Familia1.lean`, `Familia2.lean`, `Familia3.lean`, `F6KR.lean`, `z3/nucleo_mus.py` y §§15.1, 15.3 y 15.6 de este diario (sin alterar §§1–14): donde decía *"conjetura de Luis"* se sustituyó por *"propuesta por la sesión coordinadora (Claude) y aprobada por Luis"* para `m_semana`, la eliminación de `hD`, la conjetura `R1` de `H1b` y el contramodelo candidato de `F6-KR`.
+- Nota de independencia añadida en cabecera de `problems/philosophy-surprise-exam/TABLERO.md`: *"Claude propuso estas piezas; su auditoría por Claude no es independiente en ellas. Declararlo en el paper y buscar revisión humana de `F6-KR`"*.
+- **Precisión sobre la novedad de `H1b`:** Breitner (2016) ya usa únicamente `R1` en el caso de 2 días; lo que agrega esta formalización es la generalización a todo `N ≥ 1` y los contramodelos de minimalidad (`F1FB_contramodelo_sin_diagonal`, `F1FB_contramodelo_sin_R1`).
+- Regeneración de `resultados/nucleo_mus.{json,md}` desde `z3/nucleo_mus.py`: `13.600 s`, `14/14` *cross-check* OK.
+
+### 16.3 Paso 1 — `F6-DZ`: Dietzfelbinger (2026) (`Familia6DZ.lean`, commit `b479efc6`, 9 teoremas)
+
+- **Fuente:** Dietzfelbinger, M. (2026), `arXiv:2601.19418v2`, §§3–6 (`DIRECTA`).
+- **Resultados verificados en Lean 4:**
+  - `F6DZ_obs_deduccion` (`[propext, Quot.sound]`): regla de observación sobre la deducción.
+  - `F6DZ_lema_3_7` (**sin axiomas**): Lema 3.7 para todo `N ≥ 1` (`K_min A r ↔ sat A r`).
+  - `F6DZ_obs_singleton` (**sin axiomas**): observación sobre conjunto unitario.
+  - `F6DZ_estudiantes_inconsistente` (3 estándar): inconsistencia de la lectura de los estudiantes (`Cor. 4.0`; se conserva `_hD` para coincidir con el enunciado del texto aunque la prueba no la necesita).
+  - `F6DZ_teorema_4_1` (`[propext, Quot.sound]`): Teorema 4.1 generalizado a todo `N ≥ 1`.
+  - Versión modal `S5` (`ModeloS5DZ`): `F6DZ_S5_Box_sigma_inconsistente` (3 estándar) demuestra que `□σ` es inconsistente para todo `N ≥ 1`, mientras que `F6DZ_S5_Dia_iff_BoxDia` (**sin axiomas**) prueba `◇σ ↔ □◇σ`, `F6DZ_S5_existencial_H5` (`[propext, Quot.sound]`) construye un modelo consistente para todo `N ≥ 1`, y `F6DZ_S5_C3_no_reduce` (**sin axiomas**) certifica que la lectura existencial no elimina ningún mundo posible respecto a `K_{𝒜_R} = R` (`FALLO DESCUBIERTO` en `C3`).
+
+### 16.4 Paso 2 — `F5-KK`: Rechazo de `KK` (`Familia5KK.lean`, commit `a3027c4c`, 5 teoremas)
+
+- **Fuente:** **`INDIRECTA — reconstrucción propia a partir de fuente secundaria`** (conforme a §11 congelado; no existe copia abierta del texto primario de Williamson 2000).
+- **Modelo de margen `m_margen N` sobre `Fin N`:** `E d w := w = d` y `R t w v := (w < t ∧ v = w) ∨ (t ≤ w ∧ t ≤ v ∧ |w − v| ≤ 1)`.
+- **Resultados verificados en Lean 4:**
+  - `F5KK_propiedades_marco` (3 estándar): `T`, `D`, simetría, `Obs` y `Ret` globales para todo `N ≥ 1`, y fallo de `KK` cuando `N ≥ 3`.
+  - `F5KK_iteracion_exacta` (`[propext, Quot.sound]`, sin `Classical.choice`): conteo exacto general para todo `N ≥ 1`, `k : Nat` y `w : Fin N`: `K_0^k(Anuncio) w ↔ w + k < N − 1` (`k = 0` corresponde al propio `Anuncio`).
+  - `F5KK_modelo_N_ge_3` (`[propext, Quot.sound]`): para `N ≥ 3`, `m_margen N` satisface `T`, `Obs`, `Ret` globales y conocimiento del anuncio en los días tempranos sin `KK`.
+  - `F5KK_coste_N1_general` (`[propext, Quot.sound]`): en `N = 1`, cualquier modelo reflexivo cae incluso sin `KK` (reutilizando `choque_n1_T`).
+  - `F5KK_N2_especifico_del_modelo` (`[propext, Quot.sound]`): en `m_margen 2` el `Anuncio` no se puede saber (`K_0 Anuncio` falso en todo día), aclarando expresamente que este coste es **propio de `m_margen 2`** y no de toda solución sin `KK`, en contraste con `Contramodelos.cm_sin_KK 2` (que sí satisface `K_Anuncio` sin `KK`).
+
+### 16.5 Paso 3 — `F4-TOP`: Topología evidencial (`Familia4TOP.lean`, commit `3dddc6e3`, 10 teoremas, sin `Classical.choice`)
+
+- **Fuente:** Baltag, A., Bezhanishvili, N. y Fernández-Duque, D. (2022), *"The Topology of Surprise"*, *Proc. KR 2022* 19(1):33–42, DOI `10.24963/kr.2022/4`, §§2–5, pp. 34–41 (`DIRECTA`).
+- **Resultados verificados en Lean 4 (sin Mathlib; 2 sin axiomas y 8 con `[propext, Quot.sound]`):**
+  - `F4TOP_dInf_punto_fijo_maximo` (**sin axiomas**): `deriv`, `dIter` y núcleo perfecto `dInf` caracterizado como mayor punto fijo de `P ↦ A ∩ d(P)` e incluido en toda etapa finita `d^k(A)`.
+  - `N` días discretos (`baseDias N`): `F4TOP_N_dias_derivada` (`‖0⊤‖ = X \ {N − 1}`), `F4TOP_N_dias_iterada` (`d^k(X) = {x : x + k < N}`) y `F4TOP_N_dias_nucleo_vacio` (`‖⊙⊤‖ = d_∞(X) = ∅` para todo `N ≥ 1`).
+  - Teorema general `F4TOP_sin_aislados_nucleo_total` (**sin axiomas**): si `X` no tiene puntos aislados, `d_∞(X) = X`. Ejemplos verificados: `F4TOP_indiscreto_2_nucleo_total` (bloque indiscreto de 2 puntos, no-`T_0`), `F4TOP_cofinita_Nat_nucleo_total` (topología cofinita en `Nat`) y el ejemplo opcional `F4TOP_racionales_nucleo_total` (`ℚ` construido sin Mathlib con intervalos abiertos racionales).
+  - **`Infinite Surprise` (pp. 39–40):** `F4TOP_infinite_surprise_rango3` realiza el subconjunto de `ℚ` homeomorfo a `ω² + 1` (`PtInf`: `{0} ∪ {1/(n+1)} ∪ {1/(n+1) − 1/((n+1)(n+2)(m+2))}`) con `d_1 = {0} ∪ {1/(n+1)}`, `d_2 = {0}`, `d_3 = ∅` (rango 3 exacto y `d_∞ = ∅`).
+  - **Nota neutra sobre la fórmula literal impresa en KR 2022, p. 39:** `F4TOP_A_KR_literal_rango2` registra sin juicio valorativo que la expresión literal `{0} ∪ {1/n : n ∈ ℕ} ∪ {1/(n(n+1)) : n ∈ ℕ}` coincide como conjunto con `PtLit = {0} ∪ {1/k : k ∈ ℕ⁺}` (pues `n(n+1) ∈ ℕ⁺`), por lo que tiene `d_1 = {0}`, `d_2 = ∅` (rango 2 y `d_∞ = ∅`).
+
+### 16.6 Paso 4 — `F7-RAM`: Lógica epistémica constructiva `CEPAL` (`Familia7RAM.lean`, commit `45bf81a2`, 6 teoremas)
+
+- **Fuente:** Ramezanian, R. (2013), *"A Constructive Epistemic Logic with Public Announcement (Non-Predetermined Possibilities)"*, `arXiv:1302.0975v1` [cs.LO], §§1–3 (versión HTML pública sin paginación PDF; se cita por sección, definición y teorema) (`DIRECTA`).
+- **Inmersión genuinamente intuicionista:** la disyunción `or` se define mediante **barra de Beth** (`isBarOn`, usando caminos decidibles `C : Node → Bool`), **no** mediante el `∨` clásico de Lean en el nodo actual. Para evitar tipos `Subtype` anidados que causaban recursión profunda en el kernel de Lean 4, la actualización pública `M|φ` (§2.2) se representa mediante una máscara `alive` sobre un marco fijo (`keepAlive`), equivalente a restringir `Θ_s` a `{α ∈ Θ_s | α ⊮_M ¬φ}` y `S` a los mundos con raíz viva.
+- **3 teoremas constructivos (dependen SOLO de `[propext]`, sin `Classical.choice`):**
+  1. `F7RAM_modelo_3dias_satisfacible`: en `M_SEP3` (`r ≤ d1, d2, d3`), se satisfacen `φ_0`, `φ_1`, `φ_2`, el anuncio `φ_0 ∧ (φ_1 ∨ φ_2 ∨ φ_3)` y la ejecutabilidad `exec_SEP`, junto con `¬φ_3`.
+  2. `F7RAM_no_bivalencia_p3_y_LEM_finito`: falla la **bivalencia semántica** para `p_1`, `p_2` y `p_3` (ni `⊨ p_i` ni `⊨ ¬p_i` en `r`), mientras que la **fórmula objeto `p_3 ∨ ¬p_3` SÍ es forzada** en `r` del árbol finito de 4 nodos (mediante la barra `{d1, d2, d3}`, donde `d1, d2 ⊩ ¬p_3` y `d3 ⊩ p_3`).
+  3. `F7RAM_beth_infinito_refuta_LEM_objeto`: en el árbol de Beth infinito `M_inf` (tronco `stem n` con hojas `leaf n` que fuerzan `p_3`, y cadena decidible infinita `stemChain`), falla incluso la fórmula objeto `p_3 ∨ ¬p_3`.
+- **3 teoremas de colapso clásico (dependen de `[propext, Classical.choice, Quot.sound]`):**
+  4. `F7RAM_clasico_1mundo_inconsistente`: en todo modelo clásico (`∀ x, x = root`) reflexivo de 1 mundo, `anuncio_RAM` es inconsistente.
+  5. `F7RAM_clasico_ejecutabilidad_imposible`: en todo modelo clásico, `⟨p_1⟩⊤ ∧ ⟨¬p_1⟩⊤` (y por tanto `exec_SEP`) es imposible.
+  6. `F7RAM_clasico_retroceso_K_colapso`: en todo modelo clásico reflexivo y transitivo (`S4`/`S5`), `K(anuncio_RAM)` dispara el retroceso `¬p_3 → ¬p_2 → ¬p_1`, contradiciendo `φ_0`.
+- **Partes de `CEPAL` NO formalizadas en esta fase:**
+  - Axiomatización de Hilbert `IS6` (`A1–A6`, `R1–R2`, §1.1).
+  - `Teorema 1.10` (corrección y completitud de `IS6` respecto a modelos Beth–Kripke `S5`, §1.1).
+  - `Proposición 2.2` (no reducibilidad de `⟨p⟩⊤` a fórmulas proposicionales, §2.2).
+  - `Teorema 2.3` (`[φ]ψ ↔ (φ → ψ)` en modelos Beth–Kripke `S5` finitos, §2.2).
+
+### 16.7 Paso 5 — Nota de apéndice para `F5-NC` (Immerman 2017)
+
+- **Estado y fuente:** **`INDIRECTA — reconstrucción propia a partir de fuente secundaria (SEP 2022 §1)`**. Conforme a §11 congelado, `F5-NC` queda **fuera del cuerpo principal** y se consigna únicamente como nota de apéndice porque no se dispone de copia abierta de Immerman (2017).
+- **Apunte contextual:** el único testigo relacionado ya verificado en Lean 4 es `Contramodelos.cm_sin_Cierre` (F3b), que muestra que retirar `Cierre` en el marco general permite satisfacer simultáneamente las demás piezas; no se reclama fidelidad textual directa al artículo no consultado ni se incluye `F5-NC` en la comparación principal entre variantes.
+
+### 16.8 Tabla consolidada por variante (F4c)
+
+| Variante | Texto y sección/página | Etiqueta | Premisa o regla abandonada / debilitada | Modelo / teoremas en Lean 4 | Coste certificado |
+|---|---|---|---|---|---|
+| `F6-DZ` | Dietzfelbinger (2026), `arXiv:2601.19418v2`, §§3–6 | `DIRECTA` | Debilitar el anuncio de `□σ` a `◇σ` (o `□◇σ` en `S5`) | `Familia6DZ.lean`: `F6DZ_lema_3_7`, `F6DZ_teorema_4_1`, `F6DZ_S5_Box_sigma_inconsistente`, `F6DZ_S5_Dia_iff_BoxDia`, `F6DZ_S5_existencial_H5`, `F6DZ_S5_C3_no_reduce` | Consistente en `S5`, pero no elimina ningún mundo posible (`C3`, `FALLO DESCUBIERTO`) |
+| `F5-KK` | Reconstrucción propia (vía fuente secundaria, SEP / Williamson 2000) | `INDIRECTA` — reconstrucción propia | Rechaza introspección positiva `KK` | `Familia5KK.lean`: `m_margen N`, `F5KK_propiedades_marco`, `F5KK_iteracion_exacta`, `F5KK_modelo_N_ge_3`, `F5KK_coste_N1_general`, `F5KK_N2_especifico_del_modelo` | `N = 1` cae en todo marco reflexivo; en `m_margen 2` (específico del modelo) no se sabe el anuncio; `K_0^k` acotado por `w + k < N − 1` |
+| `F4-TOP` | Baltag, Bezhanishvili & Fernández-Duque (KR 2022), §§2–5, pp. 34–41 | `DIRECTA` | Topología no dispersa (elimina puntos aislados frente a `N` días discretos) | `Familia4TOP.lean`: `F4TOP_dInf_punto_fijo_maximo`, `F4TOP_N_dias_*`, `F4TOP_sin_aislados_nucleo_total`, `F4TOP_indiscreto_2_nucleo_total`, `F4TOP_cofinita_Nat_nucleo_total`, `F4TOP_racionales_nucleo_total`, `F4TOP_infinite_surprise_rango3`, `F4TOP_A_KR_literal_rango2` | En `N` días discretos e `Infinite Surprise` (`ω² + 1`, rango 3) `d_∞ = ∅`; en espacios sin puntos aislados `d_∞ = X` (requiere abandonar dispersión / `T_0` finito) |
+| `F7-RAM` | Ramezanian (2013), `arXiv:1302.0975v1`, §§1–3 (HTML sin págs. PDF) | `DIRECTA` | Bivalencia semántica clásica (lógica constructiva con mundos no predeterminados, `CEPAL`) | `Familia7RAM.lean`: `M_SEP3`, `F7RAM_modelo_3dias_satisfacible`, `F7RAM_no_bivalencia_p3_y_LEM_finito`, `F7RAM_beth_infinito_refuta_LEM_objeto`, `F7RAM_clasico_*` | Renuncia a lógica clásica / predeterminación (`C4`); reponer mundos clásicos colapsa el anuncio, `exec_SEP` y dispara el retroceso; `IS6`, Thm 1.10, Prop. 2.2 y Thm 2.3 quedan sin formalizar |
+| `F5-NC` *(apéndice)* | Immerman (2017) vía SEP (2022), §1 | `INDIRECTA` — reconstrucción propia | Rechaza `Cierre` epistémico (solo nota de apéndice) | Sin archivo propio; referencia contextual a `Contramodelos.cm_sin_Cierre` (F3b) | Fuera del cuerpo principal; sin fidelidad textual directa verificable |
+
+### 16.9 Contraste de `H4` y `H5` frente al pre-registro congelado (§11)
+
+- **`H4` (Baltag et al. KR 2022) — CONFIRMADA por máquina dentro del alcance probado:** en `N` días discretos `‖0⊤‖ = X \ {N − 1}` y `d_∞(X) = ∅` (`F4TOP_N_dias_derivada`, `F4TOP_N_dias_nucleo_vacio`), y en `Infinite Surprise` (`PtInf ≅ ω² + 1`) `d_∞ = ∅` con rango exacto 3 (`F4TOP_infinite_surprise_rango3`). En sentido opuesto, todo espacio sin puntos aislados tiene `d_∞(X) = X` (`F4TOP_sin_aislados_nucleo_total`), ejemplificado en `baseIndiscreto2`, `baseCofinitaNat` y `ℚ` (`F4TOP_racionales_nucleo_total`). Nota: la fórmula literal impresa en p. 39 (`PtLit`) queda registrada aparte en rango 2 (`F4TOP_A_KR_literal_rango2`).
+- **`H5` (Dietzfelbinger 2026) — CONFIRMADA por máquina dentro del alcance probado:** `□σ` es inconsistente para todo `N ≥ 1` (`F6DZ_S5_Box_sigma_inconsistente`), mientras que debilitarlo a `◇σ` (equivalente a `□◇σ` en `S5`, `F6DZ_S5_Dia_iff_BoxDia`) es consistente para todo `N ≥ 1` (`F6DZ_S5_existencial_H5`), pero no reduce el conjunto de mundos posibles respecto a `K_{𝒜_R} = R` (`F6DZ_S5_C3_no_reduce`, `FALLO DESCUBIERTO` en `C3`).
+
+### 16.10 Separación estricta: lo probado por máquina vs. lo interpretado
+
+- **Probado por máquina (`[VERIFICADO: Lean 4 v4.33.1, 107/107 teoremas]` y `Z3 5.4.1`):** todos los enunciados de `Familia6DZ.lean` (9), `Familia5KK.lean` (5), `Familia4TOP.lean` (10) y `Familia7RAM.lean` (6), además de los 77 teoremas previos y la regeneración `14/14` de `z3/nucleo_mus.py`.
+- **Interpretado (no formalizado ni decidido por máquina; reservado para F8 y auditoría):** (1) si la pérdida de `C3` en `F6-DZ` o la pérdida de bivalencia clásica en `F7-RAM` resultan costes aceptables para el uso cotidiano de "sorpresa" y "saber"; (2) si `m_margen N` capta fielmente la epistemología del margen de error de Williamson (2000) dado el carácter `INDIRECTA` de `F5-KK`; (3) qué lectura de `Infinite Surprise` (`PtInf` rango 3 frente a `PtLit` rango 2) recoge la intención autoral de KR 2022 p. 39; (4) la clasificación global `(a)/(b)/(c)` del problema.
+
+### 16.11 Auditoría de limpieza y axiomas (`107/107`)
+
+- **`lake build`:** `Build completed successfully (15 jobs)`, `0` errores, `0` advertencias.
+- **Guardias:** `grep -rnw -E 'sorry|native_decide' SurpriseExam/ SurpriseExam.lean` → `0` coincidencias; `grep -q sorryAx /tmp/ax.out` → `0` coincidencias.
+- **Validador multilínea de `#print axioms` (`107/107` en orden exacto de `teoremas.txt`):**
+  - **Sin axiomas (`12`):** `prueba_trivial`, `F2BC_chow_KT`, `F3KB_K_es_S5_Obs_Ret`, `F3KB_B_es_K45_Obs_RM`, `F1KM_refuta_D3`, `F1KM_D5_inconsistente`, `F6DZ_lema_3_7`, `F6DZ_obs_singleton`, `F6DZ_S5_Dia_iff_BoxDia`, `F6DZ_S5_C3_no_reduce`, `F4TOP_dInf_punto_fijo_maximo`, `F4TOP_sin_aislados_nucleo_total`.
+  - **`[propext]` (`6`):** `cm_sin_T_D_S`, `cm_sin_T_D_E`, `F2BC_chow_modelo_sin_KaKb`, `F7RAM_modelo_3dias_satisfacible`, `F7RAM_no_bivalencia_p3_y_LEM_finito`, `F7RAM_beth_infinito_refuta_LEM_objeto` *(los 3 constructivos de `F7-RAM`, sin `Classical.choice`)*.
+  - **`[propext, Quot.sound]` (`27`):** `choque_n1_T`, `cm_sin_Obs`, `cm_regimen_local`, `cm_sin_KK`, `cm_n1_M3_Cierre_D_E_KAnuncio`, `cm_n1_M2_Cierre_D_S_KAnuncio`, `F2Q_modelo_S5`, `F2Q_coste_KE_ultimo_dia`, `F2Q_coste_KE_n1`, `F3WS_perdida_conocimiento_ultimo_dia`, `F3WS_coste_n1_C6`, `F1_diagonal_instancia_sintactica`, `F6DZ_obs_deduccion`, `F6DZ_teorema_4_1`, `F6DZ_S5_existencial_H5`, `F5KK_iteracion_exacta`, `F5KK_modelo_N_ge_3`, `F5KK_coste_N1_general`, `F5KK_N2_especifico_del_modelo`, `F4TOP_N_dias_derivada`, `F4TOP_N_dias_iterada`, `F4TOP_N_dias_nucleo_vacio`, `F4TOP_indiscreto_2_nucleo_total`, `F4TOP_cofinita_Nat_nucleo_total`, `F4TOP_racionales_nucleo_total`, `F4TOP_infinite_surprise_rango3`, `F4TOP_A_KR_literal_rango2`.
+  - **`[propext, Classical.choice, Quot.sound]` (`62`):** los `62` teoremas restantes (incluidos los 3 de colapso clásico de `F7-RAM`, `F6DZ_estudiantes_inconsistente`, `F6DZ_S5_Box_sigma_inconsistente` y `F5KK_propiedades_marco`).
+- **Parada obligatoria:** F4c completada (Pasos 0–5); esperando aprobación de Luis para iniciar **F5 (batería `C1–C10` y matriz certificada)**.
