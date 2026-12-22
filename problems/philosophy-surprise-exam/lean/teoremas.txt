@@ -84,3 +84,8 @@ SurpriseExam.Familia6DZ.F6DZ_S5_Box_sigma_inconsistente
 SurpriseExam.Familia6DZ.F6DZ_S5_Dia_iff_BoxDia
 SurpriseExam.Familia6DZ.F6DZ_S5_existencial_H5
 SurpriseExam.Familia6DZ.F6DZ_S5_C3_no_reduce
+SurpriseExam.Familia5KK.F5KK_propiedades_marco
+SurpriseExam.Familia5KK.F5KK_iteracion_exacta
+SurpriseExam.Familia5KK.F5KK_modelo_N_ge_3
+SurpriseExam.Familia5KK.F5KK_coste_N1_general
+SurpriseExam.Familia5KK.F5KK_N2_especifico_del_modelo
