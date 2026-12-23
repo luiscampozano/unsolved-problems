@@ -692,3 +692,7 @@ Cowles Discussion Paper 1128, 19 pp. numeradas. Comprobé las fórmulas en la im
 4. Antes de J2, una búsqueda corta en juegos de inspección para la fórmula del juego C.
 
 **Hora:** 2026-12-22, noche (Ecuador). Cuota: no disponible. **J2 sigue sin empezar.**
+
+### Aprobación de Luis (2026-12-22, 22:45, Ecuador)
+
+**Luis aprueba el pre-registro J1 con la Enmienda 3 y un cambio de orden: J3 va antes que J2.** J2 no se empieza en esta sesión. Las reglas de J1.5 y J1.6 quedan como están.
