@@ -229,6 +229,26 @@ theorem F4PAL_aceptar (N : Nat) (hN : 2 ≤ N) :
     have h1 := (viv v).mp hv.1
     simp at hw
     rcases hv.2 with ⟨h2, _⟩ | ⟨_, h2⟩ <;> simp at h2 <;> omega
+
+/-! ## J4: lo que la regla no ve -/
+/-- **Acción y saber no coinciden.** En F3-MIX, la última noche el alumno avisa (cree) y sin embargo no sabe:
+el examen no lo sorprende de acción y sí lo sorprende en el sentido de saber (Levy). -/
+theorem avisa_sin_saber (N : Nat) (hN : 0 < N) (w : Fin (N + 1))
+    (hw : (deModelo (m_F3KB_dos_niveles N).aModeloB).limpio ⟨N - 1, by omega⟩ w) :
+    (m_F3KB_dos_niveles N).aModeloB.K ⟨N - 1, by omega⟩ ((m_F3KB_dos_niveles N).E ⟨N - 1, by omega⟩) w ∧
+    ¬ (m_F3KB_dos_niveles N).aModeloK.K ⟨N - 1, by omega⟩ ((m_F3KB_dos_niveles N).E ⟨N - 1, by omega⟩) w :=
+  ⟨((F3MIX_aceptar_ultima N).1.2 _ w hw).mpr rfl, fun h => ((F3MIX_medir_nunca N).1.2 _ w hw).mp h⟩
+/-- En cambio, si la alarma sigue a la creencia, toda sorpresa de acción es también sorpresa de saber. -/
+theorem accion_implica_saber {W : Type} {N : Nat} (M : ModeloPlaus W N) (t : Fin N) (w : W)
+    (h : ¬ M.aModeloB.K t (M.E t) w) : ¬ M.aModeloK.K t (M.E t) w :=
+  fun hK => h (fun v hv => hK v hv.1)
+/-- **La regla no dice si el alumno aceptó el anuncio.** Los dos modelos dan "nunca avisa"; en uno el alumno
+sabe el anuncio al empezar y en el otro no. -/
+theorem misma_regla_distinta_aceptacion (N : Nat) (hN : 2 ≤ N) (d : Fin N) :
+    (deModelo (m_semana N)).Da (nunca N) ∧ (deModelo (m_F2Q N)).Da (nunca N) ∧
+    (m_semana N).K_Anuncio (by omega) ⟨d.val, by omega⟩ ∧ ¬ (m_F2Q N).K_Anuncio (by omega) ⟨d.val, by omega⟩ :=
+  ⟨(semana_nunca N hN).1, (F2Q_nunca N).1, ((F2BC_semana_modelo N hN).2.2.2.2.2.2.2.1 d).2.2,
+   ((F2Q_modelo_S5 N (by omega)).2.2.2.2.2.2.1 d).2.2⟩
 end Ronda2.Puente
 
 #print axioms Ronda2.Puente.F2Q_nunca
@@ -239,3 +259,6 @@ end Ronda2.Puente
 #print axioms Ronda2.Puente.F5KK_ultima
 #print axioms Ronda2.Puente.F4PAL_medir_ultima
 #print axioms Ronda2.Puente.F4PAL_aceptar
+#print axioms Ronda2.Puente.avisa_sin_saber
+#print axioms Ronda2.Puente.accion_implica_saber
+#print axioms Ronda2.Puente.misma_regla_distinta_aceptacion

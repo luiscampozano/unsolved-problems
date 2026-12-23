@@ -594,6 +594,85 @@ theorem variante_V2 {c : K} (hc : 0 ≤ c) {N : Nat} :
   · have := OrderedRing.mul_nonneg hc (suma_nonneg (fun i hi => (hp i hi).1)); grind
   · simp only [util]; rw [suma_cero (fun _ _ => rfl)]; grind
   · rw [suma_cero (fun _ _ => rfl)]; grind
+/-! ## J4: qué pasa si se quita cada hipótesis (contraejemplos a los teoremas de arriba) -/
+/-- **El valor de A no es la probabilidad de sorpresa.** Con las estrategias óptimas la no sorpresa es `r^N·(1+N·c)`. -/
+theorem noSorpresa_en_A {c r : K} (hr : r * (1 + c) = 1) {N : Nat} (hN : 0 < N) :
+    noSorpresa N (pOpt r N) (qOpt c r N) = r ^ N * (1 + (N : K) * c) := by
+  obtain ⟨m, rfl⟩ : ∃ m, N = m + 1 := ⟨N - 1, by omega⟩
+  have parte : ∀ n, n ≤ m → suma (fun d => qOpt c r (m + 1) d * pOpt r (m + 1) d) n = (n : K) * (c * r ^ (m + 1)) := by
+    intro n
+    induction n with
+    | zero => intro _; simp only [suma]; grind
+    | succ n ih =>
+      intro h
+      simp only [suma]; rw [ih (by omega)]
+      simp only [qOpt, pOpt]; rw [if_neg (by omega)]
+      have e : r ^ (m + 1) = r ^ (n + 1) * r ^ (m + 1 - 1 - n) := by rw [← Semiring.pow_add]; congr 1; omega
+      have e2 : ((n + 1 : Nat) : K) = (n : K) + 1 := by grind
+      rw [e2, e]; generalize r ^ (n + 1) = x; generalize r ^ (m + 1 - 1 - n) = y; generalize (n : K) = z; grind
+  unfold noSorpresa
+  simp only [suma]; rw [parte m (Nat.le_refl _)]
+  simp only [qOpt, pOpt, if_true]
+  have e0 : m + 1 - 1 - m = 0 := by omega
+  have e2 : ((m + 1 : Nat) : K) = (m : K) + 1 := by grind
+  have e3 : r ^ m = r ^ (m + 1) * (1 + c) := by rw [Semiring.pow_succ]; generalize r ^ m = x; grind
+  rw [e0, e2, e3]; generalize r ^ (m + 1) = x; generalize (m : K) = z; grind
+
+/-- **Sin último día no hay juego B.** Con días sin fin y `c > 0` hay un sorteo sobre todos los naturales
+(sus sumas parciales son `1 - s^n`) con el que avisar cualquier noche hace perder: el alumno no avisa nunca. -/
+theorem sin_ultimo_dia {c : K} (hc : 0 < c) :
+    ∃ (s : K) (q : Nat → K), 0 < s ∧ s < 1 ∧ (∀ d, 0 < q d) ∧ (∀ n, suma q n = 1 - s ^ n) ∧
+      ∀ t, q t - c * (1 - suma q (t + 1)) < 0 := by
+  -- s = 1/(1+c/2)
+  obtain ⟨hi, hi2⟩ := inv_pos (show (0 : K) < 2 by grind)
+  have hh : 0 < c * (2 : K)⁻¹ := OrderedRing.mul_pos hc hi
+  have hlt : c * (2 : K)⁻¹ < c := by
+    have : c * (2 : K)⁻¹ + c * (2 : K)⁻¹ = c := by grind
+    generalize c * (2 : K)⁻¹ = h at *; grind
+  generalize c * (2 : K)⁻¹ = h at *
+  obtain ⟨h1, h2⟩ := inv_pos (show 0 < 1 + h by grind)
+  have hs : (1 + h)⁻¹ < 1 := r_lt hh (by grind)
+  generalize (1 + h)⁻¹ = s at *
+  have hsum : ∀ n, suma (fun d => (1 - s) * s ^ d) n = 1 - s ^ n := by
+    intro n
+    induction n with
+    | zero => simp only [suma]; grind
+    | succ n ih => simp only [suma]; rw [ih, Semiring.pow_succ]; generalize s ^ n = x; grind
+  refine ⟨s, fun d => (1 - s) * s ^ d, h1, hs, fun d => OrderedRing.mul_pos (by grind) (pot_pos h1 d), hsum, fun t => ?_⟩
+  rw [hsum]
+  have a := OrderedRing.mul_pos (show 0 < c - h by grind) (pot_pos h1 (t + 1))
+  have e : (1 - s) * s ^ t = h * s ^ (t + 1) := by rw [Semiring.pow_succ]; generalize s ^ t = x; grind
+  have e2 : (1 - s) * s ^ t - c * (1 - (1 - s ^ (t + 1))) = -((c - h) * s ^ (t + 1)) := by
+    rw [e]; generalize s ^ (t + 1) = x; grind
+  simp only [] at *; rw [e2]; generalize (c - h) * s ^ (t + 1) = x at *; grind
+
+/-- **`c ≥ 0` hace falta.** Con `c = -1/2` y dos días, ninguna regla garantiza `(1+c)^-(N-1) = 2`. -/
+theorem costo_negativo_falla (p : Nat → Rat) (hp : Regla 2 p) : ¬ ∀ d, d < 2 → (2 : Rat) ≤ util (-1/2) p d := by
+  intro h
+  have h0 := h 0 (by omega)
+  have h1 := (hp 0 (by omega)).2
+  simp only [util, suma] at h0; grind
+
+/-- **`c > 0` hace falta en la unicidad.** Con `c = 0` cualquier sorteo es óptimo para el profesor. -/
+theorem costo_cero_no_unico {N : Nat} (q : Nat → K) (hq : Sorteo N q) (p : Nat → K) (hp : Regla N p) :
+    pagoMedio 0 N p q ≤ 1 := by
+  have := suma_le (n := N) (f := fun d => q d * util 0 p d) (g := q) (fun d hd => by
+    have := OrderedRing.mul_nonneg (hq.1 d hd) (show 0 ≤ 1 - p d by have := (hp d hd).2; grind)
+    simp only [util]; grind)
+  unfold pagoMedio; rw [hq.2] at this; exact this
+
+/-- **Lo que se pierde con Levy.** `j t` = probabilidad de que la alarma de la noche `t`, si suena, esté justificada.
+Si solo cuenta la alarma justificada, la no sorpresa baja, y si la última noche nunca lo está, un alumno que avisa
+siempre es sorprendido con seguridad por un examen el último día. La cota de C y el resultado de B no se trasladan. -/
+theorem levy_baja {N : Nat} {p q j : Nat → K} (hp : Regla N p) (hq : Sorteo N q) (hj : Regla N j) :
+    noSorpresa N (fun t => p t * j t) q ≤ noSorpresa N p q := suma_le (fun d hd => by
+  have := OrderedRing.mul_nonneg (hq.1 d hd) (OrderedRing.mul_nonneg (hp d hd).1 (show 0 ≤ 1 - j d by have := (hj d hd).2; grind))
+  grind)
+theorem levy_ultimo_dia {N : Nat} (hN : 0 < N) (j : Nat → K) (h0 : j (N - 1) = 0) :
+    noSorpresa N (fun t => 1 * j t) (fun d => if d = N - 1 then (1 : K) else 0) = 0 := by
+  unfold noSorpresa
+  rw [suma_una (t := N - 1) (by omega) (fun i _ hne => by simp only [hne, if_false]; grind)]
+  simp only [h0]; grind
 end Ronda2.JuegoValor
 
 #print axioms Ronda2.JuegoValor.mezcla_por_noche
@@ -612,5 +691,11 @@ end Ronda2.JuegoValor
 #print axioms Ronda2.JuegoValor.punto5_alcanza
 #print axioms Ronda2.JuegoValor.punto5_cota
 #print axioms Ronda2.JuegoValor.variante_V2
+#print axioms Ronda2.JuegoValor.noSorpresa_en_A
+#print axioms Ronda2.JuegoValor.sin_ultimo_dia
+#print axioms Ronda2.JuegoValor.costo_negativo_falla
+#print axioms Ronda2.JuegoValor.costo_cero_no_unico
+#print axioms Ronda2.JuegoValor.levy_baja
+#print axioms Ronda2.JuegoValor.levy_ultimo_dia
 -- Los enunciados se aplican a los racionales de Lean.
 example (c : Rat) (hc : 0 ≤ c) := Ronda2.JuegoValor.valor_juego_A hc (N := 5) (by omega)

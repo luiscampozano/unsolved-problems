@@ -840,3 +840,50 @@ Archivo `ronda2/JuegoValor.lean`: sin `sorry`, solo `propext`, `Classical.choice
 Comprobación independiente con fracciones exactas: `j2_comprobaciones.py`.
 
 **Fase 1, cierre:** 2026-12-22, 23:23.
+
+## J4. Objeciones y contraejemplos a lo nuestro
+
+**Fase 2, inicio:** 23:30 aprox. (Ecuador). Los teoremas de esta sección **no estaban pre-registrados**: son exploratorios.
+
+### J4.1 Qué se pierde al cambiar "saber" por "actuar"
+
+1. **La justificación.** En F3-MIX, la última noche el alumno avisa y sin embargo no sabe (`avisa_sin_saber`). El juego dice "no lo sorprendió". Quien mide con saber dice "sí".
+2. **Si aceptó el anuncio o no.** Dos modelos dan la misma regla, "nunca avisa". En uno el alumno sabe el anuncio al empezar y en el otro no (`misma_regla_distinta_aceptacion`). El juego no los distingue, y esa diferencia es media paradoja.
+3. **La coherencia.** Un alumno con creencias contradictorias "avisa" siempre y sale como insorprendible. Por eso J1.5 marca las noches degeneradas.
+4. **Si el anuncio es verdadero.** El juego supone un examen seguro. No dice por qué el alumno debería creerlo.
+
+**Lo que se conserva, en una sola dirección:** si el alumno avisa cuando *cree*, toda sorpresa de acción es también sorpresa de saber (`accion_implica_saber`). Al revés no.
+
+### J4.2 Qué diría Levy (2009)
+
+- **Su objeción:** la sorpresa es falta de *conocimiento*, es decir, de creencia justificada y verdadera (p. 132). "Neither mere expectation nor (psychological) certainty" basta. Un alumno que avisa todas las noches por prudencia no sabe nada, y para Levy el examen lo sorprende igual.
+- **Se concede.** Con la posición fijada en J1.6: el juego no dice qué es saber.
+- **Y afecta a nuestros teoremas:** si solo cuentan los avisos justificados, la no sorpresa baja (`levy_baja`). Si la última noche no hay justificación, que es justo lo que Levy sostiene (p. 149), un alumno que avisa siempre es sorprendido con seguridad por un examen el último día (`levy_ultimo_dia`). **Ni la sorpresa 0 del juego B ni la cota del C valen para la sorpresa de Levy.**
+- **Lo que queda en pie:** los resultados valen para la sorpresa de acción. Mourmans (2017, p. 3) ya había publicado la misma objeción contra Sober.
+
+### J4.3 Contraejemplos buscados
+
+| Teorema | Hipótesis que se quita | Qué pasa | Prueba |
+|---|---|---|---|
+| Valor de A | c ≥ 0 | **Falso.** Con c = −1/2 y 2 días nadie garantiza el valor | `costo_negativo_falla` |
+| Valor de A | el mismo costo cada noche | La fórmula cambia: es el producto de 1/(1+c_t). La estructura se mantiene | numérico, 200 casos |
+| Valor de A | examen seguro | Valor 0 | `variante_V2` |
+| Unicidad del profesor | c > 0 | **Falsa** con c = 0: todo sorteo es óptimo | `costo_cero_no_unico` |
+| Juego B | **que haya un último día** | **Falso.** Con días sin fin, hay un sorteo con el que avisar siempre hace perder: el alumno no avisa y la sorpresa es total | `sin_ultimo_dia` |
+| Juego C | empates a favor | Con el sorteo óptimo exacto, la no sorpresa puede ser 1. Hay que apartarse un poco | `juegoC_infimo`, numérico |
+| H-J3 | respuesta sí/no | **La lectura "hace falta azar" era demasiado fuerte.** Un alumno que responde con *grados* fijos, sin sortear nada, gana el valor entero: su pago es el mismo que el de `punto2` | `punto2` leído con grados |
+| Puente (J3) | un modelo por variante | Otro modelo S5 da otra regla: `X_inicial` avisa la última noche y `m_F2Q` nunca | `F4PAL_medir_ultima`, `F2Q_nunca` |
+
+**Corrección a J1.5.** Allí decía: "Ninguna noción de saber o creer de tipo sí/no juega de forma óptima; hace falta azar". Queda así: *ninguna actitud de tipo sí/no, usada como regla fija, es óptima; hace falta azar **o grados de confianza***. La hipótesis H-J3 en sí no cambia.
+
+**El valor de A no es la probabilidad de sorpresa.** Ahora está en Lean (`noSorpresa_en_A`): con las estrategias óptimas la no sorpresa es (1+c)^-N·(1+Nc). Con 5 días y c = 1, la sorpresa es 81 %; "1 menos el valor" daría 94 %, y sería un error.
+
+### J4.4 Balance
+
+- Ningún teorema cayó dentro de sus hipótesis.
+- Cayó una **frase** (la del azar) y se acotaron dos lecturas: B depende de que haya un último día, y nada de esto responde a Levy.
+- El último día finito es la misma pieza que hace funcionar el argumento de los alumnos. **El juego B no disuelve la paradoja: la reproduce.**
+
+**Fase 2, cierre:** 2026-12-22, 23:25.
+
+**Fase 3, inicio:** 23:25.
