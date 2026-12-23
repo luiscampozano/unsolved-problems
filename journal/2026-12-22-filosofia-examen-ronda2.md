@@ -303,3 +303,40 @@ Para cada precio `Pi` hace falta un modelo que cumpla los otros dos y no `Pi`. *
 **Novedad: sin comprobar.** La idea informal ("si dudas de que haya examen, todo te sorprende") viene de Quine. Falta buscar si la equivalencia está publicada, en especial en Marcoci 2010 y en Baltag y Smets 2025. Hasta entonces no se llama nueva.
 
 **Independencia:** la idea y la prueba son de Claude; las debe auditar Gemini Helium.
+
+
+---
+
+## R2 (sesión de Claude Code)
+
+- **Aprobación:** Luis aprobó el pre-registro con la Enmienda 1. Esta sesión hace solo R2.
+- **Primera anotación:** 2026-12-22, 22:04 (Ecuador, UTC−5). **Cuota:** no disponible para esta sesión.
+- **Independencia:** la idea y las pruebas de R2 son de Claude, de la misma familia que la semilla y la Enmienda 1. Faltan la auditoría externa (R7) y la réplica (R6).
+
+### R2.1 ¿Está publicada la dicotomía de `Dicotomia.lean`?
+
+**Respuesta: sí en lo esencial, pero no en Marcoci (2010). No se debe llamar nueva.**
+
+**1. Dietzfelbinger (2026), "Dismantling the Surprise Test 'Paradox'", arXiv:2601.19418v2 (preprint). Es el antecedente directo.**
+- Las opciones se ordenan `Mo < … < Fr < none`, donde `none` es "sin examen". `K_A` es el conjunto de opciones que el alumno no puede descartar.
+- **Lema 3.7, (iii)⇔(iv), p. 15:** un examen el día `d` es sorpresa si y solo si `d ∈ K_A` y `d ≠ max K_A`.
+- De ahí sale la dicotomía en una línea. Si el último día sorprende, el máximo tiene que ser `none`, y entonces sorprenden todos los días posibles. Si el máximo es un día, ese día no sorprende. *Esta deducción es mía; el texto no la enuncia como dicotomía.*
+- **Los dos casos sí están escritos, uno junto al otro, en §5.4, p. 28:** con `none` posible, "D^A_surpr = D" (todos los días); con el examen seguro, "D^A_surpr = … = {Mo,…,Th}", es decir, todos menos el viernes.
+- **Teorema 5.4, p. 26:** la versión general, `D ∩ L − {max L}`. El §6 (pp. 29–46) lo pasa a lógica modal S5.
+- Diferencias con lo nuestro: él mide el saber como demostrabilidad proposicional y supone como máximo un examen. Nosotros usamos modelos con mundos arbitrarios y la prueba está verificada en Lean. Es una diferencia de formato, no de idea.
+
+**2. Quine (1953), *Mind* 62: 65–67. Es la mitad "gratis", en palabras.**
+- No pude leer el original. La *Stanford Encyclopedia of Philosophy* ("Epistemic Paradoxes", sección "Intellectual suicide") lo resume así: "Given the student's ignorance of the announcement, Quine concludes that a test on any day would be unforeseen."
+
+**3. Marcoci (2010), MoL-2010-18. No contiene la dicotomía en las páginas leídas.**
+- Páginas impresas leídas: 10, 13–15, 37–44 y 47–63. En el resto solo busqué por palabras.
+- **P. 14:** resume a Quine: si el alumno duda del profesor, no puede eliminar el viernes. Es la mitad informal, sin teorema.
+- **P. 43:** `K(⋁ i) ⇒ ¬B surprise`, de Baltag y Smets. **Es el antecedente de la pieza de creencia** (`F3KB_colapso_RM_doxastico`), que tampoco es nueva.
+- **P. 51:** dice que la fórmula estándar `φ ∧ []¬□φ` es demasiado amplia y que "Having the negation outside the scope of the □ operator would make surprise trivial". Es otra trivialidad: vale para cualquier cosa que se aprenda y no depende del último día.
+- **Corrección a la ronda 1.** Allí se citó la p. 51 ("surprise cannot be a (S5) knowledge-based phenomenon…") como rechazo de la sorpresa medida con saber. En contexto, esa frase concluye algo más estrecho: que `φ ∧ []□¬φ` ("sabe que NO es φ, y φ es cierto") es imposible en S5. Su preferencia general por la creencia está en la p. 53. Hay que corregir la cita en el paper.
+
+**4. Sin poder comprobar:**
+- **Baltag y Smets (2025),** LORI, DOI `10.1007/978-981-95-2481-5_3`: de pago. Solo vi el resumen.
+- **Franceschi, "A Dichotomic Analysis of the Surprise Examination Paradox"** (*Philosophiques* 32(2), 2005, pp. 399–421; preprint de 2002). Por el resumen, separa dos nociones de sorpresa, una "conjoint" y otra "disjoint", y aplica Quine solo a la primera. **Puede ser otro antecedente, y más antiguo.** El sitio bloqueó la descarga automática y no lo eludí. **Alguien debe leerlo antes de publicar.**
+
+**Consecuencia:** se cita a Dietzfelbinger (Lema 3.7 y §5.4) y a Quine. El aporte posible queda reducido a la versión unificada y verificada, y a saber qué hipótesis son necesarias.
