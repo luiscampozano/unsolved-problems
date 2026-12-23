@@ -887,3 +887,58 @@ Comprobación independiente con fracciones exactas: `j2_comprobaciones.py`.
 **Fase 2, cierre:** 2026-12-22, 23:25.
 
 **Fase 3, inicio:** 23:25.
+
+## Fase 3. GitHub verifica la ronda 2
+
+- **Qué se añadió:** una cuarta parte, `ronda2`, al trabajo `filosofia-examen-sorpresa.yml` (4 máquinas como mucho). Usa `scripts/verificar_ronda2.py`, que:
+  - compila los 10 archivos de `ronda2/`;
+  - pide los axiomas de **todos** los teoremas y solo admite `propext`, `Classical.choice` y `Quot.sound`;
+  - prohíbe `sorry`, `axiom`, `native_decide` y otros atajos;
+  - compara cada enunciado **y cada definición** con `ronda2/enunciados.txt`.
+- También corre las seis comprobaciones numéricas y los sabotajes.
+- **Resultado:** corrida `51247112290`, 4 de 4 en verde. **143 teoremas en 10 archivos.**
+
+**Cinco sabotajes** (`scripts/sabotajes_ronda2.py`, en local y en GitHub):
+
+| Sabotaje | ¿Se detecta? | Con qué |
+|---|---|---|
+| S1. Prueba de `punto1` cambiada por `sorry` | Sí | palabra prohibida y `sorryAx` |
+| S2. Axioma falso usado en `HJ3` | Sí | palabra prohibida y lista de axiomas |
+| S3. `juegoB` debilitado ("= 1" pasa a "≤ 1"); compila | Sí | huella de enunciados |
+| S4. Definición de `deDZ` cambiada; todas las pruebas siguen compilando | Sí | huella de definiciones |
+| S5. Casilla falsa en la tabla del diario | **No** | nada: la máquina no lee la prosa |
+
+**Lo que el verificador no cubre:** el texto del diario y del paper, y que un enunciado diga lo que creemos. Además, quien cambie un enunciado puede regenerar `enunciados.txt`; eso solo se ve en el historial de git.
+
+**Aviso ajeno a esta fase:** la parte de Isabelle falló una vez (corrida `51239463415`, "Nitpick no reportó contramodelo") y pasó en las siguientes sin cambios. Parece depender del tiempo de la máquina. No lo he investigado.
+
+**Fase 3, cierre:** 2026-12-22, 23:29.
+
+## Fase 4. Etiqueta final según J1.6
+
+| Condición de J1.6 para "éxito" | ¿Se cumple? |
+|---|---|
+| Puntos 1 y 2 de J1.4 en Lean | **Sí:** `punto1`, `punto2`, `valor_juego_A` |
+| Juegos B y C en Lean | **Sí:** `juegoB`, `juegoB_existe`, `juegoC_cota`, `juegoC_alcanza`, `juegoC_infimo` |
+| Tabla de las 16 variantes con las dos reglas, incluidas las que no encajan | **Sí:** J3.2 |
+
+| Condición de fracaso | ¿Se cumple? |
+|---|---|
+| Alguna fórmula falla para algún N o c | **No** dentro de lo pre-registrado (N ≥ 1, c ≥ 0). La del C es un ínfimo, y depende de los empates si se exige alcanzarla |
+| Más de la mitad de las variantes no da regla | **No:** 5 de 16. En la cuenta más adversa, 8 de 16, justo la mitad |
+| Otra fuente ya tiene la fórmula con c **y** el puente | **No encontrado.** La primera mitad sí se cumple: Geanakoplos (1996) tiene la fórmula de A |
+
+### **Etiqueta: ÉXITO, según la letra de J1.6.**
+
+**Lo que esa etiqueta NO significa**, para no estirarla:
+
+1. **No es un descubrimiento.** Los juegos A y B son de Geanakoplos; el papel del costo, de Sober. La Enmienda 3 ya decía que J2 es verificación de resultados conocidos.
+2. **El puente es débil.** H-J3 vale para cualquier regla sí/no y no usa las 16 variantes. La tabla describe un modelo por variante.
+3. **Una frase de J1.5 cayó** en J4: no hace falta azar si se admiten grados de confianza.
+4. **No toca a Levy** ni resuelve la paradoja. La sorpresa medida es de acción.
+5. **Falta la auditoría externa.** Todo esto lo hizo la misma familia de modelos.
+6. **La vía lógica sigue como estaba:** éxito parcial (R2.5 y Enmienda 2). Esta etiqueta es solo de la vía del juego.
+
+**Fase 4, cierre:** 2026-12-22, 23:29.
+
+**Fase 5, inicio:** 23:29.
