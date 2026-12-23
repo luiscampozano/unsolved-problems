@@ -805,3 +805,11 @@ Comprobación independiente por fuerza bruta (`j3_reglas_fijas.py`): 70 casos, N
 - *Otra fuente ya tiene la fórmula con c y el puente:* la fórmula A sí existe (Geanakoplos). El puente con la lógica no lo encontramos en lo que leímos.
 
 **Etiqueta: todavía ninguna.** "Éxito" y "éxito parcial" exigen el juego A en Lean, que es J2 y no se ha empezado. La parte de J3 está completa: la tabla tiene las 16 filas, con sus huecos declarados. Llamarlo ya "éxito parcial" sería estirar la regla.
+
+---
+
+## Aprobación de Luis (2026-12-22, 23:09, Ecuador)
+
+Luis aprueba J3 (commit `ae230d92`) y pide seguir sin parar entre fases: 1 (J2 en Lean), 2 (J4, objeciones), 3 (GitHub y sabotajes), 4 (etiqueta según J1.6), 5 (paper v2 en español e inglés) y 6 (guía para Gemini). El pre-registro no cambia. Sin Composio, sin tocar main, sin publicar y sin reservar DOI.
+
+**Fase 1, inicio:** 23:09.
