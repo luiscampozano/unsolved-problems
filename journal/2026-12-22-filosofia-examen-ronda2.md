@@ -278,3 +278,28 @@ Para cada precio `Pi` hace falta un modelo que cumpla los otros dos y no `Pi`. *
 **R1 termina aquí. Claude Code no empieza R2 hasta que Luis apruebe este pre-registro.**
 
 - **Cierre de la sesión:** 2026-12-22 (Ecuador, UTC−5). Cuota al cerrar: no disponible para esta sesión.
+
+---
+
+## Enmienda 1 (22-dic-2026, sesión coordinadora de Claude, antes de R2)
+
+**Por qué hay enmienda.** Al revisar el pre-registro demostré en Lean una parte de lo que estaba previsto para R2. Lo anoto como resultado visto antes de aprobar, para que nadie lo tome por predicción. **No cambio la clase 𝒞, los precios, NT ni los criterios de éxito.**
+
+**Acepto la revisión de R0.5.** El trilema está publicado en lo esencial y no se presentará como propio. `mFil` disfraza la trivialidad con una señal externa. Los dos errores de enfoque son de la semilla que propuse.
+
+**Lo demostrado** (`ronda2/Dicotomia.lean`, sin `sorry`, para todo N ≥ 1, en `ModeloPlaus`, donde el saber es solo lo observado):
+- `ultimo_dia_sorpresa_implica_gratis`: si en un solo caso el examen del último día es sorpresa medida con saber, todo examen único, cualquier día, es sorpresa.
+- `si_puede_fallar_el_ultimo_no_sorprende`: si la sorpresa puede fallar en algún caso de examen único, el último día nunca sorprende.
+
+**Lo que ya estaba demostrado** en la ronda 1: `F3KB_colapso_RM_doxastico`. Con la sorpresa medida con creencia, en esos mismos modelos el alumno no puede creer el anuncio completo.
+
+**Consecuencias:**
+1. Confirma la parte principal de C1 y la amplía: con saber de observación, P2 y NT-Sorpresa son incompatibles **sea cual sea la actitud de aceptación**. No afecta solo a H-P3.
+2. **Afecta a H-P1, que esperaba "sí".** Su testigo también necesita P2. Con `Sa = K` de observación no puede existir. Con `Cr = Sa = B` en `ModeloPlaus`, falla NT-Anuncio por el colapso. Si hay testigo de H-P1, tiene que venir de otra clase de actitudes, y hay que decir cuál.
+3. La pregunta central pasa a ser esta: **en el marco estándar (saber = lo observado; creencia = lo más plausible), ¿queda alguna salida sin precio?** Lo anterior apunta a que no: el último día no sorprende, o la sorpresa es gratis, o el anuncio no se puede creer.
+
+**Orden propuesto para R2:** (i) juntar las dos piezas en un solo teorema para el marco estándar; (ii) resolver H-P1 y H-P2; (iii) buscar escapes fuera del marco. Las tres condiciones del teorema, y si alguna sobra, se deciden por prueba.
+
+**Novedad: sin comprobar.** La idea informal ("si dudas de que haya examen, todo te sorprende") viene de Quine. Falta buscar si la equivalencia está publicada, en especial en Marcoci 2010 y en Baltag y Smets 2025. Hasta entonces no se llama nueva.
+
+**Independencia:** la idea y la prueba son de Claude; las debe auditar Gemini Helium.
