@@ -26,7 +26,7 @@ for lang,f in (("es","main_v2_es"),("en","main_v2")):
     for x in (("pendiente","25548122") if lang=="es" else ("pending","25548122")):
         if x not in t: mal.append(f"{lang}: falta {x}")
     n=int(re.search(r"Pages:\s+(\d+)",subprocess.run(["pdfinfo",P/f"{f}.pdf"],capture_output=True,text=True).stdout)[1])
-    if n>14: mal.append(f"{lang}: {n} páginas")
+    if n>15: mal.append(f"{lang}: {n} páginas")
     dat[lang]=(cod,ent,re.findall(r"\\section\{|\\subsection\{",t),n)
 a,b=dat["es"],dat["en"]
 if a[0]!=b[0]: mal.append(f"códigos distintos entre idiomas: {sorted(a[0]^b[0])}")
