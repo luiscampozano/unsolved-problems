@@ -37,13 +37,13 @@ Dos artículos abiertos que no habíamos leído:
 - **R4. ¿Basta el modelo con filtraciones?** Probarlo en las 11 pruebas congeladas, con **un solo tipo de modelo**. Informar también si falla.
 - **R5. Intentar romperlo.** Buscar con Z3 una salida que escape al trilema: memoria imperfecta, creencia por grados (probabilidad), alumno que no saca todas las consecuencias, cierre debilitado. Cada escape es un resultado: o amplía la clase, o marca su límite. **Es la fase más importante.**
 - **R6. Réplica en Isabelle** de las piezas centrales.
-- **R7. Auditoría con un modelo GPT, desde Antigravity.** No participó en ninguna ronda y no es de la familia que construye. Recibe solo los archivos y este plan, no los chats. Además, buscar a un lógico humano.
+- **R7. Auditoría con Gemini Helium, desde la app de Gemini.** No es de la familia que construye esta ronda. Gemini sí construyó la primera: se declara, y en lo que venga de ella no es independiente. Recibe solo los archivos y este plan, no los chats. Además, buscar a un lógico humano.
 - **R8. Paper.** Versión 2 o paper nuevo, según lo que salga. Lo publica la sesión coordinadora.
 
 ## Reglas
 
-- **Construye Claude Code; audita GPT.** (Cambio del 22-dic-2026: la cuota semanal de Gemini quedó en 13 %.)
-- Rama nueva `claude-code/examen-ronda2`, desde esta rama. No tocar `main`, el §11 ni las matrices congeladas.
+- **Reparto (22-dic-2026):** R0 y R1, una sesión de Claude en el chat; R2 a R6, Claude Code; R7, Gemini Helium.
+- Una sola rama de trabajo, `claude/examen-ronda2-trabajo`, desde esta rama. Claude Code empieza cuando el chat haya terminado y Luis apruebe el pre-registro. No tocar `main`, el §11 ni las matrices congeladas.
 - Diario nuevo: `journal/2026-12-22-filosofia-examen-ronda2.md`. Horas de Ecuador.
 - Anotar el porcentaje de cuota al empezar y al cerrar cada fase.
 - Máximo 4 máquinas de GitHub a la vez.
