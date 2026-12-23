@@ -942,3 +942,17 @@ Comprobación independiente con fracciones exactas: `j2_comprobaciones.py`.
 **Fase 4, cierre:** 2026-12-22, 23:29.
 
 **Fase 5, inicio:** 23:29.
+
+## Fase 5. Versión 2 del paper
+
+- **Archivos:** `paper/main_v2_es.tex` y `paper/main_v2.tex`. PDF: `Campozano_2026_Examen_Sorpresa_v2_ES.pdf` y `Campozano_2026_Surprise_Exam_v2_EN.pdf`. **14 páginas cada uno.** Los de la v1 no se tocaron.
+- **Añadido:** §3.5 marco estándar, §3.6 juego, §3.7 puente, §3.8 objeciones, §5 cambios respecto a la v1, y los límites de lo añadido.
+- **Corregido:** la cita de Marcoci (releí la p. 51 y la p. 53: la frase de la p. 51 habla de una fórmula concreta y él mismo la llama conclusión débil), "no encontramos ningún autor" y el papel de KK.
+- **Recortado para caber en 14 páginas,** sin tocar letra ni márgenes: la tabla de sensibilidad de los pares incomparables, el detalle de las siete desviaciones y unas frases menores. Todo sigue en la v1.
+- **DOI:** pendiente. **Auditoría externa de esta ronda:** pendiente.
+- **Revisión:** todas las páginas miradas como imagen, en los dos idiomas. `scripts/verificar_paper_v2.py` comprueba que existan los 162 códigos citados, las 46 referencias, que la matriz sea la de la v1, la paridad entre idiomas y las páginas. **No comprueba que la prosa sea cierta.**
+- **Sin leer directamente:** Hall (1999), Maschler (1966) y Quine (1953). Leídos en parte: Kim y Vasudevan, Mourmans y Nowik. El paper lo dice.
+
+**Fase 5, cierre:** 2026-12-22, 23:36.
+
+**Fase 6, inicio:** 23:36.
