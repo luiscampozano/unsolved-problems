@@ -489,3 +489,56 @@ Texto aprobado, de `ronda2/PLAN-JUEGO.md`: **examen único y un solo alumno. El 
 5. **Dietzfelbinger (2026, p. 6 nota 3 y p. 24):** usar "el profesor es racional" como un hecho demostrable lleva a la contradicción de siempre.
 
 **Mi lectura de por qué no cerró:** cambia el anuncio ("será sorpresa") por otro más débil ("es muy probable que lo sea") y cambia saber por actuar. Quien defienda el anuncio original no tiene por qué aceptarlo. La vía del plan hereda los dos problemas.
+
+## J0.5 Revisión crítica del planteamiento
+
+**Lo que está bien:**
+- `Juego.lean` compila y no usa `sorry`.
+- `juego_valor.py` pasa.
+- **La fórmula es correcta.** La comprobé aparte con fracciones exactas para `N = 1..8` y cinco valores de `c`. Script: `ronda2/j0_comprobaciones.py`.
+
+### G1 — ALTA: la sorpresa sale de suponer que el profesor gana con las falsas alarmas
+
+- El juego es de suma cero: cada falsa alarma le da `c` al profesor. El anuncio no dice eso. Dice que quiere dar un examen sorpresa.
+- **Con un profesor que solo gana si sorprende, la sorpresa es 0 en todo equilibrio, para todo `N` y todo `c ≥ 0`.** Prueba en papel, sin formalizar:
+  - sea `m` el último día que el profesor usa con probabilidad positiva;
+  - si se llega a `m`, el examen es seguro, así que el alumno alarma en `m`, y el profesor gana 0 ese día;
+  - si algún otro día el alumno no alarmara siempre, el profesor se cambiaría a ese día. Luego el alumno alarma todas las noches.
+- **Es el argumento de los alumnos, y vuelve entero.** Lo tienen Geanakoplos (1996, resumen) y Mourmans (2017, §3.2 y §5.5) con otro tipo de juego.
+- El plan no lo dice. Sober afirma que su simplificación de los pagos no afecta a lo importante (p. 358); en este punto sí afecta.
+
+### G2 — ALTA: sí hay que elegir una noción, solo que más tarde
+
+- El plan dice que cualquier noción de saber o creer produce una regla, "así que no hay que elegir una".
+- **Pero una misma variante puede producir dos reglas,** porque usa dos actitudes. En F3-MIX, la regla guiada por creencia alarma solo la última noche; la guiada por saber no alarma nunca. Una se libra el último día y la otra no.
+- Decidir cuál guía la respuesta es la vieja pregunta de "la misma vara". El juego la traslada, no la elimina.
+
+### G3 — MEDIA: "no lo esperaba" mezcla dos cosas
+
+- `f t = false` vale para "cree que mañana no hay examen" y para "no sabe".
+- Kim y Vasudevan (2017) solo llaman sorpresa a lo primero. Para ellos, `sorprende` está mal definida.
+- Además, un alumno con creencias contradictorias "espera" todo, y aquí sale como **insorprendible**. Habría que excluirlo o marcarlo.
+
+### G4 — MEDIA: el valor no responde a la pregunta de la paradoja
+
+El plan ya avisa de que el valor no es la probabilidad de sorpresa. Faltaba decir cuál es:
+- **En el equilibrio del plan,** la probabilidad de sorpresa es `1 − (1+c)^-(N−1) · (1 + (N−1)c/(1+c))`. Con cinco días y `c = 1`: 81 %. Con `c = 1/2`: 54 %.
+- **La misma fórmula sí mide la sorpresa en otro juego.** Si el profesor solo quiere sorprender y **sortea el día con probabilidades públicas a las que se compromete**, la mínima probabilidad de NO sorprender a un alumno racional es exactamente `(1+c)^-(N−1)`, para `c > 0`. Prueba en papel, sin formalizar:
+  - llamo cola de `t` a la probabilidad de que el examen sea `t` o después;
+  - el alumno calla el día `t` solo si la probabilidad de `t` no pasa de `c` por la cola siguiente, así que cada noche callada reduce la cola como mucho por un factor `1+c`;
+  - cada noche con alarma resta a la cola lo que suma a la no sorpresa;
+  - la cola empieza en 1 y el último día posible siempre hay alarma. De ahí sale la cota, y el sorteo óptimo del plan la alcanza (con los empates a favor del profesor).
+- Junto con G1, da un enunciado más limpio que el del plan: **sin compromiso, sorpresa 0; con sorteo público, sorpresa `1 − (1+c)^-(N−1)`.** La idea cualitativa es de Geanakoplos. No sé si la fórmula con `c` está en su texto.
+
+### G5 — MEDIA: `Juego.lean` solo despliega definiciones
+
+- `se_puede_cumplir` y `esceptico_siempre` son la hipótesis repetida (`:= h`). El plan ya admite que son casi inmediatos.
+- El comentario "el profesor puede cumplir su palabra" dice de más. Solo prueba que hay un día no esperado, y supone que el profesor conoce la regla. No dice que el anuncio sea creíble.
+- No contiene el juego: ni costo, ni azar, ni valor.
+
+### G6 — BAJA
+
+- **La prueba por inducción del plan** es correcta pero incompleta: falta comprobar que las probabilidades están entre 0 y 1 y que la continuación óptima no cambia. Hay una prueba directa más corta. El pago depende solo de la probabilidad de alarma de cada noche. Con el sorteo óptimo, todas las noches salvo la última suman 0, así que **cualquier regla gana como mucho `(1+c)^-(N−1)`**.
+- **Unicidad:** falla para el profesor si `c = 0` (todo sorteo es óptimo). Para el alumno solo puede valer en las probabilidades por noche, no en la mezcla de reglas.
+- **Significado de `c`:** si ser sorprendido cuesta `m` y la falsa alarma `k`, entonces `c = k/(1+m)`. Es un costo relativo.
+- **Variante "alumno que no conoce `c`":** es raro que alguien no conozca su propio costo. Tiene más sentido que no lo conozca **el profesor**. La cambio en J1.
