@@ -16,11 +16,11 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        parte: [lean, z3, isabelle]
+        parte: [lean, z3, isabelle, ronda2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        if: matrix.parte == 'z3'
+        if: matrix.parte == 'z3' || matrix.parte == 'ronda2'
         with: {python-version: '3.12'}
       - name: Z3
         if: matrix.parte == 'z3'
@@ -69,6 +69,18 @@ jobs:
                       sys.exit(1)
           print(f"OK: {len(matched)}/{len(theorems)} teoremas usan solo axiomas estándar de Lean (o ninguno).")
           PY
+      - name: Ronda 2 (Lean, comprobaciones exactas y 5 sabotajes)
+        if: matrix.parte == 'ronda2'
+        working-directory: problems/philosophy-surprise-exam
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          (cd lean && lake build)
+          python3 -I scripts/verificar_ronda2.py
+          pip install -q numpy scipy
+          for f in ronda2/*.py; do echo "== $f"; python3 "$f"; done
+          python3 -I scripts/sabotajes_ronda2.py
       - name: Isabelle/HOL (Nitpick), segundo motor
         if: matrix.parte == 'isabelle'
         run: |
