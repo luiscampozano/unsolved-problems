@@ -542,3 +542,86 @@ El plan ya avisa de que el valor no es la probabilidad de sorpresa. Faltaba deci
 - **Unicidad:** falla para el profesor si `c = 0` (todo sorteo es óptimo). Para el alumno solo puede valer en las probabilidades por noche, no en la mezcla de reglas.
 - **Significado de `c`:** si ser sorprendido cuesta `m` y la falsa alarma `k`, entonces `c = k/(1+m)`. Es un costo relativo.
 - **Variante "alumno que no conoce `c`":** es raro que alguien no conozca su propio costo. Tiene más sentido que no lo conozca **el profesor**. La cambio en J1.
+
+---
+
+## J1. Pre-registro de la vía del juego (congelado al hacer commit; solo cambia con enmiendas fechadas)
+
+**Aviso:** al revisar el plan ya vi parte de los resultados. Los marco **[visto]**: tienen prueba en papel o comprobación numérica, pero no Lean. **No cuentan como predicciones acertadas.**
+
+### J1.1 Juego exacto
+
+- `N ≥ 1` días y un solo examen, seguro. Un solo alumno. Costo `c ≥ 0`, conocido por ambos.
+- **Regla del alumno:** `f : Fin N → Bool`. `f t = true` es "alarma": actúa como si el examen fuera mañana. Puede usar azar.
+- **Estrategia del profesor:** un día, elegido con azar si quiere.
+- **Pago del alumno** si el examen es el día `d`: 1 si `f d` es alarma, menos `c` por cada alarma anterior.
+- **Sorpresa:** no hay alarma la víspera del examen. Es una sorpresa **de acción**, no de saber, y hay que decirlo cada vez.
+
+### J1.2 Los tres profesores. Hay que informar de los tres
+
+| Juego | Qué quiere el profesor | ¿Se compromete en público? | Resultado esperado |
+|---|---|---|---|
+| **A** (el del plan) | Lo contrario que el alumno (suma cero) | Da igual | Valor `(1+c)^-(N−1)` **[visto]** |
+| **B** | Solo sorprender | No | Sorpresa 0 en todo equilibrio **[visto]** |
+| **C** | Solo sorprender | Sí: sorteo con probabilidades públicas | No sorpresa mínima `(1+c)^-(N−1)`, con `c > 0` **[visto]** |
+
+**Regla:** no se puede citar el resultado de A o de C sin decir el de B en el mismo párrafo.
+
+### J1.3 Variantes
+
+- **V1, una sola alarma:** valor `c/((1+c)^N − 1)`, y `1/N` si `c = 0` **[visto, numérico]**.
+- **V2, puede no haber examen, sin castigo para el profesor:** valor 0 **[visto]**. Muestra que todo depende de que el examen sea seguro: es la "confianza" de la vía lógica.
+- **V3, el profesor no conoce `c`, solo que `c ≥ c₀ > 0`:** *espero* que en el juego C baste sortear como si `c = c₀`, y que garantice una no sorpresa de `(1+c₀)^-(N−1)` como mucho.
+
+### J1.4 J2: qué hay que probar en Lean, para todo `N` y todo `c ≥ 0`
+
+1. **Cota para toda regla:** contra el sorteo óptimo, ninguna regla, con azar o sin él, gana más de `(1+c)^-(N−1)`.
+2. **Garantía del alumno:** alarmar la noche `t` con probabilidad `(1+c)^-(N−1−t)` da ese valor sea cual sea el día.
+3. **Unicidad,** solo con `c > 0` y en probabilidades por noche.
+4. **Juego B y juego C.** Si no entran, se declara y no se usan en el paper como probados.
+5. **Sin azar,** la mejor regla garantiza `max(0, 1 − (N−1)c)` **[visto, numérico]**.
+
+### J1.5 J3: cómo se traduce una variante a regla, decidido ahora
+
+- Para cada variante y cada actitud `X` que use (aceptar y medir): `f_X(t) = true` si y solo si, en una víspera `t` sin examen previo, `X_t(E_t)` es verdadero en el modelo testigo de la primera ronda. **Se informan las dos reglas.**
+- Si la respuesta cambia entre mundos con la misma historia, la variante **no da una regla**, y se declara.
+- Si la actitud es contradictoria en esa víspera, se marca **degenerada** y no cuenta como insorprendible.
+- Si hay varios modelos testigo, se usa el de `C1` y se nombra. No se elige otro después de ver el resultado.
+- **Predicciones:**
+  - F3-MIX: con creencia, alarma solo la última noche; con saber, nunca. **[visto en la definición del modelo]**
+  - F3-BS lineal: alarma todas las noches. **[visto en la definición]**
+  - F2-Q (`m_F2Q`): nunca alarma. **[visto en la definición]**
+  - F1, F4-TOP, F6-KR y F7-RAM: *espero* que alguna no dé regla. No predigo cuál.
+  - Resto: sin predicción.
+- **Hipótesis principal del puente (H-J3).** *Espero: sí.* Toda variante que da una regla sin azar garantiza como mucho `max(0, 1 − (N−1)c)`, que es menos que el valor del juego A cuando `N ≥ 2` y `c > 0`. **Ninguna noción de saber o creer de tipo sí/no juega de forma óptima; hace falta azar.** Sale casi directa del punto 5 de J1.4, así que no se presenta como profunda.
+
+### J1.6 Éxito y fracaso
+
+- **Éxito:**
+  - puntos 1 y 2 de J1.4 en Lean, más los juegos B y C en Lean;
+  - y la tabla de las 16 variantes con las dos reglas, incluidas las que no encajan.
+- **Éxito parcial:** el juego A en Lean y la tabla con huecos declarados, pero B o C sin probar.
+- **Fracaso, que se publica igual:**
+  - alguna de las fórmulas falla para algún `N` o `c`;
+  - más de la mitad de las variantes no da una regla. Entonces el puente no sirve y se dice;
+  - Geanakoplos (1996) u otra fuente ya tiene la fórmula con `c` y el puente. Entonces se cita y queda solo la verificación en Lean.
+- **J4, objeción de Levy:** se responde con esta posición, fijada ahora. **Se concede:** el juego no dice qué es saber ni si el anuncio es verdadero en el sentido de Levy. Dice qué puede conseguir el profesor frente a un alumno que actúa. Si J4 encuentra algo mejor, se añade como enmienda.
+
+### J1.7 Prohibido
+
+- Llamar nuevo al juego, a la fórmula o al papel del costo sin citar a Sober (1998), con su nota 6 y su anexo.
+- Decir "no hay que elegir una noción de creencia" (ver G2).
+- Llamar "probabilidad de sorpresa" al valor del juego A.
+- Decir que la paradoja está resuelta o el debate cerrado.
+
+### J1.8 Pendiente antes de J2
+
+1. **Leer completo a Geanakoplos (1996).** Luis puede descargarlo en el navegador: `https://elischolar.library.yale.edu/cowles-discussion-paper-series/1374/`. **Bloquea cualquier afirmación de novedad sobre B y C.**
+2. **Leer a Franceschi (2005):** `https://www.erudit.org/fr/revues/philoso/2005-v32-n2-philoso987/011875ar/`. Afecta a la vía lógica (R2.1).
+3. **No busqué** en la literatura de juegos de inspección, donde la fórmula podría estar con otro nombre.
+
+### J1.9 Parada
+
+**J1 termina aquí. J2 no empieza hasta que Luis apruebe este pre-registro.**
+
+- **Cierre:** 2026-12-22 (Ecuador). Cuota: no disponible para esta sesión.
