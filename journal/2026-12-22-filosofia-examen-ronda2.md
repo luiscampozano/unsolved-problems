@@ -340,3 +340,74 @@ Para cada precio `Pi` hace falta un modelo que cumpla los otros dos y no `Pi`. *
 - **Franceschi, "A Dichotomic Analysis of the Surprise Examination Paradox"** (*Philosophiques* 32(2), 2005, pp. 399–421; preprint de 2002). Por el resumen, separa dos nociones de sorpresa, una "conjoint" y otra "disjoint", y aplica Quine solo a la primera. **Puede ser otro antecedente, y más antiguo.** El sitio bloqueó la descarga automática y no lo eludí. **Alguien debe leerlo antes de publicar.**
 
 **Consecuencia:** se cita a Dietzfelbinger (Lema 3.7 y §5.4) y a Quine. El aporte posible queda reducido a la versión unificada y verificada, y a saber qué hipótesis son necesarias.
+
+### R2.2 Un solo teorema para el marco estándar (`ronda2/MarcoEstandar.lean`)
+
+**Teorema `marco_estandar`, para todo `N ≥ 1`.** En todo `ModeloPlaus`, tanto si el alumno acepta con saber o con creencia, y tanto si la sorpresa se mide con saber o con creencia, pasa al menos una de estas tres cosas:
+1. **no creíble:** el alumno no acepta el anuncio en ningún mundo;
+2. **el último día no sorprende:** en toda víspera del último día sin examen previo, ya lo espera;
+3. **sorpresa gratis:** la sorpresa no puede fallar en ningún mundo.
+
+**Lo que hay debajo:**
+- **Con saber** (`ultimo_sorprende_iff`): el último día puede sorprender **si y solo si** el modelo tiene un mundo sin examen. Ese mundo basta para que la sorpresa sea gratis. La aceptación no interviene.
+- **Con creencia** (`creencia_no_creible`): siempre se paga el precio 1.
+
+**¿Sobra algún precio? No.** Tres modelos, para todo `N ≥ 2`, pagan exactamente uno: `solo_ultimo`, `solo_gratis` (es F3-MIX) y `solo_no_creible`.
+
+**¿Sobra alguna hipótesis?**
+
+| Hipótesis | ¿Sobra? | Prueba |
+|---|---|---|
+| Hay examen el último día en `w` | **Sí** | `dicotomia_sin_examen_en_w` |
+| Examen único en `w` | **Se debilita:** basta que no haya habido examen antes del último día. Eso no se puede quitar | `limpio_no_sobra` |
+| Examen único en `u` | **No**, si la sorpresa cuenta también un segundo examen. Sí sobra si solo cuenta el primero | `unico_en_u_no_sobra`, `gratis_de_mundo_vacio` |
+| Examen único dentro del anuncio, en el colapso con creencia | **Sí** | `creencia_no_creible` |
+
+### R2.3 H-P1 y H-P2 (`ronda2/Hipotesis.lean`)
+
+`Sol` traduce (A1), (A2), P1–P3 y las NT. Lectura de NT-Obs: las actitudes dependen solo de los días observados, y lo aceptado en `t = 0` es fijo, porque el modelo describe a un solo alumno.
+
+**H-P2 (el último día no sorprende): SÍ, como se esperaba.**
+- `HP2_testigo`, para todo `N ≥ 2`: P1, P3, no P2 y todas las NT.
+- Es un marco estándar sin mundo vacío, con `Cr` = creencia y `Sa` = saber. El último día es menos plausible.
+- **Matiz:** usa dos varas distintas al inicio. P3 solo compara las varas en la última víspera. Con `N = 2` y una sola vara en todas las vísperas es imposible cumplir las NT, se pague el precio que se pague (`N2_una_vara_imposible`).
+
+**H-P1 (soltar la confianza): NO, en contra de lo esperado.** El pre-registro pide testigo para todo `N ≥ 2`, y con `N = 2` no existe:
+- `N2_P2_sin_NTSorpresa`: con dos días, si vale P2 y el anuncio se puede cumplir, la sorpresa no puede fallar. **Vale para cualquier `Cr` y cualquier `Sa`** que dependan solo de lo observado, no solo saber o creencia. Pide examen único o que `Sa` sea veraz.
+- **El mismo teorema descarta H-P3 con `N = 2`**, porque su testigo también necesita P2. Por tanto, **el "éxito pleno" de R1.5 es inalcanzable tal como está escrito.** No cambio las NT; lo decide Luis.
+
+**Desde qué `N` aparecen testigos de H-P1, y con qué actitudes** (un solo alumno, una sola vara, examen único):
+
+| N | Resultado | Actitud |
+|---|---|---|
+| 2 | Imposible | Cualquiera |
+| 3 | Imposible (`N3_parcial_imposible`) | Creencia por plausibilidad parcial, sin creencias contradictorias |
+| ≥ 3 | Existe (`HP1_salto`) | Creencia que cambia sin razón: al pasar el día 0 cree en un día que antes descartaba |
+| ≥ 4 | **Existe (`HP1_parcial`)** | **Creencia por plausibilidad parcial:** hay días que el alumno no sabe comparar |
+
+La última fila responde a la Enmienda 1 ("hay que decir cuál"): la clase es la plausibilidad **parcial**. El modelo se construyó a propósito y no se ha buscado si alguien la defiende para esta paradoja.
+
+### R2.4 Intentos de refutar (`ronda2/Refutacion.lean`)
+
+**El teorema no cayó dentro de su marco, pero es más estrecho de lo que parece.**
+
+1. **Hipótesis escondida: orden total.** `ModeloPlaus` da a cada mundo un número, así que todos se pueden comparar. Sin eso, el teorema es **falso** para `N ≥ 4` (`HP1_parcial` no paga ninguno de los tres precios).
+2. **Hipótesis escondida: siempre hay un mundo más plausible.** Con rangos enteros sin mínimo, el alumno "cree" cualquier cosa, incluido el anuncio (`colapso_falla_sin_minimo`).
+3. **Solo cubre dos formas de aceptar.** Con otra actitud de aceptación y sorpresa medida con creencia, hay escape para `N ≥ 3` (`otra_aceptacion_escapa`): se cumplen P1 y P2, falla P3, la sorpresa puede fallar y el anuncio se acepta. El alumno acepta que no será el día 0 aunque lo ve como lo más plausible. **Es un testigo de H-P3 para `N ≥ 3` con `Sa` distinta del saber.** No comprobé en Lean A1, A2 y NT-Obs como enunciados aparte para él.
+4. **Riesgo de trivialidad: alto en la mitad de saber.** Una vez escrito `ultimo_sorprende_iff`, la dicotomía es casi la definición de saber como lo observado. No debe presentarse como un resultado profundo. La mitad de creencia sí necesita inducción, pero su idea está en Baltag y Smets.
+5. **Caso vacío.** El precio 2 se paga sin contenido si en el modelo nunca se llega a la última víspera (`ultimo_vacuo`). Conviene exigir que exista esa víspera.
+6. **`N = 1`:** el teorema vale (`caso_N1`), pero NT-Anuncio es imposible por definición (`N1_sin_NTAnuncio`). `N = 0` queda excluido.
+
+**Dos huecos en la letra de las NT.** No los uso para dar por buena H-P1:
+- **Segundo examen** (`doble_examen`, `N ≥ 3`): si se admiten mundos con dos exámenes, la sorpresa falla en el segundo y H-P1 tiene testigo incluso con `Sa` = saber. Por eso la frase de la Enmienda 1 "con `Sa = K` de observación no puede existir" **necesita la condición de examen único**.
+- **Dos alumnos** (`dos_alumnos`, todo `N ≥ 2`): si "lo que aceptó en `t = 0`" puede cambiar de un mundo a otro, hay testigo de H-P1. Pero la sorpresa nunca falla para el alumno que oye el anuncio, solo para otro que aceptó un día sin motivo.
+- **Propuesta para Luis:** una Enmienda 2 que diga "examen único" y "un solo alumno", y que decida qué hacer con `N = 2`.
+
+### R2.5 Balance
+
+- **Resultado: éxito parcial.** El tercer precio es trivial o se reduce al segundo cuando la sorpresa se mide con saber de observación. H-P2 se confirma. H-P1 se refuta tal como se pre-registró.
+- **La frase "toda salida de esta clase paga uno de tres precios" sigue sin permiso**, porque exigía el éxito pleno.
+- **Novedad:** las dos mitades están publicadas en lo esencial. No busqué si están publicados el resultado de `N = 2` ni el papel del orden total. **No se deben llamar nuevos.**
+- **Verificación:** los tres archivos compilan en local con Lean 4.33.1, sin `sorry` y solo con axiomas estándar. **El CI no compila `ronda2/`**, así que un CI en verde no los comprueba. Orden, desde `lean/`: `lake build && lake env lean ../ronda2/MarcoEstandar.lean`, y lo mismo con `Hipotesis.lean` y `Refutacion.lean`.
+- **Uso de herramientas:** una parte de Marcoci (pp. 47–56) se leyó primero con Composio, hasta que Luis pidió no usarlo. Después todo fue con conexión directa.
+- **Cierre:** 2026-12-22, 22:07 (Ecuador). Cuota: no disponible. R3–R8 no se han empezado.
