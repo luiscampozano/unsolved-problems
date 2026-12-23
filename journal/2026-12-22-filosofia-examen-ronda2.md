@@ -956,3 +956,17 @@ Comprobación independiente con fracciones exactas: `j2_comprobaciones.py`.
 **Fase 5, cierre:** 2026-12-22, 23:36.
 
 **Fase 6, inicio:** 23:36.
+
+Sin último día, el papel del teorema (corrige J4.3): `sin_ultimo_dia` prueba que existe un sorteo contra el que avisar cualquier noche pierde. Que eso forme un equilibrio con sorpresa total es un argumento **en papel**: el alumno calla porque todo aviso pierde, y el profesor ya sorprende siempre y no puede mejorar. El paper ahora lo dice.
+
+## Fase 6. Guía para la auditoría externa
+
+`ronda2/GUIA-AUDITORIA-GEMINI.md`: 13 afirmaciones con su teorema, cómo reproducir, 12 puntos débiles, de quién es cada idea y 15 preguntas.
+
+**Fase 6, cierre:** 2026-12-22, 23:37.
+
+## Estado al cerrar la ronda 2
+
+- **Vía lógica:** éxito parcial (R2.5, Enmienda 2). **Vía del juego:** éxito según la letra de J1.6, con los seis avisos de la fase 4.
+- **Pendiente:** auditoría de Gemini Helium, decisión de Luis, DOI de la v2 y V1 (una sola alarma) en Lean.
+- No se tocó main, no se publicó nada, no se reservó DOI y no se usó Composio.
