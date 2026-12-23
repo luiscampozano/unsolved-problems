@@ -720,3 +720,9 @@ J1.5 no cambia. Esto solo dice qué es `X_t(E_t)` en cada formalización de la p
 5. **C1 sin modelo** (F1-KM y F1-FB, donde el anuncio se refuta): si la teoría demuestra `X_t(E_t)`, la respuesta vale en todos sus modelos y se usa. Si demuestra también que la actitud es contradictoria, se marca **degenerada**.
 6. **"Mundos con la misma historia"** son **todos** los del modelo en los que no hubo examen antes de `t`, no solo los accesibles.
 7. **Recuento para J1.6:** una variante cuenta como "no da regla" si falla **cualquiera** de sus dos actitudes. Las degeneradas se cuentan aparte, y también digo qué pasaría si se sumaran.
+
+#### Corrección a J3.0 (2026-12-22, 22:53, Ecuador, antes de probar esas celdas)
+
+El punto 5 de J3.0 iba más allá de J1.5. J1.5 pide que `X_t(E_t)` sea verdadero **en el modelo testigo**. F1-KM-D3, F1-KM-D5 y F1-FB no tienen modelo testigo en C1: el anuncio se refuta. Al pie de la letra, **no dan regla**, y así van en la tabla principal. Lo que la teoría demuestra sin modelo se informa aparte, como dato, y no cuenta como regla.
+
+F3-BS también tiene C1 = "FALLO POR DISEÑO", pero su celda C1 sí nombra un modelo (`m_BS_lineal`), y J1.5 lo fija por su nombre en las predicciones. Se usa ese.
