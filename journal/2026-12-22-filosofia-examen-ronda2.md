@@ -625,3 +625,70 @@ El plan ya avisa de que el valor no es la probabilidad de sorpresa. Faltaba deci
 **J1 termina aquí. J2 no empieza hasta que Luis apruebe este pre-registro.**
 
 - **Cierre:** 2026-12-22 (Ecuador). Cuota: no disponible para esta sesión.
+
+---
+
+## J0.6 Los dos artículos pendientes, leídos completos (2026-12-22, después de J1)
+
+Luis pasó los dos PDF. Esto se escribe **después** de congelar J1. No cambio J1; al final propongo una enmienda. Los PDF no se suben al repositorio.
+
+### Geanakoplos (1996): **la fórmula del plan ya está publicada**
+
+Cowles Discussion Paper 1128, 19 pp. numeradas. Comprobé las fórmulas en la imagen de las páginas.
+
+| Lo nuestro | Lo suyo | Dónde |
+|---|---|---|
+| **Juego A:** valor `(1+c)^-(N−1)` | **Es la misma fórmula.** El verdugo gana además un `ε` cuando no ahorca a quien lo esperaba. La probabilidad de ahorcar a falta de `t` días es `((A−B)/(A−B+ε))^(t−1)` | Prop. 2, pp. 14–16 |
+| **Juego B:** sin compromiso, sorpresa 0 | **Está,** con equilibrio único. Y también con un juego corriente donde el examinado hace un esfuerzo que le cuesta | Prop. 1, p. 13; Prop. 3, p. 18 |
+| **Juego C:** el sorteo público devuelve la sorpresa | **La idea está,** con el sorteo óptimo para su medida y el consejo práctico de sacar bolas de una urna a la vista de todos | §5.1, p. 12; §7, pp. 18–19 |
+
+**Por qué el juego A es el mismo cálculo:**
+- Con `c = ε/(A−B)`, su probabilidad es `(1+c)^-(t−1)` y su pago normalizado es `1 − (1+c)^-(N−1)`.
+- En el juego A, "1 menos el pago del alumno" es "sorpresa más `c` por cada falsa alarma". Son sus pagos con `A = 1` y `B = 0`.
+- Su probabilidad de ahorcar coincide con la probabilidad de **alarma** óptima de nuestro alumno.
+- Comprobado con fracciones exactas en `ronda2/j0_geanakoplos.py`.
+
+**Diferencias reales:**
+- Él exige `0 < ε < min(A−B, B)`, o sea `c < 1`. El plan incluye `c ≥ 1` y `c = 0`.
+- En su juego el prisionero no actúa: tiene creencias, y son correctas. En el nuestro el alumno elige y el resultado cubre toda regla.
+- Por eso el sorteo del profesor es otro: en nuestro juego A la probabilidad de examen cada día es siempre `c/(1+c)`.
+- En su §5.1 la sorpresa es gradual (1 menos la probabilidad que el prisionero le daba). La fórmula de nuestro juego C, con un alumno que alarma o no alarma, **no está en su texto**. No he buscado si está en otro sitio.
+
+**Confirma G1.** Él mismo dice que la sorpresa vuelve si el verdugo disfruta un poco de las falsas alarmas (§5.3, p. 14). Es justo el supuesto que el plan no declaraba.
+
+**No tiene puente con la lógica.** Dice que lo suyo no depende de la ambigüedad ni de la autorreferencia de la sentencia (pp. 2–3).
+
+### Franceschi (2005)
+
+*Philosophiques* 32(2): 399–421. Leído completo, en francés. No usa teoría de juegos ni probabilidades de un sorteo.
+
+**Es un antecedente de la dicotomía de R2.1, anterior a Dietzfelbinger:**
+- **Si se puede dudar de que haya examen,** todos los días, incluido el último, pueden sorprender (matriz D7, p. 407). Ahí aplica a Quine.
+- **Si el examen es seguro,** el último día no puede sorprender y los demás sí (matriz D10, pp. 409–410).
+- **Lo que no hace:** no lo demuestra ni lo enuncia como dicotomía. Además, en su primer caso la sorpresa también puede **fallar** cualquier día, así que no es la "sorpresa gratis" de R2.
+
+**Y hay un antecedente todavía más viejo: Hall (1999, pp. 659–660),** citado por Franceschi en la p. 411. Si el examen es seguro, el problema de `n` días se convierte en el de `n−1`. No leí a Hall directamente.
+
+### Correcciones a lo que escribí antes
+
+1. **J0.3:** dije que la pareja relevante era "conjunta contra disjunta". **Está mal.** Los dos casos parecidos a R2.1 están **dentro** de la estructura conjunta (rectangular y triangular). "Conjunta" solo pide que haya al menos un día en que quepan sorpresa y no sorpresa (p. 405). El error venía de usar un resumen automático.
+2. **J0.1:** dije que la fórmula "es una generalización directa de Sober". **Se queda corto:** la fórmula general está en Geanakoplos, dos años antes que Sober.
+3. **R2.1:** a la lista de antecedentes hay que añadir a Franceschi (pp. 407–410) y, a través de él, a Hall.
+
+### Qué cambia en J1
+
+- El criterio de fracaso de J1.6 pedía "la fórmula con `c` **y** el puente". Se cumple **la primera mitad**. No fuerzo la lectura: lo decide Luis.
+- **Ya no se puede presentar como propio** nada de los juegos A y B, ni la idea del C.
+- **Lo que queda por aportar:**
+  1. el puente con las 16 variantes (J3);
+  2. la verificación en Lean, para toda regla del alumno;
+  3. quizá la fórmula del juego C con alumno que alarma o no alarma, si no aparece en otra parte.
+
+### Enmienda 3 (propuesta; la decide Luis)
+
+1. Citar a Geanakoplos (1996, Prop. 1–3) como fuente de los juegos A y B y de la idea del C, y añadirlo a J1.7.
+2. J2 se presenta como **verificación en Lean de resultados conocidos**, no como hallazgo.
+3. El peso pasa a J3. **Si J3 fracasa según J1.6, la vía del juego se cierra** y queda como una sección corta del paper, sin paper propio.
+4. Antes de J2, una búsqueda corta en juegos de inspección para la fórmula del juego C.
+
+**Hora:** 2026-12-22, noche (Ecuador). Cuota: no disponible. **J2 sigue sin empezar.**
