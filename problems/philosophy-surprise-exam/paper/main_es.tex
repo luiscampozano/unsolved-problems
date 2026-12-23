@@ -10,6 +10,7 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \usepackage{array}
+\usepackage{needspace}
 \DeclareRobustCommand{\file}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\K}{\mathsf{K}}
@@ -17,24 +18,24 @@
 
 \title{La paradoja del examen sorpresa, formalizada: un mapa verificado por máquina de lo que cuesta cada salida}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{22 de diciembre de 2026\\[2pt] DOI: pendiente}
+\date{22 de diciembre de 2026\\[2pt] DOI: \href{https://doi.org/10.5281/zenodo.25548122}{10.5281/zenodo.25548122}}
 
 \begin{document}
 \sloppy
 \maketitle
 \vspace{-8pt}
 \begin{center}\small
-\emph{Formalización, código y redacción:} Gemini (Google), en Antigravity\\
-\emph{Réplica en Isabelle y auditoría:} Claude (Anthropic)\\
+\emph{Revisión de literatura, formalización, código y redacción:} Gemini Neon (Google)\\
+\emph{Coordinación, réplica en Isabelle y auditoría:} Claude (Anthropic), en sesiones separadas\\
 \emph{Código:} \texttt{problems/philosophy-surprise-exam}
 \end{center}
 \vspace{-4pt}
 
 \begin{abstract}
-Un profesor anuncia un examen sorpresa exactamente un día de la semana próxima. La inducción hacia atrás parece volverlo imposible, pero el miércoles el alumno se sorprende. Siete décadas después no hay consenso sobre qué premisa falla. Aplicamos el método \emph{formalizar para resolver}: pre-registramos 11 pruebas y 4 veredictos, formalizamos el núcleo y 16 variantes (7 familias) en Lean~4 (177 teoremas sin \texttt{sorry}, \texttt{native\_decide} ni axiomas extra), exploramos modelos finitos en Z3 (5.4.1) y replicamos 12 piezas clave en Isabelle/HOL con Nitpick. Hallazgos principales: (i)~el choque general ($\forall N \ge 1$) requiere $\mathsf{KK}$ y $\mathsf{T}$ (o $\mathsf{D}$) locales en $w_0, t=0$, más observación y retención globales; (ii)~el caso $N=1$ prescinde de ambas y su intercambio con la reducción inicial exige $\mathsf{T}$ local en $w_0, t=0$; (iii)~en la forma autorreferencial ($\mathrm{H1b}$), lógica clásica, lema diagonal y solo $\mathrm{R1}$ bastan para todo $N\ge 1$; (iv)~ninguna de las 15 soluciones publicadas supera las 11 pruebas a la vez (88~P, 25~FD, 26~F!, 37~FA en 16 filas); (v)~seis variantes (F2-Q, F2-B, F2-C, F3-WS, F3-MIX y F6-DZ) tienen sorpresa trivial en su modelo testigo principal, porque dejar abierto ``tal vez no haya examen'' (o dos clases en F2-C) regala la sorpresa; y (vi)~la supervivencia de F3-MIX frente al colapso de F3-BS depende de si ``sorpresa'' significa $\neg\K$ o $\neg\B$. El núcleo es (a); la elección de salida apunta a (c), con colisión literal (a)+(c) bajo el criterio congelado.
+Un profesor anuncia un examen sorpresa para la semana próxima. El alumno razona hacia atrás y concluye que es imposible, pero el examen llega el miércoles y lo sorprende. Casi ocho décadas después no hay consenso sobre qué premisa falla. Aplicamos el método \emph{formalizar para resolver}: fijamos por adelantado once pruebas y cuatro veredictos, y formalizamos el núcleo del argumento y 16 variantes de solución, 15 de ellas publicadas, en Lean~4 (177 teoremas sin pasos pendientes); Z3 explora modelos finitos e Isabelle/HOL replica 12 piezas clave. Resultados principales: (i)~la contradicción es real, para cualquier número de días, si el alumno sabe el anuncio, observa y recuerda los días pasados, sabe que sabe lo que sabe ($\mathsf{KK}$) y su saber es veraz o al menos coherente; sin $\mathsf{KK}$ deja de seguirse desde dos días; (ii)~en la versión autorreferencial bastan la lógica clásica, el lema diagonal y una sola regla de demostrabilidad; (iii)~ninguna de las 15 soluciones publicadas queda libre de fallos, y cada una paga un coste distinto; (iv)~en los modelos principales de seis variantes la sorpresa no puede fallar, casi siempre porque queda abierta la posibilidad de que no haya examen: la sorpresa sale gratis; (v)~una combinación propia, creer el anuncio y medir la sorpresa como falta de saber, queda sin fallos en la tabla, pero también con sorpresa gratis, y se derrumba si ``sorpresa'' significa no creer. Clasificamos el argumento como resuelto, y la elección de salida como una elección entre reglas y significados coherentes, con costes distintos.
 \end{abstract}
 
-\section{La paradoja en lenguaje llano}
+\section{Introducción}
 
 \paragraph{El anuncio y la inducción hacia atrás.}
 En la formulación clásica de O'Connor \cite{oconnor1948}, el domingo el profesor anuncia dos cosas: habrá un examen exactamente un día entre lunes y viernes ($E$), y al comenzar ese día el alumno no podrá saberlo ($S$). Si el alumno confía en el anuncio y razona hacia atrás: el jueves por la tarde, sin examen previo, solo queda el viernes; así que lo sabrá la víspera y el viernes no sorprende. Descartado el viernes, el miércoles por la tarde solo queda el jueves, que tampoco sorprende. El mismo paso elimina miércoles, martes y lunes. El examen parece imposible, pero el miércoles sorprende a todos. Con un solo día ($N=1$) el nudo es idéntico: ``habrá examen mañana y no lo sabrás'' choca en cuanto se acepta el anuncio.
@@ -60,7 +61,22 @@ La paradoja sigue abierta porque cada salida suelta una regla distinta y varios 
 Aplicamos el método \emph{formalizar para resolver}, manteniendo siempre separados los resultados certificados de la interpretación filosófica.
 
 \paragraph{Pre-registro (\S11 del diario).}
-Antes de ejecutar las pruebas fijamos las semánticas, las hipótesis del núcleo ($\mathrm{H1a}$, $\mathrm{H1b}$, $\mathrm{H2}$), las 11 pruebas y las definiciones de (a), (b) y (c). Todo cambio posterior quedó fechado como desviación (sección~8).
+Antes de ejecutar las pruebas fijamos las semánticas, las hipótesis del núcleo ($\mathrm{H1a}$, $\mathrm{H1b}$, $\mathrm{H2}$), las 11 pruebas y las definiciones de (a), (b) y (c). Todo cambio posterior quedó fechado como desviación (Sección~\ref{sec:lim}).
+
+\paragraph{Tres clasificaciones.}
+Al final, y aparte de lo probado, cada nivel de la pregunta recibe una letra: \textbf{(a)}~resuelto; \textbf{(b)}~falta averiguar un hecho externo a la lógica; \textbf{(c)}~es una elección entre axiomas o definiciones igualmente coherentes. El nivel~1 es el argumento de la paradoja; el nivel~2, la comparación de las salidas. En el nivel~2, el criterio fijado pide para (a) una única familia consistente sin fallos, y para (c) al menos dos familias consistentes e \emph{incomparables}.
+
+\needspace{5\baselineskip}
+\paragraph{Vocabulario.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item \emph{Reglas del saber.} $\K$ es saber y $\B$ es creer. $\mathsf{T}$: lo que se sabe es verdad. $\mathsf{D}$: no se saben cosas contradictorias. $\mathsf{KK}$: si se sabe algo, se sabe que se sabe. \emph{Cierre}: se sabe lo que se deduce de lo sabido. $\mathrm{Obs}$: se observa qué días pasaron sin examen. $\mathrm{Ret}$: lo sabido no se olvida.
+\item \emph{Hipótesis del pre-registro.} $\mathrm{H1a}$: con saber y tiempo, el anuncio sabido es contradictorio. $\mathrm{H1b}$: lo es también en la versión autorreferencial, con demostrabilidad. $\mathrm{H2}$: un solo día y varios días necesitan reglas distintas.
+\item \emph{Conjuntos mínimos.} MUS: conjunto mínimo de premisas en contradicción. MSS: conjunto máximo de premisas compatibles.
+\item \emph{Comparación.} Dos variantes consistentes son un \emph{par incomparable} si cada una pasa alguna prueba en la que la otra falla. LOO (\emph{leave one out}) cuenta los pares que siguen siéndolo al quitar cualquiera de las once pruebas.
+\item \emph{Siglas de la literatura.} $\mathrm{R1}$: si algo se demuestra, se demuestra que es demostrable. HBL: las condiciones de Hilbert, Bernays y Löb sobre la demostrabilidad, que incluyen $\mathrm{R1}$, $\mathrm{K}_{\mathrm{Pr}}$ y $\mathrm{4}_{\mathrm{Pr}}$. GL: la lógica modal de la demostrabilidad. PAL: la lógica de anuncios públicos. $d_\infty$: lo que queda de un espacio al quitar una y otra vez sus puntos aislados.
+\item \emph{Modelo testigo.} El modelo concreto que prueba que una variante es consistente.
+\item \emph{Sabotajes.} Errores puestos a propósito para ver si la verificación los detecta.
+\end{itemize}
 
 \paragraph{Once pruebas y cuatro veredictos.}
 La batería reúne 11 criterios basados en las objeciones clásicas \cite{sorensen1982,sorensen1988,sorensen2022,chihara1985,ayer1973,williams2007}: \textbf{C1}~(consistencia del anuncio en $d<N$); \textbf{C2}~(ejecutabilidad con sorpresa en todo día, incluido el último); \textbf{C3}~(informatividad: el anuncio descarta al menos un mundo o día); \textbf{C4}~(lógica clásica, cierre y propiedades estándar; en plausibilidad de dos niveles se evalúa sobre $\K$ por la regla congelada); \textbf{C5}~(vigencia tras enunciar o actualizar); \textbf{C6}~(caso extremo $N=1$); \textbf{C7}~(baraja o sobre sellado de Ayer \cite{ayer1973}, sin mundo sin examen); \textbf{C8}~(dos agentes $a,b$ \cite{sorensen1982,chow1998}); \textbf{C9}~(anuncio condicional ``si hay examen, será sorpresa'' \cite{sorensen1988,williamson2000}); \textbf{C10a}~(objeción de Chihara: retención $\mathrm{Ret}$ garantizada \cite{chihara1985}); y \textbf{C10b}~(estabilidad topológica infinita $d_\infty \neq \emptyset$ \cite{baltag2022}).
@@ -68,9 +84,11 @@ La batería reúne 11 criterios basados en las objeciones clásicas \cite{sorens
 Cada casilla recibe uno de cuatro veredictos: \textbf{PASA} (P); \textbf{FALLO POR DISEÑO} (FD, asumido o querido por la fuente); \textbf{FALLO DESCUBIERTO} (F!, coste no previsto en el diseño); o \textbf{FUERA DE ALCANCE} (FA, no expresable o duplicado). La marca P$^*$ en (F6-KR, C3) \emph{no} es un quinto veredicto: indica un P condicionado registrado en un campo aparte (\emph{PASA CONDICIONADO}) en \file{matriz\_principal.json} y detallado al pie de la Tabla~\ref{tab:matriz}.
 
 \paragraph{Herramientas y tres motores.}
-(1)~\textbf{Lean~4 (\texttt{v4.33.1}):} verifica \textbf{177/177} teoremas (\file{lean/\allowbreak teoremas.txt}), sin \texttt{sorry}, \texttt{sorryAx} ni \texttt{native\_\allowbreak decide}, solo con los axiomas \{\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}\}; los \textbf{8} teoremas constructivos de F7-RAM omiten \texttt{Classical.\allowbreak choice}. Además, \file{scripts/\allowbreak generar\_enunciados.py} coteja las 177 firmas \texttt{\#check} contra \file{lean/\allowbreak enunciados.txt}, cerrando el sabotaje~B. (2)~\textbf{Z3 (\texttt{5.4.1}, semilla 0):} enumera MUS y MSS para $N=1,2,3$ en alcance acotado ($M \le 5$ en Kripke; $M \in \{2,3\}$ en $\mathcal{P}(W)$ y $\mathrm{H1b}$). Todo UNSAT de Z3 es \emph{acotado}, nunca prueba general; cada SAT se revalida en Python puro. (3)~\textbf{Isabelle/HOL (Isabelle2026) con Nitpick:} réplica en segundo motor hecha por Claude Code de \textbf{12/12} piezas clave (19 teoremas finales sin oráculos y 12 búsquedas Nitpick; corrida CI \texttt{\#51109207129}). Los tres motores certifican consecuencias deductivas; elegir qué regla preferir es interpretación.
+(1)~\textbf{Lean~4 (\texttt{v4.33.1}):} verifica \textbf{177/177} teoremas (\file{lean/\allowbreak teoremas.txt}), sin \texttt{sorry}, \texttt{sorryAx} ni \texttt{native\_\allowbreak decide}, solo con los axiomas \{\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}\}; los \textbf{8} teoremas constructivos de F7-RAM omiten \texttt{Classical.\allowbreak choice}. Además, \file{scripts/\allowbreak generar\_enunciados.py} coteja las 177 firmas \texttt{\#check} contra \file{lean/\allowbreak enunciados.txt}, de modo que cambiar el enunciado de un teorema ya no pasa inadvertido. (2)~\textbf{Z3 (\texttt{5.4.1}, semilla 0):} enumera MUS y MSS para $N=1,2,3$ en alcance acotado ($M \le 5$ en Kripke; $M \in \{2,3\}$ en $\mathcal{P}(W)$ y $\mathrm{H1b}$). Todo UNSAT de Z3 es \emph{acotado}, nunca prueba general; cada SAT se revalida en Python puro. (3)~\textbf{Isabelle/HOL (Isabelle2026) con Nitpick:} réplica en segundo motor hecha por Claude Code de \textbf{12/12} piezas clave (19 teoremas finales sin oráculos y 12 búsquedas Nitpick; corrida CI \texttt{\#51109207129}). Los tres motores certifican consecuencias deductivas; elegir qué regla preferir es interpretación.
 
-\section{El núcleo}
+\section{Resultados}
+
+\subsection{El núcleo: qué usa exactamente el argumento}
 
 \paragraph{El choque general ($\forall N \ge 1$).}
 En un modelo de Kripke temporal con $N$ días, mundo actual $w_0$ y operadores normales $\K_t$ (cierre global), sean $\mathrm{Obs}_{\mathrm{global}}$ (observar en todo mundo los días pasados sin examen), $\mathrm{Ret}_{\mathrm{global}}$ ($\K_r\varphi \to \K_t\varphi$ para $r<t$ en todo mundo) y $\K\text{-Anuncio}$ ($\K_0(E \land S)$). Lean~4 deriva $\bot$ para todo $N \ge 1$ desde tres núcleos mínimos (\file{choque\_general\_T}, \file{choque\_general\_D}, \file{choque\_general\_ES}; Isabelle \file{P1\_choque\_general\_T}, \file{P2\_choque\_general\_D}, \file{NP1}--\file{NP5}):
@@ -109,12 +127,12 @@ En $N=1$ sobran $\mathrm{Obs}$ y $\mathrm{Ret}$, y también $\mathsf{KK}$ en \fi
 \paragraph{El núcleo autorreferencial ($\mathrm{H1b}$).}
 Si $S_{\mathrm{auto}}$ usa un predicado $\mathrm{Pr}$ y el lema diagonal, el pre-registro (\S11.2) esperaba requerir $\mathrm{K}_{\mathrm{Pr}}$ y $\mathrm{4}_{\mathrm{Pr}}$. Sin embargo, \file{F1FB\_H1b\_minimo} (Isabelle \file{P6\_H1b}, control \file{C6\_H1b\_no\_trivial}) prueba para todo $N\ge 1$ que lógica clásica, lema diagonal y la sola regla $\mathrm{R1}$ derivan $\vdash \neg S_{\mathrm{auto}}$, sin $\mathrm{K}_{\mathrm{Pr}}$, $\mathrm{4}_{\mathrm{Pr}}$ ni $\K\text{-Anuncio}$. Hay contramodelos de minimalidad sin diagonal (\file{F1FB\_contramodelo\_sin\_diagonal}) y sin $\mathrm{R1}$ (\file{F1FB\_contramodelo\_sin\_R1}); el piloto extensional en Z3 ($M=2,3$) coincide en que $\K\text{-Anuncio}$ sobra. Respecto al antecedente: Breitner \cite{breitner2016} ya formalizó $N=2$ en Isabelle dentro de la teoría \texttt{HF} de Paulson (Gödel~I), no en HBL abstracto, y su \file{outline.pdf} oculta las pruebas (\file{hproof}), mostrando solo aplicaciones de \texttt{PfP} sobre teoremas en los lemas 7--13. No afirmamos que Breitner usara únicamente $\mathrm{R1}$.
 
-\section{Las 16 variantes y su tabla}
+\subsection{Las 16 variantes y su precio}
 
-La Tabla~\ref{tab:matriz} muestra la matriz principal congelada (176 casillas: 88~P, 25~FD, 26~F!, 37~FA; respaldos: 114 LEAN, 25 LEAN+TEXTO, 37 TEXTO, 0 ARGUMENTO). F5-NC (Immerman \cite{immerman2017}) se cita solo por vía secundaria y queda relegada al apéndice del repositorio.
+La Tabla~\ref{tab:matriz} muestra la matriz principal (176 casillas: 88~P, 25~FD, 26~F!, 37~FA; respaldos: 114 LEAN, 25 LEAN+TEXTO, 37 TEXTO, 0 ARGUMENTO). F5-NC (Immerman \cite{immerman2017}) se cita solo por vía secundaria y queda relegada al apéndice del repositorio.
 
 % Generado automaticamente por scripts/generar_tabla_latex.py desde resultados/matriz_principal.json. No editar a mano.
-\begin{table}[htbp]
+\begin{table}[tp]
 \centering
 \caption{Matriz principal: 16 variantes frente a 11 criterios (176 casillas). Totales: 88~P, 25~FD, 26~F! y 37~FA.}\label{tab:matriz}
 \vspace{6pt}
@@ -167,19 +185,18 @@ Total FA & & & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 9 & 1 & 10 & 15 &  &  &  & 37 \\
 \end{minipage}
 \end{table}
 
-\pagebreak
 \noindent Resumimos las siete familias con sus teoremas Lean~4 (verificados en \file{lean/teoremas.txt}):
 \begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
 \item \textbf{F1.} Kaplan y Montague \cite{kaplan1960}, siguiendo a Shaw \cite{shaw1958}: F1-KM-D3 cae (\file{F1KM\_refuta\_D3}, 1/4/2/4) y F1-KM-D5 choca en C4 con $\mathrm{D5}+\mathsf{T}+\mathrm{R1}\vdash\bot$ (\file{Bateria\_F1KM\_D5\_C4\_inconsistente}; Isabelle \file{P7\_D5\_T\_R1}, control \file{C7\_D5\_sin\_T\_consistente}; 0/6/0/5). F1-FB recoge a Fitch \cite{fitch1964} y Breitner \cite{breitner2016} (\file{F1FB\_H1b\_minimo}; 1/5/2/3). En Halpern y Moses \cite{halpern1986} (F1-HM, 6/0/2/3), $I4'$ descarta el último día (\file{F1HM\_I4\_descarta\_ultimo}) e $I5'$ carece de solución (\file{F1HM\_I5\_sin\_solucion}).
 \item \textbf{F2.} Quine \cite{quine1953} (F2-Q, 8/1/1/1): modelo S5 con mundo sin examen (\file{F2Q\_modelo\_S5}); su F! en C3 se acota a \file{m\_F2Q N} (\file{Bateria\_F2Q\_C3\_mF2Q\_no\_reduce}). Binkley \cite{binkley1968} (F2-B, 7/0/3/1): \file{F2BC\_semana\_modelo} (Isabelle \file{P4\_semana\_modelo}), falla C6, C8 y C10a (\file{choque\_general\_D}). Chow \cite{chow1998} (F2-C, 6/0/3/2): \file{Bateria\_F2C\_chow\_fuerte}, falla la baraja (\file{Bateria\_F2C\_C7\_baraja\_imposible}) y el condicional (\file{Bateria\_F2C\_C9\_condicional\_imposible}).
-\item \textbf{F3.} Wright y Sudbury \cite{wright1977} y Kripke \cite{kripke2011} (F3-WS, 7/1/2/1): rechazan $\mathrm{Ret}$ (\file{F3WS\_modelo\_semana}); C10a (\file{F3WS\_coste\_chihara\_C10a}) es FD (H2). Baltag y Smets \cite{baltag2009,baltag2010,baltag2025} y Marcoci \cite{marcoci2010} (F3-BS, 2/5/2/2): sorpresa con $\B$ colapsa en todo \file{ModeloPlaus} (\file{F3KB\_colapso\_RM\_doxastico}; Isabelle \file{P10\_F3BS\_colapso}), fija $\K\neg S_{\B}$ (\file{F3BS\_punto\_fijo\_lineal}) y cae en C8 (\file{F3BS\_C8\_colapso\_doxastico}) y C9 (\file{F3BS\_C9\_condicional\_colapso}). F3-MIX (10/0/0/1) es una \textbf{reconstrucción propia} ($\B$ para recibir, $\K$ para sorpresa; \file{F3KB\_modelo\_dos\_niveles}; Isabelle \file{P9\_F3MIX\_modelo}); \emph{no encontramos} ningún autor publicado que la proponga.
+\item \textbf{F3.} Wright y Sudbury \cite{wright1977} y Kripke \cite{kripke2011} (F3-WS, 7/1/2/1): rechazan $\mathrm{Ret}$ (\file{F3WS\_modelo\_semana}); C10a (\file{F3WS\_coste\_chihara\_C10a}) es FD. Baltag y Smets \cite{baltag2009,baltag2010,baltag2025} y Marcoci \cite{marcoci2010} (F3-BS, 2/5/2/2): sorpresa con $\B$ colapsa en todo \file{ModeloPlaus} (\file{F3KB\_colapso\_RM\_doxastico}; Isabelle \file{P10\_F3BS\_colapso}), fija $\K\neg S_{\B}$ (\file{F3BS\_punto\_fijo\_lineal}) y cae en C8 (\file{F3BS\_C8\_colapso\_doxastico}) y C9 (\file{F3BS\_C9\_condicional\_colapso}). F3-MIX (10/0/0/1) es una \textbf{reconstrucción propia} ($\B$ para recibir, $\K$ para sorpresa; \file{F3KB\_modelo\_dos\_niveles}; Isabelle \file{P9\_F3MIX\_modelo}); \emph{no encontramos} ningún autor publicado que la proponga.
 \item \textbf{F4.} Gerbrandy \cite{gerbrandy2007} y su síntesis \cite{baltag2022} (F4-PAL, 7/1/1/2): sirve para una actualización (\file{F4PAL\_una\_actualizacion}) pero no es persistente (\file{Abogado\_F4PALplus\_imposible\_Ndias}; Isabelle \file{P12\_PAL\_no\_persistente}). Baltag, Bezhanishvili y Fernández-Duque \cite{baltag2022} (F4-TOP, 7/0/2/2): núcleo vacío en $N$ días discretos o espacios finitos $T_0$ (\file{F4TOP\_N\_dias\_nucleo\_vacio}, \file{Bateria\_F4TOP\_C6\_C7\_finito\_T0\_vacio}), total sin aislados (\file{F4TOP\_sin\_aislados\_nucleo\_total}) y rango~3 para sorpresa infinita (\file{F4TOP\_infinite\_surprise\_rango3}), frente a rango~2 literal (\file{F4TOP\_A\_KR\_literal\_rango2}).\footnote{Observación sobre Baltag, Bezhanishvili y Fernández-Duque \cite[p.~39]{baltag2022}: la fórmula impresa da rango~2 y una variante ajustada da rango~3. Es una posible errata menor que no afecta su conclusión $d_\infty = \emptyset$.}
 \item \textbf{F5.} F5-KK (8/0/2/1, etiqueta INDIRECTA vía \cite{hemp,marcoci2010,sorensen2022}) reconstruye a McLelland y Chihara \cite{mclelland1975} y Williamson \cite{williamson1992,williamson2000}: \file{m\_margen N} funciona desde $N \ge 3$ (\file{F5KK\_modelo\_N\_ge\_3}, \file{F5KK\_iteracion\_exacta}), cayendo en C6 y C8.
 \item \textbf{F6.} Kritchman y Raz \cite{kritchman2010} (F6-KR, 6/1/1/3): en nuestra formalización GL, pasar de $\mathrm{Con}(T,S)$ a $m \neq N$ requiere una hipótesis adicional (\file{F6KR\_contramodelo\_sin\_hipotesis\_extra}; Isabelle \file{P8\_F6KR\_contramodelo}, \file{NP9}). Lo tratamos como una \emph{premisa implícita} en Kritchman y Raz (2010, p.~7) que hacemos explícita, no como un error suyo; pendiente de revisión por un especialista. Con refuerzo cae $N$ (\file{F6KR\_ultimo\_dia\_con\_noPr\_neq}, \file{F6KR\_ultimo\_dia\_con\_obs\_y\_Con}), pero se bloquea el penúltimo (\file{F6KR\_bloqueo\_penultimo}). Dietzfelbinger \cite{dietzfelbinger2026} (F6-DZ, 7/0/1/3): verifica el teorema~4.1 (\file{F6DZ\_teorema\_4\_1}) y la forma existencial S5 (\file{F6DZ\_S5\_existencial\_H5}), pero su refuerzo falla en $N=1$ (\file{Abogado\_F6DZplus\_N1\_imposible}).
 \item \textbf{F7.} Ramezanian \cite{ramezanian2013} (F7-RAM, 5/1/2/3, 8 teoremas constructivos sin \texttt{Classical.\allowbreak choice}): \file{M\_SEP3} es satisfacible (\file{F7RAM\_modelo\_3dias\_satisfacible}), falla en $N=1$ (\file{Bateria\_F7RAM\_C6\_fallo\_n1}) y recibe FD en C4 porque falla la bivalencia clásica en \file{M\_SEP3} aunque $p_3 \lor \neg p_3$ siga valiendo (\file{F7RAM\_no\_bivalencia\_p3\_y\_LEM\_finito}; cierre reforzado en \file{Abogado\_F7RAMplus\_C4\_completa}).
 \end{itemize}
 
-\section{La sorpresa gratis}
+\subsection{La sorpresa gratis}
 
 En los modelos testigo de F3-MIX (\file{m\_F3KB\_dos\_niveles N} y \file{m\_F3KB\_derrota N}), la sorpresa $S_{\K}$ nunca puede fallar: el anuncio equivale a que haya examen (\file{DiagF9b\_F3MIX\_S\_K\_trivial}, \file{DiagF9b\_F3MIX\_anuncioK\_es\_E\_exacto}). Por equidad, \emph{ese criterio no puede aplicarse solo contra F3-MIX}. Lean~4 halla la misma trivialidad en los testigos principales de \textbf{seis variantes} ($^{\dagger}$ en la Tabla~\ref{tab:matriz}): F3-MIX, F2-Q (\file{DiagF9b\_F2Q\_S\_trivial}, por \file{wnone}), F2-B y F3-WS (\file{DiagF9b\_m\_semana\_S\_trivial}), F2-C (\file{DiagF9b\_m\_chow\_fuerte\_S\_trivial}, por dos clases de equivalencia en \texttt{Fin 3}, sin mundo sin examen persistente) y F6-DZ (\file{DiagF9b\_F6DZ\_mS5R\_S\_trivial\_en\_dias}, por \file{none\_run}). En contraste, la sorpresa sí puede fallar en F5-KK (\file{DiagF9b\_F5KK\_m\_margen\_S\_puede\_fallar}), F1-HM, F3-BS, F4-PAL, F7-RAM y la baraja C7. F4-TOP y F6-KR son casos \emph{mixtos} (triviales en C1--C2 sin aislados y en los dos mundos de \file{V\_KR\_bloqueo}, respectivamente; no triviales en sus otros testigos).
 
@@ -203,15 +220,15 @@ Tampoco F6-KR (mixta) & 4 & 2 & 0 & 2 & ninguna \\
 \scriptsize Fuente: \file{review/\allowbreak claude\_checks/\allowbreak sensibilidad\_trivialidad.py}. Abreviatura: int.\ = entre familias distintas.
 \end{table}
 
-Según la Tabla~\ref{tab:triv}, excluir por igual a las seis variantes deja 6 consistentes, 7 pares incomparables, 0 LOO y 5 pares de familias, sin ninguna variante sin fallos: (c) sobrevive, aunque más débil.
+Según la Tabla~\ref{tab:triv}, excluir por igual a las seis variantes deja 6 consistentes, 7 pares incomparables, ningún par LOO y 5 pares de familias, y ninguna variante queda libre de fallos: la lectura (c) sobrevive, aunque más débil.
 
-\section{¿No saber o no creer?}
+\subsection{¿No saber o no creer?}
 
 F3-MIX (10~P / 0~FD / 0~F! / 1~FA) y F3-BS (2~P / 5~FD / 2~F! / 2~FA) comparten el marco de plausibilidad y solo difieren en el operador de sorpresa. Bajo $\neg\K$ (F3-MIX: $\B$ para recibir, $\K$ para sorprender), la variante evita el colapso pero paga tres costes ajenos a la trivialidad: la víspera del último día el alumno \emph{cree} que habrá examen (\file{Abogado\_F3KBplus\_exploratorio\_cree\_ultimo}; Isabelle \file{P9\_F3MIX\_vispera}); mezcla testigos entre pruebas, y aunque \file{m\_F3KB\_derrota N} unifica C1--C5 y C9 para $N\ge 2$ sin creer $E_{N-1}$ (\file{DiagF9b\_F3MIX\_derrota\_C1\_a\_C5}, \file{Bateria\_F3KB\_C9\_condicional}; $S_{\K}$ trivial por \file{DiagF9b\_F3MIX\_anuncioK\_es\_E\_exacto}), falla C6 ($N=1$) y falla $\mathrm{Ret}_{\B}$; y no encontramos un autor publicado que la defienda. Bajo $\neg\B$ (F3-BS: una sola vara), todo modelo de plausibilidad colapsa (\file{F3KB\_colapso\_RM\_doxastico}), el punto fijo lineal fuerza $\K\neg S_{\B}$ (\file{F3BS\_punto\_fijo\_lineal}) y caen C8 (\file{F3BS\_C8\_colapso\_doxastico}) y C9 (\file{F3BS\_C9\_condicional\_colapso}).
 
 La literatura dinámica respalda esta tensión. Baltag \cite[slide~47]{baltag2009} define la sorpresa exigiendo ``still not BELIEVE''. Marcoci \cite{marcoci2010} aclara en la p.~42, nota~5 (p.~43 del PDF) que allí creer depende de mundos máximos de plausibilidad, frente al operador $\mathrm{K45}$ de Gerbrandy; y en la p.~51 (p.~52 del PDF) concluye que la sorpresa no puede basarse en conocimiento S5, sino que ``it has to be a belief based one''. Elegir $\neg\K$ o $\neg\B$ no es matemática (ambos teoremas están cerrados) ni un hecho puramente empírico: es una cuestión de \textbf{significado} sobre si el anuncio prohíbe certeza o creencia revisable.
 
-\section{Discusión y clasificación (interpretación, no teorema)}
+\section{Clasificación (interpretación, no teorema)}
 
 Toda esta sección es \emph{interpretación filosófica}, separada de los teoremas probados.
 
@@ -231,45 +248,45 @@ Escenario & Consist. & Pares (int.) & LOO (int.) & Fam. & Sin fallos \\
 \midrule
 Base (16 filas, con F3-MIX) & 12 & 34 (29) & 7 (5) & 15/21 & F3-MIX \\
 Solo publicadas (15 filas) & 11 & 34 (29) & 7 (5) & 15/21 & ninguna \\
-Base + H5 + H8 (16 / 15) & 12 / 11 & 34 (29) & 7 (5) & 15/21 & F3-MIX / ning. \\
+Base + cambios 5 y 8 (16 / 15) & 12 / 11 & 34 (29) & 7 (5) & 15/21 & F3-MIX / ning. \\
 + F6-KR/C4=FA (16 / 15) & 12 / 11 & 30 (25) & 6 (4) & 15/21 & F3-MIX / ning. \\
-H6: F2-Q/C3=FA (desde base) & 12 / 11 & 32 (27) & 0 (0) & 15/21 & F3-MIX / ning. \\
-H6: F2-Q/C3=PASA (desde base) & 12 / 11 & 33 (28) & 0 (0) & 15/21 & F3-MIX / ning. \\
+F2-Q/C3=FA (desde base) & 12 / 11 & 32 (27) & 0 (0) & 15/21 & F3-MIX / ning. \\
+F2-Q/C3=PASA (desde base) & 12 / 11 & 33 (28) & 0 (0) & 15/21 & F3-MIX / ning. \\
 Abogado del diablo v3 (solo $+$) & 12 & 24 (--) & 2 (--) & -- & F3-KB+ \\
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}
-\scriptsize Abreviaturas: int.\ = entre familias distintas; ning.\ = ninguna; ``--'' = desglose no incluido en \file{matriz\_principal.md}. H5: F3-BS/C3=FD; H8: F1-HM/C5=FD y F4-TOP/C6--C7=FD.
+\scriptsize Abreviaturas: int.\ = entre familias distintas; ning.\ = ninguna; ``--'' = desglose no incluido en \file{matriz\_principal.md}. Cambios propuestos por la auditoría y no adoptados: 5, F3-BS/C3=FD; 8, F1-HM/C5=FD y F4-TOP/C6--C7=FD. Las filas marcadas 16~/~15 dan el valor con y sin F3-MIX. El signo $+$ marca variantes reforzadas por nosotros para favorecerlas.
 \end{table}
 
-La lectura (c) se apoya en los \textbf{34 pares} incomparables (\textbf{29 entre familias distintas} y 5 intra-familia) y en \textbf{15/21 pares de familias} (tres pares —F1 frente a F6, F1 frente a F7 y F4 frente a F6— en todo representante consistente, y F1 frente a F7 incluso bajo unión de familia), \emph{no} en los \textbf{7 pares LOO} (5 interfamilia y 2 intra-familia), que \textbf{bajan a 0} si (F2-Q, C3) pasa a FA o P (Tabla~\ref{tab:cortes}). En la cartera solo~$+$ de abogado del diablo (\file{matriz\_v3}), los 2 LOO caen a 0 sin F1-HM+ y C5; y sin C6 ($N=1$), F6-DZ+ y F6-KR+ quedan sin fallos. Por trivialidad (Tabla~\ref{tab:triv}), (c) sobrevive más débil: 6/7/0/5, luego 5/4/0/4 sin F4-TOP y 4/2/0/2 sin F6-KR. Persisten resultados (a) negativos (F1-KM-D3, F1-KM-D5 con $\mathsf{T}$, $\mathrm{H1b}$ con solo $\mathrm{R1}$, F3-BS, PAL persistente, F4-TOP finito $T_0$ e intercambio $N=1$ con $\mathsf{T}$) y un rastro secundario de (b) según el escenario físico modelado.
+La lectura (c) se apoya en los \textbf{34 pares} incomparables (\textbf{29 entre familias distintas} y 5 intra-familia) y en \textbf{15/21 pares de familias} (tres pares —F1 frente a F6, F1 frente a F7 y F4 frente a F6— en todo representante consistente, y F1 frente a F7 incluso bajo unión de familia), \emph{no} en los \textbf{7 pares LOO} (5 interfamilia y 2 intra-familia), que \textbf{bajan a 0} si (F2-Q, C3) pasa a FA o P (Tabla~\ref{tab:cortes}). En la cartera solo~$+$ de abogado del diablo (\file{matriz\_v3}), los 2 LOO caen a 0 sin F1-HM+ y C5; y sin C6 ($N=1$), F6-DZ+ y F6-KR+ quedan sin fallos. Por trivialidad (Tabla~\ref{tab:triv}), (c) sobrevive más débil: quedan 7 pares incomparables, 4 sin F4-TOP y 2 sin F6-KR. Persisten resultados (a) negativos (F1-KM-D3, F1-KM-D5 con $\mathsf{T}$, $\mathrm{H1b}$ con solo $\mathrm{R1}$, F3-BS, PAL persistente, F4-TOP finito $T_0$ e intercambio $N=1$ con $\mathsf{T}$) y un rastro secundario de (b) según el escenario físico modelado.
 
 \paragraph{En cinco líneas.}
-Primero, con certeza absoluta, observación, retención, $\mathsf{T}/\mathsf{D}$ y $\mathsf{KK}$ locales en $w_0, t=0$, el choque es real. Segundo, ninguna de las 15 salidas publicadas supera las 11 pruebas a la vez. Tercero, F3-MIX queda sin fallos en la letra, pero su sorpresa trivial es compartida por los testigos de seis variantes (no exclusiva) y tiene costes propios (creencia en la víspera, colapso bajo $\neg\B$ y ningún autor publicado encontrado). Cuarto, la paradoja remite a elegir reglas y significados: (c) en el corte publicado, colisión solo literal (a)+(c) con F3-MIX, y (c) más débil sin las seis triviales. Quinto, la máquina decide consecuencias, no preferencias conceptuales.
+Primero, con certeza absoluta, observación, retención, $\mathsf{T}/\mathsf{D}$ y $\mathsf{KK}$ locales en $w_0, t=0$, el choque es real. Segundo, ninguna de las 15 salidas publicadas que evaluamos queda libre de fallos. Tercero, F3-MIX queda sin fallos en la letra, pero su sorpresa trivial es compartida por los testigos de seis variantes (no exclusiva) y tiene costes propios (creencia en la víspera, colapso bajo $\neg\B$ y ningún autor publicado encontrado). Cuarto, la paradoja remite a elegir reglas y significados: (c) en el corte publicado, colisión solo literal (a)+(c) con F3-MIX, y (c) más débil sin las seis triviales. Quinto, la máquina decide consecuencias, no preferencias conceptuales.
 
-\section{Límites y desviaciones del pre-registro}
+\section{Limitaciones}\label{sec:lim}
 
-\paragraph{Desviaciones del pre-registro.}
-(1)~\emph{F4a:} antecedente explícito \file{no\_antes i w} en \file{SURPRISE\_PAL\_reducida}.
-(2)~\emph{F4b:} $\mathrm{H1b}$ probada solo con $\mathrm{R1}$ (sin $\mathrm{K}_{\mathrm{Pr}}$ ni $\mathrm{4}_{\mathrm{Pr}}$), corrigiendo \S11.2.
-(3)~\emph{F5b (v2):} cambio post-veredictos de C4 en F3-KB a vara $\B$ (propuesto por Claude) \emph{revertido} en \file{matriz\_principal} (solo sensibilidad v2), más separación F1-KM$\to$D3/D5, F2-BC$\to$F2-B/F2-C y no duplicación F4-PAL/C10a.
-(4)~\emph{F5b (C9):} cambios de testigo en C9 (\file{m\_F3KB\_derrota N}, \file{m\_semana\_cond N}, \file{paso\_PAL\_cond}, \file{M\_SEP3\_cond}) declarados antes de cerrar la matriz.
-(5)~\emph{F6b:} creación de F3-BS, renombre de F3-MIX como reconstrucción propia y traslado de Kripke \cite{kripke2011} a F3-WS; F3-BS evaluada tras congelar \file{traduccion\_operativa.md}.
-(6)~\emph{F9b:} H2 (F3-WS/C10a: F!$\to$FD), H3 (F2-B/C10a: \file{choque\_general\_D}) y H4 (F3-BS/C10a: F!$\to$FA).
-(7)~\emph{F10:} extensión equitativa de la regla de sorpresa trivial a las seis variantes.
+\paragraph{Desviaciones del pre-registro.} Las fases del trabajo se numeran en el diario; no deben confundirse con las familias F1--F7.
+(1)~\emph{Fase 4a:} antecedente explícito \file{no\_antes i w} en \file{SURPRISE\_PAL\_reducida}.
+(2)~\emph{Fase 4b:} $\mathrm{H1b}$ probada solo con $\mathrm{R1}$ (sin $\mathrm{K}_{\mathrm{Pr}}$ ni $\mathrm{4}_{\mathrm{Pr}}$), corrigiendo \S11.2.
+(3)~\emph{Fase 5b:} cambio post-veredictos de C4 en F3-KB a vara $\B$ (propuesto por Claude) \emph{revertido} en \file{matriz\_principal} (solo sensibilidad v2), más separación F1-KM$\to$D3/D5, F2-BC$\to$F2-B/F2-C y no duplicación F4-PAL/C10a.
+(4)~\emph{Fase 5b, prueba C9:} cambios de testigo en C9 (\file{m\_F3KB\_derrota N}, \file{m\_semana\_cond N}, \file{paso\_PAL\_cond}, \file{M\_SEP3\_cond}) declarados antes de cerrar la matriz.
+(5)~\emph{Fase 6b:} creación de F3-BS, renombre de F3-MIX como reconstrucción propia y traslado de Kripke \cite{kripke2011} a F3-WS; F3-BS evaluada tras congelar \file{traduccion\_operativa.md}.
+(6)~\emph{Fase 9b, tras la auditoría:} F3-WS/C10a pasa de F! a FD; F2-B/C10a cita el teorema con $\mathsf{D}$ (\file{choque\_general\_D}); F3-BS/C10a pasa de F! a FA.
+(7)~\emph{Fase 10:} extensión equitativa de la regla de sorpresa trivial a las seis variantes.
 
 \paragraph{Límites.}
-\textbf{23 fuentes} siguen sin leerse directamente por muro de pago o sin copia abierta accesible (Lista~B de \file{GUIA-\allowbreak AUDITORIA.md} \S6, incluidas \cite{baltag2025,gerbrandy2007,williamson1992,williamson2000,mclelland1975,immerman2017}; 9 obras detalladas allí no se citan en la bibliografía, incluida Holliday 2016/2018, y Williamson 1992 y 2000 comparten una fila en esa tabla). F5-KK es puramente INDIRECTA y F5-NC va al apéndice del repositorio. Varias variantes mezclan testigos entre pruebas (\file{resultados/\allowbreak testigos\_por\_casilla.md}, H7). Exigir C6 ($N=1$) a un examen semanal es discutible. El sabotaje~B quedó cerrado por \file{lean/\allowbreak enunciados.txt}, pero S8, S9 y S10 no los detecta la máquina. Finalmente, auditó un modelo de la misma familia (Claude) que coordinó, propuso ideas y replicó en Isabelle; F6-KR en particular requiere revisión humana externa.
+\textbf{23 fuentes} siguen sin leerse directamente por muro de pago o sin copia abierta accesible (Lista~B de \file{GUIA-\allowbreak AUDITORIA.md} \S6, incluidas \cite{baltag2025,gerbrandy2007,williamson1992,williamson2000,mclelland1975,immerman2017}; 9 obras detalladas allí no se citan en la bibliografía, incluida Holliday 2016/2018, y Williamson 1992 y 2000 comparten una fila en esa tabla). F5-KK es puramente INDIRECTA y F5-NC va al apéndice del repositorio. Varias variantes mezclan testigos entre pruebas (\file{resultados/\allowbreak testigos\_por\_casilla.md}). Exigir C6 ($N=1$) a un examen semanal es discutible. La prueba C10b solo puede expresarse en F4-TOP, así que ninguna otra variante podía pasar las once; por eso comparamos fallos y no puntajes perfectos. Tres sabotajes no los detecta la máquina: un veredicto cambiado que cita un teorema real, una cita inventada con formato válido y una hipótesis omitida en el texto; solo los cubre la revisión humana o externa. Finalmente, la auditoría la hizo una sesión de Claude, la misma familia de modelos que coordinó, propuso ideas y replicó en Isabelle: no es plenamente independiente. F6-KR en particular requiere la revisión de un especialista.
+
+\section{Disponibilidad}
+
+\begingroup\raggedright
+Repositorio público: \url{https://github.com/luiscampozano/unsolved-problems}, carpeta \file{problems/\allowbreak philosophy-\allowbreak surprise-\allowbreak exam}, diario \file{journal/\allowbreak 2026-\allowbreak 12-\allowbreak 21-\allowbreak filosofia-\allowbreak examen-\allowbreak sorpresa.md}, apéndice F5-NC y auditoría en \file{review/}. El script \file{reproducir.sh} rehace Z3, Lean~4 (axiomas y \file{lean/\allowbreak enunciados.txt}) y matrices en 30,591~s desde cero. Corridas CI: \texttt{51163987841} (corrección final, 3/3 en verde) y \texttt{51109207129} (Isabelle).\par
+\endgroup
 
 \section{Contribuciones y uso de inteligencia artificial}
 
-Ing.\ Luis Campozano, MBA eligió el problema y el método ``formalizar para resolver'', dirigió el trabajo, aprobó cada fase y es responsable del contenido. Gemini (Google, en Antigravity, modo Orchestrator) realizó la revisión de literatura, la formalización en Lean~4 y Z3, los scripts, las matrices y la redacción. Una sesión de Claude (Anthropic) coordinó, preparó las instrucciones de fase y propuso varias ideas (el modelo semanal \file{m\_semana}, la eliminación de \file{hD} en el colapso doxástico, la conjetura de minimalidad de $\mathrm{R1}$ para $\mathrm{H1b}$, el análisis de la premisa implícita de F6-KR, la sensibilidad post-hoc v2, las variantes reforzadas F3-KB+ y F2-Q+ con el intercambio estructural de $N=1$, y la corrección de equidad de F10). Otra sesión de Claude (Claude Code) replicó 12 piezas clave en Isabelle/HOL con Nitpick (corrida CI \texttt{\#51109207129}). Una sesión independiente adicional de Claude (Claude Opus 5.5) auditó el commit \texttt{5f3a6f87} con veredicto ``correcto con observaciones'' (\file{review/\allowbreak claude\_review.md}). Ningún modelo de IA figura como autor.
-
-\section{Datos y código}
-
-\begingroup\raggedright
-Repositorio público: \url{https://github.com/luiscampozano/unsolved-problems}, carpeta \file{problems/\allowbreak philosophy-\allowbreak surprise-\allowbreak exam}, diario \file{journal/\allowbreak 2026-\allowbreak 12-\allowbreak 21-\allowbreak filosofia-\allowbreak examen-\allowbreak sorpresa.md}, apéndice F5-NC y auditoría en \file{review/}. El script \file{reproducir.sh} rehace Z3, Lean~4 (axiomas y \file{lean/\allowbreak enunciados.txt}) y matrices en 30,591~s desde cero. Corridas CI: \texttt{51163987841} (F9b, 3/3 en verde) y \texttt{51109207129} (Isabelle, F7).\par
-\endgroup
+Ing.\ Luis Campozano, MBA eligió el problema y el método ``formalizar para resolver'', dirigió el trabajo, aprobó cada fase y es responsable del contenido. Gemini Neon (Google), en el modo orquestador de Antigravity, realizó la revisión de literatura, la formalización en Lean~4 y Z3, los scripts, las matrices y la redacción. Una sesión de Claude (Anthropic) coordinó, preparó las instrucciones de fase y propuso varias ideas (la medida mixta de F3-MIX, el modelo semanal \file{m\_semana}, la eliminación de \file{hD} en el colapso doxástico, la conjetura de minimalidad de $\mathrm{R1}$ para $\mathrm{H1b}$, el análisis de la premisa implícita de F6-KR, la sensibilidad post-hoc v2, las variantes reforzadas F3-KB+ y F2-Q+ con el intercambio estructural de $N=1$ y el trato igual de las seis variantes con sorpresa gratis). Otra sesión de Claude (Claude Code) replicó 12 piezas clave en Isabelle/HOL con Nitpick (corrida CI \texttt{\#51109207129}). Una sesión más de Claude (Claude Opus 5.5), que no había participado, auditó el commit \texttt{5f3a6f87} con veredicto ``correcto con observaciones''; las observaciones se atendieron en esta versión y el informe y la respuesta están en \file{review/}. La versión final la revisó y corrigió la sesión coordinadora. Ningún modelo de IA figura como autor.
 
 \begingroup
 \raggedright
