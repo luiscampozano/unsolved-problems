@@ -970,3 +970,7 @@ Sin último día, el papel del teorema (corrige J4.3): `sin_ultimo_dia` prueba q
 - **Vía lógica:** éxito parcial (R2.5, Enmienda 2). **Vía del juego:** éxito según la letra de J1.6, con los seis avisos de la fase 4.
 - **Pendiente:** auditoría de Gemini Helium, decisión de Luis, DOI de la v2 y V1 (una sola alarma) en Lean.
 - No se tocó main, no se publicó nada, no se reservó DOI y no se usó Composio.
+
+## Publicación (2026-12-23)
+
+Auditoría de Gemini Helium recibida (`review/gemini_ronda2.md`) y respondida (`review/respuesta_gemini_ronda2.md`). Luis Campozano aprobó publicar. Versión 2 con DOI 10.5281/zenodo.25568583, 15 páginas por idioma. CI 51345653102, 4/4 en verde.

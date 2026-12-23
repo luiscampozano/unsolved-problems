@@ -23,7 +23,7 @@ for lang,f in (("es","main_v2_es"),("en","main_v2")):
     if fila(t)!=fila(v1) or len(fila(t))!=16: mal.append(f"{lang}: la matriz no es la de la v1")
     for x in prohibido[lang]:
         if x in t.lower(): mal.append(f"{lang}: frase prohibida: {x}")
-    for x in (("pendiente","25548122") if lang=="es" else ("pending","25548122")):
+    for x in ("25568583","25548122"):
         if x not in t: mal.append(f"{lang}: falta {x}")
     n=int(re.search(r"Pages:\s+(\d+)",subprocess.run(["pdfinfo",P/f"{f}.pdf"],capture_output=True,text=True).stdout)[1])
     if n>15: mal.append(f"{lang}: {n} páginas")
