@@ -696,3 +696,27 @@ Cowles Discussion Paper 1128, 19 pp. numeradas. Comprobé las fórmulas en la im
 ### Aprobación de Luis (2026-12-22, 22:45, Ecuador)
 
 **Luis aprueba el pre-registro J1 con la Enmienda 3 y un cambio de orden: J3 va antes que J2.** J2 no se empieza en esta sesión. Las reglas de J1.5 y J1.6 quedan como están.
+
+---
+
+## J3. El puente con la lógica
+
+### J3.0 Cómo aplico J1.5 (escrito antes de probar nada en Lean)
+
+J1.5 no cambia. Esto solo dice qué es `X_t(E_t)` en cada formalización de la primera ronda. **Aviso:** ya había leído las definiciones de los modelos al escribirlo, así que en los casos fáciles intuyo el resultado. Lo fijo igual para que no se pueda ajustar después.
+
+1. **Medir** es la actitud que aparece dentro de la cláusula de sorpresa del anuncio, tal como está en Lean. **Aceptar** es la actitud del alumno una vez aceptado el anuncio. Si son el mismo operador en el mismo modelo, las dos reglas coinciden y se dice.
+2. **Modelos con vísperas** (F2-Q, F2-B, F3-WS, F3-BS, F3-MIX, F5-KK): `X_t(E_t)` es `K_t(E_t)` o `B_t(E_t)`, sin más.
+3. **Formalizaciones sin vísperas:** se usa la fórmula de víspera que la propia variante escribe en su anuncio. No invento ninguna.
+   - F1-HM. Medir: `Pr((I1' ∧ no antes de t) → E_t)`. Aceptar: `Pr(((I1' ∧ I4') ∧ no antes de t) → E_t)`.
+   - F1-FB: `Pr((S ∧ no antes de t) → E_t)`, o como la escriba `rhs_FB`.
+   - F1-KM-D3, dos días: `K_dom(D3 → M)` y `K_lun(D3 → T)`.
+   - F6-KR. Aceptar: `Pr_{T,S}(no antes de t → E_t)`. Medir: esa misma fórmula **y** no demostrar otro día, que es la cláusula revisada.
+   - F6-DZ: `□(el examen es, como tarde, el día t)`, que es lo que niega `σ`.
+   - F4-PAL. Medir: `K` antes de actualizar. Aceptar: `K` después de actualizar.
+   - F2-C, dos días: `K_a(P1)` y `K_b(P2)`.
+   - F7-RAM, tres días: `K p_t` después de anunciar que no fue antes.
+4. **Sin días o sin vísperas en absoluto:** si el testigo de C1 no tiene ninguna fórmula `E_t` ni actitud de víspera, la variante **no da regla**.
+5. **C1 sin modelo** (F1-KM y F1-FB, donde el anuncio se refuta): si la teoría demuestra `X_t(E_t)`, la respuesta vale en todos sus modelos y se usa. Si demuestra también que la actitud es contradictoria, se marca **degenerada**.
+6. **"Mundos con la misma historia"** son **todos** los del modelo en los que no hubo examen antes de `t`, no solo los accesibles.
+7. **Recuento para J1.6:** una variante cuenta como "no da regla" si falla **cualquiera** de sus dos actitudes. Las degeneradas se cuentan aparte, y también digo qué pasaría si se sumaran.
