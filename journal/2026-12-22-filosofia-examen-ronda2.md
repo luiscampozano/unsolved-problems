@@ -192,3 +192,89 @@ Los anoto aquí; no los hago yo.
 2. el modelo con filtraciones no resuelve la trivialidad de la sorpresa medida con `K`: la disfraza (S5 y S6).
 
 La ronda solo vale la pena si R1 fija requisitos de no trivialidad más fuertes, y si R2–R5 se presentan como "versión general verificada y sus límites", no como hallazgo del trilema.
+
+---
+
+## R1. Pre-registro (congelado al hacer commit; solo se cambia con enmiendas fechadas al final)
+
+### R1.1 Clase general de "solución" (clase 𝒞)
+
+Una solución de la clase 𝒞 consta de:
+- un conjunto de mundos `W` y, para cada día `d < N`, la proposición `E_d`;
+- **dos actitudes por víspera:** `Cr_t` (con la que se acepta el anuncio) y `Sa_t` (con la que se mide la sorpresa), para `t < N`.
+
+**Condiciones de la clase:**
+- **(A1) Cierre de `Cr_t`:** si `P ∧ Q ⟹ R` en todo mundo, entonces `Cr_t P ∧ Cr_t Q → Cr_t R`. Es la hipótesis `cierre` de la semilla, por víspera.
+- **(A2) Observación sobre `Cr`:** en todo mundo sin examen antes de `t`, `Cr_t(no hubo examen antes de t)`.
+- **(A3)** No se exige nada a `Sa_t`. La cláusula de sorpresa del anuncio es `E_d → ¬Sa_d(E_d)`.
+
+**Los tres precios**, evaluados en la víspera del último día (`t = N−1`), en los mundos sin examen antes de `N−1`:
+- **(P1) Confianza:** `Cr_{N−1}(∃d E_d)`.
+- **(P2) Último día sorpresa:** `¬Sa_{N−1}(E_{N−1})`.
+- **(P3) Misma vara:** `Cr_{N−1}(E_{N−1}) → Sa_{N−1}(E_{N−1})`.
+
+El trilema de la semilla dice que (A1) + (A2) ⟹ ¬(P1 ∧ P2 ∧ P3). Según R0.3, eso **ya está publicado en lo esencial** y se citará así.
+
+**Fuera de 𝒞 por declaración** (no se fuerzan; van a R5 o se declaran):
+- aceptación por grados o umbrales: Kim y Vasudevan 2017; Hall 1999;
+- estrategias mixtas: Sober 1998;
+- razonamiento acotado o cierre debilitado;
+- memoria imperfecta (no cumple A2).
+
+**Encaje previsto de las 16 variantes** (es una predicción; R3 la confirma o la refuta):
+- Encajan sin dudas: F2-Q, F2-B, F2-C, F3-WS, F3-MIX (con `Cr = B` y `Sa = K`), F3-BS, F4-PAL, F5-KK y F6-DZ.
+- **Dudosas:**
+  - F1 (FB, KM, HM) y F6-KR: `Cr = Sa = Pr`, ¿cuenta la demostrabilidad como actitud?
+  - F7-RAM: lógica intuicionista. El trilema usa casos sobre `d.val < N−1`, que es decidible, así que probablemente encaja.
+  - **F4-TOP:** la sorpresa es un punto fijo con derivada de Cantor, no un operador normal. La añado a las dudosas del plan.
+
+### R1.2 Qué cuenta como testigo de que "un precio no sobra" (R2)
+
+Para cada precio `Pi` hace falta un modelo que cumpla los otros dos y no `Pi`. **El modelo solo cuenta si cumple las cuatro condiciones de no trivialidad NT** (§R1.3), para todo `N ≥ 2`. `N = 1` se informa aparte.
+
+### R1.3 Condiciones de no trivialidad (NT), decididas ANTES de ver resultados
+
+- **NT-Obs (sin señales externas).** La información del alumno en la víspera `t` depende solo de los días ya observados y de lo que aceptó en `t = 0`. Si `Sa = K`, la relación de `K_t` debe ser la partición por historia observada: `R_t w v ↔ ∀ j < t, (E_j w ↔ E_j v)`. **Se prohíben las filtraciones u oráculos añadidos al modelo.** Por S5, `mFil` tal como está no cumple NT-Obs.
+- **NT-Sorpresa (la sorpresa puede fallar por razonamiento).** Bajo NT-Obs, la cláusula `E_d → ¬Sa_d(E_d)` **no** es válida en el modelo: existe un mundo y un día `d` con examen ese día y `Sa_d(E_d)`.
+- **NT-Anuncio.** `Cr_0(Anuncio)` en el mundo real, y el anuncio es verdadero en al menos un mundo con examen en un día `d < N−1`.
+- **NT-Uniforme.** Un mismo tipo de modelo, definido para todo `N`, sin elegir un modelo distinto según la prueba.
+
+### R1.4 Hipótesis pre-registradas (con lo que espero, para que se vea si acierto o no)
+
+- **H-P1 (soltar la confianza):** existe un testigo NT. *Espero: sí*, al estilo de Wright y Sudbury o Kripke.
+- **H-P2 (último día sin sorpresa):** existe un testigo NT. *Espero: sí*, al estilo de Halpern y Moses `I4'`.
+- **H-P3 (otra vara):** existe un testigo NT.
+  - *Espero: **no**, cuando `Sa = K` con la partición de NT-Obs.*
+  - Esbozo informal, **NO VERIFICADO**, a demostrar o refutar en R2:
+    - con la partición por historia, el mundo sin examen es `K_t`-accesible desde todo mundo sin examen previo, o desde ninguno;
+    - si lo es, `¬K_d E_d` vale siempre y falla NT-Sorpresa;
+    - si no lo es, en la víspera del último día `K_{N−1}E_{N−1}`, así que falla P2.
+  - **Conjetura C1 de R2:** con `Sa = K` de observación, el tercer precio no es independiente: o es trivial o se reduce al segundo.
+  - Si C1 se confirma, el trilema queda como **dilema** para esa subclase, y el tercer cuerno exige una `Sa` distinta del conocimiento de observación. Eso hay que decirlo, no esconderlo.
+- **H-R4 (un solo modelo para las 11 pruebas):** *espero que `mFil` actual no sirva*, porque falla NT-Obs. Cuenta solo un reemplazo que cumpla NT.
+- **H-R5 (escapes):** *espero escapes* con umbrales de probabilidad, sin (A1), y con memoria imperfecta, sin (A2). Cada escape se informa como límite de la clase.
+
+### R1.5 Criterios de éxito y fracaso
+
+- **Éxito pleno.** Las tres cosas siguientes:
+  - testigos NT para los tres precios, para todo `N ≥ 2`, en Lean;
+  - clasificación por teorema de las 16 variantes, con las que quedan fuera declaradas;
+  - catálogo de escapes de R5.
+  - Solo entonces se permite la frase "toda salida de esta clase paga uno de tres precios", siempre con la clase 𝒞 y NT explícitas.
+- **Éxito parcial, que es un resultado válido y publicable:**
+  - si C1 se confirma: "con conocimiento de observación, el tercer precio es trivial o se reduce al segundo";
+  - o si alguna variante no encaja en 𝒞 y se declara.
+- **Fracaso, que se informa igual:**
+  - algún testigo necesita señales externas;
+  - una variante solo se clasifica cambiando su definición;
+  - el modelo de R4 falla alguna de las 11 pruebas con un solo modelo.
+- **Prohibido:**
+  - escribir "cerramos el debate";
+  - presentar el trilema como resultado propio sin citar a Williamson 2000 (p. 138), Murzi et al. 2021 (§2) y Levy 2009 (§4–5);
+  - relajar NT después de ver resultados, salvo con una enmienda fechada que el paper mencione.
+
+### R1.6 Parada
+
+**R1 termina aquí. Claude Code no empieza R2 hasta que Luis apruebe este pre-registro.**
+
+- **Cierre de la sesión:** 2026-12-22 (Ecuador, UTC−5). Cuota al cerrar: no disponible para esta sesión.
