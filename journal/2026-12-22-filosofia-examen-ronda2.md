@@ -813,3 +813,30 @@ Comprobación independiente por fuerza bruta (`j3_reglas_fijas.py`): 70 casos, N
 Luis aprueba J3 (commit `ae230d92`) y pide seguir sin parar entre fases: 1 (J2 en Lean), 2 (J4, objeciones), 3 (GitHub y sabotajes), 4 (etiqueta según J1.6), 5 (paper v2 en español e inglés) y 6 (guía para Gemini). El pre-registro no cambia. Sin Composio, sin tocar main, sin publicar y sin reservar DOI.
 
 **Fase 1, inicio:** 23:09.
+
+## J2. Los juegos en Lean, para todo N
+
+Archivo `ronda2/JuegoValor.lean`: sin `sorry`, solo `propext`, `Classical.choice` y `Quot.sound`. Vale en todo cuerpo ordenado, así que incluye los reales. **Salieron los cinco puntos de J1.4.**
+
+| J1.4 | Teorema | Qué dice |
+|---|---|---|
+| azar | `mezcla_por_noche`, `mezcla_es_regla` | Toda mezcla finita de reglas sin azar equivale a una probabilidad por noche |
+| 1 | `punto1` | Contra el sorteo óptimo ninguna regla gana más de (1+c)^-(N−1) |
+| 2 | `punto2` | La regla (1+c)^-(N−1−t) gana eso sea cual sea el día |
+| 1 y 2 | `valor_juego_A` | Valor del juego A, N ≥ 1 y c ≥ 0 |
+| 3 | `punto3_alumno`, `punto3_profesor` | Con c > 0, las dos estrategias óptimas son únicas |
+| 4, B | `juegoB`, `juegoB_existe` | En todo equilibrio de Nash el alumno avisa siempre y la sorpresa es 0. El equilibrio existe |
+| 4, C | `juegoC_cota`, `juegoC_alcanza`, `juegoC_infimo` | Con compromiso público la no sorpresa no baja de (1+c)^-(N−1); se alcanza si el alumno calla cuando le da igual, y con c > 0 nos acercamos cuanto queramos sin depender de empates |
+| 5 | `punto5_alcanza`, `punto5_cota` | Sin azar, lo mejor es max(0, 1 − (N−1)c) |
+| V3 | `juegoC_sin_empates` | Sorteando como si el costo fuera c₀, la no sorpresa es exactamente (1+c₀)^-(N−1) si el costo real es mayor |
+| V2 | `variante_V2` | Si puede no haber examen, el valor es 0 |
+
+**Matices que J1 no decía:**
+
+- En C, el valor es un **ínfimo**. Con el sorteo óptimo exacto el alumno queda indiferente, y si en los empates avisa, la no sorpresa sube a 1. Hay que sortear como si el costo fuera un poco menor.
+- La predicción de V3 (c ≥ c₀) se cumple con c > c₀. Con c = c₀ exacto depende de los empates.
+- V1 (una sola alarma) sigue siendo solo numérica.
+
+Comprobación independiente con fracciones exactas: `j2_comprobaciones.py`.
+
+**Fase 1, cierre:** 2026-12-22, 23:23.
