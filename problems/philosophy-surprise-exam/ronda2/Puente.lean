@@ -230,3 +230,12 @@ theorem F4PAL_aceptar (N : Nat) (hN : 2 ≤ N) :
     simp at hw
     rcases hv.2 with ⟨h2, _⟩ | ⟨_, h2⟩ <;> simp at h2 <;> omega
 end Ronda2.Puente
+
+#print axioms Ronda2.Puente.F2Q_nunca
+#print axioms Ronda2.Puente.semana_nunca
+#print axioms Ronda2.Puente.F3BS_siempre
+#print axioms Ronda2.Puente.F3MIX_medir_nunca
+#print axioms Ronda2.Puente.F3MIX_aceptar_ultima
+#print axioms Ronda2.Puente.F5KK_ultima
+#print axioms Ronda2.Puente.F4PAL_medir_ultima
+#print axioms Ronda2.Puente.F4PAL_aceptar
