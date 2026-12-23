@@ -102,3 +102,93 @@ Los anoto aquí; no los hago yo.
   - Levy 2009, §4 (pp. 140–142) y p. 132, es un antecedente informal de la idea;
   - la tradición de dos sentidos de sorpresa (Nowik 2014) y Kim y Vasudevan 2017 separan las dos actitudes.
   - Ninguno de ellos propone la combinación exacta "creencia KD45 para aceptar, conocimiento S5 para medir".
+
+---
+
+## R0.5 Revisión crítica de `ronda2/Semilla.lean`
+
+**Comprobación mecánica:**
+- Compila contra `SurpriseExam` (`lake build` + `lake env lean ../ronda2/Semilla.lean`).
+- Los seis teoremas usan solo `propext` y `Quot.sound`. No hay `sorry`.
+- Lo mecánico es correcto. Los problemas están en lo que los enunciados significan.
+
+### S1 — ALTA: el trilema es casi una tautología
+
+- **Dónde:** `trilema`, l. 8–21.
+- **Qué pasa:**
+  - La hipótesis `misma` (l. 14) es justo el puente `Cr(E_{N−1}) → Sa(E_{N−1})`.
+  - Con `cierre`, `observa` y `confia` se obtiene `Cr(E_{N−1})`, y `misma` da `Sa(E_{N−1})`, que contradice `sorpresa`. Toda la fuerza está en las hipótesis.
+- **Por qué importa:**
+  - No aporta información sobre la paradoja más allá de la definición de los tres cuernos.
+  - "Ningún precio sobra" (R2) también es fácil de cumplir si no se exige nada más a los modelos: basta un modelo que viole cada hipótesis por separado.
+  - El valor de R2 depende de los requisitos de no trivialidad que fija el pre-registro (ver R1.3).
+
+### S2 — ALTA: el trilema no tiene tiempo ni varios días
+
+- **Dónde:** `trilema`.
+- **Qué pasa:**
+  - `Cr` y `Sa` son operadores sin índice de día, evaluados en un solo mundo `w`. La "víspera del último día" solo la codifica `observa`.
+  - El teorema no dice nada de los días anteriores, de la inducción hacia atrás, de `K_0 Anuncio`, de la retención ni de `KK`.
+- **Por qué importa:**
+  - "Toda salida paga uno de tres precios" es, como mucho, una afirmación sobre **el paso del último día**.
+  - Una solución puede pagar su precio en ese paso y aun así fallar en otro lugar (por ejemplo, la batería C1–C10b).
+  - El texto no debe presentar el trilema como clasificación de soluciones completas.
+
+### S3 — MEDIA: `cierre` es una hipótesis fuerte y deja fuera soluciones publicadas
+
+- **Dónde:** l. 10. Cierre bajo consecuencia de **dos** premisas en el mundo `w`, lo que incluye la conjunción.
+- **Qué deja fuera:**
+  - aceptación por umbral de probabilidad (Kim y Vasudevan 2017; Hall 1999);
+  - alumnos con razonamiento acotado;
+  - estrategias mixtas (Sober 1998).
+- **Lo correcto:** declararlas fuera de la clase y llevarlas a R5, no decir "vale para cualquier actitud".
+- **Matiz:** el plan dice "cualquier actitud cerrada bajo consecuencia", que es correcto. El riesgo está en cómo se resuma.
+
+### S4 — MEDIA: "último día" es una afirmación sobre la actitud, no sobre el examen
+
+- **Dónde:** l. 13, `sorpresa : ¬ Sa (E_{N−1}) w`.
+- **Qué pasa:** no exige que `E_{N−1}` sea verdadero en `w`, ni que en `w` no haya habido examen (`observa` habla de `Cr`, no de los hechos).
+- **Es aceptable** como lectura contrafáctica ("si fuera mañana, sería sorpresa"). Pero el nombre "un examen ese día sería sorpresa" sugiere más de lo que se formaliza.
+- Si `Sa` tiene un mundo sin examen accesible, `¬Sa(E_{N−1})` es gratis. Ese es el problema de S5.
+
+### S5 — ALTA: en `mFil`, la sorpresa solo puede fallar por una filtración externa
+
+- **Dónde:** `mFil`, `info`, `S_sin_filtracion` (l. 80) y `S_falla_con_filtracion` (l. 87).
+- **Qué pasa:**
+  - `S_sin_filtracion` vale **para todo día `d`, incluido el último, sin ninguna hipótesis**. La razón es la misma de mi hallazgo H1 de la primera ronda: el mundo `none` es siempre accesible para `K` sin filtración, así que `¬K_d E_d` es gratis.
+  - La sorpresa falla solo en los mundos `some (d, true)`, donde por definición se le **dice** al alumno el día.
+- **Por qué importa:**
+  - `mFil` cumple la letra del criterio de no trivialidad que propuse en la auditoría ("que exista algún mundo donde la sorpresa falle"), pero no su espíritu.
+  - La sorpresa nunca falla por el razonamiento del alumno, solo por una señal externa añadida al modelo.
+  - La cláusula de sorpresa del anuncio sigue sin restringir qué día puede elegir el profesor.
+  - Esto muestra que **mi criterio era demasiado débil**. Hay que endurecerlo (ver R1.3).
+
+### S6 — MEDIA: "el anuncio informa" no modela ningún anuncio
+
+- **Dónde:** `rango` (l. 32–34), `RB` (l. 35) e `informa` (l. 129).
+- **Qué pasa:**
+  - No hay estado previo al anuncio ni actualización. La plausibilidad se elige a mano: los mundos sin examen y los de filtración tienen rango 1.
+  - "El alumno cree que no habrá filtración" está estipulado, no se deriva del anuncio.
+  - Además, `informa` solo afecta a la creencia `RB`. Su primera parte prueba que el conocimiento `R_0` sigue admitiendo `none`, y por tanto `K_0 Anuncio` es **falso** en `mFil`.
+- **Por qué importa:**
+  - Las pruebas de la batería que exigen `K_0 Anuncio` no se cumplen en su forma literal; hay que reinterpretarlas con `B`, como en F3-MIX.
+  - El nombre `informa` exagera. Mejor algo como `creencia_excluye`.
+
+### S7 — BAJA: `precio` y `cree_anuncio` repiten F3-MIX
+
+- `precio` (l. 141) es el mismo coste que `Abogado.Abogado_F3KBplus_exploratorio_cree_ultimo` de la primera ronda: la víspera del último día cree que el examen es mañana.
+- `cree_anuncio` cree un anuncio cuya parte de sorpresa (medida con `K`) es trivialmente verdadera en todos los mundos creídos (S5).
+- **En conjunto, `mFil` es F3-MIX con filtraciones añadidas para pasar un criterio débil.** No es una salida nueva.
+
+### S8 — BAJA: casos límite
+
+- `N = 1`: `observa` queda vacía (no hay días anteriores). El trilema sigue valiendo. Bien.
+- `RB` es veraz solo en mundos sin filtración (`creencia_veraz`). En los mundos con filtración, la creencia "no habrá filtración" es falsa. Es coherente, pero conviene declararlo.
+
+### Conclusión de R0.5
+
+**No hay errores de prueba**, pero sí dos problemas de fondo:
+1. el trilema está, en lo esencial, publicado y es casi tautológico (S1 y S2, más R0.3);
+2. el modelo con filtraciones no resuelve la trivialidad de la sorpresa medida con `K`: la disfraza (S5 y S6).
+
+La ronda solo vale la pena si R1 fija requisitos de no trivialidad más fuertes, y si R2–R5 se presentan como "versión general verificada y sus límites", no como hallazgo del trilema.
