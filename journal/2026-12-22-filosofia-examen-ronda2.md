@@ -726,3 +726,82 @@ J1.5 no cambia. Esto solo dice qué es `X_t(E_t)` en cada formalización de la p
 El punto 5 de J3.0 iba más allá de J1.5. J1.5 pide que `X_t(E_t)` sea verdadero **en el modelo testigo**. F1-KM-D3, F1-KM-D5 y F1-FB no tienen modelo testigo en C1: el anuncio se refuta. Al pie de la letra, **no dan regla**, y así van en la tabla principal. Lo que la teoría demuestra sin modelo se informa aparte, como dato, y no cuenta como regla.
 
 F3-BS también tiene C1 = "FALLO POR DISEÑO", pero su celda C1 sí nombra un modelo (`m_BS_lineal`), y J1.5 lo fija por su nombre en las predicciones. Se usa ese.
+
+### J3.1 ¿Existe ya la fórmula del juego C? (2026-12-22, 22:54, Ecuador)
+
+**No la encontramos.** Fueron 6 búsquedas web, así que esto no prueba que no exista.
+
+| Fuente | Qué hay | Por qué no es C | Lectura |
+|---|---|---|---|
+| Geanakoplos (1996), §5.1 y §7 | La idea del compromiso del profesor, y la fórmula A en otra forma (Prop. 2) | No da el valor de C para un alumno que alarma o no | Leído |
+| von Stengel, *Recursive Inspection Games* (arXiv:1412.0129) | Inspector que se compromete en público con una lotería (idea de Maschler, 1966) | Quien es inspeccionado actúa como mucho una vez, sin costo por noche de alarma. Con una inspección el valor es −(n−1)/(n+b), que no es geométrico | Leído §2 y §5 |
+| Avenhaus, von Stengel y Zamir, *Inspection Games*, §4.2 (teorema 4.3, sobre Diamond, 1982) | Juego de tiempo continuo con valor 1/e | El pago es el tiempo hasta detectar. Coincide con el límite de (1+c)^-(N−1) cuando c = 1/(N−1), pero el juego es otro | Leído §4.2; el resto, por palabras clave |
+| Derman (1961), vía la misma reseña | Costo por inspección | Calendario determinista, no una lotería | Solo por la reseña |
+| Ball y Knoepfle (arXiv:2304.01385); Lazear (2006); *Midterm Review* (arXiv:2609.07871, §6.3) | Compromiso con fechas al azar | Se maximiza el esfuerzo del agente, no la sorpresa | Solo resúmenes de búsqueda |
+
+No leímos los originales de Maschler (1966), Diamond (1982) ni Derman (1961). La **familia** (compromiso público con una lotería de inspección) es conocida desde Maschler y hay que citarla.
+
+### J3.2 Tabla de las 16 variantes
+
+Reglas: J1.5, con J3.0 y su corrección. **P** = `ronda2/Puente.lean`, **P2** = `ronda2/Puente2.lean`. "Última" = alarma solo la víspera del último día.
+
+| Variante | Modelo testigo (C1) | Aceptar | Medir | Teorema de Lean |
+|---|---|---|---|---|
+| F1-KM-D3 | ninguno | **no da regla** | **no da regla** | `Familia1.F1KM_refuta_D3` |
+| F1-KM-D5 | ninguno | **no da regla** | **no da regla** | `Familia1.F1KM_D5_inconsistente` |
+| F1-FB | ninguno | **no da regla** | **no da regla** | `Familia1.F1FB_H1b_minimo` |
+| F1-HM (N ≥ 2) | `evalHM` con I4' | dos últimas; la última, **degenerada** | última | P2 `F1HM_aceptar`, `F1HM_medir_ultima` |
+| F2-Q | `m_F2Q` | nunca | nunca | P `F2Q_nunca` |
+| F2-B (N ≥ 2) | `m_semana` | nunca | nunca | P `semana_nunca` |
+| F2-C (N = 2) | `m_chow_fuerte` | nunca | nunca | P2 `F2C_nunca` |
+| F3-WS (N ≥ 2) | `m_semana` | nunca | nunca | P `semana_nunca` |
+| F3-BS | `m_BS_lineal` | todas | todas | P `F3BS_siempre` |
+| F3-MIX | `m_F3KB_dos_niveles` | última (creer) | nunca (saber) | P `F3MIX_aceptar_ultima`, `F3MIX_medir_nunca` |
+| F4-PAL (N ≥ 2) | `X_inicial` y su actualización | dos últimas; la última, **degenerada** | última | P `F4PAL_aceptar`, `F4PAL_medir_ultima` |
+| F4-TOP | espacios sin días | **no da regla** | **no da regla** | sin teorema: el testigo no tiene días ni vísperas |
+| F5-KK (N ≥ 3) | `m_margen` | última | última | P `F5KK_ultima` |
+| F6-KR (N ≥ 2) | `V_KR_bloqueo` | **no da regla** | nunca | P2 `F6KR_aceptar_sin_regla`, `F6KR_medir_nunca` |
+| F6-DZ | `m_S5_R` | nunca | nunca | P2 `F6DZ_nunca`, `F6DZ_nunca'` |
+| F7-RAM (N = 3) | `M_SEP3` | última | última | P2 `F7RAM_aceptar_ultima`, `F7RAM_medir_ultima` |
+
+**Notas.**
+
+- Donde aceptar y medir usan el mismo operador en el mismo modelo, las dos reglas coinciden por construcción. Eso no es un hallazgo.
+- F6-KR: en la víspera 0 hay dos mundos con la misma historia, y uno da la alarma y el otro no. Además, la actitud es contradictoria en uno de los dos (`F6KR_absurda_mixta`).
+- F7-RAM: el anuncio no elimina ningún nodo del modelo (`F7RAM_anuncio_no_elimina`), por eso aceptar no cambia nada.
+- F3-BS: su C1 es "FALLO POR DISEÑO". Se usa el modelo que J1.5 nombra, pero en él el anuncio no se puede aceptar.
+- La tabla describe **un modelo por variante**, no la variante entera. Otro modelo de la misma variante podría dar otra regla.
+
+**Dato aparte: qué demuestra la teoría donde no hay modelo.** No cuenta como regla.
+
+- F1-KM-D3: con B1–B4 demuestra la actitud en las dos vísperas (`F1KMD3_teoria`).
+- F1-FB: la demuestra todas las noches, y también que es contradictoria (`F1FB_teoria`).
+- F1-KM-D5: es inconsistente y lo demuestra todo (`F1KMD5_teoria`).
+
+**Predicciones de J1.5:** las tres marcadas como vistas (F3-MIX, F3-BS, F2-Q) se cumplen, pero ya se habían visto. También se cumple que alguna de F1, F4-TOP, F6-KR y F7-RAM no diera regla: fallan tres de F1, F4-TOP y F6-KR. F7-RAM sí da regla.
+
+### J3.3 Hipótesis H-J3: se cumple
+
+`ronda2/HJ3.lean`, para todo N y en todo cuerpo ordenado (incluye los reales):
+
+- `garantia_regla_fija`: con c ≥ 0, toda regla sin azar tiene algún día en que gana como mucho 0 o como mucho 1 − (N−1)c.
+- `HJ3`: con N ≥ 2 y c > 0, toda regla sin azar tiene algún día en que gana **menos** que (1+c)^-(N−1).
+
+Comprobación independiente por fuerza bruta (`j3_reglas_fijas.py`): 70 casos, N de 1 a 10 y siete valores de c, con todas las reglas posibles. El máximo es exactamente max(0, 1 − (N−1)c).
+
+**Límites, sin adornos.**
+
+1. H-J3 vale para **cualquier** regla sin azar. No usa nada propio de las 16 variantes, así que es un hecho sencillo sobre el juego y no sobre la lógica epistémica.
+2. Que (1+c)^-(N−1) sea **el valor del juego A** no está probado en Lean. Es J2. En otra forma ya está en Geanakoplos (1996, Prop. 2), y el papel del costo, en Sober (1998). En el juego B, donde el profesor solo quiere sorprender y no se compromete, la sorpresa en equilibrio es 0 (también en Geanakoplos, Prop. 1 y 3).
+3. Con N = 1 o c = 0 la desigualdad no es estricta: avisar siempre es óptimo.
+4. Las noches degeneradas no afectan: la cota vale se cuenten o no como alarma.
+
+### J3.4 Veredicto según J1.6
+
+**Criterios de fracaso: no se cumple ninguno.**
+
+- *Más de la mitad sin regla:* no. Son **5 de 16**. En la cuenta más adversa, que suma F3-BS (anuncio inaceptable) y las dos variantes con una noche degenerada, son **8 de 16**: justo la mitad, sin pasarla. El margen en ese caso es cero, y se dice.
+- *Alguna fórmula falla:* no ha fallado ninguna, pero las de A, B y C aún no se han probado en Lean.
+- *Otra fuente ya tiene la fórmula con c y el puente:* la fórmula A sí existe (Geanakoplos). El puente con la lógica no lo encontramos en lo que leímos.
+
+**Etiqueta: todavía ninguna.** "Éxito" y "éxito parcial" exigen el juego A en Lean, que es J2 y no se ha empezado. La parte de J3 está completa: la tabla tiene las 16 filas, con sus huecos declarados. Llamarlo ya "éxito parcial" sería estirar la regla.
