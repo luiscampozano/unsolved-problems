@@ -411,3 +411,81 @@ La última fila responde a la Enmienda 1 ("hay que decir cuál"): la clase es la
 - **Verificación:** los tres archivos compilan en local con Lean 4.33.1, sin `sorry` y solo con axiomas estándar. **El CI no compila `ronda2/`**, así que un CI en verde no los comprueba. Orden, desde `lean/`: `lake build && lake env lean ../ronda2/MarcoEstandar.lean`, y lo mismo con `Hipotesis.lean` y `Refutacion.lean`.
 - **Uso de herramientas:** una parte de Marcoci (pp. 47–56) se leyó primero con Composio, hasta que Luis pidió no usarlo. Después todo fue con conexión directa.
 - **Cierre:** 2026-12-22, 22:07 (Ecuador). Cuota: no disponible. R3–R8 no se han empezado.
+
+---
+
+## Enmienda 2 (aprobada por Luis el 2026-12-22, 22:31, Ecuador)
+
+Texto aprobado, de `ronda2/PLAN-JUEGO.md`: **examen único y un solo alumno. El caso `N = 2` se informa como límite. No se declara éxito pleno.** Afecta a la vía lógica (R0–R2), que queda cerrada como éxito parcial.
+
+---
+
+# Vía del juego
+
+- **Sesión:** Claude Opus en el chat (la misma que hizo R0 y R1). Hace solo J0 y J1. Partida: commit `7f25d8cb`.
+- **Inicio:** 2026-12-22, 22:32 (Ecuador). **Cuota:** no disponible para esta sesión.
+- **Independencia:** el planteamiento es de otra sesión de Claude. Lo reviso como ajeno, pero soy de la misma familia.
+- **Sin Composio.** Todo se leyó por conexión directa. No se cambió `PLAN-JUEGO.md`, `Juego.lean` ni `juego_valor.py`.
+
+## J0. Literatura
+
+### J0.1 Sober (1998), leído completo
+
+**Ficha:** "To Give a Surprise Exam, Use Game Theory", *Synthese* 115: 355–373, DOI `10.1023/A:1005012607804`. Copia del autor, enlazada en su página de artículos, con un **anexo de una página que corrige un error**. Es un escaneo: lo leí con OCR y comprobé en imagen las fórmulas de las pp. 362–364 y 372.
+
+**Su juego (p. 358).** Cada día el alumno predice o no. Gana `x` si acierta, **también cuando acierta que no hay examen**, y pierde `x` si falla. El profesor es su espejo.
+
+| Pregunta de Luis | Respuesta | Dónde |
+|---|---|---|
+| **¿Tiene la fórmula `(1+c)^-(N−1)`?** | **No la fórmula general. Sí dos casos numéricos y un caso particular exacto de nuestro juego** | pp. 362–363 y nota 6 |
+| **¿Tiene el resultado para toda regla?** | **No lo enuncia. Sí da la mitad fácil, y su equilibrio lo implica** | pp. 357–358 |
+| **¿Tiene el puente con la lógica?** | **No.** Solo se compara con Quine y con la paradoja de la lotería | p. 369 y nota 10 |
+
+**Detalle de la fórmula:**
+- Con 2 días el alumno gana `0,5x`; con 3 días, `0,25x`. Coincide con `(1+c)^-(N−1)` para `c = 1`. Sober no escribe una fórmula para `N` días; solo describe tendencias (p. 364).
+- Su juego principal **no es el nuestro**, porque premia el "no" correcto. Vale lo mismo que el nuestro con `c = 1`, pero con otras probabilidades de alarma (3/4 en vez de 1/2 el primero de dos días).
+- **La nota 6 (p. 372) sí es nuestro juego.** Quita el premio al "no" correcto y resuelve dos días: `p = 0,33` y `q = 0,67`. Es exactamente el juego del plan con `c = 1/2`, salvo escala. Comprobado.
+- **Conclusión:** la fórmula es una generalización directa de Sober a `N` días y costo `c`. Se presenta así, no como un juego nuevo.
+
+**Detalle de "toda regla":**
+- P. 357: un alumno que cada noche da probabilidad 0,99 a "es mañana" no puede ser sorprendido. Es una dirección de `insorprendible_iff`. Añade que los alumnos reales no lo hacen porque predecir en falso les cuesta (p. 358). **La idea central del plan, que lo decisivo es el costo de la falsa alarma, ya es suya.**
+- Un equilibrio de suma cero protege contra cualquier estrategia del rival, así que la cobertura de "toda regla" está implícita. No la dice.
+
+**Qué concluye:** el profesor no debe descartar el último día (p. 366); el error del alumno es pasar de "poco probable" a "imposible" (p. 369); y el profesor solo puede hacer la sorpresa **muy probable**, no segura (p. 370).
+
+**Error corregido por él mismo:** la versión "evidencial" (pp. 365–366) daba una distribución plana. En el anexo reconoce, por una carta de Ned Hall del 16-nov-1998, que con dos días es 5/8 y 3/8. El anexo tiene además una errata: la constante debe ser −2, no −4. No cambia el resultado.
+
+### J0.2 Otras fuentes de teoría de juegos
+
+**Geanakoplos (1996), "The Hangman's Paradox and Newcomb's Paradox as Psychological Games",** Cowles Discussion Paper 1128, 20 pp. **Solo pude leer el resumen oficial:** el sitio de Cowles no permite descargar el texto de forma automática y no lo eludí.
+- Un verdugo que quiere sorprender lo más posible "cannot surprise him at all because he cannot commit in advance to a random schedule" (resumen).
+- **Es el antecedente más importante que falta en el plan.** Hay que leerlo completo antes de J2.
+
+**Mourmans (2017), EPICENTER Working Paper 12.** Leí la introducción, §2, §3 y §5.5–6; el resto no.
+- §3.2 (pp. 11–12) y §5.5 (pp. 24–26): si el profesor **solo** gana sorprendiendo al dar el examen, el único equilibrio psicológico **no tiene ninguna sorpresa**. Lo llama la versión que mejor capta la paradoja.
+- Recupera la sorpresa total solo si se renuncia a que las creencias de los jugadores sean correctas.
+
+**Ferreira y Zamora Bonilla (2008),** *Journal of Economic Methodology* 15(3): 285–299. Leído completo en el postprint de la UC3M (páginas del postprint).
+- Generalizan los pagos de Sober con desigualdades, solo para dos días (pp. 5–7). Dicen que se extiende a más. No dan fórmula de valor.
+- El §4 (pp. 9–14) comenta en palabras la autorreferencia, el saber, la memoria y los *blindspots*. Es lo más parecido a un puente, pero no traduce soluciones concretas ni prueba nada sobre ellas.
+- **Posible error suyo (lectura mía, para un experto en juegos):** la Proposición 1 dice que en la forma 3 solo hay equilibrio con azar el primer día. Con los pagos que definen (solo cuenta el resultado final, y la falsa alarma del primer día no cuesta nada) alarmar siempre es al menos igual de bueno, y en todo equilibrio la sorpresa es 0. El juego de Sober sí cobra la falsa alarma, así que no es su forma 3.
+
+**Kim y Vasudevan (2017) y Borwein, Borwein y Maréchal (2000):** no leídos completos. El segundo maximiza una medida de sorpresa tipo entropía (según el resumen y Eshragh, arXiv:2012.14933). Es otro problema: no hay alumno que decida.
+
+### J0.3 Franceschi (2005): no pude leer el artículo
+
+- *Philosophiques* 32(2): 399–421, DOI `10.7202/011875ar`. Está abierto en Érudit, pero con control antibots. Cogprints también bloquea la descarga. No los eludí. **Luis puede abrirlo en su navegador y pasar el PDF.**
+- Consulté lo que él mismo resume en "Elements of Dialectical Contextualism" (PhilArchive `FRAEOD-5`, §6.2, pp. 8–10), **a través de un resumen automático de la página, no del texto directo:**
+  - separa dos estructuras: una donde cada día, **incluido el último**, puede sorprender o no, y otra donde el último día no puede sorprender;
+  - aplica Quine solo a la primera.
+- **Consecuencia:** parece un antecedente informal de la dicotomía de R2.1, anterior a Dietzfelbinger. No usa teoría de juegos en esa sección. Hay que confirmarlo con el artículo.
+
+### J0.4 Objeciones a Sober, y por qué no cerró el debate
+
+1. **Ned Hall (1998):** la versión evidencial estaba mal resuelta. Aceptada en el anexo.
+2. **Revisor anónimo (nota 10, p. 372):** sería Quine en versión probabilística. Sober responde que la razón es otra.
+3. **Ferreira y Zamora (pp. 4 y 12–13):** distinguir predicción prudencial y evidencial confunde. La evidencial no toca la paradoja.
+4. **Mourmans (p. 3):** separa lo que el alumno cree de lo que decide anticipar, y al profesor solo le importa lo que cree. **Es la objeción de "cambiaste de tema" que el plan esperaba en J4, y ya está publicada.**
+5. **Dietzfelbinger (2026, p. 6 nota 3 y p. 24):** usar "el profesor es racional" como un hecho demostrable lleva a la contradicción de siempre.
+
+**Mi lectura de por qué no cerró:** cambia el anuncio ("será sorpresa") por otro más débil ("es muy probable que lo sea") y cambia saber por actuar. Quien defienda el anuncio original no tiene por qué aceptarlo. La vía del plan hereda los dos problemas.
