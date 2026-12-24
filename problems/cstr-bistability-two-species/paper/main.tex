@@ -40,7 +40,7 @@ Which reaction networks, in a continuous stirred-tank reactor where every specie
 
 A reactor is \emph{bistable} when, with the same constants and the same feed, it has two stable steady states. In the plant this means that the reactor can stay at either operating point, and that a large disturbance can move it from one to the other. This is more than being \emph{multistationary}, which only asks that the balances close at two points, even if one of them is unstable.
 
-Joshi and Shiu proposed to study multistationarity through its minimal networks, the atoms \cite{JoshiShiuAtoms,JoshiOne}. In earlier work we showed that, with two species and complexes of at most two molecules, a fully open network is multistationary if and only if it contains one of 16 atoms \cite{CampozanoTwo}. That result does not say which networks are bistable. Peng \cite{Peng} classified bistability in a nearby class: at most three directed reactions among the five complexes other than $0$. Exactly 27 of his 681 networks are bistable, the same ones with equal and with independent outflow constants. Banaji, Boros and Hofbauer \cite{BanajiBorosHofbauer} characterised the bifurcations of planar networks with few reactions, a related but different question.
+Joshi and Shiu proposed to study multistationarity through its minimal networks, the atoms \cite{JoshiShiuAtoms,JoshiOne}. In earlier work we showed that, with two species and complexes of at most two molecules, a fully open network is multistationary if and only if it contains one of 16 atoms \cite{CampozanoTwo}. That result does not say which networks are bistable. Peng \cite{Peng} classified bistability in a nearby class: at most three directed reactions among the five complexes other than $0$. Exactly 27 of his 681 networks are bistable, the same ones with equal and with independent outflow constants. Banaji, Boros and Hofbauer \cite{BanajiBorosHofbauer} characterised the bifurcations of planar networks with few reactions. They also described the simplest bistable bimolecular networks when one of the two stable states is the origin, extending and correcting work of Wilhelm \cite{Wilhelm}. This is a related but different question: in a fully open network the origin is never a steady state.
 
 \paragraph{Results.} Here both limits are removed: the number of reactions and the exclusion of the complex $0$.
 \begin{itemize}[leftmargin=*]
@@ -279,7 +279,7 @@ The project (Lean v4.33.1, Mathlib pinned) has 13 modules of its own and 2,663 l
 \item We decide whether there are constants that give two stable states. We do not say how large that region of constants is, whether it can be reached in a real reactor, or how many states there are in total.
 \item Oscillations and basins of attraction are not studied.
 \item The trust base is Lean's kernel, Mathlib, and the correspondence between the Lean statements and the networks they are meant to describe.
-\item Novelty rests on a limited literature search. In particular, we could not read a manuscript cited by Peng, \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. It deals with cusps of planar networks, a nearby topic, and might contain part of these results. This is left as a task for the audit.
+\item Novelty rests on a limited literature search. In particular, we could not read a manuscript cited by Peng, whose address no longer worked on 24 December 2026: \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. It deals with cusps of planar networks, a nearby topic, and might contain part of these results. This is left as a task for the audit.
 \end{itemize}
 
 \section*{Contributions and use of AI}
@@ -316,6 +316,8 @@ Up to exchanging $A$ and $B$. The reactions $0 \to 2A$, $0 \to A+B$ and $0 \to 2
 \bibitem{Mathlib} The mathlib Community, The Lean mathematical library in: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
 
 \bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{Wilhelm} T.~Wilhelm, The smallest chemical reaction system with bistability, \emph{BMC Syst.\ Biol.} 3 (2009) 90. doi:10.1186/1752-0509-3-90.
 
 \end{thebibliography}
 \end{document}

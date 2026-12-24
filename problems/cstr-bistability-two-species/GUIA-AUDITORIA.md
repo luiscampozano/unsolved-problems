@@ -15,7 +15,7 @@ Tu trabajo es **encontrar errores**, no confirmar. No confíes en `REVIEW.md` ni
 
 | Paso | Qué hacer | Dónde |
 |---|---|---|
-| 1 | **Antecedentes.** Conseguir y leer el manuscrito de Lixiviant sobre cúspides mínimas. Nadie de este proyecto lo ha leído | `LITERATURA.md` |
+| 1 | **Antecedentes.** Conseguir y leer el manuscrito de Lixiviant sobre cúspides mínimas (la dirección que da Peng ya no funciona). Nadie de este proyecto lo ha leído | `LITERATURA.md` |
 | 2 | Leer las definiciones a mano y compararlas con las ecuaciones del reactor | `lean/Bistab/Defs.lean` (unas 60 líneas) |
 | 3 | Leer los enunciados que ligan definiciones y significado | `lean/Bistab/Meaning.lean`: `jacobian`, `eigenvalues`, `stable_iff` |
 | 4 | Leer los **enunciados** finales, sin las pruebas | `lean/Bistab/Main.lean`: `HasMin`, `classification`, `classification_eq`, `minimal_iff`, `antichain`, `minimal_sizes` |
@@ -34,7 +34,7 @@ El núcleo de Lean garantiza las pruebas. **No** garantiza que los enunciados di
     ./reproducir.sh lean       # compilación desde cero, axiomas y segunda pasada del núcleo; unos 6 minutos con caché
 
 - Lean v4.33.1 (lo instala `elan`), Mathlib fijado en `lean/lake-manifest.json`. Usa también la carpeta vecina `cstr-four-reactions-two-species/lean`.
-- Si no puedes compilar, dilo y apóyate en el registro de GitHub Actions `cstr-biestabilidad`, corrida 51679754257 (commit c965c4b1), o en una posterior de la misma rama.
+- Si no puedes compilar, dilo y apóyate en el registro de GitHub Actions `cstr-biestabilidad`, corrida 51681031993 (commit 1c8dd1d0). Los commits posteriores solo tocan documentos.
 
 ## 4. Preguntas concretas
 

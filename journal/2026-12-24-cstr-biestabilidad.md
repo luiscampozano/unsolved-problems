@@ -118,13 +118,13 @@
 - **Qué falló:** faltaban módulos de tácticas de Mathlib, una igualdad del lema del cúbico tenía el signo cambiado y 5 conjuntos quedaron mal enlazados al intercambiar A y B. Ninguna falla tocó un enunciado.
 - La caché de Mathlib no se puede bajar desde esta sesión; aquí se compiló desde fuente lo necesario, y la prueba completa corre en Actions.
 
-# Fase 6 — Paper y guía de auditoría (17:39 a @FIN@; se traslapó con la corrida de Lean)
+# Fase 6 — Paper y guía de auditoría (17:39 a 17:53; se traslapó con la corrida de Lean)
 
 - Paper en español y en inglés, 15 páginas cada uno. `README.md`, `LITERATURA.md`, `GUIA-AUDITORIA.md`, `REVIEW.md` y `reproducir.sh`. Sin DOI y sin publicar.
 - **Resumen de la lista [CALCULADO, exacto]:** 15 patrones dan justo las 162 redes (`scripts/f6_boxes.py`).
 - **Conteo [CALCULADO]:** de 33.562.623 redes no vacías, salvo A↔B, 32.398.728 son multiestacionarias y 32.159.642 biestables (`scripts/f6_counts.py`). Desde 21 reacciones todas son biestables.
 - La búsqueda completa se repitió desde cero (`./reproducir.sh busqueda`, 86 s): las mismas 162 y los mismos 33.
-- **Antecedentes, segunda vuelta:** el manuscrito de Lixiviant sigue **sin leer**. El sitio está bloqueado aquí. El buscador lo ubica también en un repositorio público ajeno, y no hubo permiso para abrirlo.
+- **Antecedentes, segunda vuelta:** el manuscrito de Lixiviant sigue **sin leer**. Luis autorizó abrir lixiviant.ai, pero la página ya no existe (404). El buscador lo ubica también en un repositorio público ajeno, y no hubo permiso para abrirlo. Se agregó al paper la cita de Wilhelm (2009) y del Lema 27 de Banaji, Boros y Hofbauer, que son cercanos pero responden otra pregunta.
 
 # Balance
 
@@ -133,9 +133,9 @@
 | Demostrado (Lean) | La clasificación, la lista completa de 162 mínimas, la herencia y el caso de salidas iguales |
 | Calculado | Conteos por tamaño y los 15 patrones |
 | No decidido | Ninguna red de la clase |
-| Abierto | Leer el manuscrito de Lixiviant; auditoría de Gemini Helium; tres especies |
+| Abierto | Conseguir y leer el manuscrito de Lixiviant; auditoría de Gemini Helium; tres especies |
 
-**Máquina:** corrida 51679754257: 0,10 h (Lean 5 min 42 s, datos 19 s). @CI2@ Cálculo local: menos de una hora con 4 núcleos, casi todo compilando Mathlib.
+**Máquina:** corrida 51679754257: 0,10 h (Lean 5 min 42 s, datos 19 s). Corrida 51681031993 (commit 1c8dd1d0, con la búsqueda completa): 0,11 h, éxito. Total: 0,21 h, dos máquinas a la vez como máximo. Cálculo local: menos de una hora con 4 núcleos, casi todo compilando Mathlib.
 
 ## Cómo retomar
 

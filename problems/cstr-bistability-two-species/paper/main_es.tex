@@ -42,7 +42,7 @@
 
 Un reactor es \emph{biestable} cuando, con las mismas constantes y la misma alimentación, tiene dos estados estacionarios estables. En la planta significa que el reactor puede quedarse trabajando en cualquiera de los dos puntos, y que una perturbación grande lo puede pasar de uno al otro. Es más que ser \emph{multiestacionario}, que solo pide que el balance cierre en dos puntos, aunque uno sea inestable.
 
-Joshi y Shiu propusieron estudiar la multiestacionariedad mediante sus redes mínimas, los átomos \cite{JoshiShiuAtoms,JoshiOne}. En un trabajo anterior mostramos que, con dos especies y complejos de hasta dos moléculas, una red completamente abierta es multiestacionaria si y solo si contiene uno de 16 átomos \cite{CampozanoTwo}. Ese resultado no dice cuáles son biestables. Peng \cite{Peng} clasificó la biestabilidad en una clase cercana: hasta tres reacciones dirigidas entre los cinco complejos distintos de $0$. De sus 681 redes, exactamente 27 son biestables, las mismas con constantes de salida iguales que con constantes independientes. Banaji, Boros y Hofbauer \cite{BanajiBorosHofbauer} caracterizaron las bifurcaciones de redes planas con pocas reacciones, una pregunta relacionada pero distinta.
+Joshi y Shiu propusieron estudiar la multiestacionariedad mediante sus redes mínimas, los átomos \cite{JoshiShiuAtoms,JoshiOne}. En un trabajo anterior mostramos que, con dos especies y complejos de hasta dos moléculas, una red completamente abierta es multiestacionaria si y solo si contiene uno de 16 átomos \cite{CampozanoTwo}. Ese resultado no dice cuáles son biestables. Peng \cite{Peng} clasificó la biestabilidad en una clase cercana: hasta tres reacciones dirigidas entre los cinco complejos distintos de $0$. De sus 681 redes, exactamente 27 son biestables, las mismas con constantes de salida iguales que con constantes independientes. Banaji, Boros y Hofbauer \cite{BanajiBorosHofbauer} caracterizaron las bifurcaciones de redes planas con pocas reacciones. También describieron las redes bimoleculares biestables más simples cuando uno de los dos estados estables es el origen, y así extendieron y corrigieron un trabajo de Wilhelm \cite{Wilhelm}. Es una pregunta relacionada pero distinta: en una red completamente abierta el origen nunca es un estado estacionario.
 
 \paragraph{Resultados.} Aquí se quitan los dos límites, el número de reacciones y la exclusión del complejo $0$.
 \begin{itemize}[leftmargin=*]
@@ -281,7 +281,7 @@ El proyecto (Lean v4.33.1, Mathlib fijado) tiene 13 módulos propios y 2.663 lí
 \item Se decide si existen constantes que den dos estados estables. No se dice qué tan grande es esa región de constantes, ni si es alcanzable en un reactor real, ni cuántos estados hay en total.
 \item No se estudian oscilaciones ni las cuencas de atracción.
 \item La base de confianza es el núcleo de Lean, Mathlib y la correspondencia entre los enunciados de Lean y las redes que se quieren describir.
-\item La novedad se apoya en una búsqueda bibliográfica limitada. En particular, no pudimos leer un manuscrito citado por Peng, \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. Trata las cúspides de redes planas, un tema cercano, y podría contener parte de estos resultados. Queda como tarea para la auditoría.
+\item La novedad se apoya en una búsqueda bibliográfica limitada. En particular, no pudimos leer un manuscrito citado por Peng, cuya dirección ya no funcionaba el 24 de diciembre de 2026: \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. Trata las cúspides de redes planas, un tema cercano, y podría contener parte de estos resultados. Queda como tarea para la auditoría.
 \end{itemize}
 
 \section*{Contribuciones y uso de IA}
@@ -318,6 +318,8 @@ Salvo intercambio de $A$ y $B$. Las reacciones $0 \to 2A$, $0 \to A+B$ y $0 \to 
 \bibitem{Mathlib} The mathlib Community, The Lean mathematical library, en: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
 
 \bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{Wilhelm} T.~Wilhelm, The smallest chemical reaction system with bistability, \emph{BMC Syst.\ Biol.} 3 (2009) 90. doi:10.1186/1752-0509-3-90.
 
 \end{thebibliography}
 \end{document}
