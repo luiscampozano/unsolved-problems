@@ -64,3 +64,45 @@
 - Para los maximales se buscarán pesos (certificados de Farkas) como en el paper anterior, pero con tres puntos.
 
 **Fin de la fase 0:** 2026-12-24 16:57. **Máquina:** 0 h de GitHub Actions. **Veredicto:** no está resuelta según lo que encontré; se sigue.
+
+---
+
+# Fase 1 — Las 27 redes de Peng con código propio (16:57 a 17:16)
+
+- **Resultado [CALCULADO]:** 681 redes (1, 10, 100 y 570 por tamaño), 27 biestables con testigo racional exacto, **la misma lista que la Tabla 1 de Peng, red por red**. En las otras 654 no apareció testigo (`scripts/f1_peng.py`, 13 s). H4 se cumple. Que las 654 no son biestables queda demostrado después, en la fase 4.
+- **Qué falló primero y por qué.** La primera búsqueda fijaba tres estados al azar y resolvía un problema lineal. Dio **22 de 27**. Las 5 que faltaban (N0474, N0476, N0477, N0548 y N0549) tienen un solo término no lineal en el balance de A; eso obliga a los tres estados a caer sobre una curva exacta, y un punto al azar nunca cae ahí.
+- **Vía que sí sirvió:** fijar solo los **dos** estados estables, elegir las constantes de reacción y despejar entradas y salidas de forma exacta. Así todas las condiciones son desigualdades estrictas.
+- También hubo falsos positivos por redondeo. Desde entonces **solo cuenta un testigo si se comprueba con fracciones exactas**.
+- El código auxiliar de Peng no se ejecutó; solo se leyó.
+
+# Fase 2 — Herencia (17:16 a 17:25)
+
+- **H1 se cumple [DEMOSTRADO, `PRUEBA.md` §3; Lean en la fase 5].** Se dejan quietos los dos estados y se corrigen entrada y salida de cada especie. No hace falta el teorema de la función implícita.
+- El paso delicado es que los dos estados deben diferir **en las dos especies**. Es cierto en toda la clase (§2).
+- **H2 se cumple [DEMOSTRADO, §1]:** la traza siempre es negativa. Estable equivale a determinante > 0.
+- **Límite:** la prueba usa que las dos salidas se ajustan por separado. Con salidas iguales (d₁ = d₂) haría falta la función implícita.
+
+# Fase 3 — Redes mínimas (17:05 a 17:20)
+
+- **Resultado [CALCULADO, testigos exactos]:** **162 redes mínimas**, salvo A↔B:
+
+| Reacciones | Sin el complejo 0 | Con el complejo 0 | Total |
+|---|---|---|---|
+| 3 | 27 (las de Peng) | 17 | 44 |
+| 4 | 68 | 32 | 100 |
+| 5 | 10 | 8 | 18 |
+| 1, 2, 6 o más | 0 | 0 | 0 |
+
+- H5 se cumple: sí hay redes mínimas de 4 y de 5 reacciones.
+- Las 162 tienen también un testigo con **salidas iguales** (d₁ = d₂), `catalog/equal.json`.
+- `scripts/f3_check.py`, que no comparte código con la búsqueda, comprobó los 324 testigos, que ninguna mínima contiene a otra y que la lista de máximos cubre todos los conjuntos.
+
+# Fase 4 — Las demás no son biestables (17:08 a 17:35)
+
+- Los conjuntos sin ninguna mínima caben en **33 máximos** (salvo A↔B). 20 no contienen ningún átomo de multiestacionariedad y ya los cubre el teorema anterior.
+- Los otros 13 están **[DEMOSTRADO a mano]** en `PRUEBA.md` §4 a §6: los estados son raíces de un cúbico y el signo del determinante obliga a un patrón de signos imposible. Siete familias, K1 a K7. `scripts/f4_cases.py` comprueba reacción por reacción que cada máximo cumple las hipótesis de su familia.
+- **No decididos: ninguno.**
+- La idea inicial (certificados de Farkas con tres puntos) no hizo falta.
+- H3 (el tercer estado) queda como consecuencia del lema del cúbico; la prueba no lo usa.
+
+**Máquina hasta aquí:** 0 h de GitHub Actions; unos 10 minutos de cálculo local con 4 núcleos.

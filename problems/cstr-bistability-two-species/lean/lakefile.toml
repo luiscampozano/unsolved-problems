@@ -1,0 +1,9 @@
+name = "bistab"
+defaultTargets = ["Bistab"]
+
+[[require]]
+name = "cstr"
+path = "../../cstr-four-reactions-two-species/lean"
+
+[[lean_lib]]
+name = "Bistab"
