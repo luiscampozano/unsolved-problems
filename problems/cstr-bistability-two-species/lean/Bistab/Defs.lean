@@ -9,7 +9,7 @@ inflow (`u₁, u₂ > 0`) and outflow (`d₁ x, d₂ y` with `d₁, d₂ > 0`) o
 
   dx/dt = f₁ = u₁ - d₁ x + Σ k x^p y^q (p' - p),    dy/dt = f₂ = u₂ - d₂ y + Σ k x^p y^q (q' - q).
 
-`Stable`: a steady state whose Jacobian matrix has negative trace and positive determinant (`Eigen.lean` proves that this is
+`Stable`: a steady state whose Jacobian matrix has negative trace and positive determinant (`Meaning.lean` proves that this is
 the same as: both eigenvalues have negative real part).  `Bistable`: two different positive stable steady states for the same
 positive constants.  The definitions are written over any field, so that witnesses can be checked over `ℚ`.
 -/

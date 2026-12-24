@@ -169,7 +169,7 @@ theorem minimal_sizes : minimal162.length = 162 ∧ (∀ a ∈ minimal162, a.len
     (minimal162.filter fun a => a.length == 5 && noZero a).length = 10 := by decide +kernel
 
 /-- No network with fewer than three reactions is bistable, and no minimal network has more than five. -/
-theorem three_le (rx : List Rx) (hn : rx.Nodup) (hd : ∀ e ∈ rx, e ∈ dirs) (h : Bistable rx) : 3 ≤ rx.length := by
+theorem three_le (rx : List Rx) (hd : ∀ e ∈ rx, e ∈ dirs) (h : Bistable rx) : 3 ≤ rx.length := by
   obtain ⟨a, ha, h'⟩ := hasMin_of_bistable rx hd h
   have h3 : ∀ a ∈ minimal162, 3 ≤ a.length := by decide +kernel
   obtain ⟨n1, n2, -, -⟩ := min_nodup a ha
