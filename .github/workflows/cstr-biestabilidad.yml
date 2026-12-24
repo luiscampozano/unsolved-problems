@@ -1,0 +1,37 @@
+# CSTR, two species, bistability: problems/cstr-bistability-two-species/reproducir.sh from a clean machine. Two machines.
+name: cstr-biestabilidad
+on:
+  push:
+    branches: ['claude/cstr-biestabilidad']
+    paths:
+      - 'problems/cstr-bistability-two-species/lean/**'
+      - 'problems/cstr-bistability-two-species/scripts/**'
+      - 'problems/cstr-bistability-two-species/catalog/**'
+      - 'problems/cstr-bistability-two-species/reproducir.sh'
+      - '.github/workflows/cstr-biestabilidad.yml'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: problems/cstr-bistability-two-species
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: ./reproducir.sh rapido
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - run: ./reproducir.sh lean

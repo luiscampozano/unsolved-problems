@@ -125,7 +125,7 @@ def BHC (R : List Rx) : Prop := (∀ e ∈ R, cG e ≤ 0) ∧
 instance (R : List Rx) : Decidable (BHC R) := by unfold BHC; infer_instance
 
 lemma bhc {R rx : List Rx} {k : Rx → ℝ} (hk : ∀ e ∈ rx, 0 < k e) (hR : ∀ e ∈ rx, e ∈ R) (h : BHC R) {d2 : ℝ} (hd : 0 < d2)
-    (hB : 0 ≤ lc rx k cB) (hC : 0 ≤ -lc rx k cC) (hH : 0 ≤ lc rx k cH) :
+    (_hB : 0 ≤ lc rx k cB) (hC : 0 ≤ -lc rx k cC) (hH : 0 ≤ lc rx k cH) :
     lc rx k cG - d2 < 0 ∧ lc rx k cB * lc rx k cH + -lc rx k cC * (lc rx k cG - d2) ≤ 0 := by
   have i0 := lc2 hk hR (-1) 0 cG cG fun e he => by linarith [h.1 e he]
   push_cast at i0

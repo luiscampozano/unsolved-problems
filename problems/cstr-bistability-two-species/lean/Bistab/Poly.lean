@@ -1,3 +1,8 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
 import Bistab.Defs
 
 /-!
@@ -126,8 +131,8 @@ theorem stable_two {rx : List Rx} (hd : ∀ e ∈ rx, e ∈ dirs) {k : Rx → �
       g := by linear_combination ey
       f' := by linear_combination eX
       g' := by linear_combination eY
-      d := lt_of_lt_of_eq hD (by ring)
-      d' := lt_of_lt_of_eq hD' (by ring) }
+      d := by linear_combination hD
+      d' := by linear_combination hD' }
 
 /-- Two different positive states differ in the amount of `A`. -/
 lemma Two.x_ne {a A B C S E b L G H I Q x y X Y : ℝ} (h : Two a A B C S E b L G H I Q x y X Y) : x ≠ X := by

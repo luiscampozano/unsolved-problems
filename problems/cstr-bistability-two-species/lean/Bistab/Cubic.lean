@@ -32,14 +32,15 @@ lemma cubic {c3 c2 c1 c0 r s : ℝ} (hrs : r < s) (pr : c3 * r ^ 3 + c2 * r ^ 2 
     have := mul_nonneg (sub_pos.2 hrs).le (not_lt.1 h)
     nlinarith
   have hq : c3 * (-(c2 + c3 * (r + s)) / c3) = -(c2 + c3 * (r + s)) := mul_div_cancel₀ _ h3.ne
-  refine ⟨-(c2 + c3 * (r + s)) / c3, ?_, ?_, h3, ?_, ?_, ?_⟩
+  generalize -(c2 + c3 * (r + s)) / c3 = q at hq
+  refine ⟨q, ?_, ?_, h3, ?_, ?_, ?_⟩
   · by_contra h
     have := mul_le_mul_of_nonpos_left (not_lt.1 h) h3.le
     rw [hq] at this; linarith
   · by_contra h
     have := mul_le_mul_of_nonpos_left (not_lt.1 h) h3.le
     rw [hq] at this; linarith
-  · linear_combination -hq
+  · linear_combination hq
   · linear_combination h1 - (r + s) * hq
   · linear_combination pr - r * h1 + r * s * hq
 
@@ -84,7 +85,7 @@ lemma signs (h : Two a A B C S 0 b L G H I 0 x y X Y) (hlt : x < X) :
   · rw [e0]; exact mul_pos (neg_pos.2 h3) (by positivity)
 
 /-- **Shift.** `I < 0 < G`: the states lie to the right of the pole `G / (-I)`. -/
-lemma shift (h : Two a A B C S 0 b L G H I 0 x y X Y) (hlt : x < X) (hI : I < 0) (hG : 0 < G) :
+lemma shift (h : Two a A B C S 0 b L G H I 0 x y X Y) (hlt : x < X) (hI : I < 0) (_hG : 0 < G) :
     0 < (C * G - A * I + B * H - S * L) * (-I) + 3 * (C * I - S * H) * G ∧
     3 * (C * I - S * H) * G ^ 2 + 2 * (C * G - A * I + B * H - S * L) * G * (-I) + (-A * G - a * I + B * L - S * b) * I ^ 2 < 0 := by
   obtain ⟨q, h1, h2, h3, e2, e1, -⟩ := third h hlt
@@ -190,7 +191,7 @@ theorem K3 (h : Two a A B C I 0 b 0 G 0 I 0 x y X Y) : False :=
       obtain ⟨q1, q2⟩ := shift h hl hI hG
       have t1 : 0 < G * (A * I ^ 2 - 2 * C * G * (-I)) := mul_pos hG (by linarith)
       have t2 : 0 ≤ C * G ^ 2 * (-I) := by have := neg_pos.2 hI; positivity
-      have t3 : 0 < (a + b) * (-I) * I ^ 2 := by have := neg_pos.2 hI; positivity
+      have t3 : 0 < (a + b) * (-I) * I ^ 2 := by have := neg_pos.2 hI; have := hI.ne; positivity
       nlinarith
     · have hG' : G ≤ 0 := not_lt.1 hG
       have hA : A < 0 := by

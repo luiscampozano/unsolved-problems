@@ -67,7 +67,7 @@ lemma Stable.cast {rx : List Rx} {k : Rx → ℚ} {u1 u2 d1 d2 x y : ℚ} (h : S
 
 theorem Wit.sound (rx : List Rx) (w : Wit) (h : w.ok rx = true) : BistableEq' rx := by
   obtain ⟨hk, h1, h2, h3, hne, hr, he, s, s'⟩ := of_decide_eq_true h
-  refine ⟨fun e => (kOf rx w.k e : ℝ), w.u1, w.u2, w.d, w.x, w.y, w.X, w.Y, _, fun e he => by exact_mod_cast hk e he,
+  refine ⟨fun e => (kOf rx w.k e : ℝ), w.u1, w.u2, w.d, w.x, w.y, w.X, w.Y, _, fun e he => Rat.cast_pos.2 (hk e he),
     by exact_mod_cast h1, by exact_mod_cast h2, by exact_mod_cast h3, fun h => hne ?_, hr, ?_, s.cast, s'.cast⟩
   · exact_mod_cast (Prod.mk.inj h).1
   · intro h0
