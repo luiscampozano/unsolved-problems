@@ -67,7 +67,7 @@
 
 ---
 
-# Fase 1 — Las 27 redes de Peng con código propio (16:57 a 17:16)
+# Fase 1 — Las 27 redes de Peng con código propio (16:57 a aprox. 17:16)
 
 - **Resultado [CALCULADO]:** 681 redes (1, 10, 100 y 570 por tamaño), 27 biestables con testigo racional exacto, **la misma lista que la Tabla 1 de Peng, red por red**. En las otras 654 no apareció testigo (`scripts/f1_peng.py`, 13 s). H4 se cumple. Que las 654 no son biestables queda demostrado después, en la fase 4.
 - **Qué falló primero y por qué.** La primera búsqueda fijaba tres estados al azar y resolvía un problema lineal. Dio **22 de 27**. Las 5 que faltaban (N0474, N0476, N0477, N0548 y N0549) tienen un solo término no lineal en el balance de A; eso obliga a los tres estados a caer sobre una curva exacta, y un punto al azar nunca cae ahí.
@@ -75,14 +75,14 @@
 - También hubo falsos positivos por redondeo. Desde entonces **solo cuenta un testigo si se comprueba con fracciones exactas**.
 - El código auxiliar de Peng no se ejecutó; solo se leyó.
 
-# Fase 2 — Herencia (17:16 a 17:25)
+# Fase 2 — Herencia (aprox. 17:16; cerrada con el commit de las 17:22)
 
 - **H1 se cumple [DEMOSTRADO, `PRUEBA.md` §3; Lean en la fase 5].** Se dejan quietos los dos estados y se corrigen entrada y salida de cada especie. No hace falta el teorema de la función implícita.
 - El paso delicado es que los dos estados deben diferir **en las dos especies**. Es cierto en toda la clase (§2).
 - **H2 se cumple [DEMOSTRADO, §1]:** la traza siempre es negativa. Estable equivale a determinante > 0.
-- **Límite:** la prueba usa que las dos salidas se ajustan por separado. Con salidas iguales (d₁ = d₂) haría falta la función implícita.
+- **Salidas iguales (d₁ = d₂).** Al cerrar esta fase escribí que haría falta la función implícita. **Era un error:** basta con ajustar además la constante de una reacción vieja. Corregido en la fase 5; está en `PRUEBA.md` §3 y en Lean.
 
-# Fase 3 — Redes mínimas (17:05 a 17:20)
+# Fase 3 — Redes mínimas (aprox. 17:05 a 17:20)
 
 - **Resultado [CALCULADO, testigos exactos]:** **162 redes mínimas**, salvo A↔B:
 
@@ -97,7 +97,7 @@
 - Las 162 tienen también un testigo con **salidas iguales** (d₁ = d₂), `catalog/equal.json`.
 - `scripts/f3_check.py`, que no comparte código con la búsqueda, comprobó los 324 testigos, que ninguna mínima contiene a otra y que la lista de máximos cubre todos los conjuntos.
 
-# Fase 4 — Las demás no son biestables (17:08 a 17:35)
+# Fase 4 — Las demás no son biestables (aprox. 17:08; cerrada con el commit de las 17:22)
 
 - Los conjuntos sin ninguna mínima caben en **33 máximos** (salvo A↔B). 20 no contienen ningún átomo de multiestacionariedad y ya los cubre el teorema anterior.
 - Los otros 13 están **[DEMOSTRADO a mano]** en `PRUEBA.md` §4 a §6: los estados son raíces de un cúbico y el signo del determinante obliga a un patrón de signos imposible. Siete familias, K1 a K7. `scripts/f4_cases.py` comprueba reacción por reacción que cada máximo cumple las hipótesis de su familia.
@@ -106,3 +106,40 @@
 - H3 (el tercer estado) queda como consecuencia del lema del cúbico; la prueba no lo usa.
 
 **Máquina hasta aquí:** 0 h de GitHub Actions; unos 10 minutos de cálculo local con 4 núcleos.
+
+**Sobre las horas de las fases 1 a 4:** las horas seguras son 16:55 (inicio), 16:57:35 (commit de la fase 0), 17:18 (lectura del reloj) y 17:22:42 (commit de las fases 1 a 4). Los límites entre esas fases son aproximados y se traslaparon. Antes decía que la fase 4 terminó a las 17:35; era un error y se corrigió con la hora del commit.
+
+# Fase 5 — Lean 4 (17:22 a 17:44)
+
+- **Resultado [DEMOSTRADO]:** `Bistab.classification`: una red es biestable si y solo si contiene una de las 162. También `classification_eq` (salidas iguales), `minimal_iff` (la lista es exactamente esa), `minimal_sizes`, `jacobian` y `stable_iff`.
+- 13 módulos, 2.663 líneas, 171 teoremas con nombre. Sin `sorry` ni `native_decide`. Axiomas: `propext`, `Classical.choice`, `Quot.sound`.
+- **Corrida limpia:** GitHub Actions 51679754257, commit c965c4b1, éxito. Lean: 17:38:34 a 17:44:16 (5 min 42 s). Datos: 19 s.
+- **Sabotajes:** un testigo alterado, una hoja del árbol cambiada y una red biestable metida en una familia. Lean rechazó los tres.
+- **Qué falló:** faltaban módulos de tácticas de Mathlib, una igualdad del lema del cúbico tenía el signo cambiado y 5 conjuntos quedaron mal enlazados al intercambiar A y B. Ninguna falla tocó un enunciado.
+- La caché de Mathlib no se puede bajar desde esta sesión; aquí se compiló desde fuente lo necesario, y la prueba completa corre en Actions.
+
+# Fase 6 — Paper y guía de auditoría (17:39 a @FIN@; se traslapó con la corrida de Lean)
+
+- Paper en español y en inglés, 15 páginas cada uno. `README.md`, `LITERATURA.md`, `GUIA-AUDITORIA.md`, `REVIEW.md` y `reproducir.sh`. Sin DOI y sin publicar.
+- **Resumen de la lista [CALCULADO, exacto]:** 15 patrones dan justo las 162 redes (`scripts/f6_boxes.py`).
+- **Conteo [CALCULADO]:** de 33.562.623 redes no vacías, salvo A↔B, 32.398.728 son multiestacionarias y 32.159.642 biestables (`scripts/f6_counts.py`). Desde 21 reacciones todas son biestables.
+- La búsqueda completa se repitió desde cero (`./reproducir.sh busqueda`, 86 s): las mismas 162 y los mismos 33.
+- **Antecedentes, segunda vuelta:** el manuscrito de Lixiviant sigue **sin leer**. El sitio está bloqueado aquí. El buscador lo ubica también en un repositorio público ajeno, y no hubo permiso para abrirlo.
+
+# Balance
+
+| | |
+|---|---|
+| Demostrado (Lean) | La clasificación, la lista completa de 162 mínimas, la herencia y el caso de salidas iguales |
+| Calculado | Conteos por tamaño y los 15 patrones |
+| No decidido | Ninguna red de la clase |
+| Abierto | Leer el manuscrito de Lixiviant; auditoría de Gemini Helium; tres especies |
+
+**Máquina:** corrida 51679754257: 0,10 h (Lean 5 min 42 s, datos 19 s). @CI2@ Cálculo local: menos de una hora con 4 núcleos, casi todo compilando Mathlib.
+
+## Cómo retomar
+
+1. Rama `claude/cstr-biestabilidad`, carpeta `problems/cstr-bistability-two-species/`. Leer `README.md`.
+2. Leer el manuscrito de Lixiviant y actualizar `LITERATURA.md` y la sección 8 del paper. Si ya contiene esta clasificación, decirlo en el título y el resumen.
+3. Pasar `GUIA-AUDITORIA.md` a Gemini Helium; guardar su informe en `review/gemini_review.md` y responder en `review/respuesta.md`.
+4. Con la auditoría cerrada: fecha y estado del paper, y después Luis decide si se publica.

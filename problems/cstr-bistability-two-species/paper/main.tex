@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable,array}
+\usepackage{listings}
+\usepackage{needspace}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1 {¬}{{$\neg$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/claude/cstr-biestabilidad/problems/cstr-bistability-two-species}}
+
+\title{Bistability of fully open bimolecular networks\\ on two species: a complete classification,\\ verified in Lean~4}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{24 December 2026\\[2pt] Draft, independent audit pending}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Which reaction networks, in a continuous stirred-tank reactor where every species flows in and out, can have two stable operating states with the same valves and the same feed? We answer the question for all bimolecular networks on two species with mass-action kinetics and any number of reactions: a network is bistable if and only if it contains, up to exchanging the two species, one of 162 minimal networks. Of these, 44 have three reactions, 100 have four and 18 have five. The list is complete, and it is the same whether the two species leave with one common outflow constant or with independent ones. The 27 networks that Peng found with at most three reactions and without the complex $0$ are the part of the list that lies in his class. Non-bistability is proved with an elementary lemma on cubic polynomials: the steady states are roots of a cubic whose derivative is minus the Jacobian determinant, and two stable states force a sign pattern that the constants cannot produce. Inheritance is proved without the implicit function theorem. Every statement of the classification is a theorem of Lean~4 with Mathlib, checked by its kernel, using only the standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+A reactor is \emph{bistable} when, with the same constants and the same feed, it has two stable steady states. In the plant this means that the reactor can stay at either operating point, and that a large disturbance can move it from one to the other. This is more than being \emph{multistationary}, which only asks that the balances close at two points, even if one of them is unstable.
+
+Joshi and Shiu proposed to study multistationarity through its minimal networks, the atoms \cite{JoshiShiuAtoms,JoshiOne}. In earlier work we showed that, with two species and complexes of at most two molecules, a fully open network is multistationary if and only if it contains one of 16 atoms \cite{CampozanoTwo}. That result does not say which networks are bistable. Peng \cite{Peng} classified bistability in a nearby class: at most three directed reactions among the five complexes other than $0$. Exactly 27 of his 681 networks are bistable, the same ones with equal and with independent outflow constants. Banaji, Boros and Hofbauer \cite{BanajiBorosHofbauer} characterised the bifurcations of planar networks with few reactions, a related but different question.
+
+\paragraph{Results.} Here both limits are removed: the number of reactions and the exclusion of the complex $0$.
+\begin{itemize}[leftmargin=*]
+\item A network is bistable if and only if it contains one of 162 minimal networks (Theorem~\ref{thm:main}). The minimal networks are exactly these (Theorem~\ref{thm:min}).
+\item The list is the same with equal outflow constants (Theorem~\ref{thm:eq}).
+\item Adding reactions preserves bistability (Theorem~\ref{thm:inherit}).
+\end{itemize}
+Theorem~\ref{thm:eq} and the 27 networks with three reactions and without the complex $0$ extend what Peng had already proved in his class; those 27 networks are not a finding of this work.
+
+\paragraph{What is proved and what is computed.} The theorems of this article are proved in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}. The numerical search served to find the networks and their witnesses and is not part of what has to be trusted. Table~\ref{tab:counts} is a Python computation based on the classification and is not in Lean.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Networks.} With two species $A$ and $B$ and molecularity at most two there are six complexes: $0$, $A$, $B$, $2A$, $A+B$ and $2B$. The flow reactions $0 \rightleftharpoons A$ and $0 \rightleftharpoons B$ are always present and are not counted. This leaves 26 directed reactions between different complexes. A \emph{network} is a set of these reactions; a reversible reaction counts as two. Networks are considered up to exchanging $A$ and $B$.
+
+\paragraph{Dynamics.} For reactions $a_j \to b_j$ with constants $k_j > 0$, inflows $u_i > 0$ and outflow constants $d_i > 0$, the system is
+\begin{equation}\label{eq:field}
+\dot x_i = f_i(x) := u_i - d_i x_i + \sum_{j} k_j\, x^{a_j} (b_{j,i} - a_{j,i}), \qquad x \in \R^2_{>0},\quad x^{a} = x_1^{a_1}x_2^{a_2}.
+\end{equation}
+
+\begin{definition}
+A positive steady state is \emph{stable} if both eigenvalues of the Jacobian $Df$ have negative real part; in two dimensions this is the same as negative trace and positive determinant. A network is \emph{bistable} if for some positive $k, u, d$ the field \eqref{eq:field} has two different positive stable steady states. It is \emph{minimal} if it is bistable and stops being so when any non-flow reaction is removed.
+\end{definition}
+
+The definition is strict: a state with zero determinant does not count as stable, even if it attracts nearby trajectories.
+
+\paragraph{Notation.} From here on $x$ and $y$ are the concentrations of $A$ and $B$, and the two balances are written as
+\begin{equation}\label{eq:quad}
+\begin{aligned}
+f &= a + Ax + By - Cx^2 - Sxy + Ey^2,\\
+g &= b + Lx + Gy + Hx^2 + Ixy - Qy^2,
+\end{aligned}
+\end{equation}
+where $a, b > 0$ and $B, C, E, L, H, Q \ge 0$: a species that is not among the reactants is not consumed, and no product has more than two molecules. The letters $A$ and $G$ include the outflow ($-d_1$ and $-d_2$). Reactions with source $0$ only increase $a$ or $b$, like the inflow, so they are never needed and never an obstacle.
+
+\subsection{An example that can be checked by hand}
+Take the minimal network $A \to 2A;\ 2A \to 0;\ A+B \to 0$ with $k = (2, \tfrac{7}{80}, 3)$, $u = (\tfrac{87}{40}, 4)$ and $d = (1, 1)$. The balances are
+\[
+\tfrac{87}{40} + x - \tfrac{7}{40}x^2 - 3xy = 0, \qquad 4 - y - 3xy = 0 .
+\]
+The states $(1, 1)$ and $(3, \tfrac25)$ satisfy both equations. At the first one the trace is $-\tfrac{127}{20}$ and the determinant $\tfrac25$; at the second one, $-\tfrac{45}{4}$ and $\tfrac{17}{10}$. Both are stable. Between them there is a third state, $(\tfrac{29}{21}, \tfrac79)$, which is a saddle. In words: $A$ multiplies by itself and $B$ consumes it. With much $B$ in the tank, $A$ stays low; if $A$ manages to rise, it uses up $B$ and stays high.
+
+\section{Results}\label{sec:results}
+
+\begin{theorem}[\lean{classification}]\label{thm:main}
+A fully open bimolecular network on two species, with any number of reactions, is bistable if and only if it contains, up to exchanging $A$ and $B$, one of the 162 networks of Appendix~\ref{app:minimal}.
+\end{theorem}
+
+\begin{theorem}[\lean{minimal\_iff}, \lean{minimal\_sizes}, \lean{antichain}]\label{thm:min}
+The minimal bistable networks are exactly these 162 and their images under the exchange of $A$ and $B$. They are pairwise different up to that exchange. Of them, 44 have three reactions, 100 have four and 18 have five.
+\end{theorem}
+
+\begin{theorem}[\lean{classification\_eq}]\label{thm:eq}
+The same holds if the two outflow constants are required to be equal, $d_1 = d_2$, and the list is the same.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reactions & 3 & 4 & 5 & Total\\
+\midrule
+Without the complex $0$ & 27 & 68 & 10 & 105\\
+With the complex $0$ & 17 & 32 & 8 & 57\\
+\midrule
+Minimal networks & 44 & 100 & 18 & 162\\
+\bottomrule
+\end{tabular}
+\caption{The minimal networks by size. The 27 in the first cell are those of Peng \cite{Peng}, compared one by one. In the minimal networks the complex $0$ appears only as a product.}
+\label{tab:sizes}
+\end{table}
+
+The long list can be summarised. Table~\ref{tab:boxes} gives 15 patterns: in each one a reaction is taken from every group, and every choice gives a minimal network. Together they give the 162, with some repetitions.
+
+\begin{table}[p]
+\centering\footnotesize
+\input{tab_boxes.tex}
+\caption{Fifteen patterns that give exactly the 162 minimal networks, up to exchanging $A$ and $B$. ``New'' counts those that did not appear in the rows above.}
+\label{tab:boxes}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Reactions & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 1 to 26\\
+\midrule
+Networks & 169 & 1,312 & 7,514 & 32,956 & 115,258 & 329,120 & 781,495 & 33,562,623\\
+Multistationary & 8 & 188 & 2,044 & 13,741 & 64,500 & 225,875 & 616,716 & 32,398,728\\
+Bistable & 0 & 44 & 935 & 8,796 & 49,983 & 195,958 & 571,623 & 32,159,642\\
+\bottomrule
+\end{tabular}
+\caption{Networks up to exchanging $A$ and $B$, by number of reactions. This is a computer count based on the two classifications, not a theorem of Lean. From 21 reactions on, all networks are bistable.}
+\label{tab:counts}
+\end{table}
+
+\section{Three preliminary facts}\label{sec:prelim}
+
+\begin{lemma}[\lean{trace\_neg}]\label{lem:trace}
+At every positive steady state the trace of the Jacobian is negative. Hence stable is the same as positive determinant.
+\end{lemma}
+\begin{proof}
+Since $f = 0$, we have $x f_x = x f_x - f = -a - By - Cx^2 - Ey^2 < 0$, so $f_x < 0$. In the same way $g_y < 0$.
+\end{proof}
+
+\begin{lemma}[\lean{states\_ne}]\label{lem:ne}
+Two different positive steady states differ in both species.
+\end{lemma}
+\begin{proof}
+For fixed $x$, $g(x,y)/y$ is strictly decreasing in $y$, because its constant term $b + Lx + Hx^2$ is positive and $Q \ge 0$. So $g(x, \cdot)$ has at most one positive root, and two states with the same $x$ coincide. For fixed $y$ the argument is the same with $f$.
+\end{proof}
+
+\begin{theorem}[inheritance, \lean{Bistable.mono}]\label{thm:inherit}
+Every network that contains a bistable network is bistable.
+\end{theorem}
+\begin{proof}
+Keep the two stable states $p$ and $q$ fixed and give the added reactions a constant $\varepsilon > 0$. For each species, the equations ``zero balance at $p$'' and ``zero balance at $q$'' are a two-by-two linear system for its inflow and its outflow. The solution is unique because $p$ and $q$ differ in that species (Lemma~\ref{lem:ne}), and it is the old one plus a term proportional to $\varepsilon$. Traces and determinants are polynomials in $\varepsilon$. For small $\varepsilon$ everything keeps its sign.
+\end{proof}
+
+In the plant: a slow side reaction appears, and feed and purge are corrected a little so that the two operating points do not move. Inheritance of nondegenerate multistationarity is known in greater generality \cite{JoshiShiuAtoms,BanajiPantea}; this version is more special and its proof is purely algebraic.
+
+\paragraph{Equal outflows.} The condition $d_1 = d_2$ reads $\sum_j k_j w_j = 0$, with $w_j = (q^{a_j} - p^{a_j})\big(\gamma_{j,1}(q_2 - p_2) - \gamma_{j,2}(q_1 - p_1)\big)$ and $\gamma_j = b_j - a_j$. The added reactions change the sum by a multiple of $\varepsilon$, and this is compensated with the constant of one reaction of the original network that has $w_r \ne 0$. The 162 networks have witnesses with $d_1 = d_2$ and such a reaction (\lean{BistableEq'.mono}, \lean{eq162}).
+
+\section{Why the other networks are not bistable}\label{sec:never}
+
+\begin{lemma}[\lean{cubic}, \lean{signs}]\label{lem:cubic}
+Let $P(v) = c_3v^3 + c_2v^2 + c_1v + c_0$ with $P(r) = P(s) = 0$, $0 < r < s$, $P'(r) < 0$ and $P'(s) < 0$. Then $P$ has a third root between $r$ and $s$, and $c_3 < 0$, $c_2 > 0$, $c_1 < 0$, $c_0 > 0$.
+\end{lemma}
+\begin{proof}
+Write $P = (v-r)(v-s)(c_3v + e)$. From $P'(r) < 0$ we get $c_3r + e > 0$, and from $P'(s) < 0$, $c_3s + e < 0$. Subtracting, $c_3 < 0$, and the factor $c_3v + e$ vanishes at some $q$ with $r < q < s$. The three roots are positive, and the signs follow from $c_2 = -c_3(r+q+s)$, $c_1 = c_3(rq + rs + qs)$ and $c_0 = -c_3\,rqs$.
+\end{proof}
+
+\paragraph{The normal form.} Suppose $E = Q = 0$ in \eqref{eq:quad}: the term $y^2$ does not appear. Then $g$ is linear in $y$, and at a steady state $y = (b + Lx + Hx^2)/w$ with $w = -G - Ix > 0$. Substituting in $f$, the states are roots of
+\begin{equation}\label{eq:P}
+P(x) = (a + Ax - Cx^2)(-G - Ix) + (B - Sx)(b + Lx + Hx^2),
+\end{equation}
+with coefficients
+\[
+c_3 = CI - SH,\quad c_2 = CG - AI + BH - SL,\quad c_1 = -AG - aI + BL - Sb,\quad c_0 = Bb - aG .
+\]
+Moreover, at a steady state $P'(x) = -\det Df$. Two stable states are then two roots with negative derivative, and Lemma~\ref{lem:cubic} fixes the signs of the four coefficients. It remains to see that the constants cannot give those signs.
+
+\begin{proposition}\label{prop:families}
+A network is not bistable if its coefficients satisfy, for all positive constants, the conditions of one of the families of Table~\ref{tab:families}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{12.2cm}@{}}
+\toprule
+Family & Conditions\\
+\midrule
+K1 & $E=Q=0$ and moreover: $S = I \ge 0$ and $H \le C$; or $H = 0$ and $I \ge 0$; or $H = C = 0$\\
+K2 & $E=Q=H=0$, $A < 0$, $I \le S$, and ($S \ge 0$ or $L \le -A$)\\
+K3 & $E=Q=H=L=0$, $S = I$\\
+K4 & $E=Q=0$, $A < 0$, $I \le S$, ($S \ge 0$ or $L \le -A$), and ($B = 0$, or $G<0$ and $BH \le -CG$)\\
+K5 & $E=Q=0$, $0 \le I \le S$, $G<0$, $BH \le -CG$\\
+K6 & $E=Q=L=0$, $S = I$, $H \le C$, $G < 0$, $BH \le -CG$\\
+K7 & $C = H$, $S = I$, $E = Q$ (every reaction with a bimolecular source keeps the total number of molecules)\\
+\bottomrule
+\end{tabular}
+\caption{The seven families. Each linear condition is checked reaction by reaction, so it holds for all constants. The only one that is not linear, $BH \le -CG$, follows from $B \le -G$ and $H \le C$, or from $B \le -2G$ and $2H \le C$.}
+\label{tab:families}
+\end{table}
+
+\begin{proof}
+Let $X_0 := -G/I$, the point where $w$ vanishes. Since $w > 0$ at both states, and the third root lies between them, the three roots of $P$ are on the same side of $X_0$.
+
+\emph{Roots to the right} ($I < 0 < G$, \lean{shift}). Written in powers of $x - X_0$, $P$ has positive roots, and as in Lemma~\ref{lem:cubic} we get $c_2 + 3c_3X_0 > 0$ and $P'(X_0) < 0$.
+
+\emph{Roots to the left} ($G < 0 < I$, \lean{scale}). Then $P(X_0) < 0$, and since $P(X_0) = (B - SX_0)(b + LX_0 + HX_0^2)$, we get $B < SX_0$. Moreover $c_1 + c_2X_0 = -c_3\big(X_0(r+q+s) - rq - rs - qs\big) > 0$, because $X_0$ is larger than the three roots. But
+\begin{equation}\label{eq:star}
+c_1 + c_2X_0 = -aI - Sb + L(B - SX_0) - (-CG - BH)X_0 < 0 \quad\text{if } S \ge 0 \text{ and } BH \le -CG,
+\end{equation}
+a contradiction.
+
+\emph{K1.} In the three cases $c_3 = CI - SH \ge 0$.
+
+\emph{K2.} From $c_3 = CI < 0$ we get $I < 0 < C$. If $S \ge 0$, $-SL \le 0$; if $S < 0$, $|S| \le |I|$ and $L \le |A|$, so $-SL \le |A||I|$. In both cases $-AI - SL \le 0$, so $c_2 > 0$ forces $G > 0$. The roots are to the right of $X_0$, but $c_2 + 3c_3X_0 = -2CG - AI - SL < 0$, a contradiction.
+
+\emph{K3.} Again $I < 0$. From $c_1 = -AG + (a+b)|I| < 0$ we get $AG > 0$. If $A, G < 0$, then $c_2 = CG - AI < 0$. If $A, G > 0$, from $c_2 + 3c_3X_0 > 0$ we get $A|I| > 2CG$, and then $P'(X_0) = AG - CG^2/|I| + (a+b)|I| > 0$, a contradiction.
+
+\emph{K4.} If $B = 0$, $c_0 = -aG > 0$ gives $G < 0$, and then $BH = 0 \le -CG$. The case $G < 0$ with $BH \le -CG$ remains. If $I \le 0 \le S$, $c_2 = (CG + BH) - AI - SL \le 0$. If $S < 0$, then $I \le S < 0$ and $c_2 \le -|A||I| + |S|L \le 0$. If $I > 0$, then $S > 0$ and \eqref{eq:star} applies.
+
+\emph{K5.} If $I = 0$, $c_2 = (CG + BH) - SL \le 0$. If $I > 0$, \eqref{eq:star} applies.
+
+\emph{K6.} If $I \ge 0$, $c_3 = I(C - H) \ge 0$. If $I < 0$, $c_2 > 0$ forces $A > 0$, and then $c_1 = -AG + (a+b)|I| > 0$.
+
+\emph{K7.} The sum $f + g = (a+b) + (A+L)x + (B+G)y$ gives a line. If $B + G \ne 0$, on that line $f$ is a polynomial of degree at most two in $x$ whose derivative at a state is $\det Df/(B+G)$; it cannot have two roots with derivatives of the same sign. If $B + G = 0$, then $A + L \ne 0$ (because $a + b > 0$) and the two states would have the same $x$, against Lemma~\ref{lem:ne}.
+\end{proof}
+
+\paragraph{Cover.} The sets of reactions that contain none of the 162 networks fit in 33 maximal sets, up to exchanging $A$ and $B$ (Appendix~\ref{app:maximal}). Twenty of them contain no atom of multistationarity and have at most one steady state, by the weights of the previous work \cite{CampozanoTwo}. The other 13 belong to the families K1 to K7, some of them after exchanging the species. No set is left undecided.
+
+That the 33 are enough is checked with a decision tree: each node asks whether the network contains a given reaction, and each leaf ends in a minimal network that is contained or in a maximal set that covers it. The tree has 2,077 questions and 2,078 leaves, and Lean's kernel goes through it (\lean{tree\_ok}, \lean{Tr.sound}).
+
+\paragraph{End of the proof.} If a network contains one of the 162, it is bistable by the exact witness of that network and Theorem~\ref{thm:inherit}. If it contains none, it lies inside a maximal set and is not bistable. When a reaction is removed from one of the 162, what remains fits in a maximal set (\lean{erase\_max}), and this gives Theorem~\ref{thm:min}. $\square$
+
+\section{How the list was found}
+
+This section explains the search; the proofs do not depend on it. The two stable states are fixed, the reaction constants are chosen, and inflows and outflows are solved for exactly. All the remaining conditions are strict inequalities, which a program tries to satisfy by climbing from random points. A network counts as bistable only if a witness with rational numbers appears and is checked with exact fractions.
+
+The first method failed in an instructive way. It fixed three random states and solved a linear program, and it found only 22 of Peng's 27 networks. The five missing ones have a single nonlinear term in one balance; this forces the three states onto a curve, and a random point never falls on it. The comparison with the published result was what exposed the error.
+
+\section{The formal development}\label{sec:formal}
+
+The definitions on which the result depends are short. A complex is a pair of natural numbers, a reaction is a pair of complexes, and a network is a list of reactions without repetitions.
+\begin{lstlisting}
+def f1 (rx) (k) (u1 d1 x y) := u1 - d1 * x + tot rx k (mo x y) g1
+def f2 (rx) (k) (u2 d2 x y) := u2 - d2 * y + tot rx k (mo x y) g2
+
+def Stable (rx) (k) (u1 u2 d1 d2 x y) : Prop :=
+  0 < x ∧ 0 < y ∧ f1 rx k u1 d1 x y = 0 ∧ f2 rx k u2 d2 x y = 0 ∧
+  tr rx k d1 d2 x y < 0 ∧ 0 < de rx k d1 d2 x y
+
+def Bistable (rx : List Rx) : Prop :=
+  ∃ (k : Rx → ℝ) (u1 u2 d1 d2 x y X Y : ℝ), (∀ e ∈ rx, 0 < k e) ∧
+    0 < u1 ∧ 0 < u2 ∧ 0 < d1 ∧ 0 < d2 ∧ (x, y) ≠ (X, Y) ∧
+    Stable rx k u1 u2 d1 d2 x y ∧ Stable rx k u1 u2 d1 d2 X Y
+
+def HasMin (rx : List Rx) : Prop :=
+  ∃ a ∈ minimal162, (∀ e ∈ a, e ∈ rx) ∨ ∀ e ∈ a.map sw, e ∈ rx
+
+theorem classification (rx : List Rx) (hn : rx.Nodup)
+    (hd : ∀ e ∈ rx, e ∈ dirs) : Bistable rx ↔ HasMin rx
+\end{lstlisting}
+(Some types are omitted.) Here \lean{tot rx k} $\varphi$ $\gamma$ is the sum of $k_e\,\varphi(\text{source of } e)\,\gamma(e)$ over the reactions, \lean{mo x y} is the monomial, and \lean{g1}, \lean{g2} are the molecules gained of each species. The list \lean{dirs} contains the 26 reactions, and \lean{mem\_dirs} proves that they are all the reactions between different complexes that are not flow reactions.
+
+Two theorems tie these definitions to their meaning. \lean{jacobian} proves that the four entries used in \lean{tr} and \lean{de} are the partial derivatives of the balances in the sense of Mathlib. \lean{stable\_iff} proves that \lean{Stable} is equivalent to the complex roots of the characteristic polynomial having negative real part.
+
+The project (Lean v4.33.1, Mathlib pinned) has 13 modules of its own and 2,663 lines, partly generated, and uses three modules of the previous work. It is built from scratch on a GitHub Actions machine, without \lean{sorry} or \lean{native\_decide}. One file goes through all constants and fails if any depends on an axiom other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and \lean{leanchecker} passes the proofs through the kernel again. The script \texttt{reproducir.sh} repeats the whole process.
+
+\section{Discussion and limitations}
+\begin{itemize}[leftmargin=*]
+\item The result is about two species and complexes of at most two molecules, with mass action. With three species the question remains open.
+\item Both species are assumed to flow in and out. If some inflow or outflow is closed, the list may change.
+\item We decide whether there are constants that give two stable states. We do not say how large that region of constants is, whether it can be reached in a real reactor, or how many states there are in total.
+\item Oscillations and basins of attraction are not studied.
+\item The trust base is Lean's kernel, Mathlib, and the correspondence between the Lean statements and the networks they are meant to describe.
+\item Novelty rests on a limited literature search. In particular, we could not read a manuscript cited by Peng, \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. It deals with cusps of planar networks, a nearby topic, and might contain part of these results. This is left as a task for the audit.
+\end{itemize}
+
+\section*{Contributions and use of AI}
+Luis Campozano conceived and directed the project, chose the problem and its scope, set the working rules and the verification standard, and is solely responsible for the content. Claude (Anthropic), used as an AI agent under his direction, wrote the search programs, found the witnesses and the proofs, formalised them in Lean and drafted this article. The independent audit, assigned to Gemini Helium (Google), is pending. No AI model is listed as an author.
+
+\section*{Data and code availability}
+All code, catalogues and Lean sources are at \repo.
+
+\appendix
+\section{The 162 minimal networks}\label{app:minimal}
+Each row gives an exact witness with equal outflows, $d_1 = d_2 = d$. The first stable state is always $(1, 1)$ and the table gives the second one. The asterisk marks the networks that use the complex $0$. These are the data of \texttt{lean/Bistab/Witness.lean}, checked by Lean's kernel.
+{\scriptsize\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4pt}\input{app_minimal.tex}}
+
+\section{The 33 maximal sets that are not bistable}\label{app:maximal}
+Up to exchanging $A$ and $B$. The reactions $0 \to 2A$, $0 \to A+B$ and $0 \to 2B$ are in all of them and are not written. ``At most one state'' marks those already covered by \cite{CampozanoTwo}.
+{\footnotesize\input{app_maximal.tex}}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiBorosHofbauer} M.~Banaji, B.~Boros, J.~Hofbauer, Bifurcations in planar, quadratic mass-action networks with few reactions and low molecularity, \emph{Nonlinear Dyn.} 112 (2024) 21425--21448. doi:10.1007/s11071-024-10068-1.
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{CampozanoTwo} L.~Campozano, Multistationarity of fully open bimolecular networks on two species: a complete classification, verified in Lean~4, Zenodo (2026). doi:10.5281/zenodo.25511463.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219(12) (2013) 6931--6945. doi:10.1016/j.amc.2013.01.027.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language in: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Lixiviant} Lixiviant, Reaction-minimal cusps in planar bimolecular mass-action networks: an exhaustive certified classification, public manuscript, version 1.1 (2026). Cited after \cite{Peng}; not read.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library in: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\end{thebibliography}
+\end{document}

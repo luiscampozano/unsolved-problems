@@ -25,6 +25,7 @@ jobs:
           python-version: '3.13'
       - run: pip install -r requirements.txt
       - run: ./reproducir.sh rapido
+      - run: ./reproducir.sh busqueda
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 350

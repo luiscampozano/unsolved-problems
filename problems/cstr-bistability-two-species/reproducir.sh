@@ -26,12 +26,18 @@ if [ "$modo" = todo ] || [ "$modo" = rapido ]; then
   (cd scripts && python3 f3_check.py) || falla f3_check
   espera f4_cases.py "undecided []"
   python3 scripts/f5_check.py || falla f5_check
+  paso "2b. Tablas del paper: patrones, conteos y apéndices"
+  cp catalog/boxes.json catalog/counts.json "$copia/"; cp -r paper "$copia/"
+  espera f6_boxes.py "exactly the 162 networks: True"; espera f6_counts.py "total 33562624 32398728 32159642"; espera f6_tables.py "tables written 162 33"
+  diff "$copia/boxes.json" catalog/boxes.json && diff "$copia/counts.json" catalog/counts.json || falla "cambiaron los patrones o los conteos"
+  for a in "$copia"/paper/*.tex; do diff "$a" "paper/$(basename "$a")" || falla "cambió $(basename "$a")"; done
+  echo "  ok: tablas sin diferencias"
 fi
 
 if [ "$modo" = todo ] || [ "$modo" = busqueda ]; then
   paso "3. La búsqueda, repetida (los testigos pueden salir distintos; las listas deben ser las mismas)"
   guarda="$(mktemp -d)"; cp catalog/*.json "$guarda/"
-  espera f1_peng.py "True"
+  espera f1_peng.py "bistable with exact witness 27" "same list: True"
   (cd scripts && python3 f3_scan.py) | tail -3; (cd scripts && python3 f3_dual.py) | tail -3
   python3 - "$guarda" <<'PY' || falla "la búsqueda dio otra lista"
 import json, sys

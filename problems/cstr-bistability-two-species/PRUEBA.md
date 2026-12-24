@@ -23,6 +23,8 @@ Sean p, q los dos estados estables. Se agregan reacciones con constante ε > 0 y
 
 En la planta: se abre un poco una válvula nueva y se corrige alimentación y purga para que los dos puntos de operación no se muevan.
 
+**Con salidas iguales (d₁ = d₂).** La igualdad se escribe Σ kⱼwⱼ = 0, donde wⱼ solo depende de la reacción j y de los dos estados. Las reacciones nuevas cambian la suma en un múltiplo de ε; se compensa con la constante de una reacción vieja que tenga w ≠ 0. Las 162 mínimas tienen un testigo con una reacción así. Tampoco aquí hace falta la función implícita.
+
 Consecuencia: ser biestable solo depende de contener alguna de las redes mínimas.
 
 ## 4. El lema del cúbico

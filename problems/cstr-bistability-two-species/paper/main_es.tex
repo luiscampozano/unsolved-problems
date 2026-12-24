@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable,array}
+\usepackage{listings}
+\usepackage{needspace}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1 {¬}{{$\neg$}}1}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems/tree/claude/cstr-biestabilidad/problems/cstr-bistability-two-species}}
+
+\title{Biestabilidad de las redes bimoleculares\\ completamente abiertas con dos especies:\\ clasificación completa, verificada en Lean~4}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{24 de diciembre de 2026\\[2pt] Borrador, pendiente de auditoría independiente}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+¿Qué redes de reacciones, en un reactor continuo de tanque agitado en el que todas las especies entran y salen, pueden tener dos estados de operación estables con las mismas válvulas y la misma alimentación? Respondemos la pregunta para todas las redes bimoleculares con dos especies y cinética de acción de masas, con cualquier número de reacciones: una red es biestable si y solo si contiene, salvo intercambio de las dos especies, una de 162 redes mínimas. De ellas, 44 tienen tres reacciones, 100 tienen cuatro y 18 tienen cinco. La lista es completa, y es la misma cuando las dos especies salen con igual constante que cuando sus constantes son independientes. Las 27 redes que Peng encontró con hasta tres reacciones y sin el complejo $0$ son las que corresponden a su clase. La no biestabilidad se demuestra con un lema elemental sobre polinomios cúbicos: los estados estacionarios son raíces de un cúbico cuya derivada es el determinante jacobiano con signo cambiado, y dos estados estables imponen un patrón de signos que las constantes no pueden cumplir. La herencia se demuestra sin el teorema de la función implícita. Cada afirmación de la clasificación es un teorema de Lean~4 con Mathlib, revisado por su núcleo, que usa solo los axiomas estándar.
+\end{abstract}
+
+\section{Introducción}
+
+Un reactor es \emph{biestable} cuando, con las mismas constantes y la misma alimentación, tiene dos estados estacionarios estables. En la planta significa que el reactor puede quedarse trabajando en cualquiera de los dos puntos, y que una perturbación grande lo puede pasar de uno al otro. Es más que ser \emph{multiestacionario}, que solo pide que el balance cierre en dos puntos, aunque uno sea inestable.
+
+Joshi y Shiu propusieron estudiar la multiestacionariedad mediante sus redes mínimas, los átomos \cite{JoshiShiuAtoms,JoshiOne}. En un trabajo anterior mostramos que, con dos especies y complejos de hasta dos moléculas, una red completamente abierta es multiestacionaria si y solo si contiene uno de 16 átomos \cite{CampozanoTwo}. Ese resultado no dice cuáles son biestables. Peng \cite{Peng} clasificó la biestabilidad en una clase cercana: hasta tres reacciones dirigidas entre los cinco complejos distintos de $0$. De sus 681 redes, exactamente 27 son biestables, las mismas con constantes de salida iguales que con constantes independientes. Banaji, Boros y Hofbauer \cite{BanajiBorosHofbauer} caracterizaron las bifurcaciones de redes planas con pocas reacciones, una pregunta relacionada pero distinta.
+
+\paragraph{Resultados.} Aquí se quitan los dos límites, el número de reacciones y la exclusión del complejo $0$.
+\begin{itemize}[leftmargin=*]
+\item Una red es biestable si y solo si contiene una de 162 redes mínimas (Teorema~\ref{thm:main}). Las redes mínimas son exactamente esas (Teorema~\ref{thm:min}).
+\item La lista es la misma con constantes de salida iguales (Teorema~\ref{thm:eq}).
+\item Agregar reacciones conserva la biestabilidad (Teorema~\ref{thm:inherit}).
+\end{itemize}
+El Teorema~\ref{thm:eq} y las 27 redes de tres reacciones sin el complejo $0$ extienden lo que Peng ya había demostrado en su clase; esas 27 redes no son un hallazgo de este trabajo.
+
+\paragraph{Qué está demostrado y qué está calculado.} Los teoremas de este artículo están demostrados en Lean~4 \cite{Lean4} con Mathlib \cite{Mathlib}. La búsqueda numérica sirvió para encontrar las redes y sus testigos, y no forma parte de la confianza. La Tabla~\ref{tab:counts} es un cálculo hecho en Python a partir de la clasificación y no está en Lean.
+
+\section{Planteamiento}\label{sec:setting}
+
+\paragraph{Redes.} Con dos especies $A$ y $B$ y molecularidad a lo sumo dos hay seis complejos: $0$, $A$, $B$, $2A$, $A+B$ y $2B$. Las reacciones de flujo $0 \rightleftharpoons A$ y $0 \rightleftharpoons B$ están siempre presentes y no se cuentan. Quedan 26 reacciones dirigidas entre complejos distintos. Una \emph{red} es un conjunto de esas reacciones; una reacción reversible cuenta como dos. Las redes se consideran salvo el intercambio de $A$ y $B$.
+
+\paragraph{Dinámica.} Para reacciones $a_j \to b_j$ con constantes $k_j > 0$, entradas $u_i > 0$ y constantes de salida $d_i > 0$, el sistema es
+\begin{equation}\label{eq:field}
+\dot x_i = f_i(x) := u_i - d_i x_i + \sum_{j} k_j\, x^{a_j} (b_{j,i} - a_{j,i}), \qquad x \in \R^2_{>0},\quad x^{a} = x_1^{a_1}x_2^{a_2}.
+\end{equation}
+
+\begin{definition}
+Un estado estacionario positivo es \emph{estable} si los dos autovalores del jacobiano $Df$ tienen parte real negativa; en dos dimensiones esto equivale a traza negativa y determinante positivo. Una red es \emph{biestable} si para algunos $k, u, d$ positivos el campo \eqref{eq:field} tiene dos estados estacionarios positivos distintos y estables. Es \emph{mínima} si es biestable y deja de serlo al quitarle cualquier reacción que no sea de flujo.
+\end{definition}
+
+La definición es estricta: un estado con determinante cero no cuenta como estable aunque pueda atraer a las trayectorias cercanas.
+
+\paragraph{Notación.} En lo que sigue $x$ e $y$ son las concentraciones de $A$ y $B$, y escribimos los dos balances como
+\begin{equation}\label{eq:quad}
+\begin{aligned}
+f &= a + Ax + By - Cx^2 - Sxy + Ey^2,\\
+g &= b + Lx + Gy + Hx^2 + Ixy - Qy^2,
+\end{aligned}
+\end{equation}
+donde $a, b > 0$ y $B, C, E, L, H, Q \ge 0$: una especie que no está en los reactivos no se consume, y ningún producto tiene más de dos moléculas. Las letras $A$ y $G$ incluyen la salida ($-d_1$ y $-d_2$). Las reacciones que parten de $0$ solo aumentan $a$ o $b$, igual que la entrada; por eso nunca son necesarias ni estorban.
+
+\subsection{Un ejemplo que se puede comprobar a mano}
+Tomemos la red mínima $A \to 2A;\ 2A \to 0;\ A+B \to 0$ con $k = (2, \tfrac{7}{80}, 3)$, $u = (\tfrac{87}{40}, 4)$ y $d = (1, 1)$. Los balances son
+\[
+\tfrac{87}{40} + x - \tfrac{7}{40}x^2 - 3xy = 0, \qquad 4 - y - 3xy = 0 .
+\]
+Los estados $(1, 1)$ y $(3, \tfrac25)$ cumplen las dos ecuaciones. En el primero la traza vale $-\tfrac{127}{20}$ y el determinante $\tfrac25$; en el segundo, $-\tfrac{45}{4}$ y $\tfrac{17}{10}$. Los dos son estables. Entre ellos hay un tercero, $(\tfrac{29}{21}, \tfrac79)$, que es un punto de silla. En palabras: $A$ se multiplica sola y $B$ la consume. Con mucha $B$ en el tanque, $A$ se mantiene baja; si $A$ logra subir, agota a $B$ y se queda alta.
+
+\section{Resultados}\label{sec:results}
+
+\begin{theorem}[\lean{classification}]\label{thm:main}
+Una red bimolecular completamente abierta con dos especies, con cualquier número de reacciones, es biestable si y solo si contiene, salvo intercambio de $A$ y $B$, una de las 162 redes del Apéndice~\ref{app:minimal}.
+\end{theorem}
+
+\begin{theorem}[\lean{minimal\_iff}, \lean{minimal\_sizes}, \lean{antichain}]\label{thm:min}
+Las redes biestables mínimas son exactamente esas 162 y sus imágenes al intercambiar $A$ y $B$. Son distintas entre sí salvo ese intercambio. Tienen tres reacciones 44 de ellas, cuatro 100 y cinco 18.
+\end{theorem}
+
+\begin{theorem}[\lean{classification\_eq}]\label{thm:eq}
+Lo mismo vale si se exige que las dos constantes de salida sean iguales, $d_1 = d_2$, y la lista es la misma.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reacciones & 3 & 4 & 5 & Total\\
+\midrule
+Sin el complejo $0$ & 27 & 68 & 10 & 105\\
+Con el complejo $0$ & 17 & 32 & 8 & 57\\
+\midrule
+Redes mínimas & 44 & 100 & 18 & 162\\
+\bottomrule
+\end{tabular}
+\caption{Las redes mínimas por tamaño. Las 27 de la primera casilla son las de Peng \cite{Peng}, comparadas una por una. En las mínimas el complejo $0$ aparece solo como producto.}
+\label{tab:sizes}
+\end{table}
+
+La lista larga se puede resumir. La Tabla~\ref{tab:boxes} da 15 patrones: en cada uno se toma una reacción de cada grupo, y cada elección da una red mínima. Juntos dan las 162, con algunas repeticiones.
+
+\begin{table}[p]
+\centering\footnotesize
+\input{tab_boxes_es.tex}
+\caption{Quince patrones que dan exactamente las 162 redes mínimas, salvo intercambio de $A$ y $B$. ``Nuevas'' cuenta las que no salieron en las filas anteriores.}
+\label{tab:boxes}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Reacciones & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 1 a 26\\
+\midrule
+Redes & 169 & 1.312 & 7.514 & 32.956 & 115.258 & 329.120 & 781.495 & 33.562.623\\
+Multiestacionarias & 8 & 188 & 2.044 & 13.741 & 64.500 & 225.875 & 616.716 & 32.398.728\\
+Biestables & 0 & 44 & 935 & 8.796 & 49.983 & 195.958 & 571.623 & 32.159.642\\
+\bottomrule
+\end{tabular}
+\caption{Redes salvo intercambio de $A$ y $B$, por número de reacciones. Es un conteo por computadora a partir de las dos clasificaciones, no un teorema de Lean. Desde 21 reacciones todas son biestables.}
+\label{tab:counts}
+\end{table}
+
+\section{Tres hechos previos}\label{sec:prelim}
+
+\begin{lemma}[\lean{trace\_neg}]\label{lem:trace}
+En todo estado estacionario positivo la traza del jacobiano es negativa. Por tanto, estable equivale a determinante positivo.
+\end{lemma}
+\begin{proof}
+Como $f = 0$, se tiene $x f_x = x f_x - f = -a - By - Cx^2 - Ey^2 < 0$, así que $f_x < 0$. Del mismo modo $g_y < 0$.
+\end{proof}
+
+\begin{lemma}[\lean{states\_ne}]\label{lem:ne}
+Dos estados estacionarios positivos distintos difieren en las dos especies.
+\end{lemma}
+\begin{proof}
+Con $x$ fija, $g(x,y)/y$ es estrictamente decreciente en $y$, porque su término constante $b + Lx + Hx^2$ es positivo y $Q \ge 0$. Luego $g(x, \cdot)$ tiene a lo sumo una raíz positiva, y dos estados con la misma $x$ coinciden. Con $y$ fija se razona igual con $f$.
+\end{proof}
+
+\begin{theorem}[herencia, \lean{Bistable.mono}]\label{thm:inherit}
+Toda red que contiene una red biestable es biestable.
+\end{theorem}
+\begin{proof}
+Se dejan fijos los dos estados estables $p$ y $q$ y se da a las reacciones agregadas una constante $\varepsilon > 0$. Para cada especie, las ecuaciones ``balance cero en $p$'' y ``balance cero en $q$'' forman un sistema lineal de dos por dos en su entrada y su salida. Tiene solución única porque $p$ y $q$ difieren en esa especie (Lema~\ref{lem:ne}), y la solución es la anterior más un término proporcional a $\varepsilon$. Las trazas y los determinantes son polinomios en $\varepsilon$. Para $\varepsilon$ pequeño todo conserva su signo.
+\end{proof}
+
+En la planta: aparece una reacción lateral lenta y se corrigen un poco la alimentación y la purga para que los dos puntos de operación no se muevan. La herencia de la multiestacionariedad no degenerada es conocida en mayor generalidad \cite{JoshiShiuAtoms,BanajiPantea}; esta versión es más particular y su prueba es solo algebraica.
+
+\paragraph{Salidas iguales.} La condición $d_1 = d_2$ se escribe $\sum_j k_j w_j = 0$, con $w_j = (q^{a_j} - p^{a_j})\big(\gamma_{j,1}(q_2 - p_2) - \gamma_{j,2}(q_1 - p_1)\big)$ y $\gamma_j = b_j - a_j$. Las reacciones agregadas cambian la suma en un múltiplo de $\varepsilon$, y eso se compensa con la constante de una reacción de la red original que tenga $w_r \ne 0$. Las 162 redes tienen testigos con $d_1 = d_2$ y una reacción así (\lean{BistableEq'.mono}, \lean{eq162}).
+
+\section{Por qué las demás no son biestables}\label{sec:never}
+
+\begin{lemma}[\lean{cubic}, \lean{signs}]\label{lem:cubic}
+Sea $P(v) = c_3v^3 + c_2v^2 + c_1v + c_0$ con $P(r) = P(s) = 0$, $0 < r < s$, $P'(r) < 0$ y $P'(s) < 0$. Entonces $P$ tiene una tercera raíz entre $r$ y $s$, y $c_3 < 0$, $c_2 > 0$, $c_1 < 0$ y $c_0 > 0$.
+\end{lemma}
+\begin{proof}
+Se escribe $P = (v-r)(v-s)(c_3v + e)$. De $P'(r) < 0$ sale $c_3r + e > 0$, y de $P'(s) < 0$, $c_3s + e < 0$. Al restar, $c_3 < 0$, y el factor $c_3v + e$ se anula en un $q$ con $r < q < s$. Las tres raíces son positivas, y los signos salen de $c_2 = -c_3(r+q+s)$, $c_1 = c_3(rq + rs + qs)$ y $c_0 = -c_3\,rqs$.
+\end{proof}
+
+\paragraph{La forma normal.} Supongamos $E = Q = 0$ en \eqref{eq:quad}: el término $y^2$ no aparece. Entonces $g$ es lineal en $y$, y en un estado estacionario $y = (b + Lx + Hx^2)/w$ con $w = -G - Ix > 0$. Al sustituir en $f$, los estados son raíces de
+\begin{equation}\label{eq:P}
+P(x) = (a + Ax - Cx^2)(-G - Ix) + (B - Sx)(b + Lx + Hx^2),
+\end{equation}
+con coeficientes
+\[
+c_3 = CI - SH,\quad c_2 = CG - AI + BH - SL,\quad c_1 = -AG - aI + BL - Sb,\quad c_0 = Bb - aG .
+\]
+Además, en un estado estacionario $P'(x) = -\det Df$. Dos estados estables son entonces dos raíces con derivada negativa, y el Lema~\ref{lem:cubic} fija el signo de los cuatro coeficientes. Falta ver que las constantes no pueden dar esos signos.
+
+\begin{proposition}\label{prop:families}
+Una red no es biestable si sus coeficientes cumplen, para todas las constantes positivas, las condiciones de alguna de las familias de la Tabla~\ref{tab:families}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{12.2cm}@{}}
+\toprule
+Familia & Condiciones\\
+\midrule
+K1 & $E=Q=0$ y además: $S = I \ge 0$ y $H \le C$; o bien $H = 0$ e $I \ge 0$; o bien $H = C = 0$\\
+K2 & $E=Q=H=0$, $A < 0$, $I \le S$, y ($S \ge 0$ o $L \le -A$)\\
+K3 & $E=Q=H=L=0$, $S = I$\\
+K4 & $E=Q=0$, $A < 0$, $I \le S$, ($S \ge 0$ o $L \le -A$), y ($B = 0$, o bien $G<0$ y $BH \le -CG$)\\
+K5 & $E=Q=0$, $0 \le I \le S$, $G<0$, $BH \le -CG$\\
+K6 & $E=Q=L=0$, $S = I$, $H \le C$, $G < 0$, $BH \le -CG$\\
+K7 & $C = H$, $S = I$, $E = Q$ (toda reacción de origen bimolecular conserva el total de moléculas)\\
+\bottomrule
+\end{tabular}
+\caption{Las siete familias. Cada condición lineal se comprueba reacción por reacción, así que vale para todas las constantes. La única que no es lineal, $BH \le -CG$, se obtiene de $B \le -G$ y $H \le C$, o de $B \le -2G$ y $2H \le C$.}
+\label{tab:families}
+\end{table}
+
+\begin{proof}
+Sea $X_0 := -G/I$, el punto donde se anula $w$. Como $w > 0$ en los dos estados, y la tercera raíz está entre ellos, las tres raíces de $P$ quedan del mismo lado de $X_0$.
+
+\emph{Raíces a la derecha} ($I < 0 < G$, \lean{shift}). Al escribir $P$ en potencias de $x - X_0$, sus raíces son positivas, y como en el Lema~\ref{lem:cubic} resultan $c_2 + 3c_3X_0 > 0$ y $P'(X_0) < 0$.
+
+\emph{Raíces a la izquierda} ($G < 0 < I$, \lean{scale}). Entonces $P(X_0) < 0$, y como $P(X_0) = (B - SX_0)(b + LX_0 + HX_0^2)$, sale $B < SX_0$. Además $c_1 + c_2X_0 = -c_3\big(X_0(r+q+s) - rq - rs - qs\big) > 0$, porque $X_0$ es mayor que las tres raíces. Pero
+\begin{equation}\label{eq:star}
+c_1 + c_2X_0 = -aI - Sb + L(B - SX_0) - (-CG - BH)X_0 < 0 \quad\text{si } S \ge 0 \text{ y } BH \le -CG,
+\end{equation}
+una contradicción.
+
+\emph{K1.} En los tres casos $c_3 = CI - SH \ge 0$.
+
+\emph{K2.} De $c_3 = CI < 0$ sale $I < 0 < C$. Si $S \ge 0$, $-SL \le 0$; si $S < 0$, $|S| \le |I|$ y $L \le |A|$, así que $-SL \le |A||I|$. En los dos casos $-AI - SL \le 0$, luego $c_2 > 0$ obliga a $G > 0$. Las raíces están a la derecha de $X_0$, pero $c_2 + 3c_3X_0 = -2CG - AI - SL < 0$, contradicción.
+
+\emph{K3.} De nuevo $I < 0$. De $c_1 = -AG + (a+b)|I| < 0$ sale $AG > 0$. Si $A, G < 0$, entonces $c_2 = CG - AI < 0$. Si $A, G > 0$, de $c_2 + 3c_3X_0 > 0$ sale $A|I| > 2CG$, y entonces $P'(X_0) = AG - CG^2/|I| + (a+b)|I| > 0$, contradicción.
+
+\emph{K4.} Si $B = 0$, de $c_0 = -aG > 0$ sale $G < 0$, y entonces $BH = 0 \le -CG$. Queda el caso $G < 0$ con $BH \le -CG$. Si $I \le 0 \le S$, $c_2 = (CG + BH) - AI - SL \le 0$. Si $S < 0$, entonces $I \le S < 0$ y $c_2 \le -|A||I| + |S|L \le 0$. Si $I > 0$, entonces $S > 0$ y vale \eqref{eq:star}.
+
+\emph{K5.} Si $I = 0$, $c_2 = (CG + BH) - SL \le 0$. Si $I > 0$ vale \eqref{eq:star}.
+
+\emph{K6.} Si $I \ge 0$, $c_3 = I(C - H) \ge 0$. Si $I < 0$, $c_2 > 0$ obliga a $A > 0$, y entonces $c_1 = -AG + (a+b)|I| > 0$.
+
+\emph{K7.} La suma $f + g = (a+b) + (A+L)x + (B+G)y$ es una recta. Si $B + G \ne 0$, sobre esa recta $f$ es un polinomio de grado a lo sumo dos en $x$ cuya derivada en un estado es $\det Df/(B+G)$; no puede tener dos raíces con derivadas del mismo signo. Si $B + G = 0$, entonces $A + L \ne 0$ (porque $a + b > 0$) y los dos estados tendrían la misma $x$, contra el Lema~\ref{lem:ne}.
+\end{proof}
+
+\paragraph{Cobertura.} Los conjuntos de reacciones que no contienen ninguna de las 162 redes caben en 33 conjuntos maximales, salvo intercambio de $A$ y $B$ (Apéndice~\ref{app:maximal}). Veinte de ellos no contienen ningún átomo de multiestacionariedad y tienen a lo sumo un estado estacionario por los pesos del trabajo anterior \cite{CampozanoTwo}. Los otros 13 están en las familias K1 a K7, a veces después de intercambiar las especies. No queda ningún conjunto sin decidir.
+
+Que los 33 bastan se comprueba con un árbol de decisión: en cada nodo se pregunta si la red contiene una reacción dada, y cada hoja termina en una red mínima contenida o en un conjunto maximal que la cubre. El árbol tiene 2.077 preguntas y 2.078 hojas, y lo recorre el núcleo de Lean (\lean{tree\_ok}, \lean{Tr.sound}).
+
+\paragraph{Fin de la prueba.} Si una red contiene una de las 162, es biestable por el testigo exacto de esa red y el Teorema~\ref{thm:inherit}. Si no contiene ninguna, está dentro de un conjunto maximal y no lo es. Al quitar una reacción a una de las 162, lo que queda cabe en un conjunto maximal (\lean{erase\_max}), y eso da el Teorema~\ref{thm:min}. $\square$
+
+\section{Cómo se encontró la lista}
+
+Lo que sigue explica la búsqueda; las pruebas no dependen de ella. Se fijan los dos estados estables, se eligen las constantes de las reacciones y se despejan las entradas y salidas de forma exacta. Todas las condiciones que quedan son desigualdades estrictas, que un programa trata de cumplir subiendo desde puntos al azar. Una red cuenta como biestable solo si aparece un testigo con números racionales comprobado con fracciones exactas.
+
+El primer método falló de una manera instructiva. Fijaba tres estados al azar y resolvía un problema lineal, y encontró solo 22 de las 27 redes de Peng. Las cinco que faltaban tienen un único término no lineal en un balance; eso obliga a los tres estados a caer sobre una curva, y un punto al azar nunca cae allí. La comparación con el resultado publicado fue lo que descubrió el error.
+
+\section{El desarrollo formal}\label{sec:formal}
+
+Las definiciones de las que depende el resultado son cortas. Un complejo es un par de números naturales, una reacción es un par de complejos y una red es una lista de reacciones sin repeticiones.
+\begin{lstlisting}
+def f1 (rx) (k) (u1 d1 x y) := u1 - d1 * x + tot rx k (mo x y) g1
+def f2 (rx) (k) (u2 d2 x y) := u2 - d2 * y + tot rx k (mo x y) g2
+
+def Stable (rx) (k) (u1 u2 d1 d2 x y) : Prop :=
+  0 < x ∧ 0 < y ∧ f1 rx k u1 d1 x y = 0 ∧ f2 rx k u2 d2 x y = 0 ∧
+  tr rx k d1 d2 x y < 0 ∧ 0 < de rx k d1 d2 x y
+
+def Bistable (rx : List Rx) : Prop :=
+  ∃ (k : Rx → ℝ) (u1 u2 d1 d2 x y X Y : ℝ), (∀ e ∈ rx, 0 < k e) ∧
+    0 < u1 ∧ 0 < u2 ∧ 0 < d1 ∧ 0 < d2 ∧ (x, y) ≠ (X, Y) ∧
+    Stable rx k u1 u2 d1 d2 x y ∧ Stable rx k u1 u2 d1 d2 X Y
+
+def HasMin (rx : List Rx) : Prop :=
+  ∃ a ∈ minimal162, (∀ e ∈ a, e ∈ rx) ∨ ∀ e ∈ a.map sw, e ∈ rx
+
+theorem classification (rx : List Rx) (hn : rx.Nodup)
+    (hd : ∀ e ∈ rx, e ∈ dirs) : Bistable rx ↔ HasMin rx
+\end{lstlisting}
+(Se omiten algunos tipos.) Aquí \lean{tot rx k} $\varphi$ $\gamma$ es la suma de $k_e\,\varphi(\text{origen de } e)\,\gamma(e)$ sobre las reacciones, \lean{mo x y} es el monomio y \lean{g1}, \lean{g2} son las moléculas ganadas de cada especie. La lista \lean{dirs} contiene las 26 reacciones, y \lean{mem\_dirs} demuestra que son todas las reacciones entre complejos distintos que no son de flujo.
+
+Dos teoremas ligan estas definiciones con su significado. \lean{jacobian} demuestra que las cuatro entradas usadas en \lean{tr} y \lean{de} son las derivadas parciales de los balances en el sentido de Mathlib. \lean{stable\_iff} demuestra que \lean{Stable} equivale a que las raíces complejas del polinomio característico tengan parte real negativa.
+
+El proyecto (Lean v4.33.1, Mathlib fijado) tiene 13 módulos propios y 2.663 líneas, en parte generadas, y usa tres módulos del trabajo anterior. Se compila desde cero en una máquina de GitHub Actions, sin \lean{sorry} ni \lean{native\_decide}. Un archivo recorre todas las constantes y falla si alguna depende de un axioma distinto de \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}, y \lean{leanchecker} vuelve a pasar las pruebas por el núcleo. El script \texttt{reproducir.sh} repite todo el proceso.
+
+\section{Discusión y limitaciones}
+\begin{itemize}[leftmargin=*]
+\item El resultado es sobre dos especies y complejos de hasta dos moléculas, con acción de masas. Con tres especies la pregunta sigue abierta.
+\item Se supone que las dos especies entran y salen. Si alguna entrada o salida se cierra, la lista puede cambiar.
+\item Se decide si existen constantes que den dos estados estables. No se dice qué tan grande es esa región de constantes, ni si es alcanzable en un reactor real, ni cuántos estados hay en total.
+\item No se estudian oscilaciones ni las cuencas de atracción.
+\item La base de confianza es el núcleo de Lean, Mathlib y la correspondencia entre los enunciados de Lean y las redes que se quieren describir.
+\item La novedad se apoya en una búsqueda bibliográfica limitada. En particular, no pudimos leer un manuscrito citado por Peng, \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. Trata las cúspides de redes planas, un tema cercano, y podría contener parte de estos resultados. Queda como tarea para la auditoría.
+\end{itemize}
+
+\section*{Contribuciones y uso de IA}
+Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, fijó las reglas de trabajo y el estándar de verificación, y es el único responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió los programas de búsqueda, encontró los testigos y las pruebas, las formalizó en Lean y redactó el borrador de este artículo. La auditoría independiente, encargada a Gemini Helium (Google), está pendiente. Ningún modelo de IA figura como autor.
+
+\section*{Disponibilidad de datos y código}
+Todo el código, los catálogos y las fuentes de Lean están en \repo.
+
+\appendix
+\section{Las 162 redes mínimas}\label{app:minimal}
+Cada fila da un testigo exacto con salidas iguales, $d_1 = d_2 = d$. El primer estado estable es siempre $(1, 1)$ y la tabla da el segundo. El asterisco marca las redes que usan el complejo $0$. Son los datos de \texttt{lean/Bistab/Witness.lean}, comprobados por el núcleo de Lean.
+{\scriptsize\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4pt}\input{app_minimal_es.tex}}
+
+\section{Los 33 conjuntos maximales que no son biestables}\label{app:maximal}
+Salvo intercambio de $A$ y $B$. Las reacciones $0 \to 2A$, $0 \to A+B$ y $0 \to 2B$ están en todos y no se escriben. ``A lo sumo un estado'' indica los que ya cubría \cite{CampozanoTwo}.
+{\footnotesize\input{app_maximal_es.tex}}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiBorosHofbauer} M.~Banaji, B.~Boros, J.~Hofbauer, Bifurcations in planar, quadratic mass-action networks with few reactions and low molecularity, \emph{Nonlinear Dyn.} 112 (2024) 21425--21448. doi:10.1007/s11071-024-10068-1.
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{CampozanoTwo} L.~Campozano, Multiestacionariedad de las redes bimoleculares completamente abiertas con dos especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25511463.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219(12) (2013) 6931--6945. doi:10.1016/j.amc.2013.01.027.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, en: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Lixiviant} Lixiviant, Reaction-minimal cusps in planar bimolecular mass-action networks: an exhaustive certified classification, manuscrito público, versión 1.1 (2026). Citado según \cite{Peng}; no leído.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, en: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\end{thebibliography}
+\end{document}
