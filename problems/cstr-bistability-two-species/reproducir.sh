@@ -47,6 +47,8 @@ for n in ("minimal", "maximal"):
     if sorted(a) != sorted(b): sys.exit(1)
 PY
   cp "$guarda"/*.json catalog/; rm -rf "$guarda"
+  paso "3b. Segundo conteo de la tabla por tamaños, conjunto por conjunto"
+  espera f7_counts.py "same as Table 3: True"
 fi
 
 if [ "$modo" = todo ] || [ "$modo" = lean ]; then

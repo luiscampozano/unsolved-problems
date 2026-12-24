@@ -28,4 +28,5 @@
 1. Las 27 redes de tres reacciones sin el complejo 0 (Peng).
 2. Que la lista coincide con salidas iguales e independientes, en esa clase (Peng).
 3. Los 16 átomos y los pesos de 20 de los 33 conjuntos maximales (trabajo anterior de Campozano).
-4. La herencia como idea.
+4. La herencia. Peng ya la usa para la biestabilidad, con salidas iguales o independientes; aquí solo es nueva la prueba algebraica.
+5. La traza siempre negativa, que dos estados difieren en las dos especies, y la reducción a los ceros de una función de una variable (Peng, Lema 3).

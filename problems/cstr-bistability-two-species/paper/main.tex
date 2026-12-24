@@ -26,7 +26,7 @@
 
 \title{Bistability of fully open bimolecular networks\\ on two species: a complete classification,\\ verified in Lean~4}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{24 December 2026\\[2pt] Draft, independent audit pending}
+\date{24 December 2026\\[2pt] Draft, independently audited, unpublished}
 
 \begin{document}
 \sloppy
@@ -48,7 +48,7 @@ Joshi and Shiu proposed to study multistationarity through its minimal networks,
 \item The list is the same with equal outflow constants (Theorem~\ref{thm:eq}).
 \item Adding reactions preserves bistability (Theorem~\ref{thm:inherit}).
 \end{itemize}
-Theorem~\ref{thm:eq} and the 27 networks with three reactions and without the complex $0$ extend what Peng had already proved in his class; those 27 networks are not a finding of this work.
+Theorem~\ref{thm:eq} and the 27 networks with three reactions and without the complex $0$ extend what Peng had already proved in his class; those 27 networks are not a finding of this work. Neither are the general facts of Section~\ref{sec:prelim}: Peng already uses that the trace is negative, that two states differ in both species, and that witnesses survive when reactions with small constants are added. What is added here is the classification with no limit on the number of reactions and with the complex $0$, the proof by sign families (Section~\ref{sec:never}), an algebraic proof of inheritance, and the verification in Lean.
 
 \paragraph{What is proved and what is computed.} The theorems of this article are proved in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}. The numerical search served to find the networks and their witnesses and is not part of what has to be trusted. Table~\ref{tab:counts} is a Python computation based on the classification and is not in Lean.
 
@@ -65,7 +65,7 @@ Theorem~\ref{thm:eq} and the 27 networks with three reactions and without the co
 A positive steady state is \emph{stable} if both eigenvalues of the Jacobian $Df$ have negative real part; in two dimensions this is the same as negative trace and positive determinant. A network is \emph{bistable} if for some positive $k, u, d$ the field \eqref{eq:field} has two different positive stable steady states. It is \emph{minimal} if it is bistable and stops being so when any non-flow reaction is removed.
 \end{definition}
 
-The definition is strict: a state with zero determinant does not count as stable, even if it attracts nearby trajectories.
+The definition is strict (hyperbolic attractors): a state with zero determinant does not count as stable, even if it attracts nearby trajectories.
 
 \paragraph{Notation.} From here on $x$ and $y$ are the concentrations of $A$ and $B$, and the two balances are written as
 \begin{equation}\label{eq:quad}
@@ -109,7 +109,7 @@ With the complex $0$ & 17 & 32 & 8 & 57\\
 Minimal networks & 44 & 100 & 18 & 162\\
 \bottomrule
 \end{tabular}
-\caption{The minimal networks by size. The 27 in the first cell are those of Peng \cite{Peng}, compared one by one. In the minimal networks the complex $0$ appears only as a product.}
+\caption{The minimal networks by size. The 27 in the first cell are those of Peng \cite{Peng}, compared one by one with his Table~1. In the minimal networks the complex $0$ appears only as a product.}
 \label{tab:sizes}
 \end{table}
 
@@ -133,11 +133,13 @@ Multistationary & 8 & 188 & 2,044 & 13,741 & 64,500 & 225,875 & 616,716 & 32,398
 Bistable & 0 & 44 & 935 & 8,796 & 49,983 & 195,958 & 571,623 & 32,159,642\\
 \bottomrule
 \end{tabular}
-\caption{Networks up to exchanging $A$ and $B$, by number of reactions. This is a computer count based on the two classifications, not a theorem of Lean. From 21 reactions on, all networks are bistable.}
+\caption{Networks up to exchanging $A$ and $B$, by number of reactions. This is a computer count based on the two classifications, not a theorem of Lean. It was done in two ways: with the minimal networks and Burnside's lemma, and by going through the $2^{26}$ sets with the maximal sets. From 21 reactions on, all networks are bistable.}
 \label{tab:counts}
 \end{table}
 
 \section{Three preliminary facts}\label{sec:prelim}
+
+The two lemmas of this section are in Peng \cite[Lemma~3]{Peng}, for the same form \eqref{eq:quad} of the balances. We repeat them because they are short and because they hold for any number of reactions.
 
 \begin{lemma}[\lean{trace\_neg}]\label{lem:trace}
 At every positive steady state the trace of the Jacobian is negative. Hence stable is the same as positive determinant.
@@ -160,7 +162,7 @@ Every network that contains a bistable network is bistable.
 Keep the two stable states $p$ and $q$ fixed and give the added reactions a constant $\varepsilon > 0$. For each species, the equations ``zero balance at $p$'' and ``zero balance at $q$'' are a two-by-two linear system for its inflow and its outflow. The solution is unique because $p$ and $q$ differ in that species (Lemma~\ref{lem:ne}), and it is the old one plus a term proportional to $\varepsilon$. Traces and determinants are polynomials in $\varepsilon$. For small $\varepsilon$ everything keeps its sign.
 \end{proof}
 
-In the plant: a slow side reaction appears, and feed and purge are corrected a little so that the two operating points do not move. Inheritance of nondegenerate multistationarity is known in greater generality \cite{JoshiShiuAtoms,BanajiPantea}; this version is more special and its proof is purely algebraic.
+In the plant: a slow side reaction appears, and feed and purge are corrected a little so that the two operating points do not move. Inheritance of nondegenerate multistationarity is known in greater generality \cite{JoshiShiuAtoms,BanajiPantea}, and Peng \cite{Peng} uses it for bistability, with equal or independent outflows, through the implicit function theorem. What differs here is the proof, which is purely algebraic and keeps the two states fixed.
 
 \paragraph{Equal outflows.} The condition $d_1 = d_2$ reads $\sum_j k_j w_j = 0$, with $w_j = (q^{a_j} - p^{a_j})\big(\gamma_{j,1}(q_2 - p_2) - \gamma_{j,2}(q_1 - p_1)\big)$ and $\gamma_j = b_j - a_j$. The added reactions change the sum by a multiple of $\varepsilon$, and this is compensated with the constant of one reaction of the original network that has $w_r \ne 0$. The 162 networks have witnesses with $d_1 = d_2$ and such a reaction (\lean{BistableEq'.mono}, \lean{eq162}).
 
@@ -181,7 +183,7 @@ with coefficients
 \[
 c_3 = CI - SH,\quad c_2 = CG - AI + BH - SL,\quad c_1 = -AG - aI + BL - Sb,\quad c_0 = Bb - aG .
 \]
-Moreover, at a steady state $P'(x) = -\det Df$. Two stable states are then two roots with negative derivative, and Lemma~\ref{lem:cubic} fixes the signs of the four coefficients. It remains to see that the constants cannot give those signs.
+Moreover, at a steady state $P'(x) = -\det Df$. Reducing the states to the zeros of a function of one variable whose derivative has the sign opposite to the determinant is already in Peng \cite{Peng}; what follows, the signs of the four coefficients, is the new step. Two stable states are two roots with negative derivative, and Lemma~\ref{lem:cubic} fixes the signs of the four coefficients. It remains to see that the constants cannot give those signs.
 
 \begin{proposition}\label{prop:families}
 A network is not bistable if its coefficients satisfy, for all positive constants, the conditions of one of the families of Table~\ref{tab:families}.
@@ -279,11 +281,11 @@ The project (Lean v4.33.1, Mathlib pinned) has 13 modules of its own and 2,663 l
 \item We decide whether there are constants that give two stable states. We do not say how large that region of constants is, whether it can be reached in a real reactor, or how many states there are in total.
 \item Oscillations and basins of attraction are not studied.
 \item The trust base is Lean's kernel, Mathlib, and the correspondence between the Lean statements and the networks they are meant to describe.
-\item Novelty rests on a limited literature search. In particular, we could not read a manuscript cited by Peng, whose address no longer worked on 24 December 2026: \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. It deals with cusps of planar networks, a nearby topic, and might contain part of these results. This is left as a task for the audit.
+\item Novelty rests on a limited literature search. In particular, we could not read a manuscript cited by Peng, whose address no longer worked on 24 December 2026: \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. It deals with cusps of planar networks, a nearby topic, and might contain part of these results. The audit could not obtain it either.
 \end{itemize}
 
 \section*{Contributions and use of AI}
-Luis Campozano conceived and directed the project, chose the problem and its scope, set the working rules and the verification standard, and is solely responsible for the content. Claude (Anthropic), used as an AI agent under his direction, wrote the search programs, found the witnesses and the proofs, formalised them in Lean and drafted this article. The independent audit, assigned to Gemini Helium (Google), is pending. No AI model is listed as an author.
+Luis Campozano conceived and directed the project, chose the problem and its scope, set the working rules and the verification standard, and is solely responsible for the content. Claude (Anthropic), used as an AI agent under his direction, wrote the search programs, found the witnesses and the proofs, formalised them in Lean and drafted this article. Gemini Helium (Google) carried out the independent audit on 24 December 2026, on commit \texttt{df037294}. Its verdict was ``correct with observations'': it found no mathematical errors; it did not compile Lean itself and relied on the GitHub Actions run. The report and the response are in the folder \texttt{review/}. The credit to Peng in Sections~\ref{sec:prelim} and~\ref{sec:never} was extended after the audit. No AI model is listed as an author.
 
 \section*{Data and code availability}
 All code, catalogues and Lean sources are at \repo.

@@ -28,7 +28,7 @@
 
 \title{Biestabilidad de las redes bimoleculares\\ completamente abiertas con dos especies:\\ clasificación completa, verificada en Lean~4}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{24 de diciembre de 2026\\[2pt] Borrador, pendiente de auditoría independiente}
+\date{24 de diciembre de 2026\\[2pt] Borrador con auditoría independiente, sin publicar}
 
 \begin{document}
 \sloppy
@@ -50,7 +50,7 @@ Joshi y Shiu propusieron estudiar la multiestacionariedad mediante sus redes mí
 \item La lista es la misma con constantes de salida iguales (Teorema~\ref{thm:eq}).
 \item Agregar reacciones conserva la biestabilidad (Teorema~\ref{thm:inherit}).
 \end{itemize}
-El Teorema~\ref{thm:eq} y las 27 redes de tres reacciones sin el complejo $0$ extienden lo que Peng ya había demostrado en su clase; esas 27 redes no son un hallazgo de este trabajo.
+El Teorema~\ref{thm:eq} y las 27 redes de tres reacciones sin el complejo $0$ extienden lo que Peng ya había demostrado en su clase; esas 27 redes no son un hallazgo de este trabajo. Tampoco lo son los hechos generales de la Sección~\ref{sec:prelim}: Peng ya usa que la traza es negativa, que dos estados difieren en las dos especies y que los testigos se conservan al agregar reacciones con constantes pequeñas. Lo que se agrega es la clasificación sin límite de reacciones y con el complejo $0$, la prueba por familias de signos (Sección~\ref{sec:never}), una prueba algebraica de la herencia y la verificación en Lean.
 
 \paragraph{Qué está demostrado y qué está calculado.} Los teoremas de este artículo están demostrados en Lean~4 \cite{Lean4} con Mathlib \cite{Mathlib}. La búsqueda numérica sirvió para encontrar las redes y sus testigos, y no forma parte de la confianza. La Tabla~\ref{tab:counts} es un cálculo hecho en Python a partir de la clasificación y no está en Lean.
 
@@ -67,7 +67,7 @@ El Teorema~\ref{thm:eq} y las 27 redes de tres reacciones sin el complejo $0$ ex
 Un estado estacionario positivo es \emph{estable} si los dos autovalores del jacobiano $Df$ tienen parte real negativa; en dos dimensiones esto equivale a traza negativa y determinante positivo. Una red es \emph{biestable} si para algunos $k, u, d$ positivos el campo \eqref{eq:field} tiene dos estados estacionarios positivos distintos y estables. Es \emph{mínima} si es biestable y deja de serlo al quitarle cualquier reacción que no sea de flujo.
 \end{definition}
 
-La definición es estricta: un estado con determinante cero no cuenta como estable aunque pueda atraer a las trayectorias cercanas.
+La definición es estricta (atractores hiperbólicos): un estado con determinante cero no cuenta como estable aunque pueda atraer a las trayectorias cercanas.
 
 \paragraph{Notación.} En lo que sigue $x$ e $y$ son las concentraciones de $A$ y $B$, y escribimos los dos balances como
 \begin{equation}\label{eq:quad}
@@ -111,7 +111,7 @@ Con el complejo $0$ & 17 & 32 & 8 & 57\\
 Redes mínimas & 44 & 100 & 18 & 162\\
 \bottomrule
 \end{tabular}
-\caption{Las redes mínimas por tamaño. Las 27 de la primera casilla son las de Peng \cite{Peng}, comparadas una por una. En las mínimas el complejo $0$ aparece solo como producto.}
+\caption{Las redes mínimas por tamaño. Las 27 de la primera casilla son las de Peng \cite{Peng}, comparadas una por una con su Tabla~1. En las mínimas el complejo $0$ aparece solo como producto.}
 \label{tab:sizes}
 \end{table}
 
@@ -135,11 +135,13 @@ Multiestacionarias & 8 & 188 & 2.044 & 13.741 & 64.500 & 225.875 & 616.716 & 32.
 Biestables & 0 & 44 & 935 & 8.796 & 49.983 & 195.958 & 571.623 & 32.159.642\\
 \bottomrule
 \end{tabular}
-\caption{Redes salvo intercambio de $A$ y $B$, por número de reacciones. Es un conteo por computadora a partir de las dos clasificaciones, no un teorema de Lean. Desde 21 reacciones todas son biestables.}
+\caption{Redes salvo intercambio de $A$ y $B$, por número de reacciones. Es un conteo por computadora a partir de las dos clasificaciones, no un teorema de Lean. Se hizo por dos caminos: con las redes mínimas y el lema de Burnside, y recorriendo los $2^{26}$ conjuntos con los conjuntos maximales. Desde 21 reacciones todas son biestables.}
 \label{tab:counts}
 \end{table}
 
 \section{Tres hechos previos}\label{sec:prelim}
+
+Los dos lemas de esta sección están en Peng \cite[Lema~3]{Peng}, para la misma forma \eqref{eq:quad} de los balances. Los repetimos porque son cortos y porque valen para cualquier número de reacciones.
 
 \begin{lemma}[\lean{trace\_neg}]\label{lem:trace}
 En todo estado estacionario positivo la traza del jacobiano es negativa. Por tanto, estable equivale a determinante positivo.
@@ -162,7 +164,7 @@ Toda red que contiene una red biestable es biestable.
 Se dejan fijos los dos estados estables $p$ y $q$ y se da a las reacciones agregadas una constante $\varepsilon > 0$. Para cada especie, las ecuaciones ``balance cero en $p$'' y ``balance cero en $q$'' forman un sistema lineal de dos por dos en su entrada y su salida. Tiene solución única porque $p$ y $q$ difieren en esa especie (Lema~\ref{lem:ne}), y la solución es la anterior más un término proporcional a $\varepsilon$. Las trazas y los determinantes son polinomios en $\varepsilon$. Para $\varepsilon$ pequeño todo conserva su signo.
 \end{proof}
 
-En la planta: aparece una reacción lateral lenta y se corrigen un poco la alimentación y la purga para que los dos puntos de operación no se muevan. La herencia de la multiestacionariedad no degenerada es conocida en mayor generalidad \cite{JoshiShiuAtoms,BanajiPantea}; esta versión es más particular y su prueba es solo algebraica.
+En la planta: aparece una reacción lateral lenta y se corrigen un poco la alimentación y la purga para que los dos puntos de operación no se muevan. La herencia de la multiestacionariedad no degenerada es conocida en mayor generalidad \cite{JoshiShiuAtoms,BanajiPantea}, y Peng \cite{Peng} la usa para la biestabilidad, con salidas iguales o independientes, por medio del teorema de la función implícita. Lo distinto aquí es la prueba, que es solo algebraica y deja quietos los dos estados.
 
 \paragraph{Salidas iguales.} La condición $d_1 = d_2$ se escribe $\sum_j k_j w_j = 0$, con $w_j = (q^{a_j} - p^{a_j})\big(\gamma_{j,1}(q_2 - p_2) - \gamma_{j,2}(q_1 - p_1)\big)$ y $\gamma_j = b_j - a_j$. Las reacciones agregadas cambian la suma en un múltiplo de $\varepsilon$, y eso se compensa con la constante de una reacción de la red original que tenga $w_r \ne 0$. Las 162 redes tienen testigos con $d_1 = d_2$ y una reacción así (\lean{BistableEq'.mono}, \lean{eq162}).
 
@@ -183,7 +185,7 @@ con coeficientes
 \[
 c_3 = CI - SH,\quad c_2 = CG - AI + BH - SL,\quad c_1 = -AG - aI + BL - Sb,\quad c_0 = Bb - aG .
 \]
-Además, en un estado estacionario $P'(x) = -\det Df$. Dos estados estables son entonces dos raíces con derivada negativa, y el Lema~\ref{lem:cubic} fija el signo de los cuatro coeficientes. Falta ver que las constantes no pueden dar esos signos.
+Además, en un estado estacionario $P'(x) = -\det Df$. Reducir los estados a los ceros de una función de una variable cuya derivada tiene el signo contrario al determinante ya está en Peng \cite{Peng}; lo que sigue, los signos de los cuatro coeficientes, es el paso nuevo. Dos estados estables son dos raíces con derivada negativa, y el Lema~\ref{lem:cubic} fija el signo de los cuatro coeficientes. Falta ver que las constantes no pueden dar esos signos.
 
 \begin{proposition}\label{prop:families}
 Una red no es biestable si sus coeficientes cumplen, para todas las constantes positivas, las condiciones de alguna de las familias de la Tabla~\ref{tab:families}.
@@ -281,11 +283,11 @@ El proyecto (Lean v4.33.1, Mathlib fijado) tiene 13 módulos propios y 2.663 lí
 \item Se decide si existen constantes que den dos estados estables. No se dice qué tan grande es esa región de constantes, ni si es alcanzable en un reactor real, ni cuántos estados hay en total.
 \item No se estudian oscilaciones ni las cuencas de atracción.
 \item La base de confianza es el núcleo de Lean, Mathlib y la correspondencia entre los enunciados de Lean y las redes que se quieren describir.
-\item La novedad se apoya en una búsqueda bibliográfica limitada. En particular, no pudimos leer un manuscrito citado por Peng, cuya dirección ya no funcionaba el 24 de diciembre de 2026: \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. Trata las cúspides de redes planas, un tema cercano, y podría contener parte de estos resultados. Queda como tarea para la auditoría.
+\item La novedad se apoya en una búsqueda bibliográfica limitada. En particular, no pudimos leer un manuscrito citado por Peng, cuya dirección ya no funcionaba el 24 de diciembre de 2026: \emph{Reaction-minimal cusps in planar bimolecular mass-action networks} \cite{Lixiviant}. Trata las cúspides de redes planas, un tema cercano, y podría contener parte de estos resultados. La auditoría tampoco pudo conseguirlo.
 \end{itemize}
 
 \section*{Contribuciones y uso de IA}
-Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, fijó las reglas de trabajo y el estándar de verificación, y es el único responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió los programas de búsqueda, encontró los testigos y las pruebas, las formalizó en Lean y redactó el borrador de este artículo. La auditoría independiente, encargada a Gemini Helium (Google), está pendiente. Ningún modelo de IA figura como autor.
+Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, fijó las reglas de trabajo y el estándar de verificación, y es el único responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió los programas de búsqueda, encontró los testigos y las pruebas, las formalizó en Lean y redactó el borrador de este artículo. Gemini Helium (Google) hizo la auditoría independiente el 24 de diciembre de 2026, sobre el commit \texttt{df037294}. Su veredicto fue ``correcto con observaciones'': no encontró errores matemáticos; no compiló Lean por su cuenta y se apoyó en la corrida de GitHub Actions. El informe y la respuesta están en la carpeta \texttt{review/}. El crédito a Peng en las Secciones~\ref{sec:prelim} y~\ref{sec:never} se amplió después de la auditoría. Ningún modelo de IA figura como autor.
 
 \section*{Disponibilidad de datos y código}
 Todo el código, los catálogos y las fuentes de Lean están en \repo.

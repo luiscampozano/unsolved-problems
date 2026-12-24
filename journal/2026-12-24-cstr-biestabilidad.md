@@ -143,3 +143,12 @@
 2. Leer el manuscrito de Lixiviant y actualizar `LITERATURA.md` y la sección 8 del paper. Si ya contiene esta clasificación, decirlo en el título y el resumen.
 3. Pasar `GUIA-AUDITORIA.md` a Gemini Helium; guardar su informe en `review/gemini_review.md` y responder en `review/respuesta.md`.
 4. Con la auditoría cerrada: fecha y estado del paper, y después Luis decide si se publica.
+
+# Fase 7 — Respuesta a la auditoría (18:20 a 18:25)
+
+- Gemini Helium auditó el commit df037294: **correcto con observaciones**, sin errores matemáticos. Informe en `review/gemini_review.md` (subido a las 18:02), sin cambios. Respuesta en `review/respuesta.md`.
+- **Cerrado [CALCULADO]:** las 27 redes coinciden con la Tabla 1 de Peng, reacción por reacción. El conteo por tamaños sale igual por un segundo camino.
+- **Corregido:** el borrador daba poco crédito a Peng. Su Lema 3 ya tiene la traza negativa, que dos estados difieren en las dos especies y la reducción a una variable; y ya usa la herencia para la biestabilidad. No lo vio la auditoría.
+- **Sigue abierto:** el manuscrito de Lixiviant. Nadie lo ha leído.
+- Lean no cambió. Los cambios del paper son posteriores a la auditoría.
+- **Para retomar:** los pasos 1 a 3 de "Cómo retomar" están hechos, salvo leer a Lixiviant. Falta que Luis decida si se publica con esa salvedad.

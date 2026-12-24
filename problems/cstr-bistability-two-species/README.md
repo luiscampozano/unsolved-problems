@@ -1,6 +1,6 @@
 # Biestabilidad de redes bimoleculares completamente abiertas con dos especies
 
-**Estado (24-dic-2026): prueba terminada y compilada en Lean; auditoría independiente pendiente. Sin publicar y sin DOI.**
+**Estado (24-dic-2026): prueba terminada y compilada en Lean. Auditoría independiente de Gemini Helium: correcto con observaciones (`review/`). Sin publicar y sin DOI.**
 
 **Pregunta.** ¿Qué redes, con cualquier número de reacciones, admiten dos estados estacionarios positivos y **estables** con las mismas constantes?
 
@@ -21,6 +21,7 @@
 | Leer el resultado | [Español](paper/Campozano_2026_biestabilidad_dos_especies_ES.pdf) o [inglés](paper/Campozano_2026_bistability_two_species_EN.pdf) |
 | La prueba en dos páginas | `PRUEBA.md` |
 | Auditarlo | `GUIA-AUDITORIA.md`, después `REVIEW.md` |
+| La auditoría y la respuesta | `review/gemini_review.md`, `review/respuesta.md` |
 | Antecedentes | `LITERATURA.md` |
 | Reproducirlo | `./reproducir.sh` (`rapido`, `busqueda` o `lean`) |
 | La historia, con horas | `../../journal/2026-12-24-cstr-biestabilidad.md` |
@@ -30,7 +31,7 @@
 | | Qué | Dónde |
 |---|---|---|
 | **Demostrado (Lean)** | La clasificación, la lista completa de mínimas, los tamaños 44/100/18, la herencia, el caso d₁ = d₂, la traza siempre negativa, el significado del jacobiano y de "estable" | `lean/Bistab/` |
-| **Calculado** | Cuántas redes son biestables por tamaño (32.159.642 de 33.562.623 redes no vacías, salvo A↔B); los 15 patrones que resumen la lista | `scripts/f6_counts.py`, `scripts/f6_boxes.py` |
+| **Calculado** | Cuántas redes son biestables por tamaño (32.159.642 de 33.562.623 redes no vacías, salvo A↔B); los 15 patrones que resumen la lista | `scripts/f6_counts.py`, `scripts/f7_counts.py` (segundo conteo), `scripts/f6_boxes.py` |
 | **Conjeturado** | Nada | |
 | **No decidido** | Ninguna red de la clase | |
 

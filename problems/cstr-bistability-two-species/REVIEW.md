@@ -16,6 +16,8 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 8 | Dos estados distintos difieren en las dos especies | `states_ne` |
 | 9 | El jacobiano son las derivadas parciales; "estable" es parte real negativa | `jacobian`, `stable_iff` |
 
+Las filas 6, 7 y 8 ya estaban en Peng para su clase; ver `LITERATURA.md`.
+
 **Fuera de Lean:** la tabla de conteos por tamaño, los 15 patrones, el ejemplo hecho a mano y la comparación con la tabla de Peng. Son cálculos en Python o a mano.
 
 ## 2. Ataques y resultado
@@ -46,4 +48,5 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 - La primera búsqueda dio 22 de las 27 redes de Peng: fijaba tres estados al azar y perdía las redes con un solo término no lineal. Se cambió el método.
 - Aparecieron testigos falsos por redondeo. Desde entonces solo cuentan los exactos.
 - El diario decía que con salidas iguales haría falta la función implícita. No hace falta; se corrigió.
+- El borrador auditado no decía que varios hechos generales ya estaban en Peng (Lema 3 y Teorema 2). La auditoría no lo señaló; el constructor lo vio después y lo corrigió.
 - Al compilar en Lean hubo errores de escritura (una letra de signo en el lema del cúbico y un intercambio A↔B mal enlazado). Lean los rechazó y se corrigieron.
