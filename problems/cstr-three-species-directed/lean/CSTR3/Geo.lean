@@ -74,6 +74,10 @@ import CSTR3.S68
 For logarithms `u0 ≥ u1 ≥ u2` with `u1 ≥ 0`, not all zero, the point lies in one of the 20 cones or in one of their faces.
 -/
 
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+
 namespace CSTR3
 
 /-- The rays of the 69 strata. -/
@@ -161,222 +165,222 @@ def G (u0 u1 u2 : ℝ) : Prop :=
 lemma g0 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u2)) (h1 : 0 ≤ ((-1)*u0 + (2)*u1 + (-1)*u2)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S54.ray, rm54, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith⟩
-  · exact ⟨S58.ray, rm58, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S58.ray]; linarith, by simp [S58.ray]; linarith, by simp [S58.ray]; linarith⟩
-  · exact ⟨S22.ray, rm22, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S22.ray]; linarith, by simp [S22.ray]; linarith, by simp [S22.ray]; linarith⟩
-  · exact ⟨S63.ray, rm63, ((-1)*u0 + (2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S63.ray]; linarith, by simp [S63.ray]; linarith, by simp [S63.ray]; linarith⟩
-  · exact ⟨S33.ray, rm33, ((-1)*u0 + (2)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S33.ray]; linarith, by simp [S33.ray]; linarith, by simp [S33.ray]; linarith⟩
-  · exact ⟨S34.ray, rm34, ((-1)*u0 + (2)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S34.ray]; linarith, by simp [S34.ray]; linarith, by simp [S34.ray]; linarith⟩
-  · exact ⟨S00.ray, rm0, ((-1)*u0 + (2)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S00.ray]; linarith, by simp [S00.ray]; linarith, by simp [S00.ray]; linarith⟩
+  · exact ⟨S54.ray, rm54, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith⟩
+  · exact ⟨S58.ray, rm58, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S58.ray] <;> linarith, by simp [S58.ray] <;> linarith, by simp [S58.ray] <;> linarith⟩
+  · exact ⟨S22.ray, rm22, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S22.ray] <;> linarith, by simp [S22.ray] <;> linarith, by simp [S22.ray] <;> linarith⟩
+  · exact ⟨S63.ray, rm63, ((-1)*u0 + (2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S63.ray] <;> linarith, by simp [S63.ray] <;> linarith, by simp [S63.ray] <;> linarith⟩
+  · exact ⟨S33.ray, rm33, ((-1)*u0 + (2)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S33.ray] <;> linarith, by simp [S33.ray] <;> linarith, by simp [S33.ray] <;> linarith⟩
+  · exact ⟨S34.ray, rm34, ((-1)*u0 + (2)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S34.ray] <;> linarith, by simp [S34.ray] <;> linarith, by simp [S34.ray] <;> linarith⟩
+  · exact ⟨S00.ray, rm0, ((-1)*u0 + (2)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S00.ray] <;> linarith, by simp [S00.ray] <;> linarith, by simp [S00.ray] <;> linarith⟩
 
 lemma g1 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u1 + (-1)*u2)) (h1 : 0 ≤ ((1)*u0 + (-2)*u2)) (h2 : 0 ≤ ((-1)*u1 + (2)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S54.ray, rm54, ((-1)*u1 + (2)*u2), 1, 1, e2, one_pos, one_pos, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith⟩
-  · exact ⟨S56.ray, rm56, ((1)*u0 + (-2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith⟩
-  · exact ⟨S20.ray, rm20, ((1)*u0 + (-2)*u2), ((-1)*u1 + (2)*u2), 1, e1, e2, one_pos, by simp [S20.ray]; linarith, by simp [S20.ray]; linarith, by simp [S20.ray]; linarith⟩
-  · exact ⟨S58.ray, rm58, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S58.ray]; linarith, by simp [S58.ray]; linarith, by simp [S58.ray]; linarith⟩
-  · exact ⟨S22.ray, rm22, ((-1)*u0 + (2)*u1 + (-1)*u2), ((-1)*u1 + (2)*u2), 1, e0, e2, one_pos, by simp [S22.ray]; linarith, by simp [S22.ray]; linarith, by simp [S22.ray]; linarith⟩
-  · exact ⟨S23.ray, rm23, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-2)*u2), 1, e0, e1, one_pos, by simp [S23.ray]; linarith, by simp [S23.ray]; linarith, by simp [S23.ray]; linarith⟩
-  · exact ⟨S01.ray, rm1, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-2)*u2), ((-1)*u1 + (2)*u2), e0, e1, e2, by simp [S01.ray]; linarith, by simp [S01.ray]; linarith, by simp [S01.ray]; linarith⟩
+  · exact ⟨S54.ray, rm54, ((-1)*u1 + (2)*u2), 1, 1, e2, one_pos, one_pos, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith⟩
+  · exact ⟨S56.ray, rm56, ((1)*u0 + (-2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith⟩
+  · exact ⟨S20.ray, rm20, ((1)*u0 + (-2)*u2), ((-1)*u1 + (2)*u2), 1, e1, e2, one_pos, by simp [S20.ray] <;> linarith, by simp [S20.ray] <;> linarith, by simp [S20.ray] <;> linarith⟩
+  · exact ⟨S58.ray, rm58, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S58.ray] <;> linarith, by simp [S58.ray] <;> linarith, by simp [S58.ray] <;> linarith⟩
+  · exact ⟨S22.ray, rm22, ((-1)*u0 + (2)*u1 + (-1)*u2), ((-1)*u1 + (2)*u2), 1, e0, e2, one_pos, by simp [S22.ray] <;> linarith, by simp [S22.ray] <;> linarith, by simp [S22.ray] <;> linarith⟩
+  · exact ⟨S23.ray, rm23, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-2)*u2), 1, e0, e1, one_pos, by simp [S23.ray] <;> linarith, by simp [S23.ray] <;> linarith, by simp [S23.ray] <;> linarith⟩
+  · exact ⟨S01.ray, rm1, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-2)*u2), ((-1)*u1 + (2)*u2), e0, e1, e2, by simp [S01.ray] <;> linarith, by simp [S01.ray] <;> linarith, by simp [S01.ray] <;> linarith⟩
 
 lemma g2 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u2)) (h1 : 0 ≤ ((1)*u0 + (-2)*u1 + (1)*u2)) (h2 : 0 ≤ ((1)*u1 + (-1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S54.ray, rm54, ((1)*u1 + (-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith⟩
-  · exact ⟨S59.ray, rm59, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith⟩
-  · exact ⟨S24.ray, rm24, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (-1)*u2), 1, e1, e2, one_pos, by simp [S24.ray]; linarith, by simp [S24.ray]; linarith, by simp [S24.ray]; linarith⟩
-  · exact ⟨S63.ray, rm63, ((-1)*u0 + (2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S63.ray]; linarith, by simp [S63.ray]; linarith, by simp [S63.ray]; linarith⟩
-  · exact ⟨S33.ray, rm33, ((-1)*u0 + (2)*u2), ((1)*u1 + (-1)*u2), 1, e0, e2, one_pos, by simp [S33.ray]; linarith, by simp [S33.ray]; linarith, by simp [S33.ray]; linarith⟩
-  · exact ⟨S35.ray, rm35, ((-1)*u0 + (2)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S35.ray]; linarith, by simp [S35.ray]; linarith, by simp [S35.ray]; linarith⟩
-  · exact ⟨S02.ray, rm2, ((-1)*u0 + (2)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (-1)*u2), e0, e1, e2, by simp [S02.ray]; linarith, by simp [S02.ray]; linarith, by simp [S02.ray]; linarith⟩
+  · exact ⟨S54.ray, rm54, ((1)*u1 + (-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith⟩
+  · exact ⟨S59.ray, rm59, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith⟩
+  · exact ⟨S24.ray, rm24, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (-1)*u2), 1, e1, e2, one_pos, by simp [S24.ray] <;> linarith, by simp [S24.ray] <;> linarith, by simp [S24.ray] <;> linarith⟩
+  · exact ⟨S63.ray, rm63, ((-1)*u0 + (2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S63.ray] <;> linarith, by simp [S63.ray] <;> linarith, by simp [S63.ray] <;> linarith⟩
+  · exact ⟨S33.ray, rm33, ((-1)*u0 + (2)*u2), ((1)*u1 + (-1)*u2), 1, e0, e2, one_pos, by simp [S33.ray] <;> linarith, by simp [S33.ray] <;> linarith, by simp [S33.ray] <;> linarith⟩
+  · exact ⟨S35.ray, rm35, ((-1)*u0 + (2)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S35.ray] <;> linarith, by simp [S35.ray] <;> linarith, by simp [S35.ray] <;> linarith⟩
+  · exact ⟨S02.ray, rm2, ((-1)*u0 + (2)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (-1)*u2), e0, e1, e2, by simp [S02.ray] <;> linarith, by simp [S02.ray] <;> linarith, by simp [S02.ray] <;> linarith⟩
 
 lemma g3 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u0 + (-2)*u1 + (1)*u2)) (h1 : 0 ≤ ((1)*u0 + (-2)*u2)) (h2 : 0 ≤ ((-1)*u0 + (1)*u1 + (1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S54.ray, rm54, ((-1)*u0 + (1)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith, by simp [S54.ray]; linarith⟩
-  · exact ⟨S56.ray, rm56, ((1)*u0 + (-2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith⟩
-  · exact ⟨S20.ray, rm20, ((1)*u0 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S20.ray]; linarith, by simp [S20.ray]; linarith, by simp [S20.ray]; linarith⟩
-  · exact ⟨S59.ray, rm59, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith⟩
-  · exact ⟨S24.ray, rm24, ((1)*u0 + (-2)*u1 + (1)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S24.ray]; linarith, by simp [S24.ray]; linarith, by simp [S24.ray]; linarith⟩
-  · exact ⟨S26.ray, rm26, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u0 + (-2)*u2), 1, e0, e1, one_pos, by simp [S26.ray]; linarith, by simp [S26.ray]; linarith, by simp [S26.ray]; linarith⟩
-  · exact ⟨S03.ray, rm3, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u0 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), e0, e1, e2, by simp [S03.ray]; linarith, by simp [S03.ray]; linarith, by simp [S03.ray]; linarith⟩
+  · exact ⟨S54.ray, rm54, ((-1)*u0 + (1)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith, by simp [S54.ray] <;> linarith⟩
+  · exact ⟨S56.ray, rm56, ((1)*u0 + (-2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith⟩
+  · exact ⟨S20.ray, rm20, ((1)*u0 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S20.ray] <;> linarith, by simp [S20.ray] <;> linarith, by simp [S20.ray] <;> linarith⟩
+  · exact ⟨S59.ray, rm59, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith⟩
+  · exact ⟨S24.ray, rm24, ((1)*u0 + (-2)*u1 + (1)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S24.ray] <;> linarith, by simp [S24.ray] <;> linarith, by simp [S24.ray] <;> linarith⟩
+  · exact ⟨S26.ray, rm26, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u0 + (-2)*u2), 1, e0, e1, one_pos, by simp [S26.ray] <;> linarith, by simp [S26.ray] <;> linarith, by simp [S26.ray] <;> linarith⟩
+  · exact ⟨S03.ray, rm3, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u0 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), e0, e1, e2, by simp [S03.ray] <;> linarith, by simp [S03.ray] <;> linarith, by simp [S03.ray] <;> linarith⟩
 
 lemma g4 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u1 + (2)*u2)) (h1 : 0 ≤ ((-1)*u0 + (2)*u1)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1 + (-1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S55.ray, rm55, ((1)*u0 + (-1)*u1 + (-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith⟩
-  · exact ⟨S56.ray, rm56, ((-1)*u0 + (2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith⟩
-  · exact ⟨S21.ray, rm21, ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1 + (-1)*u2), 1, e1, e2, one_pos, by simp [S21.ray]; linarith, by simp [S21.ray]; linarith, by simp [S21.ray]; linarith⟩
-  · exact ⟨S59.ray, rm59, ((-1)*u1 + (2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith⟩
-  · exact ⟨S25.ray, rm25, ((-1)*u1 + (2)*u2), ((1)*u0 + (-1)*u1 + (-1)*u2), 1, e0, e2, one_pos, by simp [S25.ray]; linarith, by simp [S25.ray]; linarith, by simp [S25.ray]; linarith⟩
-  · exact ⟨S26.ray, rm26, ((-1)*u1 + (2)*u2), ((-1)*u0 + (2)*u1), 1, e0, e1, one_pos, by simp [S26.ray]; linarith, by simp [S26.ray]; linarith, by simp [S26.ray]; linarith⟩
-  · exact ⟨S04.ray, rm4, ((-1)*u1 + (2)*u2), ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1 + (-1)*u2), e0, e1, e2, by simp [S04.ray]; linarith, by simp [S04.ray]; linarith, by simp [S04.ray]; linarith⟩
+  · exact ⟨S55.ray, rm55, ((1)*u0 + (-1)*u1 + (-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith⟩
+  · exact ⟨S56.ray, rm56, ((-1)*u0 + (2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith⟩
+  · exact ⟨S21.ray, rm21, ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1 + (-1)*u2), 1, e1, e2, one_pos, by simp [S21.ray] <;> linarith, by simp [S21.ray] <;> linarith, by simp [S21.ray] <;> linarith⟩
+  · exact ⟨S59.ray, rm59, ((-1)*u1 + (2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith⟩
+  · exact ⟨S25.ray, rm25, ((-1)*u1 + (2)*u2), ((1)*u0 + (-1)*u1 + (-1)*u2), 1, e0, e2, one_pos, by simp [S25.ray] <;> linarith, by simp [S25.ray] <;> linarith, by simp [S25.ray] <;> linarith⟩
+  · exact ⟨S26.ray, rm26, ((-1)*u1 + (2)*u2), ((-1)*u0 + (2)*u1), 1, e0, e1, one_pos, by simp [S26.ray] <;> linarith, by simp [S26.ray] <;> linarith, by simp [S26.ray] <;> linarith⟩
+  · exact ⟨S04.ray, rm4, ((-1)*u1 + (2)*u2), ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1 + (-1)*u2), e0, e1, e2, by simp [S04.ray] <;> linarith, by simp [S04.ray] <;> linarith, by simp [S04.ray] <;> linarith⟩
 
 lemma g5 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u0 + (-2)*u1)) (h1 : 0 ≤ ((-1)*u1 + (2)*u2)) (h2 : 0 ≤ ((1)*u1 + (-1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S55.ray, rm55, ((1)*u1 + (-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith⟩
-  · exact ⟨S59.ray, rm59, ((-1)*u1 + (2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith, by simp [S59.ray]; linarith⟩
-  · exact ⟨S25.ray, rm25, ((-1)*u1 + (2)*u2), ((1)*u1 + (-1)*u2), 1, e1, e2, one_pos, by simp [S25.ray]; linarith, by simp [S25.ray]; linarith, by simp [S25.ray]; linarith⟩
-  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith⟩
-  · exact ⟨S43.ray, rm43, ((1)*u0 + (-2)*u1), ((1)*u1 + (-1)*u2), 1, e0, e2, one_pos, by simp [S43.ray]; linarith, by simp [S43.ray]; linarith, by simp [S43.ray]; linarith⟩
-  · exact ⟨S45.ray, rm45, ((1)*u0 + (-2)*u1), ((-1)*u1 + (2)*u2), 1, e0, e1, one_pos, by simp [S45.ray]; linarith, by simp [S45.ray]; linarith, by simp [S45.ray]; linarith⟩
-  · exact ⟨S05.ray, rm5, ((1)*u0 + (-2)*u1), ((-1)*u1 + (2)*u2), ((1)*u1 + (-1)*u2), e0, e1, e2, by simp [S05.ray]; linarith, by simp [S05.ray]; linarith, by simp [S05.ray]; linarith⟩
+  · exact ⟨S55.ray, rm55, ((1)*u1 + (-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith⟩
+  · exact ⟨S59.ray, rm59, ((-1)*u1 + (2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith, by simp [S59.ray] <;> linarith⟩
+  · exact ⟨S25.ray, rm25, ((-1)*u1 + (2)*u2), ((1)*u1 + (-1)*u2), 1, e1, e2, one_pos, by simp [S25.ray] <;> linarith, by simp [S25.ray] <;> linarith, by simp [S25.ray] <;> linarith⟩
+  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith⟩
+  · exact ⟨S43.ray, rm43, ((1)*u0 + (-2)*u1), ((1)*u1 + (-1)*u2), 1, e0, e2, one_pos, by simp [S43.ray] <;> linarith, by simp [S43.ray] <;> linarith, by simp [S43.ray] <;> linarith⟩
+  · exact ⟨S45.ray, rm45, ((1)*u0 + (-2)*u1), ((-1)*u1 + (2)*u2), 1, e0, e1, one_pos, by simp [S45.ray] <;> linarith, by simp [S45.ray] <;> linarith, by simp [S45.ray] <;> linarith⟩
+  · exact ⟨S05.ray, rm5, ((1)*u0 + (-2)*u1), ((-1)*u1 + (2)*u2), ((1)*u1 + (-1)*u2), e0, e1, e2, by simp [S05.ray] <;> linarith, by simp [S05.ray] <;> linarith, by simp [S05.ray] <;> linarith⟩
 
 lemma g6 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u1 + (-2)*u2)) (h1 : 0 ≤ ((-1)*u0 + (1)*u1 + (1)*u2)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S56.ray, rm56, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith⟩
-  · exact ⟨S58.ray, rm58, ((-1)*u0 + (1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S58.ray]; linarith, by simp [S58.ray]; linarith, by simp [S58.ray]; linarith⟩
-  · exact ⟨S23.ray, rm23, ((-1)*u0 + (1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S23.ray]; linarith, by simp [S23.ray]; linarith, by simp [S23.ray]; linarith⟩
-  · exact ⟨S64.ray, rm64, ((1)*u1 + (-2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith⟩
-  · exact ⟨S36.ray, rm36, ((1)*u1 + (-2)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S36.ray]; linarith, by simp [S36.ray]; linarith, by simp [S36.ray]; linarith⟩
-  · exact ⟨S37.ray, rm37, ((1)*u1 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S37.ray]; linarith, by simp [S37.ray]; linarith, by simp [S37.ray]; linarith⟩
-  · exact ⟨S06.ray, rm6, ((1)*u1 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S06.ray]; linarith, by simp [S06.ray]; linarith, by simp [S06.ray]; linarith⟩
+  · exact ⟨S56.ray, rm56, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith⟩
+  · exact ⟨S58.ray, rm58, ((-1)*u0 + (1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S58.ray] <;> linarith, by simp [S58.ray] <;> linarith, by simp [S58.ray] <;> linarith⟩
+  · exact ⟨S23.ray, rm23, ((-1)*u0 + (1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S23.ray] <;> linarith, by simp [S23.ray] <;> linarith, by simp [S23.ray] <;> linarith⟩
+  · exact ⟨S64.ray, rm64, ((1)*u1 + (-2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith⟩
+  · exact ⟨S36.ray, rm36, ((1)*u1 + (-2)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S36.ray] <;> linarith, by simp [S36.ray] <;> linarith, by simp [S36.ray] <;> linarith⟩
+  · exact ⟨S37.ray, rm37, ((1)*u1 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S37.ray] <;> linarith, by simp [S37.ray] <;> linarith, by simp [S37.ray] <;> linarith⟩
+  · exact ⟨S06.ray, rm6, ((1)*u1 + (-2)*u2), ((-1)*u0 + (1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S06.ray] <;> linarith, by simp [S06.ray] <;> linarith, by simp [S06.ray] <;> linarith⟩
 
 lemma g7 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u1 + (-1)*u2)) (h1 : 0 ≤ ((1)*u0 + (-1)*u1 + (-1)*u2)) (h2 : 0 ≤ ((1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S56.ray, rm56, ((1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith⟩
-  · exact ⟨S60.ray, rm60, ((1)*u0 + (-1)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith⟩
-  · exact ⟨S28.ray, rm28, ((1)*u0 + (-1)*u1 + (-1)*u2), ((1)*u2), 1, e1, e2, one_pos, by simp [S28.ray]; linarith, by simp [S28.ray]; linarith, by simp [S28.ray]; linarith⟩
-  · exact ⟨S64.ray, rm64, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith⟩
-  · exact ⟨S36.ray, rm36, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u2), 1, e0, e2, one_pos, by simp [S36.ray]; linarith, by simp [S36.ray]; linarith, by simp [S36.ray]; linarith⟩
-  · exact ⟨S38.ray, rm38, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S38.ray]; linarith, by simp [S38.ray]; linarith, by simp [S38.ray]; linarith⟩
-  · exact ⟨S07.ray, rm7, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (-1)*u2), ((1)*u2), e0, e1, e2, by simp [S07.ray]; linarith, by simp [S07.ray]; linarith, by simp [S07.ray]; linarith⟩
+  · exact ⟨S56.ray, rm56, ((1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith⟩
+  · exact ⟨S60.ray, rm60, ((1)*u0 + (-1)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith⟩
+  · exact ⟨S28.ray, rm28, ((1)*u0 + (-1)*u1 + (-1)*u2), ((1)*u2), 1, e1, e2, one_pos, by simp [S28.ray] <;> linarith, by simp [S28.ray] <;> linarith, by simp [S28.ray] <;> linarith⟩
+  · exact ⟨S64.ray, rm64, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith⟩
+  · exact ⟨S36.ray, rm36, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u2), 1, e0, e2, one_pos, by simp [S36.ray] <;> linarith, by simp [S36.ray] <;> linarith, by simp [S36.ray] <;> linarith⟩
+  · exact ⟨S38.ray, rm38, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S38.ray] <;> linarith, by simp [S38.ray] <;> linarith, by simp [S38.ray] <;> linarith⟩
+  · exact ⟨S07.ray, rm7, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (-1)*u2), ((1)*u2), e0, e1, e2, by simp [S07.ray] <;> linarith, by simp [S07.ray] <;> linarith, by simp [S07.ray] <;> linarith⟩
 
 lemma g8 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u1 + (-2)*u2)) (h1 : 0 ≤ ((-1)*u0 + (2)*u1)) (h2 : 0 ≤ ((1)*u0 + (-2)*u1 + (1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S55.ray, rm55, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith⟩
-  · exact ⟨S56.ray, rm56, ((-1)*u0 + (2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith, by simp [S56.ray]; linarith⟩
-  · exact ⟨S21.ray, rm21, ((-1)*u0 + (2)*u1), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S21.ray]; linarith, by simp [S21.ray]; linarith, by simp [S21.ray]; linarith⟩
-  · exact ⟨S60.ray, rm60, ((1)*u1 + (-2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith⟩
-  · exact ⟨S27.ray, rm27, ((1)*u1 + (-2)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S27.ray]; linarith, by simp [S27.ray]; linarith, by simp [S27.ray]; linarith⟩
-  · exact ⟨S28.ray, rm28, ((1)*u1 + (-2)*u2), ((-1)*u0 + (2)*u1), 1, e0, e1, one_pos, by simp [S28.ray]; linarith, by simp [S28.ray]; linarith, by simp [S28.ray]; linarith⟩
-  · exact ⟨S08.ray, rm8, ((1)*u1 + (-2)*u2), ((-1)*u0 + (2)*u1), ((1)*u0 + (-2)*u1 + (1)*u2), e0, e1, e2, by simp [S08.ray]; linarith, by simp [S08.ray]; linarith, by simp [S08.ray]; linarith⟩
+  · exact ⟨S55.ray, rm55, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith⟩
+  · exact ⟨S56.ray, rm56, ((-1)*u0 + (2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith, by simp [S56.ray] <;> linarith⟩
+  · exact ⟨S21.ray, rm21, ((-1)*u0 + (2)*u1), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S21.ray] <;> linarith, by simp [S21.ray] <;> linarith, by simp [S21.ray] <;> linarith⟩
+  · exact ⟨S60.ray, rm60, ((1)*u1 + (-2)*u2), 1, 1, e0, one_pos, one_pos, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith⟩
+  · exact ⟨S27.ray, rm27, ((1)*u1 + (-2)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S27.ray] <;> linarith, by simp [S27.ray] <;> linarith, by simp [S27.ray] <;> linarith⟩
+  · exact ⟨S28.ray, rm28, ((1)*u1 + (-2)*u2), ((-1)*u0 + (2)*u1), 1, e0, e1, one_pos, by simp [S28.ray] <;> linarith, by simp [S28.ray] <;> linarith, by simp [S28.ray] <;> linarith⟩
+  · exact ⟨S08.ray, rm8, ((1)*u1 + (-2)*u2), ((-1)*u0 + (2)*u1), ((1)*u0 + (-2)*u1 + (1)*u2), e0, e1, e2, by simp [S08.ray] <;> linarith, by simp [S08.ray] <;> linarith, by simp [S08.ray] <;> linarith⟩
 
 lemma g9 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u0 + (-2)*u1)) (h1 : 0 ≤ ((1)*u1 + (-2)*u2)) (h2 : 0 ≤ ((1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S55.ray, rm55, ((1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith, by simp [S55.ray]; linarith⟩
-  · exact ⟨S60.ray, rm60, ((1)*u1 + (-2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith⟩
-  · exact ⟨S27.ray, rm27, ((1)*u1 + (-2)*u2), ((1)*u2), 1, e1, e2, one_pos, by simp [S27.ray]; linarith, by simp [S27.ray]; linarith, by simp [S27.ray]; linarith⟩
-  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith⟩
-  · exact ⟨S43.ray, rm43, ((1)*u0 + (-2)*u1), ((1)*u2), 1, e0, e2, one_pos, by simp [S43.ray]; linarith, by simp [S43.ray]; linarith, by simp [S43.ray]; linarith⟩
-  · exact ⟨S46.ray, rm46, ((1)*u0 + (-2)*u1), ((1)*u1 + (-2)*u2), 1, e0, e1, one_pos, by simp [S46.ray]; linarith, by simp [S46.ray]; linarith, by simp [S46.ray]; linarith⟩
-  · exact ⟨S09.ray, rm9, ((1)*u0 + (-2)*u1), ((1)*u1 + (-2)*u2), ((1)*u2), e0, e1, e2, by simp [S09.ray]; linarith, by simp [S09.ray]; linarith, by simp [S09.ray]; linarith⟩
+  · exact ⟨S55.ray, rm55, ((1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith, by simp [S55.ray] <;> linarith⟩
+  · exact ⟨S60.ray, rm60, ((1)*u1 + (-2)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith⟩
+  · exact ⟨S27.ray, rm27, ((1)*u1 + (-2)*u2), ((1)*u2), 1, e1, e2, one_pos, by simp [S27.ray] <;> linarith, by simp [S27.ray] <;> linarith, by simp [S27.ray] <;> linarith⟩
+  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith⟩
+  · exact ⟨S43.ray, rm43, ((1)*u0 + (-2)*u1), ((1)*u2), 1, e0, e2, one_pos, by simp [S43.ray] <;> linarith, by simp [S43.ray] <;> linarith, by simp [S43.ray] <;> linarith⟩
+  · exact ⟨S46.ray, rm46, ((1)*u0 + (-2)*u1), ((1)*u1 + (-2)*u2), 1, e0, e1, one_pos, by simp [S46.ray] <;> linarith, by simp [S46.ray] <;> linarith, by simp [S46.ray] <;> linarith⟩
+  · exact ⟨S09.ray, rm9, ((1)*u0 + (-2)*u1), ((1)*u1 + (-2)*u2), ((1)*u2), e0, e1, e2, by simp [S09.ray] <;> linarith, by simp [S09.ray] <;> linarith, by simp [S09.ray] <;> linarith⟩
 
 lemma g10 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (-1)*u2)) (h1 : 0 ≤ ((-1)*u0 + (2)*u1)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S62.ray, rm62, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith⟩
-  · exact ⟨S65.ray, rm65, ((-1)*u0 + (2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S65.ray]; linarith, by simp [S65.ray]; linarith, by simp [S65.ray]; linarith⟩
-  · exact ⟨S41.ray, rm41, ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S41.ray]; linarith, by simp [S41.ray]; linarith, by simp [S41.ray]; linarith⟩
-  · exact ⟨S68.ray, rm68, ((-1)*u0 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S68.ray]; linarith, by simp [S68.ray]; linarith, by simp [S68.ray]; linarith⟩
-  · exact ⟨S51.ray, rm51, ((-1)*u0 + (-1)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S51.ray]; linarith, by simp [S51.ray]; linarith, by simp [S51.ray]; linarith⟩
-  · exact ⟨S52.ray, rm52, ((-1)*u0 + (-1)*u2), ((-1)*u0 + (2)*u1), 1, e0, e1, one_pos, by simp [S52.ray]; linarith, by simp [S52.ray]; linarith, by simp [S52.ray]; linarith⟩
-  · exact ⟨S10.ray, rm10, ((-1)*u0 + (-1)*u2), ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S10.ray]; linarith, by simp [S10.ray]; linarith, by simp [S10.ray]; linarith⟩
+  · exact ⟨S62.ray, rm62, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith⟩
+  · exact ⟨S65.ray, rm65, ((-1)*u0 + (2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S65.ray] <;> linarith, by simp [S65.ray] <;> linarith, by simp [S65.ray] <;> linarith⟩
+  · exact ⟨S41.ray, rm41, ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S41.ray] <;> linarith, by simp [S41.ray] <;> linarith, by simp [S41.ray] <;> linarith⟩
+  · exact ⟨S68.ray, rm68, ((-1)*u0 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S68.ray] <;> linarith, by simp [S68.ray] <;> linarith, by simp [S68.ray] <;> linarith⟩
+  · exact ⟨S51.ray, rm51, ((-1)*u0 + (-1)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S51.ray] <;> linarith, by simp [S51.ray] <;> linarith, by simp [S51.ray] <;> linarith⟩
+  · exact ⟨S52.ray, rm52, ((-1)*u0 + (-1)*u2), ((-1)*u0 + (2)*u1), 1, e0, e1, one_pos, by simp [S52.ray] <;> linarith, by simp [S52.ray] <;> linarith, by simp [S52.ray] <;> linarith⟩
+  · exact ⟨S10.ray, rm10, ((-1)*u0 + (-1)*u2), ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S10.ray] <;> linarith, by simp [S10.ray] <;> linarith, by simp [S10.ray] <;> linarith⟩
 
 lemma g11 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u1)) (h1 : 0 ≤ ((-1)*u1 + (-1)*u2)) (h2 : 0 ≤ ((1)*u0 + (1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S61.ray, rm61, ((1)*u0 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith⟩
-  · exact ⟨S62.ray, rm62, ((-1)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith⟩
-  · exact ⟨S32.ray, rm32, ((-1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), 1, e1, e2, one_pos, by simp [S32.ray]; linarith, by simp [S32.ray]; linarith, by simp [S32.ray]; linarith⟩
-  · exact ⟨S65.ray, rm65, ((-1)*u0 + (2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S65.ray]; linarith, by simp [S65.ray]; linarith, by simp [S65.ray]; linarith⟩
-  · exact ⟨S40.ray, rm40, ((-1)*u0 + (2)*u1), ((1)*u0 + (1)*u2), 1, e0, e2, one_pos, by simp [S40.ray]; linarith, by simp [S40.ray]; linarith, by simp [S40.ray]; linarith⟩
-  · exact ⟨S41.ray, rm41, ((-1)*u0 + (2)*u1), ((-1)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S41.ray]; linarith, by simp [S41.ray]; linarith, by simp [S41.ray]; linarith⟩
-  · exact ⟨S11.ray, rm11, ((-1)*u0 + (2)*u1), ((-1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), e0, e1, e2, by simp [S11.ray]; linarith, by simp [S11.ray]; linarith, by simp [S11.ray]; linarith⟩
+  · exact ⟨S61.ray, rm61, ((1)*u0 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith⟩
+  · exact ⟨S62.ray, rm62, ((-1)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith⟩
+  · exact ⟨S32.ray, rm32, ((-1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), 1, e1, e2, one_pos, by simp [S32.ray] <;> linarith, by simp [S32.ray] <;> linarith, by simp [S32.ray] <;> linarith⟩
+  · exact ⟨S65.ray, rm65, ((-1)*u0 + (2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S65.ray] <;> linarith, by simp [S65.ray] <;> linarith, by simp [S65.ray] <;> linarith⟩
+  · exact ⟨S40.ray, rm40, ((-1)*u0 + (2)*u1), ((1)*u0 + (1)*u2), 1, e0, e2, one_pos, by simp [S40.ray] <;> linarith, by simp [S40.ray] <;> linarith, by simp [S40.ray] <;> linarith⟩
+  · exact ⟨S41.ray, rm41, ((-1)*u0 + (2)*u1), ((-1)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S41.ray] <;> linarith, by simp [S41.ray] <;> linarith, by simp [S41.ray] <;> linarith⟩
+  · exact ⟨S11.ray, rm11, ((-1)*u0 + (2)*u1), ((-1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), e0, e1, e2, by simp [S11.ray] <;> linarith, by simp [S11.ray] <;> linarith, by simp [S11.ray] <;> linarith⟩
 
 lemma g12 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (-1)*u2)) (h1 : 0 ≤ ((1)*u0 + (-2)*u1)) (h2 : 0 ≤ ((1)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S62.ray, rm62, ((1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith⟩
-  · exact ⟨S67.ray, rm67, ((1)*u0 + (-2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith⟩
-  · exact ⟨S49.ray, rm49, ((1)*u0 + (-2)*u1), ((1)*u1), 1, e1, e2, one_pos, by simp [S49.ray]; linarith, by simp [S49.ray]; linarith, by simp [S49.ray]; linarith⟩
-  · exact ⟨S68.ray, rm68, ((-1)*u0 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S68.ray]; linarith, by simp [S68.ray]; linarith, by simp [S68.ray]; linarith⟩
-  · exact ⟨S51.ray, rm51, ((-1)*u0 + (-1)*u2), ((1)*u1), 1, e0, e2, one_pos, by simp [S51.ray]; linarith, by simp [S51.ray]; linarith, by simp [S51.ray]; linarith⟩
-  · exact ⟨S53.ray, rm53, ((-1)*u0 + (-1)*u2), ((1)*u0 + (-2)*u1), 1, e0, e1, one_pos, by simp [S53.ray]; linarith, by simp [S53.ray]; linarith, by simp [S53.ray]; linarith⟩
-  · exact ⟨S12.ray, rm12, ((-1)*u0 + (-1)*u2), ((1)*u0 + (-2)*u1), ((1)*u1), e0, e1, e2, by simp [S12.ray]; linarith, by simp [S12.ray]; linarith, by simp [S12.ray]; linarith⟩
+  · exact ⟨S62.ray, rm62, ((1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith⟩
+  · exact ⟨S67.ray, rm67, ((1)*u0 + (-2)*u1), 1, 1, e1, one_pos, one_pos, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith⟩
+  · exact ⟨S49.ray, rm49, ((1)*u0 + (-2)*u1), ((1)*u1), 1, e1, e2, one_pos, by simp [S49.ray] <;> linarith, by simp [S49.ray] <;> linarith, by simp [S49.ray] <;> linarith⟩
+  · exact ⟨S68.ray, rm68, ((-1)*u0 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S68.ray] <;> linarith, by simp [S68.ray] <;> linarith, by simp [S68.ray] <;> linarith⟩
+  · exact ⟨S51.ray, rm51, ((-1)*u0 + (-1)*u2), ((1)*u1), 1, e0, e2, one_pos, by simp [S51.ray] <;> linarith, by simp [S51.ray] <;> linarith, by simp [S51.ray] <;> linarith⟩
+  · exact ⟨S53.ray, rm53, ((-1)*u0 + (-1)*u2), ((1)*u0 + (-2)*u1), 1, e0, e1, one_pos, by simp [S53.ray] <;> linarith, by simp [S53.ray] <;> linarith, by simp [S53.ray] <;> linarith⟩
+  · exact ⟨S12.ray, rm12, ((-1)*u0 + (-1)*u2), ((1)*u0 + (-2)*u1), ((1)*u1), e0, e1, e2, by simp [S12.ray] <;> linarith, by simp [S12.ray] <;> linarith, by simp [S12.ray] <;> linarith⟩
 
 lemma g13 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u0 + (-2)*u1)) (h1 : 0 ≤ ((-1)*u0 + (1)*u1 + (-1)*u2)) (h2 : 0 ≤ ((1)*u0 + (1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S61.ray, rm61, ((1)*u0 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith⟩
-  · exact ⟨S62.ray, rm62, ((-1)*u0 + (1)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith, by simp [S62.ray]; linarith⟩
-  · exact ⟨S32.ray, rm32, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), 1, e1, e2, one_pos, by simp [S32.ray]; linarith, by simp [S32.ray]; linarith, by simp [S32.ray]; linarith⟩
-  · exact ⟨S67.ray, rm67, ((1)*u0 + (-2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith⟩
-  · exact ⟨S48.ray, rm48, ((1)*u0 + (-2)*u1), ((1)*u0 + (1)*u2), 1, e0, e2, one_pos, by simp [S48.ray]; linarith, by simp [S48.ray]; linarith, by simp [S48.ray]; linarith⟩
-  · exact ⟨S49.ray, rm49, ((1)*u0 + (-2)*u1), ((-1)*u0 + (1)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S49.ray]; linarith, by simp [S49.ray]; linarith, by simp [S49.ray]; linarith⟩
-  · exact ⟨S13.ray, rm13, ((1)*u0 + (-2)*u1), ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), e0, e1, e2, by simp [S13.ray]; linarith, by simp [S13.ray]; linarith, by simp [S13.ray]; linarith⟩
+  · exact ⟨S61.ray, rm61, ((1)*u0 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith⟩
+  · exact ⟨S62.ray, rm62, ((-1)*u0 + (1)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith, by simp [S62.ray] <;> linarith⟩
+  · exact ⟨S32.ray, rm32, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), 1, e1, e2, one_pos, by simp [S32.ray] <;> linarith, by simp [S32.ray] <;> linarith, by simp [S32.ray] <;> linarith⟩
+  · exact ⟨S67.ray, rm67, ((1)*u0 + (-2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith⟩
+  · exact ⟨S48.ray, rm48, ((1)*u0 + (-2)*u1), ((1)*u0 + (1)*u2), 1, e0, e2, one_pos, by simp [S48.ray] <;> linarith, by simp [S48.ray] <;> linarith, by simp [S48.ray] <;> linarith⟩
+  · exact ⟨S49.ray, rm49, ((1)*u0 + (-2)*u1), ((-1)*u0 + (1)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S49.ray] <;> linarith, by simp [S49.ray] <;> linarith, by simp [S49.ray] <;> linarith⟩
+  · exact ⟨S13.ray, rm13, ((1)*u0 + (-2)*u1), ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u0 + (1)*u2), e0, e1, e2, by simp [S13.ray] <;> linarith, by simp [S13.ray] <;> linarith, by simp [S13.ray] <;> linarith⟩
 
 lemma g14 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u1 + (-1)*u2)) (h1 : 0 ≤ ((-1)*u0 + (2)*u1 + (-1)*u2)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1 + (1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S57.ray, rm57, ((1)*u0 + (-1)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith⟩
-  · exact ⟨S61.ray, rm61, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith⟩
-  · exact ⟨S30.ray, rm30, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S30.ray]; linarith, by simp [S30.ray]; linarith, by simp [S30.ray]; linarith⟩
-  · exact ⟨S67.ray, rm67, ((-1)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith⟩
-  · exact ⟨S47.ray, rm47, ((-1)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S47.ray]; linarith, by simp [S47.ray]; linarith, by simp [S47.ray]; linarith⟩
-  · exact ⟨S48.ray, rm48, ((-1)*u1 + (-1)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S48.ray]; linarith, by simp [S48.ray]; linarith, by simp [S48.ray]; linarith⟩
-  · exact ⟨S14.ray, rm14, ((-1)*u1 + (-1)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), e0, e1, e2, by simp [S14.ray]; linarith, by simp [S14.ray]; linarith, by simp [S14.ray]; linarith⟩
+  · exact ⟨S57.ray, rm57, ((1)*u0 + (-1)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith⟩
+  · exact ⟨S61.ray, rm61, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith⟩
+  · exact ⟨S30.ray, rm30, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S30.ray] <;> linarith, by simp [S30.ray] <;> linarith, by simp [S30.ray] <;> linarith⟩
+  · exact ⟨S67.ray, rm67, ((-1)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith⟩
+  · exact ⟨S47.ray, rm47, ((-1)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S47.ray] <;> linarith, by simp [S47.ray] <;> linarith, by simp [S47.ray] <;> linarith⟩
+  · exact ⟨S48.ray, rm48, ((-1)*u1 + (-1)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), 1, e0, e1, one_pos, by simp [S48.ray] <;> linarith, by simp [S48.ray] <;> linarith, by simp [S48.ray] <;> linarith⟩
+  · exact ⟨S14.ray, rm14, ((-1)*u1 + (-1)*u2), ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), e0, e1, e2, by simp [S14.ray] <;> linarith, by simp [S14.ray] <;> linarith, by simp [S14.ray] <;> linarith⟩
 
 lemma g15 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u1 + (-1)*u2)) (h1 : 0 ≤ ((1)*u0 + (-2)*u1 + (1)*u2)) (h2 : 0 ≤ ((1)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S57.ray, rm57, ((1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith⟩
-  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith⟩
-  · exact ⟨S44.ray, rm44, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1), 1, e1, e2, one_pos, by simp [S44.ray]; linarith, by simp [S44.ray]; linarith, by simp [S44.ray]; linarith⟩
-  · exact ⟨S67.ray, rm67, ((-1)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith, by simp [S67.ray]; linarith⟩
-  · exact ⟨S47.ray, rm47, ((-1)*u1 + (-1)*u2), ((1)*u1), 1, e0, e2, one_pos, by simp [S47.ray]; linarith, by simp [S47.ray]; linarith, by simp [S47.ray]; linarith⟩
-  · exact ⟨S50.ray, rm50, ((-1)*u1 + (-1)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S50.ray]; linarith, by simp [S50.ray]; linarith, by simp [S50.ray]; linarith⟩
-  · exact ⟨S15.ray, rm15, ((-1)*u1 + (-1)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1), e0, e1, e2, by simp [S15.ray]; linarith, by simp [S15.ray]; linarith, by simp [S15.ray]; linarith⟩
+  · exact ⟨S57.ray, rm57, ((1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith⟩
+  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith⟩
+  · exact ⟨S44.ray, rm44, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1), 1, e1, e2, one_pos, by simp [S44.ray] <;> linarith, by simp [S44.ray] <;> linarith, by simp [S44.ray] <;> linarith⟩
+  · exact ⟨S67.ray, rm67, ((-1)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith, by simp [S67.ray] <;> linarith⟩
+  · exact ⟨S47.ray, rm47, ((-1)*u1 + (-1)*u2), ((1)*u1), 1, e0, e2, one_pos, by simp [S47.ray] <;> linarith, by simp [S47.ray] <;> linarith, by simp [S47.ray] <;> linarith⟩
+  · exact ⟨S50.ray, rm50, ((-1)*u1 + (-1)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S50.ray] <;> linarith, by simp [S50.ray] <;> linarith, by simp [S50.ray] <;> linarith⟩
+  · exact ⟨S15.ray, rm15, ((-1)*u1 + (-1)*u2), ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1), e0, e1, e2, by simp [S15.ray] <;> linarith, by simp [S15.ray] <;> linarith, by simp [S15.ray] <;> linarith⟩
 
 lemma g16 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (1)*u1 + (-1)*u2)) (h1 : 0 ≤ ((1)*u1 + (1)*u2)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S61.ray, rm61, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith⟩
-  · exact ⟨S64.ray, rm64, ((1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith⟩
-  · exact ⟨S39.ray, rm39, ((1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S39.ray]; linarith, by simp [S39.ray]; linarith, by simp [S39.ray]; linarith⟩
-  · exact ⟨S65.ray, rm65, ((-1)*u0 + (1)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S65.ray]; linarith, by simp [S65.ray]; linarith, by simp [S65.ray]; linarith⟩
-  · exact ⟨S40.ray, rm40, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S40.ray]; linarith, by simp [S40.ray]; linarith, by simp [S40.ray]; linarith⟩
-  · exact ⟨S42.ray, rm42, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S42.ray]; linarith, by simp [S42.ray]; linarith, by simp [S42.ray]; linarith⟩
-  · exact ⟨S16.ray, rm16, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S16.ray]; linarith, by simp [S16.ray]; linarith, by simp [S16.ray]; linarith⟩
+  · exact ⟨S61.ray, rm61, ((1)*u0 + (-1)*u1), 1, 1, e2, one_pos, one_pos, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith⟩
+  · exact ⟨S64.ray, rm64, ((1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith⟩
+  · exact ⟨S39.ray, rm39, ((1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), 1, e1, e2, one_pos, by simp [S39.ray] <;> linarith, by simp [S39.ray] <;> linarith, by simp [S39.ray] <;> linarith⟩
+  · exact ⟨S65.ray, rm65, ((-1)*u0 + (1)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S65.ray] <;> linarith, by simp [S65.ray] <;> linarith, by simp [S65.ray] <;> linarith⟩
+  · exact ⟨S40.ray, rm40, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u0 + (-1)*u1), 1, e0, e2, one_pos, by simp [S40.ray] <;> linarith, by simp [S40.ray] <;> linarith, by simp [S40.ray] <;> linarith⟩
+  · exact ⟨S42.ray, rm42, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S42.ray] <;> linarith, by simp [S42.ray] <;> linarith, by simp [S42.ray] <;> linarith⟩
+  · exact ⟨S16.ray, rm16, ((-1)*u0 + (1)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), ((1)*u0 + (-1)*u1), e0, e1, e2, by simp [S16.ray] <;> linarith, by simp [S16.ray] <;> linarith, by simp [S16.ray] <;> linarith⟩
 
 lemma g17 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u1)) (h1 : 0 ≤ ((-1)*u2)) (h2 : 0 ≤ ((1)*u0 + (-1)*u1 + (1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S60.ray, rm60, ((1)*u0 + (-1)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith⟩
-  · exact ⟨S61.ray, rm61, ((-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith⟩
-  · exact ⟨S31.ray, rm31, ((-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S31.ray]; linarith, by simp [S31.ray]; linarith, by simp [S31.ray]; linarith⟩
-  · exact ⟨S64.ray, rm64, ((-1)*u0 + (2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith, by simp [S64.ray]; linarith⟩
-  · exact ⟨S38.ray, rm38, ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S38.ray]; linarith, by simp [S38.ray]; linarith, by simp [S38.ray]; linarith⟩
-  · exact ⟨S39.ray, rm39, ((-1)*u0 + (2)*u1), ((-1)*u2), 1, e0, e1, one_pos, by simp [S39.ray]; linarith, by simp [S39.ray]; linarith, by simp [S39.ray]; linarith⟩
-  · exact ⟨S17.ray, rm17, ((-1)*u0 + (2)*u1), ((-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), e0, e1, e2, by simp [S17.ray]; linarith, by simp [S17.ray]; linarith, by simp [S17.ray]; linarith⟩
+  · exact ⟨S60.ray, rm60, ((1)*u0 + (-1)*u1 + (1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith⟩
+  · exact ⟨S61.ray, rm61, ((-1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith⟩
+  · exact ⟨S31.ray, rm31, ((-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e1, e2, one_pos, by simp [S31.ray] <;> linarith, by simp [S31.ray] <;> linarith, by simp [S31.ray] <;> linarith⟩
+  · exact ⟨S64.ray, rm64, ((-1)*u0 + (2)*u1), 1, 1, e0, one_pos, one_pos, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith, by simp [S64.ray] <;> linarith⟩
+  · exact ⟨S38.ray, rm38, ((-1)*u0 + (2)*u1), ((1)*u0 + (-1)*u1 + (1)*u2), 1, e0, e2, one_pos, by simp [S38.ray] <;> linarith, by simp [S38.ray] <;> linarith, by simp [S38.ray] <;> linarith⟩
+  · exact ⟨S39.ray, rm39, ((-1)*u0 + (2)*u1), ((-1)*u2), 1, e0, e1, one_pos, by simp [S39.ray] <;> linarith, by simp [S39.ray] <;> linarith, by simp [S39.ray] <;> linarith⟩
+  · exact ⟨S17.ray, rm17, ((-1)*u0 + (2)*u1), ((-1)*u2), ((1)*u0 + (-1)*u1 + (1)*u2), e0, e1, e2, by simp [S17.ray] <;> linarith, by simp [S17.ray] <;> linarith, by simp [S17.ray] <;> linarith⟩
 
 lemma g18 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((-1)*u0 + (2)*u1 + (-1)*u2)) (h1 : 0 ≤ ((1)*u1 + (1)*u2)) (h2 : 0 ≤ ((1)*u0 + (-2)*u1)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S57.ray, rm57, ((1)*u0 + (-2)*u1), 1, 1, e2, one_pos, one_pos, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith⟩
-  · exact ⟨S60.ray, rm60, ((1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith⟩
-  · exact ⟨S29.ray, rm29, ((1)*u1 + (1)*u2), ((1)*u0 + (-2)*u1), 1, e1, e2, one_pos, by simp [S29.ray]; linarith, by simp [S29.ray]; linarith, by simp [S29.ray]; linarith⟩
-  · exact ⟨S61.ray, rm61, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith, by simp [S61.ray]; linarith⟩
-  · exact ⟨S30.ray, rm30, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-2)*u1), 1, e0, e2, one_pos, by simp [S30.ray]; linarith, by simp [S30.ray]; linarith, by simp [S30.ray]; linarith⟩
-  · exact ⟨S31.ray, rm31, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S31.ray]; linarith, by simp [S31.ray]; linarith, by simp [S31.ray]; linarith⟩
-  · exact ⟨S18.ray, rm18, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), ((1)*u0 + (-2)*u1), e0, e1, e2, by simp [S18.ray]; linarith, by simp [S18.ray]; linarith, by simp [S18.ray]; linarith⟩
+  · exact ⟨S57.ray, rm57, ((1)*u0 + (-2)*u1), 1, 1, e2, one_pos, one_pos, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith⟩
+  · exact ⟨S60.ray, rm60, ((1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith⟩
+  · exact ⟨S29.ray, rm29, ((1)*u1 + (1)*u2), ((1)*u0 + (-2)*u1), 1, e1, e2, one_pos, by simp [S29.ray] <;> linarith, by simp [S29.ray] <;> linarith, by simp [S29.ray] <;> linarith⟩
+  · exact ⟨S61.ray, rm61, ((-1)*u0 + (2)*u1 + (-1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith, by simp [S61.ray] <;> linarith⟩
+  · exact ⟨S30.ray, rm30, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u0 + (-2)*u1), 1, e0, e2, one_pos, by simp [S30.ray] <;> linarith, by simp [S30.ray] <;> linarith, by simp [S30.ray] <;> linarith⟩
+  · exact ⟨S31.ray, rm31, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S31.ray] <;> linarith, by simp [S31.ray] <;> linarith, by simp [S31.ray] <;> linarith⟩
+  · exact ⟨S18.ray, rm18, ((-1)*u0 + (2)*u1 + (-1)*u2), ((1)*u1 + (1)*u2), ((1)*u0 + (-2)*u1), e0, e1, e2, by simp [S18.ray] <;> linarith, by simp [S18.ray] <;> linarith, by simp [S18.ray] <;> linarith⟩
 
 lemma g19 {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (h0 : 0 ≤ ((1)*u0 + (-2)*u1 + (1)*u2)) (h1 : 0 ≤ ((1)*u1 + (1)*u2)) (h2 : 0 ≤ ((-1)*u2)) : G u0 u1 u2 := by
   rcases h0.eq_or_lt with e0 | e0 <;> rcases h1.eq_or_lt with e1 | e1 <;> rcases h2.eq_or_lt with e2 | e2
   · exact absurd ⟨by linarith, by linarith, by linarith⟩ hne
-  · exact ⟨S57.ray, rm57, ((-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith, by simp [S57.ray]; linarith⟩
-  · exact ⟨S60.ray, rm60, ((1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith, by simp [S60.ray]; linarith⟩
-  · exact ⟨S29.ray, rm29, ((1)*u1 + (1)*u2), ((-1)*u2), 1, e1, e2, one_pos, by simp [S29.ray]; linarith, by simp [S29.ray]; linarith, by simp [S29.ray]; linarith⟩
-  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith, by simp [S66.ray]; linarith⟩
-  · exact ⟨S44.ray, rm44, ((1)*u0 + (-2)*u1 + (1)*u2), ((-1)*u2), 1, e0, e2, one_pos, by simp [S44.ray]; linarith, by simp [S44.ray]; linarith, by simp [S44.ray]; linarith⟩
-  · exact ⟨S46.ray, rm46, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S46.ray]; linarith, by simp [S46.ray]; linarith, by simp [S46.ray]; linarith⟩
-  · exact ⟨S19.ray, rm19, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (1)*u2), ((-1)*u2), e0, e1, e2, by simp [S19.ray]; linarith, by simp [S19.ray]; linarith, by simp [S19.ray]; linarith⟩
+  · exact ⟨S57.ray, rm57, ((-1)*u2), 1, 1, e2, one_pos, one_pos, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith, by simp [S57.ray] <;> linarith⟩
+  · exact ⟨S60.ray, rm60, ((1)*u1 + (1)*u2), 1, 1, e1, one_pos, one_pos, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith, by simp [S60.ray] <;> linarith⟩
+  · exact ⟨S29.ray, rm29, ((1)*u1 + (1)*u2), ((-1)*u2), 1, e1, e2, one_pos, by simp [S29.ray] <;> linarith, by simp [S29.ray] <;> linarith, by simp [S29.ray] <;> linarith⟩
+  · exact ⟨S66.ray, rm66, ((1)*u0 + (-2)*u1 + (1)*u2), 1, 1, e0, one_pos, one_pos, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith, by simp [S66.ray] <;> linarith⟩
+  · exact ⟨S44.ray, rm44, ((1)*u0 + (-2)*u1 + (1)*u2), ((-1)*u2), 1, e0, e2, one_pos, by simp [S44.ray] <;> linarith, by simp [S44.ray] <;> linarith, by simp [S44.ray] <;> linarith⟩
+  · exact ⟨S46.ray, rm46, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (1)*u2), 1, e0, e1, one_pos, by simp [S46.ray] <;> linarith, by simp [S46.ray] <;> linarith, by simp [S46.ray] <;> linarith⟩
+  · exact ⟨S19.ray, rm19, ((1)*u0 + (-2)*u1 + (1)*u2), ((1)*u1 + (1)*u2), ((-1)*u2), e0, e1, e2, by simp [S19.ray] <;> linarith, by simp [S19.ray] <;> linarith, by simp [S19.ray] <;> linarith⟩
 
 theorem geo {u0 u1 u2 : ℝ} (hne : ¬(u0 = 0 ∧ u1 = 0 ∧ u2 = 0)) (a : u1 ≤ u0) (b : u2 ≤ u1) (c : 0 ≤ u1) : G u0 u1 u2 := by
   rcases le_total 0 ((1)*u2) with t1 | t1

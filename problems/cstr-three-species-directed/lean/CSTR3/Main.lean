@@ -21,8 +21,7 @@ theorem wit_all {q : ℕ} (h : q < nAtoms) : ∃ n, witChk q n = true := by
   rcases lt_or_ge q 972 with h3 | h3
   · obtain ⟨n, hn⟩ := witAll_spec _ _ wit2_ok (q - 648) (by rw [wit2_len]; omega)
     exact ⟨n, by rwa [show 648 + (q - 648) = q by omega] at hn⟩
-  · skip
-    obtain ⟨n, hn⟩ := witAll_spec _ _ wit3_ok (q - 972) (by rw [wit3_len]; omega)
+  · obtain ⟨n, hn⟩ := witAll_spec _ _ wit3_ok (q - 972) (by rw [wit3_len]; omega)
     exact ⟨n, by rwa [show 972 + (q - 972) = q by omega] at hn⟩
 
 /-- **Existence.**  A network that contains an atom has two steady states. -/
@@ -74,7 +73,7 @@ lemma exists_sort (l : Fin 3 → ℝ) : ∃ s : Equiv.Perm (Fin 3), l (s 1) ≤ 
   · exact p4 b c
   · exact p3 a c
   · exact p5 c a
-  · exact p2 b c
+  · exact p2 c b
   · exact p1 a b
   · exact p1 a b
 
@@ -90,18 +89,20 @@ theorem not_ms_of_not_hasAtom {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (hno : 
       h1 h2 h3 T
     funext i
     have := congrFun h (s⁻¹ i)
-    simp only [Function.comp_apply, Equiv.Perm.apply_inv_self] at this
+    change y (s (s⁻¹ i)) / x (s (s⁻¹ i)) = 1 at this
+    rw [show s (s⁻¹ i) = i from s.apply_symm_apply i] at this
     exact ((div_eq_one_iff_eq (hx i).ne').1 this).symm
   obtain ⟨s, h1, h2⟩ := exists_sort fun i => y i / x i
   rcases le_total 1 (y (s 1) / x (s 1)) with h | h
   · exact go hx hy hxy hfx hfy s h1 h2 h
   · have inv : ∀ i j, y i / x i ≤ y j / x j → x j / y j ≤ x i / y i := fun i j h => by
-      rw [div_le_div_iff₀ (hx _) (hx _)] at h; rw [div_le_div_iff₀ (hy _) (hy _)]; linarith
+      rw [div_le_div_iff₀ (hx _) (hx _)] at h; rw [div_le_div_iff₀ (hy _) (hy _)] <;> linarith
+    have sw : Equiv.swap (0 : Fin 3) 2 1 = 1 := by decide
     refine go hy hx hxy.symm hfy hfx (s * Equiv.swap 0 2) ?_ ?_ ?_
-    · simpa using inv _ _ h2
-    · simpa using inv _ _ h1
+    · simpa [sw] using inv _ _ h2
+    · simpa [sw] using inv _ _ h1
     · have : 1 ≤ x (s 1) / y (s 1) := by rw [one_le_div (hy _)]; rwa [div_le_one (hx _)] at h
-      simpa using this
+      simpa [sw] using this
 
 /-- **Classification.**  A fully open bimolecular network on three species, with any number of directed reactions, has two
 different positive steady states for some rate constants **if and only if** it contains one of the atoms, up to a
