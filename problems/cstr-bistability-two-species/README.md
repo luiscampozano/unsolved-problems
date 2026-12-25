@@ -1,6 +1,6 @@
 # Biestabilidad de redes bimoleculares completamente abiertas con dos especies
 
-**Estado (24-dic-2026): prueba terminada y compilada en Lean. Auditoría independiente de Gemini Helium: correcto con observaciones (`review/`). Sin publicar y sin DOI.**
+**Estado (25-dic-2026): publicado, DOI [10.5281/zenodo.25630696](https://doi.org/10.5281/zenodo.25630696). Prueba compilada en Lean. Auditoría independiente de Gemini Helium: correcto con observaciones (`review/`).**
 
 **Pregunta.** ¿Qué redes, con cualquier número de reacciones, admiten dos estados estacionarios positivos y **estables** con las mismas constantes?
 

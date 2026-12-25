@@ -152,3 +152,7 @@
 - **Sigue abierto:** el manuscrito de Lixiviant. Nadie lo ha leído.
 - Lean no cambió. Los cambios del paper son posteriores a la auditoría.
 - **Para retomar:** los pasos 1 a 3 de "Cómo retomar" están hechos, salvo leer a Lixiviant. Falta que Luis decida si se publica con esa salvedad.
+
+# Publicación (25-dic-2026)
+
+- Luis pidió revisar y publicar. Revisión previa en `review/revision_coordinador/`, sin errores. DOI 10.5281/zenodo.25630696. El manuscrito de Lixiviant sigue sin leer; el paper lo dice.
