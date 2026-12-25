@@ -65,3 +65,50 @@ Son desigualdades lineales en k. Dual (Gordan): no hay solución para ese λ si 
 - La caché de Mathlib está bloqueada en esta máquina; se compiló aquí solo la parte necesaria, y la compilación limpia se hace en GitHub Actions.
 - 09:27: `classification` compila. **09:34: corrida 51799686371 de Actions, compilación limpia desde cero con éxito**, solo axiomas `propext`, `Classical.choice`, `Quot.sound`.
 - Después se agregó la minimalidad (`Min.lean`): cada átomo es mínimo, no hay dos equivalentes y las redes mínimas son exactamente esas.
+
+## Pregunta secundaria: biestabilidad (09:40 – 10:35) — parcial
+
+- **325 átomos biestables**, cada uno con testigo racional y Routh–Hurwitz exacto, demostrado en Lean (`bistable_atoms`). La búsqueda (`src/biest.cpp`) se probó antes con las 162 redes biestables mínimas de dos especies: las encuentra todas.
+- La lista creció por pasadas: 279, 288, 302 con `src/biest.cpp`; a las 10:27 un segundo buscador (`scripts/busca_biest.py`) encontró los que el primero no veía, y se llegó a 325 a las 10:35. La última pasada todavía agregó uno: pueden faltar otros.
+- **Criterio nuevo en el proyecto (10:00):** con un solo reactivo de dos moléculas no hay biestabilidad. Es corto: el campo es cuadrático, así que el jacobiano del punto medio es singular, y si solo cambia en rango uno los dos determinantes suman cero. En Lean (`not_bistable_of_one_source`); descarta 416 átomos.
+- **Cierra el caso de dos reacciones:** exactamente 10 redes biestables (`bistable_two_reactions`). Con dos especies hacían falta tres.
+- Otros 297 átomos descartados con polinomios exactos, fuera de Lean: 120 con `scripts/no_biestables.py` y 177 con `scripts/no_biestables_lp.py`, que usa además que entradas y salidas son positivas. Una versión con pesos distintos en cada estado solo decidía uno más: se abandonó.
+- La segunda vía falló tres veces antes de servir (10:08–10:13): faltaba factorizar el polinomio y agregar productos de dos balances.
+- Átomo 113 a mano: se reduce a una variable. Con él, **los átomos de hasta tres reacciones quedan todos decididos** (10 y 78 biestables).
+- **Sin decidir: 253 átomos** (10 de cuatro reacciones y 243 de cinco). Tampoco se buscó la lista de redes biestables mínimas que no son átomos.
+
+## Fase 7. Paper, documentos y revisión propia (09:50 – 10:39)
+
+- Paper en español e inglés (borrador, sin DOI), README, LITERATURA, GUIA-AUDITORIA, REVIEW, TABLERO y `reproducir.sh`.
+- Consecuencias calculadas: 404 redes reversibles mínimas (26, 283 y 95 con 2, 3 y 4 pares); sin átomos hay a lo sumo 48 reacciones o 15 pares. Esto último con dos métodos: HiGHS y CaDiCaL.
+- **Control adicional:** los 11 átomos de Joshi y Shiu (2013) salen idénticos con la noción E.
+- Pruebas de rechazo: un árbol, un peso, una cobertura y un testigo alterados a propósito; Lean rechaza los cuatro.
+- Los testigos de 21 átomos tenían jacobiano singular en un estado; se buscaron otros (`catalog/nodegenerados.json`).
+- 09:44: corrida 51801759183 fallida por un descuido mío (la revisión de axiomas nombraba teoremas de `Min.lean`, que aún no se importaba). Corregida en el commit siguiente.
+
+## Horas de máquina
+
+- **GitHub Actions:** diez corridas, una máquina cada una: cuatro limpias, cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183) y dos en curso al escribir esto. Las que llevan segunda pasada del núcleo tardan unos 21 minutos; las demás, de 2 a 8.
+- **Máquina local (4 núcleos):** unas 5,6 horas de procesador entre las 08:28 y las 10:40.
+
+## Cómo retomar
+
+1. **Primero la auditoría:** `problems/cstr-three-species-directed/GUIA-AUDITORIA.md`. No publicar antes.
+2. Leer a Lixiviant (2026) y cotejar la figura 3 de Joshi y Shiu con el artículo original; hoy se usó una transcripción.
+3. Comprobar todo: `./reproducir.sh rapido` (menos de un minuto) y `./reproducir.sh lean` (unos 20 minutos en Actions).
+4. Biestabilidad, lo que falta: los átomos sin marca del Apéndice A. Más búsqueda: `scripts/busca_biest.py` (uso en su cabecera; cinco minutos por pasada), luego `scripts/biestables.py`, `scripts/lean_biest.py`, `scripts/tablas.py`. Para descartar: `scripts/no_biestables_lp.py`. Quedan diez de cuatro reacciones: 711, 714, 715, 720, 723, 724 y 730 a 733. Cerrarlos decidiría todos los átomos de hasta cuatro.
+5. El README de la raíz no se tocó: agregar allí la fila de este problema cuando se apruebe.
+6. Después: pasar a Lean los descartes calculados y la prueba del átomo 113, y buscar las redes biestables mínimas que no son átomos.
+
+## Resumen
+
+1. **Meta C cumplida y demostrada en Lean:** con tres especies y cualquier número de reacciones, una red es multiestacionaria si y solo si contiene uno de 1 292 átomos.
+2. Son 22, 397, 515 y 358 con 2, 3, 4 y 5 reacciones; son las redes mínimas exactas y no hay dos equivalentes. También en Lean.
+3. Agregar reacciones conserva la multiestacionariedad, incluso con concentraciones iguales. En Lean.
+4. Calculado, no en Lean: 404 redes reversibles mínimas; sin átomos hay a lo sumo 48 reacciones o 15 pares.
+5. Biestables, en Lean: 325 átomos; y con dos reacciones, exactamente 10 redes.
+6. No biestables: 714 átomos; 416 en Lean, 297 con cálculo exacto y uno a mano. Hasta tres reacciones, todos los átomos quedan decididos.
+7. **Sin decidir:** la biestabilidad de 253 átomos (10 de cuatro reacciones, 243 de cinco) y la lista de redes biestables mínimas.
+8. Corrida limpia final: 51808419384 (commit e4a57378), en curso al escribir esto.
+9. **El auditor debe revisar primero:** las definiciones en Lean, la noción de "contener" y los 298 descartes que no están en Lean.
+10. **Novedad:** no se encontró una clasificación anterior, pero la búsqueda fue corta y Lixiviant sigue sin leer.

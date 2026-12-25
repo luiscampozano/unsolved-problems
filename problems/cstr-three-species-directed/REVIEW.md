@@ -54,4 +54,6 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 - La búsqueda numérica se dio por terminada dos veces antes de tiempo. El último átomo estaba detrás de un peso que las muestras aceptaban y la aritmética exacta rechazó.
 - Los primeros 577 pesos cubrían los conos abiertos, pero no todos los bordes. Se pasó a 69 regiones y 1 499 pesos.
 - Los testigos de 21 átomos tenían jacobiano singular en uno de los estados. Se buscaron otros; ahora los 1 292 tienen un testigo no degenerado.
-- Dos corridas de Actions fallaron mientras se depuraba Lean, y otra (51801759183) porque la revisión de axiomas nombraba teoremas que `CSTR3.lean` aún no importaba. Se corrigió en el commit siguiente.
+- Tres corridas de Actions fallaron mientras se depuraba Lean, y otra (51801759183) porque la revisión de axiomas nombraba teoremas que `CSTR3.lean` aún no importaba. Se corrigió en el commit siguiente.
+- La primera búsqueda de biestables se daba por casi completa y no lo estaba: un segundo buscador encontró 23 más en ocho minutos. Por eso 325 se presenta como cota inferior.
+- Los márgenes de los dos buscadores tenían signo contrario y el certificador ignoró los primeros candidatos del segundo. Se detectó porque el conteo no cuadraba.
