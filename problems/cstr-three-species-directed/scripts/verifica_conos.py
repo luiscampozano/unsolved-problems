@@ -114,7 +114,7 @@ def atomo(a):
         im=[n for n in {n for n,_ in mapa}|{tuple(q[r] for r in N)} if set(n)=={q[r] for r in N}]; n=im[0]; vis.add(frozenset(n)); da=None; mk=sum(1<<r for r in n)
         for k in range(20):
             if any(mk&~S==0 for S in PESOS[k]): continue
-            h=next(mapa[n2,k] for n2 in im if (n2,k) in mapa); n2=next(n2 for n2 in im if (n2,k) in mapa); assert n2==n or len(im)==1; da=da or datos(n2)
+            ok=[n2 for n2 in im if (n2,k) in mapa]; assert ok,"falta un cono"; n2=ok[0]; h=mapa[n2,k]; assert n2==n or len(im)==1; da=da or datos(n2)
             tf=lambda it:tuple((tuple(e),c) for e,c in it)
             cubre([[(tf(it),q_) for it,q_ in x[2]] for x in h])
             for z,C,asu,der in h:
@@ -135,5 +135,5 @@ if __name__=="__main__":
     from multiprocessing import Pool
     ls=open(sys.argv[2] if len(sys.argv)>2 else "catalog/conos.jsonl").readlines()
     with Pool(int(sys.argv[1]) if len(sys.argv)>1 else 4) as P: R=P.map(uno,ls,chunksize=2)
-    assert all(f for _,_,f in R); assert len({i for i,_,_ in R})==len(R)
+    mal=[i for i,_,f in R if not f]; assert len(R)==len(ls)==len({i for i,_,_ in R}); assert not mal,f"caso frontera sin justificar: {mal}"
     print("átomos con certificado de conos correcto:",len(R),"de",len(ls),"| casos:",sum(h for _,h,_ in R))
