@@ -14,19 +14,26 @@ def atom (q : ℕ) : List Rx := ((List.range 84).filter fun i => (getM atomsP q)
 /-- `N` contains an atom, up to a permutation of the species (**containment by reactions**). -/
 def HasAtom (N : Finset Rx) : Prop := ∃ q < nAtoms, ∃ s : Equiv.Perm (Fin 3), ∀ r ∈ atom q, pmr s r ∈ N
 
-lemma hasAtom_of_img {N : Finset Rx} {a : ℕ} (ha : a < nImgs)
-    (h : ∀ i, (getM imgP a).testBit i = true → i < 84 ∧ rxi i ∈ N) : HasAtom N := by
+lemma img_spec {a : ℕ} (ha : a < nImgs) : a / 6 < nAtoms ∧
+    ∀ i < 84, (getM atomsP (a / 6)).testBit i = (getM imgP a).testBit (nthD (pTab.getD (a % 6) []) i) := by
   have h1 := allR_spec _ _ _ img_ok a (Nat.zero_le _) (lt_of_lt_of_le ha (by norm_num [nImgs]))
-  simp only [imgChk, fN_eq, Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_true, List.all_eq_true, List.mem_range] at h1
+  simp only [imgChk, fM_eq, Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_true] at h1
   rcases h1 with h1 | ⟨h1, h2⟩
   · rw [(by rw [Nat.blt_eq]; exact ha : Nat.blt a nImgs = true)] at h1; exact absurd h1 (by decide)
-  · refine ⟨a / 6, by simpa [Nat.blt_eq] using h1, perms.getD (a % 6) 1, fun r hr => ?_⟩
-    simp only [atom, List.mem_map, List.mem_filter, List.mem_range] at hr
-    obtain ⟨i, ⟨hi, hb⟩, rfl⟩ := hr
-    rw [← pTab_ok _ (Nat.mod_lt _ (by norm_num)) i hi]
-    refine (h _ ?_).2
-    have := h2 i hi
-    simpa [hb] using this
+  · exact ⟨by simpa [Nat.blt_eq] using h1, fun i hi =>
+      permChk_spec _ _ _ h2 i (by rw [pTab_len _ (Nat.mod_lt _ (by norm_num))]; exact hi)⟩
+
+/-- Image `a` is exactly atom `a / 6`, permuted. -/
+lemma img_bits {a : ℕ} (ha : a < nImgs) (i : ℕ) (hi : i < 84) :
+    (getM atomsP (a / 6)).testBit i = (getM imgP a).testBit (nthD (pTab.getD (a % 6) []) i) := (img_spec ha).2 i hi
+
+lemma hasAtom_of_img {N : Finset Rx} {a : ℕ} (ha : a < nImgs)
+    (h : ∀ i, (getM imgP a).testBit i = true → i < 84 ∧ rxi i ∈ N) : HasAtom N := by
+  refine ⟨a / 6, (img_spec ha).1, perms.getD (a % 6) 1, fun r hr => ?_⟩
+  simp only [atom, List.mem_map, List.mem_filter, List.mem_range] at hr
+  obtain ⟨i, ⟨hi, hb⟩, rfl⟩ := hr
+  rw [← pTab_ok _ (Nat.mod_lt _ (by norm_num)) i hi]
+  exact (h _ (by rw [← img_bits ha i hi]; exact hb)).2
 
 lemma getM_lt {A a i : ℕ} (h : (getM A a).testBit i = true) : i < 84 := by
   unfold getM at h

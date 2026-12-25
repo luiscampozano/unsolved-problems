@@ -1,6 +1,32 @@
 import CSTR3
+import Lean
 
-/-! Prints the axioms of the main theorems.  Only `propext`, `Classical.choice` and `Quot.sound` are expected. -/
+/-! Axioms used by the whole development.  Every constant of namespace `CSTR3` is traversed with its dependencies
+(each constant once), and the file fails if anything beyond `propext`, `Classical.choice`, `Quot.sound` appears.
+Run: `lake env lean AxiomCheck.lean` -/
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let own := env.constants.fold (init := #[]) fun acc n _ => if (`CSTR3).isPrefixOf n then acc.push n else acc
+  let isThm := fun n => match env.find? n with | some (.thmInfo _) => true | _ => false
+  let mut todo := own
+  let mut seen : NameSet := {}
+  let mut axs : Array Name := #[]
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    match env.find? n with
+    | some c =>
+      if c matches .axiomInfo _ then axs := axs.push n
+      for m in c.getUsedConstantsAsSet do unless seen.contains m do todo := todo.push m
+    | none => throwError "unknown constant {n}"
+  let named := own.filter fun n => isThm n && !n.isInternalDetail
+  logInfo m!"CSTR3: {own.size} constants, {named.size} named theorems; {seen.size} constants visited; axioms {axs}"
+  for a in axs do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do throwError "axiom not allowed: {a}"
 
 #print axioms CSTR3.isRx_iff
 #print axioms CSTR3.rx_length
@@ -8,3 +34,8 @@ import CSTR3
 #print axioms CSTR3.not_ms_of_not_hasAtom
 #print axioms CSTR3.classification
 #print axioms CSTR3.MS.mono
+#print axioms CSTR3.minimal_iff
+#print axioms CSTR3.atom_minimal
+#print axioms CSTR3.atom_distinct
+#print axioms CSTR3.atom_ms
+#print axioms CSTR3.size_table

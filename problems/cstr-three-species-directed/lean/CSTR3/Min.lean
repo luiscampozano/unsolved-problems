@@ -1,28 +1,11 @@
 import CSTR3.Main
-import CSTR3.OrData
+import CSTR3.MinChk
 
-/-!
-# The atoms are minimal, and no two of them are equivalent
-
-`orP` is a binary tree over the atoms (node `i` has children `2 i`, `2 i + 1`; the leaf of atom `q` is `2048 + q`); each
-node holds the union of its leaves.  It is only a way to search fast for the atoms that contain a given image.
--/
+/-! # The atoms are minimal, and no two of them are equivalent -/
 
 namespace CSTR3
 
 def orM (i : ℕ) : ℕ := getM orP i
-
-/-- Unions are correct. -/
-def orChk (i : ℕ) : Bool :=
-  fN (orM (2 * i) ||| orM (2 * i + 1)) fun x => Nat.beq (x &&& orM i) x
-
-theorem or_ok : allR orChk 11 0 = true := by decide +kernel
-theorem leaf_ok : ∀ q < nAtoms, orM (2048 + q) = getM atomsP q := by decide +kernel
-
-/-- Below node `i`, at depth `d`, only leaf `c` contains `y`, and it is equal to `y`. -/
-def srch (c y : ℕ) : ℕ → ℕ → Bool
-  | 0, i => fN (orM i) fun o => !Nat.beq (o &&& y) y || (Nat.beq o y && Nat.beq c i)
-  | d + 1, i => fN (orM i) fun o => !Nat.beq (o &&& y) y || (srch c y d (2 * i) && srch c y d (2 * i + 1))
 
 lemma beq_iff (a b : ℕ) : Nat.beq a b = true ↔ a = b := ⟨Nat.eq_of_beq_eq_true, fun h => by rw [h]; exact Nat.beq_refl b⟩
 
@@ -38,16 +21,27 @@ lemma sub_iff (a b : ℕ) : b &&& a = a ↔ ∀ j, a.testBit j = true → b.test
     have := h j
     cases h1 : a.testBit j <;> simp_all
 
+lemma rec_or {b t : Bool} (h : (Bool.rec true t b : Bool) = true) : b = false ∨ t = true := by
+  cases b
+  · exact Or.inl rfl
+  · exact Or.inr h
+
 lemma up1 {i : ℕ} (hi : i < 2048) (b : ℕ) (hb : b < 2) (j : ℕ) (h : (orM (2 * i + b)).testBit j = true) :
     (orM i).testBit j = true := by
   have := allR_spec _ _ _ or_ok i (Nat.zero_le _) (by norm_num; exact hi)
-  simp only [orChk, fN_eq, beq_iff] at this
+  simp only [orChk, fM_eq, gm_eq, beq_iff] at this
   have := (sub_iff (orM (2 * i) ||| orM (2 * i + 1)) (orM i)).1 (by rw [Nat.and_comm]; exact this) j
   apply this
   rw [Nat.testBit_or, Bool.or_eq_true]
   rcases (by omega : b = 0 ∨ b = 1) with rfl | rfl
   · exact Or.inl h
   · exact Or.inr h
+
+lemma halve (i d t : ℕ) (ht : t < 2 ^ (d + 1)) : ∃ b m, b < 2 ∧ m < 2 ^ d ∧ i * 2 ^ (d + 1) + t = (2 * i + b) * 2 ^ d + m := by
+  have p : 0 < 2 ^ d := by positivity
+  refine ⟨t / 2 ^ d, t % 2 ^ d, ?_, Nat.mod_lt _ p, ?_⟩
+  · rw [Nat.div_lt_iff_lt_mul p]; rw [pow_succ] at ht; linarith
+  · have := Nat.div_add_mod t (2 ^ d); rw [pow_succ]; linear_combination -this
 
 lemma up : ∀ (d i t : ℕ), t < 2 ^ d → i * 2 ^ d + t < 4096 → 0 < i → ∀ j, (orM (i * 2 ^ d + t)).testBit j = true →
     (orM i).testBit j = true := by
@@ -58,13 +52,11 @@ lemma up : ∀ (d i t : ℕ), t < 2 ^ d → i * 2 ^ d + t < 4096 → 0 < i → �
   | succ d ih =>
     intro i t ht hlt hi j h
     have p : 0 < 2 ^ d := by positivity
-    have e : i * 2 ^ (d + 1) + t = (2 * i + t / 2 ^ d) * 2 ^ d + t % 2 ^ d := by
-      have := Nat.div_add_mod t (2 ^ d); rw [pow_succ]; linear_combination -this
-    have hb : t / 2 ^ d < 2 := by rw [Nat.div_lt_iff_lt_mul p]; rw [pow_succ] at ht; linarith
+    obtain ⟨b, m, hb, hm, e⟩ := halve i d t ht
     rw [e] at h hlt
-    have h1 := ih _ _ (Nat.mod_lt _ p) hlt (by omega) j h
+    have h1 := ih _ _ hm hlt (by omega) j h
     refine up1 ?_ _ hb j h1
-    have : 2 * i + t / 2 ^ d ≤ (2 * i + t / 2 ^ d) * 2 ^ d := Nat.le_mul_of_pos_right _ p
+    have : 2 * i + b ≤ (2 * i + b) * 2 ^ d := Nat.le_mul_of_pos_right _ p
     omega
 
 lemma srch_spec (c y : ℕ) : ∀ (d i : ℕ), srch c y d i = true → 0 < i → ∀ t < 2 ^ d, i * 2 ^ d + t < 4096 →
@@ -76,36 +68,25 @@ lemma srch_spec (c y : ℕ) : ∀ (d i : ℕ), srch c y d i = true → 0 < i →
     have : t = 0 := by simpa using ht
     subst this
     simp only [pow_zero, mul_one, add_zero] at hs ⊢
-    simp only [srch, fN_eq, Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_true, beq_iff] at h
-    rcases h with h | h
-    · exact absurd ((beq_iff _ _).2 ((sub_iff _ _).2 hs)) (by rw [h]; decide)
-    · exact h
+    simp only [srch, fM_eq, gm_eq] at h
+    rcases rec_or h with h | h
+    · exact absurd ((beq_iff _ _).2 ((sub_iff _ _).2 hs)) fun h2 => Bool.false_ne_true (h.symm.trans h2)
+    · have h := rec_and h
+      exact ⟨(beq_iff _ _).1 h.1, (beq_iff _ _).1 h.2⟩
   | succ d ih =>
     intro i h hi t ht hlt hs
     have hup := up (d + 1) i t ht hlt hi
     have p : 0 < 2 ^ d := by positivity
-    have e : i * 2 ^ (d + 1) + t = (2 * i + t / 2 ^ d) * 2 ^ d + t % 2 ^ d := by
-      have := Nat.div_add_mod t (2 ^ d); rw [pow_succ]; linear_combination -this
-    have hb : t / 2 ^ d < 2 := by rw [Nat.div_lt_iff_lt_mul p]; rw [pow_succ] at ht; linarith
-    simp only [srch, fN_eq, Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_true] at h
-    rcases h with h | h
-    · exact absurd ((beq_iff _ _).2 ((sub_iff _ _).2 fun j hj => hup j (hs j hj))) (by rw [h]; decide)
-    · rw [e] at hs hlt ⊢
-      refine ih _ ?_ (by omega) _ (Nat.mod_lt _ p) hlt hs
-      rcases (by omega : t / 2 ^ d = 0 ∨ t / 2 ^ d = 1) with h0 | h0 <;> rw [h0]
+    obtain ⟨b, m, hb, hm, e⟩ := halve i d t ht
+    simp only [srch, fM_eq, gm_eq] at h
+    rcases rec_or h with h | h
+    · exact absurd ((beq_iff _ _).2 ((sub_iff _ _).2 fun j hj => hup j (hs j hj))) fun h2 => Bool.false_ne_true (h.symm.trans h2)
+    · have h := rec_and h
+      rw [e] at hs hlt ⊢
+      refine ih _ ?_ (by omega) _ hm hlt hs
+      rcases (by omega : b = 0 ∨ b = 1) with h0 | h0 <;> rw [h0]
       · exact h.1
       · exact h.2
-
-/-- Image `a` is exactly the permuted atom, and it is contained in no other atom. -/
-def minChk (a : ℕ) : Bool :=
-  !Nat.blt a nImgs || (fN (getM atomsP (a / 6)) fun x => fN (getM imgP a) fun y =>
-    ((List.range 84).all fun r => x.testBit r == y.testBit (nthD (pTab.getD (a % 6) []) r)) &&
-      srch (2048 + a / 6) y 11 1)
-
-theorem min_ok0 : allR minChk 11 0 = true := by decide +kernel
-theorem min_ok1 : allR minChk 11 2048 = true := by decide +kernel
-theorem min_ok2 : allR minChk 11 4096 = true := by decide +kernel
-theorem min_ok3 : allR minChk 11 6144 = true := by decide +kernel
 
 theorem min_ok {a : ℕ} (ha : a < nImgs) : minChk a = true := by
   have ha' : a < 7752 := ha
@@ -117,9 +98,18 @@ theorem min_ok {a : ℕ} (ha : a < nImgs) : minChk a = true := by
   · exact allR_spec _ _ _ min_ok2 a h1 (by norm_num; exact h2)
   · exact allR_spec _ _ _ min_ok3 a h2 (by norm_num; omega)
 
+lemma leaf_eq {q : ℕ} (h : q < nAtoms) : orM (2048 + q) = getM atomsP q := by
+  have := leaf_ok q h; rwa [gm_eq, gm_eq] at this
+
 theorem pTab_surj : ∀ s < 6, ∀ j < 84, ∃ r < 84, nthD (pTab.getD s []) r = j := by decide +kernel
 theorem pTab_lt : ∀ s < 6, ∀ r < 84, nthD (pTab.getD s []) r < 84 := by decide +kernel
-theorem perms_all : ∀ s : Equiv.Perm (Fin 3), ∃ i < 6, perms.getD i 1 = s := by decide +kernel
+theorem perms_all (s : Equiv.Perm (Fin 3)) : ∃ i < 6, perms.getD i 1 = s := by
+  have key : ∀ a b c : Fin 3, a ≠ b → b ≠ c → a ≠ c →
+      ∃ i < 6, perms.getD i 1 0 = a ∧ perms.getD i 1 1 = b ∧ perms.getD i 1 2 = c := by decide +kernel
+  obtain ⟨i, hi, h0, h1, h2⟩ := key (s 0) (s 1) (s 2) (fun h => absurd (s.injective h) (by decide))
+    (fun h => absurd (s.injective h) (by decide)) (fun h => absurd (s.injective h) (by decide))
+  refine ⟨i, hi, Equiv.ext fun j => ?_⟩
+  fin_cases j <;> [exact h0; exact h1; exact h2]
 
 lemma rxi_inj {i j : ℕ} (hi : i < 84) (hj : j < 84) (h : rxi i = rxi j) : i = j := by
   have L : rx.length = 84 := rx_length.1
@@ -151,10 +141,11 @@ theorem atom_in_atom {q q' : ℕ} (hq : q < nAtoms) (hq' : q' < nAtoms) (s : Equ
   have M := min_ok ha
   have d1 : (6 * q' + t) / 6 = q' := by omega
   have d2 : (6 * q' + t) % 6 = t := by omega
-  simp only [minChk, fN_eq, d1, d2, Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_true, List.all_eq_true, List.mem_range,
-    beq_iff_eq] at M
-  rcases M with M | ⟨M1, M2⟩
-  · rw [(by rw [Nat.blt_eq]; exact ha : Nat.blt (6 * q' + t) nImgs = true)] at M; exact absurd M (by decide)
+  simp only [minChk, fM_eq, gm_eq, d1, Bool.or_eq_true, Bool.not_eq_true'] at M
+  have M2 := M.resolve_left (by rw [(by rw [Nat.blt_eq]; exact ha : Nat.blt (6 * q' + t) nImgs = true)]; decide)
+  have M1 : ∀ r < 84, (getM atomsP q').testBit r = (getM imgP (6 * q' + t)).testBit (nthD (pTab.getD t []) r) := fun r hr => by
+    have := img_bits ha r hr
+    rwa [d1, d2] at this
   have key : ∀ j < 84, (getM imgP (6 * q' + t)).testBit j = true ↔ rxi j ∈ (atomN q').image (pmr (perms.getD t 1)) := by
     intro j hj
     obtain ⟨r, hr, e⟩ := pTab_surj t ht j hj
@@ -164,9 +155,9 @@ theorem atom_in_atom {q q' : ℕ} (hq : q < nAtoms) (hq' : q' < nAtoms) (s : Equ
     · rintro ⟨r0, h0, e0⟩; rwa [← pmr_inj _ e0]
   have S := srch_spec _ _ 11 1 M2 one_pos q (by norm_num; omega) (by norm_num; omega) (fun j hj => by
     have hj84 := getM_lt hj
-    rw [show 1 * 2 ^ 11 + q = 2048 + q by norm_num, leaf_ok q hq, ← mem_atomN hj84]
+    rw [show 1 * 2 ^ 11 + q = 2048 + q by norm_num, leaf_eq hq, ← mem_atomN hj84]
     exact h ((key j hj84).1 hj))
-  rw [show 1 * 2 ^ 11 + q = 2048 + q by norm_num, leaf_ok q hq] at S
+  rw [show 1 * 2 ^ 11 + q = 2048 + q by norm_num, leaf_eq hq] at S
   refine ⟨by omega, Finset.Subset.antisymm h fun r hr => ?_⟩
   obtain ⟨i, hi, rfl⟩ := atomN_rx hr
   rw [← key i hi, ← S.1]
