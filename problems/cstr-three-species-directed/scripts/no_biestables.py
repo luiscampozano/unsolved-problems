@@ -6,7 +6,7 @@ Si los dos estados son estables, 8 det J(x) y 8 det J(y) (s=-1 y s=1) son negati
  2. Si no: en cada región de l donde el átomo no está excluido por un peso, c2·|producto de v_i| es un polinomio en X,Y,Z>1 y K>0; con
     X=1+p, Y=1+q, Z=1+r se comprueba que ningún coeficiente es negativo.
 Uso: python3 scripts/no_biestables.py [procesos]   -> catalog/no_biestables.json (alrededor de un minuto con 4 procesos)"""
-import json,sys
+import os,json,sys
 from math import comb
 from functools import lru_cache
 import numpy as np
@@ -92,6 +92,8 @@ if __name__=="__main__":
     AT=json.load(open("catalog/atomos.json")); B={b["id"] for b in json.load(open("catalog/biestables.json"))}
     with Pool(int(sys.argv[1]) if len(sys.argv)>1 else 4) as P: R=dict(P.map(uno,AT,chunksize=4))
     R={i:r for i,r in R.items() if r}; una=sum(len({RX[r][0] for r in a["r"] if sum(RX[r][0])==2})<=1 for a in AT)
+    f="catalog/no_biestables.json"
+    if os.path.exists(f): R={**{int(i):r for i,r in json.load(open(f)).items() if r in ("lp","mano")},**R}   # los de no_biestables_lp.py se conservan
     print("choques con los biestables:",len(set(R)&B)); assert not set(R)&B
-    json.dump(R,open("catalog/no_biestables.json","w"),indent=0)
+    json.dump({str(i):R[i] for i in sorted(R)},open(f,"w"),indent=0)
     print("no biestables:",len(R),dict(Counter(R.values())),"| con un solo reactivo bimolecular (en Lean):",una,"| sin decidir:",len(AT)-len(R)-len(B))

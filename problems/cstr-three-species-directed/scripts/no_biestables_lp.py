@@ -6,7 +6,8 @@ conocido en la región y para cada factor restante F se busca escribir
 con programación lineal en puntos de muestra; después se redondean los m a fracciones y el resto se comprueba EXACTO: con X=1+p, Y=1+q, Z=1+r
 todos sus coeficientes son >= 0 en cada región. Entonces c2 >= 0 y el átomo no es biestable. La programación lineal solo propone.
 Uso: python3 scripts/no_biestables_lp.py ids.json parte partes segundos  -> una línea por átomo
-     python3 scripts/no_biestables_lp.py une salida1 ...                  -> agrega los decididos al catálogo"""
+     python3 scripts/no_biestables_lp.py une salida1 ...                  -> agrega los decididos al catálogo
+     python3 scripts/no_biestables_lp.py comprueba [procesos]             -> vuelve a certificar los del catálogo"""
 import sys,json,time,itertools
 from fractions import Fraction as F
 import numpy as np
@@ -159,6 +160,11 @@ def une(fs):
     R.setdefault("113","mano"); ch={int(i) for i in R}&B; print("choques con los biestables:",len(ch)); assert not ch
     json.dump(R,open("catalog/no_biestables.json","w"),indent=0); print("no biestables:",len(R),"| sin decidir:",1292-len(R)-len(B))
 if __name__=="__main__":
+    if sys.argv[1]=="comprueba":
+        from multiprocessing import Pool
+        AT={a["id"]:a for a in json.load(open("catalog/atomos.json"))}; ids=[int(i) for i,r in json.load(open("catalog/no_biestables.json")).items() if r=="lp"]
+        with Pool(int(sys.argv[2]) if len(sys.argv)>2 else 4) as P: r=P.map(decide_lp,[AT[i]["r"] for i in ids],chunksize=1)
+        mal=[i for i,x in zip(ids,r) if x[0]!="lp"]; print("confirmados:",len(ids)-len(mal),"de",len(ids),"| faltan:",mal); sys.exit(bool(mal))
     if sys.argv[1]=="une": une(sys.argv[2:]); sys.exit()
     AT={a["id"]:a for a in json.load(open("catalog/atomos.json"))}; ids=json.load(open(sys.argv[1])); pa,ps,T=map(int,sys.argv[2:5]); t=time.time()
     for i in ids[pa::ps]:

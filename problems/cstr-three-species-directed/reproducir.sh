@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce y comprueba el problema. Uso, desde cualquier carpeta:
 #   ./reproducir.sh            todo
-#   ./reproducir.sh rapido     datos, generadores y controles (unos 2 minutos; no comprueba ninguna prueba)
+#   ./reproducir.sh rapido     datos, generadores y controles (menos de un minuto; no comprueba ninguna prueba)
 #   ./reproducir.sh lean       compilación desde cero, axiomas y segunda pasada del núcleo
 # Requisitos: python3 con requirements.txt y g++; elan (https://github.com/leanprover/elan) para Lean y unos 10 GB de disco.
 # Si la caché de Mathlib no está disponible: SIN_CACHE=1 ./reproducir.sh lean   (compila Mathlib desde fuente; mucho más lento)
@@ -33,6 +33,11 @@ if [ "$modo" != lean ]; then
   paso "4. Consecuencias: redes reversibles mínimas y tamaño máximo sin átomos"
   ARGS=40 espera scripts/corolarios.py "404 [(2, 26), (3, 283), (4, 95)]" "máximo de pares reversibles sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 15" \
     "máximo de reacciones sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 48"
+  paso "4b. Átomos que no son biestables (con cálculo exacto; no está en Lean)"
+  ARGS=4 espera scripts/no_biestables.py "choques con los biestables: 0" "no biestables: 714"
+  ARGS="comprueba 4" espera scripts/no_biestables_lp.py "confirmados: 177 de 177"
+  ARGS="" espera scripts/atomo113.py "identidades correctas"
+  paso "4c. Los máximos por un segundo método (SAT)"
   sat="${CADICAL:-$(command -v cadical || ls "$HOME"/.elan/toolchains/*/bin/cadical 2>/dev/null | head -1 || true)}"
   if [ -n "$sat" ]; then ARGS="$sat" espera scripts/maximos_sat.py "pares, 16 o más: NO" "reacciones, 49 o más: NO"
   else echo "  (sin cadical: se omite el segundo método; viene con Lean, o use CADICAL=ruta)"; fi
