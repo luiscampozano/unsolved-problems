@@ -249,7 +249,7 @@ If $m\le0$, then $G'>0$ and there is at most one state. If $m>0$, then $(k_1b-m)
 
 This rules out $416+519+4+1=940$ atoms and completes Theorem~\ref{thm:bist} (\lean{partition}).
 
-\paragraph{Minimal bistable networks.} A network can be minimally bistable without being an atom, because removing reactions may destroy bistability and leave multistationarity. On two species there are 162 \cite{CampozanoBist}, against 16 atoms. On three species we solved the case of three reactions.
+\paragraph{Minimal bistable networks.} Adding reactions with small constants preserves two stable states: the Jacobian matrix is invertible at them and the implicit function theorem gives nearby states, also stable. This is a known fact \cite{BanajiPantea}, which is not in Lean; because of it, knowing the minimal bistable networks is enough. A network can be minimally bistable without being an atom, because removing reactions may destroy bistability and leave multistationarity. On two species there are 162 \cite{CampozanoBist}, against 16 atoms. On three species we solved the case of three reactions.
 
 \begin{computation}\label{comp:three}
 There are 251 minimal bistable networks with three reactions, up to permutation: the 78 bistable atoms and 173 that contain an atom with two reactions that is not bistable. Together with the 10 atoms with two reactions, this determines all bistable networks with up to three reactions.

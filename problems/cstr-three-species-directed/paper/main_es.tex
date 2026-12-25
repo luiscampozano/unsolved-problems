@@ -251,7 +251,7 @@ Si $m\le0$, $G'>0$ y hay a lo sumo un estado. Si $m>0$, $(k_1b-m)^2G'(b)$ es est
 
 Con esto quedan descartados $416+519+4+1=940$ átomos, y se completa el Teorema~\ref{thm:bist} (\lean{partition}).
 
-\paragraph{Redes biestables mínimas.} Una red puede ser biestable mínima sin ser un átomo, porque quitarle reacciones puede quitar la biestabilidad y dejar la multiestacionariedad. Con dos especies son 162 \cite{CampozanoBist}, contra 16 átomos. Con tres especies resolvimos el caso de tres reacciones.
+\paragraph{Redes biestables mínimas.} Agregar reacciones con constantes pequeñas conserva dos estados estables: el jacobiano es invertible en ellos y el teorema de la función implícita da estados cercanos, también estables. Es un hecho conocido \cite{BanajiPantea}, que no está en Lean; por él basta conocer las redes biestables mínimas. Una red puede ser biestable mínima sin ser un átomo, porque quitarle reacciones puede quitar la biestabilidad y dejar la multiestacionariedad. Con dos especies son 162 \cite{CampozanoBist}, contra 16 átomos. Con tres especies resolvimos el caso de tres reacciones.
 
 \begin{computation}\label{comp:three}
 Hay 251 redes biestables mínimas con tres reacciones, salvo permutación: los 78 átomos biestables y 173 que contienen un átomo de dos reacciones no biestable. Con los 10 átomos de dos reacciones, esto determina todas las redes biestables de hasta tres reacciones.
