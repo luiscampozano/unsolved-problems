@@ -10,7 +10,8 @@
 | Fase 2. Herencia, concentraciones iguales | Completada, en Lean | 09:08 – 09:20 | `ms_of_feas`, `Feas.mono` |
 | Fases 3, 4 y 5. Átomos, pesos, cobertura | Completadas | 08:33 – 09:00 | 1 292 átomos, 69 regiones, 1 499 pesos |
 | Fase 6. Lean, meta C | Completada | 09:02 – 09:46 | `classification`, `minimal_iff` |
-| Secundaria. Biestabilidad | **Parcial** | 09:40 – 10:35 | 325 biestables y 714 no; 253 sin decidir |
+| Secundaria. Biestabilidad de los átomos | Completada, en Lean | 09:40 – 10:35 y 12:33 – 14:08 | 352 biestables y 940 no; ninguno sin decidir (`bistable_iff`) |
+| Extensión. Redes biestables mínimas de tres reacciones | Completada, **calculada** | 13:39 – 14:02 | 251: 78 átomos y otras 173. Con cuatro reacciones o más queda abierta |
 | Fase 7. Paper ES/EN y documentos | Borrador completo | 09:50 – 10:39 | Sin DOI, sin publicar |
 | Auditoría | **Pendiente** | | `GUIA-AUDITORIA.md` |
 
