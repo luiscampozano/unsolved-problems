@@ -103,7 +103,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
-- **Actions, segunda parte (desde las 12:33):** siete corridas, 4,8 horas de máquina; una limpia (51834249758, 2,7 horas repartidas), tres fallidas (51827251994 y 51829642250, por la segunda pasada del núcleo; 51831942217, por memoria, cancelada) y dos canceladas (51831793457 y 51834090823). Nunca más de ocho máquinas a la vez.
+- **Actions, segunda parte (desde las 12:33):** seis corridas, 4,8 horas de máquina: una limpia (51834249758, 2,7 horas repartidas), dos fallidas (51827251994 y 51829642250: la segunda pasada pedía `Bad.lean`, que aún no se importaba y no estaba compilado) y tres canceladas por mí (51831793457, para poner una versión más rápida; 51831942217, por falta de memoria; 51834090823, por el error 503). Nunca más de ocho máquinas a la vez.
 - **Máquina local (4 núcleos):** unas 5,6 horas de procesador entre las 08:28 y las 10:40, y unas 3,5 más desde las 12:33.
 
 ## Cómo retomar
