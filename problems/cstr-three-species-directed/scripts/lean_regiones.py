@@ -104,14 +104,39 @@ theorem not_bistable_cones {q : ℕ} (hq : q < nAtoms) (h : bt nbP q = true) : �
     · refine faces_ok R h2 q hq h s l hl ⟨![x, y, z], fun j => ?_, hr⟩ hB.bad.two
       fin_cases j <;> [exact hx; exact hy; exact hz]
 
+/-- The group of atom `q`. -/
+def grp (q : ℕ) : Bool := Bool.rec (Bool.rec (Bool.rec (Bool.rec (Bool.rec false true (oneSrc q)) true (inM q [109, 112, 118, 119, 120]))
+  true (inM q bistIdx)) true (bt nbP q)) true (Nat.ble nAtoms q)
+theorem grp_ok : allR grp 11 0 = true := by decide +kernel
+
 /-- Every atom is in one of the four groups. -/
-theorem partition : ∀ q < nAtoms, q ∈ bistIdx ∨ oneSrc q = true ∨ bt nbP q = true ∨ q ∈ [109, 112, 118, 119, 120] := by decide +kernel
+theorem partition {q : ℕ} (hq : q < nAtoms) : q ∈ bistIdx ∨ oneSrc q = true ∨ bt nbP q = true ∨ q ∈ [109, 112, 118, 119, 120] := by
+  have h2 : q < 1292 := hq
+  have := allR_spec _ _ _ grp_ok q (Nat.zero_le _) (by norm_num; omega)
+  have h0 : Nat.ble nAtoms q = false := by
+    cases h : Nat.ble nAtoms q with
+    | false => rfl
+    | true => have := Nat.le_of_ble_eq_true h; omega
+  unfold grp at this
+  rw [h0] at this
+  cases h1 : bt nbP q with
+  | true => exact Or.inr (Or.inr (Or.inl rfl))
+  | false =>
+    cases h3 : inM q bistIdx with
+    | true => exact Or.inl (inM_spec h3)
+    | false =>
+      cases h4 : inM q [109, 112, 118, 119, 120] with
+      | true => exact Or.inr (Or.inr (Or.inr (inM_spec h4)))
+      | false =>
+        cases h5 : oneSrc q with
+        | true => exact Or.inr (Or.inl rfl)
+        | false => rw [h1, h3, h4, h5] at this; exact absurd this (by decide)
 
 /-- **Classification of the bistable atoms.**  An atom has two stable steady states for some constants if and only if it is one of the """+str(len(json.load(open("catalog/biestables.json"))))+"""
 atoms of the list `bistIdx`. -/
 theorem bistable_iff {q : ℕ} (hq : q < nAtoms) : Bistable (atomN q) ↔ q ∈ bistIdx := by
   refine ⟨fun h => ?_, bistable_atoms q⟩
-  rcases partition q hq with h1 | h1 | h1 | h1
+  rcases partition hq with h1 | h1 | h1 | h1
   · exact h1
   · exact absurd h (not_bistable_atoms h1)
   · exact absurd h (not_bistable_cones hq h1)
