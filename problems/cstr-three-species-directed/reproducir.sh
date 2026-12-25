@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Reproduce y comprueba el problema. Uso, desde cualquier carpeta:
+#   ./reproducir.sh            todo
+#   ./reproducir.sh rapido     datos, generadores y controles (unos 2 minutos; no comprueba ninguna prueba)
+#   ./reproducir.sh lean       compilación desde cero, axiomas y segunda pasada del núcleo
+# Requisitos: python3 con requirements.txt y g++; elan (https://github.com/leanprover/elan) para Lean y unos 10 GB de disco.
+# Si la caché de Mathlib no está disponible: SIN_CACHE=1 ./reproducir.sh lean   (compila Mathlib desde fuente; mucho más lento)
+# No repite la búsqueda que encontró átomos y pesos: no hace falta para confiar en el resultado. Está descrita en el diario.
+set -euo pipefail
+cd "$(dirname "$0")"
+modo="${1:-todo}"
+case "$modo" in todo|rapido|lean) ;; *) echo "modo desconocido: $modo (use todo, rapido o lean)"; exit 2;; esac
+paso() { printf '\n== %s\n' "$1"; }
+falla() { echo "FALLA: $1"; exit 1; }
+espera() { local out; out="$(python3 "$1" ${ARGS:-})" || { echo "$out"; falla "$1 terminó con error"; }; shift
+  for t in "$@"; do grep -qF -- "$t" <<<"$out" || { echo "$out"; falla "no aparece: $t"; }; echo "  ok: $t"; done; }
+
+if [ "$modo" != lean ]; then
+  paso "1. Los generadores reproducen los archivos subidos"
+  tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+  cp -r lean/CSTR3 lean/CSTR3.lean paper/tab22.tex paper/app_atoms.tex "$tmp/"
+  g++ -O3 -std=c++17 -pthread -o "$tmp/arbol" src/arbol.cpp
+  "$tmp/arbol" catalog/atomos.txt catalog/pesos.txt "$tmp/arbol_s" >/dev/null || falla "arbol"
+  python3 scripts/lean_datos.py "$tmp/arbol_s" >/dev/null; python3 scripts/lean_biest.py >/dev/null; python3 scripts/tablas.py >/dev/null
+  diff -r "$tmp/CSTR3" lean/CSTR3 && diff "$tmp/CSTR3.lean" lean/CSTR3.lean || falla "un generador cambió los archivos de Lean"
+  for a in tab22 app_atoms; do diff "$tmp/$a.tex" "paper/$a.tex" || falla "cambió la tabla $a del paper"; done
+  echo "  ok: sin diferencias"
+  paso "2. Comprobador independiente (no usa los demás programas)"
+  espera scripts/verifica.py "RESULTADO: todo correcto"
+  paso "3. Control con el trabajo anterior"
+  espera scripts/control.py "1022" "841"
+  paso "4. Consecuencias: redes reversibles mínimas y tamaño máximo sin átomos"
+  ARGS=40 espera scripts/corolarios.py "404 [(2, 26), (3, 283), (4, 95)]" "máximo de pares reversibles sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 15" \
+    "máximo de reacciones sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 48"
+fi
+
+if [ "$modo" != rapido ]; then
+  paso "5. Texto de Lean: sin sorry, sin native_decide, sin axiomas propios"
+  if grep -rnwE "sorry|admit|native_decide|axiom" lean/CSTR3 lean/CSTR3.lean; then falla "palabra prohibida"; fi
+  cd lean
+  if [ -z "${SIN_CACHE:-}" ]; then paso "6. Mathlib (caché)"; lake exe cache get; fi
+  paso "7. Compilación desde cero de los módulos del proyecto"
+  rm -rf .lake/build
+  lake build
+  paso "8. Axiomas de todas las constantes del proyecto"
+  lake env lean AxiomCheck.lean
+  paso "9. Segunda pasada del núcleo (leanchecker), por grupos para caber en memoria"
+  mapfile -t mods < <(ls CSTR3/*.lean | sed 's|/|.|; s|\.lean$||')
+  for ((i = 0; i < ${#mods[@]}; i += 4)); do lake env leanchecker "${mods[@]:i:4}" || falla "leanchecker: ${mods[*]:i:4}"; echo "  ok: ${mods[*]:i:4}"; done
+  echo "  módulos revisados: ${#mods[@]}"
+  cd ..
+fi
+paso "Todo correcto ($modo)"

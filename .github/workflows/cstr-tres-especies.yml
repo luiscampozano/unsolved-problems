@@ -27,3 +27,8 @@ jobs:
       - run: lake build
       - name: axiomas
         run: if [ -f AxiomCheck.lean ]; then lake env lean AxiomCheck.lean; fi
+      - name: segunda pasada del núcleo (leanchecker), por grupos para caber en memoria
+        run: |
+          mapfile -t mods < <(ls CSTR3/*.lean | sed 's|/|.|; s|\.lean$||')
+          for ((i = 0; i < ${#mods[@]}; i += 4)); do lake env leanchecker "${mods[@]:i:4}"; echo "ok: ${mods[*]:i:4}"; done
+          echo "módulos revisados: ${#mods[@]}"
