@@ -1,0 +1,55 @@
+# Revisión adversarial propia (antes de la auditoría externa)
+
+La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No reemplaza la auditoría independiente.** Para auditar, empezar por `GUIA-AUDITORIA.md`.
+
+## 1. Qué se afirma y dónde está
+
+| # | Afirmación | Teorema de Lean (`CSTR3.`) |
+|---|---|---|
+| 1 | Multiestacionaria ⇔ contiene un átomo, con cualquier número de reacciones | `classification` |
+| 2 | Las mínimas son exactamente los 1 292 átomos y sus imágenes | `minimal_iff`, `atom_minimal`, `atom_ms` |
+| 3 | No hay dos átomos equivalentes; 22, 397, 515 y 358 | `atom_distinct`, `size_table` |
+| 4 | Agregar reacciones conserva la multiestacionariedad | `ms_of_feas`, `Feas.mono`, `MS.mono` |
+| 5 | La tabla de 84 reacciones es la clase completa | `isRx_iff`, `rx_length` |
+| 6 | 288 átomos son biestables: 10, 78, 147 y 53 | `bistable_atoms`, `bistIdx_count`, `bist_sizes` |
+| 7 | Routh–Hurwitz implica autovalores con parte real negativa | `stable_of_hur` |
+| 8 | El jacobiano son las derivadas parciales | `jac_hasDerivAt` |
+
+**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y la parte negativa de la Proposición 10.
+
+## 2. Ataques y resultado
+
+| Ataque | Qué se hizo | Resultado |
+|---|---|---|
+| ¿El código encuentra lo conocido? | Dos especies: enumeración directa | Los 16 átomos |
+| ¿Coincide con el trabajo anterior? | 1 863 redes de tres reversibles, una por una | 1 022 y 841, sin discrepancias |
+| ¿Coincide con Joshi y Shiu (2013)? | Átomos que caben en dos pares reversibles, con su noción de contener | Los mismos 11 |
+| ¿Son correctos los máximos 48 y 15? | La misma pregunta como fórmula lógica, resuelta con CaDiCaL | Hay redes con 48 y 15; no las hay con 49 ni 16 |
+| ¿Hay errores compartidos entre programas? | `verifica.py`, sin código común | Todo pasa |
+| ¿Algún contraejemplo? | 600 reactores al azar sin átomos | Ninguno con dos estados; el detector ve los dos en 100 de 100 átomos |
+| ¿Algún peso vale de más? | 1 499 pesos en 4 497 puntos racionales | Ninguno |
+| ¿Los pesos contradicen a los átomos? | Se buscó un átomo que cupiera en un peso de cada una de las 69 regiones | Ninguno |
+| ¿Se acepta un árbol falso? | Se cambió una instrucción de un estrato | Lean lo rechaza |
+| ¿Se acepta un peso falso? | Se cambió el signo de un coeficiente; aparte, se agregó una reacción a lo que cubre | Lean rechaza los dos |
+| ¿Se acepta un testigo biestable falso? | Se cambió una concentración | Lean lo rechaza |
+| ¿Los archivos generados salen del catálogo? | `reproducir.sh rapido` los rehace y compara | Sin diferencias |
+| ¿Axiomas ocultos? | `AxiomCheck.lean` recorre todas las constantes | Solo `propext`, `Classical.choice`, `Quot.sound` |
+| ¿La búsqueda de biestables ve lo conocido? | Las 162 redes biestables mínimas de dos especies | Las 162 con candidato numérico |
+
+## 3. Puntos débiles que conviene atacar
+
+1. **Novedad.** Búsqueda corta y casi todo por resumen. Lixiviant sigue sin leer.
+2. **Definiciones.** Todo depende de unas 40 líneas de `Base.lean`, `Table.lean` y `Core.lean`.
+3. **Noción de contener.** Con otra noción la lista cambia (1 237). Hay que leer siempre "salvo permutación, quitando reacciones".
+4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
+5. **Proposición 10, parte negativa.** A mano, y apoyada en el teorema de tres reacciones del trabajo de biestabilidad.
+6. **Biestables.** 288 es una cota inferior. La segunda pasada de la búsqueda aún agregó nueve.
+7. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
+
+## 4. Errores cometidos y corregidos
+
+- La primera búsqueda con dos especies daba 12 átomos falsos por redondeo del símplex. Se recalcula por sustitución.
+- La búsqueda numérica se dio por terminada dos veces antes de tiempo. El último átomo estaba detrás de un peso que las muestras aceptaban y la aritmética exacta rechazó.
+- Los primeros 577 pesos cubrían los conos abiertos, pero no todos los bordes. Se pasó a 69 regiones y 1 499 pesos.
+- Los testigos de 21 átomos tenían jacobiano singular en uno de los estados. Se buscaron otros; ahora los 1 292 tienen un testigo no degenerado.
+- Dos corridas de Actions fallaron mientras se depuraba Lean, y otra (51801759183) porque la revisión de axiomas nombraba teoremas que `CSTR3.lean` aún no importaba. Se corrigió en el commit siguiente.

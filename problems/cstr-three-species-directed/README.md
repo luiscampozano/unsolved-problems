@@ -27,8 +27,8 @@
 | De los 22 de dos reacciones, son biestables exactamente 10 | Que esos 10 lo son: Lean. Que los otros 12 no: **a mano** | paper, sección 6 |
 | Todos los átomos son no degenerados | **Calculado** con fracciones exactas | `scripts/verifica.py` |
 | 404 redes reversibles mínimas: 26, 283 y 95 con 2, 3 y 4 pares | **Calculado**, dos programas | `scripts/corolarios.py`, `scripts/verifica.py` |
-| Sin átomos hay a lo sumo 48 reacciones, o 15 pares reversibles | **Calculado** con programación entera, un solo programa | `scripts/corolarios.py` |
-| 1 237 átomos con la noción E | **Calculado** | `scripts/control.py` |
+| Sin átomos hay a lo sumo 48 reacciones, o 15 pares reversibles | **Calculado** con dos métodos (programación entera y SAT) | `scripts/corolarios.py`, `scripts/maximos_sat.py` |
+| 1 237 átomos con la noción E; en dos pares reversibles, los 11 de Joshi y Shiu | **Calculado** | `scripts/control.py`, `scripts/joshi_shiu.py` |
 | Qué otros átomos son biestables, y la lista completa de redes biestables mínimas | **No decidido** | |
 | Que nadie lo haya hecho antes | **No demostrado**; búsqueda limitada | `LITERATURA.md` |
 

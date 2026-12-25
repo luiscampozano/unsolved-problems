@@ -29,9 +29,13 @@ if [ "$modo" != lean ]; then
   espera scripts/verifica.py "RESULTADO: todo correcto"
   paso "3. Control con el trabajo anterior"
   espera scripts/control.py "1022" "841"
+  espera scripts/joshi_shiu.py "de Joshi y Shiu: 11 | iguales: True"
   paso "4. Consecuencias: redes reversibles mínimas y tamaño máximo sin átomos"
   ARGS=40 espera scripts/corolarios.py "404 [(2, 26), (3, 283), (4, 95)]" "máximo de pares reversibles sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 15" \
     "máximo de reacciones sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 48"
+  sat="${CADICAL:-$(command -v cadical || ls "$HOME"/.elan/toolchains/*/bin/cadical 2>/dev/null | head -1 || true)}"
+  if [ -n "$sat" ]; then ARGS="$sat" espera scripts/maximos_sat.py "pares, 16 o más: NO" "reacciones, 49 o más: NO"
+  else echo "  (sin cadical: se omite el segundo método; viene con Lean, o use CADICAL=ruta)"; fi
 fi
 
 if [ "$modo" != rapido ]; then

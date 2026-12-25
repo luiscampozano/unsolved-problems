@@ -128,7 +128,7 @@ Si las reacciones son reversibles (42 pares), hay 404 redes multiestacionarias m
 Con dos especies no aparecía ninguna red mínima nueva con cuatro reacciones reversibles; con tres especies aparecen 95.
 
 \begin{computation}\label{comp:max}
-Una red sin átomos tiene a lo sumo 48 de las 84 reacciones, y a lo sumo 15 de los 42 pares reversibles; ambos máximos se alcanzan. Por tanto, toda red con 49 reacciones dirigidas o más, o con 16 pares reversibles o más, es multiestacionaria.
+Una red sin átomos tiene a lo sumo 48 de las 84 reacciones, y a lo sumo 15 de los 42 pares reversibles; ambos máximos se alcanzan (programación entera y, por separado, un solucionador SAT). Por tanto, toda red con 49 reacciones dirigidas o más, o con 16 pares reversibles o más, es multiestacionaria.
 \end{computation}
 
 \section{Existencia y herencia}\label{sec:inherit}
@@ -220,7 +220,7 @@ theorem classification {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) : MS N ↔ Has
 \end{lstlisting}
 Las definiciones de las que depende (\lean{IsRx}, \lean{field}, \lean{MS}, \lean{HasAtom}) están en \lean{Base.lean}, \lean{Table.lean} y \lean{Core.lean}. No se usa \lean{sorry} ni \lean{native\_decide}; un archivo recorre todas las constantes del desarrollo y falla si aparece un axioma no estándar.
 
-\paragraph{Controles fuera de Lean.} (i)~Con dos especies, la búsqueda da los 16 átomos conocidos. (ii)~Con tres reacciones reversibles y tres especies da 1\,022 redes multiestacionarias y 841 que no lo son, sin discrepancias red por red con \cite{CampozanoThree}. (iii)~Un programa que no comparte código con la búsqueda rehace los testigos con fracciones, compara los datos de Lean con el catálogo, comprueba los 1\,499 pesos en puntos racionales y busca contraejemplos: 600 reactores al azar sin átomos, ninguno con dos estados; el mismo detector ve los dos estados en 100 de 100 átomos de control.
+\paragraph{Controles fuera de Lean.} (i)~Con dos especies, la búsqueda da los 16 átomos conocidos. (ii)~Con tres reacciones reversibles y tres especies da 1\,022 redes multiestacionarias y 841 que no lo son, sin discrepancias red por red con \cite{CampozanoThree}. (iii)~Los átomos que caben en dos reacciones reversibles son, con la noción (E), los 11 de Joshi y Shiu \cite{JoshiShiuAtoms}, uno por uno. (iv)~Un programa que no comparte código con la búsqueda rehace los testigos con fracciones, compara los datos de Lean con el catálogo, comprueba los 1\,499 pesos en puntos racionales y busca contraejemplos: 600 reactores al azar sin átomos, ninguno con dos estados; el mismo detector ve los dos estados en 100 de 100 átomos de control.
 
 \paragraph{Un error instructivo.} La búsqueda numérica se detuvo dos veces antes de tiempo. El último átomo que apareció, $A\to B;\ B\to 2B;\ A+C\to 2B;\ 2B\to A+C;\ 2C\to A$, estaba oculto detrás de un peso que las muestras numéricas aceptaban y que la comprobación exacta rechazó.
 

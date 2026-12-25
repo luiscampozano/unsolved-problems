@@ -126,7 +126,7 @@ If the reactions are reversible (42 pairs), there are 404 minimal multistationar
 On two species no new minimal network appeared with four reversible reactions; on three species 95 appear.
 
 \begin{computation}\label{comp:max}
-A network without atoms has at most 48 of the 84 reactions, and at most 15 of the 42 reversible pairs; both maxima are attained. Hence every network with 49 or more directed reactions, or with 16 or more reversible pairs, is multistationary.
+A network without atoms has at most 48 of the 84 reactions, and at most 15 of the 42 reversible pairs; both maxima are attained (integer programming and, separately, a SAT solver). Hence every network with 49 or more directed reactions, or with 16 or more reversible pairs, is multistationary.
 \end{computation}
 
 \section{Existence and inheritance}\label{sec:inherit}
@@ -218,7 +218,7 @@ theorem classification {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) : MS N ↔ Has
 \end{lstlisting}
 The definitions on which it depends (\lean{IsRx}, \lean{field}, \lean{MS}, \lean{HasAtom}) are in \lean{Base.lean}, \lean{Table.lean} and \lean{Core.lean}. Neither \lean{sorry} nor \lean{native\_decide} is used; a file runs through all the constants of the development and fails if a nonstandard axiom appears.
 
-\paragraph{Checks outside Lean.} (i)~On two species, the search gives the 16 known atoms. (ii)~With three reversible reactions and three species it gives 1,022 multistationary networks and 841 that are not, with no discrepancy network by network with \cite{CampozanoThree}. (iii)~A program that shares no code with the search redoes the witnesses with fractions, compares the Lean data with the catalogue, checks the 1,499 weights at rational points and looks for counterexamples: 600 random reactors without atoms, none with two states; the same detector sees the two states in 100 of 100 control atoms.
+\paragraph{Checks outside Lean.} (i)~On two species, the search gives the 16 known atoms. (ii)~With three reversible reactions and three species it gives 1,022 multistationary networks and 841 that are not, with no discrepancy network by network with \cite{CampozanoThree}. (iii)~The atoms that fit in two reversible reactions are, with notion (E), the 11 of Joshi and Shiu \cite{JoshiShiuAtoms}, one by one. (iv)~A program that shares no code with the search redoes the witnesses with fractions, compares the Lean data with the catalogue, checks the 1,499 weights at rational points and looks for counterexamples: 600 random reactors without atoms, none with two states; the same detector sees the two states in 100 of 100 control atoms.
 
 \paragraph{An instructive error.} The numerical search stopped too early twice. The last atom to appear, $A\to B;\ B\to 2B;\ A+C\to 2B;\ 2B\to A+C;\ 2C\to A$, was hidden behind a weight that the numerical samples accepted and the exact check rejected.
 
