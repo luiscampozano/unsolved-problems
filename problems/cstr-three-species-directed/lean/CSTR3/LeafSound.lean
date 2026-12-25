@@ -49,7 +49,7 @@ theorem chkL_sound (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (h : chkL nn n g
     (g0 : ∀ i, 0 ≤ gv i) (g1 : ∀ i < gl, 0 < gv i) (l0 : ∀ i, 0 ≤ lv i)
     (hc : ∀ t < n + 6, 0 < ∑ a ∈ range n, hR p q r rs s n t a * w a) :
     0 ≤ (σ : ℝ) * (d3 (fun i j => ∑ a ∈ range n, w a * jR p q r rs 0 i j a) + d3 fun i j => ∑ a ∈ range n, w a * jR p q r rs 1 i j a) := by
-  simp only [chkL, wT_eq, Bool.and_eq_true, List.all_eq_true, Nat.blt_eq, Nat.beq_eq] at h
+  simp only [chkL, wT_eq, P3.f_eq, mulf_eq, addf_eq, Bool.and_eq_true, List.all_eq_true, Nat.blt_eq, Nat.beq_eq] at h
   obtain ⟨⟨⟨⟨⟨hI, hJ⟩, hij⟩, hlen⟩, hstr⟩, hrel, hmain⟩ := h
   set H := hR p q r rs s n with hH
   set c : ℕ → ℝ := fun t => ∑ a ∈ range n, H t a * w a with hcd
@@ -98,6 +98,7 @@ theorem chkL_sound (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (h : chkL nn n g
   set qr : ℕ → ℕ → ℕ → ℝ := fun r' a b => (if r' = b then tI a else 0) - ∑ p' ∈ range R, μ p' * g p' r' * H (hi p') a * H (hj p') b with hqr
   have Rq : ∀ r' < n, ∀ a < n, ∀ b < n, Rep nn nn p q r (qP3 R n mT vT
       (cut n fun a => sLP (fun x : ℕ × ℕ => (fP gT lT x.2).mul (hT (x.1 * n + a))) L.I) hT hi hj r' a b) (qr r' a b) := fun r' hr' a ha b hb => by
+    simp only [qP3, addf_eq, mulf_eq]
     have h2 := rep_sP (n := nn) (m := nn) R fun p' hp' => ((Rm p' hp').mul (Rv p' hp' r' hr')).mul ((HT _ (bij p' hp').1 a ha).mul (HT _ (bij p' hp').2 b hb))
     have h3 : Rep nn nn p q r (if r' = b then cut n (fun a => sLP (fun x : ℕ × ℕ => (fP gT lT x.2).mul (hT (x.1 * n + a))) L.I) a else P3.zero)
         (if r' = b then tI a else 0) := by split <;> [exact Rt a ha; exact Rep.zero]
@@ -124,11 +125,19 @@ theorem chkL_sound (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (h : chkL nn n g
     have e1 : ((u * 3 + i) * 3 + j) / 9 = u := by omega
     have e2 : ((u * 3 + i) * 3 + j) / 3 % 3 = i := by omega
     have e3 : ((u * 3 + i) * 3 + j) % 3 = j := by omega
-    rw [NP, e1, e2, e3, u1, u2]
+    simp only [NP, mulf_eq]; rw [e1, e2, e3, u1, u2]
     exact rep_sP n fun a ha => (HJ x hx i hi j hj a ha).mul (Rv p' hp' a ha)
-  set X := cut (2 * R * R * 3) (XP R N) with hX
-  have RX : ∀ x < 2, ∀ q' < R, ∀ s' < R, ∀ j < 3, Rep nn nn p q r (X (((x * R + q') * R + s') * 3 + j))
+  have R1 : ∀ x < 2, ∀ q' < R, ∀ s' < R, ∀ j < 3, Rep nn nn p q r (X1 R N x q' s' j)
       (Nf x q' 1 ((j + 1) % 3) * Nf x s' 2 ((j + 2) % 3) + -(Nf x q' 1 ((j + 2) % 3) * Nf x s' 2 ((j + 1) % 3))) := fun x hx q' hq' s' hs' j hj => by
+    have m1 : (j + 1) % 3 < 3 := Nat.mod_lt _ (by norm_num)
+    have m2 : (j + 2) % 3 < 3 := Nat.mod_lt _ (by norm_num)
+    simp only [X1, addf_eq, mulf_eq]
+    exact ((RN x hx q' hq' 1 (by norm_num) _ m1).mul (RN x hx s' hs' 2 (by norm_num) _ m2)).add
+      ((RN x hx q' hq' 1 (by norm_num) _ m2).mul (RN x hx s' hs' 2 (by norm_num) _ m1)).neg
+  set Yf : ℕ → ℕ → ℕ → ℕ → ℝ := fun x q' s' j => Nf x q' 1 ((j + 1) % 3) * Nf x s' 2 ((j + 2) % 3) + -(Nf x q' 1 ((j + 2) % 3) * Nf x s' 2 ((j + 1) % 3)) +
+    (Nf x s' 1 ((j + 1) % 3) * Nf x q' 2 ((j + 2) % 3) + -(Nf x s' 1 ((j + 2) % 3) * Nf x q' 2 ((j + 1) % 3))) with hYf
+  set X := cut (2 * R * R * 3) (XP R N) with hX
+  have RX : ∀ x < 2, ∀ q' < R, ∀ s' < R, ∀ j < 3, Rep nn nn p q r (X (((x * R + q') * R + s') * 3 + j)) (Yf x q' s' j) := fun x hx q' hq' s' hs' j hj => by
     have b1 := lt1 (lt1 hx hq') hs'
     rw [hX, cut, if_pos (by omega)]
     obtain ⟨u1, u2⟩ := dm1 (x := x) hq'
@@ -136,26 +145,21 @@ theorem chkL_sound (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (h : chkL nn n g
     set u := (x * R + q') * R + s' with hu
     have e1 : (u * 3 + j) / 3 = u := by omega
     have e3 : (u * 3 + j) % 3 = j := by omega
-    rw [XP, e1, e3, v1, v2, u1, u2]
-    have m1 : (j + 1) % 3 < 3 := Nat.mod_lt _ (by norm_num)
-    have m2 : (j + 2) % 3 < 3 := Nat.mod_lt _ (by norm_num)
-    exact ((RN x hx q' hq' 1 (by norm_num) _ m1).mul (RN x hx s' hs' 2 (by norm_num) _ m2)).add
-      ((RN x hx q' hq' 1 (by norm_num) _ m2).mul (RN x hx s' hs' 2 (by norm_num) _ m1)).neg
-  have RD : ∀ x < 2, ∀ p' < R, ∀ q' < R, ∀ s' < R, Rep nn nn p q r (D3P N X R x p' q' s') (D3 (Nf x) p' q' s') := fun x hx p' hp' q' hq' s' hs' => by
-    have h0 := (RN x hx p' hp' 0 (by norm_num) 0 (by norm_num)).mul (RX x hx q' hq' s' hs' 0 (by norm_num))
-    have h1 := (RN x hx p' hp' 0 (by norm_num) 1 (by norm_num)).mul (RX x hx q' hq' s' hs' 1 (by norm_num))
-    have h2 := (RN x hx p' hp' 0 (by norm_num) 2 (by norm_num)).mul (RX x hx q' hq' s' hs' 2 (by norm_num))
-    have := (h0.add h1).add h2
-    refine (show Rep nn nn p q r _ _ from this).congr ?_
-    simp only [D3]; norm_num; ring
-  have RS : ∀ x < 2, ∀ p' < R, ∀ q' < R, ∀ s' < R, Rep nn nn p q r (symP N X R x p' q' s') (sym (D3 (Nf x)) p' q' s') := fun x hx p' hp' q' hq' s' hs' =>
-    ((((RD x hx p' hp' q' hq' s' hs').add (RD x hx p' hp' s' hs' q' hq')).add (RD x hx q' hq' p' hp' s' hs')).add
-      (RD x hx q' hq' s' hs' p' hp')).add (RD x hx s' hs' p' hp' q' hq') |>.add (RD x hx s' hs' q' hq' p' hp')
+    rw [XP, e1, e3, v1, v2, u1, u2, addf_eq]
+    exact (R1 x hx q' hq' s' hs' j hj).add (R1 x hx s' hs' q' hq' j hj)
+  have RS : ∀ p' < R, ∀ q' < R, ∀ s' < R, Rep nn nn p q r (symP N X R p' q' s') (sym (D3 (Nf 0)) p' q' s' + sym (D3 (Nf 1)) p' q' s') := fun p' hp' q' hq' s' hs' => by
+    have := rep_sP (n := nn) (m := nn) (p := p) (q := q) (r := r) 2 fun x hx => rep_sP (n := nn) (m := nn) (p := p) (q := q) (r := r) 3 fun j hj =>
+      (((RN x hx p' hp' 0 (by norm_num) j hj).mul (RX x hx q' hq' s' hs' j hj)).add ((RN x hx q' hq' 0 (by norm_num) j hj).mul (RX x hx p' hp' s' hs' j hj))).add
+        ((RN x hx s' hs' 0 (by norm_num) j hj).mul (RX x hx p' hp' q' hq' j hj))
+    simp only [symP, addf_eq, mulf_eq]
+    refine Rep.congr this ?_
+    simp only [sum_range_succ, range_zero, sum_empty, sym, D3, hYf]
+    norm_num
+    ring
   refine cubic_nonneg w (fun p' => μ p' * c (hi p') * c (hj p')) g (jR p q r rs) T0 comb
     (fun p' hp' => mul_nonneg (mul_nonneg (al0 _) (hc _ (bij p' hp').1).le) (hc _ (bij p' hp').2).le) fun s' hs' q' hq' p' hp' => ?_
   have hz := allB_spec (allB_spec (allB_spec hC s' hs') q' (by omega)) p' (by omega)
-  have := isZ_sound hz (((Rep.con σ).mul ((RS 0 (by norm_num) p' (by omega) q' (by omega) s' hs').add
-    (RS 1 (by norm_num) p' (by omega) q' (by omega) s' hs'))).add (Ral _).neg) hp hq hr
+  have := isZ_sound hz (((Rep.con σ).mul (RS p' (by omega) q' (by omega) s' hs')).add (Ral _).neg) hp hq hr
   have h5 := al0 (L.cub.getD (ix3 p' q' s') 0)
   linarith
 

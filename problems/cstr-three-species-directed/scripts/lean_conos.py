@@ -52,7 +52,7 @@ class Hoja:
             if f==it: return s.local(("h",p),f".hyp {n-1-p}",it),q
         for f,q,pr in s.ders:
             if f==it:
-                h,Ms=pr; o=it if q>0 else neg(it); X=lambda j:tl([(e,c) for e,c in j]); 
+                h,*Ms=corta(pr,f,q,s.hip,s.k); o=it if q>0 else neg(it); X=lambda j:tl([(e,c) for e,c in j]); 
                 A=X([(tuple(e),c) for e,c in h])*s.tq(o); hy=[(n-1-p,M,s.hip[p][0]) for p,M in enumerate(Ms) if M]
                 for _,M,g in hy: A=A+X([(tuple(e),c) for e,c in M])*s.tq(g)
                 assert A.M<2**127
@@ -75,6 +75,20 @@ class Hoja:
         assert abs(c)<2**40 and len(ix)<=40; t=con(1)
         for i in reversed(ix): t=(tl(s.ch.G[i]) if i<2048 else s.tl[i-2048])*t
         return abs(c)+sum((i+1)<<(40+12*j) for j,i in enumerate(ix)),g,con(abs(c))*t
+def vale(h,Ms,f,q,hip,k):
+    if not h: return False
+    o={e:q*c for e,c in por(h,pqr(f,k)).items()}
+    for M,(t,qt) in zip(Ms,hip):
+        for e,c in por(M,pqr(t,k)).items(): o[e]=o.get(e,0)-qt*c
+    return min(o.values())>=0
+def corta(pr,f,q,hip,k):
+    """la misma identidad con enteros pequeños (se redondea y se vuelve a comprobar)"""
+    h={tuple(e):c for e,c in pr[0]}; Ms=[{tuple(e):c for e,c in M} for M in pr[1]]; mx=max(c for d in [h]+Ms for c in d.values())
+    for b in range(1,64):
+        if 2**b>mx: break
+        R=[{e:v for e,v in ((e,(c*2**b*2+mx)//(2*mx)) for e,c in d.items()) if v} for d in [h]+Ms]
+        if vale(R[0],R[1:],f,q,hip,k): return [list(d.items()) for d in R]
+    return [list(d.items()) for d in [h]+Ms]
 def enco(it): return hex(chk(it))
 def hoja(ch,da,C,hip,ders,sv):
     m,H0,J,_=da; k=ch.k; s=Hoja(ch,hip,ders,sv); sg=[1]*m+list(sv)*2; H=[[x*sg[t] for x in r] for t,r in enumerate(H0)]
@@ -161,7 +175,7 @@ def modulo(ch,nom):
     t+=f"def nets : List NetD := {L('n%d'%i for i in range(len(ch.nets)))}\n\ntheorem ok : chkCh {R} {L(signos(ch.k))} {ch.nn} G nets = true := by decide +kernel\n\nend CSTR3.{nom}\n"
     return t
 if __name__=="__main__":
-    por=int(ARG[1]) if len(ARG)>1 else 40; todo={}
+    cada=int(ARG[1]) if len(ARG)>1 else 40; todo={}
     for l in open(ARG[2] if len(ARG)>2 else "catalog/conos.jsonl"):
         i,ce=json.loads(l)
         for n,k,hs in ce: todo.setdefault(k,{}).setdefault(tuple(sorted(n)),(n,hs))
@@ -170,8 +184,8 @@ if __name__=="__main__":
     dest=ARG[3] if len(ARG)>3 else "lean/CSTR3"; tot=0
     for k in sorted(todo):
         v=[todo[k][x] for x in sorted(todo[k])]
-        for j in range(0,len(v),por):
-            ch=Chunk(k); nom=f"C{k:02d}_{j//por:02d}"
-            for n,hs in v[j:j+por]: red(ch,n,hs)
+        for j in range(0,len(v),cada):
+            ch=Chunk(k); nom=f"C{k:02d}_{j//cada:02d}"
+            for n,hs in v[j:j+cada]: red(ch,n,hs)
             t=modulo(ch,nom); open(f"{dest}/{nom}.lean","w").write(t); tot+=len(ch.nets); print(nom,len(ch.nets),"redes, factores",len(ch.G),"nn",ch.nn,"KB",len(t)//1024,flush=True)
     print("redes:",tot)

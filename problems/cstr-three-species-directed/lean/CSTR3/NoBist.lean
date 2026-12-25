@@ -117,10 +117,10 @@ lemma det_add_zero {P Q : Matrix (Fin 3) (Fin 3) ℝ} {a b v : Fin 3 → ℝ} (h
   simp only [Matrix.add_apply, hQ] at h0 ⊢
   linear_combination h0 / 4
 
-/-- **Criterion.**  If all the bimolecular reactants of a network are the same complex, the network is not bistable. -/
-theorem not_bistable_of_one_source {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (c : Cx)
-    (h : ∀ r ∈ N, size r.1 = 2 → r.1 = c) : ¬ Bistable N := by
-  rintro ⟨k, u, d, x, y, -, -, -, -, -, hne, hx, hy, sx, sy⟩
+/-- If all the bimolecular reactants of a network are the same complex, two steady states have opposite Jacobian determinants. -/
+theorem one_source {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (c : Cx) (h : ∀ r ∈ N, size r.1 = 2 → r.1 = c) {k : Rx → ℝ}
+    {u d x y : Fin 3 → ℝ} (hne : x ≠ y) (hx : ∀ i, field N k u d x i = 0) (hy : ∀ i, field N k u d y i = 0) :
+    (jac N k d x).det + (jac N k d y).det = 0 := by
   have lin : ∀ e : Cx, size e ≤ 1 → ∀ j, dmono y e j = dmono x e j := by
     rintro ⟨a, b, e⟩ he j
     simp only [size] at he
@@ -131,7 +131,7 @@ theorem not_bistable_of_one_source {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (c
       first
         | (exfalso; omega)
         | (fin_cases j <;> simp [dmono])
-  have := det_add_zero (P := jac N k d x) (Q := jac N k d y) (v := fun j => y j - x j)
+  exact det_add_zero (P := jac N k d x) (Q := jac N k d y) (v := fun j => y j - x j)
     (a := fun i => ∑ r ∈ N, if r.1 = c then k r * dl r i else 0) (b := fun j => dmono y c j - dmono x c j)
     (fun h0 => hne (funext fun j => by have := congrFun h0 j; simp only [Pi.zero_apply] at this; linarith))
     (fun i => by rw [sum_jac_kill hN k u d x y i, hx, hy]; ring) (fun i j => by
@@ -145,6 +145,12 @@ theorem not_bistable_of_one_source {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (c
           have h2 : size r.1 ≠ 2 := fun h2 => hc (h r hr h2)
           omega
         rw [if_neg hc, lin r.1 this]; ring)
+
+/-- **Criterion.**  If all the bimolecular reactants of a network are the same complex, the network is not bistable. -/
+theorem not_bistable_of_one_source {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (c : Cx)
+    (h : ∀ r ∈ N, size r.1 = 2 → r.1 = c) : ¬ Bistable N := by
+  rintro ⟨k, u, d, x, y, -, -, -, -, -, hne, hx, hy, sx, sy⟩
+  have := one_source hN c h hne hx hy
   have h1 := sx.det_neg
   have h2 := sy.det_neg
   linarith

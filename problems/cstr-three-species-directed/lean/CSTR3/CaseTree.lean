@@ -29,7 +29,7 @@ def mxZ : List ℤ → ℤ
 /-- Polynomial in `X - 1, Y - 1, Z - 1`, after a shift `z` of the exponents. -/
 def qP (R : List ℤ) (z0 z1 z2 : ℤ) (n m : ℕ) : List Tm → P3
   | [] => P3.zero
-  | t :: L => (qP R z0 z1 z2 n m L).f fun A => (wP n m t.1 (xE R t 0 - z0).toNat (xE R t 1 - z1).toNat (xE R t 2 - z2).toNat).f fun B => B.add A
+  | t :: L => (qP R z0 z1 z2 n m L).f fun A => (fN (xE R t 0 - z0).toNat fun a => fN (xE R t 1 - z1).toNat fun b => fN (xE R t 2 - z2).toNat fun c => wP n m t.1 a b c).f fun B => B.add A
 def okE (R : List ℤ) (z0 z1 z2 : ℤ) (L : List Tm) : Bool := L.all fun t => decide (z0 ≤ xE R t 0) && decide (z1 ≤ xE R t 1) && decide (z2 ≤ xE R t 2)
 
 /-- Value of the shift. -/
@@ -60,7 +60,7 @@ lemma rep_qP {z0 z1 z2 : ℤ} : ∀ {L : List Tm}, okE R z0 z1 z2 L = true →
     have := (rep_wP (n := n) (m := m) (p := Real.exp (c 0) - 1) (q := Real.exp (c 1) - 1) (r := Real.exp (c 2) - 1) t.1 (xE R t 0 - z0).toNat
       (xE R t 1 - z1).toNat (xE R t 2 - z2).toNat).add (rep_qP (L := L) (by simpa [okE, Bool.and_eq_true] using h3))
     rw [term_val h0 h1 h2] at this
-    simp only [qP, P3.f_eq]
+    simp only [qP, P3.f_eq, fN_eq]
     convert this using 1
     simp only [tv, List.map_cons, List.sum_cons]; ring
 
@@ -95,11 +95,11 @@ def shq {α : Type} (R : List ℤ) (L : List Tm) (k : ℤ → ℤ → ℤ → α
   fZ (mnZ (L.map fun t => xE R t 0)) fun z0 => fZ (mnZ (L.map fun t => xE R t 1)) fun z1 => fZ (mnZ (L.map fun t => xE R t 2)) fun z2 => k z0 z1 z2
 def derS (R : List ℤ) (hy : List (List Tm)) (n m : ℕ) : List (ℕ × ℕ) → P3
   | [] => P3.zero
-  | x :: M => (derS R hy n m M).f fun A => (shq R (hy.getD x.1 []) fun z0 z1 z2 => (lP n m (dc x.2)).mul (qP R z0 z1 z2 n m (hy.getD x.1 []))).f fun B => B.add A
+  | x :: M => (derS R hy n m M).f fun A => (shq R (hy.getD x.1 []) fun z0 z1 z2 => mulf (lP n m (dc x.2)) (qP R z0 z1 z2 n m (hy.getD x.1 []))).f fun B => B.add A
 def derOK (R : List ℤ) (hy : List (List Tm)) (D : Der) : Bool :=
   cpos (dc D.h) && (D.Ms.all fun x => cpos (dc x.2) && shq R (hy.getD x.1 []) fun z0 z1 z2 => okE R z0 z1 z2 (hy.getD x.1 [])) &&
   shq R (dc D.f) fun z0 z1 z2 => okE R z0 z1 z2 (dc D.f) &&
-    (((lP D.n D.m (dc D.h)).mul (qP R z0 z1 z2 D.n D.m (dc D.f))).add (derS R hy D.n D.m D.Ms).neg).nn D.n D.m
+    (addf (mulf (lP D.n D.m (dc D.h)) (qP R z0 z1 z2 D.n D.m (dc D.f))) (derS R hy D.n D.m D.Ms).neg).f fun z => z.nn D.n D.m
 
 lemma cpos_pos {p q r : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) {L : List Tm} (h : cpos L = true) : 0 < tv p q r L := by
   simp only [cpos, Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true, decide_eq_true_eq] at h
@@ -113,7 +113,7 @@ lemma cpos_pos {p q r : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) {L : List Tm
 
 lemma der_sound (hc : ∀ h, 0 < c h) {hy : List (List Tm)} (H : ∀ i, 0 ≤ tv (lR R c 0) (lR R c 1) (lR R c 2) (hy.getD i [])) {D : Der}
     (h : derOK R hy D = true) : 0 ≤ tv (lR R c 0) (lR R c 1) (lR R c 2) (dc D.f) := by
-  simp only [derOK, shq, fZ_eq, Bool.and_eq_true, List.all_eq_true] at h
+  simp only [derOK, shq, fZ_eq, P3.f_eq, addf_eq, mulf_eq, Bool.and_eq_true, List.all_eq_true] at h
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h
   have e : ∀ i, 0 < Real.exp (c i) - 1 := fun i => by have := Real.one_lt_exp_iff.2 (hc i); linarith
   have hs : ∀ Ms : List (ℕ × ℕ), (∀ x ∈ Ms, cpos (dc x.2) = true ∧ okE R (mnZ ((hy.getD x.1 []).map fun t => xE R t 0))
@@ -128,7 +128,7 @@ lemma der_sound (hc : ∀ h, 0 < c h) {hy : List (List Tm)} (H : ∀ i, 0 ≤ tv
       obtain ⟨k1, k2⟩ := hM x (by simp)
       have := ((rep_lP (n := D.n) (m := D.m) (p := Real.exp (c 0) - 1) (q := Real.exp (c 1) - 1) (r := Real.exp (c 2) - 1) (dc x.2)).mul
         (rep_qP (c := c) k2)).add hv
-      refine ⟨_, ?_, by simpa only [derS, shq, fZ_eq, P3.f_eq] using this⟩
+      refine ⟨_, ?_, by simpa only [derS, shq, fZ_eq, P3.f_eq, mulf_eq] using this⟩
       exact add_nonneg (mul_nonneg (cpos_pos (e 0) (e 1) (e 2) k1).le (mul_nonneg (H _) (sh_pos _ _ _ _).le)) v0
   obtain ⟨v, v0, hv⟩ := hs D.Ms h2
   have := (nn_sound h4 (((rep_lP (dc D.h)).mul (rep_qP (c := c) h3)).add hv.neg) (e 0).le (e 1).le (e 2).le).1

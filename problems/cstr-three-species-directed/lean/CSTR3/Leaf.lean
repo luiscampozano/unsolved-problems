@@ -89,12 +89,12 @@ lemma rep_jP (rs : ℕ → Rx) (x i j a : ℕ) : Rep nn nn p q r (jP nn rs x i j
 /-- Digits: a coefficient and the indices of the factors. -/
 def dI : ℕ → ℕ → List ℕ
   | 0, _ => []
-  | f + 1, n => fN n fun n => if n = 0 then [] else (n % 4096 - 1) :: dI f (n / 4096)
+  | f + 1, n => fN n fun n => if n = 0 then [] else fN (n % 4096 - 1) fun i => i :: dI f (n / 4096)
 def fv (gv lv : ℕ → ℝ) (c : ℕ) : ℝ := (c % 2 ^ 40 : ℕ) * ((dI 40 (c / 2 ^ 40)).map fun i => if i < 2048 then gv i else lv (i - 2048)).prod
 def pL (gT lT : ℕ → P3) : List ℕ → P3
   | [] => P3.con 1
-  | i :: L => (pL gT lT L).f fun A => (if i < 2048 then gT i else lT (i - 2048)).mul A
-def fP (gT lT : ℕ → P3) (c : ℕ) : P3 := (P3.con (c % 2 ^ 40 : ℕ)).mul (pL gT lT (dI 40 (c / 2 ^ 40)))
+  | i :: L => (pL gT lT L).f fun A => mulf (if i < 2048 then gT i else lT (i - 2048)) A
+def fP (gT lT : ℕ → P3) (c : ℕ) : P3 := mulf (P3.con (c % 2 ^ 40 : ℕ)) (pL gT lT (dI 40 (c / 2 ^ 40)))
 
 section
 variable {gT lT : ℕ → P3} {gv lv : ℕ → ℝ}
@@ -105,11 +105,11 @@ lemma rep_fP (hg : ∀ i, Rep nn nn p q r (gT i) (gv i)) (hl : ∀ i, Rep nn nn 
     induction L with
     | nil => simpa [pL] using (Rep.con (n := nn) (m := nn) (p := p) (q := q) (r := r) 1)
     | cons i L ih =>
-      simp only [pL, P3.f_eq, List.map_cons, List.prod_cons]
+      simp only [pL, P3.f_eq, mulf_eq, List.map_cons, List.prod_cons]
       refine Rep.mul ?_ ih
       split <;> [exact hg i; exact hl _]
   have h := (Rep.con (n := nn) (m := nn) (p := p) (q := q) (r := r) ((c % 2 ^ 40 : ℕ) : ℤ)).mul (this (dI 40 (c / 2 ^ 40)))
-  unfold fP fv
+  unfold fP fv; rw [mulf_eq]
   convert h using 1
   push_cast; rfl
 
@@ -161,44 +161,45 @@ lemma rep_sLP {α : Type} {F : α → P3} {f : α → ℝ} : ∀ L : List α, (�
     have := (h x (by simp)).add (rep_sLP L fun y hy => h y (by simp [hy]))
     simpa [sLP] using this
 
-/-- Decode a list of terms. -/
+/-- Decode a list of terms (raw operations on literals, every field evaluated). -/
 def dT : ℕ → ℕ → List Tm
   | 0, _ => []
-  | f + 1, n => fN n fun n => if n = 0 then [] else
-      (if n % 2 = 0 then -((n / 2 % 18446744073709551616 : ℕ) : ℤ) else ((n / 2 % 18446744073709551616 : ℕ) : ℤ), n / 36893488147419103232 % 32,
-        n / 1180591620717411303424 % 32, n / 37778931862957161709568 % 32) :: dT f (n / 1208925819614629174706176)
+  | f + 1, n => fN n fun n => Bool.rec
+      (fN (Nat.mod (Nat.div n 2) 18446744073709551616) fun c => fN (Nat.mod (Nat.div n 36893488147419103232) 32) fun a =>
+        fN (Nat.mod (Nat.div n 1180591620717411303424) 32) fun b => fN (Nat.mod (Nat.div n 37778931862957161709568) 32) fun d =>
+        (Bool.rec (Int.negOfNat c) (Int.ofNat c) (Nat.beq (Nat.mod n 2) 1), a, b, d) :: dT f (Nat.div n 1208925819614629174706176))
+      [] (Nat.beq n 0)
 def dc (c : ℕ) : List Tm := dT 1000 c
 
 def ix3 (p q s : ℕ) : ℕ := s * (s + 1) * (s + 2) / 6 + q * (q + 1) / 2 + p
 
-def D3P (N X : ℕ → P3) (R x p q s : ℕ) : P3 :=
-  (((N (((x * R + p) * 3) * 3)).mul (X ((((x * R + q) * R + s) * 3)))).add
-    ((N (((x * R + p) * 3) * 3 + 1)).mul (X ((((x * R + q) * R + s) * 3 + 1))))).add
-    ((N (((x * R + p) * 3) * 3 + 2)).mul (X ((((x * R + q) * R + s) * 3 + 2))))
-def symP (N X : ℕ → P3) (R x p q s : ℕ) : P3 :=
-  ((((D3P N X R x p q s).add (D3P N X R x p s q)).add (D3P N X R x q p s)).add (D3P N X R x q s p)).add (D3P N X R x s p q) |>.add (D3P N X R x s q p)
+def symP (N X : ℕ → P3) (R p q s : ℕ) : P3 := sP 2 fun x => sP 3 fun j =>
+  addf (addf (mulf (N (((x * R + p) * 3 + 0) * 3 + j)) (X (((x * R + q) * R + s) * 3 + j))) (mulf (N (((x * R + q) * 3 + 0) * 3 + j)) (X (((x * R + p) * R + s) * 3 + j))))
+    (mulf (N (((x * R + s) * 3 + 0) * 3 + j)) (X (((x * R + p) * R + q) * 3 + j)))
 def NP (n R : ℕ) (jT gT : ℕ → P3) (y : ℕ) : P3 :=
-  sP n fun a => (jT ((((y / 9 / R) * 3 + y / 3 % 3) * 3 + y % 3) * n + a)).mul (gT (y / 9 % R * n + a))
+  sP n fun a => mulf (jT ((((y / 9 / R) * 3 + y / 3 % 3) * 3 + y % 3) * n + a)) (gT (y / 9 % R * n + a))
+def X1 (R : ℕ) (N : ℕ → P3) (x q s j : ℕ) : P3 :=
+  addf (mulf (N (((x * R + q) * 3 + 1) * 3 + (j + 1) % 3)) (N (((x * R + s) * 3 + 2) * 3 + (j + 2) % 3)))
+    (mulf (N (((x * R + q) * 3 + 1) * 3 + (j + 2) % 3)) (N (((x * R + s) * 3 + 2) * 3 + (j + 1) % 3))).neg
 def XP (R : ℕ) (N : ℕ → P3) (y : ℕ) : P3 :=
-  ((N (((y / 3 / R / R * R + y / 3 / R % R) * 3 + 1) * 3 + (y % 3 + 1) % 3)).mul (N (((y / 3 / R / R * R + y / 3 % R) * 3 + 2) * 3 + (y % 3 + 2) % 3))).add
-    ((N (((y / 3 / R / R * R + y / 3 / R % R) * 3 + 1) * 3 + (y % 3 + 2) % 3)).mul (N (((y / 3 / R / R * R + y / 3 % R) * 3 + 2) * 3 + (y % 3 + 1) % 3))).neg
+  addf (X1 R N (y / 3 / R / R) (y / 3 / R % R) (y / 3 % R) (y % 3)) (X1 R N (y / 3 / R / R) (y / 3 % R) (y / 3 / R % R) (y % 3))
 
 def qP3 (R n : ℕ) (mT gT tT hT : ℕ → P3) (hi hj : ℕ → ℕ) (r a b : ℕ) : P3 :=
-  (if r = b then tT a else P3.zero).add (sP R fun p => ((mT p).mul (gT (p * n + r))).mul ((hT (hi p * n + a)).mul (hT (hj p * n + b)))).neg
+  addf (if r = b then tT a else P3.zero) (sP R fun p => mulf (mulf (mT p) (gT (p * n + r))) (mulf (hT (hi p * n + a)) (hT (hj p * n + b)))).neg
 
 def chkL (nn n gl : ℕ) (σ : ℤ) (hT jT gT lT : ℕ → P3) (L : LeafD) : Bool :=
   (L.I.all fun x => Nat.blt x.1 (n + 6)) && (L.J.all fun x => Nat.blt x.1 (n + 6)) && (L.ij.all fun x => Nat.blt x.1 (n + 6) && Nat.blt x.2 (n + 6)) &&
   Nat.beq L.ij.length L.R && ((L.I.any fun x => str gl x.2) || (L.J.any fun x => str gl x.2)) &&
-  wT (fun a => sLP (fun x : ℕ × ℕ => (fP gT lT x.2).mul (hT (x.1 * n + a))) L.I) (fun tT =>
-    allB n (fun a => ((tT a).add (sLP (fun x : ℕ × ℕ => (fP gT lT x.2).mul (hT (x.1 * n + a))) L.J).neg).isZ nn nn) &&
+  wT (fun a => sLP (fun x : ℕ × ℕ => mulf (fP gT lT x.2) (hT (x.1 * n + a))) L.I) (fun tT =>
+    allB n (fun a => (addf (tT a) (sLP (fun x : ℕ × ℕ => mulf (fP gT lT x.2) (hT (x.1 * n + a))) L.J).neg).f fun z => z.isZ nn nn) &&
     (L.J.isEmpty ||
       wT (fun i => fP gT lT (L.mu.getD i 0)) (fun mT => wT (fun i => lP nn nn (dc (L.g.getD i 0))) (fun vT =>
         allB n (fun r => allB n fun a => allB (a + 1) fun b =>
-          ((qP3 L.R n mT vT tT hT (fun p => (L.ij.getD p (0, 0)).1) (fun p => (L.ij.getD p (0, 0)).2) r a b).add
-            (qP3 L.R n mT vT tT hT (fun p => (L.ij.getD p (0, 0)).1) (fun p => (L.ij.getD p (0, 0)).2) r b a)).isZ nn nn) &&
+          (addf (qP3 L.R n mT vT tT hT (fun p => (L.ij.getD p (0, 0)).1) (fun p => (L.ij.getD p (0, 0)).2) r a b)
+            (qP3 L.R n mT vT tT hT (fun p => (L.ij.getD p (0, 0)).1) (fun p => (L.ij.getD p (0, 0)).2) r b a)).f fun z => z.isZ nn nn) &&
         wT (NP n L.R jT vT) (fun N => wT (XP L.R N) (fun X =>
           allB L.R fun s => allB (s + 1) fun q => allB (q + 1) fun p =>
-            (((P3.con σ).mul ((symP N X L.R 0 p q s).add (symP N X L.R 1 p q s))).add (fP gT lT (L.cub.getD (ix3 p q s) 0)).neg).isZ nn nn)
+            (addf (mulf (P3.con σ) (symP N X L.R p q s)) (fP gT lT (L.cub.getD (ix3 p q s) 0)).neg).f fun z => z.isZ nn nn)
           (2 * L.R * L.R * 3) []) (2 * L.R * 9) []) (L.R * n) []) L.R [])) n []
 
 end CSTR3.KB

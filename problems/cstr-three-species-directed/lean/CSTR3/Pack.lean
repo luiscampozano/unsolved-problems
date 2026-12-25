@@ -73,6 +73,12 @@ lemma rep_lP : ∀ L : List Tm, Rep n m p q r (lP n m L) (tv p q r L)
     have := (rep_tP (n := n) (m := m) (p := p) (q := q) (r := r) t).add (rep_lP L)
     simpa [lP, tv] using this
 
+/-- Sum and product of evaluated terms. -/
+def addf (x y : P3) : P3 := x.f fun x => y.f fun y => x.add y
+def mulf (x y : P3) : P3 := x.f fun x => y.f fun y => x.mul y
+lemma addf_eq (x y : P3) : addf x y = x.add y := by simp [addf]
+lemma mulf_eq (x y : P3) : mulf x y = x.mul y := by simp [mulf]
+
 /-- `Σ_{a<n} F a`. -/
 def sP : ℕ → (ℕ → P3) → P3
   | 0, _ => P3.zero
@@ -86,14 +92,23 @@ lemma rep_sP {F : ℕ → P3} {f : ℕ → ℝ} : ∀ k, (∀ a < k, Rep n m p q
 
 /-! ## Tables -/
 
+/-- Entry `i` of a list (by recursors: fast in the kernel). -/
+def gt (l : List P3) : ℕ → P3 := List.rec (fun _ => P3.zero) (fun x _ ih i => Nat.rec x (fun j _ => ih j) i) l
+lemma gt_eq (l : List P3) (i : ℕ) : gt l i = l.getD i P3.zero := by
+  induction l generalizing i with
+  | nil => simp [gt]
+  | cons x l ih => cases i with
+    | zero => simp [gt]
+    | succ i => simpa [gt] using ih i
+
 /-- A table of `k` evaluated entries. -/
 def wT {α : Type} (F : ℕ → P3) (κ : (ℕ → P3) → α) : ℕ → List P3 → α
-  | 0, acc => κ fun i => acc.getD i P3.zero
+  | 0, acc => κ (gt acc)
   | k + 1, acc => (F k).f fun x => wT F κ k (x :: acc)
 def cut (k : ℕ) (F : ℕ → P3) (i : ℕ) : P3 := if i < k then F i else P3.zero
 lemma wT_aux {α : Type} (F : ℕ → P3) (κ : (ℕ → P3) → α) : ∀ k acc,
     wT F κ k acc = κ fun i => ((List.range k).map F ++ acc).getD i P3.zero
-  | 0, acc => by simp [wT]
+  | 0, acc => by simp only [wT, List.range_zero, List.map_nil, List.nil_append]; congr 1; funext i; exact gt_eq acc i
   | k + 1, acc => by simp only [wT, P3.f_eq, wT_aux F κ k, List.range_succ, List.map_append, List.map_cons, List.map_nil,
       List.append_assoc, List.cons_append, List.nil_append]
 lemma wT_eq {α : Type} (F : ℕ → P3) (κ : (ℕ → P3) → α) (k : ℕ) : wT F κ k [] = κ (cut k F) := by
