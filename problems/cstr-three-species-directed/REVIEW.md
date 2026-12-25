@@ -11,13 +11,14 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 3 | No hay dos átomos equivalentes; 22, 397, 515 y 358 | `atom_distinct`, `size_table` |
 | 4 | Agregar reacciones conserva la multiestacionariedad | `ms_of_feas`, `Feas.mono`, `MS.mono` |
 | 5 | La tabla de 84 reacciones es la clase completa | `isRx_iff`, `rx_length` |
-| 6 | 325 átomos son biestables: 10, 78, 154 y 83 | `bistable_atoms`, `bistIdx_count`, `bist_sizes` |
+| 6 | Un átomo es biestable si y solo si es uno de 352: 10, 78, 154 y 110 | `bistable_iff`, `bist_sizes`, `partition` |
 | 7 | Routh–Hurwitz implica autovalores con parte real negativa | `stable_of_hur` |
 | 8 | El jacobiano son las derivadas parciales | `jac_hasDerivAt` |
 | 9 | Con un solo reactivo bimolecular no hay biestabilidad; se aplica a 416 átomos | `not_bistable_of_one_source`, `not_bistable_atoms`, `oneSrc_count` |
 | 10 | Con dos reacciones, son biestables exactamente 10 redes | `bistable_two_reactions`, `two_bist` |
+| 11 | 519 átomos no son biestables, por certificados en conos; 4 por especie sin cambio; el 113 aparte | `not_bistable_cones`, `KB.not_bistable_4`, `KB.not_bistable_113` |
 
-**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y 298 de los 714 átomos no biestables.
+**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y la lista de 251 redes biestables mínimas de tres reacciones.
 
 ## 2. Ataques y resultado
 
@@ -37,6 +38,9 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | ¿Los archivos generados salen del catálogo? | `reproducir.sh rapido` los rehace y compara | Sin diferencias |
 | ¿Axiomas ocultos? | `AxiomCheck.lean` recorre todas las constantes | Solo `propext`, `Classical.choice`, `Quot.sound` |
 | ¿La búsqueda de biestables ve lo conocido? | Las 162 redes biestables mínimas de dos especies | Las 162 con candidato numérico |
+| ¿Se acepta un certificado de conos falso? | Seis alterados: falta un cono, otra desigualdad, átomo biestable, signo al revés, árbol incompleto, certificado vacío (`scripts/rechazo_conos.py`) | `verifica_conos.py` rechaza los seis. Al principio aceptaba dos: ver la sección 4 |
+| ¿Coinciden las biestables de tres reacciones con el trabajo de dos especies? | Las que usan solo dos especies, red por red (`scripts/control_dos_especies.py`) | Las mismas 44 |
+| ¿Alguna red de tres reacciones descartada es biestable? | Búsqueda al azar en las 892, sin mirar cómo se decidieron (`scripts/contraste3.py`) | Encuentra 170 de las 173 biestables y ninguna de las 719 descartadas |
 
 ## 3. Puntos débiles que conviene atacar
 
@@ -44,8 +48,8 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 2. **Definiciones.** Todo depende de unas 40 líneas de `Base.lean`, `Table.lean` y `Core.lean`.
 3. **Noción de contener.** Con otra noción la lista cambia (1 237). Hay que leer siempre "salvo permutación, quitando reacciones".
 4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
-5. **298 átomos no biestables fuera de Lean.** Uno tiene prueba a mano (113). Los otros 297 los descartan dos programas con polinomios exactos (120 y 177) que comparten la fórmula del determinante. Controles: la fórmula coincide con el determinante directo en los testigos exactos; ningún biestable cae en el criterio; y se buscaron por optimización sumas negativas en los 177: hubo dos avisos, 664 y 673, que en aritmética exacta resultaron errores de redondeo.
-6. **Biestables.** 325 es una cota inferior: cada pasada de búsqueda agregó alguno, y la última todavía uno. Quedan 253 átomos sin decidir.
+5. **Biestabilidad de los átomos.** Está en Lean, pero los certificados son muchos (283 archivos generados). Conviene leer `Bad.lean` (qué es `Bad`), `ConeOK` y `FaceOK` en `Region.lean` y `bistable_iff` en `NoBistAll.lean`.
+6. **Redes biestables de tres reacciones (251).** No están en Lean. Lo menos revisado son las 36 que se descartan con un polinomio de grado tres y las 26 de dos especies con la fórmula del determinante.
 7. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
 
 ## 4. Errores cometidos y corregidos
@@ -55,5 +59,6 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 - Los primeros 577 pesos cubrían los conos abiertos, pero no todos los bordes. Se pasó a 69 regiones y 1 499 pesos.
 - Los testigos de 21 átomos tenían jacobiano singular en uno de los estados. Se buscaron otros; ahora los 1 292 tienen un testigo no degenerado.
 - Tres corridas de Actions fallaron mientras se depuraba Lean, y otra (51801759183) porque la revisión de axiomas nombraba teoremas que `CSTR3.lean` aún no importaba. Se corrigió en el commit siguiente.
-- La primera búsqueda de biestables se daba por casi completa y no lo estaba: un segundo buscador encontró 23 más en ocho minutos. Por eso 325 se presenta como cota inferior.
+- La primera búsqueda de biestables se daba por casi completa y no lo estaba: un segundo buscador encontró 23 más en ocho minutos. Se llegó a 352 por la tarde; ahora el número es exacto, porque los otros 940 están descartados.
+- **El verificador de conos aceptaba certificados vacíos.** Faltaba exigir que estuvieran todos los conos y tratar el caso en que una especie no participa: su cociente vale siempre 1 y las desigualdades del cono son imposibles, así que el certificado no dice nada. Lo mostró la prueba negativa, a las 13:52. En las redes de tres reacciones afectaba a 75: 44 eran biestables. Entre los átomos no cambió nada: los 523 pasan la comprobación corregida, y en Lean ese caso va aparte (`faces_ok`, `inert`).
 - Los márgenes de los dos buscadores tenían signo contrario y el certificador ignoró los primeros candidatos del segundo. Se detectó porque el conteo no cuadraba.

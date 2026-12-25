@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Verifica, solo con enteros, los certificados de catalog/conos.jsonl: los átomos de la lista no son biestables. (Calculado; no está en Lean.)
+"""Verifica, solo con enteros, los certificados de catalog/conos.jsonl: los átomos de la lista no son biestables. 
+Es un segundo control: los mismos certificados se comprueban en Lean (lean/CSTR3/C*.lean).
 No busca nada y no usa el programa que los produjo (no_biestables_conos.py), sino solo base.py, los átomos y los pesos.
 
 Qué se verifica. Sean x=(1,1,1), y=l, v_i=l_i-1, s_i=signo(v_i), y (paper, ecuación 2) A_i=d_i v_i, B_i=u_i v_i. En un cono abierto de l, con k>0,

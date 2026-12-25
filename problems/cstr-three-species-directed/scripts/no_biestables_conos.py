@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Átomos que NO son biestables, por conos: busca los certificados que comprueba scripts/verifica_conos.py. (Calculado; no está en Lean.)
+"""Átomos que NO son biestables, por conos: busca los certificados que comprueba scripts/verifica_conos.py. 
+Están también en Lean: lean_conos.py y lean_regiones.py los pasan a lean/CSTR3/C*.lean y V*.lean.
 Fijados los cocientes l, las constantes k posibles forman un cono poliédrico: k_r >= 0, s_i A_i >= 0, s_i B_i >= 0 (paper, ecuación 2). Se eligen
 n+1 de esas n+6 desigualdades (así el cono crece); sus rayos son menores, o sea polinomios en l. En ellos det J(x)+det J(y) es una forma cúbica y
 basta que sus coeficientes sean >= 0. Los puntos de muestra solo proponen qué desigualdades usar; el signo de cada polinomio se decide EXACTO por
@@ -275,6 +276,7 @@ if __name__=="__main__":
             for l in open(f): o[json.loads(l)[0]]=l
         open("catalog/conos.jsonl","w").writelines(o[i] for i in sorted(o)); B={b["id"] for b in json.load(open("catalog/biestables.json"))}; assert not B&set(o)
         R={i:"un reactivo" if len({RX[r][0] for r in a["r"] if sum(RX[r][0])==2})<=1 else "conos" for i,a in AT.items() if i in o or len({RX[r][0] for r in a["r"] if sum(RX[r][0])==2})<=1}
+        R[113]="prueba propia"   # Atom113.lean y atomo113.py
         assert not B&set(R); json.dump({str(i):R[i] for i in sorted(R)},open("catalog/no_biestables.json","w"),indent=0)
         print("no biestables:",len(R),dict(Counter(R.values())),"| biestables:",len(B),"| sin decidir:",len(AT)-len(R)-len(B)); sys.exit()
     ids=sorted(AT) if sys.argv[1]=="todos" else [int(x) for x in open(sys.argv[1])]; pa,ps,T=map(int,sys.argv[2:5]); rng=np.random.default_rng(4); t0=time.time()

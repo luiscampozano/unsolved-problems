@@ -17,7 +17,7 @@ Tu trabajo es **encontrar errores**, no confirmar. No confíes en `REVIEW.md` ni
 |---|---|---|
 | 1 | Leer a mano las definiciones y compararlas con el reactor | `lean/CSTR3/Base.lean`: `IsRx`, `mono`, `dl`, `field`, `MS` |
 | 2 | Ver qué quiere decir `HasAtom` y que la tabla de 84 reacciones es la clase completa | `Table.lean` (`rx`, `isRx_iff`), `Core.lean` (`HasAtom`, `atom`) |
-| 3 | Leer los **enunciados** finales, sin las pruebas | `Main.lean` (`classification`, `MS.mono`), `Min.lean` (`minimal_iff`, `atom_distinct`, `size_table`), `BistData.lean`, `NoBistAtoms.lean` |
+| 3 | Leer los **enunciados** finales, sin las pruebas | `Main.lean` (`classification`, `MS.mono`), `Min.lean` (`minimal_iff`, `atom_distinct`, `size_table`), `BistData.lean`, `NoBistAtoms.lean`, `NoBistAll.lean` (`bistable_iff`) |
 | 4 | Rehacer a mano la herencia con una concentración igual | `Feas.lean` (`ms_of_feas`); paper, Lema 7 |
 | 5 | Rehacer a mano el lema de los pesos | `Cert.lean` (`dual`); paper, Lema 8 |
 | 6 | Revisar que las 69 regiones cubren todo | `Geo.lean`; paper, sección 5 |
@@ -30,7 +30,7 @@ El núcleo de Lean garantiza las pruebas. Lo que **no** garantiza es que los enu
 ## 3. Cómo reproducir
 
     pip install -r requirements.txt
-    ./reproducir.sh rapido     # datos, generadores y controles: medio minuto
+    ./reproducir.sh rapido     # datos, generadores y controles: unos dos minutos
     ./reproducir.sh lean       # compilación desde cero, axiomas y segunda pasada del núcleo
     ./reproducir.sh            # todo
 
@@ -48,7 +48,8 @@ El núcleo de Lean garantiza las pruebas. Lo que **no** garantiza es que los enu
 6. ¿Coinciden los átomos con lo ya publicado? Con la noción E, los que caben en dos pares reversibles son 11, los mismos de la figura 3 de Joshi y Shiu (`scripts/joshi_shiu.py`). Usa la transcripción del primer trabajo, hecha desde una captura: conviene cotejarla con el artículo.
 7. ¿La lista del Apéndice A del paper es la de `AtomData.lean`?
 8. ¿Es correcto el Teorema 10 (con un solo reactivo de dos moléculas no hay biestabilidad)? Está en Lean y la prueba cabe en un párrafo. ¿Ya era conocido?
-   ¿Y los 297 átomos que descartan `scripts/no_biestables.py` (120) y `scripts/no_biestables_lp.py` (177) por el signo de una suma de determinantes, y la prueba a mano del átomo 113? Eso **no** está en Lean y es lo menos revisado: conviene rehacerlo con otro programa.
+   ¿Y el Teorema 9 (`bistable_iff`)? Son 352 biestables y 940 que no. La prueba está en Lean; revisa que `Bistable` (`Bist.lean`) diga lo que dice el paper y que el Lema 12 esté bien contado.
+   Las 251 redes biestables mínimas de tres reacciones **no** están en Lean y son lo menos revisado: conviene rehacerlas con otro programa. Empieza por `scripts/redes3_cubica.py` (36 redes) y `scripts/redes3_planas.py` (75 redes de dos especies).
 9. ¿Es correcto que ninguna red sin átomos tiene más de 48 reacciones, ni más de 15 pares reversibles? Lo dan dos métodos (HiGHS y CaDiCaL), pero no está en Lean.
 10. ¿Hay algún trabajo anterior que ya clasifique esta clase, o que ya muestre redes biestables de dos reacciones completamente abiertas? Falta leer a Lixiviant (2026).
 

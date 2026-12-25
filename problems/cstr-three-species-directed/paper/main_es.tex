@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-¿Qué redes de reacciones, con cinética de acción de masas en un reactor continuo de tanque agitado en el que todas las especies entran y salen (una red completamente abierta, o CFSTR), admiten más de un estado estacionario positivo? Respondemos la pregunta para las redes bimoleculares con tres especies, con reacciones dirigidas y en cualquier número: una red es multiestacionaria si y solo si contiene una de 1\,292 redes mínimas, o átomos, salvo permutación de las especies. Hay 22 átomos con dos reacciones, 397 con tres, 515 con cuatro y 358 con cinco; ninguno necesita más de cinco. La unicidad se demuestra con pesos: los cocientes entre dos estados se reparten en 69 regiones y en cada una un balance ponderado, con pesos polinomiales, impide el segundo estado. La herencia (agregar reacciones conserva la multiestacionariedad) se demuestra también cuando los dos estados coinciden en alguna concentración, caso en el que el argumento usado antes para dos especies no sirve. La clasificación, la minimalidad y la herencia son teoremas de Lean~4 con Mathlib, revisados por su núcleo, que usan solo los axiomas estándar. Como resultado parcial, al menos 325 de los átomos son biestables, también con testigos exactos comprobados en Lean; 714 no lo son (416 demostrados en Lean, el resto fuera de Lean) y 253 quedan sin decidir. Con dos reacciones la biestabilidad queda clasificada: hay 10 redes. La clasificación general de la biestabilidad con tres especies queda abierta.
+¿Qué redes de reacciones, con cinética de acción de masas en un reactor continuo de tanque agitado en el que todas las especies entran y salen (una red completamente abierta, o CFSTR), admiten más de un estado estacionario positivo? Respondemos la pregunta para las redes bimoleculares con tres especies, con reacciones dirigidas y en cualquier número: una red es multiestacionaria si y solo si contiene una de 1\,292 redes mínimas, o átomos, salvo permutación de las especies. Hay 22 átomos con dos reacciones, 397 con tres, 515 con cuatro y 358 con cinco; ninguno necesita más de cinco. La unicidad se demuestra con pesos: los cocientes entre dos estados se reparten en 69 regiones y en cada una un balance ponderado, con pesos polinomiales, impide el segundo estado. La herencia (agregar reacciones conserva la multiestacionariedad) se demuestra también cuando los dos estados coinciden en alguna concentración, caso en el que el argumento usado antes para dos especies no sirve. La clasificación, la minimalidad y la herencia son teoremas de Lean~4 con Mathlib, revisados por su núcleo, que usan solo los axiomas estándar. También queda decidido, en Lean, cuáles de los átomos son biestables: 352 lo son, con testigos exactos, y los otros 940 no. Con dos reacciones hay exactamente 10 redes biestables. Con tres, un cálculo exacto fuera de Lean da 251 redes biestables mínimas. La lista de redes biestables mínimas con cuatro reacciones o más queda abierta.
 \end{abstract}
 
 \section{Introducción}
@@ -52,7 +52,7 @@ Joshi y Shiu propusieron estudiarla mediante los \emph{átomos de multiestaciona
 \item Una red es multiestacionaria si y solo si contiene uno de 1\,292 átomos, salvo permutación de las especies (Teorema~\ref{thm:main}). La lista está en el Apéndice~\ref{app:atoms}.
 \item Los átomos son mínimos, no hay dos equivalentes y son exactamente las redes multiestacionarias mínimas (Teorema~\ref{thm:min}). En particular, toda red multiestacionaria de la clase contiene una subred multiestacionaria con a lo sumo cinco reacciones.
 \item Agregar reacciones conserva la multiestacionariedad, sin excepciones (Teorema~\ref{thm:mono}).
-\item Al menos 325 átomos son biestables (Teorema~\ref{thm:bist}); entre los de dos reacciones son exactamente 10 (Teorema~\ref{prop:two}). Otros 714 no lo son y 253 quedan sin decidir; entre los de hasta tres reacciones no queda ninguno.
+\item Exactamente 352 átomos son biestables (Teorema~\ref{thm:bist}). Las redes biestables con dos reacciones son 10 (Teorema~\ref{prop:two}); las mínimas con tres son 251 (Resultado~\ref{comp:three}, calculado).
 \end{itemize}
 
 \paragraph{Qué es nuevo y qué no.} Los átomos, la herencia de la multiestacionariedad no degenerada \cite{BanajiPantea} y el uso de balances ponderados no son nuevos. Los 16 átomos de dos especies y los que aparecen en redes de tres reacciones reversibles ya eran conocidos. Lo que se agrega es la lista completa con tres especies, la prueba de que no falta ninguno y la herencia cuando los estados comparten concentraciones. En una búsqueda bibliográfica no encontramos una clasificación anterior de esta clase; la mayoría de los trabajos se revisó solo por título y resumen, y un manuscrito cercano sobre redes planas \cite{Lixiviant} no se pudo leer. Una búsqueda sin resultados no prueba que nadie lo haya hecho.
@@ -112,12 +112,11 @@ Reacciones dirigidas & 1 & 2 & 3 & 4 & 5 & Total\\
 Átomos & 0 & 22 & 397 & 515 & 358 & 1\,292\\
 \quad que usan solo dos especies & 0 & 8 & 8 & 0 & 0 & 16\\
 \quad que usan las tres & 0 & 14 & 389 & 515 & 358 & 1\,276\\
-Biestables, demostrado & 0 & 10 & 78 & 154 & 83 & 325\\
-No biestables, demostrado o calculado & 0 & 12 & 319 & 351 & 32 & 714\\
-Biestabilidad sin decidir & 0 & 0 & 0 & 10 & 243 & 253\\
+Biestables & 0 & 10 & 78 & 154 & 110 & 352\\
+No biestables & 0 & 12 & 319 & 361 & 248 & 940\\
 \bottomrule
 \end{tabular}
-\caption{Átomos por número de reacciones. Están en Lean la primera fila (\lean{size\_table}), la de biestables (\lean{bist\_sizes}) y 416 de los 714 no biestables; el resto es calculado, salvo el átomo 113, que tiene prueba a mano.}
+\caption{Átomos por número de reacciones. Están en Lean la primera fila (\lean{size\_table}) y las de biestabilidad (\lean{bist\_sizes}, \lean{bistable\_iff}); el reparto por número de especies es calculado.}
 \label{tab:sizes}
 \end{table}
 
@@ -190,19 +189,19 @@ donde $\rho_1,\rho_2,\rho_3$ son vectores enteros en las aristas del cono (en ca
 
 \paragraph{Minimalidad.} Lean comprueba que ningún átomo contiene la imagen de otro. Si un subconjunto propio de un átomo fuera multiestacionario, por el Teorema~\ref{thm:main} contendría un átomo, que estaría contenido en el primero. El Teorema~\ref{thm:mono} también sale de la clasificación: si $N$ es multiestacionaria contiene un átomo, y toda red que contiene a $N$ contiene ese átomo.
 
-\section{Biestabilidad: resultado parcial}\label{sec:bist}
+\section{Biestabilidad de los átomos}\label{sec:bist}
 
 Un estado estacionario es \emph{estable} aquí si todos los autovalores del jacobiano tienen parte real negativa. Una red es \emph{biestable} si para algunas constantes positivas tiene dos estados positivos distintos y estables. Toda red biestable es multiestacionaria; lo contrario es falso ya con dos especies \cite{CampozanoTwo,CampozanoBist}.
 
-\begin{theorem}[\lean{bistable\_atoms}]\label{thm:bist}
-Los 325 átomos marcados con asterisco en el Apéndice~\ref{app:atoms} son biestables.
+\begin{theorem}[\lean{bistable\_iff}, \lean{bist\_sizes}]\label{thm:bist}
+Un átomo es biestable si y solo si es uno de los 352 marcados con asterisco en el Apéndice~\ref{app:atoms}: 10 de dos reacciones, 78 de tres, 154 de cuatro y 110 de cinco.
 \end{theorem}
 
-Cada uno tiene un testigo racional: constantes positivas y dos estados. Lean comprueba los balances y las condiciones de Routh--Hurwitz $a_1>0$, $a_3>0$, $a_1a_2>a_3$ para el polinomio característico $z^3+a_1z^2+a_2z+a_3$ en los dos estados, y demuestra que implican estabilidad (\lean{stable\_of\_hur}) y que la matriz usada es la de las derivadas parciales (\lean{jac\_hasDerivAt}).
+Cada uno de los 352 tiene un testigo racional: constantes positivas y dos estados. Lean comprueba los balances y las condiciones de Routh--Hurwitz $a_1>0$, $a_3>0$, $a_1a_2>a_3$ para el polinomio característico $z^3+a_1z^2+a_2z+a_3$ en los dos estados, y demuestra que implican estabilidad (\lean{stable\_of\_hur}) y que la matriz usada es la de las derivadas parciales (\lean{jac\_hasDerivAt}).
 
 \paragraph{Ejemplo.} El átomo $2A\to A+B;\ B+C\to 2A$ con $k=(10,9)$, $u=(1,\tfrac45,15)$ y $d=(9,\tfrac95,6)$ tiene los estados estables $(1,1,1)$ y $(\tfrac12,\tfrac16,2)$. El primero se comprueba a simple vista: $1-9-10+18=0$, $\tfrac45-\tfrac95+10-9=0$ y $15-6-9=0$.
 
-\paragraph{Un criterio para descartar.} El siguiente argumento es elemental y no lo presentamos como nuevo.
+\paragraph{Primer criterio para descartar.} El siguiente argumento es elemental y no lo presentamos como nuevo.
 
 \begin{theorem}[\lean{not\_bistable\_of\_one\_source}]\label{thm:one}
 Si todas las reacciones de una red de la clase cuyo reactivo tiene dos moléculas parten del mismo complejo, la red no es biestable.
@@ -224,13 +223,23 @@ Una red biestable es multiestacionaria y contiene un átomo; como todos tienen a
 
 Con dos especies, la red biestable más pequeña tiene tres reacciones \cite{CampozanoBist}; con tres especies bastan dos.
 
-\begin{computation}\label{comp:nob}
-Otros 297 átomos tampoco son biestables. En ellos se comprueba, con polinomios exactos, que $\det J(x)+\det J(y)\ge0$ en todas las regiones de la Sección~\ref{sec:unique} donde el átomo puede tener dos estados.
-\end{computation}
+\paragraph{Los otros 524 átomos no biestables.} Se usa la forma normal de la Sección~\ref{sec:inherit}. Si dos estados de cociente $\lambda$ son estables, $\det J(1,1,1)<0$ y $\det J(\lambda)<0$, y su suma $F$ es negativa. Con $\lambda$ fijo y todas las $\lambda_i\ne1$, se despejan $d_i=A_i/(\lambda_i-1)$ y $u_i=B_i/(\lambda_i-1)$: $F$ es una forma cúbica en $K$, y las $K$ posibles forman el cono definido por $n+6$ desigualdades lineales,
+\begin{equation}\label{eq:cone}
+K_r>0,\qquad (\lambda_i-1)A_i(\lambda)>0,\qquad (\lambda_i-1)B_i(\lambda)>0 ,
+\end{equation}
+donde $n$ es el número de reacciones. Basta ver que $F\ge0$ en un cono más grande.
 
-En 120 de ellos la desigualdad vale para constantes de reacción positivas cualesquiera. En los otros 177 hay que usar además que las entradas y salidas son positivas: el polinomio se factoriza, y cada factor de signo dudoso se escribe como una suma de los balances~\eqref{eq:feas}, o de productos de dos de ellos, multiplicados por expresiones no negativas en la región, más un resto cuyos coeficientes son no negativos. Un programa lineal propone la suma; la identidad y los signos se comprueban después con aritmética exacta.
+\begin{lemma}[\lean{chkL\_sound}, \lean{chkTr\_sound}]\label{lem:cone}
+Sean $c_0,\dots,c_n$ algunas $n+1$ de las formas \eqref{eq:cone}, y $\sum_j\alpha_j c_j=0$ la relación lineal que las une, con coeficientes $\alpha_j$ que son menores y, por tanto, polinomios en $\lambda$. Si los $\alpha_j$ no nulos tienen todos el mismo signo y hay alguno, \eqref{eq:cone} no tiene soluciones. Si los hay de los dos signos, toda $K$ que cumple \eqref{eq:cone} es una combinación no negativa $\sum_p m_p\,g_p(\lambda)$ de vectores $g_p$ con coordenadas polinomiales, uno por cada par de índices con signos opuestos y uno por cada índice con $\alpha_j=0$. Si además los coeficientes de $F(\sum_p m_pg_p)$, vista como polinomio en las $m_p$, son todos no negativos, entonces $F\ge0$ y no hay dos estados estables.
+\end{lemma}
 
-\begin{proposition}\label{prop:113}
+El signo de cada menor y de cada coeficiente se decide en un cono abierto entero, no en puntos: se factoriza y, con \eqref{eq:param} y $X=1+p$, $Y=1+q$, $Z=1+r$, los coeficientes de cada factor tienen todos el mismo signo. Cuando eso falla, se separan los dos signos posibles del factor en casos, o su signo se deduce de los ya supuestos con una identidad $h f=\sum_t M_t f_t+R$, donde $f_t\geq0$ son los factores supuestos y $h$, $M_t$, $R$ tienen coeficientes no negativos en $p,q,r$, con $h\neq0$.
+
+Al permutar las especies y quitar los conos donde un peso ya excluye dos estados, 519 átomos dan 3\,130 pares de red y cono abierto, con 3\,201 casos y 487 deducciones; Lean los comprueba todos (\lean{not\_bistable\_cones}). Faltan los $\lambda$ del borde de los conos. Si todas las $\lambda_i\neq1$, las desigualdades que definen dos estados con determinantes negativos son estrictas y siguen valiendo al mover $\lambda$ un poco hacia dentro de un cono abierto (\lean{Bad.push}). Si alguna $\lambda_i=1$, para estos 519 átomos un peso de la Sección~\ref{sec:unique} excluye los dos estados (\lean{faces\_ok}).
+
+Quedan cinco átomos. En 110, 119, 120 y 121 hay una especie cuya cantidad no cambia en ninguna reacción: su concentración es $u_e/d_e$ en todo estado estacionario. Al absorberla en las constantes queda un solo reactivo de dos moléculas, y sirve la prueba del Teorema~\ref{thm:one} (\lean{not\_bistable\_4}). El quinto es el siguiente.
+
+\begin{proposition}[\lean{not\_bistable\_113}]\label{prop:113}
 El átomo 113, $A\to 2A;\ A+B\to B+C;\ B+C\to 0$, no es biestable.
 \end{proposition}
 
@@ -240,9 +249,17 @@ Sean $a,b,c$ las concentraciones, $k_0,k_1,k_2$ las constantes en ese orden y $m
 Si $m\le0$, $G'>0$ y hay a lo sumo un estado. Si $m>0$, $(k_1b-m)^2G'(b)$ es estrictamente creciente para $b>m/k_1$, porque lo son $(k_1b-m)^2$ y $(k_1-m/b)^2$. Entonces $G'$ se anula a lo sumo una vez y pasa de negativa a positiva: $G$ tiene a lo sumo dos ceros y, si son dos, en el menor $G'<0$ y $\det J>0$, de modo que ese estado no es estable.
 \end{proof}
 
-En total quedan descartados $416+297+1=714$ átomos. Con esto, todos los átomos de hasta tres reacciones están decididos: son biestables los 10 de dos reacciones y 78 de los 397 de tres.
+Con esto quedan descartados $416+519+4+1=940$ átomos, y se completa el Teorema~\ref{thm:bist} (\lean{partition}).
 
-De los 253 átomos restantes, 10 de cuatro reacciones y 243 de cinco, no se afirma nada: la búsqueda fue numérica, con varias pasadas de dos programas, y la última todavía agregó un átomo biestable, así que pueden faltar otros, y no encontrar un testigo no prueba que no exista. Tampoco son estas todas las redes biestables: una red puede ser biestable mínima sin ser un átomo, porque quitarle reacciones puede quitar la biestabilidad y dejar la multiestacionariedad. Con dos especies son 162 las mínimas \cite{CampozanoBist}, contra 16 átomos.
+\paragraph{Redes biestables mínimas.} Una red puede ser biestable mínima sin ser un átomo, porque quitarle reacciones puede quitar la biestabilidad y dejar la multiestacionariedad. Con dos especies son 162 \cite{CampozanoBist}, contra 16 átomos. Con tres especies resolvimos el caso de tres reacciones.
+
+\begin{computation}\label{comp:three}
+Hay 251 redes biestables mínimas con tres reacciones, salvo permutación: los 78 átomos biestables y 173 que contienen un átomo de dos reacciones no biestable. Con los 10 átomos de dos reacciones, esto determina todas las redes biestables de hasta tres reacciones.
+\end{computation}
+
+Fuera de los átomos hay que examinar 892 redes. Las 173 biestables tienen un ejemplo con fracciones, comprobado con Routh--Hurwitz exacto. De las otras 719, 414 tienen un solo reactivo de dos moléculas (Teorema~\ref{thm:one}); 243 tienen certificados como los del Lema~\ref{lem:cone}; 36 son de la forma $A\to2A$, $A+B\to P$, con $P$ sin $A$ ni $B$, más una reacción de reactivo $2B$ o $B+C$, y se descartan reduciendo los balances a un polinomio de grado tres en $b$, como en la Proposición~\ref{prop:113}. Las 26 restantes usan solo dos especies, y para ellas basta una fórmula: si $x$, $y$ son estacionarios, $(J(x)+J(y))(y-x)=0$, de donde
+\[ \det J(x)+\det J(y)=\tfrac12\det\bigl(J(y)-J(x)\bigr), \]
+y el lado derecho, que solo depende de las reacciones bimoleculares, resulta no positivo, mientras que con dos especies la estabilidad exige determinantes positivos. La lista de redes biestables mínimas con cuatro reacciones o más queda abierta.
 
 \section{Qué se comprobó y cómo}\label{sec:checks}
 
@@ -252,17 +269,17 @@ theorem classification {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) : MS N ↔ Has
 \end{lstlisting}
 Las definiciones de las que depende (\lean{IsRx}, \lean{field}, \lean{MS}, \lean{HasAtom}) están en \lean{Base.lean}, \lean{Table.lean} y \lean{Core.lean}. No se usa \lean{sorry} ni \lean{native\_decide}; un archivo recorre todas las constantes del desarrollo y falla si aparece un axioma no estándar.
 
-\paragraph{Controles fuera de Lean.} (i)~Con dos especies, la búsqueda da los 16 átomos conocidos. (ii)~Con tres reacciones reversibles y tres especies da 1\,022 redes multiestacionarias y 841 que no lo son, sin discrepancias red por red con \cite{CampozanoThree}. (iii)~Los átomos que caben en dos reacciones reversibles son, con la noción (E), los 11 de Joshi y Shiu \cite{JoshiShiuAtoms}, uno por uno. (iv)~Un programa que no comparte código con la búsqueda rehace los testigos con fracciones, compara los datos de Lean con el catálogo, comprueba los 1\,499 pesos en puntos racionales y busca contraejemplos: 600 reactores al azar sin átomos, ninguno con dos estados; el mismo detector ve los dos estados en 100 de 100 átomos de control.
+\paragraph{Controles fuera de Lean.} (i)~Con dos especies, la búsqueda da los 16 átomos conocidos. (ii)~Con tres reacciones reversibles y tres especies da 1\,022 redes multiestacionarias y 841 que no lo son, sin discrepancias red por red con \cite{CampozanoThree}. (iii)~Los átomos que caben en dos reacciones reversibles son, con la noción (E), los 11 de Joshi y Shiu \cite{JoshiShiuAtoms}, uno por uno. (iv)~Un programa que no comparte código con la búsqueda rehace los testigos con fracciones, compara los datos de Lean con el catálogo, comprueba los 1\,499 pesos en puntos racionales y busca contraejemplos: 600 reactores al azar sin átomos, ninguno con dos estados; el mismo detector ve los dos estados en 100 de 100 átomos de control. (v)~Los certificados del Lema~\ref{lem:cone} se comprueban también con un segundo programa, que rechaza seis certificados alterados a propósito. (vi)~Las redes biestables mínimas de tres reacciones que usan solo dos especies son las 44 de \cite{CampozanoBist}, una por una, y una búsqueda al azar en las 892 redes del Resultado~\ref{comp:three} encontró dos estados estables en 170 de las 173 biestables y en ninguna de las descartadas.
 
-\paragraph{Un error instructivo.} La búsqueda numérica se detuvo dos veces antes de tiempo. El último átomo que apareció, $A\to B;\ B\to 2B;\ A+C\to 2B;\ 2B\to A+C;\ 2C\to A$, estaba oculto detrás de un peso que las muestras numéricas aceptaban y que la comprobación exacta rechazó.
+\paragraph{Dos errores instructivos.} La búsqueda numérica se detuvo dos veces antes de tiempo. El último átomo que apareció, $A\to B;\ B\to 2B;\ A+C\to 2B;\ 2B\to A+C;\ 2C\to A$, estaba oculto detrás de un peso que las muestras numéricas aceptaban y que la comprobación exacta rechazó. El otro error fue de lógica: en 75 redes de tres reacciones que usan solo dos especies, la tercera tiene siempre $\lambda_i=1$ y el certificado del Lema~\ref{lem:cone} se cumplía sin decir nada. Lo mostró una prueba con certificados alterados; 44 de esas redes resultaron biestables. En los átomos ese caso está tratado aparte y comprobado en Lean.
 
 \section{Discusión y limitaciones}
 \begin{itemize}[leftmargin=*]
 \item El resultado vale para tres especies, complejos de hasta dos moléculas y todas las especies con entrada y salida. Con cuatro especies, o con alguna entrada o salida cerrada, la lista puede cambiar.
 \item Las tasas de salida son independientes. No se estudia qué ocurre si todas son iguales.
 \item ``A lo sumo uno'' no afirma que exista un estado estacionario positivo.
-\item La no degeneración, los resultados calculados y la Proposición~\ref{prop:113} no están en Lean.
-\item La biestabilidad queda abierta.
+\item La no degeneración y los resultados calculados no están en Lean.
+\item La biestabilidad está decidida para los átomos y para las redes de hasta tres reacciones (esto último, calculado). Con cuatro reacciones o más, una red sin átomos biestables puede ser biestable, y no tenemos la lista.
 \item La confianza descansa en el núcleo de Lean, en Mathlib y en que los enunciados de Lean describan las redes que se quieren describir.
 \item La novedad se apoya en una búsqueda bibliográfica limitada.
 \end{itemize}
@@ -275,7 +292,7 @@ El código, los catálogos y las fuentes de Lean están en \repo.
 
 \appendix
 \section{Los 1\,292 átomos}\label{app:atoms}
-Salvo permutación de $A$, $B$, $C$. Las entradas y salidas de las tres especies están implícitas. El asterisco indica un átomo biestable (Teorema~\ref{thm:bist}); el círculo, uno que no lo es (Teorema~\ref{thm:one}, Resultado~\ref{comp:nob} y Proposición~\ref{prop:113}). Los que no llevan marca están sin decidir. Los testigos exactos están en \texttt{catalog/atomos.json} y \texttt{catalog/biestables.json}. Las 404 redes reversibles mínimas están en \texttt{catalog/reversibles\_min.json}.
+Salvo permutación de $A$, $B$, $C$. Las entradas y salidas de las tres especies están implícitas. El asterisco indica un átomo biestable (Teorema~\ref{thm:bist}); el círculo, uno que no lo es (Teorema~\ref{thm:bist}). Los testigos exactos están en \texttt{catalog/atomos.json} y \texttt{catalog/biestables.json}. Las 404 redes reversibles mínimas están en \texttt{catalog/reversibles\_min.json}.
 \begin{multicols}{2}\scriptsize\raggedright\relpenalty=10000\binoppenalty=10000\medmuskip=1mu\thickmuskip=2mu
 \input{app_atoms.tex}
 \end{multicols}

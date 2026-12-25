@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce y comprueba el problema. Uso, desde cualquier carpeta:
 #   ./reproducir.sh            todo
-#   ./reproducir.sh rapido     datos, generadores y controles (menos de un minuto; no comprueba ninguna prueba)
+#   ./reproducir.sh rapido     datos, generadores y controles (unos dos minutos; no comprueba ninguna prueba)
 #   ./reproducir.sh lean       compilación desde cero, axiomas y segunda pasada del núcleo
 # Requisitos: python3 con requirements.txt y g++; elan (https://github.com/leanprover/elan) para Lean y unos 10 GB de disco.
 # Si la caché de Mathlib no está disponible: SIN_CACHE=1 ./reproducir.sh lean   (compila Mathlib desde fuente; mucho más lento)
@@ -22,6 +22,7 @@ if [ "$modo" != lean ]; then
   g++ -O3 -std=c++17 -pthread -o "$tmp/arbol" src/arbol.cpp
   "$tmp/arbol" catalog/atomos.txt catalog/pesos.txt "$tmp/arbol_s" >/dev/null || falla "arbol"
   python3 scripts/lean_datos.py "$tmp/arbol_s" >/dev/null; python3 scripts/lean_biest.py >/dev/null; python3 scripts/tablas.py >/dev/null
+  PYTHONPATH=scripts python3 scripts/lean_conos.py >/dev/null; python3 scripts/lean_regiones.py >/dev/null
   diff -r "$tmp/CSTR3" lean/CSTR3 && diff "$tmp/CSTR3.lean" lean/CSTR3.lean || falla "un generador cambió los archivos de Lean"
   for a in tab22 app_atoms; do diff "$tmp/$a.tex" "paper/$a.tex" || falla "cambió la tabla $a del paper"; done
   echo "  ok: sin diferencias"
@@ -33,10 +34,14 @@ if [ "$modo" != lean ]; then
   paso "4. Consecuencias: redes reversibles mínimas y tamaño máximo sin átomos"
   ARGS=40 espera scripts/corolarios.py "404 [(2, 26), (3, 283), (4, 95)]" "máximo de pares reversibles sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 15" \
     "máximo de reacciones sin átomo: ('Optimization terminated successfully. (HiGHS Status 7: Optimal)', 48"
-  paso "4b. Átomos que no son biestables (con cálculo exacto; no está en Lean)"
-  ARGS=4 espera scripts/no_biestables.py "choques con los biestables: 0" "no biestables: 714"
-  ARGS="comprueba 4" espera scripts/no_biestables_lp.py "confirmados: 177 de 177"
+  paso "4b. Átomos que no son biestables: los certificados que usa Lean, comprobados además con otro programa"
+  ARGS=4 espera scripts/verifica_conos.py "523 de 523"
   ARGS="" espera scripts/atomo113.py "identidades correctas"
+  paso "4b bis. Redes biestables mínimas de tres reacciones (calculado; no está en Lean)"
+  ARGS="4 catalog/conos3.jsonl catalog/redes3.json" espera scripts/verifica_conos.py "243 de 243"
+  ARGS=comprueba espera scripts/biestables3.py "sin decidir: 0" "78 átomos + 173 = 251"
+  ARGS="" espera scripts/control_dos_especies.py "trabajo anterior: 44 | aquí: 44 | iguales: True"
+  ARGS="" espera scripts/rechazo_conos.py "6 alterados y rechazados"
   paso "4c. Los máximos por un segundo método (SAT)"
   sat="${CADICAL:-$(command -v cadical || ls "$HOME"/.elan/toolchains/*/bin/cadical 2>/dev/null | head -1 || true)}"
   if [ -n "$sat" ]; then ARGS="$sat" espera scripts/maximos_sat.py "pares, 16 o más: NO" "reacciones, 49 o más: NO"
