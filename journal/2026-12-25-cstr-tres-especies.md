@@ -106,11 +106,13 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 - **Mayor, correcto:** en las 243 redes de tres reacciones descartadas con conos faltaba justificar el caso en que los dos estados coinciden en una especie. Se cerró con el Lema 14 (demostración a mano). La lista de 251 no cambia.
 - Menores: corregidos, salvo medio hallazgo que no era un fallo (la hoja repetida ya se rechazaba). En Lean se agregaron `Bistable.perm` y `bistable_two_iff`.
 - Detalle: `problems/cstr-three-species-directed/review/respuesta_gemini.md`.
+- **15:52. Corrida limpia 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.** Es posterior al tope de las 15:33: a esa hora todo estaba subido y solo quedaba Actions.
 
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
 - **Actions, segunda parte (desde las 12:33):** seis corridas, 4,8 horas de máquina: una limpia (51834249758, 2,7 horas repartidas), dos fallidas (51827251994 y 51829642250: la segunda pasada pedía `Bad.lean`, que aún no se importaba y no estaba compilado) y tres canceladas por mí (51831793457, para poner una versión más rápida; 51831942217, por falta de memoria; 51834090823, por el error 503). Nunca más de ocho máquinas a la vez.
+- **Actions, tras la auditoría:** una corrida limpia (51842680725), 2,8 horas de máquina repartidas en ocho.
 - **Máquina local (4 núcleos):** unas 5,6 horas de procesador entre las 08:28 y las 10:40, y unas 3,5 más desde las 12:33.
 
 ## Cómo retomar
@@ -131,7 +133,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 5. Con dos reacciones hay exactamente 10 redes biestables. En Lean.
 6. Calculado, no en Lean: 251 redes biestables mínimas de tres reacciones; 404 redes reversibles mínimas; sin átomos hay a lo sumo 48 reacciones o 15 pares.
 7. **Sin decidir:** la lista de redes biestables mínimas con cuatro reacciones o más.
-8. Corrida limpia final: 51834249758 (commit d67bf6a0), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 412 módulos (14:09 – 14:42). Los archivos de Lean no cambiaron después.
+8. Corrida limpia final: 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.
 9. **El auditor debe revisar primero:** las definiciones en Lean, la noción de "contener" y las 251 redes de tres reacciones, que no están en Lean.
 10. **Novedad:** no se encontró una clasificación anterior, pero la búsqueda fue corta y Lixiviant sigue sin leer.
 

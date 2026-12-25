@@ -16,4 +16,4 @@
 | Auditoría de Gemini | Hecha: listo después de corregir | hasta las 15:15 | `review/gemini_review.md`; 1 hallazgo mayor y 5 menores |
 | Correcciones | Hechas; el Lema 14 está **sin auditar** | 15:15 – 15:30 | `review/respuesta_gemini.md` |
 
-**Corrida limpia de Actions para el auditor:** 51834249758 (commit d67bf6a0), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 412 módulos (14:09 – 14:42). Los archivos de Lean no cambiaron después.
+**Corrida limpia de Actions para el auditor:** 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.
