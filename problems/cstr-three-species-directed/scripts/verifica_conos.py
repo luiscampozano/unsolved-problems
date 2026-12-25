@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Verifica, solo con enteros, los certificados de catalog/conos.jsonl: los átomos de la lista no son biestables. (Calculado; no está en Lean.)
+No busca nada y no usa el programa que los produjo (no_biestables_conos.py), sino solo base.py, los átomos y los pesos.
+
+Qué se verifica. Sean x=(1,1,1), y=l, v_i=l_i-1, s_i=signo(v_i), y (paper, ecuación 2) A_i=d_i v_i, B_i=u_i v_i. En un cono abierto de l, con k>0,
+son positivas las n+6 formas lineales en k:   k_r,  s_i A_i,  s_i B_i.   Si los dos estados son estables, F = det J(x)+det J(y) < 0.
+Un certificado da n+1 de esas formas, c_0..c_n, y se comprueba con ellas (relajación) una de dos cosas:
+  inf: la relación  sum a_j c_j = 0  (a_j = menores) tiene todos los a_j del mismo signo en el cono, alguno no nulo: no hay puntos;
+  ok : los k con c_j >= 0 son combinación no negativa de los vectores g_ij (a_i>0>a_j, las demás c nulas) y g_z (a_z=0), y todos los
+       coeficientes de F(sum m_p g_p) en los m_p son >= 0 en el cono: F >= 0.
+El signo de un polinomio en l se decide por factores: con l_i = X^. Y^. Z^., X=1+p, Y=1+q, Z=1+r todos los coeficientes de un factor tienen
+el mismo signo, o el signo es una hipótesis del caso (el árbol de casos cubre los dos signos; los puntos donde el factor vale 0 son límite de
+otros), o se deduce de las hipótesis con una identidad  h·f = sum M_t (q_t f_t) + N, con h, M_t, N de coeficientes >= 0 en p,q,r.
+Uso: python3 scripts/verifica_conos.py [procesos [certificados.jsonl [redes.json]]]"""
+import json,sys,itertools
+from math import comb
+from functools import lru_cache
+from flint import fmpz_mpoly_ctx,Ordering
+from base import *
+W=json.load(open("catalog/pesos.json")); EST=W["estratos"]; PESOS=[[sum(1<<r for r in w["S"]) for w in W["pesos"] if w["region"]==k] for k in range(20)]
+NM=20; Q_=fmpz_mpoly_ctx.get(["l0","l1","l2"]+["m%d"%i for i in range(NM)],Ordering.lex); G=Q_.gens(); L,Mg=G[:3],G[3:]
+cte=Q_.constant
+def det(M):
+    if not M: return cte(1)
+    return sum((M[0][j]*det([r[:j]+r[j+1:] for r in M[1:]])*(-1)**j for j in range(len(M)) if M[0][j]!=0),cte(0))
+def mono(a): return L[0]**a[0]*L[1]**a[1]*L[2]**a[2]
+@lru_cache(None)
+def pqr(it,k):
+    """coeficientes en p,q,r tras sustituir y quitar el monomio común en X,Y,Z"""
+    R=EST[k]; g={}
+    for e,c in it:
+        x=tuple(sum(R[h][i]*e[i] for i in range(3)) for h in range(3)); g[x]=g.get(x,0)+c
+    mn=[min(x[h] for x in g) for h in range(3)]; o={}
+    for x,c in g.items():
+        x=[x[h]-mn[h] for h in range(3)]
+        for a in range(x[0]+1):
+            for b in range(x[1]+1):
+                for d in range(x[2]+1): o[a,b,d]=o.get((a,b,d),0)+c*comb(x[0],a)*comb(x[1],b)*comb(x[2],d)
+    return {e:c for e,c in o.items() if c}
+@lru_cache(None)
+def sg_directo(it,k):
+    v=pqr(it,k).values(); return 1 if min(v)>0 else -1 if max(v)<0 else None
+FAC={}
+def factores(f):
+    s=str(f)
+    if s not in FAC:
+        c,fs=f.factor(); p=c*cte(1)
+        for g,m in fs: p=p*g**m
+        assert p==f; FAC[s]=(1 if int(c)>0 else -1,[(tuple(sorted((tuple(map(int,e))[:3],int(x)) for e,x in g.to_dict().items())),m) for g,m in fs])
+    return FAC[s]
+def signo(f,k,hip):
+    if f==0: return 0
+    s,fs=factores(f)
+    for it,m in fs:
+        if m%2==0: continue
+        q=sg_directo(it,k) or hip.get(it); assert q in (1,-1),"signo sin justificar"; s*=q
+    return s
+def por(a,b):
+    o={}
+    for e,c in a.items():
+        for f,d in b.items(): g=tuple(x+y for x,y in zip(e,f)); o[g]=o.get(g,0)+c*d
+    return o
+def deduce(f,q,pr,hip,k):
+    """pr=[h,[M_t]]: comprueba h·(q f) - sum M_t (q_t f_t) >= 0 coeficiente a coeficiente, h no nulo; hip en el mismo orden"""
+    h,Ms=[{tuple(e):int(c) for e,c in pr[0]},[{tuple(e):int(c) for e,c in M} for M in pr[1]]]
+    assert h and all(c>0 for c in h.values()) and all(c>0 for M in Ms for c in M.values()) and len(Ms)==len(hip)
+    o={e:q*c for e,c in por(h,pqr(f,k)).items()}
+    for M,(t,qt) in zip(Ms,hip.items()):
+        for e,c in por(M,pqr(t,k)).items(): o[e]=o.get(e,0)-qt*c
+    assert min(o.values())>=0,"deducción incorrecta"
+def datos(n):
+    m=len(n); K=[[cte(int(i==j)) for j in range(m)] for i in range(m)]; H=list(K)
+    H+=[[(mono(RX[r][0])-1)*D[r][i] for r in n] for i in range(3)]+[[(mono(RX[r][0])-L[i])*D[r][i] for r in n] for i in range(3)]
+    # filas i multiplicadas por v_i: v_i J(x)_ij y v_i J(y)_ij, lineales en k
+    J=[[[[cte(0)]*m for _ in range(3)] for _ in range(3)] for _ in range(2)]
+    for t,r in enumerate(n):
+        a=RX[r][0]
+        for i in range(3):
+            for j in range(3):
+                e=list(a); e[j]-=1; dx=cte(a[j]); dy=a[j]*mono(e) if a[j] else cte(0)
+                for w,z in ((0,dx),(1,dy)): J[w][i][j][t]=z*D[r][i]*(L[i]-1)-(H[m+i][t] if i==j else 0)
+    return m,H,J
+def hoja(da,k,z,C,hip):
+    m,H,J=da; R=EST[k]; s=[]
+    for i in range(3):
+        t=[R[h][i] for h in range(3)]; assert any(t) and (min(t)>=0 or max(t)<=0); s.append(1 if max(t)>0 else -1)
+    cs=[1 if a<m else s[(a-m)%3] for a in C]; assert len(set(C))==m+1
+    al=[signo(det([H[b] for b in C if b!=a])*(-1)**t,k,hip)*cs[t] for t,a in enumerate(C)]; assert any(al)
+    I=[t for t in range(m+1) if al[t]>0]; Jn=[t for t in range(m+1) if al[t]<0]; Z=[t for t in range(m+1) if al[t]==0]
+    if z=="inf": assert not I or not Jn; return
+    assert z=="ok" and I and Jn; X=[cte(0)]*m
+    for p,(i,j) in enumerate([(i,j) for i in I for j in Jn]+[(I[0],t) for t in Z]):
+        M=[H[a] for t,a in enumerate(C) if t not in (i,j)]; g=[det([r[:c]+r[c+1:] for r in M])*(-1)**c for c in range(m)]; h=cte(0)
+        for x in g: h=h.gcd(x)
+        g=[x if x==0 else x//h for x in g]
+        for r in M: assert sum((x*y for x,y in zip(r,g)),cte(0))==0
+        o=signo(sum((x*y for x,y in zip(H[C[j]],g)),cte(0)),k,hip); assert o
+        X=[x+y*(o*cs[j])*Mg[p] for x,y in zip(X,g)]
+    F=cte(0)
+    for w in range(2): F=F+det([[sum((c*x for c,x in zip(J[w][i][j],X)),cte(0)) for j in range(3)] for i in range(3)])
+    co={}
+    for e,c in F.to_dict().items(): e=tuple(map(int,e)); co.setdefault(e[3:],{})[e[:3]+(0,)*NM]=int(c)
+    for d in co.values(): assert signo(Q_.from_dict(d),k,hip)==s[0]*s[1]*s[2],"coeficiente negativo"   # F·v0 v1 v2
+def cubre(hs):
+    """las hipótesis de las hojas forman un árbol de casos completo"""
+    if len(hs)==1 and not hs[0]: return
+    f=hs[0][0][0]; assert all(h and h[0][0]==f for h in hs)
+    for q in (1,-1):
+        x=[h[1:] for h in hs if h[0][1]==q]; assert x; cubre(x)
+def atomo(a):
+    N,ce=a; mapa={(tuple(n),k):h for n,k,h in ce}; vis=set(); hojas=0
+    for q in PR:
+        if frozenset(q[r] for r in N) in vis: continue
+        im=[n for n in {n for n,_ in mapa}|{tuple(q[r] for r in N)} if set(n)=={q[r] for r in N}]; n=im[0]; vis.add(frozenset(n)); da=None; mk=sum(1<<r for r in n)
+        for k in range(20):
+            if any(mk&~S==0 for S in PESOS[k]): continue
+            h=next(mapa[n2,k] for n2 in im if (n2,k) in mapa); n2=next(n2 for n2 in im if (n2,k) in mapa); assert n2==n or len(im)==1; da=da or datos(n2)
+            tf=lambda it:tuple((tuple(e),c) for e,c in it)
+            cubre([[(tf(it),q_) for it,q_ in x[2]] for x in h])
+            for z,C,asu,der in h:
+                hip={tf(it):q_ for it,q_ in asu}
+                for it,q_,pr in der: deduce(tf(it),q_,pr,hip,k)
+                hoja(da,k,z,tuple(C),{**hip,**{tf(it):q_ for it,q_,_ in der}}); hojas+=1
+    return hojas
+def frontera(N):
+    """Si un conjunto E de especies es autónomo (las reacciones que lo cambian tienen el reactivo en E), en las demás queda a lo sumo un reactivo bimolecular."""
+    for m in range(1,7):
+        E=[i for i in range(3) if m>>i&1]; F=[i for i in range(3) if i not in E]
+        if all(all(RX[r][0][j]==0 for j in F) for r in N if any(D[r][e] for e in E)):
+            if len({tuple(RX[r][0][i] for i in F) for r in N if any(D[r][i] for i in F) and sum(RX[r][0][i] for i in F)==2})>1: return False
+    return True
+def uno(l): i,ce=json.loads(l); return i,atomo((AT[i],ce)),frontera(AT[i])
+AT={a["id"]:a["r"] for a in json.load(open(sys.argv[3] if len(sys.argv)>3 else "catalog/atomos.json"))}
+if __name__=="__main__":
+    from multiprocessing import Pool
+    ls=open(sys.argv[2] if len(sys.argv)>2 else "catalog/conos.jsonl").readlines()
+    with Pool(int(sys.argv[1]) if len(sys.argv)>1 else 4) as P: R=P.map(uno,ls,chunksize=2)
+    assert all(f for _,_,f in R); assert len({i for i,_,_ in R})==len(R)
+    print("átomos con certificado de conos correcto:",len(R),"de",len(ls),"| casos:",sum(h for _,h,_ in R))
