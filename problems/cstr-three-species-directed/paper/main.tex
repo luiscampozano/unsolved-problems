@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Which reaction networks, with mass-action kinetics in a continuous-flow stirred-tank reactor in which every species flows in and out (a fully open network, or CFSTR), admit more than one positive steady state? We answer the question for bimolecular networks on three species, with directed reactions and any number of them: a network is multistationary if and only if it contains one of 1,292 minimal networks, or atoms, up to permuting the species. There are 22 atoms with two reactions, 397 with three, 515 with four and 358 with five; none needs more than five. Uniqueness is proved with weights: the ratios between two states are divided into 69 regions, and in each of them a weighted balance, with polynomial weights, forbids the second state. Inheritance (adding reactions preserves multistationarity) is proved also when the two states agree in some concentration, a case in which the argument used before for two species does not apply. The classification, minimality and inheritance are theorems of Lean~4 with Mathlib, checked by its kernel, using only the standard axioms. As a partial result, at least 302 of the atoms are bistable, also with exact witnesses checked in Lean; 714 are not (416 proved in Lean, the rest outside Lean) and 276 remain undecided. With two reactions bistability is classified completely: there are 10 networks. The general classification of bistability on three species remains open.
+Which reaction networks, with mass-action kinetics in a continuous-flow stirred-tank reactor in which every species flows in and out (a fully open network, or CFSTR), admit more than one positive steady state? We answer the question for bimolecular networks on three species, with directed reactions and any number of them: a network is multistationary if and only if it contains one of 1,292 minimal networks, or atoms, up to permuting the species. There are 22 atoms with two reactions, 397 with three, 515 with four and 358 with five; none needs more than five. Uniqueness is proved with weights: the ratios between two states are divided into 69 regions, and in each of them a weighted balance, with polynomial weights, forbids the second state. Inheritance (adding reactions preserves multistationarity) is proved also when the two states agree in some concentration, a case in which the argument used before for two species does not apply. The classification, minimality and inheritance are theorems of Lean~4 with Mathlib, checked by its kernel, using only the standard axioms. As a partial result, at least 325 of the atoms are bistable, also with exact witnesses checked in Lean; 714 are not (416 proved in Lean, the rest outside Lean) and 253 remain undecided. With two reactions bistability is classified completely: there are 10 networks. The general classification of bistability on three species remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -50,7 +50,7 @@ Joshi and Shiu proposed to study it through the \emph{atoms of multistationarity
 \item A network is multistationary if and only if it contains one of 1,292 atoms, up to permuting the species (Theorem~\ref{thm:main}). The list is in Appendix~\ref{app:atoms}.
 \item The atoms are minimal, no two are equivalent, and they are exactly the minimal multistationary networks (Theorem~\ref{thm:min}). In particular, every multistationary network of the class contains a multistationary subnetwork with at most five reactions.
 \item Adding reactions preserves multistationarity, without exceptions (Theorem~\ref{thm:mono}).
-\item At least 302 atoms are bistable (Theorem~\ref{thm:bist}); among those with two reactions, exactly 10 are (Theorem~\ref{prop:two}). Another 714 are not, and 276 remain undecided; none of these has three reactions or fewer.
+\item At least 325 atoms are bistable (Theorem~\ref{thm:bist}); among those with two reactions, exactly 10 are (Theorem~\ref{prop:two}). Another 714 are not, and 253 remain undecided; none of these has three reactions or fewer.
 \end{itemize}
 
 \paragraph{What is new and what is not.} Atoms, the inheritance of nondegenerate multistationarity \cite{BanajiPantea} and the use of weighted balances are not new. The 16 atoms on two species and those appearing in networks with three reversible reactions were already known. What is added is the complete list on three species, the proof that none is missing, and inheritance when the states share concentrations. In a literature search we found no earlier classification of this class; most works were checked only by title and abstract, and a nearby manuscript on planar networks \cite{Lixiviant} could not be read. A search without results does not prove that nobody has done it.
@@ -110,9 +110,9 @@ Directed reactions & 1 & 2 & 3 & 4 & 5 & Total\\
 Atoms & 0 & 22 & 397 & 515 & 358 & 1,292\\
 \quad using only two species & 0 & 8 & 8 & 0 & 0 & 16\\
 \quad using all three & 0 & 14 & 389 & 515 & 358 & 1,276\\
-Bistable, proved & 0 & 10 & 78 & 152 & 62 & 302\\
+Bistable, proved & 0 & 10 & 78 & 154 & 83 & 325\\
 Not bistable, proved or computed & 0 & 12 & 319 & 351 & 32 & 714\\
-Bistability undecided & 0 & 0 & 0 & 12 & 264 & 276\\
+Bistability undecided & 0 & 0 & 0 & 10 & 243 & 253\\
 \bottomrule
 \end{tabular}
 \caption{Atoms by number of reactions. The first row (\lean{size\_table}), the row of bistable atoms (\lean{bist\_sizes}) and 416 of the 714 that are not bistable are in Lean; the rest is computed, except atom 113, which has a proof by hand.}
@@ -193,7 +193,7 @@ where $\rho_1,\rho_2,\rho_3$ are integer vectors on the edges of the cone (fewer
 A steady state is \emph{stable} here if all eigenvalues of the Jacobian matrix have negative real part. A network is \emph{bistable} if for some positive constants it has two different positive stable states. Every bistable network is multistationary; the converse is already false on two species \cite{CampozanoTwo,CampozanoBist}.
 
 \begin{theorem}[\lean{bistable\_atoms}]\label{thm:bist}
-The 302 atoms marked with an asterisk in Appendix~\ref{app:atoms} are bistable.
+The 325 atoms marked with an asterisk in Appendix~\ref{app:atoms} are bistable.
 \end{theorem}
 
 Each has a rational witness: positive constants and two states. Lean checks the balances and the Routh--Hurwitz conditions $a_1>0$, $a_3>0$, $a_1a_2>a_3$ for the characteristic polynomial $z^3+a_1z^2+a_2z+a_3$ at both states, and proves that they imply stability (\lean{stable\_of\_hur}) and that the matrix used is that of the partial derivatives (\lean{jac\_hasDerivAt}).
@@ -240,7 +240,7 @@ If $m\le0$, then $G'>0$ and there is at most one state. If $m>0$, then $(k_1b-m)
 
 In total $416+297+1=714$ atoms are ruled out. With this, all atoms with up to three reactions are decided: the bistable ones are the 10 with two reactions and 78 of the 397 with three.
 
-Nothing is claimed about the remaining 276 atoms, 12 with four reactions and 264 with five: the search was numerical, in three passes (the second added 9 bistable atoms and the third 14, a sign that some may still be missing), and not finding a witness does not prove that none exists. Nor are these all the bistable networks: a network can be minimally bistable without being an atom, because removing reactions may destroy bistability and leave multistationarity. On two species there are 162 minimal ones \cite{CampozanoBist}, against 16 atoms.
+Nothing is claimed about the remaining 253 atoms, 10 with four reactions and 243 with five: the search was numerical, with several passes of two programs, and the last one still added a bistable atom, so others may be missing, and not finding a witness does not prove that none exists. Nor are these all the bistable networks: a network can be minimally bistable without being an atom, because removing reactions may destroy bistability and leave multistationarity. On two species there are 162 minimal ones \cite{CampozanoBist}, against 16 atoms.
 
 \section{What was checked and how}\label{sec:checks}
 

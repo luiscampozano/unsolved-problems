@@ -17,7 +17,7 @@ Tu trabajo es **encontrar errores**, no confirmar. No confíes en `REVIEW.md` ni
 |---|---|---|
 | 1 | Leer a mano las definiciones y compararlas con el reactor | `lean/CSTR3/Base.lean`: `IsRx`, `mono`, `dl`, `field`, `MS` |
 | 2 | Ver qué quiere decir `HasAtom` y que la tabla de 84 reacciones es la clase completa | `Table.lean` (`rx`, `isRx_iff`), `Core.lean` (`HasAtom`, `atom`) |
-| 3 | Leer los **enunciados** finales, sin las pruebas | `Main.lean` (`classification`, `MS.mono`), `Min.lean` (`minimal_iff`, `atom_distinct`, `size_table`), `BistData.lean` |
+| 3 | Leer los **enunciados** finales, sin las pruebas | `Main.lean` (`classification`, `MS.mono`), `Min.lean` (`minimal_iff`, `atom_distinct`, `size_table`), `BistData.lean`, `NoBistAtoms.lean` |
 | 4 | Rehacer a mano la herencia con una concentración igual | `Feas.lean` (`ms_of_feas`); paper, Lema 7 |
 | 5 | Rehacer a mano el lema de los pesos | `Cert.lean` (`dual`); paper, Lema 8 |
 | 6 | Revisar que las 69 regiones cubren todo | `Geo.lean`; paper, sección 5 |
@@ -47,7 +47,8 @@ El núcleo de Lean garantiza las pruebas. Lo que **no** garantiza es que los enu
 5. ¿Puedes construir una red sin átomo con dos estados? Un solo ejemplo refuta el resultado.
 6. ¿Coinciden los átomos con lo ya publicado? Con la noción E, los que caben en dos pares reversibles son 11, los mismos de la figura 3 de Joshi y Shiu (`scripts/joshi_shiu.py`). Usa la transcripción del primer trabajo, hecha desde una captura: conviene cotejarla con el artículo.
 7. ¿La lista del Apéndice A del paper es la de `AtomData.lean`?
-8. ¿Es correcta la Proposición 10 (solo 10 de los 22 átomos de dos reacciones son biestables)? La parte negativa está hecha **a mano** y usa el trabajo anterior.
+8. ¿Es correcto el Teorema 10 (con un solo reactivo de dos moléculas no hay biestabilidad)? Está en Lean y la prueba cabe en un párrafo. ¿Ya era conocido?
+   ¿Y los 297 átomos que descartan `scripts/no_biestables.py` (120) y `scripts/no_biestables_lp.py` (177) por el signo de una suma de determinantes, y la prueba a mano del átomo 113? Eso **no** está en Lean y es lo menos revisado: conviene rehacerlo con otro programa.
 9. ¿Es correcto que ninguna red sin átomos tiene más de 48 reacciones, ni más de 15 pares reversibles? Lo dan dos métodos (HiGHS y CaDiCaL), pero no está en Lean.
 10. ¿Hay algún trabajo anterior que ya clasifique esta clase, o que ya muestre redes biestables de dos reacciones completamente abiertas? Falta leer a Lixiviant (2026).
 

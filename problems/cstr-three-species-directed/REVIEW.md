@@ -11,11 +11,13 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 3 | No hay dos átomos equivalentes; 22, 397, 515 y 358 | `atom_distinct`, `size_table` |
 | 4 | Agregar reacciones conserva la multiestacionariedad | `ms_of_feas`, `Feas.mono`, `MS.mono` |
 | 5 | La tabla de 84 reacciones es la clase completa | `isRx_iff`, `rx_length` |
-| 6 | 288 átomos son biestables: 10, 78, 147 y 53 | `bistable_atoms`, `bistIdx_count`, `bist_sizes` |
+| 6 | 325 átomos son biestables: 10, 78, 154 y 83 | `bistable_atoms`, `bistIdx_count`, `bist_sizes` |
 | 7 | Routh–Hurwitz implica autovalores con parte real negativa | `stable_of_hur` |
 | 8 | El jacobiano son las derivadas parciales | `jac_hasDerivAt` |
+| 9 | Con un solo reactivo bimolecular no hay biestabilidad; se aplica a 416 átomos | `not_bistable_of_one_source`, `not_bistable_atoms`, `oneSrc_count` |
+| 10 | Con dos reacciones, son biestables exactamente 10 redes | `bistable_two_reactions`, `two_bist` |
 
-**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y la parte negativa de la Proposición 10.
+**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y 298 de los 714 átomos no biestables.
 
 ## 2. Ataques y resultado
 
@@ -42,8 +44,8 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 2. **Definiciones.** Todo depende de unas 40 líneas de `Base.lean`, `Table.lean` y `Core.lean`.
 3. **Noción de contener.** Con otra noción la lista cambia (1 237). Hay que leer siempre "salvo permutación, quitando reacciones".
 4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
-5. **Proposición 10, parte negativa.** A mano, y apoyada en el teorema de tres reacciones del trabajo de biestabilidad.
-6. **Biestables.** 288 es una cota inferior. La segunda pasada de la búsqueda aún agregó nueve.
+5. **298 átomos no biestables fuera de Lean.** Uno tiene prueba a mano (113). Los otros 297 los descartan dos programas con polinomios exactos (120 y 177) que comparten la fórmula del determinante. Controles: la fórmula coincide con el determinante directo en los testigos exactos; ningún biestable cae en el criterio; y se buscaron por optimización sumas negativas en los 177: hubo dos avisos, 664 y 673, que en aritmética exacta resultaron errores de redondeo.
+6. **Biestables.** 325 es una cota inferior: cada pasada de búsqueda agregó alguno, y la última todavía uno. Quedan 253 átomos sin decidir.
 7. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
 
 ## 4. Errores cometidos y corregidos

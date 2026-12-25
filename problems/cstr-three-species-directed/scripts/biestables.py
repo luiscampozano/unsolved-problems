@@ -33,7 +33,9 @@ if __name__=="__main__":
     cand=0
     for f in sys.argv[1:]:
         for L in open(f):
-            t=L.split(); i=int(t[0])
+            t=L.split()
+            if not t or t[0]=="#": continue
+            i=int(t[0])
             if float(t[1])<=0 or i in B: continue
             cand+=1; w=cert(AT[i-1]["r"],[float(x) for x in t[2:]])
             if w: B[i]={"id":i,"red":AT[i-1]["red"],**{a:[str(x) for x in v] for a,v in w.items()}}
