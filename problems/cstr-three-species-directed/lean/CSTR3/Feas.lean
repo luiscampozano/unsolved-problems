@@ -95,10 +95,10 @@ theorem ms_of_feas {N : Finset Rx} (h : Feas N) : MS N := by
       fun i => (div_mul_cancel₀ _ (sub_ne_zero.2 (h1 i))).symm⟩
     · have : sB N K l i / (l i - 1) = (l i - 1) * sB N K l i / (l i - 1) ^ 2 := by
         have := sub_ne_zero.2 (h1 i); field_simp
-      rw [this]; exact div_pos (H i (h1 i)).2 (hs i)
+      dsimp only; rw [this]; exact div_pos (H i (h1 i)).2 (hs i)
     · have : sA N K l i / (l i - 1) = (l i - 1) * sA N K l i / (l i - 1) ^ 2 := by
         have := sub_ne_zero.2 (h1 i); field_simp
-      rw [this]; exact div_pos (H i (h1 i)).1 (hs i)
+      dsimp only; rw [this]; exact div_pos (H i (h1 i)).1 (hs i)
   -- one species `e` with `l e = 1`: move it by `t`
   set L : ℝ → Fin 3 → ℝ := fun t => Function.update l e (1 + t) with hL
   have L0 : L 0 = l := by simp only [hL, add_zero, ← he, Function.update_eq_self]
@@ -118,9 +118,9 @@ theorem ms_of_feas {N : Finset Rx} (h : Feas N) : MS N := by
       · exact Filter.Eventually.of_forall fun t h => absurd hi h
       · have h := H i (hne i hi)
         have a1 : ∀ᶠ t in nhds (0 : ℝ), 0 < (l i - 1) * sA N K (L t) i :=
-          (continuous_const.mul (cA i)).continuousAt.eventually (lt_mem_nhds (by rw [L0]; exact h.1))
+          ((continuous_const.mul (cA i)).tendsto' 0 ((l i - 1) * sA N K l i) (by show (l i - 1) * sA N K (L 0) i = _; rw [L0])).eventually (lt_mem_nhds h.1)
         have b1 : ∀ᶠ t in nhds (0 : ℝ), 0 < (l i - 1) * sB N K (L t) i :=
-          (continuous_const.mul (cB i)).continuousAt.eventually (lt_mem_nhds (by rw [L0]; exact h.2))
+          ((continuous_const.mul (cB i)).tendsto' 0 ((l i - 1) * sB N K l i) (by show (l i - 1) * sB N K (L 0) i = _; rw [L0])).eventually (lt_mem_nhds h.2)
         exact (a1.and b1).mono fun t ht _ => ht
     obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff.1 ev
     refine ⟨min (δ / 2) (1 / 2), by positivity, lt_of_le_of_lt (min_le_right _ _) (by norm_num), fun t ht => hb ?_⟩
@@ -129,13 +129,13 @@ theorem ms_of_feas {N : Finset Rx} (h : Feas N) : MS N := by
   obtain ⟨η, η0, η1, hη⟩ := near
   -- bound for `A_e` on `[-η, η]`
   obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ t ∈ Set.Icc (-η) η, |sA N K (L t) e| ≤ C := by
-    obtain ⟨C, hC⟩ := (isCompact_Icc (a := -η) (b := η)).exists_bound_of_continuousOn (cA e).continuousOn
-    exact ⟨C, fun t ht => by simpa [Real.norm_eq_abs] using hC t ht⟩
+    obtain ⟨C, hC⟩ := (isCompact_Icc (a := -η) (b := η)).bddAbove_image (continuous_abs.comp (cA e)).continuousOn
+    exact ⟨C, fun t ht => hC (Set.mem_image_of_mem _ ht)⟩
   set F : ℝ := ∑ r ∈ N, K r * dl r e with hF
   set M : ℝ := (|C| + 1) / η + |F| + 1 with hM
   have M0 : 0 < M := by positivity
   have MC : C < M * η := by
-    have : M * η = |C| + 1 + (|F| + 1) * η := by rw [hM]; field_simp
+    have : M * η = |C| + 1 + (|F| + 1) * η := by rw [hM]; field_simp; ring
     have h2 : 0 ≤ (|F| + 1) * η := by positivity
     linarith [le_abs_self C]
   have MF : F < M := by

@@ -41,8 +41,7 @@ def run (A cnt : ℕ) (Ss : List ℕ) : ℕ → ℕ → ℕ → ℕ → Option �
       else none
 
 lemma testBit_or_pow (X r i : ℕ) : (X ||| 2 ^ r).testBit i = true ↔ X.testBit i = true ∨ i = r := by
-  rw [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow]
-  simp [eq_comm]
+  rw [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow, decide_eq_true_eq, eq_comm (a := r)]
 
 lemma nthD_mem : ∀ (l : List ℕ) (i : ℕ), i < l.length → nthD l i ∈ l
   | [], i, h => absurd h (by simp)

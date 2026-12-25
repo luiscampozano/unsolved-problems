@@ -242,25 +242,46 @@ theorem Rp.sign {k : ℕ} (h : Rp n m p q r a b c M k v) (ha : a < n) (hb : b < 
 /-- `Σ_{e<E} 2^63 · B^e`, by its defining equation. -/
 def IsMask (E w : ℕ) : Prop := w * (Bs - 1) = 2 ^ 63 * (Bs ^ E - 1)
 
+lemma pred_mul (y b : ℕ) (hb : 0 < b) : (y + 1) * b - 1 = b * y + (b - 1) := by
+  rw [Nat.add_mul, Nat.mul_comm y b, one_mul]; omega
+
+lemma mask_ar (w y : ℕ) (h : w * 18446744073709551615 = 9223372036854775808 * (18446744073709551616 * y + 18446744073709551615)) :
+    w = 18446744073709551616 * (w / 18446744073709551616) + 9223372036854775808 ∧
+      w / 18446744073709551616 * 18446744073709551615 = 9223372036854775808 * y := by omega
+
+lemma mask_h (E w y : ℕ) (hy : Bs ^ E = y + 1) (h : IsMask (E + 1) w) :
+    w * 18446744073709551615 = 9223372036854775808 * (18446744073709551616 * y + 18446744073709551615) := by
+  have h1 : Bs ^ (E + 1) - 1 = Bs * y + (Bs - 1) := by rw [pow_succ Bs E, hy]; exact pred_mul _ _ (by norm_num [Bs])
+  unfold IsMask at h
+  rw [h1] at h
+  exact h
+
+lemma bit_step (v e : ℕ) : (2 ^ 64 * v + 2 ^ 63).testBit (63 + 64 * e) = true ↔ e = 0 ∨ ∃ e', e = e' + 1 ∧ v.testBit (63 + 64 * e') = true := by
+  rw [Nat.testBit_two_pow_mul_add _ (Nat.pow_lt_pow_right (by norm_num) (by norm_num))]
+  rcases e with _ | e
+  · rw [if_pos (by norm_num)]
+    exact ⟨fun _ => Or.inl rfl, fun _ => Nat.testBit_two_pow_self⟩
+  · rw [if_neg (by omega), show 63 + 64 * (e + 1) - 64 = 63 + 64 * e by omega]
+    exact ⟨fun h => Or.inr ⟨e, rfl, h⟩, fun h => by
+      rcases h with h | ⟨e', h, h'⟩
+      · omega
+      · rwa [show e = e' by omega]⟩
+
 lemma mask_bit : ∀ (E w : ℕ), IsMask E w → ∀ e < E, w.testBit (63 + 64 * e) = true := by
   intro E
   induction E with
   | zero => intro w _ e he; omega
   | succ E ih =>
     intro w h e he
-    unfold IsMask at h
-    have hB' : Bs = 18446744073709551616 := by norm_num [Bs]
-    obtain ⟨y, hy⟩ : ∃ y, Bs ^ E = y + 1 := ⟨Bs ^ E - 1, by have : 0 < Bs ^ E := by positivity
-                                                            omega⟩
-    rw [pow_succ, hy, hB'] at h
-    have hw : w = 2 ^ 64 * (w / 2 ^ 64) + 2 ^ 63 := by norm_num at h ⊢; omega
-    have hw' : IsMask E (w / 2 ^ 64) := by unfold IsMask; rw [hy, hB']; norm_num at h ⊢; omega
-    rw [hw]
+    obtain ⟨y, hy⟩ : ∃ y, Bs ^ E = y + 1 := Nat.exists_eq_succ_of_ne_zero (pow_ne_zero _ (by norm_num [Bs]))
+    obtain ⟨a1, a2⟩ := mask_ar w y (mask_h E w y hy h)
+    have hv : IsMask E (w / 18446744073709551616) := by
+      unfold IsMask; rw [show Bs ^ E - 1 = y by rw [hy]; rfl]; exact a2
+    rw [a1]
+    refine (bit_step _ _).2 ?_
     rcases e with _ | e
-    · rw [Nat.testBit_two_pow_mul_add _ (by norm_num)]; norm_num [Nat.testBit]
-    · rw [Nat.testBit_two_pow_mul_add _ (by norm_num), if_neg (by omega)]
-      have := ih _ hw' e (by omega)
-      rwa [show 63 + 64 * (e + 1) - 64 = 63 + 64 * e by omega]
+    · exact Or.inl rfl
+    · exact Or.inr ⟨e, rfl, ih _ hv e (by omega)⟩
 
 lemma small_of_land {E w k : ℕ} (hw : IsMask E w) (h : k &&& w = 0) : Small E k := by
   intro e he

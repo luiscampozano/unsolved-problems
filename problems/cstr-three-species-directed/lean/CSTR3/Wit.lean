@@ -137,7 +137,7 @@ theorem feas_of_wit {P : Fin 3 → ℕ} {Q : ℕ} {e : Fin 3} {L : WL} (h : witO
     rw [e] at h'
     have : ((P i : ℝ) - Q) * (s * (Q : ℝ) ^ 2) = ((P i : ℝ) / Q - 1) * s * (Q : ℝ) ^ 3 := by field_simp
     rw [this] at h'
-    exact pos_of_mul_pos_of_pos_right h' (by positivity)
+    exact (mul_pos_iff_of_pos_right (by positivity)).1 h'
   refine ⟨KL L, fun i => (P i : ℝ) / Q, e, fun r hr => ?_, fun i => div_pos (by exact_mod_cast hP i) q0,
     fun i hi => (ne1 i).2 (hne i hi), fun i hi => ?_⟩
   · obtain ⟨t, ht, h1⟩ := List.mem_map.1 (List.mem_toFinset.1 hr)

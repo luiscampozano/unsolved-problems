@@ -1,5 +1,5 @@
 import CSTR3.CertSound
-import CSTR3.AtomData
+import CSTR3.Img
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
@@ -14,38 +14,12 @@ def atom (q : ℕ) : List Rx := ((List.range 84).filter fun i => (getM atomsP q)
 /-- `N` contains an atom, up to a permutation of the species (**containment by reactions**). -/
 def HasAtom (N : Finset Rx) : Prop := ∃ q < nAtoms, ∃ s : Equiv.Perm (Fin 3), ∀ r ∈ atom q, pmr s r ∈ N
 
-/-- `∀ x ∈ [b, b + 2^d), f x`, by halves. -/
-def allR (f : ℕ → Bool) : ℕ → ℕ → Bool
-  | 0, b => f b
-  | d + 1, b => allR f d b && allR f d (b + 2 ^ d)
-
-lemma allR_spec (f : ℕ → Bool) : ∀ d b, allR f d b = true → ∀ x, b ≤ x → x < b + 2 ^ d → f x = true := by
-  intro d
-  induction d with
-  | zero => intro b h x h1 h2; rw [show x = b by simp at h2; omega]; exact h
-  | succ d ih =>
-    intro b h x h1 h2
-    simp only [allR, Bool.and_eq_true] at h
-    rw [pow_succ] at h2
-    rcases lt_or_ge x (b + 2 ^ d) with h3 | h3
-    · exact ih b h.1 x h1 h3
-    · exact ih _ h.2 x h3 (by omega)
-
-/-- Image `a` contains the permuted reaction of every reaction of its atom. -/
-def imgChk (a : ℕ) : Bool :=
-  !Nat.blt a nImgs || (Nat.blt (a / 6) nAtoms && fN (getM atomsP (a / 6)) fun x => fN (getM imgP a) fun y =>
-    (List.range 84).all fun r => !x.testBit r || y.testBit (nthD (pTab.getD (a % 6) []) r))
-
-theorem img_ok : allR imgChk 13 0 = true := by decide +kernel
-
-theorem pTab_ok : ∀ s < 6, ∀ r < 84, rxi (nthD (pTab.getD s []) r) = pmr (perms.getD s 1) (rxi r) := by decide +kernel
-
 lemma hasAtom_of_img {N : Finset Rx} {a : ℕ} (ha : a < nImgs)
     (h : ∀ i, (getM imgP a).testBit i = true → i < 84 ∧ rxi i ∈ N) : HasAtom N := by
   have h1 := allR_spec _ _ _ img_ok a (Nat.zero_le _) (lt_of_lt_of_le ha (by norm_num [nImgs]))
   simp only [imgChk, fN_eq, Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_true, List.all_eq_true, List.mem_range] at h1
   rcases h1 with h1 | ⟨h1, h2⟩
-  · exact absurd (by simpa [Nat.blt_eq] using ha) (by simp [h1])
+  · rw [(by rw [Nat.blt_eq]; exact ha : Nat.blt a nImgs = true)] at h1; exact absurd h1 (by decide)
   · refine ⟨a / 6, by simpa [Nat.blt_eq] using h1, perms.getD (a % 6) 1, fun r hr => ?_⟩
     simp only [atom, List.mem_map, List.mem_filter, List.mem_range] at hr
     obtain ⟨i, ⟨hi, hb⟩, rfl⟩ := hr
