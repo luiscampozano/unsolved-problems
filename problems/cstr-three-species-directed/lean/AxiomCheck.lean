@@ -50,3 +50,7 @@ run_cmd do
 #print axioms CSTR3.oneSrc_count
 #print axioms CSTR3.bistable_two_reactions
 #print axioms CSTR3.two_bist
+#print axioms CSTR3.KB.not_bistable_113
+#print axioms CSTR3.not_bistable_cones
+#print axioms CSTR3.partition
+#print axioms CSTR3.bistable_iff

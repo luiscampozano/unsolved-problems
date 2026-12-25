@@ -165,9 +165,9 @@ lemma rep_sLP {α : Type} {F : α → P3} {f : α → ℝ} : ∀ L : List α, (�
 def dT : ℕ → ℕ → List Tm
   | 0, _ => []
   | f + 1, n => fN n fun n => Bool.rec
-      (fN (Nat.mod (Nat.div n 2) 18446744073709551616) fun c => fN (Nat.mod (Nat.div n 36893488147419103232) 32) fun a =>
-        fN (Nat.mod (Nat.div n 1180591620717411303424) 32) fun b => fN (Nat.mod (Nat.div n 37778931862957161709568) 32) fun d =>
-        (Bool.rec (Int.negOfNat c) (Int.ofNat c) (Nat.beq (Nat.mod n 2) 1), a, b, d) :: dT f (Nat.div n 1208925819614629174706176))
+      (fN (Nat.mod (Nat.div n 2) 5192296858534827628530496329220096) fun c => fN (Nat.mod (Nat.div n 10384593717069655257060992658440192) 32) fun a =>
+        fN (Nat.mod (Nat.div n 332306998946228968225951765070086144) 32) fun b => fN (Nat.mod (Nat.div n 10633823966279326983230456482242756608) 32) fun d =>
+        (Bool.rec (Int.negOfNat c) (Int.ofNat c) (Nat.beq (Nat.mod n 2) 1), a, b, d) :: dT f (Nat.div n 340282366920938463463374607431768211456))
       [] (Nat.beq n 0)
 def dc (c : ℕ) : List Tm := dT 1000 c
 
