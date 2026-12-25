@@ -59,8 +59,10 @@ if [ "$modo" != rapido ]; then
   paso "8. Axiomas de todas las constantes del proyecto"
   lake env lean AxiomCheck.lean
   paso "9. Segunda pasada del núcleo (leanchecker), por grupos para caber en memoria"
-  mapfile -t mods < <(ls CSTR3/*.lean | sed 's|/|.|; s|\.lean$||')
-  for ((i = 0; i < ${#mods[@]}; i += 4)); do lake env leanchecker "${mods[@]:i:4}" || falla "leanchecker: ${mods[*]:i:4}"; echo "  ok: ${mods[*]:i:4}"; done
+  mapfile -t mods < <(ls CSTR3/*.lean | sed 's|/|.|; s|\.lean$||' | sort)
+  # los archivos de certificados C??_??.lean usan hasta 5 GB cada uno: de dos en dos
+  i=0; while [ $i -lt ${#mods[@]} ]; do g=4; [[ "${mods[*]:i:4}" =~ \.C[0-9] ]] && g=2
+    lake env leanchecker "${mods[@]:i:g}" || falla "leanchecker: ${mods[*]:i:g}"; echo "  ok: ${mods[*]:i:g}"; i=$((i+g)); done
   echo "  módulos revisados: ${#mods[@]}"
   cd ..
 fi
