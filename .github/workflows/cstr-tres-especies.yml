@@ -1,4 +1,4 @@
-# CSTR, tres especies, reacciones dirigidas: compila Lean y revisa los axiomas. Siete máquinas a la vez y luego una (nunca más de ocho).
+# CSTR, tres especies, reacciones dirigidas: compila Lean y revisa los axiomas. Ocho máquinas a la vez y luego una (nunca más de ocho).
 name: cstr-tres-especies
 on:
   push:
@@ -14,13 +14,13 @@ defaults:
   run:
     working-directory: problems/cstr-three-species-directed/lean
 jobs:
-  # partes 0 a 5: los archivos de certificados C??_??.lean; parte 6: lo demás que no depende de ellos
+  # partes 0 a 5: los archivos de certificados C??_??.lean; partes 6 y 7: lo demás que no depende de ellos (compilan lo mismo, repasan la mitad cada una)
   parte:
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 8
       matrix:
-        p: [0, 1, 2, 3, 4, 5, 6]
+        p: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -30,20 +30,27 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - run: lake exe cache get
-      - name: compilar y repasar con leanchecker
+      - name: compilar
         run: |
-          if [ ${{ matrix.p }} = 6 ]; then
-            lake build CSTR3.NoBistAtoms CSTR3.Meaning CSTR3.Atom113 CSTR3.GeoC CSTR3.Caras
-            mapfile -t mods < <(ls CSTR3/*.lean | grep -vE '/(C[0-9][0-9]_[0-9]+|V[0-9][0-9]|NoBistAll)\.lean' | sed 's|/|.|; s|\.lean$||')
+          if [ ${{ matrix.p }} -ge 6 ]; then
+            lake build CSTR3.NoBistAtoms CSTR3.Meaning CSTR3.Atom113 CSTR3.GeoC CSTR3.Caras CSTR3.Min
+            ls CSTR3/*.lean | grep -vE '/(C[0-9][0-9]_[0-9]+|V[0-9][0-9]|NoBistAll)\.lean' | awk -v p=${{ matrix.p }} 'NR%2==p-6' | sed 's|/|.|; s|\.lean$||' > mods.txt
           else
             # por tamaño, repartidos en serpentina
-            mapfile -t mods < <(ls -S CSTR3/C[0-9][0-9]_*.lean | awk -v p=${{ matrix.p }} '{k=(NR-1)%12; if (k>5) k=11-k; if (k==p) print}' | sed 's|/|.|; s|\.lean$||')
-            lake build "${mods[@]}"
+            ls -S CSTR3/C[0-9][0-9]_*.lean | awk -v p=${{ matrix.p }} '{k=(NR-1)%12; if (k>5) k=11-k; if (k==p) print}' | sed 's|/|.|; s|\.lean$||' > mods.txt
+            lake build $(cat mods.txt)
           fi
-          g=4; [ ${{ matrix.p }} = 6 ] || g=8
-          for ((i = 0; i < ${#mods[@]}; i += g)); do lake env leanchecker "${mods[@]:i:g}"; echo "ok: ${mods[*]:i:g}"; done
-          echo "módulos revisados: ${#mods[@]}"
-          printf '%s\n' "${mods[@]}" > .lake/build/revisados-${{ matrix.p }}.txt
+      - name: segunda pasada del núcleo (leanchecker)
+        run: |
+          revisa() { lake env leanchecker "$@" && echo "ok: $*"; }; export -f revisa
+          if [ ${{ matrix.p }} -ge 6 ]; then
+            xargs -n 4 bash -c 'revisa "$@"' _ < mods.txt
+          else
+            # los más grandes usan unos 5 GB: de dos en dos, alternando grandes y pequeños
+            awk '{a[NR]=$0} END{for (i=1; i<=NR-i+1; i++) {print a[i]; if (i<NR-i+1) print a[NR-i+1]}}' mods.txt | xargs -P 2 -n 1 bash -c 'revisa "$@"' _
+          fi
+          echo "módulos revisados: $(wc -l < mods.txt)"
+          cp mods.txt .lake/build/revisados-${{ matrix.p }}.txt
       - uses: actions/upload-artifact@v4
         with:
           name: parte-${{ matrix.p }}
