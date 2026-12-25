@@ -32,6 +32,26 @@ for a,n in zip(AT,nets):
     bien=len(w["k"])==len(n) and w["y"]!=x and min(w["y"]+w["k"]+w["u"]+w["d"])>0
     if not(bien and campo(n,w["k"],w["u"],w["d"],x)==[0]*3 and campo(n,w["k"],w["u"],w["d"],w["y"])==[0]*3): mal+=1
 dice(f"exacto: dos estados estacionarios en cada átomo ({iguales} con alguna concentración igual)",mal==0)
+def jac(n,k,d,z):
+    J=[[-d[i] if i==j else F(0) for j in range(3)] for i in range(3)]
+    for kk,(a,b) in zip(k,n):
+        for j in range(3):
+            if a[j]:
+                for i in range(3): J[i][j]+=kk*m(z,a)*a[j]/z[j]*(b[i]-a[i])
+    return J
+def det(J): return J[0][0]*(J[1][1]*J[2][2]-J[1][2]*J[2][1])-J[0][1]*(J[1][0]*J[2][2]-J[1][2]*J[2][0])+J[0][2]*(J[1][0]*J[2][1]-J[1][1]*J[2][0])
+def hur(J):
+    a1=-(J[0][0]+J[1][1]+J[2][2]); a2=sum(J[i][i]*J[j][j]-J[i][j]*J[j][i] for i,j in ((0,1),(0,2),(1,2))); return a1>0 and -det(J)>0 and a1*a2>-det(J)
+ND={b["id"]:b for b in json.load(open("catalog/nodegenerados.json"))}; mal=0
+for a,n in zip(AT,nets):
+    b=ND.get(a["id"]) or a["testigo"]; w={x:[F(v) for v in b[x]] for x in "ykud"}; x=[F(1)]*3
+    mal+= min(w["y"]+w["k"]+w["u"]+w["d"])<=0 or w["y"]==x or any(campo(n,w["k"],w["u"],w["d"],x)+campo(n,w["k"],w["u"],w["d"],w["y"])) or 0 in (det(jac(n,w["k"],w["d"],x)),det(jac(n,w["k"],w["d"],w["y"])))
+dice(f"exacto: cada átomo tiene un testigo con jacobiano invertible en los dos estados ({len(ND)} usan un segundo testigo)",mal==0)
+BI=json.load(open("catalog/biestables.json")); mal=0
+for b in BI:
+    n=nets[b["id"]-1]; w={x:[F(v) for v in b[x]] for x in "ykud"}; x=[F(1)]*3
+    mal+= b["red"]!=AT[b["id"]-1]["red"] or min(w["y"]+w["k"]+w["u"]+w["d"])<=0 or w["y"]==x or any(campo(n,w["k"],w["u"],w["d"],x)+campo(n,w["k"],w["u"],w["d"],w["y"])) or not hur(jac(n,w["k"],w["d"],x)) or not hur(jac(n,w["k"],w["d"],w["y"]))
+dice(f"exacto: {len(BI)} átomos biestables, con dos estados estables (Routh-Hurwitz)",mal==0)
 P=list(itertools.permutations(range(3))); pc=lambda c,s:tuple(c[s[i]] for i in range(3))
 IM=set(); rep=0
 for n in nets:
@@ -41,6 +61,10 @@ dice(f"no hay dos átomos equivalentes; {len(IM)} con permutaciones",rep==0)
 dice("ningún átomo contiene a otro",not any(frozenset(q) in IM for n in nets for t in range(1,len(n)) for q in itertools.combinations(n,t)))
 usa2=sum(any(all(a[i]==b[i]==0 for a,b in n) for i in range(3)) for n in nets)
 dice(f"{usa2} átomos usan solo dos especies",usa2==16)
+rev=lambda n:frozenset(frozenset(r) for r in n)
+G={rev(n) for n in IM}; M=[g for g in G if not any(h<g for h in G if len(h)<len(g))]
+cl={min(tuple(sorted(tuple(sorted((pc(a,s),pc(b,s)))) for a,b in map(tuple,g))) for s in P) for g in M}; t=Counter(map(len,cl))
+dice(f"redes reversibles mínimas, segundo conteo: {len(cl)}, por tamaño {sorted(t.items())}",sorted(t.items())==[(2,26),(3,283),(4,95)])
 # --- el archivo de Lean dice lo mismo
 T=open("lean/CSTR3/Table.lean").read(); T=T[T.index("def rx "):T.index("def srcs")]
 LR=[((a,b,c),(d,e,f)) for a,b,c,d,e,f in [tuple(map(int,x)) for x in re.findall(r"\(\((\d),(\d),(\d)\),\((\d),(\d),(\d)\)\)",T)]]

@@ -1,2 +1,4 @@
 import CSTR3.Main
 import CSTR3.Min
+import CSTR3.BistData
+import CSTR3.Meaning

@@ -39,3 +39,9 @@ run_cmd do
 #print axioms CSTR3.atom_distinct
 #print axioms CSTR3.atom_ms
 #print axioms CSTR3.size_table
+#print axioms CSTR3.Bistable.ms
+#print axioms CSTR3.stable_of_hur
+#print axioms CSTR3.bistable_atoms
+#print axioms CSTR3.bistIdx_count
+#print axioms CSTR3.bist_sizes
+#print axioms CSTR3.jac_hasDerivAt

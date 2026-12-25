@@ -3,3 +3,7 @@ lean/.lake/
 paper/*.aux
 paper/*.log
 paper/*.out
+paper/main.pdf
+paper/main_es.pdf
+paper/*.toc
+reproducir.tmp/
