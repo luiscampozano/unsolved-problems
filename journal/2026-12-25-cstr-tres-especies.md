@@ -86,31 +86,46 @@ Son desigualdades lineales en k. Dual (Gordan): no hay solución para ese λ si 
 - Los testigos de 21 átomos tenían jacobiano singular en un estado; se buscaron otros (`catalog/nodegenerados.json`).
 - 09:44: corrida 51801759183 fallida por un descuido mío (la revisión de axiomas nombraba teoremas de `Min.lean`, que aún no se importaba). Corregida en el commit siguiente.
 
+## Fase 8. Cerrar lo secundario (12:33 – 14:45; tope 15:33)
+
+Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas más.
+
+- **12:33 – 13:11. Buscador nuevo** (`scripts/busca_cono.py`): 27 átomos biestables más; de 325 a **352**.
+- **13:11 – 13:39. Certificados por conos** (`scripts/no_biestables_conos.py`): con los cocientes fijos, las constantes posibles forman un cono; basta mirar el determinante en sus aristas. Descarta 523 átomos. Con los 416 de un solo reactivo y el 113 suman 940: **ningún átomo sin decidir**. Los programas anteriores (`no_biestables_lp.py`) quedaron superados y se retiraron.
+- **13:20 – 13:50. Paso a Lean.** Módulos nuevos `KronB` … `Region`, `Atom113` y 283 archivos de certificados. Teorema final: `bistable_iff`, un átomo es biestable si y solo si está en la lista de 352. Tropiezos: coeficientes de 101 bits (se pasó a 112), un comprobador lento por reevaluación, y el reparto final de átomos, que hubo que escribir para el núcleo.
+- **13:50 – 14:02. Redes de tres reacciones** (calculado): **251 biestables mínimas**, 78 átomos y 173 más. Ninguna sin decidir.
+- **13:52. Error propio encontrado con la prueba negativa.** El verificador aceptaba certificados con conos de menos, y también certificados vacíos en redes donde una especie no participa. Con tres reacciones había 75 redes así, que se daban por no biestables: 44 sí lo eran. Se rehicieron (`scripts/redes3_planas.py`). Los átomos no cambiaron.
+- **Controles después del error:** las 44 son, una por una, las del trabajo de dos especies (`scripts/control_dos_especies.py`); una búsqueda al azar en las 892 redes halla 170 de las 173 biestables y ninguna de las descartadas (`scripts/contraste3.py`); seis certificados alterados se rechazan (`scripts/rechazo_conos.py`); Lean rechaza otros cuatro.
+- **14:02. Actions:** los certificados compilan en unos 8 minutos, pero la segunda pasada del núcleo se quedó sin memoria con ocho módulos a la vez (51831942217). Cada módulo grande usa unos 5 GB: ahora van de dos en dos. La corrida 51834090823 cayó por un error 503 de GitHub al bajar el instalador; se agregaron reintentos.
+- Lixiviant: se revisó `lixiviant.ai`; no tiene el manuscrito. Sigue SIN LEER.
+- **14:42. Corrida limpia 51834249758 (commit d67bf6a0), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 412 módulos (14:09 – 14:42).** Es la primera vez que `NoBistAll` se compila con todos los certificados reales; antes se había probado con piezas provisionales.
+
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
-- **Máquina local (4 núcleos):** unas 5,6 horas de procesador entre las 08:28 y las 10:40.
+- **Actions, segunda parte (desde las 12:33):** siete corridas, 4,8 horas de máquina; una limpia (51834249758, 2,7 horas repartidas), tres fallidas (51827251994 y 51829642250, por la segunda pasada del núcleo; 51831942217, por memoria, cancelada) y dos canceladas (51831793457 y 51834090823). Nunca más de ocho máquinas a la vez.
+- **Máquina local (4 núcleos):** unas 5,6 horas de procesador entre las 08:28 y las 10:40, y unas 3,5 más desde las 12:33.
 
 ## Cómo retomar
 
 1. **Primero la auditoría:** `problems/cstr-three-species-directed/GUIA-AUDITORIA.md`. No publicar antes.
-2. Leer a Lixiviant (2026) y cotejar la figura 3 de Joshi y Shiu con el artículo original; hoy se usó una transcripción.
-3. Comprobar todo: `./reproducir.sh rapido` (menos de un minuto) y `./reproducir.sh lean` (unos 20 minutos en Actions).
-4. Biestabilidad, lo que falta: los átomos sin marca del Apéndice A. Más búsqueda: `scripts/busca_biest.py` (uso en su cabecera; cinco minutos por pasada), luego `scripts/biestables.py`, `scripts/lean_biest.py`, `scripts/tablas.py`. Para descartar: `scripts/no_biestables_lp.py`. Quedan diez de cuatro reacciones: 711, 714, 715, 720, 723, 724 y 730 a 733. Cerrarlos decidiría todos los átomos de hasta cuatro.
-5. El README de la raíz no se tocó: agregar allí la fila de este problema cuando se apruebe.
-6. Después: pasar a Lean los descartes calculados y la prueba del átomo 113, y buscar las redes biestables mínimas que no son átomos.
+2. Leer a Lixiviant (2026) y cotejar la figura 3 de Joshi y Shiu con el artículo original; se usó una transcripción.
+3. Comprobar todo: `./reproducir.sh rapido` (unos dos minutos) y `./reproducir.sh lean`; en Actions se reparte en ocho máquinas (`.github/workflows/cstr-tres-especies.yml`).
+4. Lo que queda abierto: las redes biestables mínimas con cuatro reacciones o más que no son átomos. El camino es el mismo: `scripts/busca_cono.py` para encontrar, `scripts/no_biestables_conos.py` con `REDES=` para descartar. **Cuidado con las redes en que una especie no participa:** los conos no sirven para ellas (`frontera` en `scripts/verifica_conos.py`).
+5. Pasar a Lean las 251 redes de tres reacciones.
+6. El README de la raíz no se tocó: agregar allí la fila de este problema cuando se apruebe.
 
 ## Resumen
 
 1. **Meta C cumplida y demostrada en Lean:** con tres especies y cualquier número de reacciones, una red es multiestacionaria si y solo si contiene uno de 1 292 átomos.
-2. Son 22, 397, 515 y 358 con 2, 3, 4 y 5 reacciones; son las redes mínimas exactas y no hay dos equivalentes. También en Lean.
+2. Son 22, 397, 515 y 358 con 2, 3, 4 y 5 reacciones; son las redes mínimas exactas y no hay dos equivalentes. En Lean.
 3. Agregar reacciones conserva la multiestacionariedad, incluso con concentraciones iguales. En Lean.
-4. Calculado, no en Lean: 404 redes reversibles mínimas; sin átomos hay a lo sumo 48 reacciones o 15 pares.
-5. Biestables, en Lean: 325 átomos; y con dos reacciones, exactamente 10 redes.
-6. No biestables: 714 átomos; 416 en Lean, 297 con cálculo exacto y uno a mano. Hasta tres reacciones, todos los átomos quedan decididos.
-7. **Sin decidir:** la biestabilidad de 253 átomos (10 de cuatro reacciones, 243 de cinco) y la lista de redes biestables mínimas.
-8. Corrida limpia final: 51808419384 (commit e4a57378), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 94 módulos (10:38 – 11:03). Los archivos de Lean no cambiaron después.
-9. **El auditor debe revisar primero:** las definiciones en Lean, la noción de "contener" y los 298 descartes que no están en Lean.
+4. **Biestabilidad de los átomos, cerrada en Lean:** 352 sí (10, 78, 154 y 110) y 940 no. Ninguno sin decidir.
+5. Con dos reacciones hay exactamente 10 redes biestables. En Lean.
+6. Calculado, no en Lean: 251 redes biestables mínimas de tres reacciones; 404 redes reversibles mínimas; sin átomos hay a lo sumo 48 reacciones o 15 pares.
+7. **Sin decidir:** la lista de redes biestables mínimas con cuatro reacciones o más.
+8. Corrida limpia final: 51834249758 (commit d67bf6a0), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 412 módulos (14:09 – 14:42). Los archivos de Lean no cambiaron después.
+9. **El auditor debe revisar primero:** las definiciones en Lean, la noción de "contener" y las 251 redes de tres reacciones, que no están en Lean.
 10. **Novedad:** no se encontró una clasificación anterior, pero la búsqueda fue corta y Lixiviant sigue sin leer.
 
-**Fin: 25-dic-2026, 11:04 (Ecuador), antes del tope de las 11:28.**
+**Fin de la primera parte: 11:04 (tope 11:28). Fin de la segunda: 25-dic-2026, 14:45 (Ecuador), antes del tope de las 15:33.**

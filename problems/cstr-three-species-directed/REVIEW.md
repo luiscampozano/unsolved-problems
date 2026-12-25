@@ -39,6 +39,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | ¿Axiomas ocultos? | `AxiomCheck.lean` recorre todas las constantes | Solo `propext`, `Classical.choice`, `Quot.sound` |
 | ¿La búsqueda de biestables ve lo conocido? | Las 162 redes biestables mínimas de dos especies | Las 162 con candidato numérico |
 | ¿Se acepta un certificado de conos falso? | Seis alterados: falta un cono, otra desigualdad, átomo biestable, signo al revés, árbol incompleto, certificado vacío (`scripts/rechazo_conos.py`) | `verifica_conos.py` rechaza los seis. Al principio aceptaba dos: ver la sección 4 |
+| ¿Y Lean? | Cuatro cambios en `C19_00.lean`: una reacción, un factor, un signo y la máscara de una red | Lean rechaza los cuatro |
 | ¿Coinciden las biestables de tres reacciones con el trabajo de dos especies? | Las que usan solo dos especies, red por red (`scripts/control_dos_especies.py`) | Las mismas 44 |
 | ¿Alguna red de tres reacciones descartada es biestable? | Búsqueda al azar en las 892, sin mirar cómo se decidieron (`scripts/contraste3.py`) | Encuentra 170 de las 173 biestables y ninguna de las 719 descartadas |
 

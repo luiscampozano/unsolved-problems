@@ -35,7 +35,7 @@ El núcleo de Lean garantiza las pruebas. Lo que **no** garantiza es que los enu
     ./reproducir.sh            # todo
 
 - Lean v4.33.1 (lo instala `elan`), Mathlib fijado en `lean/lake-manifest.json`. Conviene tener 16 GB de memoria y 10 GB de disco.
-- En GitHub Actions la compilación desde cero tarda de 6 a 8 minutos, sin contar la segunda pasada del núcleo.
+- En GitHub Actions todo se reparte en ocho máquinas y tarda unos 33 minutos, con la segunda pasada del núcleo. En un solo equipo hay que contar con unas horas.
 - Si no puedes compilar, dilo en el informe y apóyate en el registro de la corrida que indica `TABLERO.md`.
 
 ## 4. Preguntas concretas
