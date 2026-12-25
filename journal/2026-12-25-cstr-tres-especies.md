@@ -100,6 +100,13 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 - Lixiviant: se revisó `lixiviant.ai`; no tiene el manuscrito. Sigue SIN LEER.
 - **14:42. Corrida limpia 51834249758 (commit d67bf6a0), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 412 módulos (14:09 – 14:42).** Es la primera vez que `NoBistAll` se compila con todos los certificados reales; antes se había probado con piezas provisionales.
 
+## Fase 9. Auditoría de Gemini y respuesta (desde las 15:15)
+
+- Gemini revisó 0f024612. Ningún error en los resultados; veredicto "listo después de corregir". Un hallazgo mayor y cinco menores.
+- **Mayor, correcto:** en las 243 redes de tres reacciones descartadas con conos faltaba justificar el caso en que los dos estados coinciden en una especie. Se cerró con el Lema 14 (demostración a mano). La lista de 251 no cambia.
+- Menores: corregidos, salvo medio hallazgo que no era un fallo (la hoja repetida ya se rechazaba). En Lean se agregaron `Bistable.perm` y `bistable_two_iff`.
+- Detalle: `problems/cstr-three-species-directed/review/respuesta_gemini.md`.
+
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.

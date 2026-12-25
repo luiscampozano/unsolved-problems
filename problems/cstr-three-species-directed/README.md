@@ -25,7 +25,7 @@
 | Agregar reacciones conserva la multiestacionariedad, también con concentraciones iguales | **Demostrado en Lean** | `ms_of_feas`, `Feas.mono`, `MS.mono` |
 | Exactamente 352 átomos son biestables (10, 78, 154 y 110 con 2, 3, 4 y 5 reacciones); los otros 940 no lo son | **Demostrado en Lean** | `bistable_iff`, `bist_sizes` |
 | Con un solo reactivo bimolecular no hay biestabilidad; descarta 416 átomos | **Demostrado en Lean** | `not_bistable_of_one_source`, `not_bistable_atoms` |
-| Con dos reacciones, son biestables exactamente 10 redes | **Demostrado en Lean** | `bistable_two_reactions`, `two_bist` |
+| Con dos reacciones, son biestables exactamente 10 redes, salvo permutación | **Demostrado en Lean** | `bistable_two_iff` |
 | Con tres reacciones hay 251 redes biestables mínimas (78 átomos y otras 173); con esto quedan todas las redes biestables de hasta tres reacciones | **Calculado** con aritmética exacta | `scripts/biestables3.py`, `scripts/verifica_conos.py`, `scripts/redes3_cubica.py`, `scripts/redes3_planas.py` |
 | Todos los átomos son no degenerados | **Calculado** con fracciones exactas | `scripts/verifica.py` |
 | 404 redes reversibles mínimas: 26, 283 y 95 con 2, 3 y 4 pares | **Calculado**, dos programas | `scripts/corolarios.py`, `scripts/verifica.py` |
@@ -36,7 +36,7 @@
 
 ## Carpetas
 
-- `lean/`: pruebas en Lean 4. A mano: `Base`, `Feas`, `Kron`, `Cert`, `CertSound`, `Tree`, `Core`, `Img`, `Wit`, `MinChk`, `Min`, `Bist`, `Meaning`, `NoBist`, `NoBistAtoms` y, para la biestabilidad de todos los átomos, `KronB`, `Pack`, `Cone`, `Leaf`, `LeafSound`, `CaseTree`, `ConeChk`, `Bad`, `NoBad`, `Region`, `Atom113`. Generados: `AtomData`, `OrData`, `Geo`, `S00`–`S68`, `Wit0`–`Wit3`, `Main` (con `scripts/lean_datos.py`); `BistData` (`scripts/lean_biest.py`); `C00_00`–`C19_01`, los 283 archivos de certificados (`scripts/lean_conos.py`); y `NbSet`, `GeoC`, `V00`–`V19`, `Caras`, `NoBistAll` (`scripts/lean_regiones.py`).
+- `lean/`: pruebas en Lean 4. A mano: `Base`, `Feas`, `Kron`, `Cert`, `CertSound`, `Tree`, `Core`, `Img`, `Wit`, `MinChk`, `Min`, `Bist`, `Meaning`, `NoBist`, `NoBistAtoms` y, para la biestabilidad de todos los átomos, `KronB`, `Pack`, `Cone`, `Leaf`, `LeafSound`, `CaseTree`, `ConeChk`, `Bad`, `NoBad`, `Region`, `Atom113`, `TwoIff`. Generados: `AtomData`, `OrData`, `Geo`, `S00`–`S68`, `Wit0`–`Wit3`, `Main` (con `scripts/lean_datos.py`); `BistData` (`scripts/lean_biest.py`); `C00_00`–`C19_01`, los 283 archivos de certificados (`scripts/lean_conos.py`); y `NbSet`, `GeoC`, `V00`–`V19`, `Caras`, `NoBistAll` (`scripts/lean_regiones.py`).
 - `src/`: búsqueda en C++. No forma parte de la confianza: solo propone testigos y pesos.
 - `scripts/`: exactitud racional, controles, generadores. `verifica.py` no comparte código con los demás.
 - `catalog/`: átomos, pesos, regiones, redes reversibles mínimas y biestables, todo con números exactos.

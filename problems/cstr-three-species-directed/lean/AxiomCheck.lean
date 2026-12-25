@@ -54,3 +54,5 @@ run_cmd do
 #print axioms CSTR3.not_bistable_cones
 #print axioms CSTR3.partition
 #print axioms CSTR3.bistable_iff
+#print axioms CSTR3.Bistable.perm
+#print axioms CSTR3.bistable_two_iff

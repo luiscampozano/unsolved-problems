@@ -124,7 +124,10 @@ def atomo(a):
                 hoja(da,k,z,tuple(C),{**hip,**{tf(it):q_ for it,q_,_ in der}}); hojas+=1
     return hojas
 def frontera(N):
-    """Si un conjunto E de especies es autónomo (las reacciones que lo cambian tienen el reactivo en E), en las demás queda a lo sumo un reactivo bimolecular."""
+    """Caso en que los dos estados coinciden en alguna especie (los conos piden todas las l_i distintas de 1). Paper, Lema 14: dos
+    estados estables se pueden mover, perturbando las constantes, hasta que el conjunto E de especies donde coinciden es vacío (y entonces valen los
+    conos) o es autónomo: toda reacción que cambia una especie de E tiene el reactivo en E. En ese caso, si en las demás especies queda a lo sumo un
+    reactivo bimolecular, los dos determinantes suman cero. Aquí se comprueba eso para todos los E autónomos."""
     for m in range(1,7):
         E=[i for i in range(3) if m>>i&1]; F=[i for i in range(3) if i not in E]
         if all(all(RX[r][0][j]==0 for j in F) for r in N if any(D[r][e] for e in E)):
@@ -135,6 +138,7 @@ AT={a["id"]:a["r"] for a in json.load(open(sys.argv[3] if len(sys.argv)>3 else "
 if __name__=="__main__":
     from multiprocessing import Pool
     ls=open(sys.argv[2] if len(sys.argv)>2 else "catalog/conos.jsonl").readlines()
+    assert ls,"archivo vacío"
     with Pool(int(sys.argv[1]) if len(sys.argv)>1 else 4) as P: R=P.map(uno,ls,chunksize=2)
     mal=[i for i,_,f in R if not f]; assert len(R)==len(ls)==len({i for i,_,_ in R}); assert not mal,f"caso frontera sin justificar: {mal}"
     print("átomos con certificado de conos correcto:",len(R),"de",len(ls),"| casos:",sum(h for _,h,_ in R))

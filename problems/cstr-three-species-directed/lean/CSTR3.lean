@@ -4,3 +4,4 @@ import CSTR3.BistData
 import CSTR3.Meaning
 import CSTR3.NoBistAtoms
 import CSTR3.NoBistAll
+import CSTR3.TwoIff

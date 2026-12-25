@@ -15,7 +15,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 7 | Routh–Hurwitz implica autovalores con parte real negativa | `stable_of_hur` |
 | 8 | El jacobiano son las derivadas parciales | `jac_hasDerivAt` |
 | 9 | Con un solo reactivo bimolecular no hay biestabilidad; se aplica a 416 átomos | `not_bistable_of_one_source`, `not_bistable_atoms`, `oneSrc_count` |
-| 10 | Con dos reacciones, son biestables exactamente 10 redes | `bistable_two_reactions`, `two_bist` |
+| 10 | Con dos reacciones, son biestables exactamente 10 redes | `bistable_two_iff`, `Bistable.perm` |
 | 11 | 519 átomos no son biestables, por certificados en conos; 4 por especie sin cambio; el 113 aparte | `not_bistable_cones`, `KB.not_bistable_4`, `KB.not_bistable_113` |
 
 **Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y la lista de 251 redes biestables mínimas de tres reacciones.
@@ -38,7 +38,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | ¿Los archivos generados salen del catálogo? | `reproducir.sh rapido` los rehace y compara | Sin diferencias |
 | ¿Axiomas ocultos? | `AxiomCheck.lean` recorre todas las constantes | Solo `propext`, `Classical.choice`, `Quot.sound` |
 | ¿La búsqueda de biestables ve lo conocido? | Las 162 redes biestables mínimas de dos especies | Las 162 con candidato numérico |
-| ¿Se acepta un certificado de conos falso? | Seis alterados: falta un cono, otra desigualdad, átomo biestable, signo al revés, árbol incompleto, certificado vacío (`scripts/rechazo_conos.py`) | `verifica_conos.py` rechaza los seis. Al principio aceptaba dos: ver la sección 4 |
+| ¿Se acepta un certificado de conos falso? | Ocho alterados: falta un cono, otra desigualdad, átomo biestable, signo al revés, árbol incompleto, hoja repetida, archivo sin certificados, certificado vacío (`scripts/rechazo_conos.py`) | `verifica_conos.py` rechaza los ocho. Al principio aceptaba dos: ver la sección 4 |
 | ¿Y Lean? | Cuatro cambios en `C19_00.lean`: una reacción, un factor, un signo y la máscara de una red | Lean rechaza los cuatro |
 | ¿Coinciden las biestables de tres reacciones con el trabajo de dos especies? | Las que usan solo dos especies, red por red (`scripts/control_dos_especies.py`) | Las mismas 44 |
 | ¿Alguna red de tres reacciones descartada es biestable? | Búsqueda al azar en las 892, sin mirar cómo se decidieron (`scripts/contraste3.py`) | Encuentra 170 de las 173 biestables y ninguna de las 719 descartadas |
@@ -55,6 +55,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 
 ## 4. Errores cometidos y corregidos
 
+- **Encontrado por Gemini (hallazgo 1, mayor).** En las 243 redes de tres reacciones descartadas con conos, el programa comprobaba bien el caso en que los dos estados coinciden en una especie, pero ni el paper ni el programa decían por qué esa comprobación basta. Ahora es el Lema 14 del paper, con demostración (a mano, no en Lean). La lista de 251 no cambió. Respuesta completa a la auditoría: `review/respuesta_gemini.md`.
 - La primera búsqueda con dos especies daba 12 átomos falsos por redondeo del símplex. Se recalcula por sustitución.
 - La búsqueda numérica se dio por terminada dos veces antes de tiempo. El último átomo estaba detrás de un peso que las muestras aceptaban y la aritmética exacta rechazó.
 - Los primeros 577 pesos cubrían los conos abiertos, pero no todos los bordes. Se pasó a 69 regiones y 1 499 pesos.

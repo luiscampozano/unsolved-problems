@@ -34,7 +34,7 @@ jobs:
       - name: compilar
         run: |
           if [ ${{ matrix.p }} -ge 6 ]; then
-            lake build CSTR3.NoBistAtoms CSTR3.Meaning CSTR3.Atom113 CSTR3.GeoC CSTR3.Caras CSTR3.Min
+            lake build CSTR3.NoBistAtoms CSTR3.Meaning CSTR3.Atom113 CSTR3.GeoC CSTR3.Caras CSTR3.Min CSTR3.TwoIff
             ls CSTR3/*.lean | grep -vE '/(C[0-9][0-9]_[0-9]+|V[0-9][0-9]|NoBistAll)\.lean' | awk -v p=${{ matrix.p }} 'NR%2==p-6' | sed 's|/|.|; s|\.lean$||' > mods.txt
           else
             # por tamaño, repartidos en serpentina

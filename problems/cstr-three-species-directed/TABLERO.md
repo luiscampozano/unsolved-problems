@@ -13,6 +13,7 @@
 | Secundaria. Biestabilidad de los átomos | Completada, en Lean | 09:40 – 10:35 y 12:33 – 14:08 | 352 biestables y 940 no; ninguno sin decidir (`bistable_iff`) |
 | Extensión. Redes biestables mínimas de tres reacciones | Completada, **calculada** | 13:39 – 14:02 | 251: 78 átomos y otras 173. Con cuatro reacciones o más queda abierta |
 | Fase 7. Paper ES/EN y documentos | Borrador completo | 09:50 – 10:39 y 14:00 – 14:45 | Sin DOI, sin publicar |
-| Auditoría | **Pendiente** | | `GUIA-AUDITORIA.md` |
+| Auditoría de Gemini | Hecha: listo después de corregir | hasta las 15:15 | `review/gemini_review.md`; 1 hallazgo mayor y 5 menores |
+| Correcciones | Hechas; el Lema 14 está **sin auditar** | 15:15 – 15:30 | `review/respuesta_gemini.md` |
 
 **Corrida limpia de Actions para el auditor:** 51834249758 (commit d67bf6a0), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 412 módulos (14:09 – 14:42). Los archivos de Lean no cambiaron después.

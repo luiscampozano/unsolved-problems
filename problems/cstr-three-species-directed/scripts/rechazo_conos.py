@@ -9,6 +9,8 @@ X.append(("certificado ajeno en un átomo biestable",[json.load(open("catalog/bi
 q,c,x,y=next((q,c,x,y) for q,c in ls for x,r in enumerate(c) for y,h in enumerate(r[2]) if h[3])
 a=copy.deepcopy(c); a[x][2][y][3][0][1]*=-1; X.append(("signo deducido al revés",[q,a],At,False))
 a=copy.deepcopy(c); a[x][2].pop(); X.append(("árbol de casos incompleto",[q,a],At,False))
+a=copy.deepcopy(c); a[x][2].append(copy.deepcopy(a[x][2][0])); X.append(("hoja repetida",[q,a],At,False))
+X.append(("archivo sin certificados","",At,False))
 X.append(("red de dos especies, certificado vacío",None,"catalog/redes3.json",False))
 def corre(t):
     n,x,redes,bien=t
@@ -22,7 +24,7 @@ def corre(t):
             vis.add(frozenset(m)); e=inerte(m); k_=[k for k in range(20) if not any(sum(1<<r for r in m)&~S==0 for S in PESOS[k])]
             ce+=[[m,k,[["inf",[0,1,2,3+e],[],[]]]] for k in k_]
         x=[1,ce]
-    with tempfile.NamedTemporaryFile("w",suffix=".jsonl",delete=False) as f: f.write(json.dumps(x)+"\n")
+    with tempfile.NamedTemporaryFile("w",suffix=".jsonl",delete=False) as f: f.write(json.dumps(x)+"\n" if x else "")
     p=subprocess.run([sys.executable,"scripts/verifica_conos.py","1",f.name,redes],capture_output=True,text=True); os.unlink(f.name)
     return n,p.returncode==0,bien,p.stderr.strip().split("\n")[-1][:70]
 argv,sys.argv=sys.argv,sys.argv[:1]
