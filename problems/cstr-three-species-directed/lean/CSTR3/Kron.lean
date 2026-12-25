@@ -1,5 +1,4 @@
 import CSTR3.Base
-import Mathlib.Algebra.GeomSum
 import Mathlib.Data.Nat.Bitwise
 
 /-!
@@ -268,7 +267,7 @@ lemma small_of_land {E w k : ℕ} (hw : IsMask E w) (h : k &&& w = 0) : Small E 
   have h1 := mask_bit E w hw e he
   have h2 : k.testBit (63 + 64 * e) = false := by
     have := congrArg (fun x => Nat.testBit x (63 + 64 * e)) h
-    simpa [Nat.testBit_land, h1] using this
+    simpa [Nat.testBit_and, h1] using this
   have h3 : (k / Bs ^ e % Bs).testBit 63 = false := by
     have : Bs ^ e = 2 ^ (64 * e) := by rw [pow_mul]
     rw [this, show Bs = 2 ^ 64 from rfl, Nat.testBit_mod_two_pow, Nat.testBit_div_two_pow, h2]; simp

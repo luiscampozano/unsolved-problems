@@ -41,7 +41,7 @@ def run (A cnt : ℕ) (Ss : List ℕ) : ℕ → ℕ → ℕ → ℕ → Option �
       else none
 
 lemma testBit_or_pow (X r i : ℕ) : (X ||| 2 ^ r).testBit i = true ↔ X.testBit i = true ∨ i = r := by
-  rw [Nat.testBit_lor, Bool.or_eq_true, Nat.testBit_two_pow]
+  rw [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow]
   simp [eq_comm]
 
 lemma nthD_mem : ∀ (l : List ℕ) (i : ℕ), i < l.length → nthD l i ∈ l
@@ -69,7 +69,7 @@ theorem run_sound {A cnt : ℕ} {Ss : List ℕ} {P : ℕ → Prop}
         refine ⟨_, nthD_mem _ _ h2, fun i hi hPi => ?_⟩
         have h3 := congrArg (fun x => Nat.testBit x i) h1
         have hf : full.testBit i = true := by rw [Nat.testBit_two_pow_sub_one]; simpa using hi
-        simp only [Nat.testBit_land, Nat.testBit_lor, hf, Bool.and_true, Bool.or_eq_true] at h3
+        simp only [Nat.testBit_and, Nat.testBit_or, hf, Bool.and_true, Bool.or_eq_true] at h3
         exact h3.resolve_right fun hb => hB i hb hPi
       · exact absurd rfl h
     · simp only at h
@@ -83,7 +83,7 @@ theorem run_sound {A cnt : ℕ} {Ss : List ℕ} {P : ℕ → Prop}
         · exact hB i hi hPi
         · refine hA _ h2 fun j hj => ?_
           have h3 := congrArg (fun x => Nat.testBit x j) h1
-          simp only [Nat.testBit_land, hj, Bool.true_and] at h3
+          simp only [Nat.testBit_and, hj, Bool.true_and] at h3
           rcases (testBit_or_pow _ _ _).1 h3 with h4 | rfl
           · exact hX j h4
           · exact hPi
