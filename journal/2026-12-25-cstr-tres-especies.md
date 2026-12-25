@@ -88,7 +88,7 @@ Son desigualdades lineales en k. Dual (Gordan): no hay solución para ese λ si 
 
 ## Horas de máquina
 
-- **GitHub Actions:** diez corridas, una máquina cada una: cuatro limpias, cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183) y dos en curso al escribir esto. Las que llevan segunda pasada del núcleo tardan unos 21 minutos; las demás, de 2 a 8.
+- **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
 - **Máquina local (4 núcleos):** unas 5,6 horas de procesador entre las 08:28 y las 10:40.
 
 ## Cómo retomar
@@ -109,6 +109,8 @@ Son desigualdades lineales en k. Dual (Gordan): no hay solución para ese λ si 
 5. Biestables, en Lean: 325 átomos; y con dos reacciones, exactamente 10 redes.
 6. No biestables: 714 átomos; 416 en Lean, 297 con cálculo exacto y uno a mano. Hasta tres reacciones, todos los átomos quedan decididos.
 7. **Sin decidir:** la biestabilidad de 253 átomos (10 de cuatro reacciones, 243 de cinco) y la lista de redes biestables mínimas.
-8. Corrida limpia final: 51808419384 (commit e4a57378), en curso al escribir esto.
+8. Corrida limpia final: 51808419384 (commit e4a57378), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 94 módulos (10:38 – 11:03). Los archivos de Lean no cambiaron después.
 9. **El auditor debe revisar primero:** las definiciones en Lean, la noción de "contener" y los 298 descartes que no están en Lean.
 10. **Novedad:** no se encontró una clasificación anterior, pero la búsqueda fue corta y Lixiviant sigue sin leer.
+
+**Fin: 25-dic-2026, 11:04 (Ecuador), antes del tope de las 11:28.**

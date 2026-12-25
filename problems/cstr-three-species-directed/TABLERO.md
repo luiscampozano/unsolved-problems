@@ -14,4 +14,4 @@
 | Fase 7. Paper ES/EN y documentos | Borrador completo | 09:50 – 10:39 | Sin DOI, sin publicar |
 | Auditoría | **Pendiente** | | `GUIA-AUDITORIA.md` |
 
-**Corrida limpia de Actions para el auditor:** 51808419384 (commit e4a57378), en curso al escribir esto
+**Corrida limpia de Actions para el auditor:** 51808419384 (commit e4a57378), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 94 módulos (10:38 – 11:03). Los archivos de Lean no cambiaron después
