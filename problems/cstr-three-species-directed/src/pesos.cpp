@@ -6,7 +6,8 @@ Sys S(3);const int R=84;vector<Set>atoms;typedef array<double,6> V6;mutex pm;int
 struct Cert{array<int,5>t;Set s;};
 struct Reg{int id;int ray[3][3];mt19937_64 g;vector<array<double,3>>L;vector<vector<V6>>C;Set useless;vector<Cert>certs;vector<Set>noncert;vector<Set>newat;
  void lam(const double*c,double*l){for(int i=0;i<3;i++)l[i]=exp(c[0]*ray[0][i]+c[1]*ray[1][i]+c[2]*ray[2][i]);}
- void push(const double*c){double l[3];lam(c,l);L.push_back({l[0],l[1],l[2]});C.emplace_back(R);for(int r=0;r<R;r++)column(S,r,l,C.back()[r]);}
+ void push(const double*c){double l[3];lam(c,l);L.push_back({l[0],l[1],l[2]});C.emplace_back(R);for(int r=0;r<R;r++)column6(S,r,l,C.back()[r]);}
+ bool act(int j)const{return ray[0][j/2]||ray[1][j/2]||ray[2][j/2];} // ¿lam_i != 1 en el estrato?
  void init(int NL){g.seed(id+100+1000*SEED);uniform_real_distribution<double>U(0,1);for(int i=0;i<NL;i++){double c[3];double lo=i%3==0?.2:.02,hi=i%3==0?.5:(i%3==1?1.2:2.0);for(int j=0;j<3;j++)c[j]=lo*pow(hi/lo,U(g));push(c);}
   for(int r=0;r<R;r++){bool u=true;for(auto&cc:C)for(double x:cc[r])if(x>1e-12)u=false;if(u)useless.add(r);}}
  bool nullv(int s,const array<int,5>&t,V6&w){double A[5][6];for(int i=0;i<5;i++){if(t[i]<6){for(int j=0;j<6;j++)A[i][j]=(j==t[i]);}else for(int j=0;j<6;j++)A[i][j]=C[s][t[i]-6][j];}
@@ -16,7 +17,7 @@ struct Reg{int id;int ray[3][3];mt19937_64 g;vector<array<double,3>>L;vector<vec
    for(int r=0;r<R;r++)if(m.has(r)){double v=0;for(int j=0;j<6;j++)v+=w[j]*C[s][r][j];if(v>1e-9){if(need.has(r))return false;m.del(r);}}}out=m;return true;}
  // doble descripción en la muestra s: rayos de {w>=0, w.v_r<=0 para r en M}
  struct Ray{V6 w;Set t;};
- bool dd(int s,const vector<int>&M,vector<Ray>&rays){rays.clear();for(int j=0;j<6;j++){Ray r;r.w.fill(0);r.w[j]=1;for(int i=0;i<6;i++)if(i!=j)r.t.add(i);rays.push_back(r);}
+ bool dd(int s,const vector<int>&M,vector<Ray>&rays){rays.clear();for(int j=0;j<6;j++)if(act(j)){Ray r;r.w.fill(0);r.w[j]=1;for(int i=0;i<6;i++)if(i!=j)r.t.add(i);rays.push_back(r);}
   for(int r:M){auto&v=C[s][r];vector<double>z;bool pos=false;for(auto&x:rays){double q=0;for(int j=0;j<6;j++)q+=v[j]*x.w[j];if(fabs(q)<1e-10)q=0;z.push_back(q);if(q>0)pos=true;}
    if(!pos){for(size_t i=0;i<rays.size();i++)if(z[i]==0)rays[i].t.add(6+r);continue;}
    vector<Ray>n;for(size_t i=0;i<rays.size();i++)if(z[i]<=0){n.push_back(rays[i]);if(z[i]==0)n.back().t.add(6+r);}
@@ -32,7 +33,7 @@ struct Reg{int id;int ray[3][3];mt19937_64 g;vector<array<double,3>>L;vector<vec
    for(int r:c){Set t=X;t.add(r);if(!visit(t))continue;bool bad=false;for(int a:at[r])if(atoms[a].sub(t)){bad=true;break;}if(bad)continue;if(dfs(t,depth+1,out))return true;}return false;}
  set<Set>seen;bool visit(const Set&t){return seen.insert(t).second;}
  vector<int>at[84];
- bool feas(const Set&M,int&s){Game G;auto l=M.list();vector<V6>V(l.size());for(s=0;s<(int)L.size();s++){for(size_t j=0;j<l.size();j++)V[j]=C[s][l[j]];if(G.solve(V,6)>1e-7)return true;}return false;}
+ bool feas(const Set&M,int&s){Game G;auto l=M.list();vector<V6>V(l.size());for(s=0;s<(int)L.size();s++){int m=0;for(int q=0;q<6;q++)if(act(q)){for(size_t j=0;j<l.size();j++)V[j][m]=C[s][l[j]][q];m++;}if(G.solve(V,m)>1e-7)return true;}return false;}
  void run(double T){auto t0=chrono::steady_clock::now();for(size_t a=0;a<atoms.size();a++)for(int r:atoms[a].list())at[r].push_back(a);auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
   string st="TIEMPO";int fromX=0,big=0;while(el()<T){nodes=0;seen.clear();Set X;if(!dfs(Set(),0,X)){st=nodes>30000000?"NODOS":"CUBIERTA";break;}
    vector<int>o(R);iota(o.begin(),o.end(),0);bool done=false;Cert c;
@@ -47,6 +48,6 @@ struct Reg{int id;int ray[3][3];mt19937_64 g;vector<array<double,3>>L;vector<vec
   lock_guard<mutex>l(pm);printf("región %d %s: pesos %zu (desde X %d) sin peso único %zu átomos nuevos %zu inútiles %d nodos %ld %.0fs\n",id,st.c_str(),certs.size(),fromX,noncert.size(),newat.size(),useless.cnt(),nodes,el());fflush(stdout);}
 };
 int main(int c,char**a){if(getenv("MAXD"))MAXD=atoi(getenv("MAXD"));if(getenv("SEED"))SEED=atoi(getenv("SEED"));ifstream f(a[1]);string l;while(getline(f,l)){istringstream is(l);Set s;int r;while(is>>r)s.add(r);if(!s.cnt())continue;set<Set>q;for(int p=0;p<6;p++)q.insert(img(S,s,p));for(auto&x:q)atoms.push_back(x);}
- double T=atof(a[2]);int nt=atoi(a[3]);string out=a[4];vector<int>ids;for(int i=5;i<c;i++)ids.push_back(atoi(a[i]));vector<Reg>rg(20);ifstream h("catalog/regiones.txt");for(int i=0;i<20;i++){rg[i].id=i;for(int x=0;x<3;x++)for(int y=0;y<3;y++)h>>rg[i].ray[x][y];}if(ids.empty())for(int i=0;i<20;i++)ids.push_back(i);
+ double T=atof(a[2]);int nt=atoi(a[3]);string out=a[4];vector<int>ids;for(int i=5;i<c;i++)ids.push_back(atoi(a[i]));vector<Reg>rg;ifstream h("catalog/estratos.txt");int nr=0;{string z;while(getline(h,z))if(z.size())nr++;h.clear();h.seekg(0);}rg.resize(nr);for(int i=0;i<nr;i++){rg[i].id=i;for(int x=0;x<3;x++)for(int y=0;y<3;y++)h>>rg[i].ray[x][y];}if(ids.empty())for(int i=0;i<nr;i++)ids.push_back(i);
  atomic<int>nx{0};vector<thread>th;for(int t=0;t<nt;t++)th.emplace_back([&]{int i;while((i=nx++)<(int)ids.size()){auto&r=rg[ids[i]];r.init(90);r.run(T);}});for(auto&t:th)t.join();
  for(int i:ids){auto&r=rg[i];ofstream o(out+"_"+to_string(i)+".txt");for(auto&q:r.certs){o<<"P";for(int x:q.t)o<<" "<<x;o<<" |";for(int x:q.s.list())o<<" "<<x;o<<"\n";}for(auto&q:r.noncert){o<<"X";for(int x:q.list())o<<" "<<x;o<<"\n";}for(auto&q:r.newat){o<<"N";for(int x:q.list())o<<" "<<x;o<<"\n";}}}

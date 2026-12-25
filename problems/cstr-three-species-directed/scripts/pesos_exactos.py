@@ -7,11 +7,11 @@ import sys,json,itertools
 from flint import fmpz_mpoly_ctx,Ordering
 from base import *
 ctx=fmpz_mpoly_ctx.get(("p","q","r"),Ordering.lex); X=[g for g in ctx.gens()]; ONE=ctx.constant(1)
-regs=[ [tuple(map(int,l.split()[3*i:3*i+3])) for i in range(3)] for l in open("catalog/regiones.txt")]
+regs=[ [tuple(map(int,l.split()[3*i:3*i+3])) for i in range(3)] for l in open("catalog/estratos.txt")]
 def nonneg(P): return all(c>=0 for c in P.coeffs())
 def shift(P): return P.compose(X[0]+1,X[1]+1,X[2]+1,ctx=ctx)
 def region(ray):
-    sg=[1 if sum(ray[j][i] for j in range(3))>0 else -1 for i in range(3)]
+    sg=[(lambda v:(v>0)-(v<0))(sum(ray[j][i] for j in range(3))) for i in range(3)]  # 0 si lam_i = 1 en el estrato
     ex=lambda a:[sum(ray[j][i]*a[i] for i in range(3)) for j in range(3)]
     rows={}
     for r in range(84):
@@ -56,7 +56,7 @@ if __name__=="__main__":
             w=null(A); ws=[shift(x) for x in w]
             if not all(nonneg(x) for x in ws):
                 w=[-x for x in w]; ws=[-x for x in ws]
-            okw=all(nonneg(x) for x in ws)
+            okw=all(nonneg(x) for x in ws) and any(w[2*i]!=0 or w[2*i+1]!=0 for i in range(3) if sg[i])
             fail=[r for r in s if not nonneg(-shift(dot(w,rows[r])))]
             ok=[r for r in range(84) if nonneg(-shift(dot(w,rows[r])))] if okw else []
             tot+=1; maxdeg=max(maxdeg,max(x.total_degree() for x in w if x!=0)); maxt=max(maxt,max(len(x.coeffs()) for x in ws))

@@ -1,0 +1,29 @@
+# CSTR, tres especies, reacciones dirigidas: compila Lean y revisa los axiomas. Una máquina por corrida.
+name: cstr-tres-especies
+on:
+  push:
+    branches: ['claude/cstr-tres-especies']
+    paths:
+      - 'problems/cstr-three-species-directed/lean/**'
+      - '.github/workflows/cstr-tres-especies.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cstr-tres-especies-${{ github.sha }}
+defaults:
+  run:
+    working-directory: problems/cstr-three-species-directed/lean
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - run: lake exe cache get
+      - run: lake build
+      - name: axiomas
+        run: if [ -f AxiomCheck.lean ]; then lake env lean AxiomCheck.lean; fi

@@ -66,3 +66,10 @@ inline int column(const Sys&S,int r,const double*lam,array<double,6>&v){
   int q=0;for(int i=0;i<S.n;i++)if(lam[i]!=1){double z=fabs(lam[i]-1);v[q++]/=z;v[q++]/=z;}
   for(int i=0;i<m;i++)mx=max(mx,fabs(v[i]));if(mx>0)for(int i=0;i<m;i++)v[i]/=mx;return m;
 }
+
+// Igual que column, con 6 filas fijas: (salida_i, entrada_i); las de especies con lam_i = 1 quedan en 0. Ruido < 1e-11 -> 0.
+inline void column6(const Sys&S,int r,const double*lam,array<double,6>&v){
+  const Rx&x=S.rx[r];double mo=1;for(int i=0;i<3;i++)for(int e=0;e<S.cx[x.a][i];e++)mo*=lam[i];v.fill(0);double mx=0;
+  for(int i=0;i<3;i++)if(lam[i]!=1){double s=lam[i]>1?1:-1,z=fabs(lam[i]-1),R=max(1.0,mo);
+    if(fabs(mo-1)>1e-11*R)v[2*i]=s*x.d[i]*(mo-1)/z;if(fabs(mo-lam[i])>1e-11*max(R,lam[i]))v[2*i+1]=s*x.d[i]*(mo-lam[i])/z;}
+  for(double q:v)mx=max(mx,fabs(q));if(mx>0)for(double&q:v)q/=mx;}
