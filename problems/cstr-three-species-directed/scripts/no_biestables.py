@@ -5,7 +5,7 @@ Si los dos estados son estables, 8 det J(x) y 8 det J(y) (s=-1 y s=1) son negati
  1. Si D tiene rango <=1 siempre, c2=c3=0 (un solo complejo reactivo bimolecular, o efectos netos paralelos).
  2. Si no: en cada región de l donde el átomo no está excluido por un peso, c2·|producto de v_i| es un polinomio en X,Y,Z>1 y K>0; con
     X=1+p, Y=1+q, Z=1+r se comprueba que ningún coeficiente es negativo.
-Uso: python3 scripts/no_biestables.py [parte partes]   -> catalog/no_biestables.json (o parte en la salida)"""
+Uso: python3 scripts/no_biestables.py [procesos]   -> catalog/no_biestables.json (alrededor de un minuto con 4 procesos)"""
 import json,sys
 from math import comb
 from functools import lru_cache
@@ -35,7 +35,8 @@ def matrices(N):
             for i in range(3):
                 if D[r][i]: M[i][j]=M[i][j]+k*D[r][i]*(a+b); Q[i][j]=Q[i][j]+k*D[r][i]*(b-a)
     return M,Q
-def c2(N,E):
+def c2(N,E): return c2n(N,E).to_dict()
+def c2n(N,E):
     M,Q=matrices(N); v=[l-1 for l in L]; no=[i for i in range(3) if i not in E]
     cof=lambda i,j:Q[(i+1)%3][(j+1)%3]*Q[(i+2)%3][(j+2)%3]-Q[(i+1)%3][(j+2)%3]*Q[(i+2)%3][(j+1)%3]
     V=C.constant(1)
@@ -52,7 +53,7 @@ def c2(N,E):
                 if j!=i and j not in E: P=P-ci*M[i][j]*v[j]*o
         for j in range(3):
             if j!=i: P=P+M[i][j]*cof(i,j)*V
-    return P.to_dict()
+    return P
 def nonneg(P,R,E,sg):
     por={}
     for e,c in P.items():
@@ -84,10 +85,13 @@ def decide(N):
             if E not in cach: cach[E]=c2(n,E)
             if not nonneg(cach[E],R,E,sg): return None
     return "signo"
+def uno(a): return a["id"],decide(a["r"])
 if __name__=="__main__":
-    pa,ps=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,1)
+    from multiprocessing import Pool
+    from collections import Counter
     AT=json.load(open("catalog/atomos.json")); B={b["id"] for b in json.load(open("catalog/biestables.json"))}
-    for a in AT:
-        if a["id"]%ps!=pa: continue
-        r=decide(a["r"])
-        if r: assert a["id"] not in B; print(a["id"],r,flush=True)
+    with Pool(int(sys.argv[1]) if len(sys.argv)>1 else 4) as P: R=dict(P.map(uno,AT,chunksize=4))
+    R={i:r for i,r in R.items() if r}; una=sum(len({RX[r][0] for r in a["r"] if sum(RX[r][0])==2})<=1 for a in AT)
+    print("choques con los biestables:",len(set(R)&B)); assert not set(R)&B
+    json.dump(R,open("catalog/no_biestables.json","w"),indent=0)
+    print("no biestables:",len(R),dict(Counter(R.values())),"| con un solo reactivo bimolecular (en Lean):",una,"| sin decidir:",len(AT)-len(R)-len(B))

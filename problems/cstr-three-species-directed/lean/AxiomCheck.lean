@@ -45,3 +45,8 @@ run_cmd do
 #print axioms CSTR3.bistIdx_count
 #print axioms CSTR3.bist_sizes
 #print axioms CSTR3.jac_hasDerivAt
+#print axioms CSTR3.not_bistable_of_one_source
+#print axioms CSTR3.not_bistable_atoms
+#print axioms CSTR3.oneSrc_count
+#print axioms CSTR3.bistable_two_reactions
+#print axioms CSTR3.two_bist
