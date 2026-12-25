@@ -114,6 +114,12 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 - Comprobación propia nueva, `scripts/lema14.py`: 153 pares con suma exactamente 0; control 44 de 44.
 - Lean no cambió: vale la corrida 51842680725. Sin horas nuevas de Actions.
 
+## Lixiviant: dónde está (después de la fase 10)
+
+- La dirección que da Peng, `https://lixiviant.ai/publications/reaction-minimal-cusps-planar-bimolecular/`, responde 404.
+- Según el buscador, el título exacto aparece como **P040** en la lista del repositorio público `https://github.com/michael-mislan/Reaction_Networks`, que podría ser del mismo autor (sin confirmar). Luis autorizó leerlo, pero esta sesión no lo pudo conectar.
+- **Sigue SIN LEER.** Luis decidió dejarlo así. El paper ya dice que no se pudo leer.
+
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
@@ -124,7 +130,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 ## Cómo retomar
 
 1. **Auditoría hecha en dos rondas** (`problems/cstr-three-species-directed/review/`). Falta que Luis decida si se publica; no hay DOI.
-2. Leer a Lixiviant (2026) y cotejar la figura 3 de Joshi y Shiu con el artículo original; se usó una transcripción.
+2. Si se puede, leer a Lixiviant (2026), quizá en el repositorio indicado arriba (P040), y cotejar la figura 3 de Joshi y Shiu con el artículo original; se usó una transcripción.
 3. Comprobar todo: `./reproducir.sh rapido` (unos dos minutos) y `./reproducir.sh lean`; en Actions se reparte en ocho máquinas (`.github/workflows/cstr-tres-especies.yml`).
 4. Lo que queda abierto: las redes biestables mínimas con cuatro reacciones o más que no son átomos. El camino es el mismo: `scripts/busca_cono.py` para encontrar, `scripts/no_biestables_conos.py` con `REDES=` para descartar. **Cuidado con las redes en que una especie no participa:** los conos no sirven para ellas (`frontera` en `scripts/verifica_conos.py`).
 5. Pasar a Lean las 251 redes de tres reacciones.
