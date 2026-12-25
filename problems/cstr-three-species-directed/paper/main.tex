@@ -29,7 +29,7 @@
 
 \title{Multistationarity of fully open\\ bimolecular networks on three species:\\ a complete classification, verified in Lean~4}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{25 December 2026\\[2pt] Revised draft. Unpublished; DOI pending.}
+\date{25 December 2026\\[2pt] DOI: pending}
 
 \begin{document}
 \sloppy
@@ -53,7 +53,7 @@ Joshi and Shiu proposed to study it through the \emph{atoms of multistationarity
 \item Exactly 352 atoms are bistable (Theorem~\ref{thm:bist}). There are 10 bistable networks with two reactions (Theorem~\ref{prop:two}); the minimal ones with three are 251 (Computed result~\ref{comp:three}).
 \end{itemize}
 
-\paragraph{What is new and what is not.} Atoms, the inheritance of nondegenerate multistationarity \cite{BanajiPantea} and the use of weighted balances are not new. The 16 atoms on two species and those appearing in networks with three reversible reactions were already known. What is added is the complete list on three species, the proof that none is missing, and inheritance when the states share concentrations. In a literature search we found no earlier classification of this class; most works were checked only by title and abstract, and a nearby manuscript on planar networks \cite{Lixiviant} could not be read. A search without results does not prove that nobody has done it.
+\paragraph{What is new and what is not.} Atoms, the inheritance of nondegenerate multistationarity \cite{BanajiPantea} and the use of weighted balances are not new. The 16 atoms on two species and those appearing in networks with three reversible reactions were already known. What is added is the complete list on three species, the proof that none is missing, and inheritance when the states share concentrations. Tang and Zhang \cite{TangZhang} determined the minimal quadratic networks with two stable states when all the coefficients are 0 or 1: they have three species and six reactions, inflows and outflows included, and there are 373. That is another class: here $2A$, $2B$ and $2C$ are allowed, and the six inflows and outflows are always present in addition to the reactions of the network. In a literature search we found no earlier classification of this class; most works were checked only by title and abstract, and a nearby manuscript on planar networks \cite{Lixiviant} could not be read. A search without results does not prove that nobody has done it.
 
 \paragraph{Three levels of certainty.} \emph{Proved} means here a theorem of Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}, depending only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; the name of the theorem is given in parentheses. What is \emph{computed} was obtained with programs and is not in Lean, and is marked as such.
 
@@ -332,6 +332,8 @@ Up to permuting $A$, $B$, $C$. The inflows and outflows of the three species are
 \bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
 
 \bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangZhang} X.~Tang, J.~Zhang, The ubiquity of three steady states: minimal multistable zero-one reaction networks, arXiv:2608.01116 (2026).
 
 \end{thebibliography}
 \end{document}

@@ -16,6 +16,6 @@
 | Auditoría de Gemini | Hecha: listo después de corregir | hasta las 15:15 | `review/gemini_review.md`; 1 hallazgo mayor y 5 menores |
 | Correcciones | Hechas | 15:15 – 15:30 | `review/respuesta_gemini.md` |
 | Segunda ronda de Gemini | Hecha: el Lema 14 es correcto; "sí" a publicar lo nuevo | hasta las 15:58 | `review/gemini_review_2.md`; 2 precisiones de redacción, ya aplicadas |
-| Decisión de publicar | **Pendiente de Luis** | | Sin DOI |
+| Decisión de publicar | Todo preparado; **falta que Luis reserve el DOI** | | `publicacion/PASOS.md` |
 
 **Corrida limpia de Actions para el auditor:** 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.

@@ -120,6 +120,14 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 - Según el buscador, el título exacto aparece como **P040** en la lista del repositorio público `https://github.com/michael-mislan/Reaction_Networks`, que podría ser del mismo autor (sin confirmar). Luis autorizó leerlo, pero esta sesión no lo pudo conectar.
 - **Sigue SIN LEER.** Luis decidió dejarlo así. El paper ya dice que no se pudo leer.
 
+## Fase 11. Preparación para publicar (a pedido de Luis)
+
+- **No se publicó nada, no se reservó DOI y no se tocó `main`.**
+- Revisión final con un programa nuevo que lee las redes del propio paper: 1 292 con dos estados, 352 biestables, ninguna contiene a otra (`review/revision_final/`).
+- Antecedentes: dos búsquedas más. Se agregó la cita de Tang y Zhang (arXiv:2608.01116), tres especies pero otra clase de redes.
+- Paquete en `problems/cstr-three-species-directed/publicacion/`: ficha para Zenodo, pasos y `poner_doi.py`, ensayado en una copia con un DOI ficticio.
+- Lean no cambió. Sin horas nuevas de Actions.
+
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
@@ -129,7 +137,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 
 ## Cómo retomar
 
-1. **Auditoría hecha en dos rondas** (`problems/cstr-three-species-directed/review/`). Falta que Luis decida si se publica; no hay DOI.
+1. **Auditoría hecha en dos rondas** (`problems/cstr-three-species-directed/review/`). Para publicar, seguir `publicacion/PASOS.md`: falta que Luis reserve el DOI.
 2. Si se puede, leer a Lixiviant (2026), quizá en el repositorio indicado arriba (P040), y cotejar la figura 3 de Joshi y Shiu con el artículo original; se usó una transcripción.
 3. Comprobar todo: `./reproducir.sh rapido` (unos dos minutos) y `./reproducir.sh lean`; en Actions se reparte en ocho máquinas (`.github/workflows/cstr-tres-especies.yml`).
 4. Lo que queda abierto: las redes biestables mínimas con cuatro reacciones o más que no son átomos. El camino es el mismo: `scripts/busca_cono.py` para encontrar, `scripts/no_biestables_conos.py` con `REDES=` para descartar. **Cuidado con las redes en que una especie no participa:** los conos no sirven para ellas (`frontera` en `scripts/verifica_conos.py`).

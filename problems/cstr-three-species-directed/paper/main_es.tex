@@ -31,7 +31,7 @@
 
 \title{Multiestacionariedad de las redes bimoleculares\\ completamente abiertas con tres especies:\\ clasificación completa, verificada en Lean~4}
 \author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
-\date{25 de diciembre de 2026\\[2pt] Borrador revisado. Sin publicar; DOI pendiente.}
+\date{25 de diciembre de 2026\\[2pt] DOI: pendiente}
 
 \begin{document}
 \sloppy
@@ -55,7 +55,7 @@ Joshi y Shiu propusieron estudiarla mediante los \emph{átomos de multiestaciona
 \item Exactamente 352 átomos son biestables (Teorema~\ref{thm:bist}). Las redes biestables con dos reacciones son 10 (Teorema~\ref{prop:two}); las mínimas con tres son 251 (Resultado~\ref{comp:three}, calculado).
 \end{itemize}
 
-\paragraph{Qué es nuevo y qué no.} Los átomos, la herencia de la multiestacionariedad no degenerada \cite{BanajiPantea} y el uso de balances ponderados no son nuevos. Los 16 átomos de dos especies y los que aparecen en redes de tres reacciones reversibles ya eran conocidos. Lo que se agrega es la lista completa con tres especies, la prueba de que no falta ninguno y la herencia cuando los estados comparten concentraciones. En una búsqueda bibliográfica no encontramos una clasificación anterior de esta clase; la mayoría de los trabajos se revisó solo por título y resumen, y un manuscrito cercano sobre redes planas \cite{Lixiviant} no se pudo leer. Una búsqueda sin resultados no prueba que nadie lo haya hecho.
+\paragraph{Qué es nuevo y qué no.} Los átomos, la herencia de la multiestacionariedad no degenerada \cite{BanajiPantea} y el uso de balances ponderados no son nuevos. Los 16 átomos de dos especies y los que aparecen en redes de tres reacciones reversibles ya eran conocidos. Lo que se agrega es la lista completa con tres especies, la prueba de que no falta ninguno y la herencia cuando los estados comparten concentraciones. Tang y Zhang \cite{TangZhang} determinaron las redes cuadráticas mínimas con dos estados estables cuando todos los coeficientes son 0 o 1: tienen tres especies y seis reacciones, contando las entradas y salidas, y son 373. Es otra clase: aquí se admiten $2A$, $2B$ y $2C$, y las seis entradas y salidas están siempre presentes además de las reacciones de la red. En una búsqueda bibliográfica no encontramos una clasificación anterior de esta clase; la mayoría de los trabajos se revisó solo por título y resumen, y un manuscrito cercano sobre redes planas \cite{Lixiviant} no se pudo leer. Una búsqueda sin resultados no prueba que nadie lo haya hecho.
 
 \paragraph{Tres niveles de certeza.} \emph{Demostrado} significa aquí teorema de Lean~4 \cite{Lean4} con Mathlib \cite{Mathlib}, que depende solo de \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}; el nombre del teorema va entre paréntesis. Lo \emph{calculado} se obtuvo con programas y no está en Lean, y se marca como tal.
 
@@ -334,6 +334,8 @@ Salvo permutación de $A$, $B$, $C$. Las entradas y salidas de las tres especies
 \bibitem{Mathlib} The mathlib Community, The Lean mathematical library, en: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
 
 \bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangZhang} X.~Tang, J.~Zhang, The ubiquity of three steady states: minimal multistable zero-one reaction networks, arXiv:2608.01116 (2026).
 
 \end{thebibliography}
 \end{document}

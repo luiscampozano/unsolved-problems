@@ -13,7 +13,10 @@
 | Banaji y Pantea, [arXiv:1608.08400](https://arxiv.org/abs/1608.08400) (2018) | Herencia de la multiestacionariedad no degenerada | Resumen | No, pero **la herencia es suya en general**; aquí hay un caso particular con otra prueba |
 | Banaji, [arXiv:2609.07265](https://arxiv.org/abs/2609.07265) (2026) | Método para pliegues y cúspides | Resumen | No parece |
 | Banaji, Boros y Hofbauer, [arXiv:2406.13451](https://arxiv.org/abs/2406.13451) (2024) | Bifurcaciones en redes planas | Resumen | No: dos especies |
+| Tang y Zhang, [arXiv:2608.01116](https://arxiv.org/abs/2608.01116) (2026) | Las 373 redes cuadráticas mínimas biestables con coeficientes 0 o 1: tres especies, seis reacciones contando entradas y salidas | Resumen, introducción y definiciones | No: otra clase. No admite 2A, 2B ni 2C; con las seis entradas y salidas presentes, nuestras redes tienen más de seis reacciones |
 | **Lixiviant**, *Reaction-minimal cusps in planar bimolecular mass-action networks* (2026) | Redes planas, según el título | **NO LEÍDO** | No parece, por "planar"; sin confirmar |
+
+El manuscrito de Lixiviant: la dirección que da Peng responde 404. Según el buscador, el título figura como P040 en el repositorio público `michael-mislan/Reaction_Networks`, que no se pudo leer.
 
 ## Qué no se debe presentar como nuevo
 
