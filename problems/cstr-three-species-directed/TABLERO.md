@@ -14,6 +14,8 @@
 | Extensión. Redes biestables mínimas de tres reacciones | Completada, **calculada** | 13:39 – 14:02 | 251: 78 átomos y otras 173. Con cuatro reacciones o más queda abierta |
 | Fase 7. Paper ES/EN y documentos | Borrador completo | 09:50 – 10:39 y 14:00 – 14:45 | Sin DOI, sin publicar |
 | Auditoría de Gemini | Hecha: listo después de corregir | hasta las 15:15 | `review/gemini_review.md`; 1 hallazgo mayor y 5 menores |
-| Correcciones | Hechas; el Lema 14 está **sin auditar** | 15:15 – 15:30 | `review/respuesta_gemini.md` |
+| Correcciones | Hechas | 15:15 – 15:30 | `review/respuesta_gemini.md` |
+| Segunda ronda de Gemini | Hecha: el Lema 14 es correcto; "sí" a publicar lo nuevo | hasta las 15:58 | `review/gemini_review_2.md`; 2 precisiones de redacción, ya aplicadas |
+| Decisión de publicar | **Pendiente de Luis** | | Sin DOI |
 
 **Corrida limpia de Actions para el auditor:** 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.

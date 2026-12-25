@@ -1,6 +1,6 @@
 # CSTR completamente abierto, tres especies, reacciones dirigidas
 
-**Estado (25-dic-2026): clasificación demostrada en Lean para cualquier número de reacciones (meta C). Borrador sin auditar, sin publicar, sin DOI.**
+**Estado (25-dic-2026): clasificación demostrada en Lean para cualquier número de reacciones (meta C). Borrador revisado por Gemini en dos rondas (`review/`), sin publicar, sin DOI.**
 
 > Una red bimolecular completamente abierta con tres especies puede tener dos o más estados estacionarios positivos **si y solo si** contiene uno de **1 292 átomos**, salvo permutación de A, B y C. Hay 22 átomos de dos reacciones, 397 de tres, 515 de cuatro y 358 de cinco.
 

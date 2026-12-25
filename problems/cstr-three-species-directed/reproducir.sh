@@ -41,6 +41,7 @@ if [ "$modo" != lean ]; then
   ARGS="4 catalog/conos3.jsonl catalog/redes3.json" espera scripts/verifica_conos.py "243 de 243"
   ARGS=comprueba espera scripts/biestables3.py "sin decidir: 0" "78 átomos + 173 = 251"
   ARGS="" espera scripts/control_dos_especies.py "trabajo anterior: 44 | aquí: 44 | iguales: True"
+  ARGS="" espera scripts/lema14.py "pares red-E autónomo: 153 | con suma distinta de 0: 0" "no nula: 44 de 44"
   ARGS="" espera scripts/rechazo_conos.py "8 alterados y rechazados"
   paso "4c. Los máximos por un segundo método (SAT)"
   sat="${CADICAL:-$(command -v cadical || ls "$HOME"/.elan/toolchains/*/bin/cadical 2>/dev/null | head -1 || true)}"

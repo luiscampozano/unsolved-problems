@@ -108,6 +108,12 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 - Detalle: `problems/cstr-three-species-directed/review/respuesta_gemini.md`.
 - **15:52. Corrida limpia 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.** Es posterior al tope de las 15:33: a esa hora todo estaba subido y solo quedaba Actions.
 
+## Fase 10. Segunda ronda de Gemini (16:00 – 16:05)
+
+- Gemini revisó 61574aa9: el Lema 14 es correcto y cierra el hallazgo 1; retiró su hallazgo de la hoja repetida. Dos precisiones de redacción, correctas y ya aplicadas en los dos idiomas.
+- Comprobación propia nueva, `scripts/lema14.py`: 153 pares con suma exactamente 0; control 44 de 44.
+- Lean no cambió: vale la corrida 51842680725. Sin horas nuevas de Actions.
+
 ## Horas de máquina
 
 - **GitHub Actions:** diez corridas, una máquina cada una: seis limpias y cuatro fallidas de depuración (51797293526, 51797968504, 51799178901, 51801759183). Las que llevan segunda pasada del núcleo tardan de 17 a 25 minutos; las demás, de 2 a 8. En total, 1,7 horas de máquina; nunca más de dos a la vez.
@@ -117,7 +123,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 
 ## Cómo retomar
 
-1. **Primero la auditoría:** `problems/cstr-three-species-directed/GUIA-AUDITORIA.md`. No publicar antes.
+1. **Auditoría hecha en dos rondas** (`problems/cstr-three-species-directed/review/`). Falta que Luis decida si se publica; no hay DOI.
 2. Leer a Lixiviant (2026) y cotejar la figura 3 de Joshi y Shiu con el artículo original; se usó una transcripción.
 3. Comprobar todo: `./reproducir.sh rapido` (unos dos minutos) y `./reproducir.sh lean`; en Actions se reparte en ocho máquinas (`.github/workflows/cstr-tres-especies.yml`).
 4. Lo que queda abierto: las redes biestables mínimas con cuatro reacciones o más que no son átomos. El camino es el mismo: `scripts/busca_cono.py` para encontrar, `scripts/no_biestables_conos.py` con `REDES=` para descartar. **Cuidado con las redes en que una especie no participa:** los conos no sirven para ellas (`frontera` en `scripts/verifica_conos.py`).
@@ -134,7 +140,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 6. Calculado, no en Lean: 251 redes biestables mínimas de tres reacciones; 404 redes reversibles mínimas; sin átomos hay a lo sumo 48 reacciones o 15 pares.
 7. **Sin decidir:** la lista de redes biestables mínimas con cuatro reacciones o más.
 8. Corrida limpia final: 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.
-9. **El auditor debe revisar primero:** las definiciones en Lean, la noción de "contener" y las 251 redes de tres reacciones, que no están en Lean.
+9. **Un revisor externo debe mirar primero:** las definiciones en Lean, la noción de "contener" y las 251 redes de tres reacciones, que no están en Lean.
 10. **Novedad:** no se encontró una clasificación anterior, pero la búsqueda fue corta y Lixiviant sigue sin leer.
 
 **Fin de la primera parte: 11:04 (tope 11:28). Fin de la segunda: 25-dic-2026, 14:45 (Ecuador), antes del tope de las 15:33.**

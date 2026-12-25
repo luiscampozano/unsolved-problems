@@ -20,6 +20,23 @@ El informe señala, con razón, que perturbar solo `u_e` pide que cierta entrada
 
 ## Lo que sigue pendiente
 
-- El Lema 14 y las 251 redes no están en Lean. **Gemini no ha revisado el Lema 14**, que es posterior a su informe.
+- El Lema 14 y las 251 redes no están en Lean. Gemini revisó el Lema 14 en la segunda ronda (abajo).
 - Gemini no compiló Lean: leyó el registro de Actions.
 - El manuscrito de Lixiviant (2026) sigue sin leer.
+
+## Segunda ronda (`gemini_review_2.md`, sobre 61574aa9)
+
+Gemini intentó refutar el Lema 14, no pudo, y dice que cierra el hallazgo 1. Retiró el hallazgo 2b (hoja repetida). Pidió dos precisiones de redacción.
+
+| Observación | ¿Correcta? | Qué se hizo |
+|---|---|---|
+| 1. Decir "por unicidad local" al dejar fijo x en el Lema 14 | **Sí** | Agregado en español y en inglés |
+| 2. Decir qué pasa en las 243 redes si dos razones λ son iguales entre sí | **Sí.** El argumento ya estaba, pero solo para los átomos | Agregado en español y en inglés |
+
+Comprobado por el constructor:
+
+- Los dos programas de Gemini, ejecutados aquí, dan lo que dice el informe.
+- La parte 3 de `audit_round2.py` no prueba nada: no encuentra ningún caso que atacar. El informe no se apoya en ella. El ataque que cuenta es `attack_lemma14.py`.
+- Programa nuevo, `scripts/lema14.py`: con fracciones exactas, det J(x) + det J(y) = 0 en los 153 pares de red y conjunto autónomo de las 243 redes; en las 44 biestables de dos especies la suma no es cero, como debe ser.
+
+Los cambios de esta ronda son de redacción y un programa de control. No cambió ningún enunciado ni ningún archivo de Lean.
