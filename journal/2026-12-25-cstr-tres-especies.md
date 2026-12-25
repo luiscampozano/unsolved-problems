@@ -4,7 +4,7 @@ Autor: Ing. Luis Campozano, MBA. Rama `claude/cstr-tres-especies`. Carpeta `prob
 
 **Inicio: 25-dic-2026, 08:28 (Ecuador, UTC-5). Tope: 3 horas (11:28). Cierre reservado desde las 10:52.**
 
-## Fase 0. Antecedentes (08:28 – 08:45)
+## Fase 0. Antecedentes (08:28 – 08:31)
 
 Búsqueda: listados de arXiv (multistationarity; bimolecular networks; bistability in small networks; atoms of multistationarity) y buscador web.
 
@@ -36,3 +36,18 @@ Son desigualdades lineales en k. Dual (Gordan): no hay solución para ese λ si 
 - **Éxito:** meta C: lista de átomos con testigo exacto, más prueba de que toda red sin átomo tiene a lo sumo un estado.
 - **Éxito parcial:** meta A o B cerradas (hasta 3 o 4 reacciones), o la C con una lista explícita de redes no decididas.
 - **Fracaso:** una lista de átomos sin control sobre lo que falta, o un control de la fase 1 que no coincide y no se explica.
+
+## Fase 1. Control (08:32 – 08:49)
+
+- Dos especies, enumeración directa (`src/ctl2.cpp`, tamaños 1 a 5): 8 átomos de tamaño 2 y 8 de tamaño 3, los 16 conocidos.
+- **Falla encontrada y corregida:** la primera versión daba además 12 "átomos" de tamaño 4 y 5, contra el teorema en Lean. Era error de redondeo del símplex; ahora el valor se vuelve a calcular por sustitución.
+- Tres reversibles con tres especies: 1 022 multiestacionarias y 841 no, **0 discrepancias red por red** (`scripts/control.py`).
+- Los 394 átomos anteriores salen exactos con la noción E. Con la noción R hay 55 más, que al borrar una especie dejan uno más pequeño. El trabajo anterior usaba la noción E.
+
+## Fases 3, 4 y 5. Búsqueda, pesos y cobertura (08:33 – 08:49, en paralelo)
+
+- **1 292 átomos (noción R), salvo permutar especies:** 22 de 2 reacciones, 397 de 3, 515 de 4 y 358 de 5. Ninguno de 1 ni de 6 o más. Con todas las permutaciones, 7 707. Cada uno con testigo racional exacto.
+- De ellos, 16 usan solo dos especies. Con la noción E quedan 1 237.
+- **Unicidad:** el espacio de cocientes λ se parte en 240 conos donde el orden de los 10 monomios es fijo; salvo simetría son 20, y los 20 son simpliciales. En cada uno, λ se escribe con tres variables ≥ 1. 577 pesos polinomiales cubren toda red sin átomo, con cualquier número de reacciones.
+- **Lección:** la búsqueda numérica se detuvo dos veces antes de tiempo. El último átomo (A → B ; B → 2B ; A+C → 2B ; 2B → A+C ; 2C → A) estaba oculto detrás de un peso que las muestras aceptaban y la aritmética exacta rechazó. Por eso solo cuentan los pesos comprobados como polinomios.
+- Concentraciones iguales: los 516 levantamientos de los 16 átomos de dos especies contienen todos un átomo de la lista.
