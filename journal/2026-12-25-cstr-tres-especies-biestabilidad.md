@@ -86,11 +86,26 @@ Todas las demás (242 y 361, más 63 de dos especies) salen certificadas, y ning
 - **23:08 – 00:03.** Lean, mitad positiva: corrida 51894699999 (commit ad83635), 474 módulos, axiomas estándar, 3,6 horas de máquina.
 - **Verificación completa** de los certificados: 18 543 de 18 543 y 68 de 68. Prueba negativa correcta.
 - **Contraejemplos** (00:05 – 00:15): ninguno en 18 611 redes; sensibilidad 398 de 400.
-- **00:04.** Búsqueda de los conos que faltan en 72 redes, en Actions (51900453106, ocho máquinas).
+- **00:04 – 01:14.** Búsqueda de los conos que faltan en 72 redes, en Actions (51900453106, ocho máquinas, unas 9 horas de máquina): 41 conos nuevos de 357, **no recogidos** (ver «Cambios y omisiones», 20).
+- **00:57.** En las 72, ni siquiera aparecen dos estados con determinante negativo. Es un indicio, no una prueba.
+- **01:16 – cierre.** Pasadas locales sobre las redes a las que les faltaban de uno a tres conos.
 
 ## Fase 2e: cinco reacciones (00:15 – 00:17)
 
 Muestra de 3 000 redes con semilla fija: 180 con testigo exacto. El detalle y lo que es conjetura, en `RESULTADOS-BIESTABILIDAD.md`.
+
+## Cómo retomar
+
+1. **Lo que falta:** las redes de `catalog/no_decididas4.txt`. Los conos ya resueltos de esas redes están en `catalog/conos4_parciales.jsonl.gz`; solo hay que buscar los demás.
+2. **Lo más barato primero:** bajar los artefactos `conos-0` a `conos-7` de la corrida 51900453106 (hasta el 29-dic), juntarlos con los parciales sin repetir líneas y mirar qué redes se completan.
+3. **Buscar más conos:** `gunzip -c catalog/conos4_parciales.jsonl.gz > c.jsonl; cut -d' ' -f1 catalog/no_decididas4.txt > ids.txt`, compilar `src/candidatos.cpp`
+   (`g++ -O3 -march=native -shared -fPIC -o /tmp/candidatos.so src/candidatos.cpp`) y
+   `DIFICIL=1 TLP=4 CANDIDATOS=/tmp/candidatos.so OPENBLAS_NUM_THREADS=1 PYTHONPATH=scripts python3 scripts/conos_dificiles.py ids.txt c.jsonl SEGUNDOS SEMILLA 4 completas.jsonl`.
+   Con `DELTA=1 PESO=0` se usa solo el peso Delta. En Actions: cambiar `catalog/pasadas_conos.txt`.
+4. **Cerrar una red:** `verifica_conos4.py 4 completas.jsonl`; `cuentas4.py junta` con el contenido de `conos4.jsonl.gz` y las completas; actualizar las cifras de `RESULTADOS-BIESTABILIDAD.md`, `README.md`, `REVIEW.md` y `TABLERO.md`.
+5. **La familia más dura** son 24 redes con reactivos A, A+B, A+C y B+C. La fuerza bruta rinde poco ahí; conviene otra idea.
+6. **Si alguna resultara biestable:** agregarla con `biestables4.py`, repetir `lean_cuatro.py`, subir y esperar Actions.
+7. **Para después:** la mitad negativa en Lean (los 18 616 certificados y el argumento del polinomio) y las redes de cinco reacciones.
 
 ## Cambios y omisiones
 
@@ -137,3 +152,8 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
 17. Intentos que no sirvieron y no dejan archivo: aplicar el argumento de signos del polinomio a las 50 redes en que todos los reactivos menos uno comparten una especie. Se probaron las 50 de una forma y 27 de otra; no resolvió ninguna.
 18. Se agregó un flujo de Actions que no estaba en el encargo, `cstr-busca-conos.yml`, solo para buscar certificados (ocho máquinas como máximo).
 19. En la muestra de cinco reacciones, el buscador dio 1 274 puntajes positivos menores que 1e-9 que no pasan la aritmética exacta: son ruido numérico y no se cuentan como candidatos.
+20. **Resultados de Actions no recogidos.** La corrida 51900453106 halló 41 conos nuevos. Están en sus artefactos (`conos-0` a `conos-7`, se borran a los tres días), pero la red de esta sesión no permite
+    descargarlos, y la otra forma de traerlos, que el trabajo los escribiera en su registro, no fue autorizada. **No se cuentan en ningún total.** Luis puede bajarlos desde la página de la corrida;
+    con ellos podrían cerrarse algunas redes más. Se perdió, por ahora, el fruto de unas 9 horas de máquina.
+21. **Un cambio mío rompió un programa anterior, y se arregló.** Al agregar los pesos a `scripts/verifica_conos.py` (20:59) cambió lo que devuelve `datos`, y `scripts/lean_conos.py` dejó de funcionar hasta la 01:25.
+    Lo descubrió `reproducir.sh rapido`, que no se había corrido desde el cambio. Los archivos de Lean ya publicados no se tocaron; con el arreglo, los generadores los reproducen sin diferencias y todo `reproducir.sh rapido` pasa.

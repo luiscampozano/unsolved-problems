@@ -18,8 +18,9 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 10 | Con dos reacciones, son biestables exactamente 10 redes | `bistable_two_iff`, `Bistable.perm` |
 | 11 | 519 átomos no son biestables, por certificados en conos; 4 por especie sin cambio; el 113 aparte | `not_bistable_cones`, `KB.not_bistable_4`, `KB.not_bistable_113` |
 | 12 | Las redes biestables mínimas de tres reacciones son exactamente 251, salvo permutación | `bistable_three_iff`, `minimal_three_iff`, `min3_count`, `min3_distinct` |
+| 13 | 6 921 redes de cuatro reacciones son biestables, mínimas y distintas salvo permutación (no dice que sean todas) | `min4_minimal`, `min4_count`, `min4_distinct` |
 
-**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
+**Fuera de Lean:** que no haya más redes biestables mínimas de cuatro reacciones (calculado, con 67 sin decidir), no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
 
 ## 2. Ataques y resultado
 

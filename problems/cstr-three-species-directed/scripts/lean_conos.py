@@ -165,7 +165,7 @@ def arbol(hs,pro=0):
     return f".node {enco(f)} ({arbol(a,pro+1)}) ({arbol(b,pro+1)})"
 def signos(k): return [1 if max(ES[k][h][i] for h in range(3))>0 else -1 for i in range(3)]
 def red(ch,n,hs):
-    da=datos(tuple(n))+(n,); sv=signos(ch.k); tf=lambda it:tuple((tuple(e),c) for e,c in it); o=[]
+    da=datos(tuple(n)); sv=signos(ch.k); tf=lambda it:tuple((tuple(e),c) for e,c in it); o=[]
     for z,C,asu,der in hs:
         hip=[(tf(f),q) for f,q in asu]; o.append((hip,hoja(ch,da,tuple(C),hip,[(tf(f),q,pr) for f,q,pr in der],sv)))
     ch.nets.append((n,arbol(o)))
