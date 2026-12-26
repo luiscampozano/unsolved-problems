@@ -2,7 +2,7 @@
 """Comprueba, con enteros y sin nada en común con punto_medio.py salvo las tablas de reacciones, los certificados del criterio del punto medio (docs/METODO-PUNTO-MEDIO.md).
 Todo se rehace desde la definición: estados x = 1 - s w, y = 1 + s w; d_i sale de restar los balances de x e y; u_i, del balance de y, y se comprueba que también cumple el de x;
 S, de sumar det(J(x)-D) + det(J(y)-D) como polinomio en s, w, k. Un certificado vale si h S - suma c·m·H H H tiene todos los coeficientes >= 0 y h es no nulo con coeficientes >= 0.
-Además se comprueba que las celdas cubren todo: 4 octantes x 6 órdenes por red, y en cada corte las dos mitades.
+Se rechaza toda red con una especie autónoma (excepción de KB.uncoincide, Lean). Además se comprueba que las celdas cubren todo: 4 octantes x 6 órdenes por red, y en cada corte las dos mitades.
 Uso: PYTHONPATH=scripts python3 scripts/verifica_medio.py certificados.jsonl[.gz] [redes.txt] [parte partes]     (si se da redes.txt, exige que todas estén completas)"""
 import sys,json,gzip
 from collections import defaultdict,Counter
@@ -18,6 +18,9 @@ def der(f,j):
     for e,x in f.items():
         if e[j]: q=list(e); q[j]-=1; o[tuple(q)]=o.get(tuple(q),0)+x*e[j]
     return o
+def autonoma(n):
+    """especies que solo cambian por reacciones en que no entra ninguna otra (o que no cambian): ahí los dos estados pueden coincidir y el criterio no dice nada"""
+    return [e for e in range(3) if all(RX[r][0][e]==RX[r][1][e] or all(RX[r][0][j]==0 for j in range(3) if j!=e) for r in n)]
 class Red:
     """polinomios de la red, en w, s, k (w con signo)"""
     def __init__(z,n):
@@ -113,7 +116,7 @@ def main():
         if i not in mios: continue
         ley+=1
         if i not in Z: Z.clear(); Z[i]=Red(n); red.setdefault(i,n)
-        try: assert red[i]==n; celda(Z[i],o,p,A,cu); hay[i].add((o,p))
+        try: assert red[i]==n and not autonoma(n),'red distinta o con especie autónoma'; celda(Z[i],o,p,A,cu); hay[i].add((o,p))
         except (AssertionError,KeyError,ZeroDivisionError) as e: mal+=1; print("MAL",i,o,p,repr(e)[:100])
     com=[i for i in mios if len(hay[i])==24]; print(f"verifica_medio, parte {pa} de {ps}: celdas leídas {ley} | correctas {ley-mal} | mal {mal} | redes completas (24 celdas) {len(com)} de {len(mios)} | {dict(cu)}")
     if len(sys.argv)>2 and sys.argv[2]!='-':

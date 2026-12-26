@@ -14,7 +14,9 @@ from scipy.linalg import qr
 from flint import fmpz_mpoly_ctx,fmpz_mat,fmpq_mat
 from base import RX,D
 KM=fmpz_mpoly_ctx.get(['t0','t1','t2','T','k0','k1','k2','k3'],'lex'); G=KM.gens(); t=G[:3]; TT=G[3]; kk=G[4:]; cte=KM.constant
-OCT=((1,1,1),(1,1,-1),(1,-1,1),(-1,1,1)); ORD=tuple(itertools.permutations(range(3))); GRADOS=((0,1),(1,1),(2,1),(3,1)); DOS=bool(os.environ.get('DOSPESOS'))   # DOSPESOS=1: usa S + w_m R y S - w_m R en vez de S
+OCT=((1,1,1),(1,1,-1),(1,-1,1),(-1,1,1)); ORD=tuple(itertools.permutations(range(3))); GRADOS=eval(os.environ.get('GRADOS','((0,1),(1,1),(2,1),(3,1))'));   # (grado extra en t, en T)
+DOS=bool(os.environ.get('DOSPESOS'))   # DOSPESOS=1: usa S + w_m R y S - w_m R en vez de S
+UMB=float(os.environ.get('UMBRAL',1e-9))   # holgura negativa que aún se intenta pasar a exacto
 def V0(p): return [(1,1,1),tuple(int(i!=p[0]) for i in range(3)),tuple(int(i==p[2]) for i in range(3))]
 def det(M): return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0])
 def dic(f): return {tuple(map(int,e)):int(x) for e,x in f.to_dict().items()}
@@ -120,7 +122,7 @@ def exacto(A,mx,x,nF,tol):
 def hoja(o,ex,exT,TL,dos=False):
     """z, certificado exacto o None"""
     A,et,nF=programa(o,ex,exT,dos); mx=np.maximum.reduceat(abs(A.data),A.indptr[:-1]); An=A.copy(); An.data=A.data/np.repeat(mx,np.diff(A.indptr)); z,x=resuelve(An,nF,TL,'z')
-    if z is None or z<-1e-9: return z,None
+    if z is None or z<-UMB: return z,None
     for modo in ('v','i'):
         _,x=resuelve(An,nF,TL,modo)
         if x is None: continue
@@ -149,11 +151,11 @@ def busca(n,sg,m,c,prof,st):
     ops=[]
     for i in range(3):
         if i in c[3]: continue
-        q=[(c[0],c[1],c[2],{**c[3],i:s}) for s in (1,-1)]; zz=[mide(a) for a in q]; ops.append((sum(a>-1e-9 for a in zz),min(zz),['Q',i],q,zz))
+        q=[(c[0],c[1],c[2],{**c[3],i:s}) for s in (1,-1)]; zz=[mide(a) for a in q]; ops.append((sum(a>-UMB for a in zz),min(zz),['Q',i],q,zz))
         if ops[-1][0]==2: break
     if not ops or max(a[0] for a in ops)<2:
         for nom,a,b in cortes(c):
-            zz=[mide(a),mide(b)]; ops.append((sum(q>-1e-9 for q in zz),min(zz),['T'] if nom=='T' else ['W',nom],[a,b],zz))
+            zz=[mide(a),mide(b)]; ops.append((sum(q>-UMB for q in zz),min(zz),['T'] if nom=='T' else ['W',nom],[a,b],zz))
             if ops[-1][0]==2: break
     a=max(ops,key=lambda a:a[:2]); R={}
     for j in sorted(range(2),key=lambda j:a[4][j]):
