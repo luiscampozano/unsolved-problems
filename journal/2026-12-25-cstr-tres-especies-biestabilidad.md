@@ -21,3 +21,51 @@ Autor: Ing. Luis Campozano, MBA. Rama `claude/cstr-tres-especies-biestabilidad`.
 - **1e. Punto difícil, vía nueva sin función implícita.** En unidades donde un estado es (1,1,1), sea E el conjunto de especies con razón `l_e = 1`. Se mueve `l(t) = l + t v`, `K(t) = K + t κ` y se despeja `d_e(t) = A_e(t)/(l_e(t) - 1)`. Como `A_e(0) = 0`, el cociente tiende a `A_e'(0)/v_e`; basta escoger `κ`, `v` (un sistema lineal pequeño) para que ese límite sea `d_e`. Así dos estados con determinantes negativos que coinciden en E se cambian por otros que no coinciden, salvo que E sea autónomo. Es el Lema 14 con una curva explícita: solo pide límites en una variable. Además usa solo `det < 0`, no la estabilidad.
 - **1d bis.** Las 36 de la cúbica: el argumento del átomo 113 con parámetros. Las 26 de dos especies: `det J(x) + det J(y) = det(ΔJ)/2` en 2 × 2.
 
+
+## Fases 1b a 1e: Lean (20:00 – 20:45, Ecuador)
+
+Mathlib se compiló desde fuente en el contenedor (la caché no es accesible desde aquí): unos 35 minutos con 4 núcleos, en segundo plano.
+
+Compilado aquí, sin `sorry`, archivo por archivo:
+
+- **1b.** `W3Data.lean`: 183 testigos racionales (las 173 redes que no son átomos y los 10 átomos biestables de dos reacciones).
+- **1c.** `Herit.lean`: `SB.mono`. Si los dos estados difieren en las tres especies, añadir reacciones conserva la biestabilidad. Sin función implícita.
+- **1d.** `Cubic3.lean` (36 redes, dos familias), `Flat.lean` (26 redes de dos especies), `Q00`–`Q19` (243 redes por conos, 1 086 pares red–cono).
+- **1e.** `Push.lean` y `Uncoin.lean`: `uncoincide`. La vía sin función implícita salió: el segundo estado se mueve sobre una recta explícita y las constantes sobre otra;
+  las salidas se despejan y tienden a las originales. Conclusión: dos estados con determinante negativo se pueden cambiar por otros dos que difieren en
+  todas las especies, o que coinciden solo en una especie autónoma.
+- `Three.lean`: `bistable_three_iff`, `minimal_three_iff`, `min3_count`, `min3_distinct`.
+
+Fallo encontrado y corregido: `lean_conos.py` se saltaba los números 110 y 119–121 también al leer `conos3.jsonl` (esa excepción es solo para los átomos). Faltaban tres
+redes en el cono 19 y Lean lo rechazó (`decide` dio falso). Con la excepción limitada a los átomos, los 243 certificados pasan.
+
+`Three.lean` depende de `bistable_iff`, ya demostrado en la fase anterior con 283 archivos pesados. Aquí se probó con un sustituto temporal fuera de git; la comprobación
+completa, sin sustitutos, es la corrida de Actions 51879447646.
+
+## Fase 2a a 2b: redes de cuatro reacciones, cuenta, método y controles (20:45 – 21:05)
+
+**Cuenta (2a).** 322 854 redes de cuatro reacciones salvo permutación. 235 482 no contienen ningún átomo; 515 son átomos (ya decididos: 154 biestables);
+47 765 contienen una subred biestable de dos o tres reacciones; 12 368 tienen un solo reactivo de dos moléculas (teorema de Lean). **Quedan 26 724 por examinar.**
+
+**Método.**
+
+1. Redes en que una especie no cambia (1 344: en 503 no aparece y en 841 aparece sin cambiar): se reducen a dos especies y se deciden con el catálogo completo de ese
+   trabajo, que está en Lean (`redes4_planas.py`). 124 son biestables, 100 de ellas sin la tercera especie.
+2. Buscador `src/biest4.cpp` (CMA-ES) y testigo con fracciones (`biestables4.py`).
+3. Certificados por conos con pesos (`no_biestables4.py`, criba en C++ `src/candidatos.cpp`): en lugar de `det J(x) + det J(y) >= 0` se prueba
+   `P det J(x) + Q det J(y) >= 0` con P y Q positivos. Unas 30 veces más rápido que el programa anterior, y cubre también las redes que antes necesitaban la prueba de la cúbica.
+   Lo comprueba `verifica_conos4.py`, que no usa el programa que los produce.
+4. Dos estados que coinciden en una especie: por `uncoincide` (Lean) solo hay que mirar especies autónomas, y ninguna de las redes reducidas es biestable.
+
+**Trampa 2d, otra vez.** La primera búsqueda dio 817 candidatos falsos y un certificado vacío, todos en redes con una especie que no cambia: el buscador dejaba variar esa especie.
+La aritmética exacta rechazó los 817. Esas redes van ahora por el punto 1, y los dos programas lo exigen.
+
+**Controles (2b), a ciegas** (`control4.py`):
+
+| Control | Esperadas | Halladas por el buscador | Sin certificado de «no biestable» |
+|---|---|---|---|
+| Tres reacciones, no átomos | 173 biestables de 478 | 172 | 1, la que faltaba |
+| Átomos de cuatro | 154 de 515 | 142 | 12, las que faltaban |
+| Dos especies, cuatro reacciones | 100 | 100 | — |
+
+Todas las demás (242 y 361, más 63 de dos especies) salen certificadas, y ninguna red biestable recibió certificado.

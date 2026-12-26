@@ -11,6 +11,7 @@
 #include <iostream>
 #include <fstream>
 using namespace std;
+static int MODO=getenv("MODO")?atoi(getenv("MODO")):0; // 0: Routh-Hurwitz completo; 2: solo el signo de los dos determinantes
 struct R{int a[3],d[3];}; vector<R> rx;
 static void tabla(){int c[10][3]={{0,0,0},{1,0,0},{0,1,0},{0,0,1},{2,0,0},{1,1,0},{1,0,1},{0,2,0},{0,1,1},{0,0,2}};
   for(int i=0;i<10;i++)for(int j=0;j<10;j++){if(i==j)continue;int si=c[i][0]+c[i][1]+c[i][2],sj=c[j][0]+c[j][1]+c[j][2];
@@ -26,11 +27,13 @@ static double hur(const vector<int>&N,const double*k,const double*z,const double
   double a2=mi(J,0,1,-1)+mi(J,0,2,-1)+mi(J,1,2,-1),s2=mi(A,0,1,1)+mi(A,0,2,1)+mi(A,1,2,1);
   auto det=[&](double M[3][3],int s){return M[0][0]*(M[1][1]*M[2][2]+s*M[1][2]*M[2][1])+s*M[0][1]*(M[1][0]*M[2][2]+s*M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]+s*M[1][1]*M[2][0]);};
   double a3=-det(J,-1),s3=det(A,1);
+  if(MODO==2)return nm(a3,s3);
   return min(min(nm(a1,s1),nm(a3,s3)),nm(a1*a2-a3,s1*s2));}
-static double score(const vector<int>&N,const double*p,double*u,double*d){double l[3],k[8];for(int i=0;i<3;i++)l[i]=exp(p[i]);for(size_t t=0;t<N.size();t++)k[t]=exp(p[3+t]);
+static double score(const vector<int>&N,const double*p,double*u,double*d){double l[3],k[8];for(int i=0;i<3;i++){bool f=true;for(int r:N)f&=!rx[r].d[i];l[i]=f?1:exp(p[i]);} // especie que no cambia: igual en los dos estados
+  for(size_t t=0;t<N.size();t++)k[t]=exp(p[3+t]);
   double z1[3]={1,1,1},s=1;
   for(int i=0;i<3;i++){double f1=0,f2=0,g=0;for(size_t t=0;t<N.size();t++){const R&r=rx[N[t]];double m=pw(l[0],r.a[0])*pw(l[1],r.a[1])*pw(l[2],r.a[2]);f1+=k[t]*r.d[i];f2+=k[t]*r.d[i]*m;g+=k[t]*abs(r.d[i])*(1+m);}
-    if(g==0){u[i]=d[i]=1;continue;} // especie que no reacciona
+    if(g==0){u[i]=d[i]=1;continue;} 
     double w=l[i]-1;if(fabs(w)<1e-3)return -2;d[i]=(f2-f1)/w;u[i]=d[i]-f1;double q=g/fabs(w);s=min(s,min(nm(d[i],q),nm(u[i],q+g)));}
   if(s<=0)return s-1;                       // primero, entradas y salidas positivas
   return min(s,min(hur(N,k,z1,d),hur(N,k,l,d)));}

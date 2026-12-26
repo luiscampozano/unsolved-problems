@@ -80,9 +80,20 @@ def datos(n):
             for j in range(3):
                 e=list(a); e[j]-=1; dx=cte(a[j]); dy=a[j]*mono(e) if a[j] else cte(0)
                 for w,z in ((0,dx),(1,dy)): J[w][i][j][t]=z*D[r][i]*(L[i]-1)-(H[m+i][t] if i==j else 0)
-    return m,H,J
-def hoja(da,k,z,C,hip):
-    m,H,J=da; R=EST[k]; s=[]
+    return m,H,J,n
+def con_pesos(da,k,w,X,dt):
+    """P det J(x)+Q det J(y) por v0 v1 v2 y otro factor positivo, con k=X. w=(e0,e1,e2,c): si c<0, P=l^e y Q=1; si no, P=W(y) l^e y Q=W(x), donde
+    W(z)=(u_c + suma de k_r D_rc z^a_r sobre las reacciones con D_rc>0 y sin c en el reactivo)/z_c > 0. Solo lo usan las redes de cuatro reacciones."""
+    m,H,J,n=da; e,c=w[:3],w[3]; P=mono([max(x,0) for x in e]); Q=mono([max(-x,0) for x in e]); assert -1<=c<3 and all(abs(x)<=1 for x in e)
+    if c>=0:
+        s=1 if max(EST[k][h][c] for h in range(3))>0 else -1; W=[cte(0),cte(0)]   # W(z) z_c |v_c|, con u_c v_c = H[m+3+c]
+        for t,r in enumerate(n):
+            g=D[r][c] if D[r][c]>0 and RX[r][0][c]==0 else 0; assert g>=0
+            for q,mz in ((0,cte(1)),(1,mono(RX[r][0]))): W[q]=W[q]+X[t]*(H[m+3+c][t]+g*(L[c]-1)*mz)*s
+        P,Q=P*W[1],Q*W[0]*L[c]
+    return P*dt[0]+Q*dt[1]
+def hoja(da,k,z,C,hip,w=(0,0,0,-1)):
+    m,H,J=da[:3]; R=EST[k]; s=[]
     for i in range(3):
         t=[R[h][i] for h in range(3)]; assert any(t) and (min(t)>=0 or max(t)<=0); s.append(1 if max(t)>0 else -1)
     cs=[1 if a<m else s[(a-m)%3] for a in C]; assert len(set(C))==m+1
@@ -97,8 +108,8 @@ def hoja(da,k,z,C,hip):
         for r in M: assert sum((x*y for x,y in zip(r,g)),cte(0))==0
         o=signo(sum((x*y for x,y in zip(H[C[j]],g)),cte(0)),k,hip); assert o
         X=[x+y*(o*cs[j])*Mg[p] for x,y in zip(X,g)]
-    F=cte(0)
-    for w in range(2): F=F+det([[sum((c*x for c,x in zip(J[w][i][j],X)),cte(0)) for j in range(3)] for i in range(3)])
+    dt=[det([[sum((c*x for c,x in zip(J[q][i][j],X)),cte(0)) for j in range(3)] for i in range(3)]) for q in range(2)]
+    F=dt[0]+dt[1] if tuple(w)==(0,0,0,-1) else con_pesos(da,k,w,X,dt)
     co={}
     for e,c in F.to_dict().items(): e=tuple(map(int,e)); co.setdefault(e[3:],{})[e[:3]+(0,)*NM]=int(c)
     for d in co.values(): assert signo(Q_.from_dict(d),k,hip)==s[0]*s[1]*s[2],"coeficiente negativo"   # F·v0 v1 v2
