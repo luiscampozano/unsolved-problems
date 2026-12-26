@@ -158,3 +158,7 @@ Encargo de Luis: terminar lo secundario antes de la auditoría, con tres horas m
 10. **Novedad:** no se encontró una clasificación anterior, pero la búsqueda fue corta y Lixiviant sigue sin leer.
 
 **Fin de la primera parte: 11:04 (tope 11:28). Fin de la segunda: 25-dic-2026, 14:45 (Ecuador), antes del tope de las 15:33.**
+
+## Publicación (25-dic-2026)
+
+Luis pidió subirlos. DOI 10.5281/zenodo.25643868. Revisión previa en `review/revision_coordinador/`.

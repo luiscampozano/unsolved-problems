@@ -10,10 +10,10 @@ ES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviemb
 pdf={'EN':'Campozano_2026_multistationarity_three_species_EN.pdf','ES':'Campozano_2026_multiestacionariedad_tres_especies_ES.pdf'}
 fila=(f"| 18 | Chemical engineering (reaction networks) | Which three-species networks in a fully open CSTR can have several steady states, for any number of reactions? | Own problem, continuing no. 15; after [Joshi & Shiu (2012)](https://arxiv.org/abs/1108.5238) | "
  "Complete classification: a bimolecular network is multistationary if and only if it contains one of 1,292 atoms (22, 397, 515 and 358 with two, three, four and five reactions), up to permuting the species. 352 atoms are bistable and 940 are not. Computed, not in Lean: 251 minimal bistable networks with three reactions | "
- "✅ Classification and bistability of the atoms checked by the Lean kernel (no sorry, standard axioms only; clean rebuild 25 Dec 2026); two audit rounds by Gemini Helium (one gap found in the computed part, closed with a new lemma). One related manuscript could not be read | "
+ "✅ Classification and bistability of the atoms checked by the Lean kernel (no sorry, standard axioms only; clean rebuild 25 Dec 2026); two audit rounds by Gemini (one gap found in the computed part, closed with a new lemma). One related manuscript could not be read | "
  f"[`{C}/`]({C}/) | [EN]({C}/paper/{pdf['EN']}) · [ES]({C}/paper/{pdf['ES']}) · DOI {MD} |\n")
 fila2=(f"| Multistationarity of three-species networks: complete classification (Lean 4) | [PDF](../{C}/paper/{pdf['EN']}) | [PDF](../{C}/paper/{pdf['ES']}) | "
- f"[Gemini Helium](../{C}/review/gemini_review.md), [round 2](../{C}/review/gemini_review_2.md) · [response](../{C}/review/respuesta_gemini.md) | {MD} |\n")
+ f"[Gemini](../{C}/review/gemini_review.md), [round 2](../{C}/review/gemini_review_2.md) · [response](../{C}/review/respuesta_gemini.md) | {MD} |\n")
 tex=lambda f:f'\\date{{{f}\\\\[2pt] DOI: \\href{{{U}}}{{{D}}}}}'
 def tras(s,ini,nueva):
     m=re.findall(r'(?m)^'+re.escape(ini)+r'.*\n',s); assert len(m)==1,ini; return s.replace(m[0],m[0]+nueva)
