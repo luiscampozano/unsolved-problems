@@ -176,7 +176,7 @@ def desp(it,k):
     for e,c in g.items(): A[tuple(e[i]-mn[i] for i in range(3))]=c
     for ax in range(3): A=np.moveaxis(np.tensordot(A,binom(mx[ax]),axes=([ax],[0])),-1,ax)
     return {tuple(map(int,ix)):int(A[tuple(ix)]) for ix in np.argwhere(A!=0)}
-LPC={}
+LPC={}; TLP=float(os.environ.get('TLP',8))   # segundos por programa lineal
 def implica(hyp,it,s,k):
     """prueba s*it>=0 en el cono k a partir de hyp={it:signo}: h*s*it = sum M_j*(q_j*it_j) + N, con h,M,N de coeficientes >=0 en p,q,r (h no nulo);
     devuelve [h,[M_j]] con coeficientes enteros, o None"""
@@ -196,7 +196,7 @@ def implica(hyp,it,s,k):
         for j,c in enumerate(cols):
             for e,v in c.items(): I.append(idx.setdefault(e,len(idx)));J_.append(j);V.append(v)
         nr=len(idx); nc=len(cols); A0=coo_matrix((np.array(V+[1.]*nr,float),(I+list(range(nr)),J_+list(range(nc,nc+nr)))),shape=(nr,nc+nr)).tocsr()
-        r=linprog(np.concatenate([np.full(nc,1e-4),-np.ones(nr)]),A_ub=A0,b_ub=np.zeros(nr),A_eq=coo_matrix(([1.]*nh,([0]*nh,list(range(nh)))),shape=(1,nc+nr)),b_eq=[1.],bounds=[(0,None)]*nc+[(0,.05)]*nr,method='highs',options={'time_limit':8})
+        r=linprog(np.concatenate([np.full(nc,1e-4),-np.ones(nr)]),A_ub=A0,b_ub=np.zeros(nr),A_eq=coo_matrix(([1.]*nh,([0]*nh,list(range(nh)))),shape=(1,nc+nr)),b_eq=[1.],bounds=[(0,None)]*nc+[(0,.05)]*nr,method='highs',options={'time_limit':TLP})
         if r.x is None: continue
         for den in (1,2,4,12,60,840,10**5,10**7):
             m=[Fr(float(x)).limit_denominator(den) for x in r.x[:nc]]; ac=[Fr(0)]*nr

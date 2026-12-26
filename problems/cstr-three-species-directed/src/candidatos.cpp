@@ -37,7 +37,7 @@ extern "C" int cand(int m,const double*H,const double*J1,const double*J2,int nw,
             for(int a=0;a<nr;a++)for(int b=a;b<nr;b++)for(int c=b;c<nr;c++){double x=pol(X[a],X[b],X[c],0),y=pol(Y[a],Y[b],Y[c],0),xa=pol(XA[a],XA[b],XA[c],1),ya=pol(YA[a],YA[b],YA[c],1);
               // tensor simétrico: guarda todas las permutaciones
               int e[3]={a,b,c};for(auto&p:PE){int i=e[p[0]],j=e[p[1]],k=e[p[2]];TX[i][j][k]=x;TY[i][j][k]=y;AX[i][j][k]=xa;AY[i][j][k]=ya;}}
-            for(int w=0;w<nw;w++){const double*w1=W1+w*(m+1),*w2=W2+w*(m+1);bool ok=true;bool lin=w1[0]==0||w2[0]==0;
+            for(int w=0;w<nw;w++){const double*w1=W1+w*(m+1),*w2=W2+w*(m+1);bool ok=true;bool lin=w1[0]==0&&w2[0]==0;
               if(!lin){for(int a=0;a<nr&&ok;a++)for(int b=a;b<nr&&ok;b++)for(int c=b;c<nr;c++){double t=w1[0]*TX[a][b][c]+w2[0]*TY[a][b][c],ta=w1[0]*AX[a][b][c]+w2[0]*AY[a][b][c];if(t<-1e-8*ta-1e-300){ok=false;break;}}}
               else{double u[16],v[16];for(int r=0;r<nr;r++){u[r]=v[r]=0;for(int c=0;c<m;c++){u[r]+=w1[c+1]*g[r][c];v[r]+=w2[c+1]*g[r][c];}}
                 for(int a=0;a<nr&&ok;a++)for(int b=a;b<nr&&ok;b++)for(int c=b;c<nr&&ok;c++)for(int d=c;d<nr;d++){double t=0,ta=0;int e[4]={a,b,c,d};

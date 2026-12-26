@@ -82,9 +82,10 @@ def datos(n):
                 for w,z in ((0,dx),(1,dy)): J[w][i][j][t]=z*D[r][i]*(L[i]-1)-(H[m+i][t] if i==j else 0)
     return m,H,J,n
 def con_pesos(da,k,w,X,dt):
-    """P det J(x)+Q det J(y) por v0 v1 v2 y otro factor positivo, con k=X. w=(e0,e1,e2,c): si c<0, P=l^e y Q=1; si no, P=W(y) l^e y Q=W(x), donde
+    """P det J(x)+Q det J(y) por v0 v1 v2 y otro factor positivo, con k=X. w=(e0,e1,e2,c): si c<0, P=l^e y Q=1 (c=-2: P=1 y Q=0; c=-3: P=0 y Q=1); si no, P=W(y) l^e y Q=W(x), donde
     W(z)=(u_c + suma de k_r D_rc z^a_r sobre las reacciones con D_rc>0 y sin c en el reactivo)/z_c > 0. Solo lo usan las redes de cuatro reacciones."""
-    m,H,J,n=da; e,c=w[:3],w[3]; P=mono([max(x,0) for x in e]); Q=mono([max(-x,0) for x in e]); assert -1<=c<3 and all(abs(x)<=1 for x in e)
+    m,H,J,n=da; e,c=w[:3],w[3]; P=mono([max(x,0) for x in e]); Q=mono([max(-x,0) for x in e]); assert -3<=c<3 and all(abs(x)<=1 for x in e)
+    if c<-1: assert not any(e); return dt[0] if c==-2 else dt[1]   # un solo determinante ya es >= 0
     if c>=0:
         s=1 if max(EST[k][h][c] for h in range(3))>0 else -1; W=[cte(0),cte(0)]   # W(z) z_c |v_c|, con u_c v_c = H[m+3+c]
         for t,r in enumerate(n):

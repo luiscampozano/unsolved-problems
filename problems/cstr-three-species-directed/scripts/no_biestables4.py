@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Redes de cuatro reacciones que NO son biestables: certificados por conos con pesos. Igual que no_biestables_conos.py, pero con la criba numérica en C++
-(src/candidatos.cpp) y con  P det J(x) + Q det J(y)  en lugar de la suma simple, P,Q>0. Pesos w=(e0,e1,e2,c):
+(src/candidatos.cpp) y con  P det J(x) + Q det J(y)  en lugar de la suma simple, P,Q>=0 y no los dos nulos. Pesos w=(e0,e1,e2,c):
   c=-1: P = l^e, Q = 1.
   c=i : P = W_i(y) l^e, Q = W_i(x), con W_i(z) = (u_i + producción de i por las reacciones sin i en el reactivo)/z_i, que es positivo.
+c=-2: P = 1, Q = 0 (el determinante de x ya es >= 0 él solo).   c=-3: P = 0, Q = 1.
 (0,0,0,-1) es la suma simple. Si los dos estados fueran estables, los dos determinantes serían negativos y la suma con pesos también.
 Uso: python3 scripts/no_biestables4.py ids|todos parte partes segundos salida.jsonl [tope por red]   (redes: catalog/redes4.txt; se puede repetir: salta los hechos)
+DIFICIL=1 usa otra estrategia de división en casos, para las redes que no salen con la normal.
 En la salida cada hoja lleva [C,w] en lugar de C."""
 import sys,os,time,json,itertools,ctypes,subprocess,signal
 import numpy as np
 import no_biestables_conos as nb
 from no_biestables_conos import *
-PESOS=[(0,0,0,-1)]+[(*e,-1) for e in itertools.product((-1,0,1),repeat=3) if any(e)]+[(*e,c) for c in range(3) for e in itertools.product((-1,0,1),repeat=3)]
+PESOS=[(0,0,0,-1)]+[(*e,-1) for e in itertools.product((-1,0,1),repeat=3) if any(e)]+[(*e,c) for c in range(3) for e in itertools.product((-1,0,1),repeat=3)]+[(0,0,0,-2),(0,0,0,-3)]
 def lib():
     so=os.environ.get("CANDIDATOS","/tmp/candidatos.so")
     if not os.path.exists(so): subprocess.run(["g++","-O3","-march=native","-shared","-fPIC","-o",so+str(os.getpid()),"src/candidatos.cpp"],check=True); os.replace(so+str(os.getpid()),so)
@@ -41,7 +43,7 @@ class RedP(Red):
         c=w[3]; sv=EST_S[k][c] if c>=0 else 1
         if (w,sv) not in s.pw:
             if s.dt is None: s.dt=[det(J) for J in filasJ(s.n)]
-            p=CT.constant(1); q=CT.constant(1)
+            p=CT.constant(int(c!=-3)); q=CT.constant(int(c!=-2))
             for i in range(3): p=p*Lt[i]**max(w[i],0); q=q*Lt[i]**max(-w[i],0)
             if c>=0:   # u_c v_c = B_c - ... : W_c(z) v_c z_c = B_c + v_c g_c(z)
                 gx=CT.constant(0); gy=CT.constant(0)
@@ -63,7 +65,7 @@ class RedP(Red):
         n=len(s.pesos); W1=np.zeros((n,m+1)); W2=np.zeros((n,m+1)); lin={}
         for a,w in enumerate(s.pesos):
             le=l[0]**w[0]*l[1]**w[1]*l[2]**w[2]; c=w[3]
-            if c<0: W1[a,0]=le; W2[a,0]=1
+            if c<0: W1[a,0]=le*(c!=-3); W2[a,0]=float(c!=-2)
             else:
                 if c not in lin:
                     u=H[m+3+c]*np.sign(v[c])/v[c]; g=np.array([D[r][c] if RX[r][0][c]==0 and D[r][c]>0 else 0 for r in s.n],float); mo=np.array([np.prod(l**np.array(RX[r][0])) for r in s.n]); lin[c]=((u+g*mo)/l[c]*esc,(u+g)*esc)
@@ -74,6 +76,107 @@ class RedP(Red):
         for mk,r,w in OUT[:no].tolist(): o.add((r+100*(w>0)+1000*(w>0)*(s.pesos[w][3]>=0),(tuple(i for i in range(m+6) if mk>>i&1),None if w<0 else s.pesos[w])))
         return o
 nb.Red=RedP
+class RedC(RedP):
+    """RedP que guarda los polinomios de cada candidato: al dividir en casos solo cambian los signos"""
+    def exacto(s,Cw,k,asu):
+        if not hasattr(s,"g"): s.g={}; s.f={}
+        C,w=Cw; sv=EST_S[k]; m=s.m; unk=[]; cs=lambda a:1 if a<m else sv[(a-m)%3]
+        al=[sg(x,k,asu,unk) for x in s.alfa(C)]
+        if None in al: return None,unk
+        al=tuple(x*cs(a) for x,a in zip(al,C))
+        if not any(al): return None,[]
+        I=[j for j in range(m+1) if al[j]>0]; Jn=[j for j in range(m+1) if al[j]<0]; Z=[j for j in range(m+1) if al[j]==0]
+        if not I or not Jn: return 'inf',[]
+        rays=[(i,j) for i in I for j in Jn]+[(I[0],z) for z in Z]
+        if len(rays)>12: return None,[]
+        gs=[]
+        for i,j in rays:
+            if (C,i,j) not in s.g:
+                g=s.rayo(tuple(a for p,a in enumerate(C) if p not in (i,j))); s.g[C,i,j]=g,sum((x*y for x,y in zip(s.H[C[j]],g)),CT.constant(0))
+            g,cj=s.g[C,i,j]; o=sg(cj,k,asu,unk)
+            if o is None: return None,unk
+            if o==0: return None,[]
+            gs.append((g,o*cs(C[j])))
+        key=(C,w,al,tuple(o for _,o in gs),tuple(sv))
+        if key not in s.f:
+            s.f[key]='LENTO'   # si salta la alarma a mitad de cuenta, no se repite
+            K_=[sum((aCM(g[r]*o)*Mm[p] for p,(g,o) in enumerate(gs)),CM.constant(0)) for r in range(m)]; Q=CM.constant(0)
+            for e,c in (s.P0 if w is None else s.polinomio(w,k)).items():
+                t=aCM(c)
+                for i in range(m):
+                    if e[i]: t=t*K_[i]**e[i]
+                Q=Q+t
+            por={}
+            for e,c in Q.to_dict().items(): e=tuple(map(int,e)); por.setdefault(e[3:],{})[e[:3]+(0,)*5]=int(c)
+            v={}
+            for d in por.values():
+                c,fs=fact(CT.from_dict(d)); v[c,tuple(it for it,x in fs if x%2 and len(it)>1)]=1
+            s.f[key]=sorted(v,key=lambda x:len(x[1]))
+        if s.f[key]=='LENTO': return None,[]
+        want=sv[0]*sv[1]*sv[2]
+        for c,fs in s.f[key]:
+            u=[]; x=c
+            for it in fs:
+                q=sg_irr(it,k); q=asu.get(it) if q is None else q
+                if q is None: u.append(it)
+                else: x*=q
+            if u: unk+=u
+            elif x*want<0: return None,[]
+        return (None,unk) if unk else ('ok',[])
+BIN=[]
+for e in itertools.product(range(-2,3),repeat=3):
+    if e>(0,0,0) and np.gcd.reduce(e)==1: BIN.append(tuple(sorted([(tuple(max(x,0) for x in e),1),(tuple(max(-x,0) for x in e),-1)])))
+@lru_cache(None)
+def propios(k):
+    """binomios que parten el cono k por la mitad: con l = exp(p R0 + q R1 + r R2), los signos de p-q, q-r y p-r (y de p-2q, ...)"""
+    R=EST[k]; o=[]; dt=round(np.linalg.det(np.array(R,float)))
+    for v in ((1,-1,0),(0,1,-1),(1,0,-1),(1,-2,0),(2,-1,0),(0,1,-2),(0,2,-1),(1,0,-2),(2,0,-1),(1,-1,-1),(-1,1,-1),(-1,-1,1)):
+        e=[round(x*dt) for x in np.linalg.solve(np.array(R,float),v)]; g=np.gcd.reduce(e); e=[int(x//g) for x in e]
+        o.append(tuple(sorted([(tuple(max(x,0) for x in e),1),(tuple(max(-x,0) for x in e),-1)])))
+    return o
+def caso2(red,k,asu,rng,prof=0,der=None):
+    """Como caso(), para las redes difíciles: prueba primero todos los candidatos con cuentas baratas, usa el programa lineal (implica) solo con los
+    mejores y divide por el factor de menor grado que cambia de signo en las muestras"""
+    der=dict(der or {}); ls=muestra(k,asu,rng,40,20000 if asu else 4000)
+    if not ls: return [('SINMUESTRA',dict(asu))]
+    c=Counter()
+    for l in ls[:8]:
+        for x in red.candidatos(l,k): c[x]+=1
+    if not c: return [('SINCAND',dict(asu))]
+    gr=lambda f:(max(sum(abs(a) for a in e) for e,_ in f),len(f)); todo={**der,**asu}; V=[]; SG={}
+    def sgs(f):
+        if f not in SG: SG[f]={val(f,l)>0 for l in ls}
+        return SG[f]
+    for (r,C),q in sorted(c.items(),key=lambda x:(-x[1],x[0]))[:120]:
+        z,unk=red.exacto(C,k,todo)
+        if z: return [(z,C,dict(asu),dict(der))]
+        u=list(dict.fromkeys(unk))
+        if u: V.append((sum(len(sgs(f))==2 for f in u),max(map(gr,u)),-q,r,C,u))
+    if not V: return [('FALLA',dict(asu))]
+    V.sort(key=lambda x:(x[0],x[1],x[2],str(x[4])))
+    if asu:
+        for n2,g,q,r,C,u in V[:12]:
+            if n2 or len(u)>6 or g[1]>40: continue
+            for _ in range(4):
+                nue=[f for f in u if f not in der and implica(asu,f,1 if True in sgs(f) else -1,k)]
+                if not nue: break
+                for f in nue: der[f]=1 if True in sgs(f) else -1
+                z,unk=red.exacto(C,k,{**der,**asu})
+                if z: return [(z,C,dict(asu),dict(der))]
+                u=list(dict.fromkeys(unk))
+                if not u or any(len(sgs(f))==2 for f in u): break
+    if prof>=9: return [('FALLA',dict(asu))]
+    dos={f for v in V for f in v[5] if len(sgs(f))==2}
+    if not dos:   # no hay factor que cambie de signo: divide por un binomio l^a - l^b que parta bien las muestras
+        W=[b for b in BIN+propios(k) if b not in asu and sg_irr(b,k) is None and len(sgs(b))==2]
+        if not W: return [('SINDIVISION',dict(asu),V[0][5])]
+        W.sort(key=lambda b:(abs(sum(val(b,l)>0 for l in ls)-len(ls)/2)+rng.random()*8+2*gr(b)[0])); dos={W[0]}
+    pes=Counter(f for v in V for f in v[5] if f in dos); f=min(dos,key=lambda f:(gr(f)[0],-pes[f],gr(f)[1],f)); o=[]
+    for q in (1,-1):
+        o+=caso2(red,k,{**asu,f:q},rng,prof+1,der)
+        if o[-1][0] not in ('inf','ok'): return o
+    return o
+if os.environ.get("DIFICIL"): nb.caso=caso2; nb.Red=RedC
 def alarma(*a): raise TimeoutError
 if __name__=="__main__":
     signal.signal(signal.SIGALRM,alarma)
@@ -85,10 +188,12 @@ if __name__=="__main__":
             if i in hechos or i not in L: continue
             if time.time()-t0>T: break
             assert all(any(D[r][e] for r in L[i]) for e in range(3)),"una especie no cambia: el certificado sería vacío; ver redes4_planas.py"
-            t1=time.time(); signal.setitimer(signal.ITIMER_REAL,TR)
-            try: r,c=nb.atomo(L[i],rng,TR)
-            except TimeoutError: r,c=False,"tiempo"
-            finally: signal.setitimer(signal.ITIMER_REAL,0)
+            t1=time.time(); signal.setitimer(signal.ITIMER_REAL,TR,1)   # se repite: una excepción puede perderse dentro de una llamada en C
+            try:
+                r,c=nb.atomo(L[i],rng,TR)
+                if r: c=forma(i,[(n,k,[[z,C,list(a.items()),d] for z,C,a,d in o]) for n,k,o in c])
+            except (TimeoutError,AssertionError) as e: r,c=False,"tiempo" if isinstance(e,TimeoutError) else "signo deducido sin prueba"
+            finally: signal.signal(signal.SIGALRM,signal.SIG_IGN); signal.setitimer(signal.ITIMER_REAL,0); signal.signal(signal.SIGALRM,alarma)
             print(i,"certificado" if r else "NO "+str(c)[:150],"%.1f s"%(time.time()-t1),flush=True)
-            if r: out.write(forma(i,[(n,k,[[z,C,list(a.items()),d] for z,C,a,d in o]) for n,k,o in c])+"\n"); out.flush()
+            if r: out.write(c+"\n"); out.flush()
             nb.FAC.clear() if len(nb.FAC)>200000 else None; nb.LPC.clear()
