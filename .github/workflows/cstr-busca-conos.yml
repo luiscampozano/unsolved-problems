@@ -1,0 +1,37 @@
+# Búsqueda de los certificados por conos que faltan en las redes difíciles de cuatro reacciones. No comprueba nada: eso lo hace scripts/verifica_conos4.py.
+# Se lanza solo al cambiar catalog/pasadas_conos.txt. Ocho máquinas como máximo.
+name: cstr-busca-conos
+on:
+  push:
+    branches: ['claude/cstr-tres-especies-biestabilidad']
+    paths: ['problems/cstr-three-species-directed/catalog/pasadas_conos.txt']
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: problems/cstr-three-species-directed
+jobs:
+  busca:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        p: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q -r requirements.txt && g++ -O3 -march=native -shared -fPIC -o /tmp/candidatos.so src/candidatos.cpp
+      - name: pasadas
+        run: |
+          export PYTHONPATH=scripts OPENBLAS_NUM_THREADS=1 DIFICIL=1 CANDIDATOS=/tmp/candidatos.so PARTE=${{ matrix.p }}/8
+          cut -d' ' -f1 catalog/no_decididas4.txt > /tmp/ids.txt; gunzip -c catalog/conos4_parciales.jsonl.gz > conos.jsonl
+          grep -v '^#' catalog/pasadas_conos.txt | while read d peso tlp seg sem; do
+            [ $SECONDS -gt 3900 ] && break
+            DELTA=${d#0} PESO=$peso TLP=$tlp timeout $((4200-SECONDS)) python3 scripts/conos_dificiles.py /tmp/ids.txt conos.jsonl $seg $sem 4 </dev/null || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'conos-${{ matrix.p }}', path: problems/cstr-three-species-directed/conos.jsonl, retention-days: 3}
