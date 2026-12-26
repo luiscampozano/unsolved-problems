@@ -18,14 +18,16 @@ espera() { local out; out="$(python3 "$1" ${ARGS:-})" || { echo "$out"; falla "$
 if [ "$modo" != lean ]; then
   paso "1. Los generadores reproducen los archivos subidos"
   tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-  cp -r lean/CSTR3 lean/CSTR3.lean paper/tab22.tex paper/app_atoms.tex "$tmp/"
+  cp -r lean/CSTR3 lean/CSTR3.lean paper/tab22.tex paper/app_atoms.tex paper-biestabilidad/app_min.tex paper-biestabilidad/app_medio.tex paper-biestabilidad/tab_medio.tex "$tmp/"
   g++ -O3 -std=c++17 -pthread -o "$tmp/arbol" src/arbol.cpp
   "$tmp/arbol" catalog/atomos.txt catalog/pesos.txt "$tmp/arbol_s" >/dev/null || falla "arbol"
   python3 scripts/lean_datos.py "$tmp/arbol_s" >/dev/null; python3 scripts/lean_biest.py >/dev/null; python3 scripts/tablas.py >/dev/null
   PYTHONPATH=scripts python3 scripts/lean_conos.py >/dev/null; python3 scripts/lean_regiones.py >/dev/null
   PYTHONPATH=scripts python3 scripts/lean_tres.py >/dev/null; PYTHONPATH=scripts python3 scripts/lean_cuatro.py >/dev/null
+  PYTHONPATH=scripts python3 scripts/lean_medio.py >/dev/null; PYTHONPATH=scripts python3 scripts/lean_polinomio.py >/dev/null; python3 scripts/paper_biestabilidad.py >/dev/null
   diff -r "$tmp/CSTR3" lean/CSTR3 && diff "$tmp/CSTR3.lean" lean/CSTR3.lean || falla "un generador cambió los archivos de Lean"
   for a in tab22 app_atoms; do diff "$tmp/$a.tex" "paper/$a.tex" || falla "cambió la tabla $a del paper"; done
+  for a in app_min app_medio tab_medio; do diff "$tmp/$a.tex" "paper-biestabilidad/$a.tex" || falla "cambió $a del paper de biestabilidad"; done
   echo "  ok: sin diferencias"
   paso "2. Comprobador independiente (no usa los demás programas)"
   espera scripts/verifica.py "RESULTADO: todo correcto"
@@ -51,6 +53,7 @@ if [ "$modo" != lean ]; then
   ARGS=comprueba espera scripts/polinomio4.py "mal: [] | biestables entre ellas: 0"
   ARGS="4 catalog/conos4.jsonl.gz" espera scripts/verifica_conos4.py "mal: []"
   ARGS="catalog/medio4.jsonl.gz catalog/redes_medio4.txt" espera scripts/verifica_medio.py "redes pedidas 67 | probadas 67 | faltan 0"
+  ARGS="catalog/medio4_muestra.jsonl.gz" espera scripts/verifica_medio.py "correctas 2232 | mal 0 | redes completas (24 celdas) 93 de 93"
   ARGS="testigos" espera scripts/control_medio.py "entran: 7172 | salen: 7004 | descartados: 168"
   ARGS="rechazo catalog/medio4.jsonl.gz" espera scripts/control_medio.py "alteraciones que debían rechazarse y no: 0"
   ARGS="" espera scripts/cuentas4.py "= 6921 (total exacto)"

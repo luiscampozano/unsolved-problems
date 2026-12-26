@@ -7,3 +7,8 @@ paper/main.pdf
 paper/main_es.pdf
 paper/*.toc
 reproducir.tmp/
+paper-biestabilidad/*.aux
+paper-biestabilidad/*.log
+paper-biestabilidad/*.out
+paper-biestabilidad/main.pdf
+paper-biestabilidad/main_es.pdf

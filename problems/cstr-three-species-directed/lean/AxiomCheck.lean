@@ -70,3 +70,8 @@ run_cmd do
 #print axioms CSTR3.min4_count
 #print axioms CSTR3.min4_minimal
 #print axioms CSTR3.min4_distinct
+#print axioms CSTR3.mid4_count
+#print axioms CSTR3.not_bistable_mid4
+#print axioms CSTR3.poly4_count
+#print axioms CSTR3.not_bistable_poly4
+#print axioms CSTR3.Mid.not_bistable_mid

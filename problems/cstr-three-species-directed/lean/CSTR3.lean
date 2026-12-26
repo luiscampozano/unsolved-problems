@@ -7,3 +7,5 @@ import CSTR3.NoBistAll
 import CSTR3.TwoIff
 import CSTR3.Three
 import CSTR3.Four
+import CSTR3.NoFour
+import CSTR3.NoPoly

@@ -357,5 +357,5 @@ theorem MS.mono {N N' : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (hs : N ⊆ N') (h
 
 end CSTR3
 """)
-open("lean/CSTR3.lean","w").write("import CSTR3.Main\nimport CSTR3.Min\nimport CSTR3.BistData\nimport CSTR3.Meaning\nimport CSTR3.NoBistAtoms\nimport CSTR3.NoBistAll\nimport CSTR3.TwoIff\nimport CSTR3.Three\nimport CSTR3.Four\n")
+open("lean/CSTR3.lean","w").write("import CSTR3.Main\nimport CSTR3.Min\nimport CSTR3.BistData\nimport CSTR3.Meaning\nimport CSTR3.NoBistAtoms\nimport CSTR3.NoBistAll\nimport CSTR3.TwoIff\nimport CSTR3.Three\nimport CSTR3.Four\nimport CSTR3.NoFour\nimport CSTR3.NoPoly\n")
 print("k máx",mxk)

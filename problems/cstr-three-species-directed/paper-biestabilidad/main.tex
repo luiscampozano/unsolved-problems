@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{needspace}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1 {⊂}{{$\subset$}}1 {⊆}{{$\subseteq$}}1 {≤}{{$\leq$}}1 {¬}{{$\neg$}}1 {∑}{{$\sum$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{computation}[theorem]{Computed result}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems}, folder \texttt{problems/cstr-three-species-directed}}
+\newcommand{\at}[2]{\par\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{#1}$#2$}
+\newcommand{\grupo}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\grupodos}{\grupo{Two reactions (10; all are atoms)}}
+\newcommand{\grupoatomos}{\grupo{Three reactions, atoms (78)}}
+\newcommand{\gruponuevas}{\grupo{Three reactions, not atoms (173)}}
+
+\title{Bistability of fully open\\ bimolecular networks on three species:\\ the minimal networks with three and four reactions}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{26 December 2026\\[2pt] DOI: pending}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Which reaction networks, in a continuous-flow stirred-tank reactor in which every species flows in and out, can have two stable operating states with the same valves and the same feed? We study bimolecular networks on three species with mass-action kinetics and look for the \emph{minimal} ones: the bistable networks that stop being bistable when any reaction is removed. With at most three reactions the answer is a theorem in Lean~4: a network is bistable if and only if it contains, up to a permutation of the species, one of 261 networks, 10 with two reactions and 251 with three. With four reactions there are 6\,921 minimal networks. That these 6\,921 are bistable, minimal and pairwise different is proved in Lean; that there are no others is a computation in exact arithmetic, checked by programs other than those that produced it, and only part of it is in Lean. Two tools make the result possible. The first allows us to assume that the two states differ in all three concentrations, except in one case that reduces to two species. The second is a midpoint criterion, based on the fact that the Jacobian of a bimolecular network is affine, which settled the last 67 networks; it is proved in Lean, and so is its application to those 67. With five reactions the list remains open, and a random sample indicates that it is long.
+\end{abstract}
+
+\section{Introduction}
+
+A continuous-flow stirred-tank reactor (CSTR) is \emph{bistable} when, with the same rate constants, the same feed and the same outflows, it has two positive and stable steady states. In a plant this means that the operating point that is reached depends on the start-up, and that a large disturbance can move the reactor from one state to the other.
+
+A weaker question is whether there are two steady states, without asking them to be stable (\emph{multistationarity}). Joshi and Shiu proposed to study it through the minimal multistationary networks, the \emph{atoms} \cite{JoshiShiuAtoms,JoshiOne,JoshiShiuSurvey}. In earlier work we showed that, with at most two molecules on each side of a reaction, there are 16 atoms on two species \cite{CampozanoTwo} and 1\,292 on three, of which 352 are bistable \cite{CampozanoMulti}. This does not settle bistability: a network can have several states because of an atom that is not bistable, and become bistable when a reaction is added. Such a network is minimal bistable and is not an atom.
+
+On two species the complete list has 162 networks, with three, four or five reactions \cite{CampozanoBist}. Here we treat three species.
+
+\paragraph{Results.}
+\begin{itemize}[leftmargin=*]
+\item A network of the class with at most three reactions is bistable if and only if it contains one of 261 minimal networks, 10 with two reactions and 251 with three (Theorem~\ref{thm:three}, in Lean). The list is in Appendix~\ref{app:min}.
+\item There are at least 6\,921 minimal bistable networks with four reactions (Theorem~\ref{thm:four}, in Lean), and they are all of them (Result~\ref{comp:four}, computed). Of these, 154 are atoms and 6\,767 are not.
+\item If a network has two states whose Jacobians have negative determinant, then, for other constants, it also has two such states that differ in all three species, or that agree only in one autonomous species (Theorem~\ref{thm:unco}, in Lean).
+\item A midpoint criterion to exclude bistability in bimolecular networks on three species (Theorem~\ref{thm:mid}, in Lean).
+\end{itemize}
+
+\paragraph{What is new and what is not.} The atoms are not new, nor is the fact that adding reactions with small constants preserves stable states \cite{BanajiPantea}, nor the identity $f(y)-f(x)=J(\tfrac{x+y}2)(y-x)$ for quadratic fields, which is the starting point of the midpoint criterion and which we already used in \cite{CampozanoMulti}. The closest work we know of is that of Peng \cite{Peng}, who classified bistability on two species, with up to three reactions and without the complex $0$: 27 of 681 networks, the same ones with equal and with independent outflows. Wilhelm \cite{Wilhelm} described a very small bistable system. Tang and Zhang \cite{TangZhang} found the minimal networks with two stable states when all coefficients are 0 or 1, which is a different class. In \cite{CampozanoMulti} the number 251 appeared as a computation; here it is a theorem. What is added is that theorem, the list with four reactions, Theorem~\ref{thm:unco} with a proof that does not use the implicit function theorem, and the midpoint criterion with its exact certificates. In a limited literature search we did not find these lists; a closely related manuscript on planar networks \cite{Lixiviant} could not be read. A search without results does not prove that nobody has done it.
+
+\paragraph{Three levels of certainty.} \emph{Proved} means here a theorem of Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}, without \lean{sorry} or \lean{native\_decide}, that depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; the name of the theorem is given in parentheses. \emph{Computed} means that it was obtained by programs in exact arithmetic and is not in Lean. \emph{Conjectured} is what the data only suggest; it appears only in Section~\ref{sec:five}.
+
+\section{Setting}\label{sec:setting}
+
+With three species $A$, $B$, $C$ and at most two molecules on each side there are ten complexes: $0$, $A$, $B$, $C$, $2A$, $2B$, $2C$, $A+B$, $A+C$ and $B+C$. The inflows $0\to A,B,C$ and the outflows $A,B,C\to0$ are always present and are not counted. This leaves 84 directed reactions, and a \emph{network} is a set of them. For reactions $a_r\to b_r$ with constants $k_r>0$, inflows $u_i>0$, outflow rates $d_i>0$ and $\delta_r=b_r-a_r$,
+\begin{equation}\label{eq:field}
+\dot x_i=u_i-d_ix_i+f_i(x),\qquad f_i(x)=\sum_r k_r\,\delta_{r,i}\,x^{a_r},\qquad x\in\R^3_{>0}.
+\end{equation}
+The $u_i$ and $d_i$ are independent. We write $J=\partial f/\partial x$ and $D=\operatorname{diag}(d)$; the Jacobian of the system is $J-D$.
+
+\begin{definition}
+A steady state is \emph{stable} if all eigenvalues of $J-D$ have negative real part. A network is \emph{bistable} if for some positive constants it has two distinct positive stable steady states. It is \emph{minimal bistable} if it is bistable and no proper subnetwork (a proper subset of its reactions) is.
+\end{definition}
+
+Everything is counted up to a permutation of the species. On three species a stable state has $\det(J-D)<0$. This is the only consequence of stability that is used to exclude networks.
+
+\section{Results}\label{sec:results}
+
+\begin{theorem}[\lean{bistable\_three\_iff}]\label{thm:three}
+A network of the class with at most three reactions is bistable if and only if it contains, up to a permutation of the species, one of the 261 networks of Appendix~\ref{app:min}.
+\end{theorem}
+
+\begin{theorem}[\lean{minimal\_three\_iff}, \lean{min3\_count}, \lean{min3\_distinct}]\label{thm:minthree}
+The minimal bistable networks with three reactions are exactly the 251 of Appendix~\ref{app:min} and their permutations: 78 atoms and 173 that are not atoms. No two of them are equivalent.
+\end{theorem}
+
+\begin{theorem}[\lean{min4\_count}, \lean{min4\_minimal}, \lean{min4\_distinct}]\label{thm:four}
+There are 6\,921 pairwise inequivalent networks with four reactions that are minimal bistable.
+\end{theorem}
+
+\begin{computation}\label{comp:four}
+There are no others: every minimal bistable network with four reactions is, up to a permutation, one of those 6\,921.
+\end{computation}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reactions & 2 & 3 & 4\\
+\midrule
+Minimal bistable & 10 & 251 & 6\,921\\
+\quad atoms & 10 & 78 & 154\\
+\quad not atoms & 0 & 173 & 6\,767\\
+\addlinespace
+\quad use only two species & 0 & 44 & 100\\
+\quad use all three & 10 & 207 & 6\,821\\
+\bottomrule
+\end{tabular}
+\caption{Minimal bistable networks on three species. The first three rows are in Lean, except that the list with four reactions is complete, which is computed; the split by species is computed. The 44 and the 100 that use two species are those of \cite{CampozanoBist}, one by one.}
+\label{tab:min}
+\end{table}
+
+Table~\ref{tab:min} summarizes the numbers. The list with four reactions does not fit in an appendix: it is in Lean (\lean{Four.lean}) and, with the constants and the states of each network that is not an atom, in \texttt{catalog/biestables4.txt}.
+
+\paragraph{Example.} The network
+\[A\to A+B;\quad B\to A+C;\quad 2A\to C;\quad 2C\to B+C\]
+is minimal bistable. With $k=(\tfrac{23}{10},3,\tfrac15,\tfrac{11}5)$, $u=(\tfrac1{25},\tfrac{13}{74},\tfrac15)$ and $d=(\tfrac{66}{25},\tfrac{62}{37},\tfrac65)$, the states $(1,1,1)$ and $(\tfrac72,\tfrac{47}{10},\tfrac52)$ are steady and stable. In the first one, the balance of $A$ is $\tfrac1{25}-\tfrac{66}{25}+3-\tfrac25=0$ and that of $C$ is $\tfrac15-\tfrac65+3+\tfrac15-\tfrac{11}5=0$.
+
+\section{Witnesses, inheritance and coincidences}\label{sec:tools}
+
+\paragraph{Witnesses.} Each bistable network has a witness in rational numbers: positive constants and two states. Lean checks the six balances and the Routh--Hurwitz inequalities at both states, and proves that they imply stability (\lean{bistable\_of\_w3}). The minimality of a network with four reactions is checked with Theorem~\ref{thm:three}: it is enough that it contains none of the 261.
+
+\begin{proposition}[\lean{SB.mono}]\label{prop:her}
+If a network has, for some constants, two stable states that differ in all three species, then every network of the class that contains it is bistable.
+\end{proposition}
+
+\begin{proof}
+Let $x$ and $y$ be the states. Keep them fixed, give a small constant to each new reaction and solve the two balances of each species for $d_i$ and $u_i$, which is possible because $x_i\neq y_i$. The values change little, so they remain positive, and the Routh--Hurwitz inequalities are strict.
+\end{proof}
+
+The 10 networks with two reactions have witnesses of this kind, and therefore every network that contains one of them is bistable (\lean{bistable\_of\_min2}). Inheritance without this condition is also known \cite{BanajiPantea}, but we neither need it nor prove it in Lean.
+
+\paragraph{Two states that agree in a species.} To exclude a network it is convenient to assume that the two states differ in every species. A species $e$ is \emph{autonomous} if every reaction that changes it has a reactant made of $e$ alone (or empty). Then its concentration does not depend on the others.
+
+\begin{theorem}[\lean{uncoincide}]\label{thm:unco}
+Suppose that a network of the class has, for some positive constants, two distinct positive steady states with $\det(J-D)<0$ at both. Then, for some positive constants, it has two steady states with $\det(J-D)<0$ that differ in all three species, or that agree in exactly one species, which is autonomous.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+Change units so that the first state is $(1,1,1)$; the second one is $\lambda$. Move the second state, $\lambda+tv$, and the constants, $k+t\kappa$, at the same time, and solve for $d_i=A_i/(\lambda_i-1)$, where $A_i=f_i(\lambda)-f_i(1,1,1)$. If $\lambda_e=1$ this is $0/0$, but as $t\to0$ the quotient tends to $A_e'(0)/v_e$, and it is enough to choose $\kappa$ and $v$ so that this limit is the original $d_e$. The determinants are continuous and stay negative. It remains to see that the choice is always possible. With a single coincidence, the linear system for $v$ and $\kappa$ has a solution with $v_e\neq0$ unless no reaction that changes $e$ sees the other species, that is, unless $e$ is autonomous. With two coincidences the same is done in two steps, separating cases according to which reactions see the third species. The implicit function theorem is not needed.
+\end{proof}
+
+This theorem replaces Lemma~14 of \cite{CampozanoMulti}, whose proof was not in Lean. If the two states agree only in an autonomous species, its concentration is absorbed into the constants and the other two form a network on two species, which is looked up in the catalogue of \cite{CampozanoBist}.
+
+\section{Three reactions}\label{sec:three}
+
+A bistable network is multistationary, so it contains one of the 1\,292 atoms \cite{CampozanoMulti}. For the atoms it is known which ones are bistable. The networks with three reactions that contain a non-bistable atom with two reactions, are not atoms and contain none of the 10 bistable networks with two reactions are 892. They split as follows:
+\begin{itemize}[leftmargin=*]
+\item 173 are bistable, with a witness;
+\item 414 have a single reactant with two molecules, and then they cannot be bistable (\cite{CampozanoMulti}, \lean{not\_bistable\_of\_one\_source});
+\item 243 are excluded with certificates on cones, explained in Section~\ref{sec:cones} (\lean{not\_bistable\_notC});
+\item 36 are of the form $A\to2A$, $A+B\to P$ and one reaction with reactant $2B$ or $B+C$; the balances reduce to a cubic polynomial in one concentration (\lean{not\_bistable\_notK});
+\item 26 use only two species (\lean{not\_bistable\_notF}).
+\end{itemize}
+All of this is in Lean, including the table that assigns each network to its group (\lean{tab\_ok}), and it gives Theorem~\ref{thm:three}.
+
+\section{Four reactions}\label{sec:four}
+
+\subsection{The networks to be examined}
+
+There are 322\,854 networks with four reactions up to a permutation. Table~\ref{tab:bal} says what happens to each of them. The first four exclusions use results that are in Lean for any network (the classification of the atoms, the bistability of the atoms, Theorem~\ref{thm:three} and the criterion of a single reactant with two molecules); the count is made by a program.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Group & Networks\\
+\midrule
+Networks with four reactions & 322\,854\\
+\quad without atoms: at most one steady state & 235\,482\\
+\quad atoms with four reactions (already decided: 154 bistable) & 515\\
+\quad with a bistable subnetwork of two or three reactions: not minimal & 47\,765\\
+\quad with a single reactant with two molecules: not bistable & 12\,368\\
+\addlinespace
+To be examined & 26\,724\\
+\quad bistable, with an exact witness (Lean) & 6\,767\\
+\quad not bistable, by cones (Section~\ref{sec:cones}) & 18\,616\\
+\quad not bistable, one species does not change: two-species catalogue & 1\,220\\
+\quad not bistable, by the polynomial in one concentration & 54\\
+\quad not bistable, by the midpoint (Section~\ref{sec:mid}, Lean) & 67\\
+\quad undecided & 0\\
+\bottomrule
+\end{tabular}
+\caption{Balance of the networks with four reactions, up to a permutation.}
+\label{tab:bal}
+\end{table}
+
+\subsection{Certificates on cones}\label{sec:cones}
+
+Take the first state as the unit, $x=(1,1,1)$, $y=\lambda$, and assume $\lambda_i\neq1$ for all $i$ (Theorem~\ref{thm:unco}). For fixed $\lambda$, $d_i$ and $u_i$ are linear functions of $k$, and the conditions $k_r>0$, $d_i>0$, $u_i>0$ define a cone in the space of the $k$. On it one tries to prove
+\begin{equation}\label{eq:pq}
+P\,\det(J(x)-D)+Q\,\det(J(y)-D)\ \ge\ 0,
+\end{equation}
+with $P,Q\ge0$ and not both zero, which contradicts that both determinants are negative. The space of the $\lambda$ is divided into open cones according to the order of the ten monomials; on each of them, the signs of all the coefficients involved are decided exactly, by writing them as polynomials whose coefficients have the same sign. With three reactions $P=Q=1$ was enough. With four, three more kinds of weights are needed: monomials $\lambda^e$; the quantity $W_i(z)=(u_i+g_i(z))/z_i$, where $g_i$ is the production of $i$ by the reactions whose reactant does not contain it, evaluated crosswise, $P=W_i(y)\lambda^e$ and $Q=W_i(x)$; and $2\times2$ determinants of fixed sign that come from solving two of the balances.
+
+This excludes 18\,616 networks. A program that shares no code with the search checks each certificate on each cone with integers.
+
+\subsection{The polynomial in one concentration}
+
+If all the reactants with two molecules contain the same species, say $A$, then for a fixed concentration $a$ of it the balances are linear in the other two: $G(a)(1,b,c)^T=0$. Let $p(a)=\det G(a)$. At a steady state $p(a)=0$ and $p'(a)=\pm\det(J-D)$, with a fixed sign, and if the determinant is not zero there is only one state with that value of $a$. Two stable states would give two positive roots where $p'$ has the same sign, and between them a third one. By Descartes' rule of signs, $p$ would need three sign changes. For 54 networks that were not excluded by cones, the coefficients of $p$ cannot have them: their signs are fixed or there is an exact identity that excludes each pattern. This is a computation; the general argument is not in Lean.
+
+\section{The midpoint criterion}\label{sec:mid}
+
+The previous methods left 67 networks undecided. This criterion settled all of them.
+
+\subsection{The criterion}
+
+Let $x\neq y$ be two steady states that differ in all three species. Change units so that the midpoint $\tfrac{x+y}2$ is $(1,1,1)$, and write $y=\mathbf 1+w$, $x=\mathbf 1-w$. As the concentrations are positive, $0<|w_i|<1$. Let
+\[ J=J(\mathbf 1),\qquad N_{ij}=J_{ij}(\mathbf 1+w)-J_{ij}(\mathbf 1),\qquad A_i=(Jw)_i,\qquad \sigma=\operatorname{sign}(w_1w_2w_3). \]
+All reactions have reactants with at most two molecules, so $J(x)$ is an affine function of $x$. Hence $N$ is linear in $w$ and $J(\mathbf 1\pm w)=J\pm N$.
+
+\begin{lemma}\label{lem:mid}
+$A_i=d_iw_i$ for each $i$. Consequently, $(J-D)w=0$ and $\det(J-D)=0$.
+\end{lemma}
+
+\begin{proof}
+The difference of the two balances of species $i$ is $f_i(y)-f_i(x)=d_i(y_i-x_i)=2d_iw_i$. As $f_i$ is quadratic, $f(y)-f(x)=J(\tfrac{x+y}2)(y-x)=2Jw$.
+\end{proof}
+
+Let $M^0$ be the matrix $J-D$ with row $i$ multiplied by $w_i$. By the lemma, $M^0_{ij}=w_iJ_{ij}$ if $i\neq j$ and $M^0_{ii}=w_iJ_{ii}-A_i$, so the $d_i$ disappear. Let $M^1$ be the matrix with entries $w_iN_{ij}$. Expanding the determinant by rows,
+\begin{equation}\label{eq:mid}
+w_1w_2w_3\,\det\bigl(J(\mathbf 1\pm w)-D\bigr)=\det(M^0\pm M^1)=S\pm R,
+\end{equation}
+where $S$ is the sum of the three determinants that take one row from $M^0$ and two from $M^1$, and $R$ is the sum of those that take an odd number of rows from $M^1$. The term without rows from $M^1$ is $\det M^0=0$. Both $S$ and $R$ are polynomials in $w$ and cubic forms in $k$, and they contain neither $d$ nor $u$.
+
+\begin{theorem}[\lean{adm\_of\_sts}]\label{thm:crit}
+If $\det(J-D)<0$ at both states, then $\sigma S<0$ and, for each species $m$, $\sigma\,(S\pm|w_m|R)<0$. Moreover $k_r>0$ and, for each $i$,
+\begin{equation}\label{eq:adm}
+\operatorname{sign}(w_i)\,A_i>0,\qquad \operatorname{sign}(w_i)\,\bigl(2A_i-w_i(2f_i(\mathbf 1)+Q_i)\bigr)>0,
+\end{equation}
+where $Q_i=(Nw)_i$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:mid}, $\sigma(S+R)<0$ and $\sigma(S-R)<0$. Half the sum gives $\sigma S<0$, and $\sigma(S\pm|w_m|R)$ is a combination of the two with weights $(1\pm|w_m|)/2$, positive because $|w_m|<1$. The first part of \eqref{eq:adm} is $d_i|w_i|>0$. For the second, $f_i(\mathbf 1\pm w)=f_i(\mathbf 1)\pm A_i+\tfrac12Q_i$; the sum of the two balances gives $u_i=d_i-f_i(\mathbf 1)-\tfrac12Q_i$, and $2u_i>0$ is multiplied by $|w_i|$.
+\end{proof}
+
+The network is excluded if the inequalities \eqref{eq:adm}, which are linear in $k$, are incompatible with $\sigma S<0$ (or with $\sigma(S\pm|w_m|R)<0$ together). There is no need to solve the balances or to know the states.
+
+\subsection{An example}
+
+Consider the network $A\to B+C$, $A+B\to2B$, $2B\to2A$, $2C\to A$, with constants $k_1,\dots,k_4$, and let $w=(a,b,c)$. With $p=k_1a+k_2(a+b)-4k_3b$,
+\begin{gather*}
+A_1=2k_4c-p,\qquad A_2=p,\qquad A_3=k_1a-4k_4c,\\
+S=2bc^2k_4\bigl[(4k_3b-k_2a)(k_1a+2p-4k_4c)-2k_2a\,p\bigr].
+\end{gather*}
+Exchanging $x$ and $y$ we may assume $a>0$.
+\begin{itemize}[leftmargin=*]
+\item If $c<0$, \eqref{eq:adm} asks for $A_3<0$, that is, $k_1a<4k_4c<0$, which is impossible.
+\item If $c>0$ and $b<0$, the second inequality of \eqref{eq:adm} for $B$ asks that $k_1(a-b)+(1-b^2)(k_2a-2k_3b)$ be negative, and all its terms are positive.
+\item If $b,c>0$, the same inequality for $C$ is $k_1(a-c)>2k_4c(1-c^2)$, so $c<a$. From $A_1>0$ and $A_3>0$ we get $2p<4k_4c<k_1a$, which reads $8k_3b>k_1a+2k_2(a+b)$. If $a\le b$, the inequality for $B$, $k_1(a-b)+(1-b^2)(k_2a-2k_3b)>0$, would require $k_2a>2k_3b$, and then $4k_2a>8k_3b>2k_2(a+b)$, that is, $a>b$. So $b<a$ in any case.
+\end{itemize}
+The cases $c<b<a$ and $b<c<a$ remain. In them, identities like the one of the next section prove $S\ge0$ (in the first one, after splitting by the sign of one $Q_i$), and the network is not bistable. The program does all of the above by itself as well: the impossible regions appear as short certificates.
+
+\subsection{Certificates}
+
+Up to exchanging $x$ and $y$, there are four combinations of signs of $w$ and, for each of them, six orders of $|w_1|,|w_2|,|w_3|$: 24 cells per network. On each cell we write
+\[ (|w_1|,|w_2|,|w_3|)=t_0V_0+t_1V_1+t_2V_2,\qquad L\,w_m^2=\frac{\alpha+\beta T}{1+T},\qquad t_0,t_1,t_2,T>0, \]
+with integer vectors $V_h$, $m$ the species with the largest $|w_i|$ and, at the start, $L=1$, $\alpha=0$, $\beta=1$. The second equality records that $|w_m|<1$ and separates the size of $w$ from its direction. A \emph{certificate} is an identity with integer coefficients
+\begin{equation}\label{eq:cert}
+h\cdot\sigma S=\sum_j c_j\,\mu_j\,H_{j1}H_{j2}H_{j3}+R_0,
+\end{equation}
+where each $H$ is one of the ten linear forms in $k$ that are positive by Theorem~\ref{thm:crit}, written in the variables $t,T,k$ and without denominators; $\mu_j$ is a monomial in $t,T$; $c_j>0$; and $h$ and $R_0$ are polynomials with nonnegative coefficients, $h\neq0$. Then $\sigma S\ge0$ on the cell, against Theorem~\ref{thm:crit}. If needed, the left-hand side is $h_+\sigma(S+|w_m|R)+h_-\sigma(S-|w_m|R)$.
+
+When no identity is found, the cell is split: at the middle of an edge of the triangle of the $V_h$, at the middle of the interval of $Lw_m^2$, or by the sign of $Q_i$, which then gives one more form. The points on the boundaries are not lost: all the inequalities of Theorem~\ref{thm:crit} are strict, so they also hold at a nearby point off the boundary (\lean{Adm.near}). When splitting by the sign of $Q_i$ both parts are closed and nothing has to be moved.
+
+\begin{theorem}[\lean{not\_bistable\_mid}, \lean{not\_bistable\_mid4}]\label{thm:mid}
+If a network with four reactions has no autonomous species and each of its 24 cells has a tree of certificates, then it is not bistable. In particular, none of the 67 networks of Appendix~\ref{app:medio} is.
+\end{theorem}
+
+\begin{proof}
+If it were bistable, by Theorem~\ref{thm:unco} it would have two states with negative determinant that differ in all three species. By Theorem~\ref{thm:crit}, a point of some cell satisfies all the strict inequalities; moving it a little, the three $|w_i|$ are different and the point is in the interior of a cell and of one of its parts. The certificate of that part gives the contradiction.
+\end{proof}
+
+For the 67 networks there are 1\,608 cells and 1\,736 identities, with 110\,751 products. The identities were searched for by linear programming in machine numbers \cite{HiGHS}, turned into integers and checked exactly twice: by a program that rebuilds $S$, $R$ and the forms from the definition, and in Lean, whose kernel evaluates both sides. Table~\ref{tab:medio} shows the reactants of the 67.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Reactants & Networks\\
+\midrule
+\input{tab_medio.tex}
+\end{tabular}
+\caption{The 67 networks settled by the midpoint criterion, by their four reactants.}
+\label{tab:medio}
+\end{table}
+
+\paragraph{Scope.} The criterion is sufficient, not necessary. In a test with 200 non-bistable networks chosen at random among those already excluded by cones, the 24 certificates were found for 106. Of these, 13 have an autonomous species and the criterion cannot be applied to them without treating the case of a coincidence separately; the other 93 are proved in two different ways. It works only with reactants of at most two molecules: with three, $J$ is no longer affine.
+
+\section{What was checked and how}\label{sec:checks}
+
+\paragraph{Lean.} The main statements are
+\begin{lstlisting}
+theorem bistable_three_iff {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (hc : N.card ≤ 3) :
+    Bistable N ↔ ∃ L ∈ min2 ++ min3, ∃ s : Equiv.Perm (Fin 3), (netL L).image (pmr s) ⊆ N
+theorem min4_minimal : ∀ L ∈ min4, (netL L).card = 4 ∧ Bistable (netL L) ∧
+    ∀ N' ⊂ netL L, ¬ Bistable N'
+theorem not_bistable_mid4 : ∀ L ∈ mid4, ∀ s : Equiv.Perm (Fin 3),
+    ¬ Bistable ((netL L).image (pmr s))
+\end{lstlisting}
+A file goes through the constants of the development and fails if a non-standard axiom appears, and a second pass of the kernel reviews all the modules.
+
+\paragraph{What Result~\ref{comp:four} depends on.} On four pieces that are not in Lean: the enumeration of the 26\,724 networks; the verifier of the certificates on cones (18\,616 networks); the argument of the polynomial (54); and the reduction to the two-species catalogue of the networks in which one species does not change (1\,220). The catalogue itself is in Lean \cite{CampozanoBist}. An error in any of them could hide minimal networks; it cannot add false ones.
+
+\paragraph{Controls.}
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item In a blind test, the search for witnesses found 172 of the 173 new networks with three reactions, 142 of the 154 bistable atoms with four and the 100 minimal networks with four reactions on two species. The 13 that were missed were left ``undecided'', not excluded, and a longer search found them. This is why ``not found'' never counts as ``not bistable''.
+\item In 18\,611 networks with a certificate on cones we searched for two states with negative determinant, exactly what the certificate forbids, and none appeared. With the same effort they appear in 398 of 400 networks known to be bistable.
+\item Of 7\,172 witnesses of bistable networks, 7\,004 differ in all three species and have no autonomous species; all 7\,004 satisfy exactly the inequalities of Theorem~\ref{thm:crit}. The search for identities failed, as it should, for 45 of 45 bistable networks.
+\item The verifiers reject certificates altered on purpose.
+\item Each program that transforms data prints how many networks go in, how many come out and why each group is discarded, and stops if the numbers do not match.
+\end{enumerate}
+
+\paragraph{Instructive errors.} A certificate on cones can hold without saying anything. If a species does not change in any reaction, its ratio $\lambda_i$ is always 1 and assuming $\lambda_i\neq1$ leaves an empty case; those networks are treated separately. Something similar happened with the midpoint: the first version of its verifier did not check that there were no autonomous species. There are none among the 67, but in the test with 200 networks the added check rejected the 13 mentioned above.
+
+\section{Five reactions or more}\label{sec:five}
+
+There are at least 110 minimal bistable networks with five reactions that are atoms \cite{CampozanoMulti}, and on two species there are 18 \cite{CampozanoBist}. To see whether there are many more, 36\,676 networks with five reactions were drawn at random. Of these, 3\,000 satisfy the conditions to be examined: they contain an atom, are not atoms, contain none of the bistable networks with two, three or four reactions, have at least two different reactants with two molecules and change all three species. For 180 of them an exact witness was found (computed; they are minimal because the list with four reactions is complete); the other 2\,820 were not decided.
+
+\emph{Conjecture:} there are many minimal bistable networks with five reactions besides the atoms, of the order of 25\,000 or more if the sample is representative. This is a rough estimate. With six reactions or more we prove nothing, and we do not know whether the size of the minimal networks is bounded, as that of the atoms is.
+
+\section{Discussion and limitations}
+\begin{itemize}[leftmargin=*]
+\item The result holds for three species, complexes with at most two molecules and all species with independent inflow and outflow. We do not study what happens if the outflows are equal.
+\item That the list with four reactions is complete is a computation. The certificates are exact and another program checks them, but not the kernel of Lean, except for those of the 67 midpoint networks. Moving the 18\,616 certificates on cones to Lean seems possible, because it was done for simpler ones with three reactions.
+\item Theorem~\ref{thm:three} decides any network with at most three reactions. With four, a network is bistable if it contains one of the 10 with two reactions (in Lean), or if it contains one of the 251 or is one of the 6\,921; the converse depends on Result~\ref{comp:four}, and that containing one of the 251 is enough uses the known inheritance \cite{BanajiPantea} when its witness has a coincidence.
+\item Bistable does not mean easy to observe. Some witnesses use very unequal constants, and we did not study the size of the regions of bistability.
+\item Confidence in what is proved rests on the kernel of Lean, on Mathlib and on the statements describing the intended networks.
+\item The claim of novelty rests on a limited literature search.
+\end{itemize}
+
+\section*{Contributions and use of AI}
+Luis Campozano conceived and directed the project, chose the problem and its scope, and set the verification standard and the working rules. The author is solely responsible for the content. Claude (Anthropic), used as an AI agent under the author's direction, wrote the search and verification programs, found the witnesses, the certificates and the midpoint criterion, wrote the Lean proofs and drafted this manuscript. The independent audit of this work is pending. No AI model is listed as an author, and a review by another model does not replace peer review.
+
+\section*{Data and code availability}
+The code, the catalogues, the certificates and the Lean sources are at \repo.
+
+\appendix
+\section{The 261 minimal bistable networks with two and three reactions}\label{app:min}
+Up to a permutation of $A$, $B$, $C$. The inflows and outflows of the three species are implicit. These are the lists \lean{min2} and \lean{min3} of Lean, written here by a program.
+\begin{multicols}{3}\scriptsize\raggedright\relpenalty=10000\binoppenalty=10000\medmuskip=1mu\thickmuskip=2mu
+\input{app_min.tex}
+\end{multicols}
+
+\section{The 67 networks excluded by the midpoint criterion}\label{app:medio}
+The number is that of \texttt{catalog/redes4.txt}. None of them is bistable (Theorem~\ref{thm:mid}).
+\begin{multicols}{2}\scriptsize\raggedright\relpenalty=10000\binoppenalty=10000\medmuskip=1mu\thickmuskip=2mu
+\input{app_medio.tex}
+\end{multicols}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{CampozanoTwo} L.~Campozano, Multiestacionariedad de las redes bimoleculares completamente abiertas con dos especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25511463.
+
+\bibitem{CampozanoBist} L.~Campozano, Bistability of fully open bimolecular networks on two species: a complete classification, verified in Lean~4, Zenodo (2026). doi:10.5281/zenodo.25630696.
+
+\bibitem{CampozanoMulti} L.~Campozano, Multistationarity of fully open bimolecular networks on three species: a complete classification, verified in Lean~4, Zenodo (2026). doi:10.5281/zenodo.25643868.
+
+\bibitem{HiGHS} Q.~Huangfu, J.~A.~J.~Hall, Parallelizing the dual revised simplex method, \emph{Math.\ Program.\ Comput.} 10 (2018) 119--142. doi:10.1007/s12532-017-0130-5.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219(12) (2013) 6931--6945. doi:10.1016/j.amc.2013.01.027.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{JoshiShiuSurvey} B.~Joshi, A.~Shiu, A survey of methods for deciding whether a reaction network is multistationary, \emph{Math.\ Model.\ Nat.\ Phenom.} 10(5) (2015) 47--67. doi:10.1051/mmnp/201510504.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Lixiviant} Lixiviant, Reaction-minimal cusps in planar bimolecular mass-action networks: an exhaustive certified classification, public manuscript, version 1.1 (2026). Cited after \cite{Peng}; not read.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangZhang} X.~Tang, J.~Zhang, The ubiquity of three steady states: minimal multistable zero-one reaction networks, arXiv:2608.01116 (2026).
+
+\bibitem{Wilhelm} T.~Wilhelm, The smallest chemical reaction system with bistability, \emph{BMC Syst.\ Biol.} 3 (2009) 90. doi:10.1186/1752-0509-3-90.
+
+\end{thebibliography}
+\end{document}

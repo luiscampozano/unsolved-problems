@@ -1,0 +1,387 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\setlocalecaption{spanish}{table}{Tabla}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{needspace}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,literate={ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {≠}{{$\neq$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {×}{{$\times$}}1 {⊂}{{$\subset$}}1 {⊆}{{$\subseteq$}}1 {≤}{{$\leq$}}1 {¬}{{$\neg$}}1 {∑}{{$\sum$}}1}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{computation}[theorem]{Resultado calculado}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/luiscampozano/unsolved-problems}, carpeta \texttt{problems/cstr-three-species-directed}}
+\newcommand{\at}[2]{\par\noindent\hangindent=3em\hangafter=1\makebox[3em][l]{#1}$#2$}
+\newcommand{\grupo}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\grupodos}{\grupo{Dos reacciones (10; las 10 son átomos)}}
+\newcommand{\grupoatomos}{\grupo{Tres reacciones, átomos (78)}}
+\newcommand{\gruponuevas}{\grupo{Tres reacciones, no átomos (173)}}
+
+\title{Biestabilidad de las redes bimoleculares\\ completamente abiertas con tres especies:\\ las redes mínimas con tres y cuatro reacciones}
+\author{Ing.\ Luis Campozano, MBA\thanks{ORCID \href{https://orcid.org/0009-0008-4424-9090}{0009-0008-4424-9090}. Guayaquil, Ecuador.}}
+\date{26 de diciembre de 2026\\[2pt] DOI: pendiente}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+¿Qué redes de reacciones, en un reactor continuo de tanque agitado en el que todas las especies entran y salen, pueden tener dos estados de operación estables con las mismas válvulas y la misma alimentación? Estudiamos las redes bimoleculares con tres especies y cinética de acción de masas, y buscamos las \emph{mínimas}: las biestables que dejan de serlo al quitarles cualquier reacción. Con tres reacciones o menos la respuesta es un teorema de Lean~4: una red es biestable si y solo si contiene, salvo permutación de las especies, una de 261 redes, 10 de dos reacciones y 251 de tres. Con cuatro reacciones hay 6\,921 redes mínimas. Que las 6\,921 son biestables, mínimas y distintas entre sí está demostrado en Lean; que no hay más es un cálculo con aritmética exacta, comprobado por programas distintos de los que lo produjeron, y solo una parte está en Lean. Dos herramientas hacen posible el resultado. La primera permite suponer que los dos estados difieren en las tres concentraciones, salvo un caso que se reduce a dos especies. La segunda es un criterio del punto medio, basado en que el jacobiano de una red bimolecular es afín, que cerró las últimas 67 redes; está demostrado en Lean, igual que su aplicación a esas 67. Con cinco reacciones la lista queda abierta, y una muestra al azar indica que es larga.
+\end{abstract}
+
+\section{Introducción}
+
+Un reactor continuo de tanque agitado (CSTR) es \emph{biestable} cuando, con las mismas constantes de velocidad, la misma alimentación y las mismas salidas, tiene dos estados estacionarios positivos y estables. En la planta significa que el punto de operación al que se llega depende del arranque, y que una perturbación grande puede pasar el reactor de un estado al otro.
+
+Una pregunta más débil es si hay dos estados estacionarios, sin exigir que sean estables (\emph{multiestacionariedad}). Joshi y Shiu propusieron estudiarla con las redes multiestacionarias mínimas, los \emph{átomos} \cite{JoshiShiuAtoms,JoshiOne,JoshiShiuSurvey}. En trabajos anteriores mostramos que, con reacciones de hasta dos moléculas por lado, hay 16 átomos con dos especies \cite{CampozanoTwo} y 1\,292 con tres, de los que 352 son biestables \cite{CampozanoMulti}. Eso no resuelve la biestabilidad: una red puede tener varios estados por culpa de un átomo que no es biestable, y volverse biestable al agregarle una reacción. Esa red es biestable mínima y no es un átomo.
+
+Con dos especies la lista completa tiene 162 redes, con tres, cuatro o cinco reacciones \cite{CampozanoBist}. Aquí tratamos el caso de tres especies.
+
+\paragraph{Resultados.}
+\begin{itemize}[leftmargin=*]
+\item Una red de la clase con a lo sumo tres reacciones es biestable si y solo si contiene una de 261 redes mínimas, 10 con dos reacciones y 251 con tres (Teorema~\ref{thm:three}, en Lean). La lista está en el Apéndice~\ref{app:min}.
+\item Hay al menos 6\,921 redes biestables mínimas con cuatro reacciones (Teorema~\ref{thm:four}, en Lean) y son todas (Resultado~\ref{comp:four}, calculado). De ellas, 154 son átomos y 6\,767 no lo son.
+\item Si una red tiene dos estados cuyo jacobiano tiene determinante negativo, también tiene, para otras constantes, dos así que difieren en las tres especies, o que coinciden solo en una especie autónoma (Teorema~\ref{thm:unco}, en Lean).
+\item Un criterio del punto medio para descartar la biestabilidad en redes bimoleculares con tres especies (Teorema~\ref{thm:mid}, en Lean).
+\end{itemize}
+
+\paragraph{Qué es nuevo y qué no.} No son nuevos los átomos, ni que agregar reacciones con constantes pequeñas conserva los estados estables \cite{BanajiPantea}, ni que un campo cuadrático cumple $f(y)-f(x)=J(\tfrac{x+y}2)(y-x)$, que es el punto de partida del criterio del punto medio y que ya usamos en \cite{CampozanoMulti}. El trabajo más cercano que conocemos es el de Peng \cite{Peng}, que clasificó la biestabilidad con dos especies, hasta tres reacciones y sin el complejo $0$: 27 de 681 redes, las mismas con salidas iguales que con salidas independientes. Wilhelm \cite{Wilhelm} describió un sistema biestable muy pequeño. Tang y Zhang \cite{TangZhang} hallaron las redes mínimas con dos estados estables cuando todos los coeficientes son 0 o 1, que es otra clase. En \cite{CampozanoMulti} la cifra de 251 aparecía como un cálculo; aquí es un teorema. Lo que se agrega es ese teorema, la lista con cuatro reacciones, el Teorema~\ref{thm:unco} con una prueba que no usa la función implícita, y el criterio del punto medio con sus certificados exactos. En una búsqueda bibliográfica limitada no encontramos estas listas; un manuscrito cercano sobre redes planas \cite{Lixiviant} no se pudo leer. Una búsqueda sin resultados no prueba que nadie lo haya hecho.
+
+\paragraph{Tres niveles de certeza.} \emph{Demostrado} significa aquí teorema de Lean~4 \cite{Lean4} con Mathlib \cite{Mathlib}, sin \lean{sorry} ni \lean{native\_decide}, que depende solo de \lean{propext}, \lean{Classical.choice} y \lean{Quot.sound}; el nombre del teorema va entre paréntesis. \emph{Calculado} significa que lo obtuvieron programas con aritmética exacta y que no está en Lean. \emph{Conjeturado} es lo que solo sugieren los datos; aparece únicamente en la Sección~\ref{sec:five}.
+
+\section{Planteamiento}\label{sec:setting}
+
+Con tres especies $A$, $B$, $C$ y a lo sumo dos moléculas por lado hay diez complejos: $0$, $A$, $B$, $C$, $2A$, $2B$, $2C$, $A+B$, $A+C$ y $B+C$. Las entradas $0\to A,B,C$ y las salidas $A,B,C\to0$ están siempre presentes y no se cuentan. Quedan 84 reacciones dirigidas, y una \emph{red} es un conjunto de ellas. Para reacciones $a_r\to b_r$ con constantes $k_r>0$, entradas $u_i>0$, salidas $d_i>0$ y $\delta_r=b_r-a_r$,
+\begin{equation}\label{eq:field}
+\dot x_i=u_i-d_ix_i+f_i(x),\qquad f_i(x)=\sum_r k_r\,\delta_{r,i}\,x^{a_r},\qquad x\in\R^3_{>0}.
+\end{equation}
+Las $u_i$ y $d_i$ son independientes. Escribimos $J=\partial f/\partial x$ y $D=\operatorname{diag}(d)$; el jacobiano del sistema es $J-D$.
+
+\begin{definition}
+Un estado estacionario es \emph{estable} si todos los autovalores de $J-D$ tienen parte real negativa. Una red es \emph{biestable} si para algunas constantes positivas tiene dos estados estacionarios positivos distintos y estables. Es \emph{biestable mínima} si lo es y ninguna subred propia (un subconjunto propio de sus reacciones) lo es.
+\end{definition}
+
+Todo se cuenta salvo permutación de las especies. Con tres especies, un estado estable tiene $\det(J-D)<0$. Es la única consecuencia de la estabilidad que se usa para descartar redes.
+
+\section{Resultados}\label{sec:results}
+
+\begin{theorem}[\lean{bistable\_three\_iff}]\label{thm:three}
+Una red de la clase con tres reacciones o menos es biestable si y solo si contiene, salvo permutación de las especies, una de las 261 redes del Apéndice~\ref{app:min}.
+\end{theorem}
+
+\begin{theorem}[\lean{minimal\_three\_iff}, \lean{min3\_count}, \lean{min3\_distinct}]\label{thm:minthree}
+Las redes biestables mínimas con tres reacciones son exactamente las 251 del Apéndice~\ref{app:min} y sus permutaciones: 78 átomos y 173 que no lo son. No hay dos equivalentes.
+\end{theorem}
+
+\begin{theorem}[\lean{min4\_count}, \lean{min4\_minimal}, \lean{min4\_distinct}]\label{thm:four}
+Hay 6\,921 redes con cuatro reacciones, no equivalentes dos a dos, que son biestables mínimas.
+\end{theorem}
+
+\begin{computation}\label{comp:four}
+No hay más: toda red biestable mínima con cuatro reacciones es, salvo permutación, una de esas 6\,921.
+\end{computation}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reacciones & 2 & 3 & 4\\
+\midrule
+Biestables mínimas & 10 & 251 & 6\,921\\
+\quad átomos & 10 & 78 & 154\\
+\quad no átomos & 0 & 173 & 6\,767\\
+\addlinespace
+\quad usan solo dos especies & 0 & 44 & 100\\
+\quad usan las tres & 10 & 207 & 6\,821\\
+\bottomrule
+\end{tabular}
+\caption{Redes biestables mínimas con tres especies. Las tres primeras filas están en Lean, salvo que la lista de cuatro reacciones esté completa, que es calculado; el reparto por especies es calculado. Las 44 y las 100 que usan dos especies son las de \cite{CampozanoBist}, una por una.}
+\label{tab:min}
+\end{table}
+
+La Tabla~\ref{tab:min} resume los números. La lista de cuatro reacciones no cabe en un apéndice: está en Lean (\lean{Four.lean}) y, con las constantes y los estados de cada red que no es átomo, en \texttt{catalog/biestables4.txt}.
+
+\paragraph{Ejemplo.} La red
+\[A\to A+B;\quad B\to A+C;\quad 2A\to C;\quad 2C\to B+C\]
+es biestable mínima. Con $k=(\tfrac{23}{10},3,\tfrac15,\tfrac{11}5)$, $u=(\tfrac1{25},\tfrac{13}{74},\tfrac15)$ y $d=(\tfrac{66}{25},\tfrac{62}{37},\tfrac65)$, los estados $(1,1,1)$ y $(\tfrac72,\tfrac{47}{10},\tfrac52)$ son estacionarios y estables. En el primero, el balance de $A$ es $\tfrac1{25}-\tfrac{66}{25}+3-\tfrac25=0$ y el de $C$ es $\tfrac15-\tfrac65+3+\tfrac15-\tfrac{11}5=0$.
+
+\section{Testigos, herencia y coincidencias}\label{sec:tools}
+
+\paragraph{Testigos.} Cada red biestable tiene un testigo con números racionales: constantes positivas y dos estados. Lean comprueba los seis balances y las desigualdades de Routh--Hurwitz en los dos estados, y demuestra que implican estabilidad (\lean{bistable\_of\_w3}). La minimalidad de una red de cuatro reacciones se comprueba con el Teorema~\ref{thm:three}: basta que no contenga ninguna de las 261.
+
+\begin{proposition}[\lean{SB.mono}]\label{prop:her}
+Si una red tiene, para algunas constantes, dos estados estables que difieren en las tres especies, toda red de la clase que la contiene es biestable.
+\end{proposition}
+
+\begin{proof}
+Sean $x$ e $y$ los estados. Se dejan fijos, se da una constante pequeña a cada reacción nueva y se despejan $d_i$ y $u_i$ de los dos balances de cada especie, lo que se puede hacer porque $x_i\neq y_i$. Los valores cambian poco, así que siguen siendo positivos, y las desigualdades de Routh--Hurwitz son estrictas.
+\end{proof}
+
+Las 10 redes de dos reacciones tienen testigos así, y por eso toda red que contiene una de ellas es biestable (\lean{bistable\_of\_min2}). La herencia sin esa condición también es conocida \cite{BanajiPantea}, pero no la necesitamos ni la demostramos en Lean.
+
+\paragraph{Dos estados que coinciden en una especie.} Para descartar una red conviene suponer que los dos estados difieren en todas las especies. Una especie $e$ es \emph{autónoma} si toda reacción que la cambia tiene un reactivo formado solo por $e$ (o vacío). Entonces su concentración no depende de las otras.
+
+\begin{theorem}[\lean{uncoincide}]\label{thm:unco}
+Supongamos que una red de la clase tiene, para algunas constantes positivas, dos estados estacionarios positivos distintos con $\det(J-D)<0$ en los dos. Entonces, para algunas constantes positivas, tiene dos estados estacionarios con $\det(J-D)<0$ que difieren en las tres especies, o que coinciden en una sola especie y esta es autónoma.
+\end{theorem}
+
+\begin{proof}[Idea de la prueba]
+Se cambian las unidades para que el primer estado sea $(1,1,1)$; el segundo es $\lambda$. Se mueven a la vez el segundo estado, $\lambda+tv$, y las constantes, $k+t\kappa$, y se despejan $d_i=A_i/(\lambda_i-1)$, donde $A_i=f_i(\lambda)-f_i(1,1,1)$. Si $\lambda_e=1$ aparece $0/0$, pero cuando $t\to0$ el cociente tiende a $A_e'(0)/v_e$, y basta elegir $\kappa$ y $v$ para que ese límite sea la $d_e$ de partida. Los determinantes son continuos y siguen siendo negativos. Queda ver que siempre se pueden elegir. Con una sola coincidencia, el sistema lineal para $v$ y $\kappa$ tiene solución con $v_e\neq0$ salvo que ninguna reacción que cambia $e$ vea a las otras especies, es decir, salvo que $e$ sea autónoma. Con dos coincidencias se hace lo mismo en dos pasos, separando los casos según qué reacciones ven a la tercera especie. No hace falta el teorema de la función implícita.
+\end{proof}
+
+Este teorema reemplaza al Lema~14 de \cite{CampozanoMulti}, cuya prueba no estaba en Lean. Si los dos estados coinciden solo en una especie autónoma, su concentración se absorbe en las constantes y las otras dos forman una red de dos especies, que se busca en el catálogo de \cite{CampozanoBist}.
+
+\section{Tres reacciones}\label{sec:three}
+
+Una red biestable es multiestacionaria, luego contiene uno de los 1\,292 átomos \cite{CampozanoMulti}. De los átomos se sabe cuáles son biestables. Las redes de tres reacciones que contienen un átomo de dos reacciones no biestable, no son átomos y no contienen ninguna de las 10 redes biestables de dos reacciones son 892. Se reparten así:
+\begin{itemize}[leftmargin=*]
+\item 173 son biestables, con testigo;
+\item 414 tienen un solo reactivo de dos moléculas, y entonces no pueden ser biestables (\cite{CampozanoMulti}, \lean{not\_bistable\_of\_one\_source});
+\item 243 se descartan con certificados por conos, que se explican en la Sección~\ref{sec:cones} (\lean{not\_bistable\_notC});
+\item 36 son de la forma $A\to2A$, $A+B\to P$ y una reacción de reactivo $2B$ o $B+C$; los balances se reducen a un polinomio de grado tres en una concentración (\lean{not\_bistable\_notK});
+\item 26 usan solo dos especies (\lean{not\_bistable\_notF}).
+\end{itemize}
+Todo está en Lean, incluida la tabla que asigna cada red a su grupo (\lean{tab\_ok}), y con eso queda el Teorema~\ref{thm:three}.
+
+\section{Cuatro reacciones}\label{sec:four}
+
+\subsection{Las redes que hay que examinar}
+
+Hay 322\,854 redes con cuatro reacciones salvo permutación. La Tabla~\ref{tab:bal} dice qué pasa con cada una. Las cuatro primeras exclusiones usan resultados que están en Lean para cualquier red (la clasificación de los átomos, la biestabilidad de los átomos, el Teorema~\ref{thm:three} y el criterio de un solo reactivo de dos moléculas); el recuento es de un programa.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Grupo & Redes\\
+\midrule
+Redes con cuatro reacciones & 322\,854\\
+\quad sin átomo: a lo sumo un estado estacionario & 235\,482\\
+\quad átomos de cuatro reacciones (ya decididos: 154 biestables) & 515\\
+\quad con una subred biestable de dos o tres reacciones: no son mínimas & 47\,765\\
+\quad con un solo reactivo de dos moléculas: no biestables & 12\,368\\
+\addlinespace
+Por examinar & 26\,724\\
+\quad biestables, con testigo exacto (Lean) & 6\,767\\
+\quad no biestables, por conos (Sección~\ref{sec:cones}) & 18\,616\\
+\quad no biestables, una especie no cambia: catálogo de dos especies & 1\,220\\
+\quad no biestables, por el polinomio de una concentración & 54\\
+\quad no biestables, por el punto medio (Sección~\ref{sec:mid}, Lean) & 67\\
+\quad sin decidir & 0\\
+\bottomrule
+\end{tabular}
+\caption{Balance de las redes con cuatro reacciones, salvo permutación.}
+\label{tab:bal}
+\end{table}
+
+\subsection{Certificados por conos}\label{sec:cones}
+
+Se toma el primer estado como unidad, $x=(1,1,1)$, $y=\lambda$, y se supone $\lambda_i\neq1$ para toda $i$ (Teorema~\ref{thm:unco}). Con $\lambda$ fijo, $d_i$ y $u_i$ son funciones lineales de $k$, y las condiciones $k_r>0$, $d_i>0$, $u_i>0$ definen un cono en el espacio de las $k$. En él se busca probar
+\begin{equation}\label{eq:pq}
+P\,\det(J(x)-D)+Q\,\det(J(y)-D)\ \ge\ 0,
+\end{equation}
+con $P,Q\ge0$ y no los dos nulos, lo que contradice que los dos determinantes sean negativos. El espacio de las $\lambda$ se divide en conos abiertos según el orden de los diez monomios; en cada uno, los signos de todos los coeficientes que intervienen se deciden de forma exacta, escribiéndolos como polinomios con coeficientes del mismo signo. Con tres reacciones bastó $P=Q=1$. Con cuatro hacen falta tres clases de pesos más: monomios $\lambda^e$; la cantidad $W_i(z)=(u_i+g_i(z))/z_i$, donde $g_i$ es la producción de $i$ por las reacciones cuyo reactivo no la contiene, evaluada de forma cruzada, $P=W_i(y)\lambda^e$ y $Q=W_i(x)$; y determinantes $2\times2$ de signo fijo que salen de resolver dos de los balances.
+
+Con esto se descartan 18\,616 redes. Un programa que no comparte código con el buscador comprueba con enteros cada certificado en cada cono.
+
+\subsection{El polinomio de una concentración}
+
+Si todos los reactivos de dos moléculas contienen una misma especie, digamos $A$, al fijar su concentración $a$ los balances son lineales en las otras dos: $G(a)(1,b,c)^T=0$. Sea $p(a)=\det G(a)$. En un estado estacionario $p(a)=0$ y $p'(a)=\pm\det(J-D)$, con un signo fijo, y si el determinante no es cero hay un solo estado con ese valor de $a$. Dos estados estables darían dos raíces positivas donde $p'$ tiene el mismo signo, y entre ellas una tercera. Por la regla de los signos de Descartes, $p$ necesitaría tres cambios de signo. En 54 redes que no salieron por conos, los coeficientes de $p$ no pueden tenerlos: sus signos son fijos o hay una identidad exacta que descarta cada patrón. Es un cálculo; el argumento general no está en Lean.
+
+\section{El criterio del punto medio}\label{sec:mid}
+
+Los métodos anteriores dejaron 67 redes sin decidir. Este criterio las cerró todas.
+
+\subsection{El criterio}
+
+Sean $x\neq y$ dos estados estacionarios que difieren en las tres especies. Se cambian las unidades para que el punto medio $\tfrac{x+y}2$ sea $(1,1,1)$, y se escribe $y=\mathbf 1+w$, $x=\mathbf 1-w$. Como las concentraciones son positivas, $0<|w_i|<1$. Sean
+\[ J=J(\mathbf 1),\qquad N_{ij}=J_{ij}(\mathbf 1+w)-J_{ij}(\mathbf 1),\qquad A_i=(Jw)_i,\qquad \sigma=\operatorname{signo}(w_1w_2w_3). \]
+Todas las reacciones tienen reactivos de a lo sumo dos moléculas, así que $J(x)$ es una función afín de $x$. Por tanto $N$ es lineal en $w$ y $J(\mathbf 1\pm w)=J\pm N$.
+
+\begin{lemma}\label{lem:mid}
+$A_i=d_iw_i$ para cada $i$. En consecuencia, $(J-D)w=0$ y $\det(J-D)=0$.
+\end{lemma}
+
+\begin{proof}
+La diferencia de los dos balances de la especie $i$ es $f_i(y)-f_i(x)=d_i(y_i-x_i)=2d_iw_i$. Como $f_i$ es cuadrática, $f(y)-f(x)=J(\tfrac{x+y}2)(y-x)=2Jw$.
+\end{proof}
+
+Sea $M^0$ la matriz $J-D$ con la fila $i$ multiplicada por $w_i$. Por el lema, $M^0_{ij}=w_iJ_{ij}$ si $i\neq j$ y $M^0_{ii}=w_iJ_{ii}-A_i$, de modo que las $d_i$ desaparecen. Sea $M^1$ la matriz de entradas $w_iN_{ij}$. Al desarrollar el determinante por filas,
+\begin{equation}\label{eq:mid}
+w_1w_2w_3\,\det\bigl(J(\mathbf 1\pm w)-D\bigr)=\det(M^0\pm M^1)=S\pm R,
+\end{equation}
+donde $S$ es la suma de los tres determinantes que toman una fila de $M^0$ y dos de $M^1$, y $R$ es la suma de los que toman un número impar de filas de $M^1$. El término sin filas de $M^1$ es $\det M^0=0$. Las dos cantidades, $S$ y $R$, son polinomios en $w$ y formas cúbicas en $k$, y no contienen ni $d$ ni $u$.
+
+\begin{theorem}[\lean{adm\_of\_sts}]\label{thm:crit}
+Si $\det(J-D)<0$ en los dos estados, entonces $\sigma S<0$ y, para cada especie $m$, $\sigma\,(S\pm|w_m|R)<0$. Además $k_r>0$ y, para cada $i$,
+\begin{equation}\label{eq:adm}
+\operatorname{signo}(w_i)\,A_i>0,\qquad \operatorname{signo}(w_i)\,\bigl(2A_i-w_i(2f_i(\mathbf 1)+Q_i)\bigr)>0,
+\end{equation}
+donde $Q_i=(Nw)_i$.
+\end{theorem}
+
+\begin{proof}
+Por \eqref{eq:mid}, $\sigma(S+R)<0$ y $\sigma(S-R)<0$. La semisuma da $\sigma S<0$, y $\sigma(S\pm|w_m|R)$ es una combinación de las dos con pesos $(1\pm|w_m|)/2$, positivos porque $|w_m|<1$. La primera parte de \eqref{eq:adm} es $d_i|w_i|>0$. Para la segunda, $f_i(\mathbf 1\pm w)=f_i(\mathbf 1)\pm A_i+\tfrac12Q_i$; la suma de los dos balances da $u_i=d_i-f_i(\mathbf 1)-\tfrac12Q_i$, y se multiplica $2u_i>0$ por $|w_i|$.
+\end{proof}
+
+La red se descarta si las desigualdades de \eqref{eq:adm}, que son lineales en $k$, son incompatibles con $\sigma S<0$ (o con $\sigma(S\pm|w_m|R)<0$ a la vez). No hay que resolver los balances ni conocer los estados.
+
+\subsection{Un ejemplo}
+
+Sea la red $A\to B+C$, $A+B\to2B$, $2B\to2A$, $2C\to A$, con constantes $k_1,\dots,k_4$, y sea $w=(a,b,c)$. Con $p=k_1a+k_2(a+b)-4k_3b$,
+\begin{gather*}
+A_1=2k_4c-p,\qquad A_2=p,\qquad A_3=k_1a-4k_4c,\\
+S=2bc^2k_4\bigl[(4k_3b-k_2a)(k_1a+2p-4k_4c)-2k_2a\,p\bigr].
+\end{gather*}
+Cambiando $x$ por $y$ se puede suponer $a>0$.
+\begin{itemize}[leftmargin=*]
+\item Si $c<0$, \eqref{eq:adm} pide $A_3<0$, es decir, $k_1a<4k_4c<0$, imposible.
+\item Si $c>0$ y $b<0$, la segunda desigualdad de \eqref{eq:adm} para $B$ pide que $k_1(a-b)+(1-b^2)(k_2a-2k_3b)$ sea negativo, y todos sus términos son positivos.
+\item Si $b,c>0$, la misma desigualdad para $C$ es $k_1(a-c)>2k_4c(1-c^2)$, luego $c<a$. De $A_1>0$ y $A_3>0$ sale $2p<4k_4c<k_1a$, que se escribe $8k_3b>k_1a+2k_2(a+b)$. Si fuera $a\le b$, la desigualdad de $B$, $k_1(a-b)+(1-b^2)(k_2a-2k_3b)>0$, exigiría $k_2a>2k_3b$, y entonces $4k_2a>8k_3b>2k_2(a+b)$, es decir, $a>b$. Luego $b<a$ en todo caso.
+\end{itemize}
+Quedan los casos $c<b<a$ y $b<c<a$. En ellos, identidades como la de la sección siguiente prueban $S\ge0$ (en el primero hay que separar según el signo de una $Q_i$), y la red no es biestable. Todo lo anterior también lo hace el programa, sin intervención: las regiones imposibles aparecen como certificados cortos.
+
+\subsection{Certificados}
+
+Salvo intercambiar $x$ e $y$, hay cuatro combinaciones de signos de $w$ y, en cada una, seis órdenes de $|w_1|,|w_2|,|w_3|$: 24 celdas por red. En cada celda se escribe
+\[ (|w_1|,|w_2|,|w_3|)=t_0V_0+t_1V_1+t_2V_2,\qquad L\,w_m^2=\frac{\alpha+\beta T}{1+T},\qquad t_0,t_1,t_2,T>0, \]
+con vectores enteros $V_h$, $m$ la especie de mayor $|w_i|$ y, al principio, $L=1$, $\alpha=0$, $\beta=1$. La segunda igualdad recoge que $|w_m|<1$ y permite separar el tamaño de $w$ de su dirección. Un \emph{certificado} es una identidad con coeficientes enteros
+\begin{equation}\label{eq:cert}
+h\cdot\sigma S=\sum_j c_j\,\mu_j\,H_{j1}H_{j2}H_{j3}+R_0,
+\end{equation}
+donde cada $H$ es una de las diez formas lineales en $k$ que son positivas por el Teorema~\ref{thm:crit}, escritas en las variables $t,T,k$ y sin denominadores; $\mu_j$ es un monomio en $t,T$; $c_j>0$; y $h$ y $R_0$ son polinomios con coeficientes no negativos, $h\neq0$. Entonces $\sigma S\ge0$ en la celda, contra el Teorema~\ref{thm:crit}. Si hace falta, el lado izquierdo es $h_+\sigma(S+|w_m|R)+h_-\sigma(S-|w_m|R)$.
+
+Cuando no se halla la identidad, la celda se parte: por la mitad de una arista del triángulo de los $V_h$, por la mitad del intervalo de $Lw_m^2$, o según el signo de $Q_i$, que entonces da una forma más. Los puntos de las fronteras no se pierden: todas las desigualdades del Teorema~\ref{thm:crit} son estrictas, así que valen también en un punto cercano fuera de la frontera (\lean{Adm.near}). Al partir por el signo de $Q_i$ las dos partes son cerradas y no hay nada que mover.
+
+\begin{theorem}[\lean{not\_bistable\_mid}, \lean{not\_bistable\_mid4}]\label{thm:mid}
+Si una red de cuatro reacciones no tiene especies autónomas y cada una de sus 24 celdas tiene un árbol de certificados, no es biestable. En particular, no lo es ninguna de las 67 redes del Apéndice~\ref{app:medio}.
+\end{theorem}
+
+\begin{proof}
+Si fuera biestable, por el Teorema~\ref{thm:unco} tendría dos estados con determinante negativo que difieren en las tres especies. Por el Teorema~\ref{thm:crit}, un punto de alguna celda cumple todas las desigualdades estrictas; moviéndolo un poco, los tres $|w_i|$ son distintos y el punto está en el interior de una celda y de una de sus partes. El certificado de esa parte da la contradicción.
+\end{proof}
+
+Para las 67 redes hay 1\,608 celdas y 1\,736 identidades, con 110\,751 productos. Las identidades se buscaron con programación lineal en números de máquina \cite{HiGHS}, se pasaron a enteros y se comprobaron de forma exacta dos veces: con un programa que rehace $S$, $R$ y las formas desde la definición, y en Lean, cuyo núcleo evalúa los dos lados. La Tabla~\ref{tab:medio} muestra los reactivos de las 67.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Reactivos & Redes\\
+\midrule
+\input{tab_medio.tex}
+\end{tabular}
+\caption{Las 67 redes cerradas con el criterio del punto medio, según sus cuatro reactivos.}
+\label{tab:medio}
+\end{table}
+
+\paragraph{Alcance.} El criterio es suficiente, no necesario. En una prueba con 200 redes no biestables elegidas al azar entre las ya descartadas por conos, los 24 certificados salieron en 106. De ellas, 13 tienen una especie autónoma y el criterio no se les puede aplicar sin tratar aparte el caso de coincidencia; las otras 93 quedan demostradas por dos caminos distintos. Solo sirve con reactivos de a lo sumo dos moléculas: con tres, $J$ deja de ser afín.
+
+\section{Qué se comprobó y cómo}\label{sec:checks}
+
+\paragraph{Lean.} Los enunciados principales son
+\begin{lstlisting}
+theorem bistable_three_iff {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (hc : N.card ≤ 3) :
+    Bistable N ↔ ∃ L ∈ min2 ++ min3, ∃ s : Equiv.Perm (Fin 3), (netL L).image (pmr s) ⊆ N
+theorem min4_minimal : ∀ L ∈ min4, (netL L).card = 4 ∧ Bistable (netL L) ∧
+    ∀ N' ⊂ netL L, ¬ Bistable N'
+theorem not_bistable_mid4 : ∀ L ∈ mid4, ∀ s : Equiv.Perm (Fin 3),
+    ¬ Bistable ((netL L).image (pmr s))
+\end{lstlisting}
+Un archivo recorre las constantes del desarrollo y falla si aparece un axioma no estándar, y una segunda pasada del núcleo revisa todos los módulos.
+
+\paragraph{De qué depende el Resultado~\ref{comp:four}.} De cuatro piezas que no están en Lean: la enumeración de las 26\,724 redes; el verificador de los certificados por conos (18\,616 redes); el argumento del polinomio (54); y la reducción al catálogo de dos especies de las redes en que una especie no cambia (1\,220). El catálogo mismo sí está en Lean \cite{CampozanoBist}. Un error en cualquiera de ellas podría ocultar redes mínimas; no puede agregar redes falsas.
+
+\paragraph{Controles.}
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item A ciegas, el buscador de testigos halló 172 de las 173 redes nuevas de tres reacciones, 142 de los 154 átomos biestables de cuatro y las 100 mínimas de cuatro reacciones con dos especies. Las 13 que faltaron quedaron ``sin decidir'', no descartadas, y una búsqueda más larga las halló. Por eso ``no encontrada'' nunca se cuenta como ``no biestable''.
+\item En 18\,611 redes con certificado por conos se buscaron dos estados con determinante negativo, justo lo que el certificado prohíbe, y no apareció ninguno. Con el mismo esfuerzo aparecen en 398 de 400 redes biestables conocidas.
+\item De 7\,172 testigos de redes biestables, 7\,004 difieren en las tres especies y no tienen especies autónomas; los 7\,004 cumplen exactamente las desigualdades del Teorema~\ref{thm:crit}. El buscador de identidades falló, como debe, en 45 de 45 redes biestables.
+\item Los verificadores rechazan certificados alterados a propósito.
+\item Cada programa que transforma datos imprime cuántas redes entran, cuántas salen y por qué se descarta cada grupo, y se detiene si no cuadra.
+\end{enumerate}
+
+\paragraph{Errores instructivos.} Un certificado por conos puede cumplirse sin decir nada. Si una especie no cambia en ninguna reacción, su razón $\lambda_i$ vale siempre 1 y suponer $\lambda_i\neq1$ deja el caso vacío; esas redes se tratan aparte. Algo parecido ocurrió con el punto medio: la primera versión de su verificador no comprobaba que no hubiera especies autónomas. Entre las 67 no hay ninguna, pero en la prueba con 200 redes la comprobación añadida rechazó las 13 mencionadas.
+
+\section{Cinco reacciones o más}\label{sec:five}
+
+Hay al menos 110 redes biestables mínimas con cinco reacciones que son átomos \cite{CampozanoMulti}, y con dos especies hay 18 \cite{CampozanoBist}. Para ver si hay muchas más, se sortearon 36\,676 redes de cinco reacciones. De ellas, 3\,000 cumplen las condiciones para examinarlas: contienen un átomo, no son átomos, no contienen ninguna de las redes biestables de dos, tres o cuatro reacciones, tienen al menos dos reactivos distintos de dos moléculas y cambian las tres especies. En 180 se halló un testigo exacto (calculado; son mínimas porque la lista de cuatro reacciones está completa); las otras 2\,820 no se decidieron.
+
+\emph{Conjetura:} hay muchas redes biestables mínimas con cinco reacciones además de los átomos, del orden de 25\,000 o más si la muestra es representativa. Es una estimación gruesa. Con seis reacciones o más no probamos nada, y no sabemos si el tamaño de las mínimas tiene un límite, como lo tiene el de los átomos.
+
+\section{Discusión y limitaciones}
+\begin{itemize}[leftmargin=*]
+\item El resultado vale para tres especies, complejos de hasta dos moléculas y todas las especies con entrada y salida independientes. No se estudia qué ocurre si las salidas son iguales.
+\item Que la lista de cuatro reacciones esté completa es un cálculo. Los certificados son exactos y los comprueba otro programa, pero no el núcleo de Lean, salvo los de las 67 redes del punto medio. Pasar a Lean los 18\,616 certificados por conos parece posible, porque con tres reacciones ya se hizo con otros más simples.
+\item El Teorema~\ref{thm:three} decide cualquier red de hasta tres reacciones. Con cuatro, una red es biestable si contiene una de las 10 de dos reacciones (en Lean), o si contiene una de las 251 o es una de las 6\,921; lo contrario depende del Resultado~\ref{comp:four}, y que contener una de las 251 baste usa la herencia conocida \cite{BanajiPantea} cuando su testigo tiene una coincidencia.
+\item Biestable no quiere decir fácil de observar. Algunos testigos usan constantes muy desiguales y no estudiamos el tamaño de las regiones de biestabilidad.
+\item La confianza en lo demostrado descansa en el núcleo de Lean, en Mathlib y en que los enunciados describan las redes que se quieren describir.
+\item La novedad se apoya en una búsqueda bibliográfica limitada.
+\end{itemize}
+
+\section*{Contribuciones y uso de IA}
+Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, y fijó el estándar de verificación y las reglas de trabajo. Es el único autor y responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió los programas de búsqueda y de verificación, encontró los testigos, los certificados y el criterio del punto medio, escribió las pruebas en Lean y redactó este borrador. La auditoría independiente de este trabajo está pendiente. Ningún modelo de IA figura como autor, y la revisión por otro modelo no reemplaza la revisión por pares.
+
+\section*{Disponibilidad de datos y código}
+El código, los catálogos, los certificados y las fuentes de Lean están en \repo.
+
+\appendix
+\section{Las 261 redes biestables mínimas con dos y tres reacciones}\label{app:min}
+Salvo permutación de $A$, $B$, $C$. Las entradas y salidas de las tres especies están implícitas. Son las listas \lean{min2} y \lean{min3} de Lean, y un programa las escribe aquí.
+\begin{multicols}{3}\scriptsize\raggedright\relpenalty=10000\binoppenalty=10000\medmuskip=1mu\thickmuskip=2mu
+\input{app_min.tex}
+\end{multicols}
+
+\section{Las 67 redes excluidas por el criterio del punto medio}\label{app:medio}
+El número es el de \texttt{catalog/redes4.txt}. Ninguna es biestable (Teorema~\ref{thm:mid}).
+\begin{multicols}{2}\scriptsize\raggedright\relpenalty=10000\binoppenalty=10000\medmuskip=1mu\thickmuskip=2mu
+\input{app_medio.tex}
+\end{multicols}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BanajiPantea} M.~Banaji, C.~Pantea, The inheritance of nondegenerate multistationarity in chemical reaction networks, \emph{SIAM J.\ Appl.\ Math.} 78 (2018) 1105--1130. doi:10.1137/16M1103506.
+
+\bibitem{CampozanoTwo} L.~Campozano, Multiestacionariedad de las redes bimoleculares completamente abiertas con dos especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25511463.
+
+\bibitem{CampozanoBist} L.~Campozano, Biestabilidad de las redes bimoleculares completamente abiertas con dos especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25630696.
+
+\bibitem{CampozanoMulti} L.~Campozano, Multiestacionariedad de las redes bimoleculares completamente abiertas con tres especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25643868.
+
+\bibitem{HiGHS} Q.~Huangfu, J.~A.~J.~Hall, Parallelizing the dual revised simplex method, \emph{Math.\ Program.\ Comput.} 10 (2018) 119--142. doi:10.1007/s12532-017-0130-5.
+
+\bibitem{JoshiOne} B.~Joshi, Complete characterization by multistationarity of fully open networks with one non-flow reaction, \emph{Appl.\ Math.\ Comput.} 219(12) (2013) 6931--6945. doi:10.1016/j.amc.2013.01.027.
+
+\bibitem{JoshiShiuAtoms} B.~Joshi, A.~Shiu, Atoms of multistationarity in chemical reaction networks, \emph{J.\ Math.\ Chem.} 51 (2013) 153--178. doi:10.1007/s10910-012-0072-0.
+
+\bibitem{JoshiShiuSurvey} B.~Joshi, A.~Shiu, A survey of methods for deciding whether a reaction network is multistationary, \emph{Math.\ Model.\ Nat.\ Phenom.} 10(5) (2015) 47--67. doi:10.1051/mmnp/201510504.
+
+\bibitem{Lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, en: \emph{CADE 28}, LNCS 12699, Springer, 2021, pp.~625--635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Lixiviant} Lixiviant, Reaction-minimal cusps in planar bimolecular mass-action networks: an exhaustive certified classification, manuscrito público, versión 1.1 (2026). Citado según \cite{Peng}; no leído.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, en: \emph{CPP 2020}, ACM, 2020, pp.~367--381. doi:10.1145/3372885.3373824.
+
+\bibitem{Peng} B.~Peng, Bistability with equal and independent removal in small bimolecular networks, arXiv:2610.32739 (2026).
+
+\bibitem{TangZhang} X.~Tang, J.~Zhang, The ubiquity of three steady states: minimal multistable zero-one reaction networks, arXiv:2608.01116 (2026).
+
+\bibitem{Wilhelm} T.~Wilhelm, The smallest chemical reaction system with bistability, \emph{BMC Syst.\ Biol.} 3 (2009) 90. doi:10.1186/1752-0509-3-90.
+
+\end{thebibliography}
+\end{document}
