@@ -175,3 +175,9 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
     con ellos podrían cerrarse algunas redes más. Se perdió, por ahora, el fruto de unas 9 horas de máquina.
 21. **Un cambio mío rompió un programa anterior, y se arregló.** Al agregar los pesos a `scripts/verifica_conos.py` (20:59) cambió lo que devuelve `datos`, y `scripts/lean_conos.py` dejó de funcionar hasta la 01:25.
     Lo descubrió `reproducir.sh rapido`, que no se había corrido desde el cambio. Los archivos de Lean ya publicados no se tocaron; con el arreglo, los generadores los reproducen sin diferencias y todo `reproducir.sh rapido` pasa.
+
+## Certificados rescatados (26-dic, por la mañana, sesión coordinadora)
+
+Se descargaron los ocho artefactos de la corrida 51900453106 y se juntaron con `catalog/conos4_parciales.jsonl.gz`. BALANCE: 4 440 líneas leídas, 3 890 repetidas, 550 conos distintos;
+125 son de redes ya decididas y se dejaron fuera, 425 son de las 67 no decididas (antes había 389, así que hay 36 nuevos). Ninguna de las 67 se completa: faltan 307 conos (a 6 redes les falta uno solo, a 17 les faltan dos).
+Las cifras del resumen no cambian. Los conos nuevos no se han verificado; se verifican cuando una red se completa. Con esto queda resuelto el punto 20 de «Cambios y omisiones».
