@@ -75,6 +75,23 @@ La aritmética exacta rechazó los 817. Esas redes van ahora por el punto 1, y l
 Todas las demás (242 y 361, más 63 de dos especies) salen certificadas, y ninguna red biestable recibió certificado.
 
 
+## Fase 2c: búsqueda y descarte (21:27 – en curso)
+
+- **21:27 – 22:44.** Testigos y conos sobre las 26 724. Quedaron 206 redes difíciles; 12 resultaron biestables con una búsqueda más honda (de 6 755 a 6 767). Un proceso se atascó unos 48 minutos en la red 23210
+  porque la alarma se perdió dentro de una llamada en C; ahora la alarma se repite.
+- **Descarte por polinomio** (`polinomio4.py`): 54 redes que los conos no cubrían.
+- **22:46 – 23:10.** El mismo argumento, extendido a las redes en que todos los reactivos menos uno comparten una especie, no cerró ninguna. De ahí salió el **peso Delta**: el determinante 2 x 2 de
+  signo fijo de los balances sirve de peso en los conos.
+- **23:06.** `conos_dificiles.py` guarda cono por cono; las pasadas con semillas distintas se suman.
+- **23:08 – 00:03.** Lean, mitad positiva: corrida 51894699999 (commit ad83635), 474 módulos, axiomas estándar, 3,6 horas de máquina.
+- **Verificación completa** de los certificados: 18 543 de 18 543 y 68 de 68. Prueba negativa correcta.
+- **Contraejemplos** (00:05 – 00:15): ninguno en 18 611 redes; sensibilidad 398 de 400.
+- **00:04.** Búsqueda de los conos que faltan en 72 redes, en Actions (51900453106, ocho máquinas).
+
+## Fase 2e: cinco reacciones (00:15 – 00:17)
+
+Muestra de 3 000 redes con semilla fija: 180 con testigo exacto. El detalle y lo que es conjetura, en `RESULTADOS-BIESTABILIDAD.md`.
+
 ## Cambios y omisiones
 
 Sección pedida por Luis hacia las 23:11 (regla de transparencia). Recoge todo lo que se hizo distinto de lo pedido, también lo anterior a la regla. **El auditor debe comprobarla contra
@@ -114,7 +131,9 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
 13. Hasta las 23:13, `biestables4.py` no contaba los puntajes menores o iguales a cero, y `no_biestables4.py` no contaba las redes a las que no llegaba por tiempo ni avisaba de identificadores inexistentes.
     `control4.py` no decía cuáles faltaban. Ahora todos imprimen un BALANCE (`scripts/cuenta.py`) y se detienen si no cuadra; `scripts/cuentas4.py` hace la cuenta global de las 26 724.
     Los registros de las pasadas anteriores no tienen ese balance; lo que sí se puede comprobar es el resultado final.
-14. `rechazo4.py` prueba 40 certificados de cada clase como máximo, no todos.
+14. `rechazo4.py` leía solo los primeros 4 000 certificados sin decirlo (hallado a las 00:15). Ahora los lee todos, dice cuántos hay de cada clase y altera 40 de cada una como máximo.
 15. La muestra de cinco reacciones es una muestra, y descarta las redes en que una especie no cambia.
 16. Las pasadas con peso Delta solo miran las redes que tienen ese peso (49 de 81); las otras 32 van en las pasadas sin él.
 17. Intentos que no sirvieron y no dejan archivo: aplicar el argumento de signos del polinomio a las 50 redes en que todos los reactivos menos uno comparten una especie. Se probaron las 50 de una forma y 27 de otra; no resolvió ninguna.
+18. Se agregó un flujo de Actions que no estaba en el encargo, `cstr-busca-conos.yml`, solo para buscar certificados (ocho máquinas como máximo).
+19. En la muestra de cinco reacciones, el buscador dio 1 274 puntajes positivos menores que 1e-9 que no pasan la aritmética exacta: son ruido numérico y no se cuentan como candidatos.

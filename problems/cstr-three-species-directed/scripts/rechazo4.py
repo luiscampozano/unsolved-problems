@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Prueba negativa de verifica_conos4.py: altera certificados de redes de cuatro reacciones y comprueba que los rechaza.
-Uso: PYTHONPATH=scripts python3 scripts/rechazo4.py certificados.jsonl[.gz] (medio minuto)"""
+Uso: PYTHONPATH=scripts python3 scripts/rechazo4.py certificados.jsonl[.gz] 
+De cada clase se alteran como máximo 40 certificados: es una muestra."""
 import sys,gzip,json,copy,itertools
-f=sys.argv[1]; ls=[l for l,_ in zip(gzip.open(f,"rt") if f.endswith("gz") else open(f),range(4000))]; sys.argv=sys.argv[:1]
+f=sys.argv[1]; ls=list(gzip.open(f,"rt") if f.endswith("gz") else open(f)); sys.argv=sys.argv[:1]
 import verifica_conos4 as v
 from redes4_planas import plana,fija
 def bien(x):
@@ -11,7 +12,7 @@ def bien(x):
 def prueba(n,xs,todos=True):
     r=[bien(x) for x in xs]; print(f"{n}: {len(r)-sum(r)} de {len(r)} rechazados"); assert r and (not any(r) if todos else not all(r)); return r
 C=[json.loads(l) for l in ls]; T=lambda w:w is None or tuple(w)==(0,0,0,-1)
-U=[c for c in C if c[1]][:40]; assert all(bien(c) for c in U); print("sin alterar:",len(U),"aceptados")
+U=[c for c in C if c[1]][:40]; print("certificados leídos:",len(C),"| sin conos:",sum(not c[1] for c in C),"| con más de una hoja:",sum(any(len(h)>1 for _,_,h in c[1]) for c in C),"| con signos deducidos:",sum(any(d for _,_,h in c[1] for z in h for d in z[3]) for c in C),"| se prueban 40 de cada clase como máximo"); assert all(bien(c) for c in U); print("sin alterar:",len(U),"aceptados")
 prueba("falta un cono",[[i,ce[1:]] for i,ce in U])
 R=[c for c in C if any(len(h)>1 for _,_,h in c[1])][:40]
 def poda(c):
@@ -49,6 +50,16 @@ def nulo(c):
             if z[0]!="inf": z[1][1]=None
     return c
 prueba("pesos quitados donde hacían falta (alguno puede seguir valiendo)",[nulo(c) for c in W],False)
+DE=[c for c in C if any(z[0]!="inf" and z[1][1] and z[1][1][3]>=10 for _,_,h in c[1] for z in h)][:40]
+print("certificados con peso Delta:",len(DE))
+prueba("peso Delta cambiado por la suma simple (alguno puede seguir valiendo)",[nulo(c) for c in DE],False)
+def otra(c):   # Delta sirve como peso solo con sus potencias: se cambia Q = Delta(y) por Q = l^2 Delta(y)
+    c=copy.deepcopy(c)
+    for _,_,h in c[1]:
+        for z in h:
+            if z[0]!="inf" and z[1][1] and z[1][1][3]>=10: z[1][1]=[-2,-2,-2,z[1][1][3]]
+    return c
+prueba("peso Delta con otras potencias (alguno puede seguir valiendo)",[otra(c) for c in DE],False)
 P=[i for i,n in v.R4.items() if plana(n) is not None][:40]
 prueba("red con una especie que no cambia, certificado vacío",[[i,[]] for i in P])
 print("prueba negativa: correcta")
