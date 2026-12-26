@@ -25,6 +25,6 @@ for nom,(L,B) in casos.items():
                     w=b4.cert(L[int(t[0])-1][1],[float(x) for x in t[2:]])
                     if w and ok(L[int(t[0])-1][1],w): h[int(t[0])]=w
     H={L[i-1][0] for i in h}; E={i for i,_ in L if i in B}
-    print(nom,"| redes:",len(L),"| biestables halladas:",len(H),"| esperadas:",len(E),"| iguales:",H==E)
+    print(nom,"| redes:",len(L),"| biestables halladas:",len(H),"| esperadas:",len(E),"| iguales:",H==E,"| esperadas y NO halladas:",sorted(E-H),"| halladas y no esperadas:",sorted(H-E))
     q=[(i,n) for i,n in L if i not in H]; pl=[(i,n) for i,n in q if fija(n) is not None]; print("  no biestables con una especie que no cambia:",len(pl),"| confirmadas con el catálogo de dos especies:",sum(not plana(n) for _,n in pl))
     r=[(i,n) for i,n in q if fija(n) is None]; json.dump(r,open(f"{tmp}/{nom}.json","w")); print("  por certificar:",len(r),"| autónoma con red reducida biestable:",sum(autonoma(n) for _,n in r))

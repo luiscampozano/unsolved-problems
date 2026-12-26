@@ -44,6 +44,7 @@ if __name__=="__main__":
         else:
             e=fija(n); inv=not any(RX[r][0][e] or D[r][e] for r in n); c[("sin la especie" if inv else "especie que no cambia")+(", biestable" if p else ", no biestable")]+=1
             if inv and p: M.add(canon(n))
-    for k,v in c.items(): print(k,v)
+    from cuenta import balance
+    balance("redes4_planas (redes por examinar -> redes en que cambian las tres especies)",len(L),c["tres especies cambian"],{"decidida con el catálogo de dos especies: "+k if k[:4]!="tres" else k:v for k,v in c.items() if k!="tres especies cambian"})
     B={b["id"] for b in json.load(open("catalog/biestables.json"))}; A={canon(a["r"]) for a in json.load(open("catalog/atomos.json")) if len(a["r"])==4 and a["id"] in B and any(not any(D[r][e] or RX[r][0][e] for r in a["r"]) for e in range(3))}
     print("dos especies, mínimas de cuatro reacciones: aquí",len(M)+len(A),"(",len(A),"átomos ) | trabajo anterior",sum(len(m)==4 for m in MIN2 if sorted(m)<=sorted(sw(m))))

@@ -35,11 +35,14 @@ if __name__=="__main__":
     if os.path.exists(F):
         for l in open(F): i,r=json.loads(l); he[i,tuple(r[0]),r[1]]=r
     con={i for i in ids if os.environ.get('DELTA')!='1' or z.deltas(L[i])}   # DELTA=1: solo las redes que tienen ese peso
+    ya1=set(he); ya0=sum((i,n,k) in ya1 for i in ids for n,k in conos(L[i]))
     J=[(i,n,k,T,sem) for i in ids if i in con for n,k in conos(L[i]) if (i,n,k) not in he]; random.Random(sem).shuffle(J); fa=Counter(); t0=time.time()
     with open(F,"a") as out, Pool(int(sys.argv[5]),maxtasksperchild=20) as P:
         for i,n,k,r,m,t in P.imap_unordered(uno,J):
             if r: he[i,n,k]=r; out.write(json.dumps([i,r],separators=(",",":"))+"\n"); out.flush()
             else: fa[i]+=1
+    from cuenta import balance
+    to={i:list(conos(L[i])) for i in ids}; nt=sum(map(len,to.values())); balance('conos_dificiles (conos de las redes -> conos resueltos en esta pasada)',nt,len(J)-sum(fa.values()),{'ya resuelto en una pasada anterior':ya0,'no se intentó: red sin peso Delta (pasada solo para ese peso)':sum((i,n,k) not in ya1 for i in ids if i not in con for n,k in to[i]),'sin resolver, sigue pendiente':sum(fa.values())})
     comp=[i for i in ids if all((i,n,k) in he for n,k in conos(L[i]))]
-    print(f"semilla {sem}, {T:.0f} s: conos intentados {len(J)}, sin resolver {sum(fa.values())} | redes completas {len(comp)} de {len(ids)} | {time.time()-t0:.0f} s",flush=True)
+    print(f"semilla {sem}, {T:.0f} s: conos intentados {len(J)}, sin resolver {sum(fa.values())} | redes completas {len(comp)} de {len(ids)}; incompletas: {len(ids)-len(comp)} | {time.time()-t0:.0f} s",flush=True)
     if len(sys.argv)>6: open(sys.argv[6],"w").writelines(json.dumps([i,[he[i,n,k] for n,k in conos(L[i])]],separators=(",",":"))+"\n" for i in comp)

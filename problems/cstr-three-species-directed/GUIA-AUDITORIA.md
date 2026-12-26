@@ -49,7 +49,7 @@ El núcleo de Lean garantiza las pruebas. Lo que **no** garantiza es que los enu
 7. ¿La lista del Apéndice A del paper es la de `AtomData.lean`?
 8. ¿Es correcto el Teorema 10 (con un solo reactivo de dos moléculas no hay biestabilidad)? Está en Lean y la prueba cabe en un párrafo. ¿Ya era conocido?
    ¿Y el Teorema 9 (`bistable_iff`)? Son 352 biestables y 940 que no. La prueba está en Lean; revisa que `Bistable` (`Bist.lean`) diga lo que dice el paper y que el Lema 12 esté bien contado.
-   Las 251 redes biestables mínimas de tres reacciones ya están en Lean. Eso y las redes de cuatro reacciones tienen su propia guía: `GUIA-AUDITORIA-BIESTABILIDAD.md`.
+   Las 251 redes biestables mínimas de tres reacciones ya están en Lean. Eso y las redes de cuatro reacciones tienen su propia guía: `GUIA-AUDITORIA-BIESTABILIDAD.md`. Sigue siendo recomendable rehacer con otro programa `scripts/redes3_cubica.py` (36 redes) y `scripts/redes3_planas.py` (75 redes de dos especies).
 9. ¿Es correcto que ninguna red sin átomos tiene más de 48 reacciones, ni más de 15 pares reversibles? Lo dan dos métodos (HiGHS y CaDiCaL), pero no está en Lean.
 10. ¿Hay algún trabajo anterior que ya clasifique esta clase, o que ya muestre redes biestables de dos reacciones completamente abiertas? Falta leer a Lixiviant (2026).
 

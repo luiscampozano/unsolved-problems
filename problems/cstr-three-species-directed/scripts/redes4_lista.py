@@ -5,6 +5,7 @@ Uso: python3 scripts/redes4_lista.py"""
 import json,itertools
 from collections import Counter
 from base import *
+from cuenta import balance
 AT=json.load(open("catalog/atomos.json")); B={b["id"] for b in json.load(open("catalog/biestables.json"))}; R3={x["id"]:x["r"] for x in json.load(open("catalog/redes3.json"))}
 b=set().union(*[orbit(a["r"]) for a in AT if a["id"] in B and len(a["r"])<=3]+[orbit(R3[x["id"]]) for x in json.load(open("catalog/biestables3.json"))])
 at=set().union(*[orbit(a["r"]) for a in AT if len(a["r"])<=4]); a23=[x for x in at if len(x)<4]; a4={x for x in at if len(x)==4}
@@ -22,4 +23,5 @@ for n in itertools.combinations(range(84),4):
     ina=[j for j in range(3) if not any(D[r][j] or RX[r][0][j] for r in n)]; sin=[j for j in range(3) if not any(D[r][j] for r in n)]
     c["por examinar"]+=1; c[" una especie no aparece"]+=bool(ina); c[" una especie aparece y no cambia"]+=bool(sin) and not ina; o.append(n)
 open("catalog/redes4.txt","w").write("".join(f"{i+1} {' '.join(map(str,n))}\n" for i,n in enumerate(o)))
-for k,v in c.items(): print(k,v)
+balance("redes4_lista (redes de 4 reacciones salvo permutación -> redes por examinar)",c["redes"],len(o),{k:v for k,v in c.items() if k!="redes" and k!="por examinar" and k[0]!=" "})
+print("de las que salen:",{k.strip():v for k,v in c.items() if k[0]==" "})

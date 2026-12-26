@@ -39,5 +39,6 @@ if __name__=="__main__":
     f=ARG[2]; ls=(gzip.open(f,"rt") if f.endswith("gz") else open(f)).readlines(); pa,ps=map(int,ARG[3:5]) if len(ARG)>3 else (0,1); ls=ls[pa::ps]
     with Pool(int(ARG[1])) as P: R=P.map(red,ls,chunksize=8)
     mal=[x for x in R if isinstance(x[1],str)]; assert len({i for i,_ in R})==len(R)
+    from cuenta import balance; balance('verifica_conos4 (certificados leídos -> correctos)',len(ls),len(R)-len(mal),{'certificado MAL':len(mal)})
     print("redes con certificado correcto:",len(R)-len(mal),"de",len(R),"| hojas:",sum(x[1][0] for x in R if x not in mal),"| con pesos no triviales:",sum(x[1][1] for x in R if x not in mal),"| sin conos (solo caso autónomo):",sum(x[1][0]==0 for x in R if x not in mal),"| mal:",mal[:10])
     sys.exit(bool(mal))

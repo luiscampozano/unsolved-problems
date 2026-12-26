@@ -142,16 +142,20 @@ def vale(n,e,pr):
         if max(ac.values())>0: return False
     return True
 if __name__=="__main__":
+    from cuenta import balance
     F="catalog/polinomio4.json"; L={int(l.split()[0]):tuple(map(int,l.split()[1:])) for l in open("catalog/redes4.txt")}; B={int(l.split("|")[0]) for l in open("catalog/biestables4.txt")}
     if len(sys.argv)<2:
         c=[i for i in L if comunes(L[i])]; o=[i for i in c if descarta(L[i]) is not None]
+        balance('polinomio4, solo signos (redes por examinar -> descartadas como no biestables)',len(L),len(o),{'sin una especie común a los reactivos: el método no aplica':len(L)-len(c),'con especie común, pero los signos no bastan (no decide)':len(c)-len(o)})
         print("redes:",len(L),"| con especie común:",len(c),"| descartadas solo por signos:",len(o),"| biestables con especie común:",len(B&set(c)),"| biestables descartadas por error:",len(B&set(o))); assert not B&set(o)
     else:
         import os
         o=json.load(open(F)) if os.path.exists(F) else {}
         if sys.argv[1]!="comprueba":
-            for i in map(int,open(sys.argv[1])):
+            ids=list(map(int,open(sys.argv[1]))); ya=sum(str(i) in o for i in ids)
+            for i in ids:
                 for e in comunes(L[i]):
                     if str(i) not in o and (r:=prueba(L[i],e,int(os.environ.get("TOPE",6000)))) is not None: o[str(i)]=[e,r]
+            sc=sum(str(i) not in o and not comunes(L[i]) for i in ids); r_=sum(str(i) not in o for i in ids)-sc; balance('polinomio4 (redes -> descartes nuevos)',len(ids),len(ids)-ya-sc-r_,{'ya estaba descartada':ya,'sin especie común: el método no aplica':sc,'no se halló identidad: sigue pendiente':r_})
             json.dump(dict(sorted(o.items(),key=lambda x:int(x[0]))),open(F,"w"),separators=(",",":"))
         mal=[i for i,(e,r) in o.items() if not vale(L[int(i)],e,r)]; print("redes descartadas por el polinomio:",len(o),"| solo por signos:",sum(not r for _,r in o.values()),"| mal:",mal,"| biestables entre ellas:",len(B&{int(i) for i in o})); assert not mal and not B&{int(i) for i in o}

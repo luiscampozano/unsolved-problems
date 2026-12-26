@@ -7,6 +7,8 @@ from fractions import Fraction as F
 from biestables import hurwitz,m
 from biestables3 import ok
 from base import *
+from collections import Counter
+from cuenta import balance
 L=[tuple(map(int,l.split()[1:])) for l in open("catalog/redes4.txt")]; FB="catalog/biestables4.txt"
 def cert(N,p):
     fijas=[not any(D[r][i] for r in N) for i in range(3)]
@@ -27,13 +29,18 @@ if __name__=="__main__":
     B=lee()
     with Pool(4) as P:
         if sys.argv[1]!="comprueba":
-            c={}
+            c={}; nl=0; q=Counter(); ant=len(B)
             for f in sys.argv[1:]:
                 for l in open(f):
                     t=l.split()
-                    if t and t[0]!="#" and float(t[1])>0 and int(t[0]) not in B: c.setdefault(int(t[0]),[]).append([float(x) for x in t[2:]])
+                    nl+=1
+                    if not t or t[0]=="#": q["línea vacía o comentario"]+=1
+                    elif not float(t[1])>0: q["el buscador no halló dos estados estables (puntaje <= 0)"]+=1
+                    elif int(t[0]) in B: q["red que ya tenía testigo"]+=1
+                    else: c.setdefault(int(t[0]),[]).append([float(x) for x in t[2:]])
             sin=set(c)
             for i,w in P.imap(uno,[(i,p) for i in c for p in c[i]],chunksize=20):
                 if w: B[i]={a:[str(x) for x in v] for a,v in w.items()}; sin.discard(i)
+            balance('biestables4 (líneas del buscador -> candidatos nuevos)',nl,sum(map(len,c.values())),q); balance('biestables4 (redes candidatas -> testigos exactos nuevos)',len(c),len(B)-ant,{'ningún candidato pasa la aritmética exacta: '+' '.join(map(str,sorted(sin)[:20])):len(sin)})
             open(FB,"w").writelines(f"{i} | "+" | ".join(" ".join(B[i][a]) for a in "ykud")+"\n" for i in sorted(B)); print("candidatos:",len(c),"sin certificado exacto:",len(sin))
         assert all(P.map(rev,sorted(B.items()),chunksize=50)); print("redes de cuatro reacciones con testigo exacto comprobado:",len(B))

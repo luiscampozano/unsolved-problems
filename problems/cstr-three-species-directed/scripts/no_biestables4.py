@@ -212,10 +212,12 @@ if __name__=="__main__":
     L={int(l.split()[0]):tuple(map(int,l.split()[1:])) for l in open(os.environ.get("REDES4","catalog/redes4.txt"))}
     ids=sorted(L) if sys.argv[1]=="todos" else [int(x) for x in open(sys.argv[1])]; pa,ps,T=map(int,sys.argv[2:5]); TR=float(sys.argv[6]) if len(sys.argv)>6 else 60; rng=np.random.default_rng(4); t0=time.time()
     f=sys.argv[5]; hechos={json.loads(l)[0] for l in open(f)} if os.path.exists(f) else set()
+    from cuenta import balance
+    q=Counter(); mis=ids[pa::ps]; sal=0; falta=[i for i in mis if i not in L]; assert not falta,f"identificadores que no están en la lista: {falta[:10]}"
     with open(f,"a") as out:
-        for i in ids[pa::ps]:
-            if i in hechos or i not in L: continue
-            if time.time()-t0>T: break
+        for i in mis:
+            if i in hechos: q["ya tenía certificado en "+f]+=1; continue
+            if time.time()-t0>T: q["no se intentó: se acabó el tiempo de la pasada"]+=1; continue
             assert all(any(D[r][e] for r in L[i]) for e in range(3)),"una especie no cambia: el certificado sería vacío; ver redes4_planas.py"
             t1=time.time(); signal.setitimer(signal.ITIMER_REAL,TR,1)   # se repite: una excepción puede perderse dentro de una llamada en C
             try:
@@ -224,5 +226,7 @@ if __name__=="__main__":
             except (TimeoutError,AssertionError) as e: r,c=False,"tiempo" if isinstance(e,TimeoutError) else "signo deducido sin prueba"
             finally: signal.signal(signal.SIGALRM,signal.SIG_IGN); signal.setitimer(signal.ITIMER_REAL,0); signal.signal(signal.SIGALRM,alarma)
             print(i,"certificado" if r else "NO "+str(c)[:150],"%.1f s"%(time.time()-t1),flush=True)
-            if r: out.write(c+"\n"); out.flush()
+            if r: out.write(c+"\n"); out.flush(); sal+=1
+            else: q["sin certificado, queda pendiente: "+str(c)[:40]]+=1
             nb.FAC.clear() if len(nb.FAC)>200000 else None; nb.LPC.clear()
+    balance(f"no_biestables4, parte {pa} de {ps} (redes -> certificados nuevos)",len(mis),sal,q)

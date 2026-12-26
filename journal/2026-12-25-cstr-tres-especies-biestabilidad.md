@@ -73,3 +73,48 @@ La aritmética exacta rechazó los 817. Esas redes van ahora por el punto 1, y l
 | Dos especies, cuatro reacciones | 100 | 100 | — |
 
 Todas las demás (242 y 361, más 63 de dos especies) salen certificadas, y ninguna red biestable recibió certificado.
+
+
+## Cambios y omisiones
+
+Sección pedida por Luis hacia las 23:11 (regla de transparencia). Recoge todo lo que se hizo distinto de lo pedido, también lo anterior a la regla. **El auditor debe comprobarla contra
+los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
+
+**A. Instrucciones que no se cumplieron como estaban escritas**
+
+1. **«Cierra la parte 1 antes de empezar la 2»: no se cumplió.** La parte 1 cerró a las 21:26, pero la lista de redes de cuatro reacciones se subió a las 20:12 (commit 5539f310),
+   la primera versión del buscador a las 20:33 (c23cfafe), y los testigos, certificados y controles a las 20:59 (109ffa90). Se hizo mientras Mathlib y Actions compilaban la parte 1, y el diario
+   no lo dijo hasta ahora. El contenido de la parte 1 no depende de esos archivos.
+2. **Control 2b: a ciegas el buscador no dio todas las redes.** Halló 172 de 173 (falta la 390 de `redes3.json`) y 142 de 154 átomos (faltan 578, 614, 635, 692, 710, 712, 713, 716, 719, 721, 728 y 738).
+   En las 503 redes sin la tercera especie sí dio las 100, con testigo exacto propio, y son las mismas del catálogo publicado.
+   Las 13 que faltaban quedaron sin certificado, es decir, el método las dejaba «pendientes», no «no biestables». A las 23:14, sabiendo ya cuáles eran, una búsqueda más larga
+   (60 arranques, 1500 generaciones, tres anchos) halló las 13, con testigo exacto. Eso no es un control a ciegas.
+3. **Lean de la parte 2 antes de terminar la búsqueda.** El encargo dice «Lean solo si sobra tiempo». Los testigos se pasaron a Lean cuando aún había redes sin decidir.
+4. **«La compilación completa, al final de cada parte»:** la de la parte 2 se lanzó a las 23:08, con redes todavía pendientes. Si la lista de biestables crece, hay que repetirla.
+5. **1e:** se pedía probar primero certificados en las caras donde una razón vale 1 y, si no, el Lema 14 con la función implícita. No se hizo ninguna de las dos: se demostró `uncoincide`, otra vía.
+6. **Ahorro de cuota:** se consultaron procesos en marcha más veces de lo pedido y algunas salidas de prueba fueron largas (unas 50 líneas). Un proceso quedó atascado unos 48 minutos sin que se notara.
+
+**B. Decisiones que no estaban en el encargo**
+
+7. El tope venía en blanco; se fijó en 8 horas.
+8. Las 1 220 redes no biestables en que una especie no cambia se descartan con el catálogo de dos especies ya demostrado, no con conos. Las 124 biestables tienen además testigo exacto.
+9. Los certificados usan pesos (`P det J(x) + Q det J(y)`), y se agregaron dos métodos nuevos: descarte por polinomio (`polinomio4.py`) y peso Delta. Ninguno está en Lean.
+10. Las redes no biestables de cuatro reacciones **no** están en Lean; solo la mitad positiva (testigos y minimalidad).
+
+**C. Archivos anteriores que se modificaron**
+
+11. `src/biest.cpp` (tamaño de una tabla, de 5 000 a 400 000), `scripts/no_biestables_conos.py` (el límite del programa lineal se puede cambiar; por defecto sigue en 8 s), `scripts/lean_conos.py`
+    (la excepción de 110 y 119–121 queda solo para átomos), `scripts/lean_datos.py`, `scripts/verifica_conos.py` (pesos), `reproducir.sh`, el flujo de Actions, `CSTR3.lean`, `AxiomCheck.lean`,
+    `README.md`, `REVIEW.md`, `TABLERO.md` y `GUIA-AUDITORIA.md`. Ningún enunciado de Lean ya publicado se cambió.
+12. En `GUIA-AUDITORIA.md` y `REVIEW.md` se quitó una indicación al auditor: rehacer con otro programa las 36 redes de `redes3_cubica.py` y las de dos especies de `redes3_planas.py`, «lo menos revisado».
+    Se quitó porque esas redes pasaron a Lean, pero no se había avisado. La indicación se repone como recomendación.
+
+**D. Casos que los programas saltaban sin decirlo**
+
+13. Hasta las 23:13, `biestables4.py` no contaba los puntajes menores o iguales a cero, y `no_biestables4.py` no contaba las redes a las que no llegaba por tiempo ni avisaba de identificadores inexistentes.
+    `control4.py` no decía cuáles faltaban. Ahora todos imprimen un BALANCE (`scripts/cuenta.py`) y se detienen si no cuadra; `scripts/cuentas4.py` hace la cuenta global de las 26 724.
+    Los registros de las pasadas anteriores no tienen ese balance; lo que sí se puede comprobar es el resultado final.
+14. `rechazo4.py` prueba 40 certificados de cada clase como máximo, no todos.
+15. La muestra de cinco reacciones es una muestra, y descarta las redes en que una especie no cambia.
+16. Las pasadas con peso Delta solo miran las redes que tienen ese peso (49 de 81); las otras 32 van en las pasadas sin él.
+17. Intentos que no sirvieron y no dejan archivo: aplicar el argumento de signos del polinomio a las 50 redes en que todos los reactivos menos uno comparten una especie. Se probaron las 50 de una forma y 27 de otra; no resolvió ninguna.
