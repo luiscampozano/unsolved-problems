@@ -25,8 +25,8 @@ lemma hur_open {J : ℝ → Matrix (Fin 3) (Fin 3) ℝ} (c : ∀ i j, Continuous
   obtain ⟨h1, h2, h3⟩ := h
   have := c 0 0; have := c 0 1; have := c 0 2; have := c 1 0; have := c 1 1; have := c 1 2; have := c 2 0; have := c 2 1; have := c 2 2
   refine Filter.Eventually.and ?_ (Filter.Eventually.and ?_ ?_)
-  · exact ContinuousAt.eventually (f := fun t => _) (by fun_prop) (lt_mem_nhds h1)
-  · exact ContinuousAt.eventually (f := fun t => _) (by fun_prop) (lt_mem_nhds h2)
+  · exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) h1
+  · exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) h2
   · exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) h3
 
 /-- **Inheritance.** -/
@@ -57,12 +57,13 @@ theorem SB.mono {N M : Finset Rx} (h : SB N) (hs : N ⊆ M) : SB M := by
     · exact (Dc i).neg
     · exact continuous_const
   have le0 : 𝓝[>] (0 : ℝ) ≤ 𝓝 0 := nhdsWithin_le_nhds
-  have E3 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < D t i := fun i => le0 ((Dc i).continuousAt.eventually (lt_mem_nhds (by rw [D0]; exact hd i)))
+  have E3 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < D t i := fun i => le0 ((Dc i).continuousAt.eventually (lt_mem_nhds (by show 0 < D 0 i; rw [D0]; exact hd i)))
   have E4 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < D t i - SS M (k t) i := fun i =>
-    le0 (((Dc i).sub (SSc i)).continuousAt.eventually (lt_mem_nhds (by rw [D0, SS0, ← ud]; exact hu i)))
-  have E5 := le0 (hur_open (Jc fun _ => 1) (by rw [J0]; exact H1))
-  have E6 := le0 (hur_open (Jc l) (by rw [J0]; exact H2))
-  obtain ⟨t, ht, a3, a4, a5, a6⟩ := ((self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0).and
+    le0 (((Dc i).sub (SSc i)).continuousAt.eventually (lt_mem_nhds (by show 0 < D 0 i - SS M (k 0) i; rw [D0, SS0, ← ud]; exact hu i)))
+  have E5 : ∀ᶠ t in 𝓝[>] (0 : ℝ), Hur (jac M (k t) (D t) fun _ => 1) := le0 (hur_open (Jc fun _ => 1) (by rw [J0]; exact H1))
+  have E6 : ∀ᶠ t in 𝓝[>] (0 : ℝ), Hur (jac M (k t) (D t) l) := le0 (hur_open (Jc l) (by rw [J0]; exact H2))
+  have E1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
+  obtain ⟨t, ht, a3, a4, a5, a6⟩ := (E1.and
     ((eventually_all.2 E3).and ((eventually_all.2 E4).and (E5.and E6)))).exists
   refine ⟨k t, fun i => D t i - SS M (k t) i, D t, l, fun r hr => ?_, a4, a3, hl, hne, fun i => by rw [field_one]; ring, fun i => ?_, a5, a6⟩
   · simp only [hk]; split

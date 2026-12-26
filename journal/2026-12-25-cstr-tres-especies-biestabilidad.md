@@ -4,7 +4,7 @@ Autor: Ing. Luis Campozano, MBA. Rama `claude/cstr-tres-especies-biestabilidad`.
 
 **Inicio: 25-dic-2026, 19:55 (Ecuador, UTC-5).** El encargo dejó el tope en blanco ("___ horas"). Se fija **8 horas: tope 03:55 del 26-dic; cierre reservado desde las 02:19.** Si Luis quería otro número, se ajusta.
 
-## Fase 1a. Enunciado y plan (19:55 – 20:25)
+## Fase 1a. Enunciado y plan (19:55 – 20:00)
 
 **Enunciado que se quiere en Lean** (definiciones ya publicadas, sin cambios: `Bistable`, `IsRx`, `pmr`):
 

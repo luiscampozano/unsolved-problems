@@ -140,7 +140,7 @@ theorem flat {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) {e f g : Fin 3} (h1 : e 
         simp only [co, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at a
         subst a
         simp only [co, dmono, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, v, w]
-        interval_cases p <;> interval_cases q <;> interval_cases s <;> first | (exfalso; omega) | (norm_num; done) | (norm_num; ring_nf; try simp)
+        (try interval_cases p) <;> (try interval_cases q) <;> (try interval_cases s) <;> first | (exfalso; omega) | (norm_num; done) | (norm_num; ring_nf; try simp)
     constructor
     · refine sum_congr rfl fun r hr => ?_
       have := (key r hr).1

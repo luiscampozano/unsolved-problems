@@ -55,15 +55,16 @@ lemma core1 {m k1 k2 uA uB dB α β a1 b1 a2 b2 : ℝ} (hk1 : 0 < k1) (hk2 : 0 <
   rcases le_or_gt m 0 with hm | hm
   · have sq : b1 ^ 2 ≤ b2 ^ 2 := by nlinarith
     have key := hom_mono (F1 := uA + α * k2 * b1 ^ 2) (F2 := uA + α * k2 * b2 ^ 2) (X1 := a1) (X2 := a2) hm hk1 pb1 hb
-      (by have := mul_le_mul_of_nonneg_left sq (mul_nonneg hα hk2.le); linarith) (by positivity) (by linear_combination e1) (by linear_combination f1)
+      (by have := mul_le_mul_of_nonneg_left sq (mul_nonneg hα hk2.le); linarith) (by positivity) (by linear_combination -e1) (by linear_combination -f1)
     have h1 := mul_le_mul_of_nonneg_left key hk1.le
     have h2 := mul_le_mul_of_nonneg_left sq (mul_nonneg (neg_nonneg.2 hβ) hk2.le)
     have h3 := mul_lt_mul_of_pos_left hb hdB
     linarith
   · have z1 : m / k1 < b1 := by
       rw [div_lt_iff₀ hk1]
-      have : 0 < a1 * (b1 * k1 - m) := by have : 0 ≤ α * k2 * b1 ^ 2 := by positivity
-                                          linarith
+      have : 0 < a1 * (b1 * k1 - m) := by
+        have : 0 ≤ α * k2 * b1 ^ 2 := by positivity
+        linarith
       linarith [(mul_pos_iff_of_pos_left pa1).1 this]
     have := cubic_end (c3 := -α * k1 * k2 + β * k1 * k2) (c2 := -β * k2 * m - dB * k1) (c1 := dB * m - k1 * uA + k1 * uB) (c0 := -m * uB) hb
       (by linear_combination (-b1 * k1) * e1 + (b1 * k1 - m) * e2) (by linear_combination (-b2 * k1) * f1 + (b2 * k1 - m) * f2)
@@ -97,9 +98,9 @@ lemma core2 {m k1 k2 uA uB uC dB dC α β p a1 b1 c1 a2 b2 c2 : ℝ} (hk1 : 0 < 
       have cb0 := mul_pos pc1 pb1
       rcases h0 with rfl | rfl
       · have kc := hom_mono (m := -dC) (F1 := uC) (F2 := uC) (X1 := c1) (X2 := c2) (by linarith) hk2 pb1 hb le_rfl hC.le (by linear_combination -e3) (by linear_combination -f3)
-        refine ⟨hom_mono (F1 := uA + α * k2 * (c1 * b1)) (F2 := uA + α * k2 * (c2 * b2)) hm hk1 pb1 hb ?_ (by positivity) (by linear_combination e1) (by linear_combination f1), kc⟩
+        refine ⟨hom_mono (F1 := uA + α * k2 * (c1 * b1)) (F2 := uA + α * k2 * (c2 * b2)) hm hk1 pb1 hb ?_ (by positivity) (by linear_combination -e1) (by linear_combination -f1), kc⟩
         have := mul_le_mul_of_nonneg_left kc (mul_nonneg hα hk2.le); linarith
-      · have ka := hom_mono (F1 := uA) (F2 := uA) (X1 := a1) (X2 := a2) hm hk1 pb1 hb le_rfl hA.le (by linear_combination e1) (by linear_combination f1)
+      · have ka := hom_mono (F1 := uA) (F2 := uA) (X1 := a1) (X2 := a2) hm hk1 pb1 hb le_rfl hA.le (by linear_combination -e1) (by linear_combination -f1)
         refine ⟨ka, hom_mono (m := -dC) (F1 := uC + p * k1 * (a1 * b1)) (F2 := uC + p * k1 * (a2 * b2)) (by linarith) hk2 pb1 hb ?_ (by positivity) (by linear_combination -e3) (by linear_combination -f3)⟩
         have := mul_le_mul_of_nonneg_left ka (mul_nonneg hp hk1.le); linarith
     have h1 := mul_le_mul_of_nonneg_left key.1 hk1.le
@@ -174,8 +175,9 @@ theorem fam1 (p x y z : ℕ) (hy : y ≤ 2) : ¬ Bistable ({((1,0,0),(2,0,0)), (
   obtain ⟨b1, b2, b3⟩ := E Y hfy
   have DX := DD X sx.det_neg
   have DY := DD Y sy.det_neg
-  have hβ : (y : ℝ) - 2 ≤ 0 := by have : (y : ℝ) ≤ 2 := by exact_mod_cast hy
-                                 linarith
+  have hβ : (y : ℝ) - 2 ≤ 0 := by
+    have : (y : ℝ) ≤ 2 := by exact_mod_cast hy
+    linarith
   rcases lt_trichotomy (X 1) (Y 1) with h | h | h
   · exact core1 k1 k2 (hu 0) (hd 1) (Nat.cast_nonneg x) hβ (hX 0) (hX 1) h a1 a2 b1 b2 DX DY
   · refine hXY ?_
@@ -221,8 +223,9 @@ theorem fam2 (p x y : ℕ) (hy : y ≤ 1) (h0 : p = 0 ∨ x = 0) : ¬ Bistable (
   obtain ⟨b1, b2, b3⟩ := E Y hfy
   have DX := DD X sx.det_neg
   have DY := DD Y sy.det_neg
-  have hβ : (y : ℝ) - 1 ≤ 0 := by have : (y : ℝ) ≤ 1 := by exact_mod_cast hy
-                                 linarith
+  have hβ : (y : ℝ) - 1 ≤ 0 := by
+    have : (y : ℝ) ≤ 1 := by exact_mod_cast hy
+    linarith
   have h0' : (p : ℝ) = 0 ∨ (x : ℝ) = 0 := by rcases h0 with h | h <;> simp [h]
   rcases lt_trichotomy (X 1) (Y 1) with h | h | h
   · exact core2 k1 k2 (hu 0) (hu 2) (hd 1) (hd 2) (Nat.cast_nonneg x) hβ (Nat.cast_nonneg p) h0' (hX 0) (hX 1) (hX 2) (hY 0) h a1 a2 a3 b1 b2 b3 DX DY

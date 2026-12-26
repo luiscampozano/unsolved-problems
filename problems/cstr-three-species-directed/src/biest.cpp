@@ -33,7 +33,7 @@ static double score(const vector<int>&N,const double*p,double*u,double*d){double
     double w=l[i]-1;if(fabs(w)<1e-3)return -2;d[i]=(f2-f1)/w;u[i]=d[i]-f1;double q=g/fabs(w);s=min(s,min(nm(d[i],q),nm(u[i],q+g)));}
   if(s<=0)return s-1;                       // primero, entradas y salidas positivas
   return min(s,min(hur(N,k,z1,d),hur(N,k,l,d)));}
-int main(int c,char**v){tabla();ifstream f(v[1]);int nr=atoi(v[2]),np=atoi(v[3]),sem=atoi(v[4]),pa=atoi(v[5]),ps=atoi(v[6]);string L;int id=0;double sd=getenv("SD")?atof(getenv("SD")):2.0;const char*sal=getenv("SALTA");vector<char> ya(5000,0);if(sal){ifstream g(sal);int x;while(g>>x)ya[x]=1;}
+int main(int c,char**v){tabla();ifstream f(v[1]);int nr=atoi(v[2]),np=atoi(v[3]),sem=atoi(v[4]),pa=atoi(v[5]),ps=atoi(v[6]);string L;int id=0;double sd=getenv("SD")?atof(getenv("SD")):2.0;const char*sal=getenv("SALTA");vector<char> ya(400000,0);if(sal){ifstream g(sal);int x;while(g>>x)ya[x]=1;}
   while(getline(f,L)){istringstream q(L);vector<int>N;int x;while(q>>x)N.push_back(x);if(N.empty())continue;id++;if(id%ps!=pa||ya[id])continue;
     mt19937_64 g(sem*100003+id);normal_distribution<double> no;int n=3+N.size();double best=-9,bp[11];
     for(int r=0;r<nr;r++){double p[11],u[3],d[3];for(int i=0;i<n;i++)p[i]=sd*no(g);double s=score(N,p,u,d),h=1;

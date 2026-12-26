@@ -130,9 +130,9 @@ theorem push {N : Finset Rx} {K : Rx → ℝ} {d l : Fin 3 → ℝ} (h : Pt N K 
     exact ((((((((J 0 0).mul (J 1 1)).mul (J 2 2)).sub (((J 0 0).mul (J 1 2)).mul (J 2 1))).sub (((J 0 1).mul (J 1 0)).mul (J 2 2))).add
       (((J 0 1).mul (J 1 2)).mul (J 2 0))).add (((J 0 2).mul (J 1 0)).mul (J 2 1))).sub (((J 0 2).mul (J 1 1)).mul (J 2 0)))
   have E1 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < lt' l v t i := fun i =>
-    le0 ((lc i).continuousAt.eventually (lt_mem_nhds (by rw [l0]; exact hl i)))
+    le0 ((lc i).continuousAt.eventually (lt_mem_nhds (by show 0 < lt' l v 0 i; rw [l0]; exact hl i)))
   have E2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ r ∈ N, 0 < kt K κ t r := (eventually_all_finset N).2 fun r hr =>
-    le0 ((Kc r).continuousAt.eventually (lt_mem_nhds (by rw [k0]; exact hK r hr)))
+    le0 ((Kc r).continuousAt.eventually (lt_mem_nhds (by show 0 < kt K κ 0 r; rw [k0]; exact hK r hr)))
   have E3 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < D t i := fun i => (T i).eventually (lt_mem_nhds (hd i))
   have E4 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < D t i - SS N (kt K κ t) i := fun i => by
     have : Continuous fun t => SS N (kt K κ t) i := by simp only [SS]; exact continuous_finset_sum _ fun r _ => (Kc r).mul continuous_const
@@ -170,23 +170,23 @@ theorem nudge {N : Finset Rx} {K : Rx → ℝ} {d l : Fin 3 → ℝ} (h : Pt N K
   have d0 : (fun i => d i + 0 * δ i) = d := by funext i; simp
   have le0 : 𝓝[>] (0 : ℝ) ≤ 𝓝 0 := nhdsWithin_le_nhds
   have jc : ∀ z : Fin 3 → ℝ, Continuous fun t : ℝ => (jac N (kt K κ t) (fun i => d i + t * δ i) z).det := fun z => by
-    have : ∀ i j, Continuous fun t : ℝ => jac N (kt K κ t) (fun i => d i + t * δ i) z i j := fun i j => by
+    have J : ∀ i j, Continuous fun t : ℝ => jac N (kt K κ t) (fun i => d i + t * δ i) z i j := fun i j => by
       simp only [jac]
       refine Continuous.add ?_ (continuous_finset_sum _ fun r _ => (Kc r).mul continuous_const)
       split
       · exact (dc i).neg
       · exact continuous_const
     simp only [Matrix.det_fin_three]
-    have := this 0 0; have := this 0 1
-    fun_prop
+    exact ((((((((J 0 0).mul (J 1 1)).mul (J 2 2)).sub (((J 0 0).mul (J 1 2)).mul (J 2 1))).sub (((J 0 1).mul (J 1 0)).mul (J 2 2))).add
+      (((J 0 1).mul (J 1 2)).mul (J 2 0))).add (((J 0 2).mul (J 1 0)).mul (J 2 1))).sub (((J 0 2).mul (J 1 1)).mul (J 2 0)))
   have E2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ r ∈ N, 0 < kt K κ t r := (eventually_all_finset N).2 fun r hr =>
-    le0 ((Kc r).continuousAt.eventually (lt_mem_nhds (by rw [k0]; exact hK r hr)))
+    le0 ((Kc r).continuousAt.eventually (lt_mem_nhds (by show 0 < kt K κ 0 r; rw [k0]; exact hK r hr)))
   have E3 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < d i + t * δ i := fun i => le0 ((dc i).continuousAt.eventually (lt_mem_nhds (by simpa using hd i)))
   have E4 : ∀ i, ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < d i + t * δ i - SS N (kt K κ t) i := fun i => by
     have : Continuous fun t => SS N (kt K κ t) i := by simp only [SS]; exact continuous_finset_sum _ fun r _ => (Kc r).mul continuous_const
-    exact le0 (((dc i).sub this).continuousAt.eventually (lt_mem_nhds (by rw [k0]; simpa using hu i)))
+    exact le0 (((dc i).sub this).continuousAt.eventually (lt_mem_nhds (by show 0 < d i + 0 * δ i - SS N (kt K κ 0) i; rw [k0]; simpa using hu i)))
   have E5 : ∀ z : Fin 3 → ℝ, (jac N K d z).det < 0 → ∀ᶠ t in 𝓝[>] (0 : ℝ), (jac N (kt K κ t) (fun i => d i + t * δ i) z).det < 0 := fun z hz =>
-    le0 ((jc z).continuousAt.eventually (gt_mem_nhds (by rw [k0, d0]; exact hz)))
+    le0 ((jc z).continuousAt.eventually (gt_mem_nhds (by show (jac N (kt K κ 0) (fun i => d i + 0 * δ i) z).det < 0; rw [k0, d0]; exact hz)))
   filter_upwards [E2, eventually_all.2 E3, eventually_all.2 E4, E5 _ h1, E5 _ h2] with t a2 a3 a4 a5 a6
   refine ⟨hl, a2, a3, a4, fun i => ?_, a5, a6⟩
   have e1 : sA N (kt K κ t) l i = sA N K l i := sum_congr rfl fun r hr => by
@@ -195,7 +195,7 @@ theorem nudge {N : Finset Rx} {K : Rx → ℝ} {d l : Fin 3 → ℝ} (h : Pt N K
     · rw [hκ r hr hr0]; ring
   rw [e1, hA]
   by_cases hi : δ i = 0
-  · rw [hi]; ring
+  · show _ = (d i + t * δ i) * (l i - 1); rw [hi]; ring
   · rw [hδ i hi]; ring
 
 /-- An affine function with nonzero slope is nonzero for small `t > 0`. -/

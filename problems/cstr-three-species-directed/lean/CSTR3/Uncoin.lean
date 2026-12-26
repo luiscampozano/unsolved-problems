@@ -11,10 +11,10 @@ def Aut (N : Finset Rx) (e : Fin 3) : Prop := ∀ r ∈ N, dl r e ≠ 0 → ∀ 
 
 lemma sum3 {e f g : Fin 3} (h1 : e ≠ f) (h2 : e ≠ g) (h3 : f ≠ g) (F : Fin 3 → ℝ) : ∑ j, F j = F e + F f + F g := by
   rw [Fin.sum_univ_three]
-  fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
+  fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; done) | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
 lemma prod3 {e f g : Fin 3} (h1 : e ≠ f) (h2 : e ≠ g) (h3 : f ≠ g) (F : Fin 3 → ℝ) : ∏ j, F j = F e * F f * F g := by
   rw [Fin.prod_univ_three]
-  fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
+  fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; done) | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
 lemma size3 {e f g : Fin 3} (h1 : e ≠ f) (h2 : e ≠ g) (h3 : f ≠ g) (c : Cx) : size c = co c e + co c f + co c g := by
   simp only [size]
   fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp [co]; try omega)
@@ -23,7 +23,7 @@ lemma all3 {e f g : Fin 3} (h1 : e ≠ f) (h2 : e ≠ g) (h3 : f ≠ g) (i : Fin
 lemma det3 {e f g : Fin 3} (h1 : e ≠ f) (h2 : e ≠ g) (h3 : f ≠ g) (J : Matrix (Fin 3) (Fin 3) ℝ) : J.det =
     J e e * J f f * J g g - J e e * J f g * J g f - J e f * J f e * J g g + J e f * J f g * J g e + J e g * J f e * J g f - J e g * J f f * J g e := by
   rw [Matrix.det_fin_three]
-  fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
+  fin_cases e <;> fin_cases f <;> fin_cases g <;> first | exact absurd rfl h1 | exact absurd rfl h2 | exact absurd rfl h3 | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; done) | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
 
 lemma dmono_pos {l : Fin 3 → ℝ} (hl : ∀ i, 0 < l i) {c : Cx} {j : Fin 3} (h : co c j ≠ 0) : 0 < dmono l c j := by
   have a := hl 0; have b := hl 1; have d := hl 2
@@ -185,8 +185,9 @@ lemma two_zero (hN : ∀ r ∈ N, IsRx r) (h : Pt N K d l) (h1 : e ≠ f) (h2 : 
       · rw [h5]; ring
       · have a1 := ha r hr h5 f h1.symm
         have a2 := ha r hr h5 g h2.symm
-        rw [mono, prod3 h1 h2 h3, a1, a2]
-        simp [lt', le, h2]
+        have a3 : mono (lt' l (fun j => if j = g then 1 else 0) t) r.1 = 1 := by
+          rw [mono, prod3 h1 h2 h3, a1, a2]; simp [lt', le, h2]
+        rw [a3]; ring
     · exact Or.inl lf
     · refine Or.inr (Or.inl ⟨lg, by simp, ?_⟩)
       simp only [mul_assoc]
@@ -198,6 +199,13 @@ lemma two_zero (hN : ∀ r ∈ N, IsRx r) (h : Pt N K d l) (h1 : e ≠ f) (h2 : 
   · exact absurd rfl hj
   · exact p2 _ (Or.inl lf)
   · exact p2 _ (Or.inr (by simp))
+
+lemma cram {a b c d m n : ℝ} (p q : ℝ) (hm : m ≠ 0) (hn : n ≠ 0) (h : a * d - c * b ≠ 0) :
+    (q * b - p * d) / (m * (a * d - c * b)) * (a * m) + (p * c - q * a) / (n * (a * d - c * b)) * (b * n) + p = 0 ∧
+    (q * b - p * d) / (m * (a * d - c * b)) * (c * m) + (p * c - q * a) / (n * (a * d - c * b)) * (d * n) + q = 0 := by
+  obtain ⟨D, hD⟩ : ∃ D, D = a * d - c * b := ⟨_, rfl⟩
+  rw [← hD] at h ⊢
+  constructor <;> (field_simp; rw [hD]; ring)
 
 /-- Two coincidences. -/
 lemma two_e (hN : ∀ r ∈ N, IsRx r) (h : Pt N K d l) (h1 : e ≠ f) (h2 : e ≠ g) (h3 : f ≠ g) (le : l e = 1) (lg : l g = 1) (lf : l f ≠ 1) : Apart N := by
@@ -217,16 +225,14 @@ lemma two_e (hN : ∀ r ∈ N, IsRx r) (h : Pt N K d l) (h1 : e ≠ f) (h2 : e �
       rw [single_sum m1, single_sum m2, sum3 h1 h2 h3]
       simp only [if_true, h1, h3.symm, if_false]
       change _ + (J i i * 1 + J i f * 0 + J i g * 1) = 0
-      field_simp
-      simp only [hbe, hbg]; ring
+      linear_combination (cram be bg q1 q2 Δ).1 + hbe
     · exact Or.inl lf
     · refine Or.inr ⟨lg, by simp [h3.symm], ?_⟩
       simp only [mul_assoc, add_mul, sum_add_distrib]
       rw [single_sum m1, single_sum m2, sum3 h1 h2 h3]
       simp only [if_true, h1, h3.symm, if_false]
       change _ + (J i e * 1 + J i f * 0 + J i i * 1) = 0
-      field_simp
-      simp only [hbe, hbg]; ring
+      linear_combination (cram be bg q1 q2 Δ).2 + hbg
   push Not at hA
   by_cases hB : ∃ r1 ∈ N, co r1.1 f ≠ 0 ∧ (dl r1 e ≠ 0 ∨ dl r1 g ≠ 0)
   · obtain ⟨r1, m1, f1, w⟩ := hB
