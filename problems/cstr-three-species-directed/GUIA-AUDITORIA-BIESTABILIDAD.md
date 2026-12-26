@@ -1,5 +1,7 @@
 # Guía única para la auditoría: biestabilidad con tres especies (tres reacciones, cuatro reacciones y paper)
 
+**Estado:** auditoría hecha el 26-dic-2026 (`review/gemini_review_biestabilidad.md`). Se conserva la guía tal como se entregó.
+
 **Para:** Gemini Helium (Antigravity, esfuerzo alto). **Encarga y autor único:** Ing. Luis Campozano, MBA. **Construyó:** Claude (Claude Code).
 **Rama:** `claude/cstr-tres-especies-biestabilidad`. **Carpeta:** `problems/cstr-three-species-directed/`.
 **Qué se audita, en una sola ronda:** tres reacciones (en Lean), cuatro reacciones (una parte en Lean y otra calculada) y el paper nuevo, en español y en inglés (`paper-biestabilidad/`).

@@ -1,6 +1,6 @@
 # Tablero — CSTR, tres especies, reacciones dirigidas
 
-- **Rama:** `claude/cstr-tres-especies` (sin tocar `main`). **Carpeta:** `problems/cstr-three-species-directed/`.
+- **Ramas:** `claude/cstr-tres-especies` (primer trabajo, ya en `main`) y `claude/cstr-tres-especies-biestabilidad` (segundo trabajo, sin tocar `main`). **Carpeta:** `problems/cstr-three-species-directed/`.
 - **Constructor:** Claude (Claude Code). **Auditor:** Gemini Helium (Google). **Dirige y aprueba:** Luis Campozano.
 
 | Tarea | Estado | Hora (Ecuador, 25-dic-2026) | Notas |
@@ -11,7 +11,7 @@
 | Fases 3, 4 y 5. Átomos, pesos, cobertura | Completadas | 08:33 – 09:00 | 1 292 átomos, 69 regiones, 1 499 pesos |
 | Fase 6. Lean, meta C | Completada | 09:02 – 09:46 | `classification`, `minimal_iff` |
 | Secundaria. Biestabilidad de los átomos | Completada, en Lean | 09:40 – 10:35 y 12:33 – 14:08 | 352 biestables y 940 no; ninguno sin decidir (`bistable_iff`) |
-| Extensión. Redes biestables mínimas de tres reacciones | Completada, **calculada** | 13:39 – 14:02 | 251: 78 átomos y otras 173. Con cuatro reacciones o más queda abierta |
+| Extensión. Redes biestables mínimas de tres reacciones | Completada, **calculada** | 13:39 – 14:02 | 251: 78 átomos y otras 173. **Fila histórica, superada:** hoy está demostrado en Lean (abajo), y las de cuatro reacciones están contadas |
 | Fase 7. Paper ES/EN y documentos | Borrador completo | 09:50 – 10:39 y 14:00 – 14:45 | Sin DOI, sin publicar |
 | Auditoría de Gemini | Hecha: listo después de corregir | hasta las 15:15 | `review/gemini_review.md`; 1 hallazgo mayor y 5 menores |
 | Correcciones | Hechas | 15:15 – 15:30 | `review/respuesta_gemini.md` |
@@ -20,7 +20,8 @@
 | Biestabilidad de cuatro reacciones | Completada: 6 921 exactas, **calculado** | 20:12 – 01:59 y 26-dic, 06:37 – 08:06 | Testigos y minimalidad en Lean (Actions 51894699999, 474 módulos); que no haya más, calculado. `RESULTADOS-BIESTABILIDAD.md` |
 | Punto medio (67 redes) y polinomio (54), en Lean | Completada | 26-dic, 08:08 – 08:54 | `not_bistable_mid4`, `not_bistable_poly4`; Actions 51957287997, 520 módulos |
 | Paper nuevo de biestabilidad, ES/EN | Borrador completo | 26-dic, 08:07 – 09:10 | `paper-biestabilidad/`. DOI pendiente, sin publicar |
-| Auditoría del segundo trabajo | Pendiente | | Guía única: `GUIA-AUDITORIA-BIESTABILIDAD.md` |
+| Auditoría del segundo trabajo | Hecha: ningún hallazgo crítico ni mayor, 6 menores | 26-dic, hasta las 10:52 | `review/gemini_review_biestabilidad.md`, sobre el commit 1fea9bf8 |
+| Correcciones de esa auditoría | Hechas | 26-dic, 10:54 – 11:05 | `review/respuesta_gemini_biestabilidad.md` |
 | Publicación | DOI [10.5281/zenodo.25643868](https://doi.org/10.5281/zenodo.25643868) | 2026-12-25 | Ver `publicacion/PASOS.md` |
 
 **Corrida limpia de Actions para el auditor:** 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.

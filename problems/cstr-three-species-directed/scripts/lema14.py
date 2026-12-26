@@ -1,5 +1,7 @@
 # Lema 14 del paper, parte final, con fracciones exactas: si E es autónomo y x_E=y_E, det J(x)+det J(y) = 0 (243 redes); en las 44 planas biestables no.
-import json,random,itertools
+import json,random,itertools,sys
+sys.path.insert(0,'scripts')
+from cuenta import balance
 from fractions import Fraction as Q
 R=json.load(open('catalog/redes3.json')); random.seed(5)
 def lado(s):
@@ -30,5 +32,6 @@ for i in C:
     for E in autos(N):
         p+=1; m+=any(suma(N,E)!=0 for _ in range(8))
 P=json.load(open('catalog/planas3.json')); B=[int(i) for i in P if P[i]=='biestable']
+sin=sum(not autos(red(i)) for i in C); balance('lema14 (redes de conos -> con alguna especie autónoma, comprobadas)',len(C),len(C)-sin,{'sin especie autónoma, no hay nada que comprobar':sin}); balance('lema14 (pares red-E -> con suma cero)',p,p-m,{'suma distinta de 0':m})
 print('redes de conos:',len(C),'| pares red-E autónomo:',p,'| con suma distinta de 0:',m)
 print('control, planas biestables con algún E de suma no nula:',sum(any(suma(red(i),E)!=0 for E in autos(red(i)) for _ in range(3)) for i in B),'de',len(B))

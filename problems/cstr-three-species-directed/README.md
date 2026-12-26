@@ -2,7 +2,7 @@
 
 **Estado (25-dic-2026): clasificación demostrada en Lean para cualquier número de reacciones (meta C). Revisado por Gemini Helium (Antigravity, esfuerzo alto) en dos rondas (`review/`). DOI [10.5281/zenodo.25643868](https://doi.org/10.5281/zenodo.25643868).**
 
-**Segundo trabajo (26-dic-2026): redes biestables mínimas.** Hay 251 con tres reacciones (demostrado en Lean) y 6 921 con cuatro (que lo son, demostrado en Lean; que no hay más, calculado). Borrador del paper en `paper-biestabilidad/`; falta la auditoría y el DOI.
+**Segundo trabajo (26-dic-2026): redes biestables mínimas.** Hay 251 con tres reacciones (demostrado en Lean) y 6 921 con cuatro (que lo son, demostrado en Lean; que no hay más, calculado). Paper en `paper-biestabilidad/`, sin publicar. Auditoría de Gemini Helium: sin hallazgos críticos ni mayores; las seis observaciones menores están corregidas (`review/`). Falta el DOI.
 
 > Una red bimolecular completamente abierta con tres especies puede tener dos o más estados estacionarios positivos **si y solo si** contiene uno de **1 292 átomos**, salvo permutación de A, B y C. Hay 22 átomos de dos reacciones, 397 de tres, 515 de cuatro y 358 de cinco.
 

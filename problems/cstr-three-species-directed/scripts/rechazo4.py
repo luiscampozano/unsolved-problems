@@ -6,11 +6,13 @@ import sys,gzip,json,copy,itertools
 f=sys.argv[1]; ls=list(gzip.open(f,"rt") if f.endswith("gz") else open(f)); sys.argv=sys.argv[:1]
 import verifica_conos4 as v
 from redes4_planas import plana,fija
+from cuenta import balance
+TOT={'alterados':0,'rechazados':0,'valen':{}}; USA=set()
 def bien(x):
     try: return not isinstance(v.red(json.dumps(x))[1],str)
     except (IndexError,ValueError,KeyError): return False   # el programa se detiene con error: también es un rechazo
 def prueba(n,xs,todos=True):
-    r=[bien(x) for x in xs]; print(f"{n}: {len(r)-sum(r)} de {len(r)} rechazados"); assert r and (not any(r) if todos else not all(r)); return r
+    r=[bien(x) for x in xs]; TOT['alterados']+=len(r); TOT['rechazados']+=len(r)-sum(r); TOT['valen'][n]=sum(r); print(f"{n}: {len(r)-sum(r)} de {len(r)} rechazados"); assert r and (not any(r) if todos else not all(r)); return r
 C=[json.loads(l) for l in ls]; T=lambda w:w is None or tuple(w)==(0,0,0,-1)
 U=[c for c in C if c[1]][:40]; print("certificados leídos:",len(C),"| sin conos:",sum(not c[1] for c in C),"| con más de una hoja:",sum(any(len(h)>1 for _,_,h in c[1]) for c in C),"| con signos deducidos:",sum(any(d for _,_,h in c[1] for z in h for d in z[3]) for c in C),"| se prueban 40 de cada clase como máximo"); assert all(bien(c) for c in U); print("sin alterar:",len(U),"aceptados")
 prueba("falta un cono",[[i,ce[1:]] for i,ce in U])
@@ -62,4 +64,7 @@ def otra(c):   # Delta sirve como peso solo con sus potencias: se cambia Q = Del
 prueba("peso Delta con otras potencias (alguno puede seguir valiendo)",[otra(c) for c in DE],False)
 P=[i for i,n in v.R4.items() if plana(n) is not None][:40]
 prueba("red con una especie que no cambia, certificado vacío",[[i,[]] for i in P])
+for g in (U,R,E,W,DE): USA|={c[0] for c in g}
+balance("rechazo4 (certificados leídos -> usados en alguna prueba)",len(C),len(USA),{"no usados: 40 de cada clase como máximo":len(C)-len(USA)})
+balance("rechazo4 (certificados alterados -> rechazados)",TOT['alterados'],TOT['rechazados'],{"siguen valiendo, "+k:x for k,x in TOT['valen'].items()})
 print("prueba negativa: correcta")

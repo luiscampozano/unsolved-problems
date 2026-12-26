@@ -5,6 +5,7 @@ import ast,re,sys
 from collections import Counter
 sys.path.insert(0,'scripts')
 from base import RX
+from cuenta import balance
 N='ABC'; cx=lambda c:'+'.join((str(k) if k>1 else '')+N[i] for i,k in enumerate(c) if k) or '0'
 red=lambda n:r";\ \allowbreak ".join(cx(RX[r][0])+r" \to "+cx(RX[r][1]) for r in n)
 s=open('lean/CSTR3/Tab3.lean').read(); G=[ast.literal_eval('['+re.search(r'def '+n+r' : List \(List ℕ\) := \[(.*?)\]\s*\n\n',s,re.S).group(1)+']') for n in ('min2','min3a','min3b')]
@@ -19,4 +20,5 @@ open('paper-biestabilidad/app_medio.tex','w').write("\n".join(r"\at{%d}{%s}"%(i,
 C=Counter(tuple(sorted((cx(RX[r][0]) for r in L[i]),key=lambda x:(len(x),x))) for i in M); assert sum(C.values())==67
 open('paper-biestabilidad/tab_medio.tex','w').write("\n".join("$%s$ & %d\\\\"%(",\\ ".join(k),v) for k,v in C.most_common())+"\n\\bottomrule\n")
 u=lambda n:sum(any(RX[r][q][i] for r in n for q in (0,1)) for i in range(3)); W=[L[int(l.split('|')[0])] for l in open('catalog/biestables4.txt')]
+balance("paper_biestabilidad, app_min (redes de Tab3.lean -> entradas del apéndice)",sum(map(len,G)),j,{}); balance("paper_biestabilidad, app_medio (redes por examinar -> entradas del apéndice)",len(L),len(M),{"no son del punto medio":len(set(L)-set(M))})
 print("mínimas por número de especies que usan: dos reacciones",Counter(map(u,G[0])),"| tres",Counter(map(u,G[1]+G[2])),"| cuatro, sin los 154 átomos",Counter(map(u,W)))

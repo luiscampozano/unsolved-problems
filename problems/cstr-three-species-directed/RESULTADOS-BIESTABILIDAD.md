@@ -1,7 +1,8 @@
 # Resultados: redes biestables mínimas con tres y cuatro reacciones
 
 Autor: Ing. Luis Campozano, MBA. Clase: CSTR de tres especies, reacciones con a lo sumo dos moléculas por lado (84 reacciones dirigidas), acción de masas.
-«Mínima»: biestable y ninguna subred propia lo es. Todo se cuenta salvo permutación de las especies. Para auditar: `GUIA-AUDITORIA-BIESTABILIDAD.md`. Paper (borrador, DOI pendiente): `paper-biestabilidad/`.
+«Mínima»: biestable y ninguna subred propia lo es. Todo se cuenta salvo permutación de las especies. Para auditar: `GUIA-AUDITORIA-BIESTABILIDAD.md`. Paper (DOI pendiente): `paper-biestabilidad/`.
+Auditoría de Gemini Helium: `review/gemini_review_biestabilidad.md`, y la respuesta en `review/respuesta_gemini_biestabilidad.md`.
 
 ## Demostrado en Lean (sin `sorry`, sin `native_decide`, solo axiomas estándar)
 
@@ -44,6 +45,9 @@ estables, y una identidad exacta prueba que no lo es. Son 1 608 celdas (24 por r
 **De qué depende la parte negativa.** De tres piezas que no están en Lean: `verifica_conos4.py`, que comprueba los 18 616 certificados por conos con enteros y no usa el programa que los busca;
 la cuenta de `redes4_lista.py`; y la reducción de las 1 220 redes planas al catálogo de dos especies (`redes4_planas.py`). Sí están en Lean el catálogo de dos especies, el paso de «los dos estados difieren en
 las tres especies» (`uncoincide`), el criterio del punto medio con sus 67 redes y, desde el 26 de diciembre, el argumento del polinomio con sus 54.
+
+**Segunda comprobación.** El auditor escribió programas propios (`review/gemini/audit_counts4.cpp`, `audit_conos4.py`, `audit_partition_and_witnesses.py`) y rehízo las tres piezas: la cuenta hasta las 26 724, los 18 616 certificados y la
+reducción de las 1 220. Sin diferencias. Eso reduce el riesgo de un error de programa, pero no convierte el cálculo en demostración.
 
 **El método del punto medio no sirve para todo.** Es una condición suficiente. No descarta ninguna red biestable (7 004 testigos cumplen exactamente las desigualdades que exige el criterio, y el buscador falla, como debe,
 en 45 de 45 redes biestables), pero tampoco sale en todas las que no lo son.

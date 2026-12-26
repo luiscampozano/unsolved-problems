@@ -62,4 +62,6 @@ with tempfile.TemporaryDirectory() as d:
         for n in reversed(ms): ap=f"(noB_of_chk {n}.ok {n}.ms).append ({ap})"
         t+=f"theorem Q{k:02d}_sound : ConeL notC {Rk} := coneL_sound (Rl := {Rk}) S{k:02d}.ray_ok S{k:02d}.st_ok S{k:02d}.certs_ok rfl (by decide)\n  (by decide +kernel) ({ap})\n"
         open(O+f"Q{k:02d}.lean","w").write(t+"\nend CSTR3\n")
+from cuenta import balance
+balance("lean_tres (redes de tres reacciones por examinar -> con testigo)",len(R3),len(ids),{"no biestables, conos":len(cono),"no biestables, polinomio cúbico":len(cub),"no biestables, dos especies":len(fl)})
 print("testigos:",len(ids)+len(dos),"| redes por conos:",len(cono),"en",nr,"pares red-cono | tabla:",len(tab),dict(sorted(Counter(e[0] for e in tab).items())))

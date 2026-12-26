@@ -195,7 +195,7 @@ Se toma el primer estado como unidad, $x=(1,1,1)$, $y=\lambda$, y se supone $\la
 \begin{equation}\label{eq:pq}
 P\,\det(J(x)-D)+Q\,\det(J(y)-D)\ \ge\ 0,
 \end{equation}
-con $P,Q\ge0$ y no los dos nulos, lo que contradice que los dos determinantes sean negativos. El espacio de las $\lambda$ se divide en conos abiertos según el orden de los diez monomios; en cada uno, los signos de todos los coeficientes que intervienen se deciden de forma exacta, escribiéndolos como polinomios con coeficientes del mismo signo. Con tres reacciones bastó $P=Q=1$. Con cuatro hacen falta tres clases de pesos más: monomios $\lambda^e$; la cantidad $W_i(z)=(u_i+g_i(z))/z_i$, donde $g_i$ es la producción de $i$ por las reacciones cuyo reactivo no la contiene, evaluada de forma cruzada, $P=W_i(y)\lambda^e$ y $Q=W_i(x)$; y determinantes $2\times2$ de signo fijo que salen de resolver dos de los balances.
+con $P,Q\ge0$ y no los dos nulos, lo que contradice que los dos determinantes sean negativos. El espacio de las $\lambda$ se divide en conos abiertos según el orden de los diez monomios; en cada uno, los signos de todos los coeficientes que intervienen se deciden de forma exacta, escribiéndolos como polinomios con coeficientes del mismo signo. Con tres reacciones bastó $P=Q=1$. Con cuatro hacen falta tres clases de pesos más: monomios $\lambda^e$; la cantidad $W_i(z)=(u_i+g_i(z))/z_i$, donde $g_i$ es la producción de $i$ por las reacciones cuyo reactivo no la contiene, evaluada de forma cruzada, $P=W_i(y)\lambda^e$ y $Q=W_i(x)$; y determinantes $\Delta$ de $2\times2$. Para definirlos se fija la concentración de una especie. Si a lo sumo una reacción tiene un reactivo con dos moléculas de las otras dos especies, se elimina combinando balances, y quedan dos ecuaciones lineales en esas dos especies; $\Delta$ es el determinante de sus coeficientes. Solo se usa cuando todos sus términos, como polinomio en la concentración fijada, las $d_i$ y las $k_r$, tienen el mismo signo, y con ese signo tomado como positivo.
 
 Con esto se descartan 18\,616 redes. Un programa que no comparte código con el buscador comprueba con enteros cada certificado en cada cono.
 
@@ -321,7 +321,8 @@ Un archivo recorre las constantes del desarrollo y falla si aparece un axioma no
 \item En 18\,611 redes con certificado por conos se buscaron dos estados con determinante negativo, justo lo que el certificado prohíbe, y no apareció ninguno. Con el mismo esfuerzo aparecen en 398 de 400 redes biestables conocidas.
 \item De 7\,172 testigos de redes biestables, 7\,004 difieren en las tres especies y no tienen especies autónomas; los 7\,004 cumplen exactamente las desigualdades del Teorema~\ref{thm:crit}. El buscador de identidades falló, como debe, en 45 de 45 redes biestables.
 \item Los verificadores rechazan certificados alterados a propósito. Lean también rechazó seis alteraciones de un certificado del punto medio: un coeficiente, un producto, $h=0$, otros signos, otra celda y otra reacción.
-\item Cada programa que transforma datos imprime cuántas redes entran, cuántas salen y por qué se descarta cada grupo, y se detiene si no cuadra.
+\item Los programas de este trabajo que clasifican, descartan o comprueban redes imprimen cuántas entran, cuántas salen y por qué se descarta cada grupo, y se detienen si no cuadra.
+\item En una auditoría independiente, otro modelo de IA, Gemini (Google), escribió sus propios programas y con ellos rehízo la cuenta hasta las 26\,724 redes, los 18\,616 certificados por conos, la reducción de las 1\,220 redes a dos especies y los 6\,767 testigos, sin ninguna diferencia. No compiló Lean: leyó el registro de la compilación.
 \end{enumerate}
 
 \paragraph{Errores instructivos.} Un certificado por conos puede cumplirse sin decir nada. Si una especie no cambia en ninguna reacción, su razón $\lambda_i$ vale siempre 1 y suponer $\lambda_i\neq1$ deja el caso vacío; esas redes se tratan aparte. Algo parecido ocurrió con el punto medio: la primera versión de su verificador no comprobaba que no hubiera especies autónomas. Entre las 67 no hay ninguna, pero en la prueba con 200 redes la comprobación añadida rechazó las 13 mencionadas.
@@ -343,7 +344,7 @@ Hay al menos 110 redes biestables mínimas con cinco reacciones que son átomos 
 \end{itemize}
 
 \section*{Contribuciones y uso de IA}
-Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, y fijó el estándar de verificación y las reglas de trabajo. Es el único autor y responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió los programas de búsqueda y de verificación, encontró los testigos, los certificados y el criterio del punto medio, escribió las pruebas en Lean y redactó este borrador. La auditoría independiente de este trabajo está pendiente. Ningún modelo de IA figura como autor, y la revisión por otro modelo no reemplaza la revisión por pares.
+Luis Campozano concibió y dirigió el proyecto, eligió el problema y su alcance, y fijó el estándar de verificación y las reglas de trabajo. Es el único autor y responsable del contenido. Claude (Anthropic), usado como agente de IA bajo su dirección, escribió los programas de búsqueda y de verificación, encontró los testigos, los certificados y el criterio del punto medio, escribió las pruebas en Lean y redactó este borrador. Gemini (Google), también bajo su dirección, hizo la auditoría independiente: no encontró errores críticos ni mayores, y sus seis observaciones menores están corregidas en esta versión. El informe y la respuesta están en el repositorio, en \texttt{review/}. Ningún modelo de IA figura como autor, y la revisión por otro modelo no reemplaza la revisión por pares.
 
 \section*{Disponibilidad de datos y código}
 El código, los catálogos, los certificados y las fuentes de Lean están en \repo.
@@ -367,9 +368,9 @@ El número es el de \texttt{catalog/redes4.txt}. Ninguna es biestable (Teorema~\
 
 \bibitem{CampozanoTwo} L.~Campozano, Multiestacionariedad de las redes bimoleculares completamente abiertas con dos especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25511463.
 
-\bibitem{CampozanoBist} L.~Campozano, Biestabilidad de las redes bimoleculares completamente abiertas con dos especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25630696.
+\bibitem{CampozanoBist} L.~Campozano, Bistability of fully open bimolecular networks on two species: a complete classification, verified in Lean~4, Zenodo (2026). doi:10.5281/zenodo.25630696.
 
-\bibitem{CampozanoMulti} L.~Campozano, Multiestacionariedad de las redes bimoleculares completamente abiertas con tres especies: clasificación completa, verificada en Lean~4, Zenodo (2026). doi:10.5281/zenodo.25643868.
+\bibitem{CampozanoMulti} L.~Campozano, Multistationarity of fully open bimolecular networks on three species: a complete classification, verified in Lean~4, Zenodo (2026). doi:10.5281/zenodo.25643868.
 
 \bibitem{HiGHS} Q.~Huangfu, J.~A.~J.~Hall, Parallelizing the dual revised simplex method, \emph{Math.\ Program.\ Comput.} 10 (2018) 119--142. doi:10.1007/s12532-017-0130-5.
 

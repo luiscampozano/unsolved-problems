@@ -58,7 +58,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
 5. **Biestabilidad de los átomos.** Está en Lean, pero los certificados son muchos (283 archivos generados). Conviene leer `Bad.lean` (qué es `Bad`), `ConeOK` y `FaceOK` en `Region.lean` y `bistable_iff` en `NoBistAll.lean`.
 6. **Redes biestables de tres reacciones (251).** Ya están en Lean (`Three.lean`). Lo más nuevo y menos revisado es `uncoincide` (`Uncoin.lean`), que reemplaza al Lema 14. Sigue siendo recomendable rehacer con otro programa las 36 redes de la cúbica y las 26 de dos especies.
-7. **Casi toda la parte negativa de cuatro reacciones sigue fuera de Lean.** De las 19 957 redes descartadas, 121 tienen su prueba en Lean (67 por el punto medio y 54 por el polinomio). El resto depende de `redes4_lista.py`, `verifica_conos4.py` y `redes4_planas.py`.
+7. **Casi toda la parte negativa de cuatro reacciones sigue fuera de Lean.** De las 19 957 redes descartadas, 121 tienen su prueba en Lean (67 por el punto medio y 54 por el polinomio). El resto depende de `redes4_lista.py`, `verifica_conos4.py` y `redes4_planas.py`. Gemini rehízo las tres cuentas con programas propios, sin diferencias (`review/gemini_review_biestabilidad.md`).
 8. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
 
 ## 4. Errores cometidos y corregidos

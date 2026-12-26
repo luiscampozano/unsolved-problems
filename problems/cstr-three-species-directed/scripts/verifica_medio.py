@@ -10,6 +10,7 @@ from fractions import Fraction
 from math import gcd
 from flint import fmpz_mpoly_ctx
 from base import RX
+from cuenta import balance
 R=fmpz_mpoly_ctx.get(['w0','w1','w2','s','k0','k1','k2','k3'],'lex'); g=R.gens(); w,s,k=g[:3],g[3],g[4:]
 C=fmpz_mpoly_ctx.get(['t0','t1','t2','T','k0','k1','k2','k3'],'lex'); c=C.gens()
 SIG=[(1,1,1),(1,1,-1),(1,-1,1),(-1,1,1)]; PER=[(0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)]
@@ -119,6 +120,7 @@ def main():
         try: assert red[i]==n and not autonoma(n),'red distinta o con especie autónoma'; celda(Z[i],o,p,A,cu); hay[i].add((o,p))
         except (AssertionError,KeyError,ZeroDivisionError) as e: mal+=1; print("MAL",i,o,p,repr(e)[:100])
     com=[i for i in mios if len(hay[i])==24]; print(f"verifica_medio, parte {pa} de {ps}: celdas leídas {ley} | correctas {ley-mal} | mal {mal} | redes completas (24 celdas) {len(com)} de {len(mios)} | {dict(cu)}")
+    balance("verifica_medio (celdas del archivo -> correctas)",len(T),ley-mal,{"mal":mal,"de otra parte":len(T)-ley}); balance("verifica_medio (redes de esta parte -> con las 24 celdas)",len(mios),len(com),{"incompletas":len(mios)-len(com)})
     if len(sys.argv)>2 and sys.argv[2]!='-':
         N={int(l.split()[0]):list(map(int,l.split()[1:])) for l in open(sys.argv[2]) if l.strip()}; q=[i for i in sorted(N)[pa::ps]] if ps==1 else [i for i in N if i in mios]; f=[i for i in q if i not in com or red[i]!=N[i]]; print(f"redes pedidas {len(q)} | probadas {len(q)-len(f)} | faltan {len(f)}: {f[:80]}"); mal+=len(f)
     sys.exit(1 if mal else 0)

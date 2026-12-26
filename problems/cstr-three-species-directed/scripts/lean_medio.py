@@ -8,6 +8,7 @@ from collections import defaultdict,Counter
 from fractions import Fraction
 from math import gcd
 import verifica_medio as v
+from cuenta import balance
 from verifica_medio import C,c,SIG,PER,RX
 def tie(a): return tuple(map(int,a))
 def pol(L): return C.from_dict({tuple(e)+(0,0,0,0):x for e,x in L}) if L else C.constant(0)
@@ -170,5 +171,6 @@ def main():
            "/-- The networks of `catalog/redes_medio4.txt`. -/","def mid4 : List (List ℕ) := ["+", ".join(f"n{i}" for i in ids)+"]","",f"theorem mid4_count : mid4.length = {len(ids)} := by decide +kernel","",
            "/-- **None of them is bistable**, whatever the order of the species. -/","theorem not_bistable_mid4 : ∀ L ∈ mid4, ∀ s : Equiv.Perm (Fin 3), ¬ Bistable ((netL L).image (pmr s)) := by","  intro L hL s","  refine nb_perm ?_ s","  revert L",
            "  simp only [mid4, List.forall_mem_cons]","  exact ⟨"+", ".join(f"n{i}_nb" for i in ids)+", fun _ h => by simp at h⟩","","end CSTR3",""]; open(f"{out}/NoFour.lean","w").write("\n".join(s))
+    balance("lean_medio (redes con certificado -> redes en Lean)",len(T),len(ids),{"no pedidas en la línea de órdenes":len(T)-len(ids)}); balance("lean_medio (celdas -> teoremas de celda)",sum(map(len,T.values())),est['celdas'],{"de redes no pedidas":sum(len(T[i]) for i in T if i not in ids)})
     print("redes",len(ids),"| archivos",len(G),"|",dict(est),dict(cn_))
 if __name__=="__main__": main()

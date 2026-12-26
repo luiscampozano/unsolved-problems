@@ -10,6 +10,7 @@ from base import *
 import biestables4 as b4
 from biestables3 import ok
 from redes4_planas import plana,autonoma,reduce_,fija
+from cuenta import balance
 exe,tmp=sys.argv[1:3]
 A=json.load(open("catalog/atomos.json")); BA={b["id"] for b in json.load(open("catalog/biestables.json"))}; B3={b["id"] for b in json.load(open("catalog/biestables3.json"))}
 casos={"tres":([(x["id"],tuple(x["r"])) for x in json.load(open("catalog/redes3.json"))],B3),"atomos":([(a["id"],tuple(a["r"])) for a in A if len(a["r"])==4],BA)}
@@ -28,3 +29,4 @@ for nom,(L,B) in casos.items():
     print(nom,"| redes:",len(L),"| biestables halladas:",len(H),"| esperadas:",len(E),"| iguales:",H==E,"| esperadas y NO halladas:",sorted(E-H),"| halladas y no esperadas:",sorted(H-E))
     q=[(i,n) for i,n in L if i not in H]; pl=[(i,n) for i,n in q if fija(n) is not None]; print("  no biestables con una especie que no cambia:",len(pl),"| confirmadas con el catálogo de dos especies:",sum(not plana(n) for _,n in pl))
     r=[(i,n) for i,n in q if fija(n) is None]; json.dump(r,open(f"{tmp}/{nom}.json","w")); print("  por certificar:",len(r),"| autónoma con red reducida biestable:",sum(autonoma(n) for _,n in r))
+    balance(f"control4, {nom} (redes -> biestables halladas)",len(L),len(H),{"una especie no cambia, no biestables por el catálogo de dos especies":sum(not plana(n) for _,n in pl),"una especie no cambia, biestables según el catálogo y no halladas":sum(bool(plana(n)) for _,n in pl),"sin hallar, pasan al buscador de certificados":len(r)})

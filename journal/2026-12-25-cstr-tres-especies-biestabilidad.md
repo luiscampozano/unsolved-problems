@@ -119,7 +119,7 @@ reacciones y 9,3 de la búsqueda de conos). En el contenedor, 4 núcleos durante
 (Reescrito el 26-dic a las 08:07 y corregido al cerrar la fase 2g. La versión anterior explicaba cómo seguir buscando conos para las 67 redes sin decidir; ya no hace falta. Está en `git show 840952f5:journal/2026-12-25-cstr-tres-especies-biestabilidad.md`.)
 
 1. **Comprobar todo:** `./reproducir.sh rapido` en `problems/cstr-three-species-directed/`.
-2. **Lo que queda en manos de Luis:** la auditoría de Gemini Helium (`GUIA-AUDITORIA-BIESTABILIDAD.md`), el DOI y el paso a `main`.
+2. **Lo que queda en manos de Luis:** el DOI y el paso a `main`. La auditoría de Gemini Helium ya está hecha y corregida (fase 2h).
 3. **Para después:** lo que falta de la mitad negativa en Lean (18 616 certificados por conos, la enumeración y la reducción de 1 220 redes a dos especies) y las redes de cinco reacciones. El punto medio (67) y el polinomio (54) ya están en Lean.
 4. `catalog/conos4_parciales.jsonl.gz` (425 conos de las 67 redes) queda como registro: ninguna cuenta lo usa.
 
@@ -203,6 +203,14 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
 37. **Salidas largas:** el verificador imprimió una vez la lista completa de celdas rechazadas de la muestra.
 38. **Mensajes a Luis:** el de las 09:35 no se envió a su hora, porque se esperaba a Actions; el anterior fue a las 09:05 y el siguiente es el del cierre.
 
+**G. Fase 2h (26-dic): correcciones de la auditoría**
+
+39. **Archivos que faltaban en esta lista:** `review/revision_coordinador/README.md` (modificado) y `review/revision_coordinador/ck4.py` (nuevo). Los subió la sesión coordinadora en el commit 840952f5. Lo señaló el auditor.
+40. **Programas sin `BALANCE`:** la regla de transparencia pedía que todos lo imprimieran, y no se cumplía en nueve: `control4.py`, `rechazo4.py`, `resultados4.py`, `verifica_medio.py`, `lean_medio.py`, `lema14.py` (los señaló el auditor), `lean_tres.py`,
+    `lean_polinomio.py` y `paper_biestabilidad.py`. Ya lo imprimen. Siguen sin él `pesos_delta.py` y `signo_celdas.py`, que son bibliotecas; los buscadores en C++, cuyas cuentas lleva el programa que los llama; y programas del primer trabajo.
+41. **Archivos modificados en esta fase:** esos nueve programas, los dos `.tex` y sus PDF, `README.md`, `REVIEW.md`, `TABLERO.md`, `RESULTADOS-BIESTABILIDAD.md` y su plantilla, y una línea de estado en la guía de auditoría. Nada en `lean/` ni en `catalog/`.
+42. **Los títulos de Zenodo no se comprobaron en el registro**, porque la red de esta sesión no llega a zenodo.org.
+
 ## Certificados rescatados (26-dic, por la mañana, sesión coordinadora)
 
 Se descargaron los ocho artefactos de la corrida 51900453106 y se juntaron con `catalog/conos4_parciales.jsonl.gz`. BALANCE: 4 440 líneas leídas, 3 890 repetidas, 550 conos distintos;
@@ -254,3 +262,9 @@ Se cierra antes del tope (12:37) porque no queda nada del encargo por hacer.
 8. **Paper** ES/EN: borrador completo, DOI pendiente, sin publicar.
 9. **Distinto de lo pedido:** «Cambios y omisiones», puntos 22 a 38. Lo principal: un solo método en lugar de uno por familia, y no se hizo la búsqueda de tres raíces.
 10. **El auditor debe empezar** por «Cambios y omisiones» y seguir con `verifica_conos4.py`, de donde sale casi todo lo negativo.
+
+## Fase 2h: correcciones de la auditoría (26-dic, 10:54 – 11:05)
+
+Informe de Gemini sobre el commit 1fea9bf8, en `review/gemini_review_biestabilidad.md`: ningún hallazgo crítico ni mayor y seis menores. Las seis eran correctas y están corregidas; el detalle, en `review/respuesta_gemini_biestabilidad.md`.
+Los tres programas del auditor de los que depende su veredicto sobre lo calculado se volvieron a ejecutar aquí, con el mismo resultado. `reproducir.sh rapido`: en curso al subir esto (11:05).
+Ningún total cambió. Horas de máquina en Actions: 0 (`lean/` no cambió).
