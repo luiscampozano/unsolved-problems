@@ -1,7 +1,7 @@
 # Resultados: redes biestables mínimas con tres y cuatro reacciones
 
 Autor: Ing. Luis Campozano, MBA. Clase: CSTR de tres especies, reacciones con a lo sumo dos moléculas por lado (84 reacciones dirigidas), acción de masas.
-«Mínima»: biestable y ninguna subred propia lo es. Todo se cuenta salvo permutación de las especies. Para auditar: `GUIA-AUDITORIA-BIESTABILIDAD.md`. Paper (DOI pendiente): `paper-biestabilidad/`.
+«Mínima»: biestable y ninguna subred propia lo es. Todo se cuenta salvo permutación de las especies. Para auditar: `GUIA-AUDITORIA-BIESTABILIDAD.md`. Paper (DOI [10.5281/zenodo.25661983](https://doi.org/10.5281/zenodo.25661983)): `paper-biestabilidad/`.
 Auditoría de Gemini Helium: `review/gemini_review_biestabilidad.md`, y la respuesta en `review/respuesta_gemini_biestabilidad.md`.
 
 ## Demostrado en Lean (sin `sorry`, sin `native_decide`, solo axiomas estándar)

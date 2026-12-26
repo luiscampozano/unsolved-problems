@@ -19,7 +19,7 @@
 | Biestabilidad de tres reacciones, en Lean | Completada | 19:55 – 21:26 | `bistable_three_iff`, `minimal_three_iff`; Actions 51879447646, 442 módulos; rama `claude/cstr-tres-especies-biestabilidad` |
 | Biestabilidad de cuatro reacciones | Completada: 6 921 exactas, **calculado** | 20:12 – 01:59 y 26-dic, 06:37 – 08:06 | Testigos y minimalidad en Lean (Actions 51894699999, 474 módulos); que no haya más, calculado. `RESULTADOS-BIESTABILIDAD.md` |
 | Punto medio (67 redes) y polinomio (54), en Lean | Completada | 26-dic, 08:08 – 08:54 | `not_bistable_mid4`, `not_bistable_poly4`; Actions 51957287997, 520 módulos |
-| Paper nuevo de biestabilidad, ES/EN | Borrador completo | 26-dic, 08:07 – 09:10 | `paper-biestabilidad/`. DOI pendiente, sin publicar |
+| Paper nuevo de biestabilidad, ES/EN | Publicado | 26-dic, 08:07 – 09:10 | `paper-biestabilidad/`. DOI [10.5281/zenodo.25661983](https://doi.org/10.5281/zenodo.25661983) |
 | Auditoría del segundo trabajo | Hecha: ningún hallazgo crítico ni mayor, 6 menores | 26-dic, hasta las 10:52 | `review/gemini_review_biestabilidad.md`, sobre el commit 1fea9bf8 |
 | Correcciones de esa auditoría | Hechas | 26-dic, 10:54 – 11:05 | `review/respuesta_gemini_biestabilidad.md` |
 | Publicación | DOI [10.5281/zenodo.25643868](https://doi.org/10.5281/zenodo.25643868) | 2026-12-25 | Ver `publicacion/PASOS.md` |

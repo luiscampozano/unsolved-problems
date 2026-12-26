@@ -268,3 +268,10 @@ Se cierra antes del tope (12:37) porque no queda nada del encargo por hacer.
 Informe de Gemini sobre el commit 1fea9bf8, en `review/gemini_review_biestabilidad.md`: ningún hallazgo crítico ni mayor y seis menores. Las seis eran correctas y están corregidas; el detalle, en `review/respuesta_gemini_biestabilidad.md`.
 Los tres programas del auditor de los que depende su veredicto sobre lo calculado se volvieron a ejecutar aquí, con el mismo resultado. `reproducir.sh rapido` terminó en «Todo correcto» (11:05), después de subir las correcciones (11:05).
 Ningún total cambió. Horas de máquina en Actions: 0 (`lean/` no cambió).
+
+## Publicación (26-dic, sesión coordinadora)
+
+- Luis pidió subir los papers. DOI 10.5281/zenodo.25661983. Se leyeron el informe del auditor, la respuesta y las dos versiones del paper; no hubo hallazgos nuevos.
+- Cambios en el paper: DOI, y «redactó este borrador» pasa a «redactó este texto» (en inglés ya decía «this manuscript»). Nada más.
+- No se recompiló Lean: ni `lean/` ni `catalog/` cambiaron desde la corrida 51957287997.
+- El informe del auditor dice solo «Gemini»; el paper y el catálogo usan ese nombre.

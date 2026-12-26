@@ -14,7 +14,7 @@
 |---|---|
 | Leer el resultado | `paper/Campozano_2026_multiestacionariedad_tres_especies_ES.pdf` o `paper/Campozano_2026_multistationarity_three_species_EN.pdf` |
 | Auditarlo | `GUIA-AUDITORIA.md`, después `REVIEW.md` |
-| Leer el segundo trabajo: redes biestables mínimas de tres y cuatro reacciones (borrador, DOI pendiente) | `paper-biestabilidad/Campozano_2026_biestabilidad_tres_especies_ES.pdf` o `paper-biestabilidad/Campozano_2026_bistability_three_species_EN.pdf` |
+| Leer el segundo trabajo: redes biestables mínimas de tres y cuatro reacciones (DOI [10.5281/zenodo.25661983](https://doi.org/10.5281/zenodo.25661983)) | `paper-biestabilidad/Campozano_2026_biestabilidad_tres_especies_ES.pdf` o `paper-biestabilidad/Campozano_2026_bistability_three_species_EN.pdf` |
 | Ver sus resultados en una página | `RESULTADOS-BIESTABILIDAD.md` |
 | Auditar el segundo trabajo | `GUIA-AUDITORIA-BIESTABILIDAD.md` |
 | Reproducirlo | `./reproducir.sh` (`rapido`: datos; `lean`: pruebas) |
