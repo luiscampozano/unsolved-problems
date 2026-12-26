@@ -12,7 +12,7 @@ Autor: Ing. Luis Campozano, MBA. Clase: CSTR de tres especies, reacciones con a 
    474 módulos. **Lean no dice que sean todas**: que no haya más es un cálculo (abajo).
 5. El criterio del punto medio es correcto (`Mid.not_bistable_mid`) y excluye 67 redes de cuatro reacciones (`not_bistable_mid4`, `mid4_count`).
 6. El argumento del polinomio en una concentración es correcto para los reactivos A, A+B, 2B, B+C (`Desc.not_bistable_desc`) y excluye 54 redes de cuatro reacciones (`not_bistable_poly4`, `poly4_count`).
-   Corrida de Actions de 5 y 6: 51957287997 (en curso).
+   Corrida de Actions de 5 y 6: 51957287997, 520 módulos.
 
 ## Calculado con aritmética exacta (no está en Lean)
 

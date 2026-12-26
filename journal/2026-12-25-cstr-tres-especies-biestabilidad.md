@@ -201,6 +201,7 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
     `scripts/lean_datos.py`, `scripts/polinomio4.py` (solo el comentario inicial), `README.md`, `REVIEW.md`, `TABLERO.md` y la guía. Ningún enunciado de Lean ya publicado cambió.
 36. **La guía de auditoría se reescribió entera** para que haya una sola. La anterior está en `git show 840952f5:problems/cstr-three-species-directed/GUIA-AUDITORIA-BIESTABILIDAD.md`.
 37. **Salidas largas:** el verificador imprimió una vez la lista completa de celdas rechazadas de la muestra.
+38. **Mensajes a Luis:** el de las 09:35 no se envió a su hora, porque se esperaba a Actions; el anterior fue a las 09:05 y el siguiente es el del cierre.
 
 ## Certificados rescatados (26-dic, por la mañana, sesión coordinadora)
 
@@ -226,14 +227,30 @@ Inicio 06:37 (Ecuador), tope de 6 horas: 12:37; cierre desde las 11:25. Partida:
 **Resumen de la fase 2f.** Demostrado en Lean: lo mismo que antes (nada nuevo negativo). Calculado: ninguna de las 67 es biestable, y con eso la lista de cuatro reacciones queda completa. Conjeturado: lo de cinco reacciones, igual que antes.
 Horas de máquina en Actions de esta fase: 0.
 
-## Fase 2g: Lean del punto medio y del polinomio, paper y guía (26-dic, 08:08 – @FIN@)
+## Fase 2g: Lean del punto medio y del polinomio, paper y guía (26-dic, 08:08 – 09:55)
 
 - **08:08 – 08:45. Punto medio en Lean.** `MidKr`, `MidE`, `MidR`, `MidT` y `MidC` (a mano) y 34 archivos de certificados escritos por `scripts/lean_medio.py`: 67 redes, 1 608 celdas, 1 767 hojas. Teoremas `Mid.not_bistable_mid` y `not_bistable_mid4`.
 - **08:29 – 08:56. Paper** en español e inglés (`paper-biestabilidad/`, 13 páginas cada uno) y **guía única** de auditoría. DOI pendiente. El paper no se ha publicado ni enviado.
 - **08:43 – 08:53. Polinomio en Lean.** `Desc.lean`: en un estado p(b) = 0 y p'(b) = −det; con a lo sumo dos cambios de signo no hay dos raíces positivas con p' > 0 (se usa el teorema de Rolle).
   `scripts/lean_polinomio.py` escribe los signos de las 54 redes (684 casos, 11 excluidos con identidad). Teoremas `Desc.not_bistable_desc` y `not_bistable_poly4`.
 - **08:53. Prueba negativa:** seis alteraciones de un certificado del punto medio; Lean rechaza las seis y acepta el original.
-- **08:54. Lean completo en Actions:** corrida 51957287997, commit 1abbc518. @ACT@
+- **08:54. Lean completo en Actions:** corrida 51957287997, commit 1abbc518. Con éxito (08:54 – 09:55): 520 módulos compilados, solo axiomas estándar y segunda pasada del núcleo en los 520. 4,75 horas de máquina; con las 16,1 anteriores, unas 20,9 en todo el trabajo.
+- **09:02. `reproducir.sh rapido`:** «Todo correcto». Los archivos de Lean no cambiaron después del commit 1abbc518.
 
 **Resumen de la fase 2g.** Demostrado en Lean, nuevo: 121 de las 19 957 redes descartadas de cuatro reacciones no son biestables (67 + 54), y los dos argumentos generales. Calculado: el resto de la parte negativa; el total sigue
 siendo 6 921. Conjeturado: lo de cinco reacciones, igual que antes.
+
+## Cierre (09:55 del 26-dic, Ecuador)
+
+Se cierra antes del tope (12:37) porque no queda nada del encargo por hacer.
+
+1. **Demostrado en Lean:** una red de hasta tres reacciones es biestable si y solo si contiene una de 261; las mínimas de tres son exactamente 251.
+2. **Demostrado en Lean:** 6 921 redes de cuatro reacciones son biestables, mínimas y distintas (154 átomos y 6 767 más).
+3. **Demostrado en Lean, nuevo hoy:** el criterio del punto medio y las 67 redes que estaban sin decidir; el argumento del polinomio y sus 54 redes. Ninguna es biestable.
+4. **Calculado:** no hay más mínimas de cuatro reacciones. `catalog/no_decididas4.txt` está vacío.
+5. **De qué depende el punto 4:** de la enumeración de las 26 724 redes, del verificador de 18 616 certificados por conos y de la reducción de 1 220 redes a dos especies. Nada de eso está en Lean.
+6. **Conjetura:** hay muchas mínimas de cinco reacciones además de los átomos (180 en una muestra de 3 000).
+7. **Comprobado:** `reproducir.sh rapido` y Actions 51957287997 (520 módulos).
+8. **Paper** ES/EN: borrador completo, DOI pendiente, sin publicar.
+9. **Distinto de lo pedido:** «Cambios y omisiones», puntos 22 a 38. Lo principal: un solo método en lugar de uno por familia, y no se hizo la búsqueda de tres raíces.
+10. **El auditor debe empezar** por «Cambios y omisiones» y seguir con `verifica_conos4.py`, de donde sale casi todo lo negativo.
