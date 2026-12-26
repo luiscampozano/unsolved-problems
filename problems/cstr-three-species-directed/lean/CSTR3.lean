@@ -6,3 +6,4 @@ import CSTR3.NoBistAtoms
 import CSTR3.NoBistAll
 import CSTR3.TwoIff
 import CSTR3.Three
+import CSTR3.Four

@@ -67,3 +67,6 @@ run_cmd do
 #print axioms CSTR3.minimal_three_iff
 #print axioms CSTR3.min3_count
 #print axioms CSTR3.min3_distinct
+#print axioms CSTR3.min4_count
+#print axioms CSTR3.min4_minimal
+#print axioms CSTR3.min4_distinct

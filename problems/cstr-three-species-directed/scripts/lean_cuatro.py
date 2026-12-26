@@ -52,7 +52,7 @@ for a,g in enumerate(fs):
     for c in reversed(range(len(cs))): pr=f"(good4_mk ok{c} ch{c}).append ({pr})"
     t+=f"theorem good : Good4 badL ws := {pr}\ntheorem mono : inc {hex(g[-1][0])} (masks ws) {hex(lo)} = true := by decide +kernel\ntheorem num : ws.length = {len(g)} := by decide +kernel\n\nend {n}\n\nend CSTR3\n"
     open(O+n+".lean","w").write(t); lo=g[-1][0]
-t=cab("Minimal bistable networks with four reactions",["Bad4"]+[n for n,_,_ in nom])
+t=cab("Minimal bistable networks with four reactions",["FourMin","Bad4"]+[n for n,_,_ in nom])
 t+="/-- The witnesses, in the order of the masks. -/\ndef w4 : List W3 := "+" ++ (".join(f"{n}.ws" for n,_,_ in nom)+" ++ ([]"+")"*len(nom)+"\n"
 g="good4_nil"; i=f"(show inc {hex(lo)} (masks []) {hex(lo)} = true by decide +kernel)"
 for n,_,_ in reversed(nom): g=f"{n}.good.append ({g})"; i=f"inc_append {n}.mono ({i})"
