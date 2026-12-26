@@ -275,3 +275,4 @@ Ningún total cambió. Horas de máquina en Actions: 0 (`lean/` no cambió).
 - Cambios en el paper: DOI, y «redactó este borrador» pasa a «redactó este texto» (en inglés ya decía «this manuscript»). Nada más.
 - No se recompiló Lean: ni `lean/` ni `catalog/` cambiaron desde la corrida 51957287997.
 - El informe del auditor dice solo «Gemini»; el paper y el catálogo usan ese nombre.
+- Luis Campozano confirmó el 26-dic que el auditor fue Gemini Helium. El catálogo ya lo dice; el PDF publicado dice «Gemini».
