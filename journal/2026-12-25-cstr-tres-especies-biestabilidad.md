@@ -88,11 +88,29 @@ Todas las demás (242 y 361, más 63 de dos especies) salen certificadas, y ning
 - **Contraejemplos** (00:05 – 00:15): ninguno en 18 611 redes; sensibilidad 398 de 400.
 - **00:04 – 01:14.** Búsqueda de los conos que faltan en 72 redes, en Actions (51900453106, ocho máquinas, unas 9 horas de máquina): 41 conos nuevos de 357, **no recogidos** (ver «Cambios y omisiones», 20).
 - **00:57.** En las 72, ni siquiera aparecen dos estados con determinante negativo. Es un indicio, no una prueba.
-- **01:16 – cierre.** Pasadas locales sobre las redes a las que les faltaban de uno a tres conos.
+- **01:16 – 01:58.** Pasadas locales sobre las redes a las que les faltaban de uno a tres conos.
 
 ## Fase 2e: cinco reacciones (00:15 – 00:17)
 
 Muestra de 3 000 redes con semilla fija: 180 con testigo exacto. El detalle y lo que es conjetura, en `RESULTADOS-BIESTABILIDAD.md`.
+
+## Cierre (01:59 del 26-dic, Ecuador)
+
+La búsqueda se detuvo a la 01:58, unos 20 minutos antes de la hora reservada para el cierre (02:19): las tres últimas pasadas dieron 8, 0 y 1 conos nuevos. **Horas de máquina en Actions: 16,1** (3,2 de la parte 1, 3,6 de Lean de cuatro
+reacciones y 9,3 de la búsqueda de conos). En el contenedor, 4 núcleos durante unas 6 horas.
+
+**Resumen**
+
+1. **Demostrado en Lean:** las redes de hasta tres reacciones son biestables si y solo si contienen una de 261; las mínimas de tres son exactamente 251.
+2. **Demostrado en Lean:** 6 921 redes de cuatro reacciones son biestables, mínimas y distintas (154 átomos y 6 767 más).
+3. **Calculado:** de las 26 724 por examinar, 6 767 son biestables, 19 890 no lo son y 67 quedan sin decidir.
+4. **Por tanto,** el total exacto de mínimas de cuatro reacciones está entre 6 921 y 6988. La lista **no** está cerrada.
+5. **Sin decidir:** `catalog/no_decididas4.txt`. Hay indicios, no pruebas, de que no son biestables.
+6. **Conjetura:** hay muchas mínimas de cinco reacciones además de los átomos (180 en una muestra de 3 000).
+7. **El control 2b no salió completo a ciegas:** 172 de 173 y 142 de 154; las 13 que faltaban aparecieron después con una búsqueda más larga.
+8. **No se cumplió** el orden pedido: se adelantó trabajo de la parte 2 antes de cerrar la parte 1.
+9. **Quedan 41 conos sin recoger** en los artefactos de la corrida 51900453106, hasta el 29-dic.
+10. **El auditor debe revisar primero** «Cambios y omisiones», luego `verifica_conos4.py`, los pesos (Delta incluido) y el argumento de `polinomio4.py`: de ellos depende todo lo negativo.
 
 ## Cómo retomar
 
