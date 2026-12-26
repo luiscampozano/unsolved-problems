@@ -33,7 +33,7 @@
 | Sin átomos hay a lo sumo 48 reacciones, o 15 pares reversibles | **Calculado** con dos métodos (programación entera y SAT) | `scripts/corolarios.py`, `scripts/maximos_sat.py` |
 | 1 237 átomos con la noción E; en dos pares reversibles, los 11 de Joshi y Shiu | **Calculado** | `scripts/control.py`, `scripts/joshi_shiu.py` |
 | 6 921 redes de cuatro reacciones son biestables, mínimas y distintas entre sí (154 son átomos) | **Demostrado en Lean** | `min4_minimal`, `min4_count`, `min4_distinct` |
-| Fuera de esas 6 921, a lo sumo 67 redes más de cuatro reacciones podrían ser biestables mínimas (`catalog/no_decididas4.txt`) | **Calculado**; la parte negativa no está en Lean | `scripts/cuentas4.py`, `scripts/verifica_conos4.py`, `scripts/polinomio4.py` |
+| Esas 6 921 son **todas** las redes biestables mínimas de cuatro reacciones; ninguna queda sin decidir | **Calculado** con aritmética exacta; la parte negativa no está en Lean | `scripts/cuentas4.py`, `scripts/verifica_conos4.py`, `scripts/polinomio4.py`, `scripts/verifica_medio.py` |
 | Hay muchas redes biestables mínimas de cinco reacciones además de los átomos | **Conjetura**, apoyada en una muestra | `RESULTADOS-BIESTABILIDAD.md` |
 | La lista completa de redes biestables mínimas con cinco reacciones o más | **No decidido** | |
 | Que nadie lo haya hecho antes | **No demostrado**; búsqueda limitada | `LITERATURA.md` |

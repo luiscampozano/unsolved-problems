@@ -20,7 +20,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 12 | Las redes biestables mínimas de tres reacciones son exactamente 251, salvo permutación | `bistable_three_iff`, `minimal_three_iff`, `min3_count`, `min3_distinct` |
 | 13 | 6 921 redes de cuatro reacciones son biestables, mínimas y distintas salvo permutación (no dice que sean todas) | `min4_minimal`, `min4_count`, `min4_distinct` |
 
-**Fuera de Lean:** que no haya más redes biestables mínimas de cuatro reacciones (calculado, con 67 sin decidir), no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
+**Fuera de Lean:** que no haya más redes biestables mínimas de cuatro reacciones (calculado con aritmética exacta; ninguna sin decidir), no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
 
 ## 2. Ataques y resultado
 
@@ -44,6 +44,8 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | ¿Y Lean? | Cuatro cambios en `C19_00.lean`: una reacción, un factor, un signo y la máscara de una red | Lean rechaza los cuatro |
 | ¿Coinciden las biestables de tres reacciones con el trabajo de dos especies? | Las que usan solo dos especies, red por red (`scripts/control_dos_especies.py`) | Las mismas 44 |
 | ¿Alguna red de tres reacciones descartada es biestable? | Búsqueda al azar en las 892, sin mirar cómo se decidieron (`scripts/contraste3.py`) | Encuentra 170 de las 173 biestables y ninguna de las 719 descartadas |
+| ¿El criterio del punto medio descarta alguna biestable? | Se evaluó con fracciones en los 7 004 testigos cuyos dos estados difieren en las tres especies, y se dejó al buscador intentar 45 redes biestables | Los 7 004 cumplen lo que el criterio exige; las 45 quedan sin certificado |
+| ¿Se acepta un certificado del punto medio falso? | Cinco alteraciones en 80 certificados (`scripts/control_medio.py rechazo`) | Se rechazan todas, salvo 18 que siguen siendo pruebas válidas (celdas vacías) |
 
 ## 3. Puntos débiles que conviene atacar
 
@@ -53,10 +55,12 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
 5. **Biestabilidad de los átomos.** Está en Lean, pero los certificados son muchos (283 archivos generados). Conviene leer `Bad.lean` (qué es `Bad`), `ConeOK` y `FaceOK` en `Region.lean` y `bistable_iff` en `NoBistAll.lean`.
 6. **Redes biestables de tres reacciones (251).** Ya están en Lean (`Three.lean`). Lo más nuevo y menos revisado es `uncoincide` (`Uncoin.lean`), que reemplaza al Lema 14. Sigue siendo recomendable rehacer con otro programa las 36 redes de la cúbica y las 26 de dos especies.
-7. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
+7. **La parte negativa de cuatro reacciones no está en Lean.** Depende de cuatro programas (`redes4_lista.py`, `verifica_conos4.py`, `polinomio4.py`, `verifica_medio.py`) y de dos argumentos escritos: el de `polinomio4.py` y `docs/METODO-PUNTO-MEDIO.md`.
+8. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
 
 ## 4. Errores cometidos y corregidos
 
+- **Dos en el criterio del punto medio.** La primera versión llevaba el signo del polinomio al revés; lo delató un mapa punto a punto, y se rehízo todo. Después, el verificador no rechazaba las redes con una especie autónoma, donde el criterio no dice nada; lo descubrió el control con redes biestables. Ninguna de las 67 redes tiene una.
 - **Encontrado por Gemini (hallazgo 1, mayor).** En las 243 redes de tres reacciones descartadas con conos, el programa comprobaba bien el caso en que los dos estados coinciden en una especie, pero ni el paper ni el programa decían por qué esa comprobación basta. Ahora es el Lema 14 del paper, con demostración a mano; desde el 25-dic hay otra prueba, en Lean y sin función implícita (`uncoincide`). La lista de 251 no cambió. Respuesta completa a la auditoría: `review/respuesta_gemini.md`.
 - La primera búsqueda con dos especies daba 12 átomos falsos por redondeo del símplex. Se recalcula por sustitución.
 - La búsqueda numérica se dio por terminada dos veces antes de tiempo. El último átomo estaba detrás de un peso que las muestras aceptaban y la aritmética exacta rechazó.

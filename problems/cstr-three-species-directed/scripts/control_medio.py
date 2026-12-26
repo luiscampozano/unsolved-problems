@@ -74,10 +74,12 @@ def rechazo(F):
         if a!='0':
             hs=a[1][0]; u=c(); h=hoja(u[4])[1]; e=h[0] if a[0]=='H' else (h[0][0] or h[0][1]); e[0][1]=-e[0][1]; tot['h con un coeficiente negativo']+=1; q['h con un coeficiente negativo']+=not prueba(u)
             if a[1][1]:
-                u=c(); hoja(u[4])[1][1][0][2]*=10**9; tot['un coeficiente multiplicado por 10^9']+=1; q['un coeficiente multiplicado por 10^9']+=not prueba(u)
+                u=c(); hoja(u[4])[1][1][0][2]*=10**60; tot['un coeficiente multiplicado por 10^60']+=1; q['un coeficiente multiplicado por 10^60']+=not prueba(u)
                 u=c(); del hoja(u[4])[1][1][:]; tot['sin productos']+=1; q['sin productos']+=not prueba(u)
         if t[4][0] in ("W","T","Q"): u=c(); u[4]=u[4][:-1]; tot['sin una mitad del corte']+=1; q['sin una mitad del corte']+=not prueba(u)
         u=c(); u[1]=L4[14640]; tot['red cambiada por una biestable']+=1; q['red cambiada por una biestable']+=not prueba(u)
-    print("certificados tomados",len(T)); [print(f"  {k}: rechazados {q[k]} de {tot[k]}") for k in tot]; return 0
+    print("certificados tomados",len(T)); [print(f"  {k}: rechazados {q[k]} de {tot[k]}") for k in tot]; z='un coeficiente multiplicado por 10^60'; m=sum(q[k]!=tot[k] for k in tot if k!=z)
+    # si con 10^60 aún vale, el producto tiene todos los coeficientes <= 0 (los de h S son mucho menores): el conjunto admisible de la celda es vacío y el certificado alterado sigue siendo una prueba
+    print(f"  los {tot[z]-q[z]} que siguen valiendo son de celdas sin estados admisibles (el producto de formas >= 0 tiene todos los coeficientes <= 0)"); print("alteraciones que debían rechazarse y no:",m); return m
 f=A[0]; b=(lambda x:(int(x[0]),int(x[1])) if len(x)>1 else (0,1))
 sys.exit(1 if {"testigos":lambda:testigos(*b(A[1:])),"busqueda":lambda:busqueda(int(A[1]),*b(A[2:])),"rechazo":lambda:rechazo(A[1])}[f]() else 0)

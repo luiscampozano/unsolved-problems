@@ -96,6 +96,8 @@ Muestra de 3 000 redes con semilla fija: 180 con testigo exacto. El detalle y lo
 
 ## Cierre (01:59 del 26-dic, Ecuador)
 
+**Superado:** las 67 redes que aquí figuran sin decidir se cerraron después, en la fase 2f. El texto se deja como se escribió.
+
 La búsqueda se detuvo a la 01:58, unos 20 minutos antes de la hora reservada para el cierre (02:19): las tres últimas pasadas dieron 8, 0 y 1 conos nuevos. **Horas de máquina en Actions: 16,1** (3,2 de la parte 1, 3,6 de Lean de cuatro
 reacciones y 9,3 de la búsqueda de conos). En el contenedor, 4 núcleos durante unas 6 horas.
 
@@ -114,16 +116,12 @@ reacciones y 9,3 de la búsqueda de conos). En el contenedor, 4 núcleos durante
 
 ## Cómo retomar
 
-1. **Lo que falta:** las redes de `catalog/no_decididas4.txt`. Los conos ya resueltos de esas redes están en `catalog/conos4_parciales.jsonl.gz`; solo hay que buscar los demás.
-2. **Lo más barato primero:** bajar los artefactos `conos-0` a `conos-7` de la corrida 51900453106 (hasta el 29-dic), juntarlos con los parciales sin repetir líneas y mirar qué redes se completan.
-3. **Buscar más conos:** `gunzip -c catalog/conos4_parciales.jsonl.gz > c.jsonl; cut -d' ' -f1 catalog/no_decididas4.txt > ids.txt`, compilar `src/candidatos.cpp`
-   (`g++ -O3 -march=native -shared -fPIC -o /tmp/candidatos.so src/candidatos.cpp`) y
-   `DIFICIL=1 TLP=4 CANDIDATOS=/tmp/candidatos.so OPENBLAS_NUM_THREADS=1 PYTHONPATH=scripts python3 scripts/conos_dificiles.py ids.txt c.jsonl SEGUNDOS SEMILLA 4 completas.jsonl`.
-   Con `DELTA=1 PESO=0` se usa solo el peso Delta. En Actions: cambiar `catalog/pasadas_conos.txt`.
-4. **Cerrar una red:** `verifica_conos4.py 4 completas.jsonl`; `cuentas4.py junta` con el contenido de `conos4.jsonl.gz` y las completas; actualizar las cifras de `RESULTADOS-BIESTABILIDAD.md`, `README.md`, `REVIEW.md` y `TABLERO.md`.
-5. **La familia más dura** son 24 redes con reactivos A, A+B, A+C y B+C. La fuerza bruta rinde poco ahí; conviene otra idea.
-6. **Si alguna resultara biestable:** agregarla con `biestables4.py`, repetir `lean_cuatro.py`, subir y esperar Actions.
-7. **Para después:** la mitad negativa en Lean (los 18 616 certificados y el argumento del polinomio) y las redes de cinco reacciones.
+(Reescrito el 26-dic a las 08:07. La versión anterior explicaba cómo seguir buscando conos para las 67 redes sin decidir; ya no hace falta. Está en `git show 840952f5:journal/2026-12-25-cstr-tres-especies-biestabilidad.md`.)
+
+1. **Comprobar todo:** `./reproducir.sh rapido` en `problems/cstr-three-species-directed/`.
+2. **Lo que queda en manos de Luis:** la auditoría de Gemini Helium (`GUIA-AUDITORIA-BIESTABILIDAD.md`), el DOI y el paso a `main`.
+3. **Para después:** la mitad negativa en Lean (18 616 certificados por conos, 54 redes por el polinomio y 67 por el punto medio) y las redes de cinco reacciones.
+4. `catalog/conos4_parciales.jsonl.gz` (425 conos de las 67 redes) queda como registro: ninguna cuenta lo usa.
 
 ## Cambios y omisiones
 
@@ -176,13 +174,27 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
 21. **Un cambio mío rompió un programa anterior, y se arregló.** Al agregar los pesos a `scripts/verifica_conos.py` (20:59) cambió lo que devuelve `datos`, y `scripts/lean_conos.py` dejó de funcionar hasta la 01:25.
     Lo descubrió `reproducir.sh rapido`, que no se había corrido desde el cambio. Los archivos de Lean ya publicados no se tocaron; con el arreglo, los generadores los reproducen sin diferencias y todo `reproducir.sh rapido` pasa.
 
+**E. Fase 2f (26-dic)**
+
+22. **Un solo método para las cinco familias.** El encargo sugería reducir a una variable, por familia de reactivos. No se hizo: el criterio del punto medio (`docs/METODO-PUNTO-MEDIO.md`) cubre las 67 redes. Las sugerencias a, b, c y d no se probaron.
+23. **No se buscaron tres raíces con la ecuación de una variable.** En su lugar se buscó, punto a punto y con un optimizador, un estado admisible con S < 0 en las 67 redes; no apareció. Ya con la prueba exacta de que no lo hay,
+    la búsqueda contraria no se retomó. Esa exploración no dejó archivo.
+24. **Primer intento abandonado:** signos de factores por subdivisión exacta en los conos que faltaban (`src/celdas.cpp`, `src/muestras.cpp`, `src/tab_conos.h`, `scripts/signo_celdas.py`, `scripts/conos_celdas.py`). Se conservan; ninguna cuenta los usa.
+25. **Versión con el signo al revés**, de las 07:0x a las 07:19: sus identidades se tiraron (ver fase 2f).
+26. **Al verificador le faltaba una comprobación hasta las 08:03:** no rechazaba las redes con una especie autónoma, que son la excepción de `uncoincide`. Lo descubrió el control con redes biestables, que marcó la 2593 como descartada.
+    Ninguna de las 67 tiene una especie autónoma, así que el resultado no cambió; se repitió todo con el verificador corregido.
+27. **Alcance de los controles:** «búsqueda» se aplicó a 45 redes biestables (un primer intento con 60 se cortó por tiempo) y solo a redes sin especie autónoma. «Testigos» recorre las 7 172 con testigo y aparta 168 en que los
+    dos estados coinciden en una especie autónoma. En «rechazo», 18 de 80 certificados con un coeficiente multiplicado siguen valiendo: son celdas sin estados admisibles, donde cualquier múltiplo prueba lo mismo.
+28. **Programas añadidos al sistema:** `highspy` (ahora en `requirements.txt`), `libgmp-dev` y TeX Live en el contenedor.
+29. **Un `kill` demasiado amplio** detuvo procesos míos que no quería detener; se relanzaron. No afectó a nada ajeno.
+
 ## Certificados rescatados (26-dic, por la mañana, sesión coordinadora)
 
 Se descargaron los ocho artefactos de la corrida 51900453106 y se juntaron con `catalog/conos4_parciales.jsonl.gz`. BALANCE: 4 440 líneas leídas, 3 890 repetidas, 550 conos distintos;
 125 son de redes ya decididas y se dejaron fuera, 425 son de las 67 no decididas (antes había 389, así que hay 36 nuevos). Ninguna de las 67 se completa: faltan 307 conos (a 6 redes les falta uno solo, a 17 les faltan dos).
 Las cifras del resumen no cambian. Los conos nuevos no se han verificado; se verifican cuando una red se completa. Con esto queda resuelto el punto 20 de «Cambios y omisiones».
 
-## Fase 2f: cerrar las 67 redes sin decidir (26-dic, 06:37 – en curso)
+## Fase 2f: cerrar las 67 redes sin decidir (26-dic, 06:37 – 08:04)
 
 Inicio 06:37 (Ecuador), tope de 6 horas: 12:37; cierre desde las 11:25. Partida: commit 840952f5, 67 redes, 307 conos sin certificado.
 
@@ -194,3 +206,8 @@ Inicio 06:37 (Ecuador), tope de 6 horas: 12:37; cierre desde las 11:25. Partida:
 - **Error propio, corregido a las 07:19.** La primera versión llevaba el signo de S al revés (det(D − J) en vez de det(J − D)); sus «identidades» no probaban nada y se tiraron. Lo delató el mapa punto a punto.
 - **Método final** (`scripts/punto_medio.py`): identidad exacta h·S = suma de productos de formas ≥ 0, celda por celda. Verificador aparte: `scripts/verifica_medio.py`, que rehace todo desde la definición.
 - **07:43:** cuatro redes cerradas con certificado exacto y verificado (17632, 25263, 23168, 19419), una de cada familia. **07:48:** más del 95 % de las 1 608 celdas (67 × 24).
+- **08:00:** las 1 608 celdas tienen certificado. **08:04:** verificadas todas (1 736 identidades, 110 751 productos, 131 cortes, 3 identidades con dos pesos), después de corregir el verificador (ver «Cambios y omisiones», 26).
+- **08:06:** cuenta global: 26 724 = 6 767 biestables + 18 616 por conos + 54 por el polinomio + 1 220 de dos especies + 67 por el punto medio + 0 sin decidir. **Total exacto de mínimas de cuatro reacciones: 6 921.**
+
+**Resumen de la fase 2f.** Demostrado en Lean: lo mismo que antes (nada nuevo negativo). Calculado: ninguna de las 67 es biestable, y con eso la lista de cuatro reacciones queda completa. Conjeturado: lo de cinco reacciones, igual que antes.
+Horas de máquina en Actions de esta fase: 0.
