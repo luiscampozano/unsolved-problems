@@ -4,6 +4,7 @@
   c=-1: P = l^e, Q = 1.
   c=i : P = W_i(y) l^e, Q = W_i(x), con W_i(z) = (u_i + producción de i por las reacciones sin i en el reactivo)/z_i, que es positivo.
 c=-2: P = 1, Q = 0 (el determinante de x ya es >= 0 él solo).   c=-3: P = 0, Q = 1.
+c=10+j: P = Delta_j(x) l^e, Q = Delta_j(y), con Delta_j el determinante 2x2 de signo fijo número j de polinomio4.deltas(n) (redes difíciles).
 (0,0,0,-1) es la suma simple. Si los dos estados fueran estables, los dos determinantes serían negativos y la suma con pesos también.
 Uso: python3 scripts/no_biestables4.py ids|todos parte partes segundos salida.jsonl [tope por red]   (redes: catalog/redes4.txt; se puede repetir: salta los hechos)
 DIFICIL=1 usa otra estrategia de división en casos, para las redes que no salen con la normal.
@@ -12,6 +13,7 @@ import sys,os,time,json,itertools,ctypes,subprocess,signal
 import numpy as np
 import no_biestables_conos as nb
 from no_biestables_conos import *
+from polinomio4 import deltas
 PESOS=[(0,0,0,-1)]+[(*e,-1) for e in itertools.product((-1,0,1),repeat=3) if any(e)]+[(*e,c) for c in range(3) for e in itertools.product((-1,0,1),repeat=3)]+[(0,0,0,-2),(0,0,0,-3)]
 def lib():
     so=os.environ.get("CANDIDATOS","/tmp/candidatos.so")
@@ -40,6 +42,7 @@ class RedP(Red):
     def polinomio(s,w,k):
         """P det J(x)+Q det J(y) por v0 v1 v2 y por un factor positivo en el cono k"""
         if w==(0,0,0,-1): return s.P0
+        if w[3]>=10: return s.conDelta(w,k)
         c=w[3]; sv=EST_S[k][c] if c>=0 else 1
         if (w,sv) not in s.pw:
             if s.dt is None: s.dt=[det(J) for J in filasJ(s.n)]
@@ -56,6 +59,28 @@ class RedP(Red):
                 p=p*gy*sv; q=q*gx*Lt[c]*sv
             s.pw[w,sv]=pasa(p*s.dt[0]+q*s.dt[1])
         return s.pw[w,sv]
+    def conDelta(s,w,k):
+        if (w,k) in s.pw: return s.pw[w,k]
+        if s.dt is None: s.dt=[det(J) for J in filasJ(s.n)]
+        if not hasattr(s,'de'): s.de=deltas(s.n)
+        e,_,De=s.de[w[3]-10]; T=[(tuple(map(int,x)),int(c)) for x,c in De.to_dict().items()]; mx=[max(x[4+i] for x,_ in T) for i in range(3)]; W=[]; vi=[Lt[i]-1 for i in range(3)]
+        A=[sum((Tt[t]*s.H[s.m+i][t] for t in range(s.m)),CT.constant(0)) for i in range(3)]; sg_=1
+        for i in range(3): sg_*=EST_S[k][i]**mx[i]
+        for z in (CT.constant(1),Lt[e]):   # Delta por el producto de |v_i|^mx_i, con d_i v_i = A_i
+            q=CT.constant(0)
+            for x,c in T:
+                assert not any(x[1:4]); r=CT.constant(c*sg_)*z**x[0]
+                for i in range(3): r=r*A[i]**x[4+i]*vi[i]**(mx[i]-x[4+i])
+                for t in range(s.m): r=r*Tt[t]**x[7+t]
+                q=q+r
+            W.append(q)
+        p=CT.constant(1); q=CT.constant(1)
+        for i in range(3): p=p*Lt[i]**max(w[i],0); q=q*Lt[i]**max(-w[i],0)
+        F=pasa(p*W[0]*s.dt[0]+q*W[1]*s.dt[1]); g=CT.constant(0)
+        for c in F.values(): g=g.gcd(c)
+        x=sg(g,k,{},[])   # factor común en l, de signo fijo en el cono: se quita para que las cuentas sean menores
+        if x: F={e_:c//g*x for e_,c in F.items()}
+        s.pw[w,k]=F; return F
     def exacto(s,Cw,k,asu):
         C,w=Cw
         s.P=s.P0 if w is None else s.polinomio(w,k)
@@ -142,6 +167,10 @@ def caso2(red,k,asu,rng,prof=0,der=None):
     c=Counter()
     for l in ls[:8]:
         for x in red.candidatos(l,k): c[x]+=1
+    if os.environ.get("DELTA"):
+        import pesos_delta; c=Counter() if os.environ["DELTA"]=="1" else c
+        for l in ls[:4]:
+            for x in pesos_delta.candidatos(red.n,k,l): c[x]+=1
     if not c: return [('SINCAND',dict(asu))]
     gr=lambda f:(max(sum(abs(a) for a in e) for e,_ in f),len(f)); todo={**der,**asu}; V=[]; SG={}
     def sgs(f):
