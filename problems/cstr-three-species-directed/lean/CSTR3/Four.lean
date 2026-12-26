@@ -47,7 +47,7 @@ theorem w4_inc : inc 0x200010000000400001000 (masks w4) 0 = true := by
 /-- The networks, as lists of numbers of reactions. -/
 def min4 : List (List ℕ) := w4.map fun w => w.L.map Prod.fst
 
-theorem min4_count : min4.length = 6909 := by
+theorem min4_count : min4.length = 6921 := by
   simp only [min4, w4, List.length_map, List.length_append, F4_00.num, F4_01.num, F4_02.num, F4_03.num, F4_04.num, F4_05.num, F4_06.num, F4_07.num, F4_08.num, F4_09.num, F4_10.num, F4_11.num, F4_12.num, F4_13.num, F4_14.num, F4_15.num, F4_16.num, F4_17.num, F4_18.num, F4_19.num, F4_20.num, F4_21.num, F4_22.num, F4_23.num, F4_24.num, F4_25.num, F4_26.num, F4_27.num, List.length_nil]
 
 /-- **Every network of `min4` has two stable steady states for some constants, and no smaller part of it does.** -/
