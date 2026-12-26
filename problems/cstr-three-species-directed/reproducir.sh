@@ -23,7 +23,7 @@ if [ "$modo" != lean ]; then
   "$tmp/arbol" catalog/atomos.txt catalog/pesos.txt "$tmp/arbol_s" >/dev/null || falla "arbol"
   python3 scripts/lean_datos.py "$tmp/arbol_s" >/dev/null; python3 scripts/lean_biest.py >/dev/null; python3 scripts/tablas.py >/dev/null
   PYTHONPATH=scripts python3 scripts/lean_conos.py >/dev/null; python3 scripts/lean_regiones.py >/dev/null
-  PYTHONPATH=scripts python3 scripts/lean_tres.py >/dev/null
+  PYTHONPATH=scripts python3 scripts/lean_tres.py >/dev/null; PYTHONPATH=scripts python3 scripts/lean_cuatro.py >/dev/null
   diff -r "$tmp/CSTR3" lean/CSTR3 && diff "$tmp/CSTR3.lean" lean/CSTR3.lean || falla "un generador cambió los archivos de Lean"
   for a in tab22 app_atoms; do diff "$tmp/$a.tex" "paper/$a.tex" || falla "cambió la tabla $a del paper"; done
   echo "  ok: sin diferencias"
@@ -44,6 +44,13 @@ if [ "$modo" != lean ]; then
   ARGS="" espera scripts/control_dos_especies.py "trabajo anterior: 44 | aquí: 44 | iguales: True"
   ARGS="" espera scripts/lema14.py "pares red-E autónomo: 153 | con suma distinta de 0: 0" "no nula: 44 de 44"
   ARGS="" espera scripts/rechazo_conos.py "8 alterados y rechazados"
+  paso "4d. Redes biestables mínimas de cuatro reacciones (calculado; en Lean solo testigos y minimalidad)"
+  ARGS="" espera scripts/redes4_lista.py "entran: 322854 | salen: 26724"
+  ARGS="" espera scripts/redes4_planas.py "aquí 100 ( 0 átomos ) | trabajo anterior 100"
+  ARGS=comprueba espera scripts/biestables4.py "con testigo exacto comprobado: @B@"
+  ARGS=comprueba espera scripts/polinomio4.py "mal: [] | biestables entre ellas: 0"
+  ARGS="4 catalog/conos4.jsonl.gz" espera scripts/verifica_conos4.py "mal: []"
+  ARGS="" espera scripts/cuentas4.py "@T@"
   paso "4c. Los máximos por un segundo método (SAT)"
   sat="${CADICAL:-$(command -v cadical || ls "$HOME"/.elan/toolchains/*/bin/cadical 2>/dev/null | head -1 || true)}"
   if [ -n "$sat" ]; then ARGS="$sat" espera scripts/maximos_sat.py "pares, 16 o más: NO" "reacciones, 49 o más: NO"
