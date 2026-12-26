@@ -266,5 +266,5 @@ Se cierra antes del tope (12:37) porque no queda nada del encargo por hacer.
 ## Fase 2h: correcciones de la auditoría (26-dic, 10:54 – 11:05)
 
 Informe de Gemini sobre el commit 1fea9bf8, en `review/gemini_review_biestabilidad.md`: ningún hallazgo crítico ni mayor y seis menores. Las seis eran correctas y están corregidas; el detalle, en `review/respuesta_gemini_biestabilidad.md`.
-Los tres programas del auditor de los que depende su veredicto sobre lo calculado se volvieron a ejecutar aquí, con el mismo resultado. `reproducir.sh rapido`: en curso al subir esto (11:05).
+Los tres programas del auditor de los que depende su veredicto sobre lo calculado se volvieron a ejecutar aquí, con el mismo resultado. `reproducir.sh rapido` terminó en «Todo correcto» (11:05), después de subir las correcciones (11:05).
 Ningún total cambió. Horas de máquina en Actions: 0 (`lean/` no cambió).
