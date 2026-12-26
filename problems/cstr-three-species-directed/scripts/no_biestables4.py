@@ -6,7 +6,7 @@
 (0,0,0,-1) es la suma simple. Si los dos estados fueran estables, los dos determinantes serían negativos y la suma con pesos también.
 Uso: python3 scripts/no_biestables4.py ids|todos parte partes segundos salida.jsonl [tope por red]   (redes: catalog/redes4.txt; se puede repetir: salta los hechos)
 En la salida cada hoja lleva [C,w] en lugar de C."""
-import sys,os,time,json,itertools,ctypes,subprocess
+import sys,os,time,json,itertools,ctypes,subprocess,signal
 import numpy as np
 import no_biestables_conos as nb
 from no_biestables_conos import *
@@ -74,7 +74,9 @@ class RedP(Red):
         for mk,r,w in OUT[:no].tolist(): o.add((r+100*(w>0)+1000*(w>0)*(s.pesos[w][3]>=0),(tuple(i for i in range(m+6) if mk>>i&1),None if w<0 else s.pesos[w])))
         return o
 nb.Red=RedP
+def alarma(*a): raise TimeoutError
 if __name__=="__main__":
+    signal.signal(signal.SIGALRM,alarma)
     L={int(l.split()[0]):tuple(map(int,l.split()[1:])) for l in open(os.environ.get("REDES4","catalog/redes4.txt"))}
     ids=sorted(L) if sys.argv[1]=="todos" else [int(x) for x in open(sys.argv[1])]; pa,ps,T=map(int,sys.argv[2:5]); TR=float(sys.argv[6]) if len(sys.argv)>6 else 60; rng=np.random.default_rng(4); t0=time.time()
     f=sys.argv[5]; hechos={json.loads(l)[0] for l in open(f)} if os.path.exists(f) else set()
@@ -83,7 +85,10 @@ if __name__=="__main__":
             if i in hechos or i not in L: continue
             if time.time()-t0>T: break
             assert all(any(D[r][e] for r in L[i]) for e in range(3)),"una especie no cambia: el certificado sería vacío; ver redes4_planas.py"
-            t1=time.time(); r,c=nb.atomo(L[i],rng,TR)
+            t1=time.time(); signal.setitimer(signal.ITIMER_REAL,TR)
+            try: r,c=nb.atomo(L[i],rng,TR)
+            except TimeoutError: r,c=False,"tiempo"
+            finally: signal.setitimer(signal.ITIMER_REAL,0)
             print(i,"certificado" if r else "NO "+str(c)[:150],"%.1f s"%(time.time()-t1),flush=True)
             if r: out.write(forma(i,[(n,k,[[z,C,list(a.items()),d] for z,C,a,d in o]) for n,k,o in c])+"\n"); out.flush()
             nb.FAC.clear() if len(nb.FAC)>200000 else None; nb.LPC.clear()

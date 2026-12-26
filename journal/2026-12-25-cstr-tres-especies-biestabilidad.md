@@ -42,7 +42,7 @@ redes en el cono 19 y Lean lo rechazó (`decide` dio falso). Con la excepción l
 `Three.lean` depende de `bistable_iff`, ya demostrado en la fase anterior con 283 archivos pesados. Aquí se probó con un sustituto temporal fuera de git; la comprobación
 completa, sin sustitutos, es la corrida de Actions 51879447646.
 
-## Fase 2a a 2b: redes de cuatro reacciones, cuenta, método y controles (20:45 – 21:05)
+## Fase 2a a 2b: redes de cuatro reacciones, cuenta, método y controles (20:46 – 21:00)
 
 **Cuenta (2a).** 322 854 redes de cuatro reacciones salvo permutación. 235 482 no contienen ningún átomo; 515 son átomos (ya decididos: 154 biestables);
 47 765 contienen una subred biestable de dos o tres reacciones; 12 368 tienen un solo reactivo de dos moléculas (teorema de Lean). **Quedan 26 724 por examinar.**
