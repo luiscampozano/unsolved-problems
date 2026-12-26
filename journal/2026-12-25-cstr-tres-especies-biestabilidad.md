@@ -181,3 +181,16 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
 Se descargaron los ocho artefactos de la corrida 51900453106 y se juntaron con `catalog/conos4_parciales.jsonl.gz`. BALANCE: 4 440 líneas leídas, 3 890 repetidas, 550 conos distintos;
 125 son de redes ya decididas y se dejaron fuera, 425 son de las 67 no decididas (antes había 389, así que hay 36 nuevos). Ninguna de las 67 se completa: faltan 307 conos (a 6 redes les falta uno solo, a 17 les faltan dos).
 Las cifras del resumen no cambian. Los conos nuevos no se han verificado; se verifican cuando una red se completa. Con esto queda resuelto el punto 20 de «Cambios y omisiones».
+
+## Fase 2f: cerrar las 67 redes sin decidir (26-dic, 06:37 – en curso)
+
+Inicio 06:37 (Ecuador), tope de 6 horas: 12:37; cierre desde las 11:25. Partida: commit 840952f5, 67 redes, 307 conos sin certificado.
+
+- **Lo que no sirvió.** Entre 06:47 y 06:58 se midió que 110 de los 307 conos admiten un solo certificado para todo el cono, y se probaron los signos de sus factores por subdivisión exacta
+  (`src/celdas.cpp`, `scripts/conos_celdas.py`). Los polinomios de grado alto (hasta 15 × 9 × 18) no salieron. Se abandonó.
+- **Primer cambio.** Buscar la identidad directamente en las variables (l, k), sin despejar k. Tres de los cuatro octantes de signos salen enseguida; el octante l > 1 no.
+- **Hallazgo.** En ese octante bastan pesos iguales: det en x más det en y. Con reactivos de a lo sumo dos moléculas la matriz jacobiana es lineal en el estado, y en el punto medio de x e y anula a y − x;
+  por eso la suma de los dos determinantes es el término de segundo orden, un polinomio S pequeño (11 a 21 términos) y homogéneo en w = (y − x)/2. Los programas lineales pasan de un minuto a décimas de segundo.
+- **Error propio, corregido a las 07:19.** La primera versión llevaba el signo de S al revés (det(D − J) en vez de det(J − D)); sus «identidades» no probaban nada y se tiraron. Lo delató el mapa punto a punto.
+- **Método final** (`scripts/punto_medio.py`): identidad exacta h·S = suma de productos de formas ≥ 0, celda por celda. Verificador aparte: `scripts/verifica_medio.py`, que rehace todo desde la definición.
+- **07:43:** cuatro redes cerradas con certificado exacto y verificado (17632, 25263, 23168, 19419), una de cada familia. **07:48:** más del 95 % de las 1 608 celdas (67 × 24).
