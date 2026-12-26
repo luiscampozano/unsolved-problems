@@ -23,6 +23,7 @@ if [ "$modo" != lean ]; then
   "$tmp/arbol" catalog/atomos.txt catalog/pesos.txt "$tmp/arbol_s" >/dev/null || falla "arbol"
   python3 scripts/lean_datos.py "$tmp/arbol_s" >/dev/null; python3 scripts/lean_biest.py >/dev/null; python3 scripts/tablas.py >/dev/null
   PYTHONPATH=scripts python3 scripts/lean_conos.py >/dev/null; python3 scripts/lean_regiones.py >/dev/null
+  PYTHONPATH=scripts python3 scripts/lean_tres.py >/dev/null
   diff -r "$tmp/CSTR3" lean/CSTR3 && diff "$tmp/CSTR3.lean" lean/CSTR3.lean || falla "un generador cambió los archivos de Lean"
   for a in tab22 app_atoms; do diff "$tmp/$a.tex" "paper/$a.tex" || falla "cambió la tabla $a del paper"; done
   echo "  ok: sin diferencias"
@@ -37,7 +38,7 @@ if [ "$modo" != lean ]; then
   paso "4b. Átomos que no son biestables: los certificados que usa Lean, comprobados además con otro programa"
   ARGS=4 espera scripts/verifica_conos.py "523 de 523"
   ARGS="" espera scripts/atomo113.py "identidades correctas"
-  paso "4b bis. Redes biestables mínimas de tres reacciones (calculado; no está en Lean)"
+  paso "4b bis. Redes biestables mínimas de tres reacciones (además, en Lean: lean/CSTR3/Three.lean)"
   ARGS="4 catalog/conos3.jsonl catalog/redes3.json" espera scripts/verifica_conos.py "243 de 243"
   ARGS=comprueba espera scripts/biestables3.py "sin decidir: 0" "78 átomos + 173 = 251"
   ARGS="" espera scripts/control_dos_especies.py "trabajo anterior: 44 | aquí: 44 | iguales: True"

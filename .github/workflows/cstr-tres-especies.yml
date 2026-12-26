@@ -2,14 +2,14 @@
 name: cstr-tres-especies
 on:
   push:
-    branches: ['claude/cstr-tres-especies']
+    branches: ['claude/cstr-tres-especies', 'claude/cstr-tres-especies-biestabilidad']
     paths:
       - 'problems/cstr-three-species-directed/lean/**'
       - '.github/workflows/cstr-tres-especies.yml'
 permissions:
   contents: read
 concurrency:
-  group: cstr-tres-especies-${{ github.sha }}
+  group: cstr-tres-especies-${{ github.ref }}
 defaults:
   run:
     working-directory: problems/cstr-three-species-directed/lean
@@ -34,8 +34,8 @@ jobs:
       - name: compilar
         run: |
           if [ ${{ matrix.p }} -ge 6 ]; then
-            lake build CSTR3.NoBistAtoms CSTR3.Meaning CSTR3.Atom113 CSTR3.GeoC CSTR3.Caras CSTR3.Min CSTR3.TwoIff
-            ls CSTR3/*.lean | grep -vE '/(C[0-9][0-9]_[0-9]+|V[0-9][0-9]|NoBistAll)\.lean' | awk -v p=${{ matrix.p }} 'NR%2==p-6' | sed 's|/|.|; s|\.lean$||' > mods.txt
+            lake build CSTR3.NoBistAtoms CSTR3.Meaning CSTR3.Atom113 CSTR3.GeoC CSTR3.Caras CSTR3.Min CSTR3.TwoIff CSTR3.Cubic3 CSTR3.W3Data $(ls CSTR3/Q[0-9][0-9].lean | sed 's|/|.|; s|\.lean$||')
+            ls CSTR3/*.lean | grep -vE '/(C[0-9][0-9]_[0-9]+|V[0-9][0-9]|NoBistAll|Three)\.lean' | awk -v p=${{ matrix.p }} 'NR%2==p-6' | sed 's|/|.|; s|\.lean$||' > mods.txt
           else
             # por tamaño, repartidos en serpentina
             ls -S CSTR3/C[0-9][0-9]_*.lean | awk -v p=${{ matrix.p }} '{k=(NR-1)%12; if (k>5) k=11-k; if (k==p) print}' | sed 's|/|.|; s|\.lean$||' > mods.txt
@@ -80,7 +80,7 @@ jobs:
         run: lake env lean AxiomCheck.lean
       - name: leanchecker de los módulos que faltan, y recuento
         run: |
-          mapfile -t mods < <(ls CSTR3/*.lean | grep -E '/(V[0-9][0-9]|NoBistAll)\.lean' | sed 's|/|.|; s|\.lean$||')
+          mapfile -t mods < <(ls CSTR3/*.lean | grep -E '/(V[0-9][0-9]|NoBistAll|Three)\.lean' | sed 's|/|.|; s|\.lean$||')
           for ((i = 0; i < ${#mods[@]}; i += 4)); do lake env leanchecker "${mods[@]:i:4}"; echo "ok: ${mods[*]:i:4}"; done
           printf '%s\n' "${mods[@]}" | cat - .lake/build/revisados-*.txt | sort -u > /tmp/revisados
           ls CSTR3/*.lean | sed 's|/|.|; s|\.lean$||' | sort > /tmp/todos

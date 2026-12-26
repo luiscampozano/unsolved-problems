@@ -191,7 +191,7 @@ if __name__=="__main__":
     ver="-v" in ARG; ARG=[x for x in ARG if x!="-v"]; dest=ARG[2] if len(ARG)>2 else "lean/CSTR3"; todo={}
     for l in open(ARG[1] if len(ARG)>1 else "catalog/conos.jsonl"):
         i,ce=json.loads(l)
-        if i in (110,119,120,121): continue   # especie inerte: Atom113.lean
+        if len(ARG)<2 and i in (110,119,120,121): continue   # átomos con una especie inerte: Atom113.lean
         for n,k,hs in ce: todo.setdefault(k,{}).setdefault(tuple(sorted(n)),(n,hs))
     for f in glob.glob(dest+"/C[0-9][0-9]_*.lean"): os.remove(f)
     with Pool(4) as P: R=P.map(region,[(k,[todo[k][x] for x in sorted(todo[k])],dest) for k in sorted(todo,key=lambda k:-len(todo[k]))],chunksize=1)

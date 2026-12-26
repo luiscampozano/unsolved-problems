@@ -56,3 +56,14 @@ run_cmd do
 #print axioms CSTR3.bistable_iff
 #print axioms CSTR3.Bistable.perm
 #print axioms CSTR3.bistable_two_iff
+#print axioms CSTR3.KB.push
+#print axioms CSTR3.KB.uncoincide
+#print axioms CSTR3.KB.SB.mono
+#print axioms CSTR3.KB.flat
+#print axioms CSTR3.KB.fam1
+#print axioms CSTR3.KB.fam2
+#print axioms CSTR3.bistable_of_min2
+#print axioms CSTR3.bistable_three_iff
+#print axioms CSTR3.minimal_three_iff
+#print axioms CSTR3.min3_count
+#print axioms CSTR3.min3_distinct

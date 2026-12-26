@@ -225,7 +225,7 @@ lemma tab_spec {q i : ℕ} (hq : q < 12) (hi : i < 84) (hn : i ∉ atomL q) (hb 
   match c, T with
   | 0, T =>
     exfalso
-    rcases (Bool.or_eq_true _ _).1 T with h | h
+    rcases Bool.or_eq_true_iff.1 T with h | h
     · obtain ⟨k, hk, e⟩ := List.any_eq_true.1 (List.all_eq_true.1 h i (by simp))
       rw [← Nat.eq_of_beq_eq_true e] at hk; exact hn hk
     · exact oneL_spec lt h hb
@@ -265,7 +265,7 @@ lemma has_of_atom {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (hc : N.card ≤ 3)
         rcases this with h1 | h1
         · exact not_bistable_atoms h1 (eN ▸ h)
         · have := (List.mem_range'_1.1 h1).1; omega
-      obtain ⟨r, hr, hr'⟩ := exists_of_ssubset (ssubset_iff_subset_ne.2 ⟨hs, hne⟩)
+      obtain ⟨r, hr, hr'⟩ := exists_of_ssubset (Finset.ssubset_iff_subset_ne.2 ⟨hs, hne⟩)
       obtain ⟨i, hi, rfl⟩ := (isRx_iff r).1 (hN r hr)
       have hn : i ∉ atomL q := fun h => hr' (mem_netL.2 ⟨i, h, rfl⟩)
       have eN : netL (atomL q ++ [i]) = N := by
@@ -324,7 +324,7 @@ theorem minimal_three_iff {N : Finset Rx} (hN : ∀ r ∈ N, IsRx r) (hc : N.car
     rcases List.mem_append.1 hL with h1 | h1
     · exfalso
       obtain ⟨a, b, c⟩ := min2_shape L h1
-      refine hm _ (ssubset_iff_subset_ne.2 ⟨hs, fun e => ?_⟩) ((sb_min2 h1).bistable.perm s)
+      refine hm _ (Finset.ssubset_iff_subset_ne.2 ⟨hs, fun e => ?_⟩) ((sb_min2 h1).bistable.perm s)
       have := congrArg card e
       rw [im_card, netL_card (ltL_spec c) b, a, hc] at this; omega
     · obtain ⟨a, b, c⟩ := min3_shape L h1
