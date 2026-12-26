@@ -17,8 +17,9 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 9 | Con un solo reactivo bimolecular no hay biestabilidad; se aplica a 416 átomos | `not_bistable_of_one_source`, `not_bistable_atoms`, `oneSrc_count` |
 | 10 | Con dos reacciones, son biestables exactamente 10 redes | `bistable_two_iff`, `Bistable.perm` |
 | 11 | 519 átomos no son biestables, por certificados en conos; 4 por especie sin cambio; el 113 aparte | `not_bistable_cones`, `KB.not_bistable_4`, `KB.not_bistable_113` |
+| 12 | Las redes biestables mínimas de tres reacciones son exactamente 251, salvo permutación | `bistable_three_iff`, `minimal_three_iff`, `min3_count`, `min3_distinct` |
 
-**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E, reparto por número de especies y la lista de 251 redes biestables mínimas de tres reacciones.
+**Fuera de Lean:** no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
 
 ## 2. Ataques y resultado
 
@@ -50,12 +51,12 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 3. **Noción de contener.** Con otra noción la lista cambia (1 237). Hay que leer siempre "salvo permutación, quitando reacciones".
 4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
 5. **Biestabilidad de los átomos.** Está en Lean, pero los certificados son muchos (283 archivos generados). Conviene leer `Bad.lean` (qué es `Bad`), `ConeOK` y `FaceOK` en `Region.lean` y `bistable_iff` en `NoBistAll.lean`.
-6. **Redes biestables de tres reacciones (251).** No están en Lean. Lo menos revisado son las 36 que se descartan con un polinomio de grado tres y las 26 de dos especies con la fórmula del determinante.
+6. **Redes biestables de tres reacciones (251).** Ya están en Lean (`Three.lean`). Lo más nuevo y menos revisado es `uncoincide` (`Uncoin.lean`), que reemplaza al Lema 14.
 7. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
 
 ## 4. Errores cometidos y corregidos
 
-- **Encontrado por Gemini (hallazgo 1, mayor).** En las 243 redes de tres reacciones descartadas con conos, el programa comprobaba bien el caso en que los dos estados coinciden en una especie, pero ni el paper ni el programa decían por qué esa comprobación basta. Ahora es el Lema 14 del paper, con demostración (a mano, no en Lean). La lista de 251 no cambió. Respuesta completa a la auditoría: `review/respuesta_gemini.md`.
+- **Encontrado por Gemini (hallazgo 1, mayor).** En las 243 redes de tres reacciones descartadas con conos, el programa comprobaba bien el caso en que los dos estados coinciden en una especie, pero ni el paper ni el programa decían por qué esa comprobación basta. Ahora es el Lema 14 del paper, con demostración a mano; desde el 25-dic hay otra prueba, en Lean y sin función implícita (`uncoincide`). La lista de 251 no cambió. Respuesta completa a la auditoría: `review/respuesta_gemini.md`.
 - La primera búsqueda con dos especies daba 12 átomos falsos por redondeo del símplex. Se recalcula por sustitución.
 - La búsqueda numérica se dio por terminada dos veces antes de tiempo. El último átomo estaba detrás de un peso que las muestras aceptaban y la aritmética exacta rechazó.
 - Los primeros 577 pesos cubrían los conos abiertos, pero no todos los bordes. Se pasó a 69 regiones y 1 499 pesos.

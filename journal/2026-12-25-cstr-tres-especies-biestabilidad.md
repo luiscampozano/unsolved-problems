@@ -42,6 +42,10 @@ redes en el cono 19 y Lean lo rechazó (`decide` dio falso). Con la excepción l
 `Three.lean` depende de `bistable_iff`, ya demostrado en la fase anterior con 283 archivos pesados. Aquí se probó con un sustituto temporal fuera de git; la comprobación
 completa, sin sustitutos, es la corrida de Actions 51879447646.
 
+**Parte 1 cerrada: 21:26 (Ecuador).** Corrida 51879447646 (commit d8755a5): las ocho partes y el trabajo final terminaron bien. 442 módulos compilados y repasados con
+`leanchecker`; todos los teoremas, incluidos `bistable_three_iff`, `minimal_three_iff`, `min3_count` y `min3_distinct`, usan solo `propext`, `Classical.choice` y `Quot.sound`.
+Horas de máquina: 3,2.
+
 ## Fase 2a a 2b: redes de cuatro reacciones, cuenta, método y controles (20:46 – 21:00)
 
 **Cuenta (2a).** 322 854 redes de cuatro reacciones salvo permutación. 235 482 no contienen ningún átomo; 515 son átomos (ya decididos: 154 biestables);

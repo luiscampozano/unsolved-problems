@@ -26,7 +26,8 @@
 | Exactamente 352 átomos son biestables (10, 78, 154 y 110 con 2, 3, 4 y 5 reacciones); los otros 940 no lo son | **Demostrado en Lean** | `bistable_iff`, `bist_sizes` |
 | Con un solo reactivo bimolecular no hay biestabilidad; descarta 416 átomos | **Demostrado en Lean** | `not_bistable_of_one_source`, `not_bistable_atoms` |
 | Con dos reacciones, son biestables exactamente 10 redes, salvo permutación | **Demostrado en Lean** | `bistable_two_iff` |
-| Con tres reacciones hay 251 redes biestables mínimas (78 átomos y otras 173); con esto quedan todas las redes biestables de hasta tres reacciones | **Calculado** con aritmética exacta | `scripts/biestables3.py`, `scripts/verifica_conos.py`, `scripts/redes3_cubica.py`, `scripts/redes3_planas.py` |
+| Con tres reacciones hay exactamente 251 redes biestables mínimas (78 átomos y otras 173); con esto quedan todas las redes biestables de hasta tres reacciones | **Demostrado en Lean** | `bistable_three_iff`, `minimal_three_iff`, `min3_count`, `min3_distinct` |
+| Dos estados con determinante negativo pueden hacerse distintos en todas las especies, salvo una autónoma (reemplaza al Lema 14 del paper) | **Demostrado en Lean** | `KB.uncoincide` |
 | Todos los átomos son no degenerados | **Calculado** con fracciones exactas | `scripts/verifica.py` |
 | 404 redes reversibles mínimas: 26, 283 y 95 con 2, 3 y 4 pares | **Calculado**, dos programas | `scripts/corolarios.py`, `scripts/verifica.py` |
 | Sin átomos hay a lo sumo 48 reacciones, o 15 pares reversibles | **Calculado** con dos métodos (programación entera y SAT) | `scripts/corolarios.py`, `scripts/maximos_sat.py` |
