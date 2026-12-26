@@ -178,7 +178,7 @@ To be examined & 26\,724\\
 \quad bistable, with an exact witness (Lean) & 6\,767\\
 \quad not bistable, by cones (Section~\ref{sec:cones}) & 18\,616\\
 \quad not bistable, one species does not change: two-species catalogue & 1\,220\\
-\quad not bistable, by the polynomial in one concentration & 54\\
+\quad not bistable, by the polynomial (Section~\ref{sec:poly}, Lean) & 54\\
 \quad not bistable, by the midpoint (Section~\ref{sec:mid}, Lean) & 67\\
 \quad undecided & 0\\
 \bottomrule
@@ -197,9 +197,15 @@ with $P,Q\ge0$ and not both zero, which contradicts that both determinants are n
 
 This excludes 18\,616 networks. A program that shares no code with the search checks each certificate on each cone with integers.
 
-\subsection{The polynomial in one concentration}
+\subsection{The polynomial in one concentration}\label{sec:poly}
 
-If all the reactants with two molecules contain the same species, say $A$, then for a fixed concentration $a$ of it the balances are linear in the other two: $G(a)(1,b,c)^T=0$. Let $p(a)=\det G(a)$. At a steady state $p(a)=0$ and $p'(a)=\pm\det(J-D)$, with a fixed sign, and if the determinant is not zero there is only one state with that value of $a$. Two stable states would give two positive roots where $p'$ has the same sign, and between them a third one. By Descartes' rule of signs, $p$ would need three sign changes. For 54 networks that were not excluded by cones, the coefficients of $p$ cannot have them: their signs are fixed or there is an exact identity that excludes each pattern. This is a computation; the general argument is not in Lean.
+If all the reactants with two molecules contain the same species, say $A$, then for a fixed concentration $a$ of it the balances are linear in the other two: $G(a)(1,b,c)^T=0$. Let $p(a)=\det G(a)$. At a steady state $p(a)=0$ and $p'(a)=\pm\det(J-D)$, with a fixed sign, and if the determinant is not zero there is only one state with that value of $a$. Two stable states would give two positive roots where $p'$ has the same sign, and between them a third one. By Descartes' rule of signs, $p$ would need three sign changes. This is the same kind of argument we used on two species \cite{CampozanoBist}, and reducing the states to the zeros of a function of one variable is already in Peng \cite{Peng}.
+
+\begin{theorem}[\lean{not\_bistable\_desc}, \lean{not\_bistable\_poly4}]\label{thm:poly}
+Consider a network with four reactions with reactants $A$, $A+B$, $2B$ and $B+C$ and without autonomous species. If, for all positive constants, the five coefficients of $p(b)$ have at most two changes of sign, the network is not bistable. In particular, the 54 networks of \texttt{catalog/polinomio4.json} are not.
+\end{theorem}
+
+The 54 are those that were not excluded by cones. For 43 of them the known signs already rule out three changes; for the other 11 they are ruled out by an exact identity between the coefficients of variable sign. In Lean, Descartes' rule for this case is derived from Rolle's theorem applied to $p(b)/b^m$.
 
 \section{The midpoint criterion}\label{sec:mid}
 
@@ -274,7 +280,7 @@ If a network with four reactions has no autonomous species and each of its 24 ce
 If it were bistable, by Theorem~\ref{thm:unco} it would have two states with negative determinant that differ in all three species. By Theorem~\ref{thm:crit}, a point of some cell satisfies all the strict inequalities; moving it a little, the three $|w_i|$ are different and the point is in the interior of a cell and of one of its parts. The certificate of that part gives the contradiction.
 \end{proof}
 
-For the 67 networks there are 1\,608 cells and 1\,736 identities, with 110\,751 products. The identities were searched for by linear programming in machine numbers \cite{HiGHS}, turned into integers and checked exactly twice: by a program that rebuilds $S$, $R$ and the forms from the definition, and in Lean, whose kernel evaluates both sides. Table~\ref{tab:medio} shows the reactants of the 67.
+For the 67 networks there are 1\,608 cells and 1\,739 identities (three of them with two weights, for $S\pm w_mR$ at once), with 110\,751 products. The identities were searched for by linear programming in machine numbers \cite{HiGHS}, turned into integers and checked exactly twice: by a program that rebuilds $S$, $R$ and the forms from the definition, and in Lean, whose kernel evaluates both sides. Table~\ref{tab:medio} shows the reactants of the 67.
 
 \begin{table}[t]
 \centering\small
@@ -300,17 +306,19 @@ theorem min4_minimal : ∀ L ∈ min4, (netL L).card = 4 ∧ Bistable (netL L) �
     ∀ N' ⊂ netL L, ¬ Bistable N'
 theorem not_bistable_mid4 : ∀ L ∈ mid4, ∀ s : Equiv.Perm (Fin 3),
     ¬ Bistable ((netL L).image (pmr s))
+theorem not_bistable_poly4 : ∀ L ∈ poly4, ∀ s : Equiv.Perm (Fin 3),
+    ¬ Bistable ((netL L).image (pmr s))
 \end{lstlisting}
 A file goes through the constants of the development and fails if a non-standard axiom appears, and a second pass of the kernel reviews all the modules.
 
-\paragraph{What Result~\ref{comp:four} depends on.} On four pieces that are not in Lean: the enumeration of the 26\,724 networks; the verifier of the certificates on cones (18\,616 networks); the argument of the polynomial (54); and the reduction to the two-species catalogue of the networks in which one species does not change (1\,220). The catalogue itself is in Lean \cite{CampozanoBist}. An error in any of them could hide minimal networks; it cannot add false ones.
+\paragraph{What Result~\ref{comp:four} depends on.} On three pieces that are not in Lean: the enumeration of the 26\,724 networks; the verifier of the certificates on cones (18\,616 networks); and the reduction to the two-species catalogue of the networks in which one species does not change (1\,220). The catalogue itself is in Lean \cite{CampozanoBist}. An error in any of them could hide minimal networks; it cannot add false ones.
 
 \paragraph{Controls.}
 \begin{enumerate}[leftmargin=*,label=(\roman*)]
 \item In a blind test, the search for witnesses found 172 of the 173 new networks with three reactions, 142 of the 154 bistable atoms with four and the 100 minimal networks with four reactions on two species. The 13 that were missed were left ``undecided'', not excluded, and a longer search found them. This is why ``not found'' never counts as ``not bistable''.
 \item In 18\,611 networks with a certificate on cones we searched for two states with negative determinant, exactly what the certificate forbids, and none appeared. With the same effort they appear in 398 of 400 networks known to be bistable.
 \item Of 7\,172 witnesses of bistable networks, 7\,004 differ in all three species and have no autonomous species; all 7\,004 satisfy exactly the inequalities of Theorem~\ref{thm:crit}. The search for identities failed, as it should, for 45 of 45 bistable networks.
-\item The verifiers reject certificates altered on purpose.
+\item The verifiers reject certificates altered on purpose. Lean also rejected six alterations of a midpoint certificate: a coefficient, a product, $h=0$, other signs, another cell and another reaction.
 \item Each program that transforms data prints how many networks go in, how many come out and why each group is discarded, and stops if the numbers do not match.
 \end{enumerate}
 
@@ -325,7 +333,7 @@ There are at least 110 minimal bistable networks with five reactions that are at
 \section{Discussion and limitations}
 \begin{itemize}[leftmargin=*]
 \item The result holds for three species, complexes with at most two molecules and all species with independent inflow and outflow. We do not study what happens if the outflows are equal.
-\item That the list with four reactions is complete is a computation. The certificates are exact and another program checks them, but not the kernel of Lean, except for those of the 67 midpoint networks. Moving the 18\,616 certificates on cones to Lean seems possible, because it was done for simpler ones with three reactions.
+\item That the list with four reactions is complete is a computation. The certificates are exact and another program checks them, but not the kernel of Lean, except for those of the 67 midpoint networks and the 54 of the polynomial. Moving the 18\,616 certificates on cones to Lean seems possible, because it was done for simpler ones with three reactions.
 \item Theorem~\ref{thm:three} decides any network with at most three reactions. With four, a network is bistable if it contains one of the 10 with two reactions (in Lean), or if it contains one of the 251 or is one of the 6\,921; the converse depends on Result~\ref{comp:four}, and that containing one of the 251 is enough uses the known inheritance \cite{BanajiPantea} when its witness has a coincidence.
 \item Bistable does not mean easy to observe. Some witnesses use very unequal constants, and we did not study the size of the regions of bistability.
 \item Confidence in what is proved rests on the kernel of Lean, on Mathlib and on the statements describing the intended networks.

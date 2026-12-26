@@ -9,6 +9,7 @@ Los signos se leen de los coeficientes de p como polinomios en k, u, d: todos lo
   5. Si los signos no bastan: tres cambios de signo piden cuatro coeficientes con signos alternos. Se descarta cada patrón con una identidad: si q_1, ..., q_m son los
      coeficientes de signo desconocido, multiplicados por el signo supuesto (así que q_i > 0), se dan A_i con coeficientes >= 0, no todos nulos, y
      A_1 q_1 + ... + A_m q_m con todos los coeficientes <= 0: contradicción.
+En Lean: CSTR3/Desc.lean, para los reactivos A, A+B, 2B y B+C, que son los de las 54 redes del catálogo (scripts/lean_polinomio.py).
 Uso: PYTHONPATH=scripts python3 scripts/polinomio4.py             -> aplica 4 a todas las redes (control: ninguna biestable debe quedar descartada)
      PYTHONPATH=scripts python3 scripts/polinomio4.py ids.txt     -> aplica 4 y 5 a esas redes y agrega las descartadas a catalog/polinomio4.json
      PYTHONPATH=scripts python3 scripts/polinomio4.py comprueba   -> vuelve a comprobar catalog/polinomio4.json con enteros"""

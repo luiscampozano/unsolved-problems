@@ -116,11 +116,11 @@ reacciones y 9,3 de la búsqueda de conos). En el contenedor, 4 núcleos durante
 
 ## Cómo retomar
 
-(Reescrito el 26-dic a las 08:07. La versión anterior explicaba cómo seguir buscando conos para las 67 redes sin decidir; ya no hace falta. Está en `git show 840952f5:journal/2026-12-25-cstr-tres-especies-biestabilidad.md`.)
+(Reescrito el 26-dic a las 08:07 y corregido al cerrar la fase 2g. La versión anterior explicaba cómo seguir buscando conos para las 67 redes sin decidir; ya no hace falta. Está en `git show 840952f5:journal/2026-12-25-cstr-tres-especies-biestabilidad.md`.)
 
 1. **Comprobar todo:** `./reproducir.sh rapido` en `problems/cstr-three-species-directed/`.
 2. **Lo que queda en manos de Luis:** la auditoría de Gemini Helium (`GUIA-AUDITORIA-BIESTABILIDAD.md`), el DOI y el paso a `main`.
-3. **Para después:** la mitad negativa en Lean (18 616 certificados por conos, 54 redes por el polinomio y 67 por el punto medio) y las redes de cinco reacciones.
+3. **Para después:** lo que falta de la mitad negativa en Lean (18 616 certificados por conos, la enumeración y la reducción de 1 220 redes a dos especies) y las redes de cinco reacciones. El punto medio (67) y el polinomio (54) ya están en Lean.
 4. `catalog/conos4_parciales.jsonl.gz` (425 conos de las 67 redes) queda como registro: ninguna cuenta lo usa.
 
 ## Cambios y omisiones
@@ -188,6 +188,20 @@ los archivos y contra `git log`.** Se sigue llenando hasta el cierre.
 28. **Programas añadidos al sistema:** `highspy` (ahora en `requirements.txt`), `libgmp-dev` y TeX Live en el contenedor.
 29. **Un `kill` demasiado amplio** detuvo procesos míos que no quería detener; se relanzaron. No afectó a nada ajeno.
 
+**F. Fase 2g (26-dic): Lean, paper y guía**
+
+30. **Se pasó a Lean más de lo previsto.** El encargo dice «si cabe en el tiempo, en Lean». Cupo el punto medio (67 redes) y también el polinomio (54), que no se pedía.
+31. **El punto medio no sirve para las 54 del polinomio.** Antes de escribir el argumento del polinomio en Lean se probó con ellas. La prueba se cortó en la red 28: 23 completas, 4 con celdas sin identidad (23058, 23161, 23210 y 23211),
+    una a medias (23286) y 26 sin mirar. Esa prueba no dejó archivo.
+32. **Muestra de 200 redes ya descartadas por conos.** El buscador completó 106; en 94 quedaron celdas sin identidad. De las 106, el verificador rechazó 13, porque tienen una especie autónoma. Esas 13 se quitaron de
+    `catalog/medio4_muestra.jsonl.gz`, que contiene solo las 93 válidas.
+33. **Límite de tiempo de Lean.** Cinco de los 34 archivos de certificados pasaban del límite de trabajo por omisión de Lean (`maxHeartbeats`). El generador ahora lo quita en todos (`set_option maxHeartbeats 0`). No cambia lo que comprueba el núcleo.
+34. **Una cifra corregida.** Los documentos decían 1 736 identidades; son 1 739: faltaba sumar las 3 que usan dos pesos. El programa siempre las imprimió aparte.
+35. **Archivos anteriores modificados en esta fase:** el flujo de Actions (reparto de los archivos nuevos), `reproducir.sh` (dos generadores, las tablas del paper y la muestra de 93), `.gitignore`, `lean/CSTR3.lean`, `lean/AxiomCheck.lean`,
+    `scripts/lean_datos.py`, `scripts/polinomio4.py` (solo el comentario inicial), `README.md`, `REVIEW.md`, `TABLERO.md` y la guía. Ningún enunciado de Lean ya publicado cambió.
+36. **La guía de auditoría se reescribió entera** para que haya una sola. La anterior está en `git show 840952f5:problems/cstr-three-species-directed/GUIA-AUDITORIA-BIESTABILIDAD.md`.
+37. **Salidas largas:** el verificador imprimió una vez la lista completa de celdas rechazadas de la muestra.
+
 ## Certificados rescatados (26-dic, por la mañana, sesión coordinadora)
 
 Se descargaron los ocho artefactos de la corrida 51900453106 y se juntaron con `catalog/conos4_parciales.jsonl.gz`. BALANCE: 4 440 líneas leídas, 3 890 repetidas, 550 conos distintos;
@@ -211,3 +225,15 @@ Inicio 06:37 (Ecuador), tope de 6 horas: 12:37; cierre desde las 11:25. Partida:
 
 **Resumen de la fase 2f.** Demostrado en Lean: lo mismo que antes (nada nuevo negativo). Calculado: ninguna de las 67 es biestable, y con eso la lista de cuatro reacciones queda completa. Conjeturado: lo de cinco reacciones, igual que antes.
 Horas de máquina en Actions de esta fase: 0.
+
+## Fase 2g: Lean del punto medio y del polinomio, paper y guía (26-dic, 08:08 – @FIN@)
+
+- **08:08 – 08:45. Punto medio en Lean.** `MidKr`, `MidE`, `MidR`, `MidT` y `MidC` (a mano) y 34 archivos de certificados escritos por `scripts/lean_medio.py`: 67 redes, 1 608 celdas, 1 767 hojas. Teoremas `Mid.not_bistable_mid` y `not_bistable_mid4`.
+- **08:29 – 08:56. Paper** en español e inglés (`paper-biestabilidad/`, 13 páginas cada uno) y **guía única** de auditoría. DOI pendiente. El paper no se ha publicado ni enviado.
+- **08:43 – 08:53. Polinomio en Lean.** `Desc.lean`: en un estado p(b) = 0 y p'(b) = −det; con a lo sumo dos cambios de signo no hay dos raíces positivas con p' > 0 (se usa el teorema de Rolle).
+  `scripts/lean_polinomio.py` escribe los signos de las 54 redes (684 casos, 11 excluidos con identidad). Teoremas `Desc.not_bistable_desc` y `not_bistable_poly4`.
+- **08:53. Prueba negativa:** seis alteraciones de un certificado del punto medio; Lean rechaza las seis y acepta el original.
+- **08:54. Lean completo en Actions:** corrida 51957287997, commit 1abbc518. @ACT@
+
+**Resumen de la fase 2g.** Demostrado en Lean, nuevo: 121 de las 19 957 redes descartadas de cuatro reacciones no son biestables (67 + 54), y los dos argumentos generales. Calculado: el resto de la parte negativa; el total sigue
+siendo 6 921. Conjeturado: lo de cinco reacciones, igual que antes.

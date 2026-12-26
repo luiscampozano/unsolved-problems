@@ -1,7 +1,7 @@
 # Resultados: redes biestables mínimas con tres y cuatro reacciones
 
 Autor: Ing. Luis Campozano, MBA. Clase: CSTR de tres especies, reacciones con a lo sumo dos moléculas por lado (84 reacciones dirigidas), acción de masas.
-«Mínima»: biestable y ninguna subred propia lo es. Todo se cuenta salvo permutación de las especies. Para auditar: `GUIA-AUDITORIA-BIESTABILIDAD.md`.
+«Mínima»: biestable y ninguna subred propia lo es. Todo se cuenta salvo permutación de las especies. Para auditar: `GUIA-AUDITORIA-BIESTABILIDAD.md`. Paper (borrador, DOI pendiente): `paper-biestabilidad/`.
 
 ## Demostrado en Lean (sin `sorry`, sin `native_decide`, solo axiomas estándar)
 
@@ -10,6 +10,9 @@ Autor: Ing. Luis Campozano, MBA. Clase: CSTR de tres especies, reacciones con a 
 3. Dos estados con determinante negativo que coinciden en alguna especie se cambian por dos que difieren en todas, o que coinciden solo en una especie autónoma (`uncoincide`).
 4. Las 6 921 redes de cuatro reacciones de `Four.lean` son biestables, mínimas y distintas entre sí salvo permutación (`min4_minimal`, `min4_count`, `min4_distinct`). Corrida de Actions 51894699999,
    474 módulos. **Lean no dice que sean todas**: que no haya más es un cálculo (abajo).
+5. El criterio del punto medio es correcto (`Mid.not_bistable_mid`) y excluye 67 redes de cuatro reacciones (`not_bistable_mid4`, `mid4_count`).
+6. El argumento del polinomio en una concentración es correcto para los reactivos A, A+B, 2B, B+C (`Desc.not_bistable_desc`) y excluye 54 redes de cuatro reacciones (`not_bistable_poly4`, `poly4_count`).
+   Corrida de Actions de 5 y 6: 51957287997 (en curso).
 
 ## Calculado con aritmética exacta (no está en Lean)
 
@@ -25,9 +28,9 @@ Las redes biestables mínimas de cuatro reacciones son exactamente **6 921**.
 | **= por examinar** | **26 724** |
 | biestables, con testigo exacto | 6 767 |
 | no biestables, certificado por conos | 18 616 |
-| no biestables, solo por el polinomio | 54 |
+| no biestables, por el polinomio (en Lean: `not_bistable_poly4`) | 54 |
 | no biestables, una especie no cambia: catálogo de dos especies | 1 220 |
-| no biestables, criterio del punto medio | 67 |
+| no biestables, criterio del punto medio (en Lean: `not_bistable_mid4`) | 67 |
 | **no decididas** (`catalog/no_decididas4.txt`, vacío) | **0** |
 
 Total de mínimas con testigo: 154 átomos + 6 767 = 6 921.
@@ -36,10 +39,11 @@ Ninguna red queda sin decidir: el total es exacto, condicionado a que los cálcu
 
 **Las últimas 67.** Hasta el 25 de diciembre quedaban 67 redes sin decidir. Se cerraron el 26 con un método nuevo en este trabajo, el **criterio del punto medio** (`docs/METODO-PUNTO-MEDIO.md`): con reactivos
 de a lo sumo dos moléculas la matriz jacobiana es lineal en el estado, y en el punto medio de dos estados anula su diferencia. De ahí sale un polinomio S que tendría que ser negativo si los dos estados fueran
-estables, y una identidad exacta prueba que no lo es. Son 1 608 celdas (24 por red) y 1 736 identidades con enteros. Ninguna de las 67 es biestable. La lista de las 67 está en `catalog/redes_medio4.txt`.
+estables, y una identidad exacta prueba que no lo es. Son 1 608 celdas (24 por red) y 1 739 identidades con enteros (1 736 con un peso y 3 con dos). Ninguna de las 67 es biestable. La lista de las 67 está en `catalog/redes_medio4.txt`.
 
-**De qué depende la parte negativa.** De cuatro piezas, ninguna en Lean: `verifica_conos4.py` y `verifica_medio.py`, que comprueban los certificados con enteros y no usan los programas que los buscan;
-el argumento de `polinomio4.py`; y la cuenta de `redes4_lista.py`. El catálogo de dos especies y el paso de «los dos estados difieren en las tres especies» (`uncoincide`) sí están en Lean.
+**De qué depende la parte negativa.** De tres piezas que no están en Lean: `verifica_conos4.py`, que comprueba los 18 616 certificados por conos con enteros y no usa el programa que los busca;
+la cuenta de `redes4_lista.py`; y la reducción de las 1 220 redes planas al catálogo de dos especies (`redes4_planas.py`). Sí están en Lean el catálogo de dos especies, el paso de «los dos estados difieren en
+las tres especies» (`uncoincide`), el criterio del punto medio con sus 67 redes y, desde el 26 de diciembre, el argumento del polinomio con sus 54.
 
 **El método del punto medio no sirve para todo.** Es una condición suficiente. No descarta ninguna red biestable (7 004 testigos cumplen exactamente las desigualdades que exige el criterio, y el buscador falla, como debe,
 en 45 de 45 redes biestables), pero tampoco sale en todas las que no lo son.

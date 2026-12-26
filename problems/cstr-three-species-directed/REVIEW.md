@@ -19,8 +19,10 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | 11 | 519 átomos no son biestables, por certificados en conos; 4 por especie sin cambio; el 113 aparte | `not_bistable_cones`, `KB.not_bistable_4`, `KB.not_bistable_113` |
 | 12 | Las redes biestables mínimas de tres reacciones son exactamente 251, salvo permutación | `bistable_three_iff`, `minimal_three_iff`, `min3_count`, `min3_distinct` |
 | 13 | 6 921 redes de cuatro reacciones son biestables, mínimas y distintas salvo permutación (no dice que sean todas) | `min4_minimal`, `min4_count`, `min4_distinct` |
+| 14 | El criterio del punto medio es correcto y excluye 67 redes de cuatro reacciones | `Mid.not_bistable_mid`, `not_bistable_mid4`, `mid4_count` |
+| 15 | El argumento del polinomio es correcto y excluye otras 54 | `Desc.not_bistable_desc`, `not_bistable_poly4`, `poly4_count` |
 
-**Fuera de Lean:** que no haya más redes biestables mínimas de cuatro reacciones (calculado con aritmética exacta; ninguna sin decidir), no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
+**Fuera de Lean:** que no haya más redes biestables mínimas de cuatro reacciones (calculado con aritmética exacta; ninguna sin decidir; 18 616 descartes por conos), no degeneración, redes reversibles mínimas, tamaños máximos, noción E y reparto por número de especies.
 
 ## 2. Ataques y resultado
 
@@ -46,6 +48,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 | ¿Alguna red de tres reacciones descartada es biestable? | Búsqueda al azar en las 892, sin mirar cómo se decidieron (`scripts/contraste3.py`) | Encuentra 170 de las 173 biestables y ninguna de las 719 descartadas |
 | ¿El criterio del punto medio descarta alguna biestable? | Se evaluó con fracciones en los 7 004 testigos cuyos dos estados difieren en las tres especies, y se dejó al buscador intentar 45 redes biestables | Los 7 004 cumplen lo que el criterio exige; las 45 quedan sin certificado |
 | ¿Se acepta un certificado del punto medio falso? | Cinco alteraciones en 80 certificados (`scripts/control_medio.py rechazo`) | Se rechazan todas, salvo 18 que siguen siendo pruebas válidas (celdas vacías) |
+| ¿Y Lean? | Seis alteraciones de un certificado del punto medio: un coeficiente, un producto, h = 0, otros signos, otra celda, otra reacción | Lean rechaza las seis y acepta el original |
 
 ## 3. Puntos débiles que conviene atacar
 
@@ -55,7 +58,7 @@ La escribió el constructor (Claude) buscando fallas en su propio trabajo. **No 
 4. **Máximos 48 y 15.** Dos métodos coinciden, pero no están en Lean, y no se guardó el certificado de CaDiCaL.
 5. **Biestabilidad de los átomos.** Está en Lean, pero los certificados son muchos (283 archivos generados). Conviene leer `Bad.lean` (qué es `Bad`), `ConeOK` y `FaceOK` en `Region.lean` y `bistable_iff` en `NoBistAll.lean`.
 6. **Redes biestables de tres reacciones (251).** Ya están en Lean (`Three.lean`). Lo más nuevo y menos revisado es `uncoincide` (`Uncoin.lean`), que reemplaza al Lema 14. Sigue siendo recomendable rehacer con otro programa las 36 redes de la cúbica y las 26 de dos especies.
-7. **La parte negativa de cuatro reacciones no está en Lean.** Depende de cuatro programas (`redes4_lista.py`, `verifica_conos4.py`, `polinomio4.py`, `verifica_medio.py`) y de dos argumentos escritos: el de `polinomio4.py` y `docs/METODO-PUNTO-MEDIO.md`.
+7. **Casi toda la parte negativa de cuatro reacciones sigue fuera de Lean.** De las 19 957 redes descartadas, 121 tienen su prueba en Lean (67 por el punto medio y 54 por el polinomio). El resto depende de `redes4_lista.py`, `verifica_conos4.py` y `redes4_planas.py`.
 8. **La lista de Joshi y Shiu** se tomó de la transcripción del primer trabajo, no del artículo.
 
 ## 4. Errores cometidos y corregidos

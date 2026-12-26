@@ -79,8 +79,22 @@ Con dos pesos: h₊ (S + w_m R) + h₋ (S − w_m R) = lo mismo.
 `verifica_medio.py` no usa nada de eso. Rehace S, R, A_i, U_i y Q_i **desde la definición** (evalúa f y J en 1 ± s w y calcula los dos determinantes), comprueba que las divisiones son exactas y que
 u_i sale igual con x que con y, recorre el árbol de cortes, y expande cada identidad. Exige las 24 celdas de cada red.
 
-## 8. Qué no dice
+## 8. En Lean
 
-- S ≥ 0 es suficiente para descartar, no necesario. Si no se halla identidad, la red queda sin decidir.
+El argumento completo está en Lean, y también los certificados de las 67 redes:
+
+- `MidKr.lean`, `MidE.lean`: polinomios de seis variables guardados en un entero, y cuentas con ellos.
+- `MidR.lean`: S, R, A, U y Q como funciones reales, y cómo cambian con la escala. `Adm` reúne las desigualdades de la sección 3.
+- `MidT.lean`: `leafOK` comprueba una identidad (rehace S y las formas; no las toma del certificado), `chk` recorre los cortes y `chk_sound` prueba que un árbol aceptado hace imposible la celda.
+  Las fronteras se evitan moviendo w un poco (`Adm.near`): todas las desigualdades son estrictas.
+- `MidC.lean`: de dos estados estables a `Adm` (`adm_of_sts`), las 24 celdas (`signs`, `order`, `Adm.distinct`) y el teorema `not_bistable_mid`.
+- `N4_00.lean`–`N4_33.lean`: los certificados, escritos por `scripts/lean_medio.py`. `NoFour.lean`: `not_bistable_mid4`.
+
+`lean_medio.py` cambia la forma de los certificados, no la prueba: devuelve los factores positivos que se quitaron, pone t₀ = 1 y k₀ = 1, y baja los cortes por el signo de Q_i por debajo de los otros
+(por eso Lean tiene 1 767 hojas y el catálogo 1 739: 1 736 con un peso y 3 con dos). Lean no confía en ese programa: comprueba el resultado. Con seis alteraciones de un certificado, Lean rechaza las seis.
+
+## 9. Qué no dice
+
+- S ≥ 0 es suficiente para descartar, no necesario. Si no se halla identidad, la red queda sin decidir. En una muestra de 200 redes ya descartadas por conos, el buscador completó 106: 93 valen
+  (`catalog/medio4_muestra.jsonl.gz`) y 13 las rechaza el verificador, porque tienen una especie autónoma.
 - Solo vale con reactivos de a lo sumo dos moléculas: con tres, J deja de ser afín y el punto medio no anula nada.
-- El argumento no está en Lean. En Lean está `uncoincide`, que es el paso (a).

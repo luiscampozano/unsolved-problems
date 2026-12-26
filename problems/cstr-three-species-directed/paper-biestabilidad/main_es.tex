@@ -180,7 +180,7 @@ Por examinar & 26\,724\\
 \quad biestables, con testigo exacto (Lean) & 6\,767\\
 \quad no biestables, por conos (Sección~\ref{sec:cones}) & 18\,616\\
 \quad no biestables, una especie no cambia: catálogo de dos especies & 1\,220\\
-\quad no biestables, por el polinomio de una concentración & 54\\
+\quad no biestables, por el polinomio (Sección~\ref{sec:poly}, Lean) & 54\\
 \quad no biestables, por el punto medio (Sección~\ref{sec:mid}, Lean) & 67\\
 \quad sin decidir & 0\\
 \bottomrule
@@ -199,9 +199,15 @@ con $P,Q\ge0$ y no los dos nulos, lo que contradice que los dos determinantes se
 
 Con esto se descartan 18\,616 redes. Un programa que no comparte código con el buscador comprueba con enteros cada certificado en cada cono.
 
-\subsection{El polinomio de una concentración}
+\subsection{El polinomio de una concentración}\label{sec:poly}
 
-Si todos los reactivos de dos moléculas contienen una misma especie, digamos $A$, al fijar su concentración $a$ los balances son lineales en las otras dos: $G(a)(1,b,c)^T=0$. Sea $p(a)=\det G(a)$. En un estado estacionario $p(a)=0$ y $p'(a)=\pm\det(J-D)$, con un signo fijo, y si el determinante no es cero hay un solo estado con ese valor de $a$. Dos estados estables darían dos raíces positivas donde $p'$ tiene el mismo signo, y entre ellas una tercera. Por la regla de los signos de Descartes, $p$ necesitaría tres cambios de signo. En 54 redes que no salieron por conos, los coeficientes de $p$ no pueden tenerlos: sus signos son fijos o hay una identidad exacta que descarta cada patrón. Es un cálculo; el argumento general no está en Lean.
+Si todos los reactivos de dos moléculas contienen una misma especie, digamos $A$, al fijar su concentración $a$ los balances son lineales en las otras dos: $G(a)(1,b,c)^T=0$. Sea $p(a)=\det G(a)$. En un estado estacionario $p(a)=0$ y $p'(a)=\pm\det(J-D)$, con un signo fijo, y si el determinante no es cero hay un solo estado con ese valor de $a$. Dos estados estables darían dos raíces positivas donde $p'$ tiene el mismo signo, y entre ellas una tercera. Por la regla de los signos de Descartes, $p$ necesitaría tres cambios de signo. Es el mismo tipo de argumento que usamos con dos especies \cite{CampozanoBist}, y reducir los estados a los ceros de una función de una variable ya está en Peng \cite{Peng}.
+
+\begin{theorem}[\lean{not\_bistable\_desc}, \lean{not\_bistable\_poly4}]\label{thm:poly}
+Sea una red con cuatro reacciones de reactivos $A$, $A+B$, $2B$ y $B+C$ y sin especies autónomas. Si, para cualesquiera constantes positivas, los cinco coeficientes de $p(b)$ tienen a lo sumo dos cambios de signo, la red no es biestable. En particular, no lo son las 54 redes de \texttt{catalog/polinomio4.json}.
+\end{theorem}
+
+Las 54 son las que no salieron por conos. En 43 de ellas los signos conocidos ya impiden tres cambios; en las otras 11 los impide una identidad exacta entre los coeficientes de signo variable. En Lean la regla de Descartes, para este caso, se deduce del teorema de Rolle aplicado a $p(b)/b^m$.
 
 \section{El criterio del punto medio}\label{sec:mid}
 
@@ -276,7 +282,7 @@ Si una red de cuatro reacciones no tiene especies autónomas y cada una de sus 2
 Si fuera biestable, por el Teorema~\ref{thm:unco} tendría dos estados con determinante negativo que difieren en las tres especies. Por el Teorema~\ref{thm:crit}, un punto de alguna celda cumple todas las desigualdades estrictas; moviéndolo un poco, los tres $|w_i|$ son distintos y el punto está en el interior de una celda y de una de sus partes. El certificado de esa parte da la contradicción.
 \end{proof}
 
-Para las 67 redes hay 1\,608 celdas y 1\,736 identidades, con 110\,751 productos. Las identidades se buscaron con programación lineal en números de máquina \cite{HiGHS}, se pasaron a enteros y se comprobaron de forma exacta dos veces: con un programa que rehace $S$, $R$ y las formas desde la definición, y en Lean, cuyo núcleo evalúa los dos lados. La Tabla~\ref{tab:medio} muestra los reactivos de las 67.
+Para las 67 redes hay 1\,608 celdas y 1\,739 identidades (tres de ellas con dos pesos, para $S\pm w_mR$ a la vez), con 110\,751 productos. Las identidades se buscaron con programación lineal en números de máquina \cite{HiGHS}, se pasaron a enteros y se comprobaron de forma exacta dos veces: con un programa que rehace $S$, $R$ y las formas desde la definición, y en Lean, cuyo núcleo evalúa los dos lados. La Tabla~\ref{tab:medio} muestra los reactivos de las 67.
 
 \begin{table}[t]
 \centering\small
@@ -302,17 +308,19 @@ theorem min4_minimal : ∀ L ∈ min4, (netL L).card = 4 ∧ Bistable (netL L) �
     ∀ N' ⊂ netL L, ¬ Bistable N'
 theorem not_bistable_mid4 : ∀ L ∈ mid4, ∀ s : Equiv.Perm (Fin 3),
     ¬ Bistable ((netL L).image (pmr s))
+theorem not_bistable_poly4 : ∀ L ∈ poly4, ∀ s : Equiv.Perm (Fin 3),
+    ¬ Bistable ((netL L).image (pmr s))
 \end{lstlisting}
 Un archivo recorre las constantes del desarrollo y falla si aparece un axioma no estándar, y una segunda pasada del núcleo revisa todos los módulos.
 
-\paragraph{De qué depende el Resultado~\ref{comp:four}.} De cuatro piezas que no están en Lean: la enumeración de las 26\,724 redes; el verificador de los certificados por conos (18\,616 redes); el argumento del polinomio (54); y la reducción al catálogo de dos especies de las redes en que una especie no cambia (1\,220). El catálogo mismo sí está en Lean \cite{CampozanoBist}. Un error en cualquiera de ellas podría ocultar redes mínimas; no puede agregar redes falsas.
+\paragraph{De qué depende el Resultado~\ref{comp:four}.} De tres piezas que no están en Lean: la enumeración de las 26\,724 redes; el verificador de los certificados por conos (18\,616 redes); y la reducción al catálogo de dos especies de las redes en que una especie no cambia (1\,220). El catálogo mismo sí está en Lean \cite{CampozanoBist}. Un error en cualquiera de ellas podría ocultar redes mínimas; no puede agregar redes falsas.
 
 \paragraph{Controles.}
 \begin{enumerate}[leftmargin=*,label=(\roman*)]
 \item A ciegas, el buscador de testigos halló 172 de las 173 redes nuevas de tres reacciones, 142 de los 154 átomos biestables de cuatro y las 100 mínimas de cuatro reacciones con dos especies. Las 13 que faltaron quedaron ``sin decidir'', no descartadas, y una búsqueda más larga las halló. Por eso ``no encontrada'' nunca se cuenta como ``no biestable''.
 \item En 18\,611 redes con certificado por conos se buscaron dos estados con determinante negativo, justo lo que el certificado prohíbe, y no apareció ninguno. Con el mismo esfuerzo aparecen en 398 de 400 redes biestables conocidas.
 \item De 7\,172 testigos de redes biestables, 7\,004 difieren en las tres especies y no tienen especies autónomas; los 7\,004 cumplen exactamente las desigualdades del Teorema~\ref{thm:crit}. El buscador de identidades falló, como debe, en 45 de 45 redes biestables.
-\item Los verificadores rechazan certificados alterados a propósito.
+\item Los verificadores rechazan certificados alterados a propósito. Lean también rechazó seis alteraciones de un certificado del punto medio: un coeficiente, un producto, $h=0$, otros signos, otra celda y otra reacción.
 \item Cada programa que transforma datos imprime cuántas redes entran, cuántas salen y por qué se descarta cada grupo, y se detiene si no cuadra.
 \end{enumerate}
 
@@ -327,7 +335,7 @@ Hay al menos 110 redes biestables mínimas con cinco reacciones que son átomos 
 \section{Discusión y limitaciones}
 \begin{itemize}[leftmargin=*]
 \item El resultado vale para tres especies, complejos de hasta dos moléculas y todas las especies con entrada y salida independientes. No se estudia qué ocurre si las salidas son iguales.
-\item Que la lista de cuatro reacciones esté completa es un cálculo. Los certificados son exactos y los comprueba otro programa, pero no el núcleo de Lean, salvo los de las 67 redes del punto medio. Pasar a Lean los 18\,616 certificados por conos parece posible, porque con tres reacciones ya se hizo con otros más simples.
+\item Que la lista de cuatro reacciones esté completa es un cálculo. Los certificados son exactos y los comprueba otro programa, pero no el núcleo de Lean, salvo los de las 67 redes del punto medio y las 54 del polinomio. Pasar a Lean los 18\,616 certificados por conos parece posible, porque con tres reacciones ya se hizo con otros más simples.
 \item El Teorema~\ref{thm:three} decide cualquier red de hasta tres reacciones. Con cuatro, una red es biestable si contiene una de las 10 de dos reacciones (en Lean), o si contiene una de las 251 o es una de las 6\,921; lo contrario depende del Resultado~\ref{comp:four}, y que contener una de las 251 baste usa la herencia conocida \cite{BanajiPantea} cuando su testigo tiene una coincidencia.
 \item Biestable no quiere decir fácil de observar. Algunos testigos usan constantes muy desiguales y no estudiamos el tamaño de las regiones de biestabilidad.
 \item La confianza en lo demostrado descansa en el núcleo de Lean, en Mathlib y en que los enunciados describan las redes que se quieren describir.

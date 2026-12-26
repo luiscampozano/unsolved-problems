@@ -18,7 +18,9 @@
 | Segunda ronda de Gemini | Hecha: el Lema 14 es correcto; "sí" a publicar lo nuevo | hasta las 15:58 | `review/gemini_review_2.md`; 2 precisiones de redacción, ya aplicadas |
 | Biestabilidad de tres reacciones, en Lean | Completada | 19:55 – 21:26 | `bistable_three_iff`, `minimal_three_iff`; Actions 51879447646, 442 módulos; rama `claude/cstr-tres-especies-biestabilidad` |
 | Biestabilidad de cuatro reacciones | Completada: 6 921 exactas, **calculado** | 20:12 – 01:59 y 26-dic, 06:37 – 08:06 | Testigos y minimalidad en Lean (Actions 51894699999, 474 módulos); que no haya más, calculado. `RESULTADOS-BIESTABILIDAD.md` |
-| Paper nuevo de biestabilidad, ES/EN | En curso | 26-dic, 08:07 – | `paper-biestabilidad/`. DOI pendiente, sin publicar |
+| Punto medio (67 redes) y polinomio (54), en Lean | Completada | 26-dic, 08:08 – 08:54 | `not_bistable_mid4`, `not_bistable_poly4`; Actions 51957287997 (en curso) |
+| Paper nuevo de biestabilidad, ES/EN | Borrador completo | 26-dic, 08:07 – 09:10 | `paper-biestabilidad/`. DOI pendiente, sin publicar |
+| Auditoría del segundo trabajo | Pendiente | | Guía única: `GUIA-AUDITORIA-BIESTABILIDAD.md` |
 | Publicación | DOI [10.5281/zenodo.25643868](https://doi.org/10.5281/zenodo.25643868) | 2026-12-25 | Ver `publicacion/PASOS.md` |
 
 **Corrida limpia de Actions para el auditor:** 51842680725 (commit 61574aa9), con éxito: compilación desde cero, solo axiomas estándar y segunda pasada del núcleo en los 413 módulos (15:20 – 15:52). Los archivos de Lean no cambiaron después.
